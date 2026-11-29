@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080613">
+<title>Man Cave Sports Book · GTA VI Gallery</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#05030b;overflow:hidden}
+#gallery{position:fixed;inset:0;background:#05030b;overflow:hidden}
+.backdrop{position:absolute;inset:-7%;width:114%;height:114%;object-fit:cover;filter:blur(32px) brightness(.36) saturate(1.1)}
+.frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;opacity:0;transition:opacity .6s ease;will-change:opacity}
+.frame.visible{opacity:1}
+@media(prefers-reduced-motion:reduce){.frame{transition:none}}
+</style>
+</head>
+<body>
+<main id="gallery" aria-label="GTA VI Gallery">
+<img id="backdrop" class="backdrop" alt="" aria-hidden="true">
+<img id="frameA" class="frame" alt="GTA VI illustrated wallpaper">
+<img id="frameB" class="frame" alt="GTA VI illustrated wallpaper">
+</main>
+<script>
+(()=>{
+  'use strict';
+  const sources=Array.from({length:17},(_,i)=>'./assets/gta-vi-slideshow/'+String(i+1).padStart(2,'0')+'.jpg').concat([
+    './assets/gamecenter/gta-vi-left-original.jpeg',
+    './assets/gamecenter/gta-vi-right-original.jpeg'
+  ]);
+  const params=new URLSearchParams(location.search);
+  const view=params.get('mode')==='static'?'static':'random';
+  const requested=Number(params.get('photo'));
+  const fixedNumber=Number.isInteger(requested)&&requested>=1&&requested<=sources.length?requested:1;
+  const duration=7000;
+  const backdrop=document.getElementById('backdrop');
+  let visible=document.getElementById('frameA'),hidden=document.getElementById('frameB');
+  let last=-1,bag=[],timer=null;
+  function shuffle(items){
+    for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}
+    return items;
+  }
+  function draw(){
+    bag=shuffle(Array.from({length:sources.length},(_,i)=>i));
+    if(last>=0&&bag[0]===last){const swap=1+Math.floor(Math.random()*(bag.length-1));[bag[0],bag[swap]]=[bag[swap],bag[0]];}
+  }
+  function show(index,first=false){
+    const src=sources[index];
+    const preload=new Image();
+    preload.onload=()=>{
+      const next=first?visible:hidden;
+      next.src=src;
+      next.classList.add('visible');
+      if(!first){visible.classList.remove('visible');[visible,hidden]=[hidden,visible];}
+      backdrop.src=src;
+      last=index;
+      if(view!=='static')timer=setTimeout(advance,duration);
+    };
+    preload.onerror=()=>{
+      // Failed assets must never stop the slideshow or force a broken-image frame.
+      if(view!=='static')timer=setTimeout(advance,1000);
+    };
+    preload.src=src;
+  }
+  function advance(){
+    clearTimeout(timer);
+    if(!bag.length)draw();
+    show(bag.shift());
+  }
+  if(view==='static')show(fixedNumber-1,true);
+  else{draw();show(bag.shift(),true);}
+  document.addEventListener('visibilitychange',()=>{
+    if(view==='static')return;
+    clearTimeout(timer);
+    if(!document.hidden)timer=setTimeout(advance,duration);
+  });
+})();
+</script>
+</body>
+</html>

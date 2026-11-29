@@ -4,7 +4,7 @@ const state={user:null,busy:false,message:'Checking Firebase session...',left:nu
  leftMode:'keep',rightMode:'keep',games:[],gameId:'',swap:false,gamesStatus:'Use Refresh to load actual ESPN games.'};
 const el=()=>document.getElementById('liveBridge');
 const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const descriptions={upcoming:'Upcoming Games',live:'Live Lookin · Live Games / Results',wrestling:'Inside the Squared Circle',rotation:'League Deep Dive · 28-page rotation',team:'Team player board',gta6:'GTA VI · Vice City showcase', 'gta-neon':'GTA VI · Neon Crew','gta-street':'GTA VI · Vice Street Crew','gta-crew':'GTA VI · Vice City Crew','gta-firefight':'GTA VI · Firefight'};
+const descriptions={upcoming:'Upcoming Games',live:'Live Lookin · Live Games / Results',wrestling:'Inside the Squared Circle',rotation:'League Deep Dive · 28-page rotation',team:'Team player board','gta-gallery':'GTA VI Gallery · 19 pictures',gta6:'GTA VI · Vice City showcase', 'gta-neon':'GTA VI · Neon Crew','gta-street':'GTA VI · Vice Street Crew','gta-crew':'GTA VI · Vice City Crew','gta-firefight':'GTA VI · Firefight'};
 const thirdBoards=[["rotation","LEAGUE DEEP DIVE · ALL 28 AUTO ROTATION"],["wrestling","INSIDE THE SQUARED CIRCLE · WRESTLING"],["upcoming","UPCOMING GAMES"],["live","LIVE LOOKIN · LIVE / RESULTS"],["page1_nfl","Broncos · Page 1"],["page2_nfl","Broncos · Page 2"],["page3_broncos","Broncos · Page 3"],["page4_broncos","Broncos · Page 4"],["page1_nba","Celtics · Page 1"],["page2_nba","Celtics · Page 2"],["page3_celtics","Celtics · Page 3"],["page4_celtics","Celtics · Page 4"],["page1_nhl","Bruins · Page 1"],["page2_nhl","Bruins · Page 2"],["page3_bruins","Bruins · Page 3"],["page4_bruins","Bruins · Page 4"],["page1_mlb","Red Sox · Page 1"],["page2_mlb","Red Sox · Page 2"],["page3_redsox","Red Sox · Page 3"],["page4_redsox","Red Sox · Page 4"],["page1_wnba","Fever · Page 1"],["page2_wnba","Fever · Page 2"],["page3_fever","Fever · Page 3"],["page4_fever","Fever · Page 4"],["page1_cfb","Arizona Football · Page 1"],["page2_cfb","Arizona Football · Page 2"],["page3_arizona_cfb","Arizona Football · Page 3"],["page4_arizona_cfb","Arizona Football · Page 4"],["page1_cbb","Arizona Basketball · Page 1"],["page2_cbb","Arizona Basketball · Page 2"],["page3_arizona_cbb","Arizona Basketball · Page 3"],["page4_arizona_cbb","Arizona Basketball · Page 4"]];
 const thirdOptions=(choice)=>[['keep','Keep current display'],...thirdBoards].map(([value,label])=>
  '<option value="'+safe(value)+'"'+(choice===value?' selected':'')+'>'+safe(label)+'</option>').join('');
@@ -16,7 +16,7 @@ const thirdLabel=(v)=>{if(!v)return 'No Firebase assignment yet';
  if(v.type==='board')return thirdBoards.find(x=>x[0]===v.board)?.[1]||('Board '+String(v.board||'unknown'));
  return 'Other mode ('+(v.type||'unknown')+')';};
 function label(v){if(!v)return 'No Firebase assignment yet';return (v.type==='team'?(v.team||'Team')+' · player board':(descriptions[v.type]||'Unsupported mode'));}
-function options(mode){return [['keep','Keep current'],['upcoming','Upcoming Games'],['live','Live Lookin · Live Games / Results'],['wrestling','Inside the Squared Circle'],['rotation','League Deep Dive · All 28 Sports Pages'],['gta6','GTA VI · Vice City showcase'],['gta-neon','GTA VI · Neon Crew'],['gta-street','GTA VI · Vice Street Crew'],['gta-crew','GTA VI · Vice City Crew'],['gta-firefight','GTA VI · Firefight']].map(x=>
+function options(mode){return [['keep','Keep current'],['upcoming','Upcoming Games'],['live','Live Lookin · Live Games / Results'],['wrestling','Inside the Squared Circle'],['rotation','League Deep Dive · All 28 Sports Pages'],['gta-gallery','GTA VI Gallery · 19 pictures']].map(x=>
  '<option value="'+x[0]+'"'+(mode===x[0]?' selected':'')+'>'+x[1]+'</option>').join('');}
 function render(){
  const node=el();if(!node)return;
@@ -263,6 +263,7 @@ function buildThirdCommand(choice,now){
 }
 function choiceFor(side,choice,now){
  if(side==='third')return buildThirdCommand(choice,now);
+ if((side==='left'||side==='right')&&choice==='gta-gallery')return {type:'gta-gallery',view:'random',seconds:7,updatedAt:now};
  if((side==='left'||side==='right')&&['live','upcoming','wrestling','rotation','gta6','gta-neon','gta-street','gta-crew','gta-firefight'].includes(choice))
    return {type:choice,updatedAt:now};
  return null;
@@ -381,3 +382,79 @@ function openLibraryBoard(boardId,pageId){
  });
  return true;
 }
+
+// GTA VI Gallery: one public board card with either a 19-photo random slideshow
+// (all photos once per shuffle, 7 seconds each), or a selected still image.
+(function installGtaGalleryPicker(){
+  const bridge=window.ManCaveBridge;
+  if(!bridge||typeof bridge.openLibraryBoard!=='function')return;
+  const openOriginal=bridge.openLibraryBoard;
+  const photos=Array.from({length:17},(_,i)=>'./assets/gta-vi-slideshow/'+String(i+1).padStart(2,'0')+'.jpg').concat([
+    './assets/gamecenter/gta-vi-left-original.jpeg',
+    './assets/gamecenter/gta-vi-right-original.jpeg'
+  ]);
+  const labels=photos.map((_,i)=>i===17?'Original Left':i===18?'Original Right':'Photo '+String(i+1).padStart(2,'0'));
+  if(!document.getElementById('gtaGalleryPickerStyles')){
+    const style=document.createElement('style');style.id='gtaGalleryPickerStyles';
+    style.textContent=`
+      .gtaModeChoices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+      .gtaModeChoices label{display:flex;align-items:flex-start;gap:8px;background:#162b40;border:1px solid #48617b;border-radius:12px;padding:11px 9px;font-size:12px;line-height:1.35;color:#edf6ff;cursor:pointer}
+      .gtaModeChoices input{margin:2px 0 0;accent-color:#3cdaeb}
+      .gtaModeChoices small{display:block;font-size:11px;color:#9fb7c7;margin-top:3px}
+      .gtaPickerTitle{font-size:13px;font-weight:700;margin:12px 0 8px;color:#e7f6ff}
+      .gtaPickerGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 15px}
+      .gtaPickerGrid button{padding:4px;background:#0f1d30;border:2px solid #425c70;border-radius:10px;color:#e7f3ff;cursor:pointer;overflow:hidden;min-width:0}
+      .gtaPickerGrid button.selected{border-color:#36dff5;box-shadow:0 0 0 1px #36dff5}
+      .gtaPickerGrid button img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px}
+      .gtaPickerGrid button span{font-size:10px;font-weight:600;display:block;padding:4px 1px 1px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+      .gtaPickerGrid button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+      .gtaHidden{display:none!important}
+      @media(max-width:360px){.gtaPickerGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    `;
+    document.head.appendChild(style);
+  }
+  function openPicker(){
+    const tiles=photos.map((path,i)=>
+      '<button type="button" data-gallery-photo="'+(i+1)+'" aria-label="Select '+labels[i]+'" aria-pressed="'+(i===0?'true':'false')+'" class="'+(i===0?'selected':'')+'">'+
+      '<img src="'+path+'" alt="'+labels[i]+'" loading="lazy" decoding="async"><span>'+labels[i]+'</span></button>'
+    ).join('');
+    const content='<div class="gtaModeChoices" role="group" aria-label="Gallery playback mode">'+
+      '<label><input type="radio" name="gtaGalleryMode" value="random" checked><span><b>Random slideshow</b><small>Every 7 seconds · all 19 before a repeat</small></span></label>'+
+      '<label><input type="radio" name="gtaGalleryMode" value="static"><span><b>Static picture</b><small>Choose one image and leave it displayed</small></span></label></div>'+
+      '<div id="gtaPhotoChooser" class="gtaHidden"><div class="gtaPickerTitle">Choose one of 19 pictures</div>'+
+      '<div class="gtaPickerGrid" role="group" aria-label="Pick a GTA VI wallpaper">'+tiles+'</div></div>'+
+      '<h4 class="liveDestinationHeading">Send to portrait TVs</h4>'+
+      boardDestinationTiles([['left','Left Wing'],['right','Right Wing']],'data-gallery-target',[])+
+      '<p class="liveDestinationHelp">Only selected TVs change. The other TV and all sports boards stay as they are.</p>';
+    if(!liveModalBase('GTA VI · Gallery','19 original pictures · 7-second shuffled slideshow or a fixed picture',content,'Send gallery to TV'))return false;
+    let selectedPhoto=1;
+    const chooser=document.getElementById('gtaPhotoChooser');
+    const modes=Array.from(document.querySelectorAll('#modalBody input[name="gtaGalleryMode"]'));
+    modes.forEach(mode=>mode.addEventListener('change',()=>{
+      chooser.classList.toggle('gtaHidden',document.querySelector('#modalBody input[name="gtaGalleryMode"]:checked')?.value!=='static');
+    }));
+    document.querySelectorAll('#modalBody [data-gallery-photo]').forEach(button=>button.addEventListener('click',()=>{
+      selectedPhoto=Number(button.dataset.galleryPhoto);
+      document.querySelectorAll('#modalBody [data-gallery-photo]').forEach(el=>{
+        const active=Number(el.dataset.galleryPhoto)===selectedPhoto;
+        el.classList.toggle('selected',active);el.setAttribute('aria-pressed',active?'true':'false');
+      });
+    }));
+    document.getElementById('liveModalSend')?.addEventListener('click',()=>{
+      const sides=Array.from(document.querySelectorAll('#modalBody [data-gallery-target]:checked')).map(el=>el.dataset.galleryTarget);
+      if(!sides.length){document.getElementById('liveModalStatus').textContent='Select Left Wing or Right Wing first.';return;}
+      const staticMode=document.querySelector('#modalBody input[name="gtaGalleryMode"]:checked')?.value==='static';
+      const now=Date.now(),patch={};
+      for(const side of sides){
+        patch[side]={type:'gta-gallery',view:staticMode?'static':'random',photo:staticMode?selectedPhoto:0,seconds:7,updatedAt:now};
+      }
+      submitBridgeModal(patch);
+    });
+    return true;
+  }
+  bridge.openLibraryBoard=function(boardId,pageId){
+    if(boardId==='gta-gallery')return openPicker();
+    return openOriginal(boardId,pageId);
+  };
+})();
+
