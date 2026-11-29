@@ -389,11 +389,8 @@ function openLibraryBoard(boardId,pageId){
   const bridge=window.ManCaveBridge;
   if(!bridge||typeof bridge.openLibraryBoard!=='function')return;
   const openOriginal=bridge.openLibraryBoard;
-  const photos=Array.from({length:17},(_,i)=>'./assets/gta-vi-slideshow/'+String(i+1).padStart(2,'0')+'.jpg').concat([
-    './assets/gamecenter/gta-vi-left-original.jpeg',
-    './assets/gamecenter/gta-vi-right-original.jpeg'
-  ]);
-  const labels=photos.map((_,i)=>i===17?'Original Left':i===18?'Original Right':'Photo '+String(i+1).padStart(2,'0'));
+  const photos=Array.from({length:19},(_,i)=>'./assets/gta-vi-slideshow/'+String(i+1).padStart(2,'0')+'.jpg');
+  const labels=photos.map((_,i)=>i===17?'Vice City Crew':i===18?'Vice City Firefight':'Photo '+String(i+1).padStart(2,'0'));
   if(!document.getElementById('gtaGalleryPickerStyles')){
     const style=document.createElement('style');style.id='gtaGalleryPickerStyles';
     style.textContent=`

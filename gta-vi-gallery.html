@@ -23,10 +23,7 @@
 <script>
 (()=>{
   'use strict';
-  const sources=Array.from({length:17},(_,i)=>'./assets/gta-vi-slideshow/'+String(i+1).padStart(2,'0')+'.jpg').concat([
-    './assets/gamecenter/gta-vi-left-original.jpeg',
-    './assets/gamecenter/gta-vi-right-original.jpeg'
-  ]);
+  const sources=Array.from({length:19},(_,i)=>'./assets/gta-vi-slideshow/'+String(i+1).padStart(2,'0')+'.jpg');
   const params=new URLSearchParams(location.search);
   const view=params.get('mode')==='static'?'static':'random';
   const requested=Number(params.get('photo'));
