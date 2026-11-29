@@ -465,3 +465,40 @@ function openLibraryBoard(boardId,pageId){
   };
 })();
 
+// Approved Leonida art: select either/both 32-inch receivers without disturbing
+// current sports, wrestling, or the 19-image portrait GTA slideshow.
+(function installLeonidaMapBoard(){
+  const bridge=window.ManCaveBridge;
+  if(!bridge || typeof bridge.openLibraryBoard!=='function')return;
+  const previous=bridge.openLibraryBoard;
+  function openMap(){
+    const content=
+      '<img src="./assets/gta-vi/leonida-map-approved.png" alt="Approved Leonida map and point-of-interest legend" style="display:block;width:100%;height:auto;max-height:34vh;object-fit:contain;border-radius:9px;border:1px solid #425c70;background:#050713;margin:8px 0 14px">'+
+      '<h4 class="liveDestinationHeading">Send Leonida Map to 32-inch TVs</h4>'+
+      '<div class="liveDestinationGrid" role="group" aria-label="Choose 32-inch screens">'+
+        '<label class="liveDestinationTile"><input type="checkbox" data-leonida-target="analytics" checked>'+
+          '<span class="liveDestinationTick" aria-hidden="true">✓</span>'+
+          '<span class="liveDestinationTitle">32″ Landscape</span>'+
+          '<span class="liveDestinationHint">Analytics Center · full 16:9</span></label>'+
+        '<label class="liveDestinationTile"><input type="checkbox" data-leonida-target="third">'+
+          '<span class="liveDestinationTick" aria-hidden="true">✓</span>'+
+          '<span class="liveDestinationTitle">32″ Portrait</span>'+
+          '<span class="liveDestinationHint">Onn TV · full image fitted</span></label>'+
+      '</div>'+
+      '<p class="liveDestinationHelp">The landscape Analytics TV already uses <b>analytics-tv.html</b>. To enable remote map switching on the portrait Onn once, open <a href="./tv32-portrait-map.html?rotate=ccw" target="_blank" rel="noopener noreferrer">the map-ready Onn receiver</a> on that TV instead of its old TV3 URL. Existing Cloudflare board rotation remains underneath. Only checked destinations receive commands.</p>';
+    if(!liveModalBase('GTA VI · Leonida Map','The exact approved map image, stationary with labels and side legend. Select either or both 32-inch screens.',content,'Send Leonida Map'))return false;
+    document.getElementById('liveModalSend')?.addEventListener('click',()=>{
+      const selected=[...document.querySelectorAll('#modalBody [data-leonida-target]:checked')].map(n=>n.dataset.leonidaTarget);
+      if(!selected.length){document.getElementById('liveModalStatus').textContent='Choose at least one 32-inch TV. No command sent.';return;}
+      const patch={},now=Date.now();
+      for(const id of selected)patch[id]={type:'gta-map',map:'leonida',updatedAt:now};
+      submitBridgeModal(patch);
+    });
+    return true;
+  }
+  bridge.openLibraryBoard=function(boardId,pageId){
+    if(boardId==='gta-leonida-map')return openMap();
+    return previous(boardId,pageId);
+  };
+})();
+

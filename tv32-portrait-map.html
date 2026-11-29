@@ -1,0 +1,31 @@
+<!doctype html><html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Man Cave · 32-inch Portrait Onn Receiver · GTA VI Map</title>
+<style>
+html,body{margin:0;width:100%;height:100%;background:#050713;overflow:hidden}
+#sports{position:fixed;inset:0;width:100%;height:100%;border:0}
+#map{position:fixed;inset:0;width:100%;height:100%;background:#050713;z-index:99999}
+#map[hidden]{display:none}
+#map img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+@media(orientation:landscape){
+ html[data-rotation="ccw"] #map img,html[data-rotation="cw"] #map img {
+  inset:auto;top:50%;left:50%;width:100vh;height:100vw;transform-origin:center center
+ }
+ html[data-rotation="ccw"] #map img{transform:translate(-50%,-50%) rotate(-90deg)}
+ html[data-rotation="cw"] #map img{transform:translate(-50%,-50%) rotate(90deg)}
+}
+</style></head>
+<body>
+<iframe id="sports" title="Existing Cloudflare 28-board receiver" allowfullscreen></iframe>
+<div id="map" hidden><img alt="Leonida GTA VI map with points of interest and legend" src="./assets/gta-vi/leonida-map-approved.png"></div>
+<script type="module">
+import {db,auth,ref,onValue,onAuthStateChanged,signInAnonymously} from './firebase.js';
+const params=new URLSearchParams(location.search);
+const rotate=['none','cw','ccw'].includes(params.get('rotate'))?params.get('rotate'):'ccw';
+document.documentElement.dataset.rotation=rotate;
+const sports=document.getElementById('sports'),map=document.getElementById('map');
+sports.src='https://man-cave-28-page.broncos5523.workers.dev/staging/tv3.html?rotate='+encodeURIComponent(rotate);
+let unsub=null;
+function connect(user){if(unsub){unsub();unsub=null}if(user){unsub=onValue(ref(db,'screens/third'),snap=>{const v=snap.val();map.hidden=!(v&&v.type==='gta-map'&&v.map==='leonida')},()=>{map.hidden=true})}else signInAnonymously(auth).catch(()=>{map.hidden=true})}
+onAuthStateChanged(auth,connect,()=>{map.hidden=true});
+</script></body></html>
