@@ -484,7 +484,7 @@ async function openAssign(id){
  await Promise.all([checkPairing(),game.league==='NFL'&&isSundayAfternoonNFL(game)?
   loadNflCoverage(eastern(game.start).date):Promise.resolve()]);
  const route=routeFor(game),selectedTVs=new Set(),selectedWings=new Set();
- let swapWings=false;
+ let swapWings=false,analyticsFollow=false;try{analyticsFollow=localStorage.getItem('mancave-analytics-follow')==='1'}catch(e){}let analyticsSelected=analyticsFollow;
  const canDelay=['NBA','NCAAB','NHL'].includes(game.league);
  const allowedDelays=[0,15,30,45,60,90,120];
  let savedDelay=30;
@@ -525,6 +525,7 @@ async function openAssign(id){
     '<p class="realWingHelp">NBA, college basketball and NHL: delay wing scores, player stats and scoring graphics together. This does not delay the cable broadcast or Game Finder.</p>':'')+
    '<p class="realWingHelp">Default: Away team on Left, Home team on Right. Choose either wing, both, or cable TVs too. Assignments stay until you manually change them.</p>'+
   '</section>'+
+  '<section class="realWingPanel" aria-label="Analytics Center"><div class="realWingTop"><div><strong>32″ ANALYTICS CENTER</strong><small>Landscape · automatic league layout</small></div></div><div class="realWingGrid" style="grid-template-columns:1fr"><button type="button" class="realWingChoice" id="realAnalyticsChoice" aria-pressed="false"><strong>Analytics Center</strong><small>'+esc(game.away.name)+' vs '+esc(game.home.name)+'</small><span class="realWingChoiceHint">All seven sports · separate TV</span></button></div><label class="realWingHelp" style="display:flex;align-items:center;gap:9px;margin-top:10px"><input type="checkbox" id="realAnalyticsFollow"'+(analyticsFollow?' checked':'')+'> Follow selected games in future sends</label><p class="realWingHelp">Open the Analytics TV receiver once on the landscape TV. No score or play-by-play is sent to other boards by this option.</p><a class="realWingHelp" href="./analytics-tv.html" target="_blank" rel="noopener noreferrer">Open receiver</a></section>'+
   '<div class="realGameReceipt" role="status" id="realGameReceipt">'+
    (state.pairError?'Cable box check: '+esc(state.pairError):'Select where this game should go, then tap Send. No commands are sent by selecting.')+'</div>'+
   '<div class="modalActions"><button type="button" class="btn subtle" id="realGameCancel">Cancel</button>'+
@@ -556,16 +557,17 @@ async function openAssign(id){
    document.getElementById('closeModal')?.click();
    document.querySelector('[data-nav="settings"]')?.click();
   });
+  const analyticsButton=document.getElementById('realAnalyticsChoice');if(analyticsButton){analyticsButton.classList.toggle('selected',analyticsSelected);analyticsButton.setAttribute('aria-pressed',String(analyticsSelected));}
   const cableCount=selectedTVs.size,wingCount=selectedWings.size;
   const noRoute=cableCount>0&&route.status!=='ready';
-  const noFirebase=wingCount>0&&!wingStatus.connected;
-  button.disabled=state.busy||wingStatus.busy||(!cableCount&&!wingCount)||noRoute||noFirebase;
+  const noFirebase=(wingCount>0||analyticsSelected)&&!wingStatus.connected;
+  button.disabled=state.busy||wingStatus.busy||(!cableCount&&!wingCount&&!analyticsSelected)||noRoute||noFirebase;
   if(noRoute)button.textContent='No confirmed cable broadcast';
-  else if(noFirebase)button.textContent='Connect wing TVs first';
-  else if(!cableCount&&!wingCount)button.textContent='Choose TVs or wings';
+  else if(noFirebase)button.textContent='Connect board TVs first';
+  else if(!cableCount&&!wingCount&&!analyticsSelected)button.textContent='Choose TV destinations';
   else button.textContent='Send to '+[
    cableCount?cableCount+' cable TV'+(cableCount===1?'':'s'):'',
-   wingCount?wingCount+' wing'+(wingCount===1?'':'s'):''
+   wingCount?wingCount+' wing'+(wingCount===1?'':'s'):'',analyticsSelected?'Analytics Center':''
   ].filter(Boolean).join(' + ');
  };
  modal.querySelectorAll('[data-real-tv]').forEach(el=>el.addEventListener('click',()=>{
@@ -578,6 +580,8 @@ async function openAssign(id){
   if(selectedWings.has(wing))selectedWings.delete(wing);else selectedWings.add(wing);
   repaint();
  }));
+ document.getElementById('realAnalyticsChoice')?.addEventListener('click',()=>{if(state.busy)return;analyticsSelected=!analyticsSelected;repaint()});
+ document.getElementById('realAnalyticsFollow')?.addEventListener('change',e=>{analyticsFollow=e.target.checked;if(analyticsFollow)analyticsSelected=true;try{localStorage.setItem('mancave-analytics-follow',analyticsFollow?'1':'0')}catch(err){}repaint()});
  document.getElementById('realWingBoth')?.addEventListener('click',()=>{
   if(state.busy)return;
   if(selectedWings.size===2)selectedWings.clear();
@@ -597,11 +601,11 @@ async function openAssign(id){
  button.onclick=async()=>{
   if(state.busy)return;
   const tvs=[...selectedTVs],wings={left:selectedWings.has('left'),right:selectedWings.has('right'),swap:swapWings,broadcastDelay:canDelay?broadcastDelay:0};
-  const wingCount=Number(wings.left)+Number(wings.right);
+  const wingCount=Number(wings.left)+Number(wings.right),sendAnalytics=analyticsSelected;
   const wingConnection=status();
-  if(!tvs.length&&!wingCount)return;
-  if(tvs.length&&route.status!=='ready'){note.textContent='No verified broadcast for the cable TVs. Deselect them to send only wing boards.';return;}
-  if(wingCount&&(!wingConnection.connected||wingConnection.busy)){note.textContent='Wing Firebase connection is unavailable. Open Settings to connect before sending.';return;}
+  if(!tvs.length&&!wingCount&&!sendAnalytics)return;
+  if(tvs.length&&route.status!=='ready'){note.textContent='No verified broadcast for the cable TVs. Deselect them to send only board TVs.';return;}
+  if((wingCount||sendAnalytics)&&(!wingConnection.connected||wingConnection.busy)){note.textContent='Board Firebase connection is unavailable. Open Settings to connect before sending.';return;}
   state.busy=true;repaint();note.textContent='Sending the selected game destinations…';
   const tasks=tvs.map(name=>({
    target:name,
@@ -622,6 +626,7 @@ async function openAssign(id){
     return 'Firebase assignments saved; confirm the Fire TV boards';
    }
   });
+  if(sendAnalytics)tasks.push({target:'32″ Analytics Center',work:async()=>{const fn=window.ManCaveBridge?.sendAnalyticsGame;if(!fn)throw Error('Analytics control is not loaded; reload controller.');const receipt=await fn(game);if(!receipt?.saved)throw Error('Firebase assignment was not saved');return 'Firebase assignment saved; confirm the landscape TV'}});
   const receipts=await Promise.allSettled(tasks.map(t=>t.work()));
   // V41: update only destinations whose real send succeeded.
   // This is a last-command preview, NOT a TV playback confirmation.
