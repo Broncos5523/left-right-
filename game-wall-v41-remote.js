@@ -22,7 +22,7 @@ function render(){
  const node=el();if(!node)return;
  const signed=!!state.user,blocked=state.busy||!signed,game=state.games.find(g=>g.key===state.gameId);
  const opts=state.games.map(g=>'<option value="'+safe(g.key)+'"'+(g.key===state.gameId?' selected':'')+'>'+safe(g.status+' · '+g.sport.toUpperCase()+' · '+g.away+' vs '+g.home)+'</option>').join('');
- node.innerHTML='<section class="liveBridge"><div class="liveHead"><div><span class="liveEyebrow">REAL FIREBASE COMMANDS · 3 TARGETS</span><h3>Live TV Link</h3><p>Left and Right wing player TVs plus the independent 32″ Onn board. Cable TVs remain separate.</p></div><span class="liveTag">'+(signed?'SIGNED IN':'CONNECT')+'</span></div>'
+ node.innerHTML='<section class="liveBridge"><div class="liveHead"><div><span class="liveEyebrow">REAL FIREBASE COMMANDS · 4 TARGETS</span><h3>Live TV Link</h3><p>Left and Right wing player TVs, the portrait Onn board and the independent landscape Analytics Center. Cable TVs remain separate.</p></div><span class="liveTag">'+(signed?'SIGNED IN':'CONNECT')+'</span></div>'
  +'<div class="liveStatus" role="status">'+safe(state.message)+'</div>'
  +(signed?'<div class="liveWho"><span>'+safe(state.user.email||'Firebase controller session')+'</span><button type="button" data-live-action="logout">Sign out</button></div>'
  :'<form id="liveAuthForm"><label>Controller email<input id="liveEmail" type="email" autocomplete="username" required placeholder="Firebase email"></label><label>Password<input id="livePassword" type="password" autocomplete="current-password" required></label><button type="submit" class="btn primary"'+(state.busy?' disabled':'')+'>Connect Firebase</button></form>')
@@ -35,6 +35,7 @@ function render(){
  +'<label class="liveGameSelect">32″ board content<select data-live-select="thirdMode"'+(blocked?' disabled':'')+'>'+thirdOptions(state.thirdMode)+'</select></label>'
  +'<button type="button" class="btn primary liveWide" data-live-action="sendThird"'+(blocked||state.thirdMode==='keep'?' disabled':'')+'>Send to 32″ Onn TV</button>'
  +'<div class="liveSmall">Cloudflare TV receiver: <a href="https://man-cave-28-page.broncos5523.workers.dev/staging/tv3.html?rotate=ccw" target="_blank" rel="noopener noreferrer">32″ Onn · CCW portrait receiver</a>. For connection troubleshooting: <a href="https://man-cave-28-page.broncos5523.workers.dev/staging/tv3.html?rotate=ccw&amp;debug=1" target="_blank" rel="noopener noreferrer">read-only receiver status</a>. Commands use the existing Firebase screens/third assignment.</div>'
+ +'<hr><h4>32″ Landscape · Analytics Center</h4><p>Use Games → Tune to TV → Analytics Center. Enable Follow selected games to include it in future sends.</p><div class="liveSmall"><a href="./analytics-tv.html" target="_blank" rel="noopener noreferrer">Open Analytics TV receiver</a> · Separate from the portrait board.</div>'
  +'<hr><h4>Send a real game to both wings</h4><p>ESPN schedule (not the sample Games tab). Away → Left Wing, Home → Right Wing by default. Finals stay displayed until you send another assignment.</p>'
  +'<button type="button" class="btn subtle" data-live-action="loadGames"'+(state.busy?' disabled':'')+'>Refresh real games</button>'
  +'<div class="liveSmall">'+safe(state.gamesStatus)+'</div>'
@@ -67,7 +68,16 @@ async function sendWingGame(game,options={}){
  return {saved:true,left:left?patch.left.team:null,right:right?patch.right.team:null,
   caveat:'Firebase saved the assignments; the Fire TVs must be running their board receivers.'};
 }
-window.ManCaveBridge={render,renderBoardExtras,openScreenAssignment,openLibraryBoard,
+async function sendAnalyticsGame(game){
+ const league=String(game?.league||''),eventId=String(game?.eventId||'');
+ if(!state.user||state.user.isAnonymous)throw Error('Sign in to the controller in Settings first.');
+ if(!['NFL','NBA','NHL','MLB','WNBA','NCAAF','NCAAB'].includes(league)||!/^\d{5,15}$/.test(eventId))throw Error('Invalid analytics matchup.');
+ const away=String(game.away?.fullName||''),home=String(game.home?.fullName||'');
+ if(!away||!home||away.length>140||home.length>140)throw Error('Invalid matchup teams.');
+ await set(ref(db,'screens/analytics'),{type:'analytics',league,eventId,away,home,updatedAt:Date.now()});
+ return {saved:true};
+}
+window.ManCaveBridge={render,renderBoardExtras,openScreenAssignment,openLibraryBoard,sendAnalyticsGame,
  sendWingGame,wingStatus:()=>({connected:!!state.user,busy:!!state.busy})};
 let renderQueued=false;
 function scheduleRender(){
