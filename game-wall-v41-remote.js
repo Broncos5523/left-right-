@@ -491,7 +491,7 @@ function openLibraryBoard(boardId,pageId){
           '<span class="liveDestinationTitle">32″ Portrait</span>'+
           '<span class="liveDestinationHint">Onn TV · full image fitted</span></label>'+
       '</div>'+
-      '<p class="liveDestinationHelp">The landscape Analytics Center uses its existing receiver. The original Cloudflare portrait Onn receiver now recognizes this map command too, without changing the TV address. Only checked destinations receive commands; other boards and the 28-page rotation remain available.</p>';
+      '<p class="liveDestinationHelp">The landscape Analytics Center uses its existing receiver. The original Cloudflare Onn receiver was updated in source, but its live rollout is not yet verified. If the portrait TV does not switch, use <a href="./tv32-portrait-map.html?rotate=ccw" target="_blank" rel="noopener noreferrer">the temporary map-ready Onn receiver</a>. Only checked destinations receive commands; sports boards and the 28-page rotation remain available.</p>';
     if(!liveModalBase('GTA VI · Leonida Map','The exact approved map image, stationary with labels and side legend. Select either or both 32-inch screens.',content,'Send Leonida Map'))return false;
     document.getElementById('liveModalSend')?.addEventListener('click',()=>{
       const selected=[...document.querySelectorAll('#modalBody [data-leonida-target]:checked')].map(n=>n.dataset.leonidaTarget);
