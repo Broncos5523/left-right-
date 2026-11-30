@@ -889,7 +889,7 @@ if(item?.type==='board'){
   if(window.ManCaveBridge?.openLibraryBoard?.(item.id))return;
   toast('Live controller loading. Try again in a moment.');return;
 }
-if(!item && chosen.size && [...chosen].every(id=>['left-wing','right-wing','portrait-32'].includes(id))){
+if(!item && chosen.size && [...chosen].every(id=>['left-wing','right-wing','portrait-32','landscape-32'].includes(id))){
   if(window.ManCaveBridge?.openScreenAssignment?.([...chosen]))return;
   toast('Live controller loading. Try again in a moment.');return;
 }
