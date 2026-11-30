@@ -115,8 +115,9 @@ async function send(patch,msg){
   // Target TV3 directly when sending a single 32-inch board assignment.
   // This is the same authorized screens/third path/protocol as the original
   // working Game Wall TV3 controller. Never touch wing assignments here.
-  if(Object.keys(patch).length===1&&Object.prototype.hasOwnProperty.call(patch,'third'))
-   await set(ref(db,'screens/third'),patch.third);
+  const targets=Object.keys(patch);
+  if(targets.length===1&&['third','analytics'].includes(targets[0]))
+   await set(ref(db,'screens/'+targets[0]),patch[targets[0]]);
   else await update(ref(db,'screens'),patch);
   state.message=msg+' Database write succeeded; no TV receipt verified.';
   state.leftMode='keep';state.rightMode='keep';state.thirdMode='keep';return true;
@@ -286,7 +287,7 @@ async function submitBridgeModal(patch){
  if(button)button.disabled=true;
  status.textContent='Sending to Firebase…';
  const success=await send(patch,'Screen/Board Library assignment sent.');
- status.textContent=success?'Saved to Firebase. TV playback has not been independently verified.':'Send failed. Check the Live TV Link status.';
+ status.textContent=success?'Saved to Firebase. TV playback has not been independently verified.':(state.message||'Send failed. Check the Live TV Link status.');
  if(button)button.disabled=false;
  if(success){
   document.getElementById('closeModal').click();
