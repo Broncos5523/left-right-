@@ -712,7 +712,8 @@ const screens=[
 {id:'side',name:'Side',size:'40″ TV',kind:'tv',source:'Side',content:'Cable · Side',hold:'Manual hold'},
 {id:'left-wing',name:'Left Wing',size:'Portrait board',kind:'board',source:null,content:'Upcoming Games',hold:'Manual hold'},
 {id:'right-wing',name:'Right Wing',size:'Portrait board',kind:'board',source:null,content:'Man Cave Sports Book Live Lookin',hold:'Manual hold'},
-{id:'portrait-32',name:'32″ Portrait',size:'Board-only',kind:'board',source:null,content:'League Deep Dive',hold:'Manual hold'}
+{id:'portrait-32',name:'32″ Portrait',size:'Board-only',kind:'board',source:null,content:'League Deep Dive',hold:'Manual hold'},
+{id:'landscape-32',name:'32″ Landscape',size:'Analytics Center',kind:'board',source:null,content:'GTA VI · Leonida Map or sports analytics',hold:'Manual hold'}
 ];
 // Cable source mapping is browser-local only; it is never published or sent to Firebase.
 const cableMapStoreKey='mancave-v11-named-xfinity-boxes';
@@ -729,7 +730,7 @@ const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const byid=id=>screens.find(s=>s.id===id);
 window.ManCaveClearSelection=()=>{chosen.clear();if(active==='screens')renderScreens();};
 window.addEventListener('man-cave-board-update',event=>{
- const keys={left:'left-wing',right:'right-wing',third:'portrait-32'};
+ const keys={left:'left-wing',right:'right-wing',third:'portrait-32',analytics:'landscape-32'};
  const screen=byid(keys[event.detail?.side]);if(!screen)return;
  screen.content=event.detail.label||'No assignment';
  const labelElement=document.querySelector('[data-screen="'+screen.id+'"] .screenDisplay strong');
@@ -749,7 +750,7 @@ document.querySelectorAll('[data-nav]').forEach(n=>n.addEventListener('click',()
 function header(title,subtitle,chip=''){return `<div class="sectionTitle"><div><h2>${title}</h2><p>${subtitle}</p></div>${chip?`<span class="chip">${chip}</span>`:''}</div>`}
 function screenCard(s){const isBoard=s.kind==='board',picked=chosen.has(s.id),shared=s.kind==='tv'&&s.source&&screens.filter(t=>t.source===s.source&&t.kind==='tv').length>1;
 return `<button class="screenCard ${s.id==='main'?'mainscreen':s.id==='side'?'sideWide':''} ${isBoard?'boardcard':''} ${picked?'selected':''}" data-screen="${s.id}" aria-pressed="${picked}"><span class="check">${picked?'✓':''}</span><div class="screenTop"><strong>${s.name}</strong><span>${s.size}</span></div><div class="screenType ${isBoard?'board':''}">${isBoard?'● BOARD DISPLAY':'▣ CABLE TV'}</div><div class="screenDisplay"><strong>${escapeHtml(s.content)}</strong><span>${isBoard?'Board content':s.source?'Source '+s.source:'Cable source not mapped'}</span></div><div class="screenFoot"><span>${s.hold}</span><span>${shared?'⚠ SHARED':'SETTINGS ›'}</span></div></button>`}
-function renderScreens(){const first=screens.filter(s=>s.kind==='tv'),other=screens.filter(s=>s.kind==='board');$('content').innerHTML=header('TV Displays','Your cable-fed screens and their source assignments','4 TV ONLY')+`<div class="screenGrid">${first.map(screenCard).join('')}</div>`+header('Board Displays','These screens stay dedicated to your custom sports boards','3 BOARDS')+`<div class="screenGrid">${other.map(screenCard).join('')}</div><div class="infoBar"><div><strong>${chosen.size} screen${chosen.size===1?'':'s'} selected</strong><br><span>Tap multiple screen cards to group them</span></div><button class="btn primary" id="bulkAction" ${!chosen.size?'disabled':''}>Assign content</button></div><div class="note">Some screen-card assignments and presets remain previews; Games now uses real ESPN matchups. The Live TV Link below can send real commands to the existing Left/Right wing players.</div><div id="liveBridge"></div>`;
+function renderScreens(){const first=screens.filter(s=>s.kind==='tv'),other=screens.filter(s=>s.kind==='board');$('content').innerHTML=header('TV Displays','Your cable-fed screens and their source assignments','4 TV ONLY')+`<div class="screenGrid">${first.map(screenCard).join('')}</div>`+header('Board Displays','Your custom board screens and the independent landscape Analytics Center','4 BOARDS')+`<div class="screenGrid">${other.map(screenCard).join('')}</div><div class="infoBar"><div><strong>${chosen.size} screen${chosen.size===1?'':'s'} selected</strong><br><span>Tap multiple screen cards to group them</span></div><button class="btn primary" id="bulkAction" ${!chosen.size?'disabled':''}>Assign content</button></div><div class="note">Some screen-card assignments and presets remain previews; Games now uses real ESPN matchups. The Live TV Link below can send real commands to the existing Left/Right wing players.</div><div id="liveBridge"></div>`;
 document.querySelectorAll('[data-screen]').forEach(n=>n.addEventListener('click',()=>{const id=n.dataset.screen;if(chosen.has(id))chosen.delete(id);else chosen.add(id);renderScreens()}));$('bulkAction').addEventListener('click',()=>openAssignment(null));window.ManCaveBridge?.render?.();}
 // V24: keep exact approved team-card dimensions but support every ESPN-approved logo host
 // plus alternate sources before falling back to the team's official abbreviation.
