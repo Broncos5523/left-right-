@@ -289,6 +289,10 @@ async function submitBridgeModal(patch){
  const success=await send(patch,'Screen/Board Library assignment sent.');
  status.textContent=success?'Saved to Firebase. TV playback has not been independently verified.':(state.message||'Send failed. Check the Live TV Link status.');
  if(button)button.disabled=false;
+ if(success && Object.values(patch).some(v=>v.type==='gta-map')){
+  status.textContent='Firebase accepted Leonida Map for '+Object.keys(patch).map(k=>k==='analytics'?'32″ Landscape':k==='third'?'32″ Portrait':k).join(' and ')+'. If the TV does not switch, check its receiver connection. This confirms the database write, not playback.';
+  return;
+ }
  if(success){
   document.getElementById('closeModal').click();
   if(typeof window.ManCaveClearSelection==='function')window.ManCaveClearSelection();
