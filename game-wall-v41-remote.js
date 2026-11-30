@@ -1,6 +1,6 @@
 
 import {db,auth,ref,set,update,onValue,signInWithEmailAndPassword,onAuthStateChanged,signOut} from './firebase.js';
-const state={user:null,busy:false,message:'Checking Firebase session...',left:null,right:null,third:null,thirdMode:'keep',
+const state={user:null,busy:false,message:'Checking Firebase session...',left:null,right:null,third:null,analytics:null,thirdMode:'keep',
  leftMode:'keep',rightMode:'keep',games:[],gameId:'',swap:false,gamesStatus:'Use Refresh to load actual ESPN games.'};
 const el=()=>document.getElementById('liveBridge');
 const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -87,13 +87,13 @@ function scheduleRender(){
 }
 let unsubs=[];
 function listen(){
- unsubs.forEach(fn=>fn());unsubs=[];state.left=null;state.right=null;state.third=null;
+ unsubs.forEach(fn=>fn());unsubs=[];state.left=null;state.right=null;state.third=null;state.analytics=null;
  if(!state.user)return;
- [['left','left'],['right','right'],['third','third']].forEach(([side,path])=>{
+ [['left','left'],['right','right'],['third','third'],['analytics','analytics']].forEach(([side,path])=>{
   unsubs.push(onValue(ref(db,'screens/'+path),snap=>{
     state[side]=snap.val();
     window.dispatchEvent(new CustomEvent('man-cave-board-update',{
-      detail:{side,label:side==='third'?thirdLabel(state[side]):label(state[side]),
+      detail:{side,label:side==='third'?thirdLabel(state[side]):side==='analytics'?(state.analytics?.type==='gta-map'?'GTA VI · Leonida Map':state.analytics?.type==='analytics'?'Sports analytics · '+String(state.analytics.league||''):'No assignment'):label(state[side]),
      assignment:state[side]}
     }));
     if(!state.busy)state.message='Signed in · Saved Firebase assignments loaded (not TV receipts).';
@@ -323,6 +323,7 @@ function boardContentTiles(current='live'){
    '<span class="liveDestinationHint">'+description+'</span></label>').join('')+'</div>';
 }
 function openScreenAssignment(screenIds){
+ if((screenIds||[]).includes('landscape-32'))return window.ManCaveBridge?.openLibraryBoard?.('gta-leonida-map')||false;
  const targetMap={'left-wing':'left','right-wing':'right','portrait-32':'third'};
  const chosen=[...new Set(screenIds||[])].filter(id=>targetMap[id]);
  if(!chosen.length)return false;
@@ -485,7 +486,7 @@ function openLibraryBoard(boardId,pageId){
           '<span class="liveDestinationTitle">32″ Portrait</span>'+
           '<span class="liveDestinationHint">Onn TV · full image fitted</span></label>'+
       '</div>'+
-      '<p class="liveDestinationHelp">The landscape Analytics TV already uses <b>analytics-tv.html</b>. To enable remote map switching on the portrait Onn once, open <a href="./tv32-portrait-map.html?rotate=ccw" target="_blank" rel="noopener noreferrer">the map-ready Onn receiver</a> on that TV instead of its old TV3 URL. Existing Cloudflare board rotation remains underneath. Only checked destinations receive commands.</p>';
+      '<p class="liveDestinationHelp">The landscape Analytics Center uses its existing receiver. The original Cloudflare portrait Onn receiver now recognizes this map command too, without changing the TV address. Only checked destinations receive commands; other boards and the 28-page rotation remain available.</p>';
     if(!liveModalBase('GTA VI · Leonida Map','The exact approved map image, stationary with labels and side legend. Select either or both 32-inch screens.',content,'Send Leonida Map'))return false;
     document.getElementById('liveModalSend')?.addEventListener('click',()=>{
       const selected=[...document.querySelectorAll('#modalBody [data-leonida-target]:checked')].map(n=>n.dataset.leonidaTarget);
