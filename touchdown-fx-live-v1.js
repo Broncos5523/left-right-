@@ -5,7 +5,7 @@ const qs=new URLSearchParams(location.search);if(!window.ManCaveTouchdownFX)retu
 const fx=window.ManCaveTouchdownFX,frame=document.getElementById('board');if(!frame)return;
 const clamp=x=>Math.min(120,Math.max(0,Number(x)||0));let enabled=false,delay=0;const interval=5000;
 let game='',generation=0,detector=null,pollTimer=0,pending=new Set(),stop=null,configKey='';
-function reset(){generation++;clearTimeout(pollTimer);for(const t of pending)clearTimeout(t);pending.clear();if(stop)stop();stop=null;detector=null;game=''}
+function reset(){window.ManCaveSync?.clear('touchdown');generation++;clearTimeout(pollTimer);for(const t of pending)clearTimeout(t);pending.clear();if(stop)stop();stop=null;detector=null;game=''}
 function identify(){try{
  const src=frame.getAttribute('src');if(!src)return '';const u=new URL(src,location.href);if(u.origin!==location.origin)return '';
  if(u.pathname.endsWith('/team-board.html')&&u.searchParams.get('sport')==='nfl')return /^\d{5,15}$/.test(u.searchParams.get('eventId')||'')?u.searchParams.get('eventId'):'';
@@ -17,6 +17,7 @@ async function tick(key){if(key!==generation||!game)return;const event=game,slot
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),4000);let d;try{const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event='+encodeURIComponent(event),{cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('ESPN '+r.status);d=await r.json()}finally{clearTimeout(timer)}
   if(key!==generation)return;
   for(const e of detector.ingest(d)){
+ if(window.ManCaveSync?.managed){window.ManCaveSync.submit('touchdown',()=>show(e,key));continue;}
    // Common UTC poll slots align receivers that observe the touchdown in the same slot.
    const at=slot+interval+delay;
    const t=setTimeout(()=>{pending.delete(t);show(e,key)},Math.max(0,at-Date.now()));pending.add(t)

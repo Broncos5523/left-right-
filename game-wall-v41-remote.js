@@ -12,15 +12,15 @@ const nflAssignment=v=>!!v&&((v.type==='team'&&String(v.game||'').startsWith('nf
 function tdRender(){
  const node=document.getElementById('touchdownFXSettings');if(!node)return;
  const blocked=!state.user||state.user.isAnonymous||tdBusy;
- node.innerHTML='<div class="settingsHeading"><strong>Touchdown celebrations</strong><span>NFL · automatic</span></div><label style="display:flex;align-items:center;gap:10px;color:#f2f6fb;font-weight:bold;padding:10px 0"><input type="checkbox" id="tdfxEnable" '+(td.enabled?'checked':'')+'> Enable both wings + 32″ Analytics</label><label style="display:block;color:#c7d5e5;font-size:12px">Extra broadcast delay<select id="tdfxDelay" style="display:block;width:100%;margin:7px 0 10px;padding:9px;background:#192f47;color:white;border:1px solid #3b617c;border-radius:8px">'+tdDelays.map(n=>'<option value="'+n+'"'+(n===td.delay?' selected':'')+'>'+n+' seconds</option>').join('')+'</select></label><button class="btn primary" type="button" id="tdfxSave" '+(blocked?'disabled':'')+'>Save celebration settings</button><p style="color:#a7c4d7;font-size:11px;line-height:1.4" role="status">'+safe(tdMessage||(!state.user||state.user.isAnonymous?'Sign in to save settings.':'Applies to assigned NFL boards. Eight seconds, then normal stats resume.'))+'</p>';
+ node.innerHTML='<div class="settingsHeading"><strong>Touchdown celebrations</strong><span>NFL · automatic</span></div><label style="display:flex;align-items:center;gap:10px;color:#f2f6fb;font-weight:bold;padding:10px 0"><input type="checkbox" id="tdfxEnable" '+(td.enabled?'checked':'')+'> Enable both wings + 32″ Analytics</label><button class="btn primary" type="button" id="tdfxSave" '+(blocked?'disabled':'')+'>Save celebration settings</button><p style="color:#a7c4d7;font-size:11px;line-height:1.4" role="status">'+safe(tdMessage||(!state.user||state.user.isAnonymous?'Sign in to save settings.':'Applies to assigned NFL boards. Eight seconds, then normal stats resume.'))+'</p>';
  node.querySelector('#tdfxEnable').onchange=e=>{td.enabled=e.target.checked;tdMessage='Unsaved changes';node.querySelector('[role=status]').textContent=tdMessage;};
- node.querySelector('#tdfxDelay').onchange=e=>{td.delay=Number(e.target.value);tdMessage='Unsaved changes';node.querySelector('[role=status]').textContent=tdMessage;};
+
  node.querySelector('#tdfxSave').onclick=tdSave;
 }
 async function tdSave(){
  if(!state.user||state.user.isAnonymous||tdBusy)return;
  tdBusy=true;tdMessage='Saving…';tdRender();
- const next=tdNorm(td),patch={};
+ const next=tdNorm({...td,delay:0}),patch={};
  // Existing authorized assignment paths only; never replace the current matchup.
  for(const side of ['left','right','analytics'])if(nflAssignment(state[side]))patch[side+'/touchdownFX']=next;
  try{if(Object.keys(patch).length)await update(ref(db,'screens'),patch);
@@ -28,8 +28,29 @@ async function tdSave(){
  tdSaved=tdNorm(next);td=tdNorm(next);tdMessage=Object.keys(patch).length?'Saved to '+Object.keys(patch).length+' current NFL receivers. Future NFL assignments inherit this setting.':'Saved on this controller. Send an NFL game to apply it to the TVs.';
  }catch(e){tdMessage='Settings not saved: '+(e.code||e.message)}finally{tdBusy=false;tdRender()}
 }
-function tdFor(v){return nflAssignment(v)?{...v,touchdownFX:tdNorm(tdSaved)}:v}
+function tdFor(v){return syncFor(nflAssignment(v)?{...v,touchdownFX:tdNorm(tdSaved)}:v)}
 window.ManCaveTouchdownSettings={render:tdRender};
+
+
+const liveSyncKey='mancave-master-live-sync-v1';
+const syncClamp=n=>Math.max(0,Math.min(120,Math.round(Number(n)||0)));
+let syncSeconds=0,syncSaved=0,syncHas=false,syncBusy=false,syncStatus='';
+try{const raw=localStorage.getItem(liveSyncKey);if(raw!==null){syncSeconds=syncSaved=syncClamp(raw);syncHas=true}}catch(e){}
+const syncTargets=v=>v?.type==='team'||v?.type==='analytics';
+function syncRender(){
+ const node=document.getElementById('masterLiveSync');if(!node)return;
+ const disabled=(!state.user||state.user.isAnonymous||syncBusy)?' disabled':'';
+ node.innerHTML='<div class="settingsHeading"><strong>LIVE SYNC</strong><span>Wing TVs + Analytics</span></div><div style="text-align:center;font-size:34px;font-weight:900;color:#ff9854;margin:4px 0">'+syncSeconds+'s</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">'+[-1,1,-5,5].map(n=>'<button type="button" class="btn subtle" data-sync-step="'+n+'"'+disabled+'>'+ (n>0?'+':'−')+Math.abs(n)+' second'+(Math.abs(n)===1?'':'s')+'</button>').join('')+'</div><div style="display:flex;justify-content:space-between;font-size:11px;color:#b4c9dc;padding:7px 0"><span>Boards behind? Subtract.</span><span>Boards ahead? Add.</span></div><button type="button" class="btn primary" style="width:100%" data-sync-step="reset"'+disabled+'>Reset / Catch up</button><p style="font-size:11px;color:#b4c9dc;margin:7px 0 0" role="status">'+safe(syncStatus||(!state.user?'Connect Firebase to adjust timing.':'One delay for active game boards and celebrations.'))+'</p>';
+ node.querySelectorAll('[data-sync-step]').forEach(b=>b.onclick=()=>syncSave(b.dataset.syncStep==='reset'?0:syncSeconds+Number(b.dataset.syncStep)));
+}
+async function syncSave(value){
+ if(syncBusy||!state.user||state.user.isAnonymous)return;
+ const next=syncClamp(value),patch={};syncBusy=true;syncSeconds=next;syncStatus='Applying…';syncRender();
+ for(const side of ['left','right','analytics'])if(syncTargets(state[side]))patch[side+'/liveSync']=next;
+ try{if(Object.keys(patch).length)await update(ref(db,'screens'),patch);syncHas=true;syncSaved=next;try{localStorage.setItem(liveSyncKey,String(next))}catch(e){}syncStatus=Object.keys(patch).length?'Saved · '+Object.keys(patch).length+' assignments updated':'Saved · applies when you send a game';}
+ catch(e){syncSeconds=syncSaved;syncStatus='Not saved: '+(e.code||e.message)}finally{syncBusy=false;syncRender()}
+}
+function syncFor(v){return syncTargets(v)&&syncHas?{...v,liveSync:syncSaved}:v}
 
 const el=()=>document.getElementById('liveBridge');
 const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -48,7 +69,7 @@ function label(v){if(!v)return 'No Firebase assignment yet';return (v.type==='te
 function options(mode){return [['keep','Keep current'],['upcoming','Upcoming Games'],['live','Live Lookin · Live Games / Results'],['wrestling','Inside the Squared Circle'],['rotation','League Deep Dive · All 28 Sports Pages'],['gta-gallery','GTA VI Gallery · 19 pictures']].map(x=>
  '<option value="'+x[0]+'"'+(mode===x[0]?' selected':'')+'>'+x[1]+'</option>').join('');}
 function render(){
- tdRender();const node=el();if(!node)return;
+ tdRender();syncRender();const node=el();if(!node)return;
  const signed=!!state.user,blocked=state.busy||!signed,game=state.games.find(g=>g.key===state.gameId);
  const opts=state.games.map(g=>'<option value="'+safe(g.key)+'"'+(g.key===state.gameId?' selected':'')+'>'+safe(g.status+' · '+g.sport.toUpperCase()+' · '+g.away+' vs '+g.home)+'</option>').join('');
  node.innerHTML='<section class="liveBridge"><div class="liveHead"><div><span class="liveEyebrow">REAL FIREBASE COMMANDS · 4 TARGETS</span><h3>Live TV Link</h3><p>Left and Right wing player TVs, the portrait Onn board and the independent landscape Analytics Center. Cable TVs remain separate.</p></div><span class="liveTag">'+(signed?'SIGNED IN':'CONNECT')+'</span></div>'

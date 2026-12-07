@@ -75,7 +75,7 @@ html[data-tv-board="true"] .stats {padding-left:clamp(7px,1.1vw,13px);gap:3px}
 html[data-tv-board="true"] .stats small {font-size:clamp(12px,1.65vh,19px);line-height:1.15}
 html[data-tv-board="true"] .stats b {font-size:clamp(23px,3.9vh,46px);line-height:1.12}
 html[data-tv-board="true"] .mlb-role {font-size:clamp(11px,1.35vh,16px)}
-</style></head><body><main id="app"></main><script>
+</style><script src="./live-sync-v1.js?v=1"></script></head><body><main id="app"></main><script>
 const p=new URLSearchParams(location.search),sport=p.get('sport')||'nba',team=p.get('team')||'Team awaiting assignment';
 /* Isolated full-height styling for mounted LEFT/RIGHT Fire TVs; no change to browser/phone previews. */
 document.documentElement.dataset.tvBoard=p.get('tv')==='1'?'true':'false';
@@ -233,11 +233,12 @@ if(['nba','wnba','cbb'].includes(sport)){
   try{
    const data=await get();
    const commit=()=>{if(seq<=lastAppliedSeq)return;lastAppliedSeq=seq;apply(data);};
-   if(broadcastDelayMs)setTimeout(commit,broadcastDelayMs);
+   if(window.ManCaveSync?.managed)window.ManCaveSync.submit('basketball',commit);
+   else if(broadcastDelayMs)setTimeout(commit,broadcastDelayMs);
    else commit();
   }catch(e){meta.textContent='BASKETBALL FEED UNAVAILABLE · RETRYING';app.querySelector('.note').textContent='Unable to refresh current-game box score: '+e.message}
  }
- update();setInterval(update,10000);
+ update();setInterval(update,5000);
 }
 </script>
 <script src="./football-personnel.js?v=cfb-edge-stats-v1"></script><script src="./football-personnel-nfl-engine.js?v=nfl-edge-stats-v1"></script><script src="./football-board.js?v=cfb-possession-v5"></script><script src="./mlb-board.js?v=phase-headings-v1"></script><script src="./nfl-status-indicators.js?v=nfl-status-v1"></script><script src="./nba-scoring-flash-preview-v4.js?headshot=39pct-full-v4&score-sync=single-snapshot-20261118"></script><script src="./cbb-scoring-flash-preview-v1.js?gold-master-nba-v4&cbb-score-locked-20261118"></script></body></html>

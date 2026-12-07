@@ -485,7 +485,7 @@ async function openAssign(id){
   loadNflCoverage(eastern(game.start).date):Promise.resolve()]);
  const route=routeFor(game),selectedTVs=new Set(),selectedWings=new Set();
  let swapWings=false,analyticsFollow=false;try{analyticsFollow=localStorage.getItem('mancave-analytics-follow')==='1'}catch(e){}let analyticsSelected=analyticsFollow;
- const canDelay=['NBA','NCAAB','NHL'].includes(game.league);
+ const canDelay=false; // Master Live Sync replaces separate per-game delay.
  const allowedDelays=[0,15,30,45,60,90,120];
  let savedDelay=30;
  try{const stored=localStorage.getItem('mancave-wing-broadcast-delay');if(stored!==null&&allowedDelays.includes(Number(stored)))savedDelay=Number(stored);}catch(e){}
