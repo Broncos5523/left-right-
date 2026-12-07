@@ -575,7 +575,7 @@
     const promise=get(base+'scoreboard?dates='+day+'&limit=25&_='+slot,8000)
       .then(board=>{
         const chosen=arr(board.events).find(x=>String(x.id)===String(eventId))||null;
-        if(chosen)lastScoreboardEvent=chosen;
+        if(chosen&&!window.ManCaveSync?.managed)lastScoreboardEvent=chosen;
         return chosen;
       }).catch(error=>{
         if(scoreboardCache.promise===promise)scoreboardCache.promise=null;
@@ -589,6 +589,7 @@
     scoreBusy=true;
     try{
       const board=await getScoreboard();
+      const apply=()=>{if(board)lastScoreboardEvent=board;
       const comp=arr(board?.competitions)[0]||{};
       const competitors=arr(comp.competitors);
       if(!scoreState.teamId){
@@ -617,6 +618,7 @@
             refreshedAt:new Date().toISOString(),lastError:null};
         }
       }
+      };if(window.ManCaveSync?.managed)window.ManCaveSync.submit('nfl-score',apply);else apply();
     }catch(e){
       // Keep the last confirmed score/personnel while a request retries.
     }finally{scoreBusy=false}
@@ -841,6 +843,7 @@
     if(busy)return;busy=true;
     try{
       const data=await get(base+'summary?event='+encodeURIComponent(eventId));
+      const apply=()=>{
       const competition=data.header?.competitions?.[0]||{};
       const competitors=arr(competition.competitors);
       const match=competitors.find(x=>norm(x.team?.displayName)===norm(team)||norm(x.team?.name)===norm(team));
@@ -901,13 +904,14 @@
         (missing?missing+' positions awaiting eligible depth-chart players. ':'')+
         (usedPbpFallback?'Some rushing/receiving figures are provisional from ESPN play descriptions. ':'')+
         'No duplicates, no timed rotation, no on-field personnel claim.';
+      };if(window.ManCaveSync?.managed)window.ManCaveSync.submit('nfl-box',apply);else apply();
     }catch(e){
       window.__LR_NFL_SYNC__={...(window.__LR_NFL_SYNC__||{}),lastError:String(e.message||e),
         attemptedAt:new Date().toISOString()};
       note.textContent='Game impact refresh unavailable: '+e.message+'. Previously displayed player names and current-game stats are retained.';
     }finally{busy=false}
   }
-  update();setInterval(update,8000);
+  update();setInterval(update,5000);
   // Scores can arrive on ESPN's scoreboard ahead of its game-summary feed.
   // Five-second refresh never infers points from plays or guesses a touchdown.
   setInterval(pollScoreboard,5000);

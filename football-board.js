@@ -198,7 +198,7 @@
     try{
       fetching=true;
       sync.lastAttempt=new Date().toISOString();
-      const cacheKey=Math.floor(Date.now()/20000);
+      const cacheKey=Math.floor(Date.now()/8000);
       const source='https://site.api.espn.com/apis/site/v2/sports/'+path+'/summary?event='+encodeURIComponent(eventId)+'&_='+cacheKey;
       const response=await fetch(source,{cache:'no-store'});
       if(!response.ok)throw Error('ESPN HTTP '+response.status);
@@ -206,7 +206,9 @@
       const competitors=data.header?.competitions?.[0]?.competitors||[];
       const match=competitors.find(x=>norm(x.team?.displayName)===norm(team)||norm(x.team?.name)===norm(team));
       if(!match)throw Error('Selected team is absent from event');
-      setHeader(match);
+      const isFinal=Boolean(data.header?.competitions?.[0]?.status?.type?.completed||data.header?.competitions?.[0]?.status?.type?.state==='post');
+      let roster=null,scoreboard=null;if(sport==='cfb'&&personnel&&!isFinal){const season=Number(String(data.header?.competitions?.[0]?.date||'').slice(0,4))||new Date().getFullYear();const results=await Promise.allSettled([rosterFor(match.team.id,season),scoreboardFor(data,cacheKey)]);roster=results[0].status==='fulfilled'?results[0].value:null;scoreboard=results[1].status==='fulfilled'?results[1].value:null;}
+      const apply=()=>{setHeader(match);
       setScore(match.score??'—');
       const src=logoFor(match.team);
       const logo=app.querySelector('.logo');
@@ -220,16 +222,9 @@
       // While live, college football uses possession to select the offense on
       // one TV and the defense on the other. ESPN does not expose exact
       // on-field six; official roster members may fill empty spots.
-      const isFinal=Boolean(data.header?.competitions?.[0]?.status?.type?.completed||
-        data.header?.competitions?.[0]?.status?.type?.state==='post');
       let players=selectPlayers(side);
       if(sport==='cfb'&&personnel&&!isFinal){
-        const season=Number(String(data.header?.competitions?.[0]?.date||'').slice(0,4))||new Date().getFullYear();
-        const results=await Promise.allSettled([
-          rosterFor(match.team.id,season),scoreboardFor(data,cacheKey)
-        ]);
-        const roster=results[0].status==='fulfilled'?results[0].value:null;
-        const scoreboard=results[1].status==='fulfilled'?results[1].value:null;
+        
         const current=personnel.possession(data,scoreboard,eventId,sync.possessionTeamId);
         if(current.teamId)sync.possessionTeamId=current.teamId;
         sync.possessionSource=current.source;
@@ -259,6 +254,7 @@
           :sync.mode==='offense'?'Offensive view: game contributors plus official roster fallback. Missing player game stats show dashes; no exact on-field personnel guarantee.'
           :'Final/other game contributors, based on verified ESPN box scores.')
         :'No player data available from ESPN; retained last-known details when possible.';
+      };if(window.ManCaveSync?.managed)window.ManCaveSync.submit('cfb',apply);else apply();
     }catch(e){
       /* Keep the most recent game-phase heading during ESPN outages. */
       sync.lastError=String(e.message||e);
@@ -268,7 +264,7 @@
     }
   }
   update();
-  setInterval(update,20000);
+  setInterval(update,8000);
   // Returning to a suspended Silk tab also triggers a fresh read.
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()});
   window.addEventListener('focus',update);

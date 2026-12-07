@@ -116,9 +116,9 @@ async function update(){
  try{
   const summary=await load('https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event='+encodeURIComponent(game));
   const side=sideOf(summary);if(!side)throw Error('Selected team not found');
-  const pstate=phase(summary);store.phase=pstate;
-  if(pstate==='post'){store.timeouts=null;store.results=null;draw();clearInterval(timer);return;}
-  if(pstate==='pre'){store.timeouts=3;store.results=[];store.source='pregame-rule';store.updatedAt=Date.now();draw();return;}
+  const pstate=phase(summary);const commit=fn=>{if(window.ManCaveSync?.managed)window.ManCaveSync.submit('nfl-indicators',fn);else fn()};
+  if(pstate==='post'){commit(()=>{store.phase=pstate;store.timeouts=null;store.results=null;draw();clearInterval(timer)});return;}
+  if(pstate==='pre'){commit(()=>{store.phase=pstate;store.timeouts=3;store.results=[];store.source='pregame-rule';store.updatedAt=Date.now();draw()});return;}
   let count=timeoutValue(compOf(summary),side),source=count!==null?'summary':'';
   if(count===null){
    const date=dateKey(compOf(summary).date||summary.header?.date);
@@ -133,13 +133,12 @@ async function update(){
    const sit=await load('https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/'+encodeURIComponent(game)+'/competitions/'+encodeURIComponent(cid)+'/situation');
    count=number(sit[side+'Timeouts']);if(count!==null)source='core';
   }catch(_){}
-  store.timeouts=count;store.results=challengeHistory(summary,side);store.source=source||'unavailable';
-  store.updatedAt=Date.now();draw();
+  commit(()=>{store.phase=pstate;store.timeouts=count;store.results=challengeHistory(summary,side);store.source=source||'unavailable';store.updatedAt=Date.now();draw()});
  }catch(err){
   store.error=String(err.message||err);
   if(Date.now()-store.updatedAt>120000){store.timeouts=null;store.results=null;draw();}
  }finally{busy=false}
 }
 window.__LR_NFL_INDICATORS__={colors,timeoutValue,challengeHistory,store,refresh:update};
-draw();update();timer=setInterval(update,20000);
+draw();update();timer=setInterval(update,8000);
 })();

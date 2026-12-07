@@ -149,7 +149,8 @@ async function refresh(){
   const summary=await response.json();
   const match=list(summary.header?.competitions?.[0]?.competitors).find(x=>norm(x.team?.displayName)===norm(team)||norm(x.team?.name)===norm(team)||norm(x.team?.abbreviation)===norm(team));
   if(!match)throw Error('Selected NHL team missing from ESPN event');
-  if(broadcastDelayMs)setTimeout(()=>render(summary,match),broadcastDelayMs);
+  if(window.ManCaveSync?.managed)window.ManCaveSync.submit('nhl',()=>render(summary,match));
+  else if(broadcastDelayMs)setTimeout(()=>render(summary,match),broadcastDelayMs);
   else render(summary,match);
   lastError='';
  }catch(e){
@@ -165,5 +166,5 @@ window.ManCaveNhlOnIce=Object.freeze({
  refresh
 });
 refresh();
-setInterval(refresh,10000);
+setInterval(refresh,5000);
 })();

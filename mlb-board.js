@@ -127,16 +127,17 @@ function showSituation(situation,status,comp){
  if(lastText)last.textContent='LAST PLAY · '+lastText;
  return true;
 }
-async function update(){
+let syncBusy=false;
+async function update(){if(syncBusy)return;
  if(!eventId){band.textContent='SELECT A GAME';note.textContent='Choose an actual MLB matchup in the controller to load game statistics.';return}
- try{
+ syncBusy=true;try{
   const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/summary?event='+encodeURIComponent(eventId),{cache:'no-store'});
   if(!r.ok)throw Error('ESPN '+r.status);
   const data=await r.json();
   const comp=data.header?.competitions?.[0]||{};
   const match=(comp.competitors||[]).find(x=>norm(x.team?.displayName)===norm(team)||norm(x.team?.name)===norm(team));
   if(!match)throw Error('Team is not in the selected MLB event');
-  setHeader(match);setScore(match.score??'—');
+  const situation=await scoreSituation(data);const apply=()=>{setHeader(match);setScore(match.score??'—');
   const logo=app.querySelector('.logo'),t=match.team||{};
   const src=t.logo||t.logos?.[0]?.href||(t.id?'https://a.espncdn.com/i/teamlogos/mlb/500/'+encodeURIComponent(t.id)+'.png':'');
   if(src){logo.src=src;logo.hidden=false}
@@ -146,7 +147,6 @@ async function update(){
   const selectedSide=allBox.find(x=>(t.id!=null&&x.team?.id!=null&&String(x.team.id)===String(t.id))||norm(x.team?.displayName)===norm(team));
   const own=selectGroups(selectedSide);
   const other=allBox.flatMap(s=>{const group=selectGroups(s);return [...group.batting,...group.pitching]});
-  const situation=await scoreSituation(data);
   const live=showSituation(situation,data.header?.competitions?.[0]?.status||data.header?.status,comp);
   const selected=[],used=new Set();
   const add=(item,role)=>{
@@ -171,7 +171,8 @@ async function update(){
   note.textContent=live
    ?'B/S/O, occupied bases, batter, pitcher, and last play appear only when the live feed supplies them. Batting numbers are current-game stats; pitchers show game IP/K and ERA when published. H/AB is used when plate appearances are unavailable.'
    :'Selected team box-score contributors. Final scores and game statistics remain displayed until you select another board. No live count, baserunners, or current batter/pitcher are claimed after the game ends.';
- }catch(e){/* Retain last verified game-phase heading on feed outage. */note.textContent='MLB update unavailable: '+e.message+'. Retrying automatically.'}
+  };if(window.ManCaveSync?.managed)window.ManCaveSync.submit('mlb',apply);else apply();
+ }catch(e){/* Retain last verified game-phase heading on feed outage. */note.textContent='MLB update unavailable: '+e.message+'. Retrying automatically.'}finally{syncBusy=false}
 }
-update();setInterval(update,45000);
+update();setInterval(update,8000);
 })();
