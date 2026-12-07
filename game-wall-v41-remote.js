@@ -8,11 +8,11 @@ const tdDelays=[0,5,10,15,20,30,45,60,90,120];
 const tdNorm=v=>({enabled:v?.enabled===true,delay:tdDelays.includes(Number(v?.delay))?Number(v.delay):0});
 let td=tdNorm(null);try{td=tdNorm(JSON.parse(localStorage.getItem(tdKey)||'null'))}catch(e){}
 let tdSaved=tdNorm(td),tdMessage='',tdBusy=false;
-const nflAssignment=v=>!!v&&((v.type==='team'&&String(v.game||'').startsWith('nfl-'))||(v.type==='analytics'&&v.league==='NFL'));
+const nflAssignment=v=>!!v&&((v.type==='team'&&/^(nfl|cfb)-/.test(String(v.game||'')))||(v.type==='analytics'&&['NFL','NCAAF'].includes(v.league)));
 function tdRender(){
  const node=document.getElementById('touchdownFXSettings');if(!node)return;
  const blocked=!state.user||state.user.isAnonymous||tdBusy;
- node.innerHTML='<div class="settingsHeading"><strong>Touchdown celebrations</strong><span>NFL · automatic</span></div><label style="display:flex;align-items:center;gap:10px;color:#f2f6fb;font-weight:bold;padding:10px 0"><input type="checkbox" id="tdfxEnable" '+(td.enabled?'checked':'')+'> Enable both wings + 32″ Analytics</label><button class="btn primary" type="button" id="tdfxSave" '+(blocked?'disabled':'')+'>Save celebration settings</button><p style="color:#a7c4d7;font-size:11px;line-height:1.4" role="status">'+safe(tdMessage||(!state.user||state.user.isAnonymous?'Sign in to save settings.':'Applies to assigned NFL boards. Eight seconds, then normal stats resume.'))+'</p>';
+ node.innerHTML='<div class="settingsHeading"><strong>Touchdown celebrations</strong><span>NFL + College Football · automatic</span></div><label style="display:flex;align-items:center;gap:10px;color:#f2f6fb;font-weight:bold;padding:10px 0"><input type="checkbox" id="tdfxEnable" '+(td.enabled?'checked':'')+'> Enable both wings + 32″ Analytics</label><button class="btn primary" type="button" id="tdfxSave" '+(blocked?'disabled':'')+'>Save celebration settings</button><p style="color:#a7c4d7;font-size:11px;line-height:1.4" role="status">'+safe(tdMessage||(!state.user||state.user.isAnonymous?'Sign in to save settings.':'Applies to assigned NFL and college football boards. Eight seconds, then normal stats resume.'))+'</p>';
  node.querySelector('#tdfxEnable').onchange=e=>{td.enabled=e.target.checked;tdMessage='Unsaved changes';node.querySelector('[role=status]').textContent=tdMessage;};
 
  node.querySelector('#tdfxSave').onclick=tdSave;
@@ -25,7 +25,7 @@ async function tdSave(){
  for(const side of ['left','right','analytics'])if(nflAssignment(state[side]))patch[side+'/touchdownFX']=next;
  try{if(Object.keys(patch).length)await update(ref(db,'screens'),patch);
  try{localStorage.setItem(tdKey,JSON.stringify(next))}catch(e){}
- tdSaved=tdNorm(next);td=tdNorm(next);tdMessage=Object.keys(patch).length?'Saved to '+Object.keys(patch).length+' current NFL receivers. Future NFL assignments inherit this setting.':'Saved on this controller. Send an NFL game to apply it to the TVs.';
+ tdSaved=tdNorm(next);td=tdNorm(next);tdMessage=Object.keys(patch).length?'Saved to '+Object.keys(patch).length+' current football receivers. Future football assignments inherit this setting.':'Saved on this controller. Send a football game to apply it to the TVs.';
  }catch(e){tdMessage='Settings not saved: '+(e.code||e.message)}finally{tdBusy=false;tdRender()}
 }
 function tdFor(v){return syncFor(nflAssignment(v)?{...v,touchdownFX:tdNorm(tdSaved)}:v)}

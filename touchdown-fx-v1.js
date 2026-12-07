@@ -6,18 +6,31 @@ const arr=x=>Array.isArray(x)?x:[], id=x=>String(x??''), abbrev=x=>({JAC:'JAX',W
 const safe=u=>typeof u==='string'&&/^https:\/\/a\.espncdn\.com\/i\/[a-zA-Z0-9/_.-]+(?:\?[^\s]*)?$/.test(u)?u:'';
 const logoFor=(a)=>'https://a.espncdn.com/i/teamlogos/nfl/500/'+a.toLowerCase()+'.png';
 const esc=x=>String(x??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+// Key school chants by canonical school name instead of ambiguous abbreviations or mascot names.
+const schoolChants=Object.freeze({'arizona':'BEAR DOWN','arizona state':'FORKS UP','alabama':'ROLL TIDE','auburn':'WAR EAGLE','georgia':'GO DAWGS','florida':'GO GATORS','lsu':'GEAUX TIGERS','tennessee':'GO VOLS','ohio state':'GO BUCKS','michigan':'GO BLUE','michigan state':'GO GREEN','penn state':'WE ARE PENN STATE','nebraska':'GO BIG RED','wisconsin':'ON WISCONSIN','purdue':'BOILER UP','texas':"HOOK 'EM HORNS",'oklahoma':'BOOMER SOONER','texas tech':"WRECK 'EM",'oklahoma state':'GO POKES','kansas':'ROCK CHALK','kansas state':'EMAW','kentucky':'GO BIG BLUE','texas a&m':"GIG 'EM",'north carolina':'GO HEELS','florida state':'GO NOLES','clemson':'GO TIGERS','usc':'FIGHT ON','oregon':'SCO DUCKS','washington':'GO DAWGS','washington state':'GO COUGS','colorado':'GO BUFFS','utah':'GO UTES','byu':'GO COUGS','boise state':'GO BRONCOS','nc state':'GO PACK','virginia tech':"LET'S GO HOKIES",'west virginia':"LET'S GO MOUNTAINEERS",'louisville':'GO CARDS','minnesota':'SKI-U-MAH','indiana':'GO HOOSIERS','south carolina':'GO GAMECOCKS','ole miss':'HOTTY TODDY','mississippi state':'HAIL STATE','missouri':'M-I-Z','vanderbilt':'ANCHOR DOWN','arkansas':'WOO PIG SOOIE','pittsburgh':'HAIL TO PITT','notre dame':'GO IRISH','miami':'GO CANES','iowa':'GO HAWKS','iowa state':'GO CYCLONES','baylor':'SIC EM BEARS','tcu':'GO FROGS','houston':'GO COOGS','smu':'PONY UP','ucf':'CHARGE ON','cincinnati':'GO BEARCATS','ucla':'GO BRUINS','oregon state':'GO BEAVS','army':'GO ARMY','navy':'GO NAVY','air force':'GO FALCONS','fresno state':'GO DOGS','san diego state':'GO AZTECS','app state':'GO APPS','james madison':'GO DUKES','marshall':'GO HERD','tulane':'ROLL WAVE','memphis':'GO TIGERS','ut san antonio':'BIRDS UP','utsa':'BIRDS UP','north dakota state':'GO BISON','montana':'GO GRIZ','montana state':'GO CATS','south dakota state':'GO JACKS'});
+const hex=(v,f)=>/^[0-9a-f]{6}$/i.test(String(v||'').replace(/^#/,''))?String(v).replace(/^#/,'').toUpperCase():f;
+function collegeIdentity(t){
+ const school=String(t?.location||t?.shortDisplayName||'').trim().toLowerCase();
+ const name=String(t?.displayName||t?.location||t?.name||'COLLEGE FOOTBALL');
+ const mascot=String(t?.name||t?.shortDisplayName||t?.location||name);
+ return {slogan:schoolChants[school]||'GO '+mascot.toUpperCase(),primary:hex(t?.color,'AAB5C8'),secondary:hex(t?.alternateColor,'141E30'),name,logo:safe(t?.logo)||safe(t?.logos?.[0]?.href)||(/^\d+$/.test(id(t?.id))?'https://a.espncdn.com/i/teamlogos/ncaa/500/'+t.id+'.png':'')};
+}
+
 function touchdown(p){
  const t=String(p?.type?.text||p?.scoringType?.displayName||'');
  return p?.scoringPlay!==false && (Number(p?.scoreValue)===6 || /touchdown/i.test(t)) && !/no play|no touchdown|overturned|nullified|two.point|extra point/i.test(String(p?.text||'')+' '+t);
 }
-function extract(d){
- const competitors=arr(d?.header?.competitions?.[0]?.competitors), teams=new Map(competitors.map(c=>[id(c.team?.id),c.team]));
+function extract(d,league='nfl'){
+ const college=league==='cfb';
+ const competitors=arr(d?.header?.competitions?.[0]?.competitors), teams=new Map(competitors.map(c=>[id(c.team?.id),college?{...arr(d?.boxscore?.teams).find(x=>id(x.team?.id)===id(c.team?.id))?.team,...c.team}:c.team]));
  const all=[...new Map(arr(d?.boxscore?.players).flatMap(x=>arr(x.statistics).flatMap(y=>arr(y.athletes).map(z=>z.athlete).filter(Boolean))).filter(x=>x.id).map(x=>[id(x.id),x])).values()];
  const plays=[...arr(d?.drives?.previous).flatMap(x=>arr(x.plays)),...arr(d?.drives?.current?.plays),...arr(d?.plays)];
  const byId=new Map(plays.filter(p=>p.id).map(p=>[id(p.id),p]));
- return arr(d?.scoringPlays).filter(touchdown).flatMap(p=>{
-  const full=byId.get(id(p.id))||p, t=teams.get(id(p.team?.id||full.team?.id))||p.team||full.team, a=abbrev(t?.abbreviation);
-  if(!TEAMS[a]||!p.id)return [];
+ const scores=arr(d?.scoringPlays);const source=college&& !Array.isArray(d?.scoringPlays)?plays.filter(p=>p.scoringPlay===true):scores;
+ return [...new Map(source.filter(p=>p.id).map(p=>[id(p.id),p])).values()].filter(p=>college?(touchdown(p)||((Number(p.scoreValue)===6||p.scoringType?.name==='touchdown'||p.scoringType?.abbreviation==='TD')&&!/no play|no touchdown|overturned|nullified/i.test(String(p.text||'')))):touchdown(p)).flatMap(p=>{
+  const full=byId.get(id(p.id))||p, t=teams.get(id(p.team?.id||full.team?.id))||p.team||full.team, a=college?String(t?.abbreviation||'').toUpperCase():abbrev(t?.abbreviation);
+  if((college?!t?.id:!TEAMS[a])||!p.id)return [];
   const text=String(p.text||full.text||p.shortText||'Touchdown');
   const pass=/pass|receiv/i.test(String(p.type?.text||'')+' '+text)&&!/interception|fumble recovery/i.test(String(p.type?.text||'')+' '+text);
   const parts=arr(full.participants).concat(arr(p.participants));
@@ -27,14 +40,15 @@ function extract(d){
   const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
   const first=text.split(/\b(?:pass from|pass to|run|rush|rushing|return|yard|yd|fumble recovery|interception)\b/i)[0];
   const firstName=first.replace(/\d+\s*[-–]?\s*$/,'').trim();
-  const matches=all.filter(x=>{const f=norm(firstName),n=norm(x.displayName||x.fullName),short=norm(x.shortName);return f&&(f===n||f===short)});
+  const matches=all.filter(x=>{const f=norm(firstName),n=norm(x.displayName||x.fullName),short=norm(x.shortName);const words=String(x.displayName||x.fullName||'').split(/\s+/);const initial=norm((words[0]||'').charAt(0)+words.slice(1).join(' '));return f&&(f===n||f===short||(college&&f===initial))});
   const athlete=preferred?.athlete|| (matches.length===1?matches[0]:null);
   const known=athlete?all.find(x=>id(x.id)===id(athlete.id))||athlete:null;
-  const face=safe(known?.headshot?.href)||(/^\d+$/.test(id(known?.id))?'https://a.espncdn.com/i/headshots/nfl/players/full/'+known.id+'.png':'');
-  return [{id:id(p.id),abbr:a,team:t?.displayName||t?.name||a,logo:safe(t?.logo)||logoFor(a),name:known?.displayName||known?.fullName||'TOUCHDOWN SCORER',jersey:known?.jersey||'',face,play:text}];
+  const face=safe(known?.headshot?.href)||(/^\d+$/.test(id(known?.id))?'https://a.espncdn.com/i/headshots/'+(college?'college-football':'nfl')+'/players/full/'+known.id+'.png':'');
+  const ci=college?collegeIdentity(t):null;
+  return [{id:id(p.id),abbr:a,team:ci?.name||t?.displayName||t?.name||a,logo:ci?ci.logo:safe(t?.logo)||logoFor(a),name:known?.displayName||known?.fullName||(college&&firstName&&!/\d|touchdown/i.test(firstName)?firstName:'TOUCHDOWN SCORER'),jersey:known?.jersey||'',face,play:text,...(college?{league:'cfb',schoolId:id(t.id),identity:ci}:{})}];
  });
 }
-function detector(){let baseline=false,seen=new Set();return {ingest(d){const state=d?.header?.competitions?.[0]?.status?.type?.state||'';if(!Array.isArray(d?.scoringPlays)||!state)return [];const events=extract(d);if(!baseline||state!=='in'){events.forEach(e=>seen.add(e.id));baseline=true;return []}const out=events.filter(e=>!seen.has(e.id));events.forEach(e=>seen.add(e.id));return out.slice(-1)}}}
+function detector(league='nfl'){let baseline=false,seen=new Set();return {ingest(d){const state=d?.header?.competitions?.[0]?.status?.type?.state||'';if((!Array.isArray(d?.scoringPlays)&&!(league==='cfb'&&(Array.isArray(d?.drives?.previous)||Array.isArray(d?.plays)||state==='pre')))||!state)return [];const events=extract(d,league);if(!baseline||state!=='in'){events.forEach(e=>seen.add(e.id));baseline=true;return []}const out=events.filter(e=>!seen.has(e.id));events.forEach(e=>seen.add(e.id));return out.slice(-1)}}}
 const css=String.raw`
 .tdfx{position:absolute;inset:0;overflow:hidden;background:#000;color:white;font-family:Arial,Helvetica,sans-serif;isolation:isolate;z-index:99999;pointer-events:none;container-type:inline-size}
 .tdfx canvas{position:absolute;inset:0;width:100%;height:100%}.tdfx-wing-logo{position:absolute;left:7%;top:32%;width:86%;aspect-ratio:1;display:grid;place-items:center;filter:drop-shadow(0 0 12px var(--primary));animation:tdfx-pop .8s ease-out both}.tdfx-wing-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:radial-gradient(ellipse,#08090d 15%,transparent 68%)}.tdfx-wing-logo b{font-size:30cqw;font-style:italic}
@@ -49,10 +63,10 @@ const css=String.raw`
 const installed=new WeakSet();
 function mount(host,kind,event,duration=8000){
  if(!installed.has(host.ownerDocument)){const s=host.ownerDocument.createElement('style');s.textContent=css;host.ownerDocument.head.appendChild(s);installed.add(host.ownerDocument)}
- const a=abbrev(event.abbr),t=TEAMS[a];if(!t)return ()=>{};
+ const college=event.league==='cfb',a=college?String(event.abbr||''):abbrev(event.abbr),t=college&&event.identity?[event.identity.slogan,hex(event.identity.primary,'AAB5C8'),hex(event.identity.secondary,'141E30')]:TEAMS[a];if(!t)return ()=>{};
  const el=host.ownerDocument.createElement('div');el.className='tdfx '+(kind==='analytics'?'tdfx-analytics':'');el.style.setProperty('--primary','#'+t[1]);el.style.setProperty('--secondary','#'+t[2]);
  const bright=t[1].match(/../g).map(v=>Math.round(parseInt(v,16)*.7+255*.3).toString(16).padStart(2,'0')).join('');el.style.setProperty('--accent','#'+bright);
- const logo=safe(event.logo)||logoFor(a);
+ const logo=safe(event.logo)||(college?(/^\d+$/.test(id(event.schoolId))?'https://a.espncdn.com/i/teamlogos/ncaa/500/'+event.schoolId+'.png':''):logoFor(a));
  if(kind==='analytics'){
   const names=String(event.name||'TOUCHDOWN SCORER').trim().split(/\s+/);const last=names.pop(),name=names.length?esc(names.join(' '))+'<br>'+esc(last):esc(last);
   el.innerHTML='<div class="tdfx-rays"></div><div class="tdfx-ring"></div><div class="tdfx-ring tdfx-r2"></div><div class="tdfx-ring tdfx-r3"></div><div class="tdfx-number">'+esc(event.jersey||'')+'</div><img class="tdfx-player" alt="" src="'+esc(safe(event.face)||logo)+'"><div class="tdfx-copy"><div class="tdfx-team"><img alt="" src="'+esc(logo)+'"> '+esc(event.team.toUpperCase())+'</div><div class="tdfx-title">TOUCHDOWN</div><div class="tdfx-name">'+name+'</div><div class="tdfx-play">'+esc(event.play.toUpperCase())+'</div><div class="tdfx-slogan">'+esc(t[0])+'</div></div><div class="tdfx-line"></div>';
@@ -70,5 +84,5 @@ function mount(host,kind,event,duration=8000){
  }
  timer=setTimeout(remove,duration);return remove;
 }
-global.ManCaveTouchdownFX={teams:TEAMS,extract,detector,mount};
+global.ManCaveTouchdownFX={teams:TEAMS,collegeIdentity,schoolChants,extract,detector,mount};
 })(typeof window==='undefined'?globalThis:window);
