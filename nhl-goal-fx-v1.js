@@ -4,7 +4,7 @@ const teams={ANA:['Anaheim Ducks','FC4C02','111111'],BOS:['Boston Bruins','FFB81
 
 const arr=x=>Array.isArray(x)?x:[],id=x=>String(x??'');
 const normalize=x=>String(x||'').toUpperCase().replace(/[^A-Z]/g,'');
-const abbr=x=>({LAK:'LA',NJD:'NJ',SJS:'SJ',TBL:'TB',WAS:'WSH',UTAH:'UTA'}[normalize(x)]||normalize(x));
+const abbr=x=>({LAK:'LA',NJD:'NJ',SJS:'SJ',TBL:'TB',WAS:'WSH',UT:'UTA',UTAH:'UTA'}[normalize(x)]||normalize(x));
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeImg=u=>typeof u==='string'&&/^https:\/\/(?:a\.espncdn\.com\/i\/|assets\.nhle\.com\/mugs\/)[a-zA-Z0-9/_.-]+(?:\?[^\s"'<>]*)?$/.test(u)?u:'';
 const logo=a=>'https://a.espncdn.com/i/teamlogos/nhl/500/'+a.toLowerCase()+'.png';
