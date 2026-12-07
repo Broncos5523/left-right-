@@ -2,6 +2,35 @@
 import {db,auth,ref,set,update,onValue,signInWithEmailAndPassword,onAuthStateChanged,signOut} from './firebase.js';
 const state={user:null,busy:false,message:'Checking Firebase session...',left:null,right:null,third:null,analytics:null,thirdMode:'keep',
  leftMode:'keep',rightMode:'keep',games:[],gameId:'',swap:false,gamesStatus:'Use Refresh to load actual ESPN games.'};
+
+const tdKey='mancave-touchdown-fx-settings-v1';
+const tdDelays=[0,5,10,15,20,30,45,60,90,120];
+const tdNorm=v=>({enabled:v?.enabled===true,delay:tdDelays.includes(Number(v?.delay))?Number(v.delay):0});
+let td=tdNorm(null);try{td=tdNorm(JSON.parse(localStorage.getItem(tdKey)||'null'))}catch(e){}
+let tdMessage='',tdBusy=false;
+const nflAssignment=v=>!!v&&((v.type==='team'&&String(v.game||'').startsWith('nfl-'))||(v.type==='analytics'&&v.league==='NFL'));
+function tdRender(){
+ const node=document.getElementById('touchdownFXSettings');if(!node)return;
+ const blocked=!state.user||state.user.isAnonymous||tdBusy;
+ node.innerHTML='<div class="settingsHeading"><strong>Touchdown celebrations</strong><span>NFL · automatic</span></div><label style="display:flex;align-items:center;gap:10px;color:#f2f6fb;font-weight:bold;padding:10px 0"><input type="checkbox" id="tdfxEnable" '+(td.enabled?'checked':'')+'> Enable both wings + 32″ Analytics</label><label style="display:block;color:#c7d5e5;font-size:12px">Extra broadcast delay<select id="tdfxDelay" style="display:block;width:100%;margin:7px 0 10px;padding:9px;background:#192f47;color:white;border:1px solid #3b617c;border-radius:8px">'+tdDelays.map(n=>'<option value="'+n+'"'+(n===td.delay?' selected':'')+'>'+n+' seconds</option>').join('')+'</select></label><button class="btn primary" type="button" id="tdfxSave" '+(blocked?'disabled':'')+'>Save celebration settings</button><p style="color:#a7c4d7;font-size:11px;line-height:1.4" role="status">'+safe(tdMessage||(!state.user||state.user.isAnonymous?'Sign in to save settings.':'Applies to assigned NFL boards. Eight seconds, then normal stats resume.'))+'</p>';
+ node.querySelector('#tdfxEnable').onchange=e=>{td.enabled=e.target.checked;tdMessage='Unsaved changes';};
+ node.querySelector('#tdfxDelay').onchange=e=>{td.delay=Number(e.target.value);tdMessage='Unsaved changes';};
+ node.querySelector('#tdfxSave').onclick=tdSave;
+}
+async function tdSave(){
+ if(!state.user||state.user.isAnonymous||tdBusy)return;
+ tdBusy=true;tdMessage='Saving…';tdRender();
+ const next=tdNorm(td),patch={};
+ // Existing authorized assignment paths only; never replace the current matchup.
+ for(const side of ['left','right','analytics'])if(nflAssignment(state[side]))patch[side+'/touchdownFX']=next;
+ try{if(Object.keys(patch).length)await update(ref(db,'screens'),patch);
+ try{localStorage.setItem(tdKey,JSON.stringify(next))}catch(e){}
+ td=next;tdMessage=Object.keys(patch).length?'Saved to '+Object.keys(patch).length+' current NFL receivers. Future NFL assignments inherit this setting.':'Saved on this controller. Send an NFL game to apply it to the TVs.';
+ }catch(e){tdMessage='Settings not saved: '+(e.code||e.message)}finally{tdBusy=false;tdRender()}
+}
+function tdFor(v){return nflAssignment(v)?{...v,touchdownFX:tdNorm(td)}:v}
+window.ManCaveTouchdownSettings={render:tdRender};
+
 const el=()=>document.getElementById('liveBridge');
 const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const descriptions={upcoming:'Upcoming Games',live:'Live Lookin · Live Games / Results',wrestling:'Inside the Squared Circle',rotation:'League Deep Dive · 28-page rotation',team:'Team player board','gta-gallery':'GTA VI Gallery · 19 pictures',gta6:'GTA VI · Vice City showcase', 'gta-neon':'GTA VI · Neon Crew','gta-street':'GTA VI · Vice Street Crew','gta-crew':'GTA VI · Vice City Crew','gta-firefight':'GTA VI · Firefight'};
@@ -19,7 +48,7 @@ function label(v){if(!v)return 'No Firebase assignment yet';return (v.type==='te
 function options(mode){return [['keep','Keep current'],['upcoming','Upcoming Games'],['live','Live Lookin · Live Games / Results'],['wrestling','Inside the Squared Circle'],['rotation','League Deep Dive · All 28 Sports Pages'],['gta-gallery','GTA VI Gallery · 19 pictures']].map(x=>
  '<option value="'+x[0]+'"'+(mode===x[0]?' selected':'')+'>'+x[1]+'</option>').join('');}
 function render(){
- const node=el();if(!node)return;
+ tdRender();const node=el();if(!node)return;
  const signed=!!state.user,blocked=state.busy||!signed,game=state.games.find(g=>g.key===state.gameId);
  const opts=state.games.map(g=>'<option value="'+safe(g.key)+'"'+(g.key===state.gameId?' selected':'')+'>'+safe(g.status+' · '+g.sport.toUpperCase()+' · '+g.away+' vs '+g.home)+'</option>').join('');
  node.innerHTML='<section class="liveBridge"><div class="liveHead"><div><span class="liveEyebrow">REAL FIREBASE COMMANDS · 4 TARGETS</span><h3>Live TV Link</h3><p>Left and Right wing player TVs, the portrait Onn board and the independent landscape Analytics Center. Cable TVs remain separate.</p></div><span class="liveTag">'+(signed?'SIGNED IN':'CONNECT')+'</span></div>'
@@ -74,7 +103,7 @@ async function sendAnalyticsGame(game){
  if(!['NFL','NBA','NHL','MLB','WNBA','NCAAF','NCAAB'].includes(league)||!/^\d{5,15}$/.test(eventId))throw Error('Invalid analytics matchup.');
  const away=String(game.away?.fullName||''),home=String(game.home?.fullName||'');
  if(!away||!home||away.length>140||home.length>140)throw Error('Invalid matchup teams.');
- await set(ref(db,'screens/analytics'),{type:'analytics',league,eventId,away,home,updatedAt:Date.now()});
+ await set(ref(db,'screens/analytics'),tdFor({type:'analytics',league,eventId,away,home,updatedAt:Date.now()}));
  return {saved:true};
 }
 window.ManCaveBridge={render,renderBoardExtras,openScreenAssignment,openLibraryBoard,sendAnalyticsGame,
@@ -110,6 +139,7 @@ onAuthStateChanged(auth,user=>{
 },err=>{state.message='Auth error: '+(err.code||err.message);render();});
 async function send(patch,msg){
  if(!state.user||state.busy||!Object.keys(patch).length)return;
+ patch=Object.fromEntries(Object.entries(patch).map(([k,v])=>[k,tdFor(v)]));
  state.busy=true;state.message='Saving assignments to Firebase...';render();
  try{
   // Target TV3 directly when sending a single 32-inch board assignment.

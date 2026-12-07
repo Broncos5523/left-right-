@@ -875,6 +875,8 @@ function renderSettings(){
    '<a href="https://man-cave-xfinity-bridge.broncos5523.workers.dev/health" target="_blank" rel="noopener noreferrer" class="settingsLink"><b>Server Status</b><small>Open private bridge health check (no login details)</small></a>'+
    '<button type="button" class="settingsLink" data-settings-jump="lineup"><b>Cable & Channel Guide</b><small>Recorded Providence lineup, commands, and overrides</small></button>'+
    '</div></section>');
+ node.insertAdjacentHTML('afterbegin','<section id="touchdownFXSettings" class="settingsConnections" style="margin-bottom:12px"></section>');
+ window.ManCaveTouchdownSettings?.render?.();
  node.insertAdjacentHTML('beforeend','<section class="settingsBridge"><div class="settingsHeading"><strong>Firebase & Board Connections</strong><span>Live controls</span></div><div id="liveBridge"></div></section>');
  window.ManCaveBridge?.render?.();
  node.querySelector('[data-settings-jump="firebase"]')?.addEventListener('click',()=>document.getElementById('liveBridge')?.scrollIntoView({behavior:'smooth',block:'start'}));
@@ -912,7 +914,7 @@ render();
 })();
 </script>
 <script src="./game-wall-v43-wall-sync.js?v=v46-20261117"></script>
-<script type="module" src="./game-wall-v41-remote.js?v=leonida-20261129-v3"></script>
+<script type="module" src="./game-wall-v41-remote.js?v=touchdown-20261207-v2"></script>
 <script src="./game-wall-v12-tune.js" defer></script>
 <script type="module" src="./game-wall-v42-logo-lineup.js"></script>
 <script type="module" src="./game-wall-v47-streaming-cloudflare.js?v=v47-xfinity-stage"></script>

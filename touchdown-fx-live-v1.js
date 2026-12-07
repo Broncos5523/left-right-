@@ -1,10 +1,10 @@
 (function(){
 'use strict';
-// Explicit opt-in only; the existing production receivers are unchanged without ?tdfx=1.
-const qs=new URLSearchParams(location.search);if(qs.get('tdfx')!=='1'||!window.ManCaveTouchdownFX)return;
+// Default off. Existing assignment messages carry controller FX settings; query opt-in remains for testing.
+const qs=new URLSearchParams(location.search);if(!window.ManCaveTouchdownFX)return;
 const fx=window.ManCaveTouchdownFX,frame=document.getElementById('board');if(!frame)return;
-const delay=Math.min(120,Math.max(0,Number(qs.get('tdDelay')||0)||0))*1000, interval=5000;
-let game='',generation=0,detector=null,pollTimer=0,pending=new Set(),stop=null;
+const clamp=x=>Math.min(120,Math.max(0,Number(x)||0));let enabled=false,delay=0;const interval=5000;
+let game='',generation=0,detector=null,pollTimer=0,pending=new Set(),stop=null,configKey='';
 function reset(){generation++;clearTimeout(pollTimer);for(const t of pending)clearTimeout(t);pending.clear();if(stop)stop();stop=null;detector=null;game=''}
 function identify(){try{
  const src=frame.getAttribute('src');if(!src)return '';const u=new URL(src,location.href);if(u.origin!==location.origin)return '';
@@ -24,7 +24,7 @@ async function tick(key){if(key!==generation||!game)return;const event=game,slot
  }catch(e){if(key===generation)console.debug('Touchdown FX feed retry',e)}
  if(key===generation)pollTimer=setTimeout(()=>tick(key),Math.max(200,interval-Date.now()%interval))
 }
-function refresh(){const next=identify();if(next===game)return;reset();if(next){game=next;detector=fx.detector();const key=generation;pollTimer=setTimeout(()=>tick(key),Math.max(0,interval-Date.now()%interval))}}
+function refresh(){const a=window.ManCaveTDConfig||{};const nextEnabled=qs.get('tdfx')==='1'||(qs.get('tdfx')!=='0'&&a.enabled===true);const nextDelay=clamp(qs.has('tdDelay')?qs.get('tdDelay'):a.delay)*1000;const next=nextEnabled?identify():'';const ck=String(nextEnabled)+':'+nextDelay;if(next===game&&ck===configKey)return;reset();enabled=nextEnabled;delay=nextDelay;configKey=ck;if(next){game=next;detector=fx.detector();const key=generation;pollTimer=setTimeout(()=>tick(key),Math.max(0,(interval-Date.now()%interval)%interval))}}
 new MutationObserver(refresh).observe(frame,{attributes:true,attributeFilter:['src']});frame.addEventListener('load',refresh);refresh();
-window.addEventListener('pagehide',reset,{once:true});
+window.addEventListener('mancave-td-config',refresh);window.addEventListener('pagehide',reset,{once:true});
 })();

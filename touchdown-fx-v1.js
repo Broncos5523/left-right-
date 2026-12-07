@@ -12,14 +12,14 @@ function touchdown(p){
 }
 function extract(d){
  const competitors=arr(d?.header?.competitions?.[0]?.competitors), teams=new Map(competitors.map(c=>[id(c.team?.id),c.team]));
- const all=arr(d?.boxscore?.players).flatMap(x=>arr(x.statistics).flatMap(y=>arr(y.athletes).map(z=>z.athlete).filter(Boolean)));
+ const all=[...new Map(arr(d?.boxscore?.players).flatMap(x=>arr(x.statistics).flatMap(y=>arr(y.athletes).map(z=>z.athlete).filter(Boolean))).filter(x=>x.id).map(x=>[id(x.id),x])).values()];
  const plays=[...arr(d?.drives?.previous).flatMap(x=>arr(x.plays)),...arr(d?.drives?.current?.plays),...arr(d?.plays)];
  const byId=new Map(plays.filter(p=>p.id).map(p=>[id(p.id),p]));
  return arr(d?.scoringPlays).filter(touchdown).flatMap(p=>{
   const full=byId.get(id(p.id))||p, t=teams.get(id(p.team?.id||full.team?.id))||p.team||full.team, a=abbrev(t?.abbreviation);
   if(!TEAMS[a]||!p.id)return [];
   const text=String(p.text||full.text||p.shortText||'Touchdown');
-  const pass=/pass|receiv/i.test(String(p.type?.text||'')+' '+text);
+  const pass=/pass|receiv/i.test(String(p.type?.text||'')+' '+text)&&!/interception|fumble recovery/i.test(String(p.type?.text||'')+' '+text);
   const parts=arr(full.participants).concat(arr(p.participants));
   const role=q=>String(q.type?.text||q.type?.name||q.type||q.role||'').toLowerCase();
   const preferred=parts.find(q=>pass?/receiver|receiving|pass catcher/.test(role(q)):/scorer|rusher|returner|recover|intercept|runner/.test(role(q)));
@@ -59,6 +59,8 @@ function mount(host,kind,event,duration=8000){
   const img=el.querySelector('.tdfx-player');img.onerror=()=>{img.onerror=null;img.src=logo};
  }else el.innerHTML='<canvas></canvas><div class="tdfx-wing-logo"><b>'+esc(a)+'</b><img alt="" src="'+esc(logo)+'"></div>';
  host.appendChild(el);
+ // Older Fire TV browsers may not support container query units. Scale to the actual overlay width instead.
+ if(!global.CSS?.supports?.('font-size','1cqw')){const px=el.clientWidth/100;for(const rule of css.matchAll(/([^{}]+)\{([^{}]+)\}/g)){const selector=rule[1].trim();if(!selector.startsWith('.tdfx'))continue;for(const node of el.querySelectorAll(selector.replace(/^\.tdfx-analytics\s+/,''))){for(const decl of rule[2].split(';')){const idx=decl.indexOf(':');if(idx<0||!decl.includes('cqw'))continue;node.style.setProperty(decl.slice(0,idx),decl.slice(idx+1).replace(/(-?[\d.]+)cqw/g,(_,n)=>(Number(n)*px)+'px'));}}}}
  let raf=0,timer=0,ended=false;
  const remove=()=>{if(ended)return;ended=true;clearTimeout(timer);cancelAnimationFrame(raf);el.remove()};
  if(kind!=='analytics'){
