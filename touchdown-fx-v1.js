@@ -27,7 +27,7 @@ function extract(d,league='nfl'){
  const all=[...new Map(arr(d?.boxscore?.players).flatMap(x=>arr(x.statistics).flatMap(y=>arr(y.athletes).map(z=>z.athlete).filter(Boolean))).filter(x=>x.id).map(x=>[id(x.id),x])).values()];
  const plays=[...arr(d?.drives?.previous).flatMap(x=>arr(x.plays)),...arr(d?.drives?.current?.plays),...arr(d?.plays)];
  const byId=new Map(plays.filter(p=>p.id).map(p=>[id(p.id),p]));
- const scores=arr(d?.scoringPlays);const source=college&& !Array.isArray(d?.scoringPlays)?plays.filter(p=>p.scoringPlay===true):scores;
+ const scores=arr(d?.scoringPlays);const source=college?[...plays.filter(p=>p.scoringPlay===true&&(!scores.length||scores.some(q=>id(q.id)===id(p.id)))),...scores]:scores;
  return [...new Map(source.filter(p=>p.id).map(p=>[id(p.id),p])).values()].filter(p=>college?(touchdown(p)||((Number(p.scoreValue)===6||p.scoringType?.name==='touchdown'||p.scoringType?.abbreviation==='TD')&&!/no play|no touchdown|overturned|nullified/i.test(String(p.text||'')))):touchdown(p)).flatMap(p=>{
   const full=byId.get(id(p.id))||p, t=teams.get(id(p.team?.id||full.team?.id))||p.team||full.team, a=college?String(t?.abbreviation||'').toUpperCase():abbrev(t?.abbreviation);
   if((college?!t?.id:!TEAMS[a])||!p.id)return [];
@@ -39,8 +39,11 @@ function extract(d,league='nfl'){
   // Never use the passer as the receiving scorer. Prefer a name from the scoring description if roles are missing.
   const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
   const first=text.split(/\b(?:pass from|pass to|run|rush|rushing|return|yard|yd|fumble recovery|interception)\b/i)[0];
-  const firstName=first.replace(/\d+\s*[-–]?\s*$/,'').trim();
-  const matches=all.filter(x=>{const f=norm(firstName),n=norm(x.displayName||x.fullName),short=norm(x.shortName);const words=String(x.displayName||x.fullName||'').split(/\s+/);const initial=norm((words[0]||'').charAt(0)+words.slice(1).join(' '));return f&&(f===n||f===short||(college&&f===initial))});
+  const receiver=college&&pass?text.match(/\bpass\s+(?:(?:complete|completed)\s+)?to\s+(.+?)(?=\s+(?:for|at|\d+\s*(?:yd|yard)|touchdown)|[,(]|$)/i)?.[1]:null;
+  const firstName=(receiver||first).replace(/\d+\s*[-–]?\s*$/,'').trim();
+  const teamAthletes=college?[...new Map(arr(d?.boxscore?.players).filter(x=>id(x.team?.id)===id(t?.id)).flatMap(x=>arr(x.statistics).flatMap(y=>arr(y.athletes).map(z=>z.athlete).filter(Boolean))).filter(x=>x.id).map(x=>[id(x.id),x])).values()]:[];
+  const candidates=teamAthletes.length?teamAthletes:all;
+  const matches=candidates.filter(x=>{const f=norm(firstName),n=norm(x.displayName||x.fullName),short=norm(x.shortName);const words=String(x.displayName||x.fullName||'').split(/\s+/);const initial=norm((words[0]||'').charAt(0)+words.slice(1).join(' '));return f&&(f===n||f===short||(college&&f===initial))});
   const athlete=preferred?.athlete|| (matches.length===1?matches[0]:null);
   const known=athlete?all.find(x=>id(x.id)===id(athlete.id))||athlete:null;
   const face=safe(known?.headshot?.href)||(/^\d+$/.test(id(known?.id))?'https://a.espncdn.com/i/headshots/'+(college?'college-football':'nfl')+'/players/full/'+known.id+'.png':'');
