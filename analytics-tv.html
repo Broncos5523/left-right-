@@ -10,4 +10,4 @@ function listen(){connection='Firebase authenticated; listening to screens/analy
 async function connect(user){if(user){listen();return}if(connecting)return;connecting=true;try{await signInAnonymously(auth)}catch(e){status('Firebase authentication: '+(e.code||e.message))}finally{connecting=false}}
 onAuthStateChanged(auth,connect,e=>status('Firebase auth: '+(e.code||e.message)));
 setInterval(()=>{if(!auth.currentUser)connect(null)},30000);
-</script></body></html>
+</script><script>if(new URLSearchParams(location.search).get('tdfx')==='1'){var tdfxScript=document.createElement('script');tdfxScript.src='./touchdown-fx-v1.js?v=1';tdfxScript.onload=function(){var s=document.createElement('script');s.src='./touchdown-fx-live-v1.js?v=1';document.head.appendChild(s)};document.head.appendChild(tdfxScript)}</script></body></html>
