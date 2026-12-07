@@ -73,14 +73,14 @@ function mount(host,kind,e,duration=8000,options={}){
  const doc=host.ownerDocument,el=doc.createElement('div');el.className='nhlgfx '+(kind==='analytics'?'bottom':'wing');el.style.position=options.fixed?'fixed':'absolute';
  const style=doc.createElement('style');let rules=css;if(!g.CSS?.supports?.('font-size','1cqw')){const w=host.clientWidth||doc.documentElement.clientWidth||720;rules=rules.replace(/(-?[\d.]+)cqw/g,(_,n)=>(Number(n)*w/100)+'px')}
  style.textContent=rules;el.appendChild(style);
- const fx=doc.createElement('div');fx.className='fx';fx.style.setProperty('--primary','#'+t[1]);fx.style.setProperty('--secondary','#'+t[2]);fx.style.setProperty('--accent','#'+brighten(t[1]));
+ const fx=doc.createElement('div');fx.className='fx '+(kind==='analytics'?'bottom':'wing');fx.style.setProperty('--primary','#'+t[1]);fx.style.setProperty('--secondary','#'+t[2]);fx.style.setProperty('--accent','#'+brighten(t[1]));
  const image=safeImg(e.logo)||logo(e.abbr),face=safeImg(e.face)||image,names=String(e.name||'GOAL SCORER').trim().split(/\s+/),last=names.pop(),name=(names.length?esc(names.join(' '))+'<br>':'')+esc(last);
  const info=[e.period?'P'+e.period:'',e.clock,e.shot].filter(Boolean).join(' · ').toUpperCase();
  const b=backdrop.replace('<div class="edge">',cones+'<div class="edge">');
  fx.innerHTML=b+(kind==='analytics'?'<div class="playerHalo"></div><div class="number">'+esc(e.jersey||'')+'</div><img class="headshot" src="'+esc(face)+'" alt=""><div class="copy"><div class="teamRow"><img alt="" src="'+esc(image)+'">'+esc(t[0].toUpperCase())+'</div><div class="goalTitle">GOAL!</div><div class="playerName">'+name+'</div><div class="details">'+esc(info)+'</div><div class="score">'+score(e)+'</div></div>':'<div class="goalTitle">GOAL!</div><img class="teamLogo" alt="" src="'+esc(image)+'"><div class="teamName">'+esc(t[0].toUpperCase())+'</div><div class="score">'+score(e)+'</div><div class="foot">MAN CAVE SPORTS BOOK</div>');
  el.appendChild(fx);host.appendChild(el);for(const img of fx.querySelectorAll('img'))img.onerror=()=>{img.onerror=null;img.src=image};
  let done=false,fade=0,end=0;const remove=()=>{if(done)return;done=true;clearTimeout(fade);clearTimeout(end);el.remove()};
- fx.classList.add('on');if(duration>550)fade=setTimeout(()=>fx.classList.add('fade'),duration-550);end=setTimeout(remove,duration);return remove;
+ fx.classList.add('on');if(!options.manual){if(duration>550)fade=setTimeout(()=>fx.classList.add('fade'),duration-550);end=setTimeout(remove,duration);}return remove;
 }
 g.ManCaveNHLGoalFX={teams,abbr,read,detector,mount};
 })(typeof window==='undefined'?globalThis:window);

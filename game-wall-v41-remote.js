@@ -28,8 +28,29 @@ async function tdSave(){
  tdSaved=tdNorm(next);td=tdNorm(next);tdMessage=Object.keys(patch).length?'Saved to '+Object.keys(patch).length+' current football receivers. Future football assignments inherit this setting.':'Saved on this controller. Send a football game to apply it to the TVs.';
  }catch(e){tdMessage='Settings not saved: '+(e.code||e.message)}finally{tdBusy=false;tdRender()}
 }
-function tdFor(v){return syncFor(nflAssignment(v)?{...v,touchdownFX:tdNorm(tdSaved)}:v)}
+function tdFor(v){return syncFor(nhlFor(nflAssignment(v)?{...v,touchdownFX:tdNorm(tdSaved)}:v))}
 window.ManCaveTouchdownSettings={render:tdRender};
+
+const nhlKey='mancave-nhl-goal-fx-settings-v1';
+let nhlEnabled=true,nhlBusy=false,nhlStatus='';
+try{const stored=localStorage.getItem(nhlKey);if(stored!==null)nhlEnabled=stored!=='0'}catch(e){}
+const nhlAssignment=v=>!!v&&((v.type==='team'&&String(v.game||'').startsWith('nhl-'))||(v.type==='analytics'&&v.league==='NHL'));
+function nhlRender(){
+ const node=document.getElementById('nhlGoalFXSettings');if(!node)return;
+ const blocked=!state.user||state.user.isAnonymous||nhlBusy;
+ node.innerHTML='<div class="settingsHeading"><strong>NHL goal celebrations</strong><span>Automatic · visual only</span></div><label style="display:flex;align-items:center;gap:10px;color:#f2f6fb;font-weight:bold;padding:10px 0"><input type="checkbox" id="nhlfxEnable" '+(nhlEnabled?'checked':'')+(blocked?' disabled':'')+'> Enable synchronized goals</label><p style="color:#a7c4d7;font-size:11px;line-height:1.4" role="status">'+safe(nhlStatus||'Both wings + 32″ Analytics. Follows master Live Sync; no sound.')+'</p><a href="./nhl-goal-fx-preview.html" target="_blank" rel="noopener noreferrer" style="color:#8dd3ff;font-size:12px">Open animation preview</a>';
+ node.querySelector('#nhlfxEnable').onchange=e=>nhlSave(e.target.checked);
+}
+async function nhlSave(next){
+ if(!state.user||state.user.isAnonymous||nhlBusy)return;
+ nhlBusy=true;nhlStatus='Applying…';nhlRender();const patch={};
+ for(const side of ['left','right','analytics'])if(nhlAssignment(state[side]))patch[side+'/nhlGoalFX']={enabled:next};
+ try{if(Object.keys(patch).length)await update(ref(db,'screens'),patch);nhlEnabled=next;try{localStorage.setItem(nhlKey,next?'1':'0')}catch(e){}nhlStatus=next?'Enabled for current and future NHL assignments.':'Disabled for current and future NHL assignments.'}
+ catch(e){nhlStatus='Not saved: '+(e.code||e.message)}finally{nhlBusy=false;nhlRender()}
+}
+function nhlFor(v){return nhlAssignment(v)?{...v,nhlGoalFX:{enabled:nhlEnabled}}:v}
+window.ManCaveNHLSettings={render:nhlRender};
+
 
 
 const liveSyncKey='mancave-master-live-sync-v1';
@@ -69,7 +90,7 @@ function label(v){if(!v)return 'No Firebase assignment yet';return (v.type==='te
 function options(mode){return [['keep','Keep current'],['upcoming','Upcoming Games'],['live','Live Lookin · Live Games / Results'],['wrestling','Inside the Squared Circle'],['rotation','League Deep Dive · All 28 Sports Pages'],['gta-gallery','GTA VI Gallery · 19 pictures']].map(x=>
  '<option value="'+x[0]+'"'+(mode===x[0]?' selected':'')+'>'+x[1]+'</option>').join('');}
 function render(){
- tdRender();syncRender();const node=el();if(!node)return;
+ tdRender();nhlRender();syncRender();const node=el();if(!node)return;
  const signed=!!state.user,blocked=state.busy||!signed,game=state.games.find(g=>g.key===state.gameId);
  const opts=state.games.map(g=>'<option value="'+safe(g.key)+'"'+(g.key===state.gameId?' selected':'')+'>'+safe(g.status+' · '+g.sport.toUpperCase()+' · '+g.away+' vs '+g.home)+'</option>').join('');
  node.innerHTML='<section class="liveBridge"><div class="liveHead"><div><span class="liveEyebrow">REAL FIREBASE COMMANDS · 4 TARGETS</span><h3>Live TV Link</h3><p>Left and Right wing player TVs, the portrait Onn board and the independent landscape Analytics Center. Cable TVs remain separate.</p></div><span class="liveTag">'+(signed?'SIGNED IN':'CONNECT')+'</span></div>'

@@ -14,6 +14,6 @@ async function tick(k){if(k!==gen||!game)return;const slot=Math.floor(Date.now()
  }
  }catch(e){if(k===gen)console.debug('NHL goal feed retry',e)}
  if(k===gen)timer=setTimeout(()=>tick(k),Math.max(200,interval-Date.now()%interval))}
-function refresh(){const enabled=qs.get('nhlfx')==='1'||(qs.get('nhlfx')!=='0'&&window.ManCaveNHLConfig?.enabled===true),next=enabled?identify():'';if(next===game)return;clear();if(next){game=next;det=fx.detector();const k=gen;timer=setTimeout(()=>tick(k),Math.max(0,(interval-Date.now()%interval)%interval))}}
+function refresh(){const enabled=qs.get('nhlfx')==='1'||(qs.get('nhlfx')!=='0'&&window.ManCaveNHLConfig?.enabled!==false),next=enabled?identify():'';if(next===game)return;clear();if(next){game=next;det=fx.detector();const k=gen;timer=setTimeout(()=>tick(k),Math.max(0,(interval-Date.now()%interval)%interval))}}
 new MutationObserver(refresh).observe(frame,{attributes:true,attributeFilter:['src']});frame.addEventListener('load',refresh);window.addEventListener('mancave-nhl-fx-config',refresh);window.addEventListener('pagehide',clear,{once:true});refresh();
 })();
