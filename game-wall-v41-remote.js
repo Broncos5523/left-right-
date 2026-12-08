@@ -75,7 +75,7 @@ function syncFor(v){return syncTargets(v)&&syncHas?{...v,liveSync:syncSaved}:v}
 
 const el=()=>document.getElementById('liveBridge');
 const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const descriptions={upcoming:'Upcoming Games',live:'Live Lookin · Live Games / Results',wrestling:'Inside the Squared Circle',rotation:'League Deep Dive · 28-page rotation',team:'Team player board','gta-gallery':'GTA VI Gallery · 19 pictures',gta6:'GTA VI · Vice City showcase', 'gta-neon':'GTA VI · Neon Crew','gta-street':'GTA VI · Vice Street Crew','gta-crew':'GTA VI · Vice City Crew','gta-firefight':'GTA VI · Firefight'};
+const descriptions={'broncos-legends':'Broncos Legends',upcoming:'Upcoming Games',live:'Live Lookin · Live Games / Results',wrestling:'Inside the Squared Circle',rotation:'League Deep Dive · 28-page rotation',team:'Team player board','gta-gallery':'GTA VI Gallery · 19 pictures',gta6:'GTA VI · Vice City showcase', 'gta-neon':'GTA VI · Neon Crew','gta-street':'GTA VI · Vice Street Crew','gta-crew':'GTA VI · Vice City Crew','gta-firefight':'GTA VI · Firefight'};
 const thirdBoards=[["rotation","LEAGUE DEEP DIVE · ALL 28 AUTO ROTATION"],["wrestling","INSIDE THE SQUARED CIRCLE · WRESTLING"],["upcoming","UPCOMING GAMES"],["live","LIVE LOOKIN · LIVE / RESULTS"],["page1_nfl","Broncos · Page 1"],["page2_nfl","Broncos · Page 2"],["page3_broncos","Broncos · Page 3"],["page4_broncos","Broncos · Page 4"],["page1_nba","Celtics · Page 1"],["page2_nba","Celtics · Page 2"],["page3_celtics","Celtics · Page 3"],["page4_celtics","Celtics · Page 4"],["page1_nhl","Bruins · Page 1"],["page2_nhl","Bruins · Page 2"],["page3_bruins","Bruins · Page 3"],["page4_bruins","Bruins · Page 4"],["page1_mlb","Red Sox · Page 1"],["page2_mlb","Red Sox · Page 2"],["page3_redsox","Red Sox · Page 3"],["page4_redsox","Red Sox · Page 4"],["page1_wnba","Fever · Page 1"],["page2_wnba","Fever · Page 2"],["page3_fever","Fever · Page 3"],["page4_fever","Fever · Page 4"],["page1_cfb","Arizona Football · Page 1"],["page2_cfb","Arizona Football · Page 2"],["page3_arizona_cfb","Arizona Football · Page 3"],["page4_arizona_cfb","Arizona Football · Page 4"],["page1_cbb","Arizona Basketball · Page 1"],["page2_cbb","Arizona Basketball · Page 2"],["page3_arizona_cbb","Arizona Basketball · Page 3"],["page4_arizona_cbb","Arizona Basketball · Page 4"]];
 const thirdOptions=(choice)=>[['keep','Keep current display'],...thirdBoards].map(([value,label])=>
  '<option value="'+safe(value)+'"'+(choice===value?' selected':'')+'>'+safe(label)+'</option>').join('');
@@ -580,3 +580,32 @@ function openLibraryBoard(boardId,pageId){
   };
 })();
 
+
+/* Broncos Legends: gated until original artwork is published. */
+(function installBroncosLegends(){
+ const bridge=window.ManCaveBridge;
+ if(!bridge||typeof bridge.openLibraryBoard!=='function')return;
+ const previous=bridge.openLibraryBoard;
+ const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ async function open(){
+  if(!liveModalBase('Broncos Legends','45 players · 5 coaches','<p id="legendsLoading">Checking published poster assets…</p>','Send to selected TVs'))return;
+  const send=document.getElementById('liveModalSend');send.disabled=true;
+  let roster;
+  try{const res=await fetch('./broncos-legends-manifest.json',{cache:'no-store'});if(!res.ok)throw Error('Manifest unavailable');roster=await res.json();}catch(e){document.getElementById('legendsLoading')?.replaceChildren('Poster catalog unavailable. No assignments changed.');return;}
+  const loading=document.getElementById('legendsLoading');if(!loading)return;
+  const available=roster.filter(x=>x.published===true);
+  if(!available.length){loading.textContent='50 legends cataloged. Original artwork has not been published yet. Existing TV assignments are unchanged.';return;}
+  loading.outerHTML='<div class="gtaModeChoices"><label><input type="radio" name="legendsMode" value="random" checked><span><b>Shuffled rotation</b><small>30 seconds per poster · no repeats until cycle ends</small></span></label><label><input type="radio" name="legendsMode" value="static"><span><b>Single legend</b><small>Choose a poster below</small></span></label></div><div class="gtaPickerGrid" id="legendsTiles">'+available.map((x,i)=>'<button type="button" data-legend="'+safe(x.id)+'" class="'+(i===0?'selected':'')+'"><img style="object-fit:contain" src="./'+safe(x.path)+'" alt="" loading="lazy"><span>'+safe(x.name)+'</span></button>').join('')+'</div><h4 class="liveDestinationHeading">Portrait TV destinations</h4>'+boardDestinationTiles([['left','Left Wing'],['right','Right Wing']],'data-legends-target',[])+'<p class="liveDestinationHelp">Only the selected TVs will change.</p>';
+  let selected=available[0].id;
+  document.querySelectorAll('[data-legend]').forEach(b=>b.onclick=()=>{selected=b.dataset.legend;document.querySelectorAll('[data-legend]').forEach(x=>x.classList.toggle('selected',x===b));document.querySelector('input[name="legendsMode"][value="static"]').checked=true;});
+  send.disabled=false;
+  send.addEventListener('click',()=>{
+   const sides=[...document.querySelectorAll('[data-legends-target]:checked')].map(x=>x.dataset.legendsTarget);
+   if(!sides.length){document.getElementById('liveModalStatus').textContent='Choose at least one wing TV.';return;}
+   const fixed=document.querySelector('input[name="legendsMode"]:checked').value==='static',now=Date.now(),patch={};
+   for(const side of sides)patch[side]={type:'broncos-legends',view:fixed?'static':'random',legend:fixed?selected:'',seconds:30,updatedAt:now};
+   submitBridgeModal(patch);
+  });
+ }
+ bridge.openLibraryBoard=function(id,page){if(id==='broncos-legends'){open();return true;}return previous(id,page);};
+})();
