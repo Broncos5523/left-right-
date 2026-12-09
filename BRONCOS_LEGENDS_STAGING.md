@@ -10,9 +10,11 @@ The controller supports Random Rotation (all 50, no repeats per cycle), Individu
 
 The uploaded `broncos-legends-originals-handoff.zip` contains 23 original posters and a 50-name inventory. All 23 included posters passed ZIP CRC, image integrity, unique hash, dimensions, and SHA256 checks against that inventory. They were uploaded directly to GitHub and their returned Git blob hashes matched the local original bytes exactly. No artwork was decoded and rewritten, resized, cropped, or recompressed.
 
-The handoff archive does not contain the other 27 original posters or the approved controller banner. Its README explicitly identifies that shortfall. `broncos-legends-missing-assets.json` lists the exact missing IDs and paths. `broncos-legends-inventory.json` preserves the supplied inventory and source hashes for the 23 included files.
+The approved `broncos-legends-upload-2.zip` was subsequently received. Its SHA256 matches the original expected value `d3c08723a571b9385e4e1323e4b383cd691bd4a444896e120f6fcb658e0e8c66`. It adds 15 missing posters and the approved 1774×887 PNG controller banner; 10 overlapping poster files matched the existing originals exactly. The additional assets passed their supplied SHA256 checks, image integrity checks, and Git blob identity checks after direct binary upload.
 
-All 50 playback manifest entries remain unpublished until the complete original collection and approved banner are verified. Production has not been changed. The original complete/split archives from the prior conversation are still unavailable. The remaining 27 posters and banner can be supplied together in one ZIP; the 23 posters already uploaded do not need to be sent again.
+The collection now has 38 verified original posters plus the approved banner. Twelve poster originals are still missing; they should be in the first approved split archive, `broncos-legends-upload-1.zip` (expected SHA256 `4c3510888c670b798781df08385caa1e489da0ae18819ea32d9315d5f6b56739`). `broncos-legends-missing-assets.json` lists those exact IDs and paths. `broncos-legends-inventory.json` records actual local availability alongside the full approved source hashes. `broncos-legends-checksums.sha256` preserves the complete 51-image checksum list from the approved second bundle.
+
+All 50 playback manifest entries remain unpublished until every original is present and verified. Production has not been changed. Attach the first approved split archive to complete the final 12 posters. Existing uploaded artwork will be reused, and duplicates will be checked for byte identity.
 
 ## Completed verification
 

@@ -3,13 +3,23 @@
     "name": "Al Wilson",
     "id": "al-wilson",
     "path": "assets/broncos-legends/al-wilson.jpeg",
-    "available": false
+    "available": false,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "3fc3bd6de950ca08a6b8b6d847b0513f1bb80cc59c26caf6ce1adf2980f0593c"
   },
   {
     "name": "Aqib Talib",
     "id": "aqib-talib",
     "path": "assets/broncos-legends/aqib-talib.jpeg",
-    "available": false
+    "available": false,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "44548657374dd69505b6d685c528220fff1c8afcffeec5ba7ce4a9fd4933f71f"
   },
   {
     "name": "Billy Thompson",
@@ -26,7 +36,12 @@
     "name": "Brandon Marshall",
     "id": "brandon-marshall",
     "path": "assets/broncos-legends/brandon-marshall.jpeg",
-    "available": false
+    "available": false,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "3dd548e26caa2b42242ae7a7617b61588021f9e170988823b68663a3819ecc9a"
   },
   {
     "name": "Champ Bailey",
@@ -43,13 +58,23 @@
     "name": "Charley Johnson",
     "id": "charley-johnson",
     "path": "assets/broncos-legends/charley-johnson.jpeg",
-    "available": false
+    "available": false,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "507f09165a7107f54337deac564d674cb4817dc7413652c842cfc0182d9e6194"
   },
   {
     "name": "Chris Harris Jr.",
     "id": "chris-harris-jr",
     "path": "assets/broncos-legends/chris-harris-jr.jpeg",
-    "available": false
+    "available": false,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "8c6d7abd5b32867e66cb6882516523b740d28d478cb81ac178a9ea0cead302a9"
   },
   {
     "name": "Craig Morton",
@@ -66,13 +91,23 @@
     "name": "Darrent Williams",
     "id": "darrent-williams",
     "path": "assets/broncos-legends/darrent-williams.jpeg",
-    "available": false
+    "available": false,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "4cf8d5b9e1ef963491634642ea874dab8bf03dfce0c8d493100b30b06f87b6a5"
   },
   {
     "name": "DeMarcus Ware",
     "id": "demarcus-ware",
     "path": "assets/broncos-legends/demarcus-ware.jpeg",
-    "available": false
+    "available": false,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "a590450567c8850b8de449a302d95bc49f2466438f6e80a7191a4d1f02718162"
   },
   {
     "name": "Demaryius Thomas",
@@ -100,7 +135,12 @@
     "name": "Ed McCaffrey",
     "id": "ed-mccaffrey",
     "path": "assets/broncos-legends/ed-mccaffrey.jpeg",
-    "available": false
+    "available": false,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "1b4c7e253bf6d2c5a9b605c20292cc81db91c3321204c2b3a0d31461390b72b1"
   },
   {
     "name": "Floyd Little",
@@ -117,13 +157,23 @@
     "name": "Frank Tripucka",
     "id": "frank-tripucka",
     "path": "assets/broncos-legends/frank-tripucka.jpeg",
-    "available": false
+    "available": false,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "fa7c77e6a3bdce11b2209fd50f9b12ea81ccceeb57f2dbb7da6d8564130f0818"
   },
   {
     "name": "Gary Kubiak",
     "id": "gary-kubiak",
     "path": "assets/broncos-legends/gary-kubiak.jpeg",
-    "available": false
+    "available": false,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "572d25482f48fbfb54e2f0b82feb54d80e6786fee612070f9ea44174b237ed04"
   },
   {
     "name": "Gary Zimmerman",
@@ -140,7 +190,12 @@
     "name": "Gene Mingo",
     "id": "gene-mingo",
     "path": "assets/broncos-legends/gene-mingo.jpeg",
-    "available": false
+    "available": false,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "abd23ad3b53c238e954ad587e93567ac3288cc734d1f8c41748c86127fd5a799"
   },
   {
     "name": "Goose Gonsoulin",
@@ -201,7 +256,12 @@
     "name": "John Lynch",
     "id": "john-lynch",
     "path": "assets/broncos-legends/john-lynch.jpeg",
-    "available": false
+    "available": false,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "e92db79d14eb5db14bf6bed2d002237059b51091e168c6b09328aaba9cc58740"
   },
   {
     "name": "Karl Mecklenburg",
@@ -240,25 +300,45 @@
     "name": "Lyle Alzado",
     "id": "lyle-alzado",
     "path": "assets/broncos-legends/lyle-alzado.jpeg",
-    "available": false
+    "available": true,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "46711e827847c784a0f1757afd6f269d277866738d05048d513e2cf67c511f82"
   },
   {
     "name": "Mike Shanahan",
     "id": "mike-shanahan",
     "path": "assets/broncos-legends/mike-shanahan.jpeg",
-    "available": false
+    "available": true,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "a4b9bdc1cc75793ba3d67d34e83c9b80be55cabe2bf8ea420a5abb7bc970aee1"
   },
   {
     "name": "Paul Smith",
     "id": "paul-smith",
     "path": "assets/broncos-legends/paul-smith.jpeg",
-    "available": false
+    "available": true,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "fb44f8e1b933c129111d5c9fdbe4db531d287081cca36d4a1792e808aff4115b"
   },
   {
     "name": "Peyton Manning",
     "id": "peyton-manning",
     "path": "assets/broncos-legends/peyton-manning.jpeg",
-    "available": false
+    "available": true,
+    "dimensions": [
+      865,
+      1536
+    ],
+    "sha256": "ae91362d28507ce39c397b137eaa3621e4f83b0ea3f91ee26d17c6c18689898d"
   },
   {
     "name": "Randy Gradishar",
@@ -275,7 +355,12 @@
     "name": "Red Miller",
     "id": "red-miller",
     "path": "assets/broncos-legends/red-miller.jpeg",
-    "available": false
+    "available": true,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "12b1e32cb407c8483b8a9b8e5ac156c52b423501e51b486b7fd25e0585e25e51"
   },
   {
     "name": "Rich Jackson",
@@ -303,7 +388,12 @@
     "name": "Riley Odoms",
     "id": "riley-odoms",
     "path": "assets/broncos-legends/riley-odoms.jpeg",
-    "available": false
+    "available": true,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "065d8b0d3b93b7eba0c936079ef0f9e81db6b215664207aa645b1e3b7180453b"
   },
   {
     "name": "Rod Smith",
@@ -320,19 +410,34 @@
     "name": "Sean Payton",
     "id": "sean-payton",
     "path": "assets/broncos-legends/sean-payton.jpeg",
-    "available": false
+    "available": true,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "80242af903494eca3e0c3eb16b2eec251403442df3f0afc557a4288af0a46708"
   },
   {
     "name": "Shannon Sharpe",
     "id": "shannon-sharpe",
     "path": "assets/broncos-legends/shannon-sharpe.jpeg",
-    "available": false
+    "available": true,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "3bb8cb64a4d708efcdd827bb0d8a192cfe0e2dd3b02d076d6206cb90135afbca"
   },
   {
     "name": "Simon Fletcher",
     "id": "simon-fletcher",
     "path": "assets/broncos-legends/simon-fletcher.jpeg",
-    "available": false
+    "available": true,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "23a4df8a4c24fe7ae27d9c0e97a9d2d77e92e91615ade1f9d76d2aa4ebc9c761"
   },
   {
     "name": "Steve Atwater",
@@ -349,25 +454,45 @@
     "name": "Steve Foley",
     "id": "steve-foley",
     "path": "assets/broncos-legends/steve-foley.jpeg",
-    "available": false
+    "available": true,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "74c7e25b87a441d1c6794fcbf62a7077e4fa1714703e8b4e1037c73ba1ddca86"
   },
   {
     "name": "T.J. Ward",
     "id": "tj-ward",
     "path": "assets/broncos-legends/tj-ward.jpeg",
-    "available": false
+    "available": true,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "c8e5a64dffd766e44f8faec48d5bec49cc1550a25b9d04e53118cc1c3492623b"
   },
   {
     "name": "Terrell Davis",
     "id": "terrell-davis",
     "path": "assets/broncos-legends/terrell-davis.jpeg",
-    "available": false
+    "available": true,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "9ceff2a290d99d2bd0cbfe092e56857a6fb63eda303fc529bb7cd0868f0ecfdb"
   },
   {
     "name": "Tim Tebow",
     "id": "tim-tebow",
     "path": "assets/broncos-legends/tim-tebow.jpeg",
-    "available": false
+    "available": true,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "e99a89ca96a2e2cbdec7b866b52885fc7ecc3bac5d87e5a199a16fc15bde10e6"
   },
   {
     "name": "Tom Jackson",
@@ -395,7 +520,12 @@
     "name": "Trevor Pryce",
     "id": "trevor-pryce",
     "path": "assets/broncos-legends/trevor-pryce.jpeg",
-    "available": false
+    "available": true,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "4cd5723bcc4ebbad06482fd0fa234f96f52a4f58caeebc0376f2d75be7d982bb"
   },
   {
     "name": "Von Miller",
@@ -412,6 +542,11 @@
     "name": "Wade Phillips",
     "id": "wade-phillips",
     "path": "assets/broncos-legends/wade-phillips.jpeg",
-    "available": false
+    "available": true,
+    "dimensions": [
+      864,
+      1536
+    ],
+    "sha256": "73983b1343c29ebca2553be9876fab359a1df0a7bbff41c9435a831bec905cc5"
   }
 ]
