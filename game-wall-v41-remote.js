@@ -75,7 +75,7 @@ function syncFor(v){return syncTargets(v)&&syncHas?{...v,liveSync:syncSaved}:v}
 
 const el=()=>document.getElementById('liveBridge');
 const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const descriptions={upcoming:'Upcoming Games',live:'Live Lookin · Live Games / Results',wrestling:'Inside the Squared Circle',rotation:'League Deep Dive · 28-page rotation',team:'Team player board','gta-gallery':'GTA VI Gallery · 19 pictures',gta6:'GTA VI · Vice City showcase', 'gta-neon':'GTA VI · Neon Crew','gta-street':'GTA VI · Vice Street Crew','gta-crew':'GTA VI · Vice City Crew','gta-firefight':'GTA VI · Firefight'};
+const descriptions={'broncos-legends':'Broncos Legends',upcoming:'Upcoming Games',live:'Live Lookin · Live Games / Results',wrestling:'Inside the Squared Circle',rotation:'League Deep Dive · 28-page rotation',team:'Team player board','gta-gallery':'GTA VI Gallery · 19 pictures',gta6:'GTA VI · Vice City showcase', 'gta-neon':'GTA VI · Neon Crew','gta-street':'GTA VI · Vice Street Crew','gta-crew':'GTA VI · Vice City Crew','gta-firefight':'GTA VI · Firefight'};
 const thirdBoards=[["rotation","LEAGUE DEEP DIVE · ALL 28 AUTO ROTATION"],["wrestling","INSIDE THE SQUARED CIRCLE · WRESTLING"],["upcoming","UPCOMING GAMES"],["live","LIVE LOOKIN · LIVE / RESULTS"],["page1_nfl","Broncos · Page 1"],["page2_nfl","Broncos · Page 2"],["page3_broncos","Broncos · Page 3"],["page4_broncos","Broncos · Page 4"],["page1_nba","Celtics · Page 1"],["page2_nba","Celtics · Page 2"],["page3_celtics","Celtics · Page 3"],["page4_celtics","Celtics · Page 4"],["page1_nhl","Bruins · Page 1"],["page2_nhl","Bruins · Page 2"],["page3_bruins","Bruins · Page 3"],["page4_bruins","Bruins · Page 4"],["page1_mlb","Red Sox · Page 1"],["page2_mlb","Red Sox · Page 2"],["page3_redsox","Red Sox · Page 3"],["page4_redsox","Red Sox · Page 4"],["page1_wnba","Fever · Page 1"],["page2_wnba","Fever · Page 2"],["page3_fever","Fever · Page 3"],["page4_fever","Fever · Page 4"],["page1_cfb","Arizona Football · Page 1"],["page2_cfb","Arizona Football · Page 2"],["page3_arizona_cfb","Arizona Football · Page 3"],["page4_arizona_cfb","Arizona Football · Page 4"],["page1_cbb","Arizona Basketball · Page 1"],["page2_cbb","Arizona Basketball · Page 2"],["page3_arizona_cbb","Arizona Basketball · Page 3"],["page4_arizona_cbb","Arizona Basketball · Page 4"]];
 const thirdOptions=(choice)=>[['keep','Keep current display'],...thirdBoards].map(([value,label])=>
  '<option value="'+safe(value)+'"'+(choice===value?' selected':'')+'>'+safe(label)+'</option>').join('');
@@ -543,6 +543,75 @@ function openLibraryBoard(boardId,pageId){
   };
 })();
 
+// Broncos Legends uses only the selected wing assignment paths.
+(function installBroncosLegends(){
+ const bridge=window.ManCaveBridge;
+ if(!bridge||typeof bridge.openLibraryBoard!=='function')return;
+ const previous=bridge.openLibraryBoard;
+ async function open(){
+  if(!liveModalBase('Broncos Legends','45 players · 5 coaches','<p id="legendsLoading" role="status">Loading your legends…</p>','Send to selected TVs'))return;
+  const loading=document.getElementById('legendsLoading');
+  const sendButton=document.getElementById('liveModalSend');
+  if(sendButton)sendButton.disabled=true;
+  let available;
+  try{
+   const response=await fetch('./broncos-legends-manifest.json',{cache:'no-store'});
+   if(!response.ok)throw Error('Catalog unavailable');
+   const roster=await response.json();
+   if(!Array.isArray(roster)||roster.length!==50||new Set(roster.map(x=>x.id)).size!==50)throw Error('Invalid catalog');
+   available=roster.filter(x=>x.published===true&&/^assets\/broncos-legends\/[a-z0-9-]+\.(?:jpe?g|png|webp)$/.test(x.path));
+  }catch(e){if(loading.isConnected)loading.textContent='Poster catalog temporarily unavailable. Close and reopen to retry.';return;}
+  if(!loading.isConnected)return;
+  if(available.length!==50){loading.textContent='Your 50 legends are awaiting artwork publication. Existing TV assignments are unchanged.';return;}
+  loading.outerHTML='<div class="legendsModes" role="radiogroup" aria-label="Legends playback mode">'+
+   [['random','Random Rotation','All 50 legends · shuffled without repeats'],['static','Individual Legend','Keep one poster displayed'],['custom','Custom Rotation','Choose two or more legends for your own shuffle']].map(([id,name,hint])=>'<label><input type="radio" name="legendsMode" value="'+id+'"'+(id==='random'?' checked':'')+'><span><b>'+name+'</b><small>'+hint+'</small></span></label>').join('')+'</div>'+
+   '<label class="legendsControls" id="legendsTiming">Seconds per poster<input id="legendsSeconds" type="number" inputmode="numeric" min="10" max="300" step="5" value="30"></label>'+
+   '<div class="legendsChooser" id="legendsChooser" hidden><input class="legendsSearch" id="legendsSearch" type="search" placeholder="Find a player or coach" aria-label="Find a legend"><p class="legendsCount" id="legendsCount" role="status"></p><div class="legendsGrid">'+
+   available.map(x=>'<button type="button" data-legend="'+safe(x.id)+'" aria-label="Select '+safe(x.name)+'" aria-pressed="false"><img src="./'+safe(x.path)+'" alt="'+safe(x.name)+' poster" loading="lazy" decoding="async"><span>'+safe(x.name)+'</span></button>').join('')+'</div></div>'+
+   '<h4 class="liveDestinationHeading">Portrait TV destinations</h4>'+boardDestinationTiles([['left','Left Wing'],['right','Right Wing']],'data-legends-target',[])+
+   '<p class="liveDestinationHelp">Choose either wing or both. Each TV shuffles independently. Only the checked TVs change.</p>';
+  let single=available[0].id;
+  const selected=new Set();
+  const body=document.getElementById('modalBody');
+  const getMode=()=>body.querySelector('input[name="legendsMode"]:checked').value;
+  const refresh=()=>{
+   const mode=getMode();
+   document.getElementById('legendsChooser').hidden=mode==='random';
+   document.getElementById('legendsTiming').hidden=mode==='static';
+   body.querySelectorAll('[data-legend]').forEach(button=>button.setAttribute('aria-pressed',String(mode==='static'?button.dataset.legend===single:mode==='custom'&&selected.has(button.dataset.legend))));
+   document.getElementById('legendsCount').textContent=mode==='custom'?selected.size+' selected · choose at least 2':'Choose one of 50 legends';
+  };
+  body.querySelectorAll('input[name="legendsMode"]').forEach(input=>input.addEventListener('change',refresh));
+  body.querySelectorAll('[data-legend]').forEach(button=>button.addEventListener('click',()=>{
+   const id=button.dataset.legend;
+   if(getMode()==='custom'){if(selected.has(id))selected.delete(id);else selected.add(id);}else single=id;
+   refresh();
+  }));
+  document.getElementById('legendsSearch').addEventListener('input',event=>{
+   const term=event.target.value.trim().toLocaleLowerCase();
+   body.querySelectorAll('[data-legend]').forEach(button=>button.hidden=!button.textContent.toLocaleLowerCase().includes(term));
+  });
+  refresh();
+  if(!sendButton)return;
+  sendButton.disabled=false;
+  sendButton.addEventListener('click',()=>{
+   const sides=[...body.querySelectorAll('[data-legends-target]:checked')].map(input=>input.dataset.legendsTarget);
+   const status=document.getElementById('liveModalStatus'),mode=getMode();
+   if(!sides.length){status.textContent='Choose Left Wing, Right Wing, or both.';return;}
+   if(mode==='custom'&&selected.size<2){status.textContent='Choose at least two legends for your custom rotation.';return;}
+   const seconds=Number(document.getElementById('legendsSeconds').value);
+   if(mode!=='static'&&(!Number.isFinite(seconds)||seconds<10||seconds>300)){status.textContent='Choose a poster duration from 10 to 300 seconds.';return;}
+   const command={type:'broncos-legends',view:mode,seconds:mode==='static'?30:seconds,updatedAt:Date.now()};
+   if(mode==='static')command.legend=single;
+   if(mode==='custom')command.legends=[...selected];
+   const patch={};
+   for(const side of sides)patch[side]={...command};
+   submitBridgeModal(patch);
+  });
+ }
+ bridge.openLibraryBoard=function(id,page){if(id==='broncos-legends'){open();return true;}return previous(id,page);};
+})();
+
 // Approved Leonida art: select either/both 32-inch receivers without disturbing
 // current sports, wrestling, or the 19-image portrait GTA slideshow.
 (function installLeonidaMapBoard(){
@@ -605,3 +674,4 @@ function openLibraryBoard(boardId,pageId){
   });return true;
  };
 })();
+

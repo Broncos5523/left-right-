@@ -1,0 +1,32 @@
+name: Verify published Broncos Legends collection
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*broncos-legends*'
+      - 'assets/broncos-legends/**'
+      - 'assets/gamecenter/broncos-legends-banner.png'
+      - 'game-wall-v41-remote.js'
+      - 'game-wall-v47-home-screen.html'
+      - 'left.html'
+      - 'right.html'
+      - 'tests/broncos-legends-production.mjs'
+      - '.github/workflows/verify-broncos-legends-production.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  published:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test tools
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Verify deployed originals and exercise production with mock Firebase commands
+        run: node tests/broncos-legends-production.mjs

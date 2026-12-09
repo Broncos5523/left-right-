@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071323">
+<title>Man Cave Sports Book · Broncos Legends</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071323;color:white;font-family:Arial,sans-serif}
+#gallery{position:fixed;inset:0;overflow:hidden}
+.slide{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .65s ease;will-change:opacity}
+.slide.visible{opacity:1}
+.edge{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(32px) brightness(.35)}
+.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}
+#status{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;font-size:clamp(18px,3vw,32px)}
+#status[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}}
+</style>
+</head>
+<body>
+<main id="gallery" aria-label="Broncos Legends">
+<div class="slide" id="slideA"><img class="edge" alt="" aria-hidden="true"><img class="poster" alt=""></div>
+<div class="slide" id="slideB"><img class="edge" alt="" aria-hidden="true"><img class="poster" alt=""></div>
+<div id="status" role="status">Loading Broncos Legends…</div>
+</main>
+<script type="module" src="./broncos-legends-player.js?v=20261208-1"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+name: Import approved Broncos Legends artwork
+on:
+  push:
+    branches: [broncos-legends-staging]
+    paths:
+      - 'broncos-legends-complete-50.zip'
+      - 'broncos-legends-upload-1.zip'
+      - 'broncos-legends-upload-2.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: broncos-legends-artwork-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/broncos-legends-staging'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: broncos-legends-staging
+      - run: python3 scripts/import-broncos-legends.py
+      - name: Verify JavaScript syntax
+        run: node --input-type=module --check < game-wall-v41-remote.js
+      - name: Commit verified original artwork
+        run: |
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- assets/broncos-legends assets/gamecenter/broncos-legends-banner.png broncos-legends-manifest.json broncos-legends-inventory.json broncos-legends-checksums.sha256 game-wall-v47-home-screen.html ':(glob)broncos-legends-*.zip'
+          git commit -m "Import verified Broncos Legends originals and approved banner"
+          git push origin HEAD:broncos-legends-staging
