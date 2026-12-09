@@ -48,10 +48,42 @@ function extract(d,league='nfl'){
   const known=athlete?all.find(x=>id(x.id)===id(athlete.id))||athlete:null;
   const face=safe(known?.headshot?.href)||(/^\d+$/.test(id(known?.id))?'https://a.espncdn.com/i/headshots/'+(college?'college-football':'nfl')+'/players/full/'+known.id+'.png':'');
   const ci=college?collegeIdentity(t):null;
-  return [{id:id(p.id),abbr:a,team:ci?.name||t?.displayName||t?.name||a,logo:ci?ci.logo:safe(t?.logo)||logoFor(a),name:known?.displayName||known?.fullName||(college&&firstName&&!/\d|touchdown/i.test(firstName)?firstName:'TOUCHDOWN SCORER'),jersey:known?.jersey||'',face,play:text,...(college?{league:'cfb',schoolId:id(t.id),identity:ci}:{})}];
+  return [{id:id(p.id),tid:id(t.id),abbr:a,team:ci?.name||t?.displayName||t?.name||a,logo:ci?ci.logo:safe(t?.logo)||logoFor(a),name:known?.displayName||known?.fullName||(college&&firstName&&!/\d|touchdown/i.test(firstName)?firstName:'TOUCHDOWN SCORER'),jersey:known?.jersey||'',face,play:text,...(college?{league:'cfb',schoolId:id(t.id),identity:ci}:{})}];
  });
 }
-function detector(league='nfl'){let baseline=false,seen=new Set();return {ingest(d){const state=d?.header?.competitions?.[0]?.status?.type?.state||'';if((!Array.isArray(d?.scoringPlays)&&!(league==='cfb'&&(Array.isArray(d?.drives?.previous)||Array.isArray(d?.plays)||state==='pre')))||!state)return [];const events=extract(d,league);if(!baseline||state!=='in'){events.forEach(e=>seen.add(e.id));baseline=true;return []}const out=events.filter(e=>!seen.has(e.id));events.forEach(e=>seen.add(e.id));return out.slice(-1)}}}
+function detector(league='nfl'){
+ let last=null,seen=new Set(),pending=new Map(),credits=new Map();
+ return {ingest(d,now=Date.now()){
+  const c=d?.header?.competitions?.[0],state=c?.status?.type?.state||'';
+  const valid=Array.isArray(d?.scoringPlays)||(league==='cfb'&&(Array.isArray(d?.drives?.previous)||Array.isArray(d?.plays)||state==='pre'));
+  const scores=new Map(arr(c?.competitors).map(x=>[id(x.team?.id),x.score==null||x.score===''?NaN:Number(x.score?.value??x.score)]));
+  if(!valid||!state||scores.size!==2||[...scores].some(([tid,n])=>!tid||!Number.isFinite(n)))return [];
+  const events=extract(d,league),snapshot={state,scores};
+  if(!last||state==='pre'){last=snapshot;pending.clear();credits.clear();events.forEach(e=>seen.add(e.id));return []}
+  if(last.state==='post'){last=snapshot;events.forEach(e=>seen.add(e.id));return []}
+  for(const [tid,n] of scores){
+   const old=last.scores.get(tid);if(!Number.isFinite(old))continue;
+   let credit=credits.get(tid)||{points:0,at:now};
+   if(now-credit.at>45000)credit={points:0,at:now};
+   if(n>old)credit={points:credit.points+n-old,at:now};
+   if(n<old)credit={points:0,at:now};
+   credits.set(tid,credit);
+  }
+  const current=new Set(events.map(e=>e.id));
+  for(const [key,item] of pending)if(!current.has(key)||now-item.at>45000)pending.delete(key);
+  for(const e of events){
+   if(!seen.has(e.id)){seen.add(e.id);pending.set(e.id,{e,at:now})}
+   else if(pending.has(e.id))pending.get(e.id).e=e;
+  }
+  const out=[];
+  for(const [key,item] of pending){
+   const credit=credits.get(item.e.tid);
+   if(credit?.points>=6){credit.points-=6;pending.delete(key);out.push({...item.e,confirmedScore:scores.get(item.e.tid)})}
+  }
+  last=snapshot;
+  return out.slice(-1);
+ }};
+}
 const css=String.raw`
 .tdfx{position:absolute;inset:0;overflow:hidden;background:#000;color:white;font-family:Arial,Helvetica,sans-serif;isolation:isolate;z-index:99999;pointer-events:none;container-type:inline-size}
 .tdfx canvas{position:absolute;inset:0;width:100%;height:100%}.tdfx-wing-logo{position:absolute;left:7%;top:32%;width:86%;aspect-ratio:1;display:grid;place-items:center;filter:drop-shadow(0 0 12px var(--primary));animation:tdfx-pop .8s ease-out both}.tdfx-wing-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:radial-gradient(ellipse,#08090d 15%,transparent 68%)}.tdfx-wing-logo b{font-size:30cqw;font-style:italic}
@@ -89,3 +121,4 @@ function mount(host,kind,event,duration=8000){
 }
 global.ManCaveTouchdownFX={teams:TEAMS,collegeIdentity,schoolChants,extract,detector,mount};
 })(typeof window==='undefined'?globalThis:window);
+

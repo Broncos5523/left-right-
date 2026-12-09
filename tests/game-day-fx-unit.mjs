@@ -1,0 +1,48 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import {football,hockey} from './game-day-fx-fixtures.mjs';
+const context=vm.createContext({console});
+for(const file of ['touchdown-fx-v1.js','nhl-goal-fx-v1.js'])vm.runInContext(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'),context);
+const td=context.ManCaveTouchdownFX,nhl=context.ManCaveNHLGoalFX;
+assert.equal(Object.keys(td.teams).length,32);assert.equal(Object.keys(nhl.teams).length,32);
+for(const abbr of Object.keys(td.teams)){
+ const detector=td.detector();assert.equal(detector.ingest(football({abbr})).length,0);
+ const result=detector.ingest(football({abbr,score:6,plays:['td-1']}));
+ assert.equal(result.length,1);assert.equal(result[0].abbr,abbr);assert.equal(result[0].name,'Courtland Sutton');assert.equal(result[0].tid,'7');assert.equal(result[0].confirmedScore,6);
+ assert.equal(detector.ingest(football({abbr,score:7,plays:['td-1']})).length,0);
+}
+for(const abbr of Object.keys(nhl.teams)){
+ const detector=nhl.detector();assert.equal(detector.ingest(hockey({abbr})).length,0);
+ const result=detector.ingest(hockey({abbr,score:1,plays:['goal-1']}));
+ assert.equal(result.length,1);assert.equal(result[0].abbr,abbr);assert.equal(result[0].name,'David Pastrnak');
+ assert.equal(detector.ingest(hockey({abbr,score:1,plays:['goal-1']})).length,0);
+}
+for(const [name,create,fixture,points] of [['football',()=>td.detector(),football,6],['hockey',()=>nhl.detector(),hockey,1]]){
+ let detector=create();detector.ingest(fixture());
+ assert.equal(detector.ingest(fixture({plays:['early-play']})).length,0,name+' waits for scoreboard');
+ assert.equal(detector.ingest(fixture({score:points,plays:['early-play']})).length,1,name+' accepts later scoreboard');
+ detector=create();detector.ingest(fixture());
+ assert.equal(detector.ingest(fixture({score:points})).length,0,name+' waits for scoring play');
+ assert.equal(detector.ingest(fixture({score:points,plays:['late-play']})).length,1,name+' accepts later scoring play');
+ detector=create();assert.equal(detector.ingest(fixture({score:points,plays:['historical']})).length,0,name+' suppresses historical replay');
+ assert.equal(detector.ingest(fixture({score:points,plays:['historical']})).length,0);
+ detector=create();detector.ingest(fixture());
+ assert.equal(detector.ingest(fixture({score:points,plays:['winner'],state:'post'})).length,1,name+' accepts last live score as game ends');
+ assert.equal(detector.ingest(fixture({score:points*2,plays:['winner','late-edit'],state:'post'})).length,0,name+' ignores postgame edits');
+ detector=create();detector.ingest(fixture(),0);detector.ingest(fixture({score:points}),1000);
+ assert.equal(detector.ingest(fixture({score:points,plays:['expired']}),47000).length,0,name+' expires stale score credit');
+ detector=create();detector.ingest(fixture());assert.equal(detector.ingest({}).length,0);
+ assert.equal(detector.ingest(fixture({score:points,plays:['after-error']})).length,1,name+' recovers after malformed feed');
+}
+let detector=td.detector();detector.ingest(football());
+const invalid=football({score:3,plays:['not-a-td']});invalid.scoringPlays[0].scoreValue=3;invalid.scoringPlays[0].type.text='Field Goal';
+assert.equal(detector.ingest(invalid).length,0);
+const overturned=football({score:6,plays:['overturned']});overturned.scoringPlays[0].text='No touchdown - overturned';
+assert.equal(detector.ingest(overturned).length,0);
+detector=td.detector('cfb');detector.ingest(football({league:'cfb',abbr:'ARIZ'}));
+const college=detector.ingest(football({league:'cfb',abbr:'ARIZ',score:6,plays:['college']}));
+assert.equal(college.length,1);assert.equal(college[0].identity.slogan,'BEAR DOWN');
+const shootout=hockey({score:1,plays:['shootout']});shootout.scoringPlays[0].shootout=true;
+detector=nhl.detector();detector.ingest(hockey());assert.equal(detector.ingest(shootout).length,0);
+console.log('PASS detectors: all 32 NFL and NHL identities, scorer selection, both feed-update orders, duplicate/history suppression, final winning scores, malformed-feed recovery, overturned plays, stale credits, college football, shootouts');

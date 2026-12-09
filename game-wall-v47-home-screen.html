@@ -883,6 +883,7 @@ function renderSettings(){
  node.insertAdjacentHTML('afterbegin','<section id="touchdownFXSettings" class="settingsConnections" style="margin-bottom:12px"></section>');
  window.ManCaveTouchdownSettings?.render?.();
  node.insertAdjacentHTML('afterbegin','<section id="nhlGoalFXSettings" class="settingsConnections" style="margin-bottom:12px"></section>');
+ node.insertAdjacentHTML('afterbegin','<section class="settingsConnections" style="margin-bottom:12px"><div class="settingsHeading"><strong>GAME DAY FX</strong><span>Automatic celebrations</span></div><p style="color:#a7c4d7;font-size:12px;line-height:1.5">Follow the game assigned to your wings and 32″ landscape Analytics Center. Use LIVE SYNC to match your broadcast; celebrations last eight seconds and return to the current board.</p></section>');
  window.ManCaveNHLSettings?.render?.();
  node.insertAdjacentHTML('beforeend','<section class="settingsBridge"><div class="settingsHeading"><strong>Firebase & Board Connections</strong><span>Live controls</span></div><div id="liveBridge"></div></section>');
  window.ManCaveBridge?.render?.();
@@ -921,7 +922,7 @@ render();
 })();
 </script>
 <script src="./game-wall-v43-wall-sync.js?v=v46-20261117"></script>
-<script type="module" src="./game-wall-v41-remote.js?v=broncos-legends-third-20261209-1"></script>
+<script type="module" src="./game-wall-v41-remote.js?v=game-day-fx-20261209-1"></script>
 <script src="./game-wall-v12-tune.js" defer></script>
 <script type="module" src="./game-wall-v42-logo-lineup.js"></script>
 <script type="module" src="./game-wall-v47-streaming-cloudflare.js?v=v47-xfinity-stage"></script>
@@ -931,4 +932,5 @@ render();
 <script type="module" src="./game-wall-v47-networks-cloudflare.js?v=v47-xfinity-stage"></script>
 </body>
 </html>
+
 

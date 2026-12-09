@@ -12,7 +12,7 @@ const nflAssignment=v=>!!v&&((v.type==='team'&&/^(nfl|cfb)-/.test(String(v.game|
 function tdRender(){
  const node=document.getElementById('touchdownFXSettings');if(!node)return;
  const blocked=!state.user||state.user.isAnonymous||tdBusy;
- node.innerHTML='<div class="settingsHeading"><strong>Touchdown celebrations</strong><span>NFL + College Football · automatic</span></div><label style="display:flex;align-items:center;gap:10px;color:#f2f6fb;font-weight:bold;padding:10px 0"><input type="checkbox" id="tdfxEnable" '+(td.enabled?'checked':'')+'> Enable both wings + 32″ Analytics</label><button class="btn primary" type="button" id="tdfxSave" '+(blocked?'disabled':'')+'>Save celebration settings</button><p style="color:#a7c4d7;font-size:11px;line-height:1.4" role="status">'+safe(tdMessage||(!state.user||state.user.isAnonymous?'Sign in to save settings.':'Applies to assigned NFL and college football boards. Eight seconds, then normal stats resume.'))+'</p>';
+ node.innerHTML='<div class="settingsHeading"><strong>Touchdown celebrations</strong><span>NFL + College Football · automatic</span></div><label style="display:flex;align-items:center;gap:10px;color:#f2f6fb;font-weight:bold;padding:10px 0"><input type="checkbox" id="tdfxEnable" '+(td.enabled?'checked':'')+'> Enable both wings + 32″ Analytics</label><button class="btn primary" type="button" id="tdfxSave" '+(blocked?'disabled':'')+'>Save celebration settings</button><p style="color:#a7c4d7;font-size:11px;line-height:1.4" role="status">'+safe(tdMessage||(!state.user||state.user.isAnonymous?'Sign in to save settings.':'Automatic scoring-team fireworks on both wings; scorer and team slogan on 32″ Analytics. Eight seconds, then stats resume. Timing follows LIVE SYNC above.'))+'</p>';
  node.querySelector('#tdfxEnable').onchange=e=>{td.enabled=e.target.checked;tdMessage='Unsaved changes';node.querySelector('[role=status]').textContent=tdMessage;};
 
  node.querySelector('#tdfxSave').onclick=tdSave;
@@ -38,7 +38,7 @@ const nhlAssignment=v=>!!v&&((v.type==='team'&&String(v.game||'').startsWith('nh
 function nhlRender(){
  const node=document.getElementById('nhlGoalFXSettings');if(!node)return;
  const blocked=!state.user||state.user.isAnonymous||nhlBusy;
- node.innerHTML='<div class="settingsHeading"><strong>NHL goal celebrations</strong><span>Automatic · visual only</span></div><label style="display:flex;align-items:center;gap:10px;color:#f2f6fb;font-weight:bold;padding:10px 0"><input type="checkbox" id="nhlfxEnable" '+(nhlEnabled?'checked':'')+(blocked?' disabled':'')+'> Enable synchronized goals</label><p style="color:#a7c4d7;font-size:11px;line-height:1.4" role="status">'+safe(nhlStatus||'Both wings + 32″ Analytics. Follows master Live Sync; no sound.')+'</p><a href="./nhl-goal-fx-preview.html" target="_blank" rel="noopener noreferrer" style="color:#8dd3ff;font-size:12px">Open animation preview</a>';
+ node.innerHTML='<div class="settingsHeading"><strong>NHL goal celebrations</strong><span>Automatic · visual only</span></div><label style="display:flex;align-items:center;gap:10px;color:#f2f6fb;font-weight:bold;padding:10px 0"><input type="checkbox" id="nhlfxEnable" '+(nhlEnabled?'checked':'')+(blocked?' disabled':'')+'> Enable synchronized goals</label><p style="color:#a7c4d7;font-size:11px;line-height:1.4" role="status">'+safe(nhlStatus||'Automatic centered team logo, moving spotlights and pulsing goal light. Both wings + 32″ Analytics; eight seconds, then stats resume. Timing follows LIVE SYNC above. Visual only.')+'</p><a href="./nhl-goal-fx-preview.html" target="_blank" rel="noopener noreferrer" style="color:#8dd3ff;font-size:12px">Open animation preview</a>';
  node.querySelector('#nhlfxEnable').onchange=e=>nhlSave(e.target.checked);
 }
 async function nhlSave(next){
@@ -674,5 +674,6 @@ function openLibraryBoard(boardId,pageId){
   });return true;
  };
 })();
+
 
 
