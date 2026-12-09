@@ -585,15 +585,23 @@ function openLibraryBoard(boardId,pageId){
 (function installBroncosMomentsBoard(){
  const bridge=window.ManCaveBridge;if(!bridge||typeof bridge.openLibraryBoard!=='function')return;
  const previous=bridge.openLibraryBoard;
+ const momentTitles=["The 11-Second Miracle","The Drive","The Fumble","Von Miller — Super Bowl MVP","Atwater vs. Okoye","The Giants Comeback","The Helicopter","Back-to-Back Champions","Elway's Last Ride","Champ's 100-Yard Return","Peyton Manning Signs","Seven Touchdowns","55 Touchdowns","Touchdown No. 509","C.J. Anderson's Walk-Off","Manning vs. Brady — The Final Showdown","Von Miller's Strip Sacks","This One's for Pat","Peyton’s Farewell","Surtain’s 100-Yard Pick-Six","Talib’s 103-Yard Pick-Six","Terrell Davis — 2,000 Yards","Terrell Davis — Super Bowl MVP","The Original AFC Champions","The Monday Night Blizzard","Jason Elam — The 63-Yard Bomb","Matt Prater — The 64-Yard Record","The Block in the Bayou","The Kansas City Stunner","The Birth of Tebowmania","Tebow Time","Rod Smith — The First Catch","Peyton Manning — The Passing King","The Mile High Miracle Worker","The Drive II","The Mile High Salute","The California Comeback","The Revenge Tour","Revenge Against Jacksonville","Conquering Arrowhead"];
  bridge.openLibraryBoard=function(boardId,pageId){
   if(boardId!=='broncos-greatest-moments')return previous(boardId,pageId);
   const content='<img src="./assets/gamecenter/broncos-greatest-moments-banner.jpg" alt="Broncos Greatest Moments — 40 historic moments" style="display:block;width:100%;height:auto;max-height:34vh;object-fit:contain;border-radius:9px;border:1px solid #425c70;background:#050713;margin:8px 0 14px">'+
-  '<h4 class="liveDestinationHeading">Send to the 32-inch landscape TV</h4>'+boardDestinationTiles([['analytics','32″ Landscape · Analytics Center']],'data-broncos-moments-target',['analytics'])+
-  '<p class="liveDestinationHelp">All 40 moments play automatically, eight seconds per photograph. The display starts at moment 1 with controls hidden. Other TVs remain unchanged. Send a live game to Analytics Center to return to sports analytics.</p>';
-  if(!liveModalBase('Broncos Greatest Moments','40 approved historic moments · continuous full-screen rotation',content,'Send Greatest Moments to TV'))return false;
+  
+  '<h4 class="liveDestinationHeading">Playback mode</h4><div class="liveDestinationGrid liveBoardContentGrid" role="radiogroup" aria-label="Playback mode">'+
+  [['shuffle','Shuffle rotation','All 40 moments, random order; no repeat until a full cycle'],['sequential','Sequential rotation','Moments 1–40 in the approved order'],['single','Select a moment','Loop one historic moment and its photographs']].map(([id,name,hint])=>'<label class="liveDestinationTile liveContentTile"><input type="radio" name="broncosPlayback" value="'+id+'"'+(id==='shuffle'?' checked':'')+'><span class="liveDestinationTick" aria-hidden="true">✓</span><span class="liveDestinationTitle">'+name+'</span><span class="liveDestinationHint">'+hint+'</span></label>').join('')+'</div>'+
+  '<div id="broncosMomentPicker" hidden style="margin:12px 0"><label for="broncosMomentSelect" style="display:block;margin-bottom:6px;font-weight:700">Choose one of 40 moments</label><select id="broncosMomentSelect" style="width:100%;padding:12px;border-radius:10px;background:#14243b;color:white;border:1px solid #48617b;font:inherit">'+momentTitles.map((t,i)=>'<option value="'+i+'">'+(i+1)+' · '+safe(t)+'</option>').join('')+'</select></div>'+
+  '<h4 class="liveDestinationHeading">Destination</h4><div class="liveDestinationGrid"><label class="liveDestinationTile"><input type="checkbox" data-broncos-moments-target="analytics" checked><span class="liveDestinationTick" aria-hidden="true">✓</span><span class="liveDestinationTitle">32″ Landscape</span><span class="liveDestinationHint">Advanced Analytics Center · full 16:9</span></label></div>'+
+  '<p class="liveDestinationHelp">Eight seconds per photograph. Other TVs stay unchanged. Send a live game to Analytics Center to restore sports analytics.</p>';
+  if(!liveModalBase('Broncos Greatest Moments','40 approved historic moments · choose your playback mode',content,'Send Greatest Moments to TV'))return false;
+  document.querySelectorAll('#modalBody input[name="broncosPlayback"]').forEach(n=>n.addEventListener('change',()=>{document.getElementById('broncosMomentPicker').hidden=document.querySelector('#modalBody input[name="broncosPlayback"]:checked')?.value!=='single'}));
   document.getElementById('liveModalSend')?.addEventListener('click',()=>{
    if(!document.querySelector('#modalBody [data-broncos-moments-target]:checked')){document.getElementById('liveModalStatus').textContent='Select the 32-inch landscape TV first.';return;}
-   submitBridgeModal({analytics:{type:'broncos-moments',updatedAt:Date.now()}});
+   const mode=document.querySelector('#modalBody input[name="broncosPlayback"]:checked')?.value||'shuffle';
+   const moment=Number(document.getElementById('broncosMomentSelect').value);
+   submitBridgeModal({analytics:{type:'broncos-moments',mode,moment:mode==='single'?moment:0,updatedAt:Date.now()}});
   });return true;
  };
 })();
