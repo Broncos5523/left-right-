@@ -164,7 +164,7 @@ function listen(){
   unsubs.push(onValue(ref(db,'screens/'+path),snap=>{
     state[side]=snap.val();
     window.dispatchEvent(new CustomEvent('man-cave-board-update',{
-      detail:{side,label:side==='third'?thirdLabel(state[side]):side==='analytics'?(state.analytics?.type==='gta-map'?'GTA VI · Leonida Map':state.analytics?.type==='analytics'?'Sports analytics · '+String(state.analytics.league||''):'No assignment'):label(state[side]),
+      detail:{side,label:side==='third'?thirdLabel(state[side]):side==='analytics'?(state.analytics?.type==='broncos-moments'?'Broncos Greatest Moments':state.analytics?.type==='gta-map'?'GTA VI · Leonida Map':state.analytics?.type==='analytics'?'Sports analytics · '+String(state.analytics.league||''):'No assignment'):label(state[side]),
      assignment:state[side]}
     }));
     if(!state.busy)state.message='Signed in · Saved Firebase assignments loaded (not TV receipts).';
@@ -543,6 +543,75 @@ function openLibraryBoard(boardId,pageId){
   };
 })();
 
+// Broncos Legends uses only the selected wing assignment paths.
+(function installBroncosLegends(){
+ const bridge=window.ManCaveBridge;
+ if(!bridge||typeof bridge.openLibraryBoard!=='function')return;
+ const previous=bridge.openLibraryBoard;
+ async function open(){
+  if(!liveModalBase('Broncos Legends','45 players · 5 coaches','<p id="legendsLoading" role="status">Loading your legends…</p>','Send to selected TVs'))return;
+  const loading=document.getElementById('legendsLoading');
+  const sendButton=document.getElementById('liveModalSend');
+  if(sendButton)sendButton.disabled=true;
+  let available;
+  try{
+   const response=await fetch('./broncos-legends-manifest.json',{cache:'no-store'});
+   if(!response.ok)throw Error('Catalog unavailable');
+   const roster=await response.json();
+   if(!Array.isArray(roster)||roster.length!==50||new Set(roster.map(x=>x.id)).size!==50)throw Error('Invalid catalog');
+   available=roster.filter(x=>x.published===true&&/^assets\/broncos-legends\/[a-z0-9-]+\.(?:jpe?g|png|webp)$/.test(x.path));
+  }catch(e){if(loading.isConnected)loading.textContent='Poster catalog temporarily unavailable. Close and reopen to retry.';return;}
+  if(!loading.isConnected)return;
+  if(available.length!==50){loading.textContent='Your 50 legends are awaiting artwork publication. Existing TV assignments are unchanged.';return;}
+  loading.outerHTML='<div class="legendsModes" role="radiogroup" aria-label="Legends playback mode">'+
+   [['random','Random Rotation','All 50 legends · shuffled without repeats'],['static','Individual Legend','Keep one poster displayed'],['custom','Custom Rotation','Choose two or more legends for your own shuffle']].map(([id,name,hint])=>'<label><input type="radio" name="legendsMode" value="'+id+'"'+(id==='random'?' checked':'')+'><span><b>'+name+'</b><small>'+hint+'</small></span></label>').join('')+'</div>'+
+   '<label class="legendsControls" id="legendsTiming">Seconds per poster<input id="legendsSeconds" type="number" inputmode="numeric" min="10" max="300" step="5" value="30"></label>'+
+   '<div class="legendsChooser" id="legendsChooser" hidden><input class="legendsSearch" id="legendsSearch" type="search" placeholder="Find a player or coach" aria-label="Find a legend"><p class="legendsCount" id="legendsCount" role="status"></p><div class="legendsGrid">'+
+   available.map(x=>'<button type="button" data-legend="'+safe(x.id)+'" aria-label="Select '+safe(x.name)+'" aria-pressed="false"><img src="./'+safe(x.path)+'" alt="'+safe(x.name)+' poster" loading="lazy" decoding="async"><span>'+safe(x.name)+'</span></button>').join('')+'</div></div>'+
+   '<h4 class="liveDestinationHeading">Portrait TV destinations</h4>'+boardDestinationTiles([['left','Left Wing'],['right','Right Wing']],'data-legends-target',[])+
+   '<p class="liveDestinationHelp">Choose either wing or both. Each TV shuffles independently. Only the checked TVs change.</p>';
+  let single=available[0].id;
+  const selected=new Set();
+  const body=document.getElementById('modalBody');
+  const getMode=()=>body.querySelector('input[name="legendsMode"]:checked').value;
+  const refresh=()=>{
+   const mode=getMode();
+   document.getElementById('legendsChooser').hidden=mode==='random';
+   document.getElementById('legendsTiming').hidden=mode==='static';
+   body.querySelectorAll('[data-legend]').forEach(button=>button.setAttribute('aria-pressed',String(mode==='static'?button.dataset.legend===single:mode==='custom'&&selected.has(button.dataset.legend))));
+   document.getElementById('legendsCount').textContent=mode==='custom'?selected.size+' selected · choose at least 2':'Choose one of 50 legends';
+  };
+  body.querySelectorAll('input[name="legendsMode"]').forEach(input=>input.addEventListener('change',refresh));
+  body.querySelectorAll('[data-legend]').forEach(button=>button.addEventListener('click',()=>{
+   const id=button.dataset.legend;
+   if(getMode()==='custom'){if(selected.has(id))selected.delete(id);else selected.add(id);}else single=id;
+   refresh();
+  }));
+  document.getElementById('legendsSearch').addEventListener('input',event=>{
+   const term=event.target.value.trim().toLocaleLowerCase();
+   body.querySelectorAll('[data-legend]').forEach(button=>button.hidden=!button.textContent.toLocaleLowerCase().includes(term));
+  });
+  refresh();
+  if(!sendButton)return;
+  sendButton.disabled=false;
+  sendButton.addEventListener('click',()=>{
+   const sides=[...body.querySelectorAll('[data-legends-target]:checked')].map(input=>input.dataset.legendsTarget);
+   const status=document.getElementById('liveModalStatus'),mode=getMode();
+   if(!sides.length){status.textContent='Choose Left Wing, Right Wing, or both.';return;}
+   if(mode==='custom'&&selected.size<2){status.textContent='Choose at least two legends for your custom rotation.';return;}
+   const seconds=Number(document.getElementById('legendsSeconds').value);
+   if(mode!=='static'&&(!Number.isFinite(seconds)||seconds<10||seconds>300)){status.textContent='Choose a poster duration from 10 to 300 seconds.';return;}
+   const command={type:'broncos-legends',view:mode,seconds:mode==='static'?30:seconds,updatedAt:Date.now()};
+   if(mode==='static')command.legend=single;
+   if(mode==='custom')command.legends=[...selected];
+   const patch={};
+   for(const side of sides)patch[side]={...command};
+   submitBridgeModal(patch);
+  });
+ }
+ bridge.openLibraryBoard=function(id,page){if(id==='broncos-legends'){open();return true;}return previous(id,page);};
+})();
+
 // Approved Leonida art: select either/both 32-inch receivers without disturbing
 // current sports, wrestling, or the 19-image portrait GTA slideshow.
 (function installLeonidaMapBoard(){
@@ -581,31 +650,28 @@ function openLibraryBoard(boardId,pageId){
 })();
 
 
-/* Broncos Legends: gated until original artwork is published. */
-(function installBroncosLegends(){
- const bridge=window.ManCaveBridge;
- if(!bridge||typeof bridge.openLibraryBoard!=='function')return;
+// Broncos Greatest Moments: only the existing 32-inch landscape receiver.
+(function installBroncosMomentsBoard(){
+ const bridge=window.ManCaveBridge;if(!bridge||typeof bridge.openLibraryBoard!=='function')return;
  const previous=bridge.openLibraryBoard;
- const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- async function open(){
-  if(!liveModalBase('Broncos Legends','45 players · 5 coaches','<p id="legendsLoading">Checking published poster assets…</p>','Send to selected TVs'))return;
-  const send=document.getElementById('liveModalSend');send.disabled=true;
-  let roster;
-  try{const res=await fetch('./broncos-legends-manifest.json',{cache:'no-store'});if(!res.ok)throw Error('Manifest unavailable');roster=await res.json();}catch(e){document.getElementById('legendsLoading')?.replaceChildren('Poster catalog unavailable. No assignments changed.');return;}
-  const loading=document.getElementById('legendsLoading');if(!loading)return;
-  const available=roster.filter(x=>x.published===true);
-  if(!available.length){loading.textContent='50 legends cataloged. Original artwork has not been published yet. Existing TV assignments are unchanged.';return;}
-  loading.outerHTML='<div class="gtaModeChoices"><label><input type="radio" name="legendsMode" value="random" checked><span><b>Shuffled rotation</b><small>30 seconds per poster · no repeats until cycle ends</small></span></label><label><input type="radio" name="legendsMode" value="static"><span><b>Single legend</b><small>Choose a poster below</small></span></label></div><div class="gtaPickerGrid" id="legendsTiles">'+available.map((x,i)=>'<button type="button" data-legend="'+safe(x.id)+'" class="'+(i===0?'selected':'')+'"><img style="object-fit:contain" src="./'+safe(x.path)+'" alt="" loading="lazy"><span>'+safe(x.name)+'</span></button>').join('')+'</div><h4 class="liveDestinationHeading">Portrait TV destinations</h4>'+boardDestinationTiles([['left','Left Wing'],['right','Right Wing']],'data-legends-target',[])+'<p class="liveDestinationHelp">Only the selected TVs will change.</p>';
-  let selected=available[0].id;
-  document.querySelectorAll('[data-legend]').forEach(b=>b.onclick=()=>{selected=b.dataset.legend;document.querySelectorAll('[data-legend]').forEach(x=>x.classList.toggle('selected',x===b));document.querySelector('input[name="legendsMode"][value="static"]').checked=true;});
-  send.disabled=false;
-  send.addEventListener('click',()=>{
-   const sides=[...document.querySelectorAll('[data-legends-target]:checked')].map(x=>x.dataset.legendsTarget);
-   if(!sides.length){document.getElementById('liveModalStatus').textContent='Choose at least one wing TV.';return;}
-   const fixed=document.querySelector('input[name="legendsMode"]:checked').value==='static',now=Date.now(),patch={};
-   for(const side of sides)patch[side]={type:'broncos-legends',view:fixed?'static':'random',legend:fixed?selected:'',seconds:30,updatedAt:now};
-   submitBridgeModal(patch);
-  });
- }
- bridge.openLibraryBoard=function(id,page){if(id==='broncos-legends'){open();return true;}return previous(id,page);};
+ const momentTitles=["The 11-Second Miracle","The Drive","The Fumble","Von Miller — Super Bowl MVP","Atwater vs. Okoye","The Giants Comeback","The Helicopter","Back-to-Back Champions","Elway's Last Ride","Champ's 100-Yard Return","Peyton Manning Signs","Seven Touchdowns","55 Touchdowns","Touchdown No. 509","C.J. Anderson's Walk-Off","Manning vs. Brady — The Final Showdown","Von Miller's Strip Sacks","This One's for Pat","Peyton’s Farewell","Surtain’s 100-Yard Pick-Six","Talib’s 103-Yard Pick-Six","Terrell Davis — 2,000 Yards","Terrell Davis — Super Bowl MVP","The Original AFC Champions","The Monday Night Blizzard","Jason Elam — The 63-Yard Bomb","Matt Prater — The 64-Yard Record","The Block in the Bayou","The Kansas City Stunner","The Birth of Tebowmania","Tebow Time","Rod Smith — The First Catch","Peyton Manning — The Passing King","The Mile High Miracle Worker","The Drive II","The Mile High Salute","The California Comeback","The Revenge Tour","Revenge Against Jacksonville","Conquering Arrowhead"];
+ bridge.openLibraryBoard=function(boardId,pageId){
+  if(boardId!=='broncos-greatest-moments')return previous(boardId,pageId);
+  const content='<img src="./assets/gamecenter/broncos-greatest-moments-banner.jpg" alt="Broncos Greatest Moments — 40 historic moments" style="display:block;width:100%;height:auto;max-height:34vh;object-fit:contain;border-radius:9px;border:1px solid #425c70;background:#050713;margin:8px 0 14px">'+
+  
+  '<h4 class="liveDestinationHeading">Playback mode</h4><div class="liveDestinationGrid liveBoardContentGrid" role="radiogroup" aria-label="Playback mode">'+
+  [['shuffle','Shuffle rotation','All 40 moments, random order; no repeat until a full cycle'],['sequential','Sequential rotation','Moments 1–40 in the approved order'],['single','Select a moment','Loop one historic moment and its photographs']].map(([id,name,hint])=>'<label class="liveDestinationTile liveContentTile"><input type="radio" name="broncosPlayback" value="'+id+'"'+(id==='shuffle'?' checked':'')+'><span class="liveDestinationTick" aria-hidden="true">✓</span><span class="liveDestinationTitle">'+name+'</span><span class="liveDestinationHint">'+hint+'</span></label>').join('')+'</div>'+
+  '<div id="broncosMomentPicker" hidden style="margin:12px 0"><label for="broncosMomentSelect" style="display:block;margin-bottom:6px;font-weight:700">Choose one of 40 moments</label><select id="broncosMomentSelect" style="width:100%;padding:12px;border-radius:10px;background:#14243b;color:white;border:1px solid #48617b;font:inherit">'+momentTitles.map((t,i)=>'<option value="'+i+'">'+(i+1)+' · '+safe(t)+'</option>').join('')+'</select></div>'+
+  '<h4 class="liveDestinationHeading">Destination</h4><div class="liveDestinationGrid"><label class="liveDestinationTile"><input type="checkbox" data-broncos-moments-target="analytics" checked><span class="liveDestinationTick" aria-hidden="true">✓</span><span class="liveDestinationTitle">32″ Landscape</span><span class="liveDestinationHint">Advanced Analytics Center · full 16:9</span></label></div>'+
+  '<p class="liveDestinationHelp">Eight seconds per photograph. Other TVs stay unchanged. Send a live game to Analytics Center to restore sports analytics.</p>';
+  if(!liveModalBase('Broncos Greatest Moments','40 approved historic moments · choose your playback mode',content,'Send Greatest Moments to TV'))return false;
+  document.querySelectorAll('#modalBody input[name="broncosPlayback"]').forEach(n=>n.addEventListener('change',()=>{document.getElementById('broncosMomentPicker').hidden=document.querySelector('#modalBody input[name="broncosPlayback"]:checked')?.value!=='single'}));
+  document.getElementById('liveModalSend')?.addEventListener('click',()=>{
+   if(!document.querySelector('#modalBody [data-broncos-moments-target]:checked')){document.getElementById('liveModalStatus').textContent='Select the 32-inch landscape TV first.';return;}
+   const mode=document.querySelector('#modalBody input[name="broncosPlayback"]:checked')?.value||'shuffle';
+   const moment=Number(document.getElementById('broncosMomentSelect').value);
+   submitBridgeModal({analytics:{type:'broncos-moments',mode,moment:mode==='single'?moment:0,updatedAt:Date.now()}});
+  });return true;
+ };
 })();
+

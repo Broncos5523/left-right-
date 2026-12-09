@@ -1,3 +1,28 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Broncos Legends</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071323;color:white;font-family:Arial,sans-serif}#bg,#poster{position:absolute;inset:0;width:100%;height:100%;object-position:center}#bg{object-fit:cover;filter:blur(32px) brightness(.35);transform:scale(1.08)}#poster{object-fit:contain}#status{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px}#status[hidden]{display:none}</style></head><body><img id="bg" alt="" aria-hidden="true"><img id="poster" alt="" hidden><div id="status">Loading Broncos Legends…</div><script>
-(async()=>{const p=new URLSearchParams(location.search),fixed=p.get('mode')==='static',secs=Math.max(10,Math.min(300,Number(p.get('seconds'))||30)),img=document.getElementById('poster'),bg=document.getElementById('bg'),status=document.getElementById('status');let list=[];try{const r=await fetch('./broncos-legends-manifest.json',{cache:'no-store'});if(!r.ok)throw Error();list=(await r.json()).filter(x=>x.published===true);}catch(e){status.textContent='Poster catalog unavailable';return;}if(!list.length){status.textContent='Broncos Legends artwork pending';return;}let bag=[],last='',attempts=0;function draw(){bag=[...list];for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];}if(bag.length>1&&bag[0].id===last)[bag[0],bag[1]]=[bag[1],bag[0]];}function next(){if(!bag.length)draw();show(bag.shift());}function show(x){const pre=new Image();pre.onload=()=>{img.src=pre.src;img.alt=x.name;img.hidden=false;bg.src=pre.src;status.hidden=true;last=x.id;attempts=0;if(!fixed)setTimeout(next,secs*1000);};pre.onerror=()=>{if(fixed||++attempts>=list.length){status.hidden=false;status.textContent='Poster temporarily unavailable';if(!fixed){attempts=0;setTimeout(next,secs*1000);}}else setTimeout(next,1000);};pre.src='./'+x.path;}if(fixed){const chosen=list.find(x=>x.id===p.get('legend'));if(!chosen){status.textContent='Selected legend is unavailable';return;}show(chosen);}else next();})();
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071323">
+<title>Man Cave Sports Book · Broncos Legends</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071323;color:white;font-family:Arial,sans-serif}
+#gallery{position:fixed;inset:0;overflow:hidden}
+.slide{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .65s ease;will-change:opacity}
+.slide.visible{opacity:1}
+.edge{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(32px) brightness(.35)}
+.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}
+#status{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;font-size:clamp(18px,3vw,32px)}
+#status[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}}
+</style>
+</head>
+<body>
+<main id="gallery" aria-label="Broncos Legends">
+<div class="slide" id="slideA"><img class="edge" alt="" aria-hidden="true"><img class="poster" alt=""></div>
+<div class="slide" id="slideB"><img class="edge" alt="" aria-hidden="true"><img class="poster" alt=""></div>
+<div id="status" role="status">Loading Broncos Legends…</div>
+</main>
+<script type="module" src="./broncos-legends-player.js?v=20261208-1"></script>
+</body>
+</html>

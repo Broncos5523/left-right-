@@ -1,0 +1,50 @@
+name: Verify Broncos Legends integration
+on:
+  push:
+    branches: [broncos-legends-staging]
+    paths:
+      - '*broncos-legends*'
+      - 'game-wall-v41-remote.js'
+      - 'game-wall-v47-home-screen.html'
+      - 'left.html'
+      - 'right.html'
+      - 'tests/broncos-legends.mjs'
+      - '.github/workflows/verify-broncos-legends.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '*broncos-legends*'
+      - 'game-wall-v41-remote.js'
+      - 'game-wall-v47-home-screen.html'
+      - 'left.html'
+      - 'right.html'
+      - 'tests/broncos-legends.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JavaScript syntax
+        run: |
+          node --input-type=module --check < game-wall-v41-remote.js
+          node --input-type=module --check < broncos-legends-player.js
+          node --input-type=module --check < broncos-legends-shared.js
+          python3 -m py_compile scripts/import-broncos-legends.py
+      - name: Install browser test tools
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Test real controller and portrait receivers with mock assignments
+        run: |
+          python3 -m http.server 8877 --bind 127.0.0.1 >/tmp/legends-server.log 2>&1 &
+          for i in {1..20}; do curl --silent --fail http://127.0.0.1:8877/broncos-legends-tv.html >/dev/null && break; sleep 1; done
+          node tests/broncos-legends.mjs
+          CONTROLLER_URL=http://127.0.0.1:8877/game-wall-v47-home-screen.html node tests/board-library-cross-screen.mjs
+          node tests/wing-board-library.mjs
