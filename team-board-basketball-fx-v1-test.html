@@ -76,7 +76,7 @@ html[data-tv-board="true"] .stats small {font-size:clamp(12px,1.65vh,19px);line-
 html[data-tv-board="true"] .stats b {font-size:clamp(23px,3.9vh,46px);line-height:1.12}
 html[data-tv-board="true"] .mlb-role {font-size:clamp(11px,1.35vh,16px)}
 </style><script src="./live-sync-v1.js?v=1"></script><style>
-#app .row{position:relative}html[data-tv-board=true] #app .row{overflow:visible}.wing-hot,.wing-cold{border:2px solid var(--wing-glow)!important;border-radius:5px;box-shadow:inset 0 0 9px var(--wing-glow),0 0 12px var(--wing-glow);animation:wingPulse 1.4s ease-in-out infinite}.wing-hot{--wing-glow:#ffad16}.wing-cold{--wing-glow:#49d9ff}@keyframes wingPulse{50%{box-shadow:inset 0 0 3px var(--wing-glow),0 0 4px var(--wing-glow)}}.wing-foul,.wing-state{display:block;font-size:clamp(10px,1.65vh,19px);font-weight:900;margin-top:4px;line-height:1}.wing-foul{color:white}.wing-foul.warn{color:#ffbd30}.wing-foul.danger{color:#ff405c}.wing-state{color:var(--wing-glow)}#nbaFlash.wing-score-hot{border-color:#ffad16;box-shadow:inset 0 0 12px #ffad16}body:has(#nbaFlash.active.wing-score-hot):after{content:'';position:fixed;inset:1px;border:3px solid #ffad16;box-shadow:inset 0 0 14px #ffad16;z-index:900;pointer-events:none;--wing-glow:#ffad16;animation:wingPulse 1.4s ease-in-out infinite}#nbaFlash .f-stats span{flex:1}#nbaFlash .f-stats span:last-child{flex:1.3}#nbaFlash .f-stats{font-size:clamp(12px,2vh,25px)!important}#nbaFlash .f-stats small{white-space:normal}#wingFxTakeover{position:fixed;inset:0;background:#020204;display:flex;flex-direction:column;justify-content:center;gap:2vh;padding:4vh 5vw;text-align:center;z-index:600;border:3px solid var(--accent,#fff);color:white}#wingFxTakeover h1{font-size:4.9vh;margin:0;line-height:1.05}#wingFxTakeover h2{font-size:3.4vh;margin:0}.fx-out{color:#ff496b}.fx-in{color:#37ff8e}.fx-group{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:1vw}.fx-group div{font-weight:900;font-size:clamp(10px,2.1vh,23px);text-transform:uppercase;overflow-wrap:anywhere}.fx-group img,.fx-group .fx-placeholder{width:100%;height:17vh;object-fit:contain}.fx-group span{display:block}.fx-single img{height:30vh;max-width:95%;object-fit:contain}.fx-final{display:grid;grid-template-columns:repeat(3,1fr);gap:2vh;font-weight:900;font-size:5vh}.fx-final small{display:block;font-size:1.7vh;color:#bbb}#wingFxTakeover.fx-foulout{border-color:#ff405c}#wingFxTakeover.fx-foulout h1{color:#ff405c}.fx-placeholder{font-size:12px;display:grid;place-items:center;color:#bbb}</style></head><body><main id="app"></main><script>
+#app .row{position:relative}html[data-tv-board=true] #app .row{overflow:visible}.wing-hot,.wing-cold{border:2px solid var(--wing-glow)!important;border-radius:5px;box-shadow:inset 0 0 9px var(--wing-glow),0 0 12px var(--wing-glow);animation:wingPulse 1.4s ease-in-out infinite}.wing-hot{--wing-glow:#ffad16}.wing-cold{--wing-glow:#49d9ff}@keyframes wingPulse{50%{box-shadow:inset 0 0 3px var(--wing-glow),0 0 4px var(--wing-glow)}}.wing-foul,.wing-state{display:block;font-size:clamp(10px,1.65vh,19px);font-weight:900;margin-top:4px;line-height:1}.wing-foul{color:white}.wing-foul.warn{color:#ffbd30}.wing-foul.danger{color:#ff405c}.wing-state{color:var(--wing-glow)}#nbaFlash.wing-score-hot{border-color:#ffad16;box-shadow:inset 0 0 12px #ffad16}body.wing-hot-flash-active:after{content:'';position:fixed;inset:1px;border:3px solid #ffad16;box-shadow:inset 0 0 14px #ffad16;z-index:900;pointer-events:none;--wing-glow:#ffad16;animation:wingPulse 1.4s ease-in-out infinite}#nbaFlash .f-stats span{flex:1}#nbaFlash .f-stats span:last-child{flex:1.3}#nbaFlash .f-stats{font-size:clamp(12px,2vh,25px)!important}#nbaFlash .f-stats small{white-space:normal}#wingFxTakeover{position:fixed;inset:0;background:#020204;display:flex;flex-direction:column;justify-content:center;gap:2vh;padding:4vh 5vw;text-align:center;z-index:600;border:3px solid var(--accent,#fff);color:white}#wingFxTakeover h1{font-size:4.9vh;margin:0;line-height:1.05}#wingFxTakeover h2{font-size:3.4vh;margin:0}.fx-out{color:#ff496b}.fx-in{color:#37ff8e}.fx-group{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:1vw}.fx-group div{font-weight:900;font-size:clamp(10px,2.1vh,23px);text-transform:uppercase;overflow-wrap:anywhere}.fx-group img,.fx-group .fx-placeholder{width:100%;height:17vh;object-fit:contain}.fx-group span{display:block}.fx-single img{height:30vh;max-width:95%;object-fit:contain}.fx-final{display:grid;grid-template-columns:repeat(3,1fr);gap:2vh;font-weight:900;font-size:5vh}.fx-final small{display:block;font-size:1.7vh;color:#bbb}#wingFxTakeover.fx-foulout{border-color:#ff405c}#wingFxTakeover.fx-foulout h1{color:#ff405c}.fx-placeholder{font-size:12px;display:grid;place-items:center;color:#bbb}</style></head><body><main id="app"></main><script>
 const p=new URLSearchParams(location.search),sport=p.get('sport')||'nba',team=p.get('team')||'Team awaiting assignment';
 /* Isolated full-height styling for mounted LEFT/RIGHT Fire TVs; no change to browser/phone previews. */
 document.documentElement.dataset.tvBoard=p.get('tv')==='1'?'true':'false';
@@ -205,14 +205,14 @@ function shotDetails(p,players,shooter){
 }
 const qs=new URLSearchParams(location.search),sport=qs.get('sport');if(!['nba','cbb'].includes(sport))return;
 const max=sport==='nba'?6:5,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let streaks={current:new Map(),at:new Map()},priorFive=null,priorFouls=new Map(),priorPlayers=new Map(),initialized=false,queue=[],shown=false,shotQueue=[],timer=null,lastLive=false;
+let streaks={current:new Map(),at:new Map()},priorFive=null,priorFouls=new Map(),priorPlayers=new Map(),initialized=false,queue=[],shown=false,shotQueue=[],timer=null,lastLive=false,alertHoldUntil=0;
 const flashActive=()=>document.getElementById('nbaFlash')?.classList.contains('active');
 function stat(item,keys,labels){const idx=item.keys.findIndex(k=>keys.includes(k)),j=idx<0?item.labels.findIndex(k=>labels.includes(k)):idx;return j<0?'—':item.a.stats?.[j]??'—'}
 function person(item){const a=item.a.athlete||{},get=(keys,labels)=>stat(item,keys,labels),pf=get(['fouls','personalfouls'],['pf','fouls']);return{id:String(a.id||''),name:a.displayName||a.fullName||'PLAYER',photo:/^https:\/\//.test(a.headshot?.href||'')?a.headshot.href:'',fouls:pf==='—'||pf===''?null:Number.isFinite(Number(pf))?Number(pf):null,stats:[get(['points'],['pts']),get(['rebounds','totalrebounds'],['reb']),get(['assists'],['ast']),get(['steals'],['stl']),get(['blocks'],['blk']),get(['minutes','minutesplayed'],['min'])]}}
 const photo=p=>p.photo?'<img src="'+esc(p.photo)+'" alt="">':'<div class="fx-placeholder">HEADSHOT UNAVAILABLE</div>';
 const group=items=>'<div class="fx-group" style="--count:'+Math.min(5,Math.max(1,items.length))+'">'+items.map(p=>'<div>'+photo(p)+'<span>'+esc(p.name)+'</span></div>').join('')+'</div>';
 function pump(){
- if(shown||flashActive())return;
+ if(shown||flashActive()||Date.now()<alertHoldUntil)return;
  if(shotQueue.length){const cb=shotQueue.shift();cb();return}
  if(!queue.length||!lastLive)return;
  const item=queue.shift(),el=document.createElement('div');el.id='wingFxTakeover';el.className=item.type==='foulout'?'fx-foulout':'';
@@ -222,7 +222,7 @@ function pump(){
 }
 function snapshot(data,ranked,players,active){
  const comp=data?.header?.competitions?.[0]||{},status=comp.status||{},live=status.type?.state==='in';
- lastLive=live;streaks=deriveStreaks(data.plays,status.period);
+ lastLive=live;alertHoldUntil=Date.now()+350;streaks=deriveStreaks(data.plays,status.period);
  const people=new Map(players.map(item=>{const p=person(item);return[p.id,p]}).filter(([id])=>id));
  document.querySelectorAll('#app .row').forEach((row,i)=>{
   row.classList.remove('wing-hot','wing-cold');const p=ranked[i]?person(ranked[i]):null;if(!p)return;const state=streaks.current.get(p.id),name=row.querySelector('.player');if(live&&state?.hot)row.classList.add('wing-hot');else if(live&&state?.cold)row.classList.add('wing-cold');
@@ -467,9 +467,9 @@ function display(entry,c,sample=false){
  '<span>'+esc(details.kind)+'<small>SHOT TYPE</small></span>'+
  '<span>'+esc(details.assist)+'<small>ASSISTED BY</small></span></div>'+
  '<div class="f-source">'+(sample?'SAMPLE GRAPHIC · NOT LIVE':usingArchive?'RECORDED ESPN GAME · ARCHIVE REPLAY':'ESPN PLAY BY PLAY · PROVIDER DELAY POSSIBLE')+'</div>';
- overlay.classList.add('active');
+ overlay.classList.add('active');document.body.classList.toggle('wing-hot-flash-active',overlay.classList.contains('wing-score-hot'));
  if(timer)clearTimeout(timer);
- timer=setTimeout(()=>{overlay.classList.remove('active');if(pending.length){const next=pending.shift();display(next.entry,next.c);}},isThree?8000:6000);
+ timer=setTimeout(()=>{overlay.classList.remove('active');document.body.classList.remove('wing-hot-flash-active');if(pending.length){const next=pending.shift();display(next.entry,next.c);}},isThree?8000:6000);
 }
 function process(data){
  // Production receives the already-delayed, already-rendered scoreboard snapshot.
@@ -504,7 +504,7 @@ function process(data){
   // Do not modify approved animation durations or visual layout.
   pending.length=0;
   if(timer){clearTimeout(timer);timer=null;}
-  overlay.classList.remove('active');
+  overlay.classList.remove('active');document.body.classList.remove('wing-hot-flash-active');
   display(fresh[fresh.length-1],c);
   return;
  }
@@ -734,9 +734,9 @@ function display(entry,c,sample=false){
  '<span>'+esc(details.kind)+'<small>SHOT TYPE</small></span>'+
  '<span>'+esc(details.assist)+'<small>ASSISTED BY</small></span></div>'+
  '<div class="f-source">'+(sample?'SAMPLE GRAPHIC · NOT LIVE':usingArchive?'RECORDED ESPN GAME · ARCHIVE REPLAY':'ESPN PLAY BY PLAY · PROVIDER DELAY POSSIBLE')+'</div>';
- overlay.classList.add('active');
+ overlay.classList.add('active');document.body.classList.toggle('wing-hot-flash-active',overlay.classList.contains('wing-score-hot'));
  if(timer)clearTimeout(timer);
- timer=setTimeout(()=>{overlay.classList.remove('active');if(pending.length){const next=pending.shift();display(next.entry,next.c);}},isThree?8000:6000);
+ timer=setTimeout(()=>{overlay.classList.remove('active');document.body.classList.remove('wing-hot-flash-active');if(pending.length){const next=pending.shift();display(next.entry,next.c);}},isThree?8000:6000);
 }
 function process(data){
  // Production receives the already-delayed, already-rendered scoreboard snapshot.
@@ -774,7 +774,7 @@ function process(data){
   // Do not modify approved animation durations or visual layout.
   pending.length=0;
   if(timer){clearTimeout(timer);timer=null;}
-  overlay.classList.remove('active');
+  overlay.classList.remove('active');document.body.classList.remove('wing-hot-flash-active');
   display(fresh[fresh.length-1],c);
   return;
  }
