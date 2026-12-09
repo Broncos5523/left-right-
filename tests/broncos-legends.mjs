@@ -29,7 +29,7 @@ if(process.argv.includes('--unit')){
 
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});
 const errors=[];
-const image='<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280"><rect width="720" height="1280" fill="#15324a"/><rect x="20" y="20" width="680" height="1240" fill="none" stroke="#ff8a38" stroke-width="8"/></svg>';
+const image='<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1536"><rect width="1024" height="1536" fill="#15324a"/><rect x="20" y="20" width="984" height="1496" fill="none" stroke="#ff8a38" stroke-width="8"/></svg>';
 const firebase=`
 export const db={},auth={currentUser:{uid:'fixture-owner',email:'fixture@example.invalid',isAnonymous:false}};
 export const ref=(db,path)=>({path});
@@ -182,7 +182,7 @@ try{
  }
  assert.equal(new Set(seen).size,50);
  assert.notEqual(await tv.locator('#gallery').getAttribute('data-legend'),seen.at(-1));
- assert.equal(await tv.locator('.poster').first().evaluate(el=>getComputedStyle(el).objectFit),'contain');
+ assert.equal(await tv.locator('.poster').first().evaluate(el=>getComputedStyle(el).objectFit),'fill');
  await tv.goto(base+'/broncos-legends-tv.html?mode=static&legend=john-elway');
  await tv.waitForFunction(()=>document.querySelector('#gallery').dataset.legend==='john-elway');
  await tv.clock.fastForward(300000);
@@ -202,7 +202,8 @@ try{
  assert.equal(await tv.locator('#gallery').getAttribute('data-legend'),'von-miller');
  assert.equal(await tv.locator('#status').isVisible(),false);
  await ctx.close();
- console.log('PASS player: 50-poster cycle, cycle boundary, static hold, custom pool, missing-image recovery, complete-artwork fit');
+ console.log('PASS player: 50-poster cycle, cycle boundary, static hold, custom pool, missing-image recovery, full-screen complete-artwork fit for wider posters');
  assert.deepEqual(errors,[]);
 }finally{await browser.close();}
+
 

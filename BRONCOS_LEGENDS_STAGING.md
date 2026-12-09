@@ -4,7 +4,7 @@ Artwork is approved and must be imported byte for byte. Do not regenerate or tra
 
 Integration is based on production commit `5de268fdee45fee4ebb7c59e03b63611abf13744`, preserving the newer Greatest Moments board, GTA gallery, Leonida Map, sports boards, Firebase paths, and existing URLs.
 
-The controller supports Random Rotation (all 50, no repeats per cycle), Individual Legend, and Custom Rotation. The default duration is 30 seconds. Only checked wing TVs receive commands; every player maintains its own shuffle. Posters use complete-image fit over a blurred matching edge fill, with crossfades, upcoming image preloading, and failed-load recovery.
+The controller supports Random Rotation (all 50, no repeats per cycle), Individual Legend, and Custom Rotation. The default duration is 30 seconds. Only checked wing TVs receive commands; every player maintains its own shuffle. Posters fill the entire portrait viewport, with crossfades, upcoming image preloading, and failed-load recovery. The 13 wider 1024×1536 originals scale vertically to fill 9:16 without cropping their text or artwork; the 37 originals already near 9:16 keep their intended fit. The original image files remain byte-identical.
 
 ## Artwork transfer status
 
@@ -36,3 +36,4 @@ The archive importer also passed synthetic valid-import, changed-poster rejectio
 `Broncos5523/Man-Cave-28-page-` adds the same random, individual, and custom Legends protocol to the existing `screens/third` receiver. Its fixed Cloudflare URL and CCW stage geometry remain in place. It reuses the published original posters and player, with complete-image fit.
 
 After the deployed receiver check passes, the controller offers Left Wing, Right Wing, and 32″ Portrait Onn. Sending to the third TV alone uses the established direct `screens/third` write; mixed selections update only the checked screen keys. Each player shuffles independently. Tests use mocked Firebase; physical TV playback requires an on-device check.
+

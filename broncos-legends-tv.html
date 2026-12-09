@@ -11,7 +11,7 @@
 .slide{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .65s ease;will-change:opacity}
 .slide.visible{opacity:1}
 .edge{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(32px) brightness(.35)}
-.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}
+.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;object-position:center}
 #status{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;font-size:clamp(18px,3vw,32px)}
 #status[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.slide{transition:none}}
@@ -26,3 +26,4 @@
 <script type="module" src="./broncos-legends-player.js?v=20261208-1"></script>
 </body>
 </html>
+
