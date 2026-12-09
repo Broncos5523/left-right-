@@ -49,25 +49,23 @@ function targetLock(g,w,h,t){
  g.restore();
 }
 function hammerStrike(g,w,h,t){
- const p=t%8,impact=1.15,age=p-impact,cx=w*.5,ground=h*.80,shake=age>=0?Math.sin(age*55)*Math.exp(-age*9)*w*.012:0;
+ const p=t%8,impact=1.15,age=p-impact,cx=w*.5,ground=h*.66,shake=age>=0?Math.sin(age*55)*Math.exp(-age*9)*w*.012:0;
  background(g,w,h,mix('#10100f',orange,.12));
  g.save();g.translate(shake,shake*.4);
- // Low stadium turf, lit from the impact point.
- const turf=g.createLinearGradient(0,ground,0,h);turf.addColorStop(0,'#29352a');turf.addColorStop(.16,'#202b1e');turf.addColorStop(1,'#080e09');g.fillStyle=turf;g.fillRect(0,ground,w,h-ground);
- for(let i=0;i<380;i++){const x=rand(i+92)*w,y=ground+rand(i+222)*(h-ground),a=.12+.28*rand(i+371);g.strokeStyle='rgba(126,156,83,'+a+')';g.lineWidth=Math.max(.5,w*.0018);g.beginPath();g.moveTo(x,y);g.lineTo(x+(rand(i+9)-.5)*w*.013,y-w*.009*(.5+rand(i+8)));g.stroke()}
  // Impact: bright but localized expanding pressure rings, no full screen flash.
  if(age>=0){for(let i=0;i<3;i++){const a=age-i*.12;if(a<0||a>1.7)continue;const rr=w*(.05+a*.72);g.globalAlpha=.76*Math.pow(1-a/1.7,2);g.strokeStyle=orange;g.shadowColor=orange;g.shadowBlur=w*.035;g.lineWidth=w*.008;g.beginPath();g.ellipse(cx,ground,rr,rr*.29,0,0,Math.PI*2);g.stroke();g.shadowBlur=0}g.globalAlpha=1;
- for(let i=0;i<180;i++){const dur=1.4+rand(i+11)*2.2;let a=age/dur;if(a<0||a>1)continue;const vx=(rand(i+199)-.5)*w*2.4,vy=h*(.22+rand(i+802)*.48),x=cx+vx*a,y=ground-vy*Math.sin(Math.PI*a)+h*.08*a;g.globalAlpha=Math.pow(1-a,.6);g.save();g.translate(x,y);g.rotate(i+age*4*(rand(i+17)-.5));const size=w*(.004+rand(i+7)*.022);g.fillStyle=['#53613b','#9a704c','#c1a374','#2e3d24',orange][i%5];g.fillRect(-size,-size*.6,size*2,size*1.2);g.restore()}g.globalAlpha=1;
- for(let i=0;i<24;i++){const a=age/2.5;if(a>1)break;const x=cx+(rand(i+81)-.5)*w*a*2,y=ground-a*h*.26,r=w*(.04+a*.22),d=g.createRadialGradient(x,y,0,x,y,r);d.addColorStop(0,'rgba(152,125,93,'+(.16*(1-a))+')');d.addColorStop(1,'transparent');g.fillStyle=d;g.fillRect(x-r,y-r,2*r,2*r)}
+ for(let i=0;i<180;i++){const dur=2.0+rand(i+11)*4.6;let a=age/dur;if(a<0||a>1)continue;const vx=(rand(i+199)-.5)*w*2.4,vy=h*(.22+rand(i+802)*.48),x=cx+vx*a,y=ground-vy*Math.sin(Math.PI*a)+h*.08*a;g.globalAlpha=Math.pow(1-a,.6);g.save();g.translate(x,y);g.rotate(i+age*4*(rand(i+17)-.5));const size=w*(.004+rand(i+7)*.022);g.fillStyle=['#616b72','#b5b7b9','#e9d9bf','#343b40',orange][i%5];g.fillRect(-size,-size*.6,size*2,size*1.2);g.restore()}g.globalAlpha=1;
+ for(let i=0;i<24;i++){const a=age/6.85;if(a>1)break;const x=cx+(rand(i+81)-.5)*w*a*2,y=ground-a*h*.26,r=w*(.04+a*.22),d=g.createRadialGradient(x,y,0,x,y,r);d.addColorStop(0,'rgba(152,125,93,'+(.16*(1-a))+')');d.addColorStop(1,'transparent');g.fillStyle=d;g.fillRect(x-r,y-r,2*r,2*r)}
  }
  // Brushed steel sledge head and textured handle, shaded as solid beveled surfaces.
- if(p<2.25){const a=Math.min(1,p/impact),ease=a*a*a,ret=age>0?Math.min(1,age/1.1):0,hy=ground-w*.085-(1-ease)*h*.37-ret*h*.22,hx=cx+w*.04+(1-ease)*w*.14+ret*w*.20,ang=-.78*(1-ease)-ret*.40;g.globalAlpha=age>0?1-ret:1;g.save();g.translate(hx,hy);g.rotate(ang);
- const hw=w*.23,hh=w*.16,handleW=w*.045,handleL=h*.53;
+ if(p<8){const a=Math.min(1,p/impact),ease=a*a*a,ret=age>0?Math.min(1,age/.7):0,hy=ground-w*.085-(1-ease)*h*.37-ret*h*.045,hx=cx+w*.04+(1-ease)*w*.14+ret*w*.08,ang=-.78*(1-ease)-ret*.52;g.globalAlpha=1;g.save();g.translate(hx,hy);g.rotate(ang);
+ const hw=w*.28,hh=w*.19,handleW=w*.055,handleL=h*.37;
  const handle=g.createLinearGradient(-handleW,0,handleW,0);handle.addColorStop(0,'#151b20');handle.addColorStop(.23,'#4a555c');handle.addColorStop(.48,'#8a969d');handle.addColorStop(.65,'#384148');handle.addColorStop(1,'#101419');g.fillStyle=handle;g.fillRect(-handleW/2,-handleL,handleW,handleL);
  for(let j=0;j<24;j++){g.fillStyle='rgba(0,0,0,.30)';g.fillRect(-handleW/2,-handleL+j*handleL/36,handleW,handleL*.009)}
  const steel=g.createLinearGradient(0,-hh/2,0,hh/2);steel.addColorStop(0,'#b2c2cb');steel.addColorStop(.12,'#f2f5f6');steel.addColorStop(.32,'#78878d');steel.addColorStop(.67,'#313c45');steel.addColorStop(.86,'#a7b4bc');steel.addColorStop(1,'#202a30');g.fillStyle=steel;g.shadowColor='#000';g.shadowBlur=w*.025;g.beginPath();g.moveTo(-hw,-hh*.30);g.lineTo(-hw+w*.025,-hh*.5);g.lineTo(hw-w*.025,-hh*.5);g.lineTo(hw,-hh*.30);g.lineTo(hw,hh*.30);g.lineTo(hw-w*.025,hh*.5);g.lineTo(-hw+w*.025,hh*.5);g.lineTo(-hw,hh*.30);g.closePath();g.fill();g.shadowBlur=0;g.strokeStyle='#c4cdd0';g.lineWidth=w*.003;g.stroke();
  for(let j=0;j<24;j++){g.strokeStyle='rgba(225,235,240,.12)';g.lineWidth=.6;g.beginPath();g.moveTo(-hw+w*.03,-hh*.36+j*hh*.027);g.lineTo(hw-w*.03,-hh*.36+j*hh*.027);g.stroke()}
  g.restore();g.globalAlpha=1}
+ if(age>=0){const a=Math.max(0,age),r=w*(.40+.17*Math.min(a,1)),flame=g.createRadialGradient(cx,ground,0,cx,ground,r);flame.addColorStop(0,rgba(orange,.30*Math.exp(-a*.24)));flame.addColorStop(.35,rgba(orange,.18*Math.exp(-a*.17)));flame.addColorStop(1,'transparent');g.globalCompositeOperation='lighter';g.fillStyle=flame;g.fillRect(cx-r,ground-r,2*r,2*r);g.globalCompositeOperation='source-over'}
  // Subtle team-colored embers sustain the celebration after the strike.
  if(age>=0)for(let i=0;i<65;i++){const a=(age*.32+rand(i+72))%1,x=cx+(rand(i+76)-.5)*w*1.9*a,y=ground-h*.75*a;g.globalAlpha=.75*Math.sin(Math.PI*a);line(g,[[x,y],[x-w*.008,y+h*.015]],i%4?orange:mix(orange,'#ffffff',.7),w*.003,w*.015)}g.globalAlpha=1;g.restore();
 }
