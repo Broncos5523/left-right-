@@ -568,8 +568,8 @@ function openLibraryBoard(boardId,pageId){
    '<label class="legendsControls" id="legendsTiming">Seconds per poster<input id="legendsSeconds" type="number" inputmode="numeric" min="10" max="300" step="5" value="30"></label>'+
    '<div class="legendsChooser" id="legendsChooser" hidden><input class="legendsSearch" id="legendsSearch" type="search" placeholder="Find a player or coach" aria-label="Find a legend"><p class="legendsCount" id="legendsCount" role="status"></p><div class="legendsGrid">'+
    available.map(x=>'<button type="button" data-legend="'+safe(x.id)+'" aria-label="Select '+safe(x.name)+'" aria-pressed="false"><img src="./'+safe(x.path)+'" alt="'+safe(x.name)+' poster" loading="lazy" decoding="async"><span>'+safe(x.name)+'</span></button>').join('')+'</div></div>'+
-   '<h4 class="liveDestinationHeading">Portrait TV destinations</h4>'+boardDestinationTiles([['left','Left Wing'],['right','Right Wing']],'data-legends-target',[])+
-   '<p class="liveDestinationHelp">Choose either wing or both. Each TV shuffles independently. Only the checked TVs change.</p>';
+   '<h4 class="liveDestinationHeading">Portrait TV destinations</h4>'+boardDestinationTiles([['left','Left Wing'],['right','Right Wing'],['third','32″ Portrait Onn']],'data-legends-target',[])+
+   '<p class="liveDestinationHelp">Choose any portrait TV or combine them. Each TV shuffles independently. Only the checked TVs change.</p>';
   let single=available[0].id;
   const selected=new Set();
   const body=document.getElementById('modalBody');
@@ -597,7 +597,7 @@ function openLibraryBoard(boardId,pageId){
   sendButton.addEventListener('click',()=>{
    const sides=[...body.querySelectorAll('[data-legends-target]:checked')].map(input=>input.dataset.legendsTarget);
    const status=document.getElementById('liveModalStatus'),mode=getMode();
-   if(!sides.length){status.textContent='Choose Left Wing, Right Wing, or both.';return;}
+   if(!sides.length){status.textContent='Choose at least one portrait TV.';return;}
    if(mode==='custom'&&selected.size<2){status.textContent='Choose at least two legends for your custom rotation.';return;}
    const seconds=Number(document.getElementById('legendsSeconds').value);
    if(mode!=='static'&&(!Number.isFinite(seconds)||seconds<10||seconds>300)){status.textContent='Choose a poster duration from 10 to 300 seconds.';return;}
@@ -674,4 +674,5 @@ function openLibraryBoard(boardId,pageId){
   });return true;
  };
 })();
+
 

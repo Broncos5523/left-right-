@@ -33,4 +33,6 @@ The archive importer also passed synthetic valid-import, changed-poster rejectio
 
 ## Third portrait receiver
 
-Inspected `Broncos5523/Man-Cave-28-page-`, including `cloud-28/tv3-remote.js` and its staging build. It currently accepts sports boards, wrestling, Upcoming, Live Lookin, and Leonida Map; it does not support `broncos-legends`. Adding it requires a separate Cloudflare build/deployment. It is deliberately not offered by the Legends picker until that receiver is updated and verified. Its current setup is unchanged.
+`Broncos5523/Man-Cave-28-page-` adds the same random, individual, and custom Legends protocol to the existing `screens/third` receiver. Its fixed Cloudflare URL and CCW stage geometry remain in place. It reuses the published original posters and player, with complete-image fit.
+
+After the deployed receiver check passes, the controller offers Left Wing, Right Wing, and 32″ Portrait Onn. Sending to the third TV alone uses the established direct `screens/third` write; mixed selections update only the checked screen keys. Each player shuffles independently. Tests use mocked Firebase; physical TV playback requires an on-device check.

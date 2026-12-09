@@ -69,7 +69,7 @@ try{
  async function open(){await page.locator('[data-board="broncos-legends"]').click();await page.waitForSelector('[data-legends-target="left"]');}
  await open();
  assert.equal(await page.locator('[data-legend]').count(),50);
- assert.equal(await page.locator('[data-legends-target]').count(),2);
+ assert.equal(await page.locator('[data-legends-target]').count(),3);
  assert.equal(await page.locator('[data-legends-target]:checked').count(),0);
  assert.equal(await page.locator('#legendsSeconds').inputValue(),'30');
  await page.locator('[data-legends-target="left"]').check();
@@ -102,6 +102,39 @@ try{
  await page.waitForFunction(()=>window.__WRITES__.length===3);
  write=await page.evaluate(()=>window.__WRITES__.at(-1));
  assert.deepEqual(Object.keys(write.value),['left']);assert.equal(write.value.left.view,'custom');assert.deepEqual(write.value.left.legends,['john-elway','von-miller']);assert.equal(write.value.left.seconds,45);
+ // The third portrait uses its direct path when selected alone.
+ await open();
+ await page.locator('[data-legends-target="third"]').check();
+ await page.locator('#liveModalSend').click();
+ await page.waitForFunction(()=>window.__WRITES__.length===4);
+ write=await page.evaluate(()=>window.__WRITES__.at(-1));
+ assert.equal(write.path,'screens/third');assert.equal(write.value.type,'broncos-legends');assert.equal(write.value.view,'random');
+ await open();
+ await page.locator('input[name="legendsMode"][value="static"]').check();
+ await page.locator('[data-legend="john-elway"]').click();
+ await page.locator('[data-legends-target="third"]').check();
+ await page.locator('#liveModalSend').click();
+ await page.waitForFunction(()=>window.__WRITES__.length===5);
+ write=await page.evaluate(()=>window.__WRITES__.at(-1));
+ assert.equal(write.path,'screens/third');assert.equal(write.value.view,'static');assert.equal(write.value.legend,'john-elway');
+ await open();
+ await page.locator('input[name="legendsMode"][value="custom"]').check();
+ await page.locator('[data-legend="john-elway"]').click();
+ await page.locator('[data-legend="von-miller"]').click();
+ await page.locator('[data-legends-target="left"]').check();
+ await page.locator('[data-legends-target="third"]').check();
+ await page.locator('#liveModalSend').click();
+ await page.waitForFunction(()=>window.__WRITES__.length===6);
+ write=await page.evaluate(()=>window.__WRITES__.at(-1));
+ assert.equal(write.path,'screens');assert.deepEqual(Object.keys(write.value),['left','third']);
+ for(const side of ['left','third']){assert.equal(write.value[side].view,'custom');assert.deepEqual(write.value[side].legends,['john-elway','von-miller']);}
+ await open();
+ for(const side of ['left','right','third'])await page.locator('[data-legends-target="'+side+'"]').check();
+ await page.locator('#liveModalSend').click();
+ await page.waitForFunction(()=>window.__WRITES__.length===7);
+ write=await page.evaluate(()=>window.__WRITES__.at(-1));
+ assert.equal(write.path,'screens');assert.deepEqual(Object.keys(write.value),['left','right','third']);
+ for(const side of ['left','right','third'])assert.equal(write.value[side].view,'random');
  // Existing history and GTA picker hook chains must remain reachable.
  await page.locator('[data-board="broncos-greatest-moments"]').click();
  await page.waitForSelector('[data-broncos-moments-target="analytics"]');
@@ -109,7 +142,7 @@ try{
  await page.locator('[data-board="gta-gallery"]').click();
  await page.waitForSelector('[data-gallery-target="left"]');
  await context.close();
- console.log('PASS controller: unpublished gate, all 50 thumbnails, random/static/custom target isolation, existing board hooks');
+ console.log('PASS controller: unpublished gate, all 50 thumbnails, random/static/custom target isolation across all three portrait TVs, existing board hooks');
 
  // Receiver changes are additive, and the URL identifies every fresh assignment.
  for(const side of ['left','right']){
@@ -172,3 +205,4 @@ try{
  console.log('PASS player: 50-poster cycle, cycle boundary, static hold, custom pool, missing-image recovery, complete-artwork fit');
  assert.deepEqual(errors,[]);
 }finally{await browser.close();}
+
