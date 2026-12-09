@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 
 const root=(process.env.PRODUCTION_ROOT||'https://broncos5523.github.io/left-right-').replace(/\/$/,'');
+const release=encodeURIComponent(process.env.GITHUB_SHA||String(Date.now()));
 const expected=JSON.parse(fs.readFileSync('broncos-legends-manifest.json','utf8'));
 const checksums=new Map(fs.readFileSync('broncos-legends-checksums.sha256','utf8').trim().split('\n').map(line=>{
  const match=line.match(/^([a-f0-9]{64})\s+(.+)$/i);
@@ -26,9 +27,11 @@ for(let attempt=0;attempt<40;attempt++){
   const html=(await download('game-wall-v47-home-screen.html')).toString();
   assert.ok(html.includes("id:'broncos-legends'"));
   assert.ok(html.includes('assets/gamecenter/broncos-legends-banner.png'));
+  assert.equal(hash(Buffer.from(html)),hash(fs.readFileSync('game-wall-v47-home-screen.html')),'Current controller HTML release');
   const remote=(await download('game-wall-v41-remote.js')).toString();
   assert.ok(remote.includes('installBroncosLegends'));
   assert.ok(remote.includes('installBroncosMomentsBoard'));
+  assert.equal(hash(Buffer.from(remote)),hash(fs.readFileSync('game-wall-v41-remote.js')),'Current controller command source');
   published=true;break;
  }catch(error){console.log('Waiting for existing Pages deployment',attempt+1,String(error).slice(0,150));await delay(6000);}
 }
@@ -70,7 +73,7 @@ async function context(viewport){
 try{
  const ctx=await context({width:390,height:844});
  const phone=await ctx.newPage();phone.on('pageerror',error=>issues.push(String(error)));
- await phone.goto(root+'/game-wall-v47-home-screen.html?legends=20261208-1');
+ await phone.goto(root+'/game-wall-v47-home-screen.html?legends='+release);
  await phone.waitForFunction(()=>window.ManCaveBridge?.wingStatus?.()?.connected===true);
  await phone.locator('button.tab[data-nav="boards"]').click();
  await phone.locator('[data-board="broncos-legends"]').click();
@@ -97,7 +100,7 @@ try{
  for(const side of ['left','right']){
   const ctx=await context({width:1920,height:1080});
   const tv=await ctx.newPage();tv.on('pageerror',error=>issues.push(String(error)));
-  await tv.goto(root+'/'+side+'.html?legends=20261208-1');
+  await tv.goto(root+'/'+side+'.html?legends='+release);
   await tv.waitForFunction(path=>!!window.__MOCK_ASSIGN__[path],'screens/'+side);
   await tv.evaluate(side=>window.__MOCK_ASSIGN__['screens/'+side]({type:'broncos-legends',view:'static',legend:'john-elway',seconds:30,updatedAt:20261208}),side);
   const frame=tv.frameLocator('#board');
