@@ -1,0 +1,19 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+const root='https://broncos5523.github.io/left-right-';
+const files=['game-wall-v47-home-screen.html','game-wall-v41-remote.js','left.html','right.html','analytics-tv.html','touchdown-fx-v1.js','game-day-fx-live-v1.js'];
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+let ready=false;
+for(let attempt=0;attempt<36;attempt++){
+ try{
+  await Promise.all(files.map(async path=>{
+   const response=await fetch(root+'/'+path+'?fx-release='+process.env.GITHUB_SHA+'&verify='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(15000)});
+   assert.equal(response.status,200,path);assert.equal(hash(Buffer.from(await response.arrayBuffer())),hash(fs.readFileSync(path)),path+' deployed release');
+  }));
+  ready=true;break;
+ }catch(error){console.log('Waiting for the existing Pages deployment',attempt+1,String(error).slice(0,130));}
+ await new Promise(resolve=>setTimeout(resolve,10000));
+}
+assert.ok(ready,'Current Game Day FX source has not published at the existing addresses');
+console.log('PASS published Game Day FX source: controller, both wings, Analytics, touchdown detector and shared runtime match this release');

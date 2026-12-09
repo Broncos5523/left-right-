@@ -1,0 +1,123 @@
+(function(g){
+'use strict';
+const frame=document.getElementById('board');
+if(!frame)return;
+const qs=new URLSearchParams(location.search),interval=5000,channel='game-day-fx';
+const clamp=n=>Math.max(0,Math.min(120,Number(n)||0));
+let game=null,detector=null,generation=0,poll=0,abort=null,stop=null,showing=false,suspended=false,status='waiting',lastEvent='';
+const pending=new Map();
+function identify(href){
+ try{
+  const url=new URL(href||frame.getAttribute('src')||'',location.href);
+  if(url.origin!==location.origin)return null;
+  let league='',event='';
+  if(url.pathname.endsWith('/team-board.html')){league=url.searchParams.get('sport');event=url.searchParams.get('eventId')}
+  else{
+   const routes={'/analytics-32-inch-nfl-v2.html':'nfl','/analytics-32-inch-ncaaf-v1.html':'cfb','/analytics-32-inch-nhl-v1.html':'nhl'};
+   league=routes[Object.keys(routes).find(path=>url.pathname.endsWith(path))];event=url.searchParams.get('event');
+  }
+  if(!['nfl','cfb','nhl'].includes(league)||!/^\d{5,15}$/.test(event||''))return null;
+  return {league,event,key:league+':'+event};
+ }catch{return null}
+}
+function settings(league){
+ const hockey=league==='nhl',config=(hockey?g.ManCaveNHLConfig:g.ManCaveTDConfig)||{};
+ const override=qs.get(hockey?'nhlfx':'tdfx');
+ const enabled=override==='1'||(override!=='0'&&(hockey?config.enabled!==false:config.enabled===true));
+ return {enabled,delay:clamp(!hockey&&qs.has('tdDelay')?qs.get('tdDelay'):config.delay)};
+}
+function renderer(){return game?.league==='nhl'?g.ManCaveNHLGoalFX:g.ManCaveTouchdownFX}
+function clearQueue(){
+ g.ManCaveSync?.clear(channel);
+ for(const record of pending.values())clearTimeout(record.timer);
+ pending.clear();
+}
+function reset(){
+ generation++;clearTimeout(poll);if(abort)abort.abort();abort=null;
+ clearQueue();if(stop)stop();stop=null;showing=false;game=null;detector=null;
+}
+function show(record){
+ if(!pending.has(record.id)||record.generation!==generation||identify()?.key!==game?.key||!settings(game.league).enabled)return;
+ // Catch-up retains only the newest due celebration, rather than replaying a backlog.
+ for(const [key,item] of pending)if(item.at<=record.at){clearTimeout(item.timer);pending.delete(key)}
+ try{
+  const doc=frame.contentDocument;
+  if(!doc?.body||identify(doc.location.href)?.key!==game.key)return;
+  if(stop)stop();
+  const kind=location.pathname.endsWith('/analytics-tv.html')?'analytics':'wing';
+  const remove=renderer().mount(doc.body,kind,record.event,8000,{fixed:true});
+  const overlay=doc.body.lastElementChild;
+  if(overlay?.classList.contains(game.league==='nhl'?'nhlgfx':'tdfx'))overlay.style.position='fixed';
+  showing=true;lastEvent=record.id;status='celebrating';
+  let ended=false;
+  const timer=setTimeout(()=>{if(!ended){ended=true;remove();showing=false;status='watching'}},8000);
+  stop=()=>{if(ended)return;ended=true;clearTimeout(timer);remove();showing=false};
+ }catch(error){status='overlay-unavailable';console.debug('Game Day FX overlay',error)}
+}
+function schedule(record){
+ clearTimeout(record.timer);
+ if(g.ManCaveSync?.managed)g.ManCaveSync.submit(channel,()=>show(record),record.at);
+ else record.timer=setTimeout(()=>show(record),Math.max(0,record.at+settings(game.league).delay*1000-Date.now()));
+}
+function cancelCorrections(summary){
+ const scores=new Map((summary?.header?.competitions?.[0]?.competitors||[]).map(x=>[String(x.team?.id||''),x.score==null||x.score===''?NaN:Number(x.score?.value??x.score)]));
+ let changed=false;
+ for(const [key,record] of pending){
+  const score=scores.get(record.event.tid);
+  if(Number.isFinite(score)&&Number.isFinite(record.minimum)&&score<record.minimum){clearTimeout(record.timer);pending.delete(key);changed=true}
+ }
+ if(changed){g.ManCaveSync?.clear(channel);for(const record of [...pending.values()].sort((a,b)=>a.at-b.at))schedule(record)}
+ return scores;
+}
+async function tick(key){
+ if(key!==generation||!game||suspended)return;
+ const selected={...game},at=Math.floor(Date.now()/interval)*interval+interval;
+ const request=new AbortController();abort=request;
+ const timeout=setTimeout(()=>request.abort(),4000);
+ try{
+  const sport=selected.league==='nhl'?'hockey/nhl':'football/'+(selected.league==='cfb'?'college-football':'nfl');
+  const response=await fetch('https://site.api.espn.com/apis/site/v2/sports/'+sport+'/summary?event='+encodeURIComponent(selected.event),{cache:'no-store',signal:request.signal});
+  if(!response.ok)throw Error('ESPN '+response.status);
+  const summary=await response.json();
+  if(key!==generation||game?.key!==selected.key)return;
+  if(summary?.header?.id&&String(summary.header.id)!==selected.event)throw Error('Summary belongs to another game');
+  const scores=cancelCorrections(summary);
+  for(const event of detector.ingest(summary)){
+   const record={id:event.id,event,minimum:event.confirmedScore??scores.get(event.tid),at,generation:key,timer:0};
+   if(pending.has(record.id)||lastEvent===record.id)continue;
+   pending.set(record.id,record);schedule(record);
+  }
+  if(!showing)status='watching';
+ }catch(error){if(key===generation){status='feed-retrying';console.debug('Game Day FX feed retry',error)}}
+ finally{
+  clearTimeout(timeout);if(abort===request)abort=null;
+  if(key===generation&&!suspended)poll=setTimeout(()=>tick(key),Math.max(200,interval-Date.now()%interval));
+ }
+}
+function refresh(){
+ if(suspended)return;
+ const selected=identify(),enabled=selected&&settings(selected.league).enabled;
+ if(selected?.key===game?.key&&enabled){
+  // Legacy delay changes reschedule queued events without resetting the score baseline.
+  if(!g.ManCaveSync?.managed)for(const record of pending.values())schedule(record);
+  return;
+ }
+ reset();
+ if(!selected){status='waiting';return}
+ if(!enabled){status='disabled';return}
+ game=selected;
+ const fx=renderer();
+ if(!fx){game=null;status='renderer-unavailable';return}
+ detector=game.league==='nhl'?fx.detector():fx.detector(game.league);
+ status='baselining';lastEvent='';
+ const key=generation;
+ poll=setTimeout(()=>tick(key),(interval-Date.now()%interval)%interval);
+}
+g.ManCaveGameDayFX={getState:()=>({game:game?.key||'',status,queued:pending.size,showing,lastEvent,delay:g.ManCaveSync?.managed?g.ManCaveSync.delay:game?settings(game.league).delay:0})};
+new MutationObserver(refresh).observe(frame,{attributes:true,attributeFilter:['src']});
+frame.addEventListener('load',()=>{if(stop)stop();stop=null;showing=false;refresh()});
+for(const event of ['mancave-td-config','mancave-nhl-fx-config','mancave-live-sync'])g.addEventListener(event,refresh);
+g.addEventListener('pagehide',()=>{suspended=true;reset();status='paused'});
+g.addEventListener('pageshow',event=>{if(event.persisted){suspended=false;refresh()}});
+refresh();
+})(window);

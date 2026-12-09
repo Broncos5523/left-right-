@@ -1,0 +1,154 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {football,hockey} from './game-day-fx-fixtures.mjs';
+const base=(process.env.TEST_BASE_URL||'http://127.0.0.1:8878').replace(/\/$/,'');
+const release=encodeURIComponent(process.env.GITHUB_SHA||'fixture');
+const firebase=`
+export const db={},auth={currentUser:{uid:'fx-fixture',email:'fixture@example.invalid',isAnonymous:false}};
+export const ref=(db,path)=>({path});
+export async function set(location,value){window.__MOCK_WRITES__.push({path:location.path,value});}
+export async function update(location,value){window.__MOCK_WRITES__.push({path:location.path,value});}
+export function onValue(location,callback){window.__MOCK_ASSIGN__[location.path]=value=>callback({val:()=>value});queueMicrotask(()=>callback({val:()=>window.__INITIAL_ASSIGNMENTS__[location.path.split('/').at(-1)]||null}));return ()=>{};}
+export function onAuthStateChanged(auth,callback){queueMicrotask(()=>callback(auth.currentUser));return ()=>{};}
+export async function signInAnonymously(){return {user:auth.currentUser};}
+export async function signInWithEmailAndPassword(){return {user:auth.currentUser};}
+export async function signOut(){}
+`;
+const svg='<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#f80"/></svg>';
+const board='<!doctype html><html><head><style>html,body{margin:0;width:100%;height:100%;background:#123;color:white}</style></head><body><div id="original-board">Original assigned board</div></body></html>';
+const feeds=new Map([['401999001',football()],['401999002',hockey()]]);
+let failed=false,requests=0;
+const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});
+const errors=[];
+async function context(viewport={width:1920,height:1080},initial={}){
+ const ctx=await browser.newContext({viewport});
+ await ctx.addInitScript(initial=>{window.__MOCK_WRITES__=[];window.__MOCK_ASSIGN__={};window.__INITIAL_ASSIGNMENTS__=initial;window.__FX_STARTS__=[];},initial);
+ await ctx.route('**/*',route=>{
+  const url=new URL(route.request().url());
+  if(url.hostname==='site.api.espn.com'&&url.pathname.endsWith('/summary')){
+   requests++;return route.fulfill({status:failed?503:200,contentType:'application/json',body:JSON.stringify(feeds.get(url.searchParams.get('event'))||{})});
+  }
+  if(url.origin===new URL(base).origin)return route.continue();
+  if(route.request().resourceType()==='image')return url.pathname.includes('/headshots/')?route.fulfill({status:404,body:''}):route.fulfill({status:200,contentType:'image/svg+xml',body:svg});
+  return route.fulfill({status:200,contentType:'application/json',body:'{"events":[]}'});
+ });
+ await ctx.route('**/firebase.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:firebase}));
+ for(const pattern of ['**/team-board.html?*','**/analytics-32-inch-*.html?*','**/broncos-legends-tv.html?*','**/broncos-greatest-moments-photo.html?*'])await ctx.route(pattern,route=>route.fulfill({status:200,contentType:'text/html',body:board}));
+ return ctx;
+}
+async function until(page,condition,arg){
+ for(let n=0;n<150;n++){if(await page.evaluate(condition,arg))return;await new Promise(resolve=>setTimeout(resolve,20));}
+ throw Error('Timed out waiting for FX fixture state: '+await page.evaluate(()=>JSON.stringify(window.ManCaveGameDayFX?.getState())));
+}
+async function advance(pages,ms){
+ while(ms>0){const step=Math.min(ms,1000);await Promise.all(pages.map(p=>p.clock.fastForward(step)));await new Promise(resolve=>setTimeout(resolve,12));ms-=step;}
+}
+const footballAssignment=side=>side==='analytics'?{type:'analytics',league:'NFL',eventId:'401999001',away:'Las Vegas Raiders',home:'Denver Broncos',touchdownFX:{enabled:true},liveSync:10}:{type:'team',game:'nfl-401999001',eventId:'401999001',team:side==='left'?'Las Vegas Raiders':'Denver Broncos',touchdownFX:{enabled:true},liveSync:10,updatedAt:1};
+const hockeyAssignment=side=>side==='analytics'?{type:'analytics',league:'NHL',eventId:'401999002',away:'New York Rangers',home:'Boston Bruins',nhlGoalFX:{enabled:true},liveSync:10}:{type:'team',game:'nhl-401999002',eventId:'401999002',team:side==='left'?'New York Rangers':'Boston Bruins',nhlGoalFX:{enabled:true},liveSync:10,updatedAt:2};
+const pages=[],contexts=[];
+async function assign(page,side,value){await page.evaluate(({side,value})=>window.__MOCK_ASSIGN__['screens/'+side](value),{side,value});}
+try{
+ for(const side of ['left','right','analytics']){
+  const ctx=await context();contexts.push(ctx);const page=await ctx.newPage();pages.push(page);page.on('pageerror',e=>errors.push(String(e)));
+  const time=new Date('2026-12-09T15:00:00Z');await page.clock.install({time});await page.clock.pauseAt(new Date(time.getTime()+1000));
+  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?fxRelease='+release);
+  await until(page,side=>!!window.__MOCK_ASSIGN__['screens/'+side],side);
+  await page.evaluate(()=>{
+   for(const name of ['ManCaveTouchdownFX','ManCaveNHLGoalFX']){
+    const original=window[name].mount;
+    window[name].mount=(...args)=>{window.__FX_STARTS__.push({kind:name,at:Date.now(),event:args[2].id});return original(...args);};
+   }
+  });
+  await assign(page,side,footballAssignment(side));
+ }
+ await advance(pages,4001);
+ for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().status==='watching');
+ feeds.set('401999001',football({score:6,plays:['td-1']}));
+ await advance(pages,5000);
+ for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().queued===1);
+ await advance(pages,14998);
+ for(const p of pages)assert.equal((await p.evaluate(()=>window.__FX_STARTS__)).length,0,'No celebration before shared delay');
+ await advance(pages,2);
+ for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().showing);
+ const starts=await Promise.all(pages.map(p=>p.evaluate(()=>window.__FX_STARTS__[0].at)));
+ assert.equal(new Set(starts).size,1,'All three receivers start on the same UTC slot plus master delay');
+ for(let i=0;i<pages.length;i++){
+  const p=pages[i],frame=p.frameLocator('#board');
+  assert.equal(await frame.locator('.tdfx').count(),1);
+  assert.equal(await frame.locator('#original-board').count(),1,'Underlying board is retained');
+  if(i===2){
+   assert.match(await frame.locator('.tdfx-name').textContent(),/Courtland\s*Sutton/i);
+   await until(p,()=>document.getElementById('board').contentDocument.querySelector('.tdfx-player')?.src.includes('/teamlogos/'));
+  }else assert.equal(await frame.locator('.tdfx-wing-logo img').count(),1);
+ }
+ await advance(pages,8000);
+ for(const p of pages){assert.equal(await p.frameLocator('#board').locator('.tdfx').count(),0);assert.equal((await p.evaluate(()=>window.__MOCK_WRITES__)).length,0);}
+ console.log('PASS touchdown receivers: matched UTC start across both wings and Analytics, master delay, scoring receiver headshot fallback, eight-second cleanup, original boards and zero real Firebase writes');
+
+ feeds.set('401999001',football({score:12,plays:['td-1','td-2']}));await advance(pages,2000);
+ for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().queued===1);
+ for(let i=0;i<pages.length;i++)await assign(pages[i],['left','right','analytics'][i],{...footballAssignment(['left','right','analytics'][i]),touchdownFX:{enabled:false}});
+ await advance(pages,20000);
+ for(const p of pages){assert.equal((await p.evaluate(()=>window.__FX_STARTS__)).length,1);assert.equal(await p.evaluate(()=>window.ManCaveGameDayFX.getState().queued),0);}
+ console.log('PASS disable: pending football effects cancel immediately and do not replay');
+
+ for(let i=0;i<pages.length;i++)await assign(pages[i],['left','right','analytics'][i],hockeyAssignment(['left','right','analytics'][i]));
+ await advance(pages,5000);
+ for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().status==='watching');
+ feeds.set('401999002',hockey({score:1,plays:['reversed-goal']}));await advance(pages,5000);
+ for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().queued===1);
+ feeds.set('401999002',hockey());await advance(pages,5000);
+ for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().queued===0);
+ await advance(pages,10000);
+ for(const p of pages)assert.equal((await p.evaluate(()=>window.__FX_STARTS__)).length,1,'Overturned goals must cancel during broadcast delay');
+ feeds.set('401999002',hockey({score:1,plays:['goal-2']}));await advance(pages,5000);
+ for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().queued===1);
+ await advance(pages,15000);
+ for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().showing);
+ const hockeyStarts=await Promise.all(pages.map(p=>p.evaluate(()=>window.__FX_STARTS__.at(-1).at)));
+ assert.equal(new Set(hockeyStarts).size,1);
+ for(let i=0;i<pages.length;i++){
+  const root=pages[i].frameLocator('#board');assert.equal(await root.locator('.nhlgfx').count(),1);
+  assert.equal(await root.locator('.goalLamp').count(),1);assert.equal(await root.locator('.coneLights').count(),1);
+  if(i<2)assert.equal(await root.locator('.teamLogo').evaluate(el=>getComputedStyle(el).animationName),'none');
+  assert.equal(await root.locator('audio,video').count(),0);
+ }
+ await advance(pages,8000);
+ for(const p of pages)assert.equal(await p.frameLocator('#board').locator('.nhlgfx').count(),0);
+ console.log('PASS NHL receivers: score-correction cancellation, common delayed start, stationary centered team logos, moving spotlights, goal lamps, no audio, eight-second return');
+
+ failed=true;await advance(pages,5000);
+ for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().status==='feed-retrying');
+ failed=false;await advance(pages,5000);
+ for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().status==='watching');
+ feeds.set('401999002',hockey({score:2,plays:['goal-2','goal-3']}));await advance(pages,5000);
+ for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().queued===1);
+ for(let i=0;i<pages.length;i++)await assign(pages[i],['left','right','analytics'][i],i===2?{type:'broncos-moments',mode:'single',moment:0,updatedAt:3}:{type:'broncos-legends',view:'static',legend:'john-elway',updatedAt:3});
+ const before=requests;await advance(pages,20000);
+ assert.equal(requests,before,'Idle artwork must not keep polling game scores');
+ for(const p of pages){assert.equal(await p.evaluate(()=>window.ManCaveGameDayFX.getState().queued),0);assert.equal((await p.evaluate(()=>window.__FX_STARTS__)).length,2);}
+ assert.deepEqual(errors,[]);
+ console.log('PASS runtime: network retry, no duplicate goals, no polling or delayed effects after switching to Legends/Moments');
+
+ const initial={left:footballAssignment('left'),right:footballAssignment('right'),analytics:footballAssignment('analytics'),third:{type:'broncos-legends',view:'random'}};
+ const ctx=await context({width:390,height:844},initial);contexts.push(ctx);const phone=await ctx.newPage();phone.on('pageerror',e=>errors.push(String(e)));
+ await phone.goto(base+'/game-wall-v47-home-screen.html?fxRelease='+release);await phone.waitForFunction(()=>window.ManCaveBridge?.wingStatus?.().connected);
+ await phone.locator('button.tab[data-nav="settings"]').click();
+ assert.match(await phone.locator('#content').textContent(),/GAME DAY FX/);
+ await phone.locator('#tdfxEnable').check();await phone.locator('#tdfxSave').click();
+ await phone.waitForFunction(()=>window.__MOCK_WRITES__.length===1);
+ let write=await phone.evaluate(()=>window.__MOCK_WRITES__[0]);
+ assert.equal(write.path,'screens');assert.deepEqual(Object.keys(write.value),['left/touchdownFX','right/touchdownFX','analytics/touchdownFX']);
+ for(const value of Object.values(write.value))assert.equal(value.enabled,true);
+ await phone.locator('[data-sync-step="5"]').click();await phone.waitForFunction(()=>window.__MOCK_WRITES__.length===2);
+ write=await phone.evaluate(()=>window.__MOCK_WRITES__[1]);
+ assert.deepEqual(Object.keys(write.value),['left/liveSync','right/liveSync','analytics/liveSync']);
+ assert.ok(Object.values(write.value).every(x=>x===5));
+ await phone.evaluate(()=>window.ManCaveBridge.sendWingGame({league:'NFL',eventId:'401999003',away:{fullName:'Denver Broncos'},home:{fullName:'New York Jets'}},{left:true,right:false}));
+ write=await phone.evaluate(()=>window.__MOCK_WRITES__.at(-1));assert.deepEqual(Object.keys(write.value),['left']);assert.equal(write.value.left.touchdownFX.enabled,true);assert.equal(write.value.left.liveSync,5);
+ for(const side of ['left','right','analytics'])await phone.evaluate(({side,value})=>window.__MOCK_ASSIGN__['screens/'+side](value),{side,value:hockeyAssignment(side)});
+ await phone.locator('#nhlfxEnable').uncheck();await phone.waitForFunction(()=>window.__MOCK_WRITES__.length===4);
+ write=await phone.evaluate(()=>window.__MOCK_WRITES__.at(-1));assert.deepEqual(Object.keys(write.value),['left/nhlGoalFX','right/nhlGoalFX','analytics/nhlGoalFX']);assert.ok(Object.values(write.value).every(x=>x.enabled===false));
+ assert.deepEqual(errors,[]);
+ console.log('PASS iPhone controller: Game Day FX settings, scoped enable/disable writes, shared delay, inherited future-game settings, and unchanged third-TV assignment; mocked Firebase only');
+}finally{for(const ctx of contexts)await ctx.close();await browser.close();}

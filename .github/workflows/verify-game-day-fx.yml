@@ -1,0 +1,67 @@
+name: Verify automatic Game Day FX
+on:
+  push:
+    branches: [main, feature/game-day-fx-20261209]
+    paths:
+      - game-day-fx-live-v1.js
+      - touchdown-fx-v1.js
+      - nhl-goal-fx-v1.js
+      - left.html
+      - right.html
+      - analytics-tv.html
+      - game-wall-v41-remote.js
+      - game-wall-v47-home-screen.html
+      - tests/game-day-fx-*.mjs
+      - .github/workflows/verify-game-day-fx.yml
+  pull_request:
+    branches: [main]
+    paths:
+      - game-day-fx-live-v1.js
+      - touchdown-fx-v1.js
+      - left.html
+      - right.html
+      - analytics-tv.html
+      - game-wall-v41-remote.js
+      - game-wall-v47-home-screen.html
+      - tests/game-day-fx-*.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JavaScript and score detectors
+        run: |
+          node --check touchdown-fx-v1.js
+          node --check game-day-fx-live-v1.js
+          node --input-type=module --check < game-wall-v41-remote.js
+          node tests/game-day-fx-unit.mjs
+      - name: Verify recent official NFL and NHL summary shapes (read-only)
+        run: node tests/game-day-fx-live-feed.mjs
+      - name: Install browser test tools
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Test automatic FX and existing boards using mocked Firebase and score feeds
+        run: |
+          ln -s . left-right-
+          python3 -m http.server 8877 --bind 127.0.0.1 >/tmp/game-day-fx-server.log 2>&1 &
+          for i in {1..20}; do curl --silent --fail http://127.0.0.1:8877/left.html >/dev/null && break; sleep 1; done
+          TEST_BASE_URL=http://127.0.0.1:8877/left-right- node tests/game-day-fx-browser.mjs
+          node tests/broncos-legends.mjs
+          CONTROLLER_URL=http://127.0.0.1:8877/game-wall-v47-home-screen.html node tests/board-library-cross-screen.mjs
+          node tests/wing-board-library.mjs
+      - name: Wait for the existing production Pages release
+        if: github.ref == 'refs/heads/main'
+        run: node tests/game-day-fx-published.mjs
+      - name: Exercise published receiver and controller source with mocked Firebase and score feeds
+        if: github.ref == 'refs/heads/main'
+        env:
+          TEST_BASE_URL: https://broncos5523.github.io/left-right-
+        run: node tests/game-day-fx-browser.mjs
