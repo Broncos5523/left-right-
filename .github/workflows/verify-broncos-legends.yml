@@ -4,6 +4,9 @@ on:
     branches: [broncos-legends-staging]
     paths:
       - '*broncos-legends*'
+      - 'assets/broncos-legends/**'
+      - 'assets/gamecenter/broncos-legends-banner.png'
+      - 'scripts/import-broncos-legends.py'
       - 'game-wall-v41-remote.js'
       - 'game-wall-v47-home-screen.html'
       - 'left.html'
@@ -14,6 +17,9 @@ on:
     branches: [main]
     paths:
       - '*broncos-legends*'
+      - 'assets/broncos-legends/**'
+      - 'assets/gamecenter/broncos-legends-banner.png'
+      - 'scripts/import-broncos-legends.py'
       - 'game-wall-v41-remote.js'
       - 'game-wall-v47-home-screen.html'
       - 'left.html'
@@ -41,6 +47,8 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright
           npx playwright install --with-deps chromium
+      - name: Verify all 50 original posters and the approved banner
+        run: python3 scripts/import-broncos-legends.py --verify-published
       - name: Test real controller and portrait receivers with mock assignments
         run: |
           python3 -m http.server 8877 --bind 127.0.0.1 >/tmp/legends-server.log 2>&1 &

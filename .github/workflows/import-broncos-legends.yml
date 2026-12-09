@@ -28,6 +28,6 @@ jobs:
           if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- assets/broncos-legends assets/gamecenter/broncos-legends-banner.png broncos-legends-manifest.json broncos-legends-inventory.json game-wall-v47-home-screen.html ':(glob)broncos-legends-*.zip'
+          git add -A -- assets/broncos-legends assets/gamecenter/broncos-legends-banner.png broncos-legends-manifest.json broncos-legends-inventory.json broncos-legends-checksums.sha256 game-wall-v47-home-screen.html ':(glob)broncos-legends-*.zip'
           git commit -m "Import verified Broncos Legends originals and approved banner"
           git push origin HEAD:broncos-legends-staging

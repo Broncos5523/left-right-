@@ -88,6 +88,7 @@ def import_archives():
         destination = ROOT / name
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(data)
+    (ROOT / 'broncos-legends-checksums.sha256').write_bytes(assets['SHA256SUMS.txt'])
     home.write_text(content.replace('assets/gamecenter/broncos-legends-banner.svg', BANNER))
     for archive in archives:
         archive.unlink()
@@ -105,7 +106,21 @@ def verify_published():
         path = ROOT / item['path']
         require(path.is_file() and sha256(path.read_bytes()) == item['sha256'], f'Published poster missing or changed: {item["path"]}')
     require((ROOT / BANNER).is_file(), 'Approved controller banner is missing')
-    print('PASS: all 50 published manifest paths match their original artwork checksums; approved banner exists.')
+    checksum_lines = (ROOT / 'broncos-legends-checksums.sha256').read_text().splitlines()
+    checksums = {}
+    for line in checksum_lines:
+        if not line.strip():
+            continue
+        match = re.fullmatch(r'([a-fA-F0-9]{64})\s+\*?(.+)', line.strip())
+        require(match is not None, 'Invalid published checksum entry')
+        digest, name = match.groups()
+        name = name.removeprefix('./')
+        require(name not in checksums, f'Duplicate published checksum: {name}')
+        checksums[name] = digest.lower()
+    require(set(checksums) == {x['path'] for x in roster} | {BANNER}, 'Expected complete checksums for all 50 originals and the banner')
+    for name, digest in checksums.items():
+        require(sha256((ROOT / name).read_bytes()) == digest, f'Published image checksum mismatch: {name}')
+    print('PASS: all 50 published original posters and the approved banner match their source checksums.')
 
 
 if __name__ == '__main__':

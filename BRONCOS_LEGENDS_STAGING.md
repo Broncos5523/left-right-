@@ -8,27 +8,28 @@ The controller supports Random Rotation (all 50, no repeats per cycle), Individu
 
 ## Artwork transfer status
 
-The uploaded `broncos-legends-originals-handoff.zip` contains 23 original posters and a 50-name inventory. All 23 included posters passed ZIP CRC, image integrity, unique hash, dimensions, and SHA256 checks against that inventory. They were uploaded directly to GitHub and their returned Git blob hashes matched the local original bytes exactly. No artwork was decoded and rewritten, resized, cropped, or recompressed.
+All 50 approved portrait posters (45 players and five coaches) and the approved 1774×887 PNG controller banner are present. The originals were recovered from the handoff and both approved split archives. The split ZIP checksums match the expected SHA256 values:
 
-The approved `broncos-legends-upload-2.zip` was subsequently received. Its SHA256 matches the original expected value `d3c08723a571b9385e4e1323e4b383cd691bd4a444896e120f6fcb658e0e8c66`. It adds 15 missing posters and the approved 1774×887 PNG controller banner; 10 overlapping poster files matched the existing originals exactly. The additional assets passed their supplied SHA256 checks, image integrity checks, and Git blob identity checks after direct binary upload.
+- `broncos-legends-upload-1.zip`: `4c3510888c670b798781df08385caa1e489da0ae18819ea32d9315d5f6b56739`
+- `broncos-legends-upload-2.zip`: `d3c08723a571b9385e4e1323e4b383cd691bd4a444896e120f6fcb658e0e8c66`
 
-The collection now has 38 verified original posters plus the approved banner. Twelve poster originals are still missing; they should be in the first approved split archive, `broncos-legends-upload-1.zip` (expected SHA256 `4c3510888c670b798781df08385caa1e489da0ae18819ea32d9315d5f6b56739`). `broncos-legends-missing-assets.json` lists those exact IDs and paths. `broncos-legends-inventory.json` records actual local availability alongside the full approved source hashes. `broncos-legends-checksums.sha256` preserves the complete 51-image checksum list from the approved second bundle.
+ZIP CRC, image integrity, unique poster hashes, dimensions, and all 51 source SHA256 checks passed. Every direct binary upload returned the exact expected Git blob hash. Artwork was imported byte for byte, without regeneration, resizing, cropping, or recompression.
 
-All 50 playback manifest entries remain unpublished until every original is present and verified. Production has not been changed. Attach the first approved split archive to complete the final 12 posters. Existing uploaded artwork will be reused, and duplicates will be checked for byte identity.
+All 50 manifest entries are published. `broncos-legends-inventory.json` records the complete collection and original hashes; `broncos-legends-checksums.sha256` verifies every poster and the approved banner; `broncos-legends-missing-assets.json` has no missing entries. The repository release and production URL verification remain the final steps.
 
 ## Completed verification
 
-The GitHub browser workflow passed controller gating, all 50 synthetic thumbnails, random/static/custom selections, selected-TV isolation, both wing receivers, portrait rotation geometry, a full 50-poster shuffle cycle, boundary repeat prevention, individual hold, custom subsets, and failed-image recovery. Existing Board Library and live wing compatibility checks also passed. Firebase writes and images were mocked; these checks do not claim playback of the incomplete original collection on physical TVs.
+The GitHub browser workflow passed controller gating, all 50 synthetic thumbnails, random/static/custom selections, selected-TV isolation, both wing receivers, portrait rotation geometry, a full 50-poster shuffle cycle, boundary repeat prevention, individual hold, custom subsets, and failed-image recovery. Existing Board Library and live wing compatibility checks also passed. Firebase writes and images were mocked; these checks do not claim playback on physical TVs.
 
 The archive importer also passed synthetic valid-import, changed-poster rejection, unexpected-path rejection, and invalid-controller-anchor checks. Invalid inputs were rejected before project files changed.
 
 ## Import and release
 
-1. Import the consolidated ZIP or both checksum-verified split ZIPs with `python3 scripts/import-broncos-legends.py`.
+1. Originals are imported. Future imports must use the consolidated ZIP or both checksum-verified split ZIPs with `python3 scripts/import-broncos-legends.py`.
 2. Run `python3 scripts/import-broncos-legends.py --verify-published` to verify every published path against its original checksum.
 3. Run the Broncos Legends integration workflow and existing Board Library/wing regressions. Browser tests use synthetic fixtures and mocked Firebase; they do not write to real TVs.
 4. Compare against production again before merging. Resolve changes onto the latest production content.
-5. Deploy through the existing repository publishing path and verify all 50 production URLs and the approved PNG banner.
+5. Deploy through the existing repository publishing path. The published-collection workflow checks all 50 production URLs and the approved PNG banner against their original SHA256 hashes, decodes every thumbnail in the mobile picker, and exercises both production wing receivers using mocked Firebase only.
 
 ## Third portrait receiver
 
