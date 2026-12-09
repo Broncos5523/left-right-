@@ -32,6 +32,7 @@ for(let attempt=0;attempt<40;attempt++){
   assert.ok(remote.includes('installBroncosLegends'));
   assert.ok(remote.includes('installBroncosMomentsBoard'));
   assert.equal(hash(Buffer.from(remote)),hash(fs.readFileSync('game-wall-v41-remote.js')),'Current controller command source');
+  assert.equal(hash(await download('broncos-legends-tv.html')),hash(fs.readFileSync('broncos-legends-tv.html')),'Current full-screen poster player');
   published=true;break;
  }catch(error){console.log('Waiting for existing Pages deployment',attempt+1,String(error).slice(0,150));await delay(6000);}
 }
@@ -102,16 +103,17 @@ try{
   const tv=await ctx.newPage();tv.on('pageerror',error=>issues.push(String(error)));
   await tv.goto(root+'/'+side+'.html?legends='+release);
   await tv.waitForFunction(path=>!!window.__MOCK_ASSIGN__[path],'screens/'+side);
-  await tv.evaluate(side=>window.__MOCK_ASSIGN__['screens/'+side]({type:'broncos-legends',view:'static',legend:'john-elway',seconds:30,updatedAt:20261208}),side);
+  await tv.evaluate(side=>window.__MOCK_ASSIGN__['screens/'+side]({type:'broncos-legends',view:'static',legend:'karl-mecklenburg',seconds:30,updatedAt:20261209}),side);
   const frame=tv.frameLocator('#board');
-  await frame.locator('#gallery[data-legend="john-elway"]').waitFor();
+  await frame.locator('#gallery[data-legend="karl-mecklenburg"]').waitFor();
   const poster=frame.locator('.slide.visible .poster');
   assert.ok(await poster.evaluate(image=>image.complete&&image.naturalWidth>0));
-  assert.equal(await poster.evaluate(image=>getComputedStyle(image).objectFit),'contain');
+  assert.equal(await poster.evaluate(image=>getComputedStyle(image).objectFit),'fill');
   assert.equal(await tv.evaluate(()=>document.documentElement.dataset.boardMode),'team');
   await ctx.close();
  }
  assert.deepEqual(issues,[]);
- console.log('PASS production wing receivers: left/right load the complete original poster at their existing URLs; no real Firebase writes');
+ console.log('PASS production wing receivers: left/right load the complete wider Karl Mecklenburg poster edge to edge at their existing URLs; no real Firebase writes');
 }finally{await browser.close();}
+
 
