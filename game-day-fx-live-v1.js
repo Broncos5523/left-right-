@@ -14,7 +14,7 @@ function identify(href){
   if(url.pathname.endsWith('/team-board.html')){league=url.searchParams.get('sport');event=url.searchParams.get('eventId')}
   else{
    const routes={'/analytics-32-inch-nfl-v2.html':'nfl','/analytics-32-inch-ncaaf-v1.html':'cfb','/analytics-32-inch-nhl-v1.html':'nhl'};
-   league=routes[url.pathname];event=url.searchParams.get('event');
+   league=routes[Object.keys(routes).find(path=>url.pathname.endsWith(path))];event=url.searchParams.get('event');
   }
   if(!['nfl','cfb','nhl'].includes(league)||!/^\d{5,15}$/.test(event||''))return null;
   return {league,event,key:league+':'+event};

@@ -46,3 +46,13 @@ assert.equal(college.length,1);assert.equal(college[0].identity.slogan,'BEAR DOW
 const shootout=hockey({score:1,plays:['shootout']});shootout.scoringPlays[0].shootout=true;
 detector=nhl.detector();detector.ingest(hockey());assert.equal(detector.ingest(shootout).length,0);
 console.log('PASS detectors: all 32 NFL and NHL identities, scorer selection, both feed-update orders, duplicate/history suppression, final winning scores, malformed-feed recovery, overturned plays, stale credits, college football, shootouts');
+const runtime=fs.readFileSync(new URL('../game-day-fx-live-v1.js',import.meta.url),'utf8');
+for(const prefix of ['/','/left-right-/']){
+ for(const [path,league] of [['analytics-32-inch-nfl-v2.html?event=401999001','nfl'],['analytics-32-inch-ncaaf-v1.html?event=401999001','cfb'],['analytics-32-inch-nhl-v1.html?event=401999001','nhl'],['team-board.html?sport=nfl&eventId=401999001','nfl'],['team-board.html?sport=nhl&eventId=401999001','nhl']]){
+  const window={ManCaveTouchdownFX:td,ManCaveNHLGoalFX:nhl,ManCaveTDConfig:{enabled:true},ManCaveNHLConfig:{enabled:true},addEventListener(){}};
+  const frame={getAttribute(){return './'+path;},addEventListener(){}};
+  vm.runInNewContext(runtime,{window,document:{getElementById(){return frame;}},location:new URL('https://boards.example'+prefix+'analytics-tv.html'),URL,URLSearchParams,Map,Number,Math,Date,setTimeout(){return 0;},clearTimeout(){},MutationObserver:class{observe(){}}});
+  assert.equal(window.ManCaveGameDayFX.getState().game,league+':401999001','Receiver path '+prefix+path);
+ }
+}
+console.log('PASS receiver routing: football, college football and NHL under both root and existing GitHub Pages subpaths');
