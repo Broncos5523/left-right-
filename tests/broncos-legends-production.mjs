@@ -86,13 +86,14 @@ try{
  await phone.locator('input[name="legendsMode"][value="random"]').check();
  await phone.locator('[data-legends-target="left"]').check();
  await phone.locator('[data-legends-target="right"]').check();
+ await phone.locator('[data-legends-target="third"]').check();
  await phone.locator('#liveModalSend').click();
  await phone.waitForFunction(()=>window.__MOCK_WRITES__.length===1);
  const write=await phone.evaluate(()=>window.__MOCK_WRITES__[0]);
- assert.deepEqual(Object.keys(write.value),['left','right']);
- for(const side of ['left','right']){assert.equal(write.value[side].view,'random');assert.equal(write.value[side].seconds,30);}
+ assert.deepEqual(Object.keys(write.value),['left','right','third']);
+ for(const side of ['left','right','third']){assert.equal(write.value[side].view,'random');assert.equal(write.value[side].seconds,30);}
  await ctx.close();
- console.log('PASS production controller: all 50 original thumbnails decode on the mobile picker; both-wing mock assignment is isolated');
+ console.log('PASS production controller: all 50 original thumbnails decode on the mobile picker; three-portrait-TV mock assignment is isolated');
  for(const side of ['left','right']){
   const ctx=await context({width:1920,height:1080});
   const tv=await ctx.newPage();tv.on('pageerror',error=>issues.push(String(error)));
@@ -110,3 +111,4 @@ try{
  assert.deepEqual(issues,[]);
  console.log('PASS production wing receivers: left/right load the complete original poster at their existing URLs; no real Firebase writes');
 }finally{await browser.close();}
+
