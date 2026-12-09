@@ -164,7 +164,7 @@ function listen(){
   unsubs.push(onValue(ref(db,'screens/'+path),snap=>{
     state[side]=snap.val();
     window.dispatchEvent(new CustomEvent('man-cave-board-update',{
-      detail:{side,label:side==='third'?thirdLabel(state[side]):side==='analytics'?(state.analytics?.type==='gta-map'?'GTA VI · Leonida Map':state.analytics?.type==='analytics'?'Sports analytics · '+String(state.analytics.league||''):'No assignment'):label(state[side]),
+      detail:{side,label:side==='third'?thirdLabel(state[side]):side==='analytics'?(state.analytics?.type==='broncos-moments'?'Broncos Greatest Moments':state.analytics?.type==='gta-map'?'GTA VI · Leonida Map':state.analytics?.type==='analytics'?'Sports analytics · '+String(state.analytics.league||''):'No assignment'):label(state[side]),
      assignment:state[side]}
     }));
     if(!state.busy)state.message='Signed in · Saved Firebase assignments loaded (not TV receipts).';
@@ -580,3 +580,20 @@ function openLibraryBoard(boardId,pageId){
   };
 })();
 
+
+// Broncos Greatest Moments: only the existing 32-inch landscape receiver.
+(function installBroncosMomentsBoard(){
+ const bridge=window.ManCaveBridge;if(!bridge||typeof bridge.openLibraryBoard!=='function')return;
+ const previous=bridge.openLibraryBoard;
+ bridge.openLibraryBoard=function(boardId,pageId){
+  if(boardId!=='broncos-greatest-moments')return previous(boardId,pageId);
+  const content='<img src="./broncos-moments-art/drive.jpg" alt="Approved Broncos Greatest Moments broadcast design" style="display:block;width:100%;height:auto;max-height:34vh;object-fit:contain;border-radius:9px;border:1px solid #425c70;background:#050713;margin:8px 0 14px">'+
+  '<h4 class="liveDestinationHeading">Send to the 32-inch landscape TV</h4>'+boardDestinationTiles([['analytics','32″ Landscape · Analytics Center']],'data-broncos-moments-target',['analytics'])+
+  '<p class="liveDestinationHelp">All 40 moments play automatically, eight seconds per photograph. The display starts at moment 1 with controls hidden. Other TVs remain unchanged. Send a live game to Analytics Center to return to sports analytics.</p>';
+  if(!liveModalBase('Broncos Greatest Moments','40 approved historic moments · continuous full-screen rotation',content,'Send Greatest Moments to TV'))return false;
+  document.getElementById('liveModalSend')?.addEventListener('click',()=>{
+   if(!document.querySelector('#modalBody [data-broncos-moments-target]:checked')){document.getElementById('liveModalStatus').textContent='Select the 32-inch landscape TV first.';return;}
+   submitBridgeModal({analytics:{type:'broncos-moments',updatedAt:Date.now()}});
+  });return true;
+ };
+})();

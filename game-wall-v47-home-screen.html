@@ -695,7 +695,8 @@ const boards=[
 {id:'wrestling',name:'Presents Inside the Squared Circle',short:'INSIDE THE\nSQUARED CIRCLE',sub:'MAN CAVE SPORTS BOOK PRESENTS',detail:'Wrestling board'},
 {id:'deep-dive',name:'League Deep Dive',short:'LEAGUE\nDEEP DIVE',sub:'MAN CAVE SPORTS BOOK',detail:'League standings and stats'},
 {id:'gta-gallery',name:'GTA VI · Gallery',short:'GTA VI GALLERY',sub:'MAN CAVE SPECIAL SHOWCASE',detail:'19 images · random every 7 seconds or one static picture'},
-{id:'gta-leonida-map',name:'GTA VI · Leonida Map',short:'LEONIDA MAP',sub:'GTA VI LANDSCAPE',detail:'Full region map · points of interest · side legend · 32-inch TVs'}
+{id:'gta-leonida-map',name:'GTA VI · Leonida Map',short:'LEONIDA MAP',sub:'GTA VI LANDSCAPE',detail:'Full region map · points of interest · side legend · 32-inch TVs'},
+{id:'broncos-greatest-moments',name:'Broncos Greatest Moments',short:'BRONCOS GREATEST MOMENTS',sub:'MAN CAVE SPORTS BOOK',detail:'40 historic moments · original photos · 32-inch landscape'}
 ];
 const boardBannerArtwork=Object.freeze({
  'live-lookin':'./assets/gamecenter/live-lookin-banner.jpg',
@@ -703,7 +704,8 @@ const boardBannerArtwork=Object.freeze({
  'wrestling':'./assets/gamecenter/inside-squared-circle-banner.jpg',
  'deep-dive':'./assets/gamecenter/league-deep-dive-banner.jpg',
  'gta-gallery':'./assets/gamecenter/gta-vi-banner.svg',
- 'gta-leonida-map':'./assets/gta-vi/leonida-map-approved.png'
+ 'gta-leonida-map':'./assets/gta-vi/leonida-map-approved.png',
+ 'broncos-greatest-moments':'./broncos-moments-art/drive.jpg'
 });
 const screens=[
 {id:'top-left',name:'Top Left',size:'40″ TV',kind:'tv',source:'Top Left',content:'Cable · Top Left',hold:'Manual hold'},
@@ -713,7 +715,7 @@ const screens=[
 {id:'left-wing',name:'Left Wing',size:'Portrait board',kind:'board',source:null,content:'Upcoming Games',hold:'Manual hold'},
 {id:'right-wing',name:'Right Wing',size:'Portrait board',kind:'board',source:null,content:'Man Cave Sports Book Live Lookin',hold:'Manual hold'},
 {id:'portrait-32',name:'32″ Portrait',size:'Board-only',kind:'board',source:null,content:'League Deep Dive',hold:'Manual hold'},
-{id:'landscape-32',name:'32″ Landscape',size:'Analytics Center',kind:'board',source:null,content:'GTA VI · Leonida Map or sports analytics',hold:'Manual hold'}
+{id:'landscape-32',name:'32″ Landscape',size:'Analytics Center',kind:'board',source:null,content:'Sports analytics · Leonida Map · Broncos Greatest Moments',hold:'Manual hold'}
 ];
 // Cable source mapping is browser-local only; it is never published or sent to Firebase.
 const cableMapStoreKey='mancave-v11-named-xfinity-boxes';
@@ -851,7 +853,7 @@ function renderGames(){
  $('clearGameFilters')?.addEventListener('click',()=>{filter='live';leagueFilter='all';renderGames();});
  $('refreshRealGames')?.addEventListener('click',()=>window.ManCaveRealGames?.refresh?.());
 }
-function renderBoards(){$('content').innerHTML=header('Board Library','Four approved sports boards, the 19-photo gallery, and Leonida Map','4 SPORTS + 2 GTA')+`<div class="boardGrid">${boards.map(b=>`<button class="boardTile" data-board="${b.id}"><div class="boardGraphic boardArtwork ${b.id.startsWith('gta-')&&b.id!=='gta-vi'?'gtaSceneArtwork':''}"><img src="${boardBannerArtwork[b.id]}" alt="${escapeHtml(b.name)} original landscape banner" loading="lazy" decoding="async"></div><div class="boardText"><div><strong>${escapeHtml(b.name)}</strong><div style="font-size:10px;color:#91a7bd;margin-top:3px">${escapeHtml(b.detail)}</div></div><span>›</span></div></button>`).join('')}</div><div class="note">Choose a banner to assign its supported displays. Leonida Map is made for the 32-inch landscape Analytics Center and can also be sent to the portrait Onn using its map-ready receiver. Other boards and assignments are unchanged.</div><div id="boardExtras"></div>`;document.querySelectorAll('[data-board]').forEach(n=>n.addEventListener('click',()=>{
+function renderBoards(){$('content').innerHTML=header('Board Library','Approved sports boards, GTA showcases and Broncos history','7 BOARDS')+`<div class="boardGrid">${boards.map(b=>`<button class="boardTile" data-board="${b.id}"><div class="boardGraphic boardArtwork ${b.id.startsWith('gta-')&&b.id!=='gta-vi'?'gtaSceneArtwork':''}"><img src="${boardBannerArtwork[b.id]}" alt="${escapeHtml(b.name)} original landscape banner" loading="lazy" decoding="async"></div><div class="boardText"><div><strong>${escapeHtml(b.name)}</strong><div style="font-size:10px;color:#91a7bd;margin-top:3px">${escapeHtml(b.detail)}</div></div><span>›</span></div></button>`).join('')}</div><div class="note">Choose a banner to assign its supported displays. Leonida Map is made for the 32-inch landscape Analytics Center and can also be sent to the portrait Onn using its map-ready receiver. Other boards and assignments are unchanged.</div><div id="boardExtras"></div>`;document.querySelectorAll('[data-board]').forEach(n=>n.addEventListener('click',()=>{
  const boardId=n.dataset.board;
  // All four approved Board Library banners now open real multi-target
  // Firebase assignment controls; never silently change the wall preview.
@@ -916,7 +918,7 @@ render();
 })();
 </script>
 <script src="./game-wall-v43-wall-sync.js?v=v46-20261117"></script>
-<script type="module" src="./game-wall-v41-remote.js?v=nhl-goal-fx-v1"></script>
+<script type="module" src="./game-wall-v41-remote.js?v=broncos-moments-20261208"></script>
 <script src="./game-wall-v12-tune.js" defer></script>
 <script type="module" src="./game-wall-v42-logo-lineup.js"></script>
 <script type="module" src="./game-wall-v47-streaming-cloudflare.js?v=v47-xfinity-stage"></script>
