@@ -2,6 +2,7 @@ import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {football,hockey} from './game-day-fx-fixtures.mjs';
 const base=(process.env.TEST_BASE_URL||'http://127.0.0.1:8878').replace(/\/$/,'');
+const release=encodeURIComponent(process.env.GITHUB_SHA||'fixture');
 const firebase=`
 export const db={},auth={currentUser:{uid:'fx-fixture',email:'fixture@example.invalid',isAnonymous:false}};
 export const ref=(db,path)=>({path});
@@ -50,7 +51,7 @@ try{
  for(const side of ['left','right','analytics']){
   const ctx=await context();contexts.push(ctx);const page=await ctx.newPage();pages.push(page);page.on('pageerror',e=>errors.push(String(e)));
   const time=new Date('2026-12-09T15:00:00Z');await page.clock.install({time});await page.clock.pauseAt(new Date(time.getTime()+1000));
-  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html'));
+  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?fxRelease='+release);
   await until(page,side=>!!window.__MOCK_ASSIGN__['screens/'+side],side);
   await page.evaluate(()=>{
    for(const name of ['ManCaveTouchdownFX','ManCaveNHLGoalFX']){
@@ -131,7 +132,7 @@ try{
 
  const initial={left:footballAssignment('left'),right:footballAssignment('right'),analytics:footballAssignment('analytics'),third:{type:'broncos-legends',view:'random'}};
  const ctx=await context({width:390,height:844},initial);contexts.push(ctx);const phone=await ctx.newPage();phone.on('pageerror',e=>errors.push(String(e)));
- await phone.goto(base+'/game-wall-v47-home-screen.html');await phone.waitForFunction(()=>window.ManCaveBridge?.wingStatus?.().connected);
+ await phone.goto(base+'/game-wall-v47-home-screen.html?fxRelease='+release);await phone.waitForFunction(()=>window.ManCaveBridge?.wingStatus?.().connected);
  await phone.locator('button.tab[data-nav="settings"]').click();
  assert.match(await phone.locator('#content').textContent(),/GAME DAY FX/);
  await phone.locator('#tdfxEnable').check();await phone.locator('#tdfxSave').click();
