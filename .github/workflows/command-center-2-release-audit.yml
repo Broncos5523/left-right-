@@ -2,7 +2,7 @@ name: Command Center 2.0 release audit
 on:
   push:
     paths:
-      - command-center-2-preview.html
+      - command-center-2-review.html
       - tests/command-center-2-release-audit.mjs
       - .github/workflows/command-center-2-release-audit.yml
   workflow_dispatch:
