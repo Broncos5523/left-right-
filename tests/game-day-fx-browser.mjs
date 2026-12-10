@@ -17,7 +17,10 @@ export async function signOut(){}
 const svg='<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#f80"/></svg>';
 const board='<!doctype html><html><head><style>html,body{margin:0;width:100%;height:100%;background:#123;color:white}</style></head><body><div id="original-board">Original assigned board</div></body></html>';
 const feeds=new Map([['401999001',football()],['401999002',hockey()]]);
-let failed=false,requests=0;
+let failed=false,requests=0,mockNow=Date.parse('2026-12-09T15:00:01Z');
+const journal=new Map();
+function packet(event){let h=journal.get(event)||[],d=feeds.get(event)||{};if(!h.length||h.at(-1).summary!==d){h.push({seq:mockNow,releaseAt:mockNow+6500,summary:d});journal.set(event,h);}return h;}
+const due=event=>journal.get(event).at(-1).releaseAt+10000;
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});
 const errors=[];
 async function context(viewport={width:1920,height:1080},initial={}){
@@ -25,6 +28,11 @@ async function context(viewport={width:1920,height:1080},initial={}){
  await ctx.addInitScript(initial=>{window.__MOCK_WRITES__=[];window.__MOCK_ASSIGN__={};window.__INITIAL_ASSIGNMENTS__=initial;window.__FX_STARTS__=[];},initial);
  await ctx.route('**/*',route=>{
   const url=new URL(route.request().url());
+  const shared=url.pathname.match(/^\/(fx|sync)\/(\w+)\/(\d+)$/);
+  if(url.hostname==='man-cave-nhl-preview-relay.onrender.com'&&shared){
+   requests++;const [,kind,league,event]=shared,h=packet(event),since=Number(url.searchParams.get('since')||0),data=kind==='fx'?{snapshots:since?h.filter(x=>x.seq>since):h.slice(-1)}:h.at(-1);
+   return route.fulfill({status:failed?503:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({league,event,serverNow:mockNow,...data})});
+  }
   if(url.hostname==='site.api.espn.com'&&url.pathname.endsWith('/summary')){
    requests++;return route.fulfill({status:failed?503:200,contentType:'application/json',body:JSON.stringify(feeds.get(url.searchParams.get('event'))||{})});
   }
@@ -33,7 +41,7 @@ async function context(viewport={width:1920,height:1080},initial={}){
   return route.fulfill({status:200,contentType:'application/json',body:'{"events":[]}'});
  });
  await ctx.route('**/firebase.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:firebase}));
- for(const pattern of ['**/team-board.html?*','**/analytics-32-inch-*.html?*','**/broncos-legends-tv.html?*','**/broncos-greatest-moments-photo.html?*'])await ctx.route(pattern,route=>route.fulfill({status:200,contentType:'text/html',body:board}));
+ for(const pattern of ['**/team-board.html?*','**/analytics-32-inch-*.html?*','**/nhl-six-panel-live-review-v1.html?*','**/broncos-legends-tv.html?*','**/broncos-greatest-moments-photo.html?*'])await ctx.route(pattern,route=>route.fulfill({status:200,contentType:'text/html',body:board}));
  return ctx;
 }
 async function until(page,condition,arg){
@@ -41,7 +49,7 @@ async function until(page,condition,arg){
  throw Error('Timed out waiting for FX fixture state: '+await page.evaluate(()=>JSON.stringify(window.ManCaveGameDayFX?.getState())));
 }
 async function advance(pages,ms){
- while(ms>0){const step=Math.min(ms,1000);await Promise.all(pages.map(p=>p.clock.fastForward(step)));await new Promise(resolve=>setTimeout(resolve,12));ms-=step;}
+ while(ms>0){const step=Math.min(ms,1000);mockNow+=step;await Promise.all(pages.map(p=>p.clock.fastForward(step)));await new Promise(resolve=>setTimeout(resolve,12));ms-=step;}
 }
 const footballAssignment=side=>side==='analytics'?{type:'analytics',league:'NFL',eventId:'401999001',away:'Las Vegas Raiders',home:'Denver Broncos',touchdownFX:{enabled:true},liveSync:10}:{type:'team',game:'nfl-401999001',eventId:'401999001',team:side==='left'?'Las Vegas Raiders':'Denver Broncos',touchdownFX:{enabled:true},liveSync:10,updatedAt:1};
 const hockeyAssignment=side=>side==='analytics'?{type:'analytics',league:'NHL',eventId:'401999002',away:'New York Rangers',home:'Boston Bruins',nhlGoalFX:{enabled:true},liveSync:10}:{type:'team',game:'nhl-401999002',eventId:'401999002',team:side==='left'?'New York Rangers':'Boston Bruins',nhlGoalFX:{enabled:true},liveSync:10,updatedAt:2};
@@ -66,7 +74,7 @@ try{
  feeds.set('401999001',football({score:6,plays:['td-1']}));
  await advance(pages,5000);
  for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().queued===1);
- await advance(pages,14998);
+ await advance(pages,Math.max(0,due('401999001')-mockNow-2));
  for(const p of pages)assert.equal((await p.evaluate(()=>window.__FX_STARTS__)).length,0,'No celebration before shared delay');
  await advance(pages,2);
  for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().showing);
@@ -81,7 +89,7 @@ try{
    await until(p,()=>document.getElementById('board').contentDocument.querySelector('.tdfx-player')?.src.includes('/teamlogos/'));
   }else assert.equal(await frame.locator('.tdfx-wing-logo img').count(),1);
  }
- await advance(pages,8000);
+ await advance(pages,8005);
  for(const p of pages){assert.equal(await p.frameLocator('#board').locator('.tdfx').count(),0);assert.equal((await p.evaluate(()=>window.__MOCK_WRITES__)).length,0);}
  console.log('PASS touchdown receivers: matched UTC start across both wings and Analytics, master delay, scoring receiver headshot fallback, eight-second cleanup, original boards and zero real Firebase writes');
 
@@ -103,7 +111,7 @@ try{
  for(const p of pages)assert.equal((await p.evaluate(()=>window.__FX_STARTS__)).length,1,'Overturned goals must cancel during broadcast delay');
  feeds.set('401999002',hockey({score:1,plays:['goal-2']}));await advance(pages,5000);
  for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().queued===1);
- await advance(pages,15000);
+ await advance(pages,Math.max(0,due('401999002')-mockNow)+1);
  for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().showing);
  const hockeyStarts=await Promise.all(pages.map(p=>p.evaluate(()=>window.__FX_STARTS__.at(-1).at)));
  assert.equal(new Set(hockeyStarts).size,1);
