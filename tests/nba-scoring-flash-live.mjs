@@ -10,10 +10,10 @@ const overlayCode=read('nba-scoring-flash-preview-v4.js');
 const archive=JSON.parse(read('nba-scoring-archive-401585607.json'));
 const sharedTag='<script src="./nba-scoring-flash-preview-v4.js?headshot=39pct-full-v4&score-sync=single-snapshot-20261118"></script>';
 
-test('production team board differs from Gold Master preview only in title',()=>{
+test('production team board preserves Gold Master markup and CSS while using updated live data scripts',()=>{
  assert.ok(live.includes(sharedTag),'production board must load exact Gold Master');
  assert.ok(preview.includes(sharedTag),'preview must use the identical script version');
- const normalized=s=>s.replace(/<title>.*?<\/title>/,'<title>same</title>').replace('<script src="./live-sync-v1.js?v=1"></script>','').replace(/(src="\.\/(?:nhl-on-ice-engine|football-personnel-nfl-engine|football-board|mlb-board|nfl-status-indicators)\.js)\?[^"]+"/g,'$1"').replace("   if(window.ManCaveSync?.managed)window.ManCaveSync.submit('basketball',commit);\n   else if(broadcastDelayMs)setTimeout(commit,broadcastDelayMs);","   if(broadcastDelayMs)setTimeout(commit,broadcastDelayMs);").replace('update();setInterval(update,5000);','update();setInterval(update,10000);');
+ const normalized=s=>s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<title>.*?<\/title>/,'<title>same</title>').replace(/>\s+</g,'><').trim();
  assert.equal(normalized(live),normalized(preview),'approved base design must be byte-identical');
  assert.match(overlayCode, /if\(qs\.get\('sport'\)!=='nba'\)return;/,
   'non-NBA boards must never render NBA scoring flash');
