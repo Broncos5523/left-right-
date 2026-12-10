@@ -29,5 +29,9 @@ jobs:
           git add historical-data/nba-gamebook
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Publish source-bounded historical NBA gamebook"
-          git pull --rebase origin encyclopedia-historical-data
-          git push origin HEAD:encyclopedia-historical-data
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin encyclopedia-historical-data
+            if git push origin HEAD:encyclopedia-historical-data; then exit 0; fi
+            sleep 10
+          done
+          exit 1
