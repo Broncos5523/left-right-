@@ -39,16 +39,16 @@
   controlShell.id='ccControlShell';controlShell.className='cc-control hidden';controlShell.setAttribute('aria-label','Television controls');
   controlShell.innerHTML='<div class="cc-control-toolbar"><button id="ccCloseControl">‹ Command Center</button><span class="eyebrow">TV CONTROL</span><a id="ccControlExternal" target="_blank" rel="noopener">Open full screen ↗</a></div><iframe id="ccControlFrame" title="Authenticated television controls" loading="lazy" allow="fullscreen"></iframe>';
   document.body.append(controlShell);
-  const frame=controlShell.querySelector('iframe');let controlUrl='',boardState=new Map(),cableState=new Map();
+  const controlsName=control.split('/').at(-1);const frame=controlShell.querySelector('iframe');let controlUrl='',boardState=new Map(),cableState=new Map();
   function openControls(href){
-    const url=new URL(href,location.href);if(url.origin!==location.origin||!url.pathname.endsWith('/command-center-2-controls-review.html'))return;
+    const url=new URL(href,location.href);if(url.origin!==location.origin||!url.pathname.endsWith('/'+controlsName))return;
     controlShell.classList.remove('hidden');document.body.classList.add('control-open');
     $('ccControlExternal').href=url.href;
     if(controlUrl!==url.href){frame.src=url.href;controlUrl=url.href}
     else frame.contentWindow?.postMessage({type:'mcsb2:status-request'},location.origin);
   }
   $('ccCloseControl').onclick=()=>{controlShell.classList.add('hidden');document.body.classList.remove('control-open')};
-  document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.id!=='ccControlExternal'&&a.getAttribute('href')?.includes('command-center-2-controls-review.html')){e.preventDefault();openControls(a.href)}});
+  document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.id!=='ccControlExternal'&&a.getAttribute('href')?.includes(controlsName)){e.preventDefault();openControls(a.href)}});
   window.addEventListener('message',e=>{
     if(e.origin!==location.origin||e.source!==frame.contentWindow||!e.data||typeof e.data!=='object')return;
     if(e.data.type==='mcsb2:board-state'&&['left','right','third','analytics'].includes(e.data.side)){
@@ -66,9 +66,9 @@
     let s=originalScreen(name,grid,key,cls);
     return read?s.replace(/<small>[\s\S]*?<\/small>/,'<small>'+E(read.label)+'</small>'):s;
   };
-  openScreen=function(key){const s=screenRegistry.find(x=>x.key===key||x.id===key);if(s)openControls('./command-center-2-controls-review.html?tab=screens&screen='+encodeURIComponent(s.id))};
+  openScreen=function(key){const s=screenRegistry.find(x=>x.key===key||x.id===key);if(s)openControls(control+'?tab=screens&screen='+encodeURIComponent(s.id))};
   const originalAssign=assign;
-  assign=function(id){const g=games.find(x=>x.id===id)||Object.values(selected).find(x=>x?.id===id);if(!g)return;originalAssign(id);const sheet=$('modal').querySelector('.sheet');sheet?.insertAdjacentHTML('afterbegin','<a class="live-link" href="./command-center-2-controls-review.html?tab=games&game='+encodeURIComponent(g.id)+'">Choose TVs and send this game ›</a>')};
+  assign=function(id){const g=games.find(x=>x.id===id)||Object.values(selected).find(x=>x?.id===id);if(!g)return;originalAssign(id);const sheet=$('modal').querySelector('.sheet');sheet?.insertAdjacentHTML('afterbegin','<a class="live-link" href="'+control+'?tab=games&game='+encodeURIComponent(g.id)+'">Choose TVs and send this game ›</a>')};
   settings=function(){return original.settings().replace('Replay animated logo intro','Replay startup').replace('Animated CSS proof of concept, not a rendered video.','Cinematic footage is shown only after a verified video asset is installed. The approved logo is used while it is unavailable.')};
 
   // Team analytics include every source field; calculations show their method.

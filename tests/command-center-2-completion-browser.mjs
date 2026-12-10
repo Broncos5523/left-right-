@@ -33,7 +33,7 @@ await page.route('**/*',async route=>{
 try{
  await page.goto(base+'/command-center-2-review.html');
  await page.getByRole('heading',{name:'TV WALL',exact:true}).waitFor();
- if(await page.locator('#intro').isVisible())await page.locator('#skip').click();
+ await page.locator('#intro').waitFor({state:'hidden',timeout:5000});
  assert.equal(await page.locator('.wall .screen').count(),8);
  assert.equal(await page.locator('nav [data-go=automation]').count(),0);
  assert.equal(await page.locator('[data-go=automation]').count(),0);
