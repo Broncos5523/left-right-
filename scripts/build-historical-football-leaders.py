@@ -15,31 +15,35 @@ def tables(soup):
         if not cap:continue
         title=clean(cap)
         m=re.search(r'\b(NFL|AFL|AAFC) annual (.+?) leaders by season\b',title,re.I)
-        if not m:continue
+        if not m or m[2].lower() not in METRICS.values():continue
         for sup in t.select('sup,.reference,.sortkey'):sup.decompose()
-        headers=[];rows=[];current=None
-        for tr in t.find_all('tr'):
-            cells=tr.find_all(['th','td'],recursive=False)
-            if not cells:continue
-            vals=[clean(x) for x in cells]
+        headers=[];rows=[];occupied={}
+        for i,tr in enumerate(t.find_all('tr')):
+            if tr.find_parent('table') is not t:continue
+            j=0
+            for cell in tr.find_all(['th','td'],recursive=False):
+                while (i,j) in occupied:j+=1
+                value=clean(cell);rs=int(cell.get('rowspan',1));cs=int(cell.get('colspan',1))
+                assert 1<=rs<=30 and 1<=cs<=20,(title,rs,cs)
+                for a in range(i,i+rs):
+                    for b in range(j,j+cs):
+                        assert (a,b) not in occupied,(title,i,j)
+                        occupied[a,b]=value
+                j+=cs
+            active=[b for a,b in occupied if a==i]
+            if not active:continue
+            vals=[occupied.get((i,b),'') for b in range(max(active)+1)]
             if vals[0].lower() in ('season','year'):headers=vals;continue
-            if not headers:continue
-            year=re.fullmatch(r'(19|20)\d{2}',vals[0])
-            if year:current=int(vals[0]);vals=vals[1:]
-            elif current is not None and len(vals)==len(headers)-2:pass
-            else:continue
-            if not (1932<=current<=2025):continue
-            if len(vals)==len(headers)-1:pass
-            elif len(vals)==len(headers)-2:
-                # Continuation row with a spanned value is ambiguous; fail rather than guess.
-                raise ValueError((title,current,vals,'unresolved row span'))
-            else:raise ValueError((title,current,vals,headers))
-            cols=list(zip(headers[1:],vals))
-            player=re.sub(r'\s*\(\d+\)\s*',' ',vals[0]).strip(' ^†‡*')
-            value=vals[1].strip(' ^†‡*').replace(',','')
-            assert player and re.fullmatch(r'\d+(?:\.\d+)?%?',value),(title,current,vals)
+            if not headers or not re.fullmatch(r'(19|20)\\d{2}',vals[0]):continue
+            current=int(vals[0])
+            if not 1932<=current<=2025:continue
+            assert len(vals)==len(headers),(title,current,vals,headers)
+            cols=list(zip(headers,vals))
+            player=re.sub(r'\\s*\\(\\d+\\)\\s*',' ',vals[1]).strip(' ^†‡*')
+            value=vals[2].strip(' ^†‡*').replace(',','')
+            assert player and re.fullmatch(r'\\d+(?:\\.\\d+)?%?',value),(title,current,vals)
             row=dict(year=current,player=player,value=value,team=next((v for h,v in cols if h.lower().startswith('team')),''),games=next((v for h,v in cols if h.lower().startswith('gp')),''))
-            rows.append(row)
+            if row not in rows:rows.append(row)
         if rows:yield m[1].upper(),m[2].lower(),rows
 data={};sources=[]
 for metric,label in METRICS.items():
