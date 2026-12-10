@@ -15,7 +15,7 @@ def put(path,obj):
     p=ROOT/path;p.parent.mkdir(parents=True,exist_ok=True)
     p.write_text(json.dumps(obj,ensure_ascii=False,separators=(",",":"),allow_nan=False)+"\n",encoding="utf-8")
 def read(z,name):
-    matches=[n for n in z.namelist() if pathlib.PurePosixPath(n).name.lower()==name+".csv"]
+    matches=[n for n in z.namelist() if re.fullmatch(r"(?:\d{4})?"+re.escape(name)+r"\.csv",pathlib.PurePosixPath(n).name.lower())]
     assert len(matches)==1,(name,z.namelist()[:20])
     with z.open(matches[0]) as f:
         yield from csv.DictReader(io.TextIOWrapper(f,encoding="utf-8-sig",errors="strict",newline=""))
