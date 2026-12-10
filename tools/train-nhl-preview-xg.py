@@ -13,11 +13,11 @@ def download(year):
         f=next(n for n in z.namelist() if n.endswith(".csv"))
         with z.open(f) as stream:
             rows=csv.DictReader(io.TextIOWrapper(stream,encoding="utf-8-sig"))
-            required={"xCord","yCord","goal","isEmptyNet"}
+            required={"xCord","yCord","goal","shotOnEmptyNet"}
             if not required.issubset(rows.fieldnames): raise ValueError("Missing required shot fields: "+str(rows.fieldnames))
             for r in rows:
                 try:
-                    x,y,g,empty=float(r["xCord"]),float(r["yCord"]),int(float(r["goal"])),int(float(r["isEmptyNet"]))
+                    x,y,g,empty=float(r["xCord"]),float(r["yCord"]),int(float(r["goal"])),int(float(r["shotOnEmptyNet"]))
                     if not (math.isfinite(x) and math.isfinite(y) and abs(x)<=100 and abs(y)<=42.5 and g in (0,1) and empty in (0,1)): continue
                     if str(r.get("event","")).upper() not in ("SHOT","MISS","GOAL"): continue
                     if str(r.get("period",""))=="5" and str(r.get("isPlayoffGame","0"))=="0": continue
