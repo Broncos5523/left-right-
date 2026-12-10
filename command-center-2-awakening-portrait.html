@@ -5,8 +5,24 @@
 function frame(t){t=Math.max(0,Math.min(D,t));$('scene').style.opacity=String(smooth(t/.8)*(1-smooth((t-4.45)/.55)));$('bloom').style.opacity=String(.95*smooth((t-.65)/.55)*(1-smooth((t-2.0)/1.0))+.12*smooth((t-.5)/.9));const sweep=clamp((t-1.6)/1.45);$('shine').style.opacity=String(reduced?0:Math.sin(sweep*Math.PI)*.48);$('beam').style.transform='translateX('+(-135+420*sweep)+'%) skewX(-12deg)';$('online').style.opacity=String(smooth((t-3.0)/.55));$('bar').style.width=(t/D*100)+'%'}
 window.renderFrame=frame;function hush(){voices.forEach(o=>{try{o.stop()}catch{}});voices=[]}function tone(f1,f2,amp,duration,delay,type='sine'){if(!ctx||!sound)return;const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+delay;o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+duration*.62);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(amp,t+.035);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+duration+.02);voices.push(o)}
 async function audio(){if(!sound)return;try{ctx??=new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();if(!running)return;tone(96,32,.32,1.25,0);tone(410,155,.05,.75,.8,'triangle');tone(670,240,.035,.55,1.7,'sine');tone(310,620,.055,.38,3.05);tone(155,310,.045,.55,3.15)}catch{sound=false;$('sound').textContent='Sound: off';$('sound').setAttribute('aria-pressed','false')}}
-function finish(){cancelAnimationFrame(raf);hush();running=false;frame(D);$('skip').hidden=true;$('screen').hidden=false;$('kicker').textContent='Preview complete';$('title').textContent='SYSTEM ONLINE';$('play').textContent='↻ Replay intro';$('enter').hidden=false;$('hint').textContent='Standalone preview · Production unchanged.'}
+function finish(){cancelAnimationFrame(raf);hush();running=false;frame(D);if(new URLSearchParams(location.search).has('embed')){window.parent.postMessage({type:'mcsb-awakening-complete'},location.origin);return;}$('skip').hidden=true;$('screen').hidden=false;$('kicker').textContent='Preview complete';$('title').textContent='SYSTEM ONLINE';$('play').textContent='↻ Replay intro';$('enter').hidden=false;$('hint').textContent='Standalone preview · Production unchanged.'}
 function tick(now){if(!running)return;const t=(now-started)/1000;frame(t);if(t>=D)finish();else raf=requestAnimationFrame(tick)}
 function play(e){e?.stopPropagation();cancelAnimationFrame(raf);hush();$('screen').hidden=true;$('skip').hidden=false;running=true;frame(0);started=performance.now();raf=requestAnimationFrame(tick);audio()}
 $('play').addEventListener('click',play);$('sound').addEventListener('click',e=>{e.stopPropagation();sound=!sound;$('sound').textContent='Sound: '+(sound?'on':'off');$('sound').setAttribute('aria-pressed',String(sound));if(!sound)hush()});$('skip').addEventListener('click',e=>{e.stopPropagation();finish()});$('stage').addEventListener('click',()=>{if(running)finish()});document.addEventListener('keydown',e=>{if(running&&(e.key==='Escape'||e.key==='Enter'||e.key===' ')){e.preventDefault();finish()}});document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)finish()});if(new URLSearchParams(location.search).has('render')){document.body.classList.add('render');$('screen').hidden=true;frame(0)}
+if(new URLSearchParams(location.search).has('embed')&&window.parent!==window){
+  $('screen').hidden=true;
+  $('stage').setAttribute('aria-label','Command Center startup; tap anywhere to skip');
+  const soundButton=document.createElement('button');
+  soundButton.textContent='Enable sound';
+  soundButton.setAttribute('aria-label','Replay intro with sound');
+  soundButton.style.cssText='position:absolute;z-index:4;top:6.4%;right:5%;font-size:11px;padding:8px 12px;min-height:40px;margin:0;background:#020508d9;';
+  soundButton.addEventListener('click',e=>{e.stopPropagation();sound=true;soundButton.remove();play(e)});
+  $('stage').append(soundButton);
+  $('art').decode().then(()=>{
+    window.parent.postMessage({type:'mcsb-awakening-ready'},location.origin);
+    play();
+    if(ctx?.state==='running')soundButton.remove();
+  }).catch(()=>window.parent.postMessage({type:'mcsb-awakening-error'},location.origin));
+}
+
 </script></body></html>
