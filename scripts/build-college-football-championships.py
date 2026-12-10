@@ -24,10 +24,10 @@ for tr in table.find_all('tr'):
     key=(year,school);assert key not in seen,key;seen.add(key)
     tokens={s.strip() for s in selectors.split(',')}
     ap='AP' in tokens
-    coaches=any(t in ('UP','UPI','UPI/NFF','USAT/CNN','USAT/ESPN','USAT','USA Today','USAT/NFF') for t in tokens)
+    coaches=('UP' in tokens if 1950<=year<=1957 else 'UPI' in tokens if 1958<=year<=1990 else 'USAT/CNN' in tokens if 1991<=year<=1996 else 'USAT/ESPN' in tokens if 1997<=year<=2004 else 'USAT' in tokens if year>=2005 else False)
     bcs='BCS' in tokens;cfp='CFP' in tokens
-    consensus=year>=1950 and bool(cells[0].find(['b','strong']))
-    retroactive=bool(cells[0].find(['i','em']))
+    consensus=year>=1950 and bool(cells[3].find(['b','strong']))
+    retroactive=bool(cells[3].find(['i','em']))
     status='vacated' if 'vacated' in school.lower() else 'none' if school.lower()=='none' else 'selected'
     if status=='vacated':school='Vacated'
     rows.append(dict(year=year,school=school,record=record,coach=coach,selectors=selectors,ap=ap,coaches=coaches,bcs=bcs,cfp=cfp,consensus=consensus,retroactive=retroactive,notes='See source table for selector-specific footnotes.',status=status))
@@ -39,6 +39,7 @@ for field,first,last in [('ap',1936,2025),('coaches',1950,2025),('bcs',1998,2013
     assert max(selected.values())==1,(field,selected)
 def has(y,school,field,status='selected'):
     return any(r['year']==y and r['school']==school and r[field] and r['status']==status for r in rows)
+assert has(1990,'Georgia Tech','coaches') and not has(1990,'Colorado','coaches')
 assert has(1997,'Michigan','ap') and has(1997,'Nebraska','coaches')
 assert has(2003,'USC','ap') and has(2003,'LSU','bcs')
 assert has(2004,'Vacated','bcs','vacated') and has(2004,'USC','ap')
