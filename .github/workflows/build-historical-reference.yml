@@ -1,0 +1,27 @@
+name: Import historical team identities
+on:
+  push:
+    paths:
+      - scripts/build-historical-reference.py
+      - .github/workflows/build-historical-reference.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 scripts/build-historical-reference.py
+      - name: Publish validated historical reference
+        run: |
+          git config user.name "MCSB Historical Data"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add historical-data/reference
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish licensed historical team identity registry"
+          git pull --rebase origin main
+          git push origin HEAD:main
