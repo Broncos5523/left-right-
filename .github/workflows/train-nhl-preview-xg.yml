@@ -1,0 +1,27 @@
+name: Train and validate isolated NHL spatial xG
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/train-nhl-preview-xg.py'
+      - '.github/workflows/train-nhl-preview-xg.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Train on public historical shots and test on held-out season
+        run: python tools/train-nhl-preview-xg.py
+      - name: Publish only validated model
+        run: |
+          git config user.name "Man Cave Analytics"
+          git config user.email "actions@users.noreply.github.com"
+          git add nhl-preview-xg-model.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish held-out validated spatial xG model"
+          git pull --rebase origin main
+          git push origin HEAD:main
