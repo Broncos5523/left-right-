@@ -17,6 +17,11 @@ GROUPS['ABA / NBA'] += ['Swen Nater','Mack Calvin','Charlie Scott (basketball)',
 GROUPS['ABA / NBA'].remove('Swenn Nater')
 GROUPS['College basketball'] += ['David Thompson (basketball)','Elvin Hayes','Wes Unseld','Jerry West','Elgin Baylor','Rick Barry','Julius Erving','Bob Cousy','Isiah Thomas','Michael Jordan','James Worthy','Sam Perkins','Grant Hill','Chris Webber','Juwan Howard','Jalen Rose','Antawn Jamison','Vince Carter','Shane Battier','Jay Williams (basketball)','Allen Iverson','Ray Allen','Paul Pierce','Jason Kidd','Gary Payton','Reggie Miller','Clyde Drexler','Hakeem Olajuwon','Carmelo Anthony','Richard Jefferson','Gilbert Arenas','Channing Frye','Damon Stoudamire','Khalid Reeves','Salim Stoudamire']
 GROUPS['College football'] += ['Tony Dorsett','Eddie George','Ron Dayne','Rashaan Salaam','Ricky Williams','Desmond Howard','Ty Detmer','Gino Torretta','Danny Wuerffel','Charlie Ward','Chris Weinke','Eric Crouch','Carson Palmer','Jason White (American football)','Matt Leinart','Vince Young','Adrian Peterson','Marshall Faulk','LaDainian Tomlinson','Randy Moss','Tim Brown (American football)','Raghib Ismail','Peter Warrick','Troy Aikman','Jim McMahon','Steve Young','Andre Ware','David Klingler','Major Harris (American football)','Michael Vick','Donovan McNabb','Daunte Culpepper','Drew Brees','Philip Rivers','Darren Sproles','Larry Fitzgerald','Calvin Johnson','Robert Griffin III']
+GROUPS["NFL / AFL / AAFC"] += ["Benny Friedman","Dutch Clark","Cliff Battles","Tuffy Leemans","Ace Parker","Cecil Isbell","Arnie Herber","Johnny Blood","Ernie Nevers","Ken Strong","Al Blozis","Mel Hein","Cal Hubbard","Turk Edwards","George McAfee","Steve Van Buren","Bill Dudley","Tony Canadeo","Clarke Hinkle","Joe Stydahar","Alex Wojciechowicz","Bulldog Turner","Dan Fortmann","Walt Kiesling","Pete Henry","George Trafton","Ed Healey","Mike Michalske","Link Lyman","Ernie Stautner","Leo Nomellini","Gino Marchetti","Doug Atkins","Art Donovan","Chuck Bednarik","Joe Schmidt (American football)","Sam Huff","Ray Nitschke","Bill George (American football)","Willie Lanier","Bobby Bell","Nick Buoniconti","Dave Robinson (American football)","Willie Brown (American football)","Herb Adderley","Lem Barney","Dick Lane (American football)","Emlen Tunnell","Jack Christiansen","Larry Wilson (American football)","Paul Krause","Willie Wood (American football)","Bobby Dillon","Donnie Shell","Cliff Harris","Charlie Waters","Jake Scott (American football)","Dick Anderson","Jim Nance","Cookie Gilchrist","Abner Haynes","Clem Daniels","Curtis McClinton","Paul Lowe","Keith Lincoln","Billy Cannon","Bo Roberson","Art Powell (wide receiver)","Dave Parks","Otis Taylor (American football)","Gary Collins (American football)","Wes Chandler","John Jefferson (American football)","Stanley Morgan","Mark Clayton (American football, born 1961)","Mark Duper","Wesley Walker","Roy Green","Isaac Curtis","Alfred Jenkins","Drew Hill","Anthony Carter (American football)","Eric Martin (wide receiver)","Tim McGee","Mike Quick","Gary Garrison","John Gilliam","Ahmad Rashad","Sammy White (American football)","Billy Johnson (American football)","Mel Gray (wide receiver)","Mel Gray (return specialist)","Vai Sikahema","Brian Mitchell (running back)","Eric Metcalf","Steve Tasker","Morten Andersen","Jan Stenerud","George Blanda","Lou Groza","Jim Bakken","Garo Yepremian","Nick Lowery","Gary Anderson (placekicker)","Matt Bahr","Chris Bahr","Jason Elam","Ray Guy","Reggie Roby","Sean Landeta","Jerrel Wilson","Dave Jennings (American football)","Pat McInally","Don Chandler","Craig Colquitt","Rick Tuten","Rohn Stark","Darren Bennett (football player)","Mark Moseley","Fred Cox","Jim Turner (placekicker)","Rich Karlis","David Treadwell"]
+GROUPS["ABA / NBA"] += ["Donnie Freeman","Bob Verga","Larry Brown (basketball)","Doug Moe","Larry Miller (basketball)","Ron Boone","Charlie Williams (basketball)","Darel Carrier","John Roche (basketball)","Mike Gale","Dave Cowens","Bob McAdoo","Walt Frazier","Earl Monroe","Willis Reed","Nate Archibald","Dave Bing","Hal Greer","Sam Jones (basketball, born 1933)","John Havlicek","Nate Thurmond","Walt Bellamy","Bob Pettit","George Mikan","Dolph Schayes","Paul Arizin","Neil Johnston","Bob Davies (basketball)","Ed Macauley","Slater Martin","Tom Gola","Cliff Hagan","Bill Sharman","Bob Cousy","Vern Mikkelsen","Clyde Lovellette","Richie Guerin","Guy Rodgers","Bailey Howell","Jack Twyman","Tom Heinsohn","K. C. Jones","Jerry Lucas","Dave DeBusschere","Bill Bradley","Jo Jo White","Gail Goodrich","Bob Lanier","Bob Love","Chet Walker","Bob Kauffman","Marques Johnson","Sidney Moncrief","Adrian Dantley","Alex English","Bernard King","Walter Davis (basketball)","Fat Lever"]
+GROUPS["College football"] += ["Doc Blanchard","Glenn Davis (halfback)","Johnny Lujack","Doak Walker","Vic Janowicz","Dick Kazmaier","Billy Vessels","John Lattner","Alan Ameche","Howard Cassady","Paul Hornung","John David Crow","Pete Dawkins","Billy Cannon","Joe Bellino","Ernie Davis","Terry Baker","John Huarte","Mike Garrett","Steve Spurrier","Gary Beban","O. J. Simpson","Steve Owens (American football)","Jim Plunkett","Pat Sullivan (American football)","Johnny Rodgers","John Cappelletti","Billy Sims","Charles White (American football)","George Rogers (American football)","Mike Rozier"]
+GROUPS["College basketball"] += ["Bill Bradley","Jerry Lucas","Bob Pettit","Tom Gola","Paul Arizin","Clyde Lovellette","Dick Groat","Frank Selvy","Art Heyman","Cazzie Russell","Rick Mount","Calvin Murphy","Austin Carr","Dan Issel","Sidney Wicks","Henry Bibby","Tom McMillen","Len Elmore","Phil Ford (basketball)","Kent Benson","Scott May","Adrian Dantley","Marques Johnson","Mark Aguirre","Terry Cummings","Wayman Tisdale","Chris Mullin","Len Bias","Hersey Hawkins","Lionel Simmons","Larry Johnson (basketball)","Calbert Cheaney","Glenn Robinson","Ed O’Bannon","Marcus Camby","Elton Brand","Kenyon Martin","T. J. Ford","Jameer Nelson","Andrew Bogut","J. J. Redick"]
+GROUPS={g:list(dict.fromkeys(ts)) for g,ts in GROUPS.items()}
 # Existing validated snapshots are reused; new or previously unavailable targets only.
 URL='https://en.wikipedia.org/wiki/'
 LICENSE='https://creativecommons.org/licenses/by-sa/4.0/'
@@ -31,7 +36,7 @@ def grid(table):
         j=0
         for el in tr.find_all(['th','td'],recursive=False):
             while (i,j) in occupied:j+=1
-            v=clean(el);rs=int(el.get('rowspan',1));cs=int(el.get('colspan',1))
+            v=clean(el);rs=int(str(el.get('rowspan',1)).strip('“”"'));cs=int(str(el.get('colspan',1)).strip('“”"'))
             if not (1<=rs<=50 and 1<=cs<=60):raise ValueError('oversized cell')
             for r in range(i,i+rs):
                 for c in range(j,j+cs):
@@ -44,7 +49,7 @@ def grid(table):
             out.append([occupied.get((i,c),'') for c in range(width)])
     return out
 def fetch(title):
-    url=URL+urllib.parse.quote(title.replace(' ','_'),safe='()')
+    url=URL+urllib.parse.quote(title.replace('’',"'").replace(' ','_'),safe='()')
     request=urllib.request.Request(url,headers={'User-Agent':'ManCaveSportsBook historical research (personal noncommercial project)'})
     with urllib.request.urlopen(request,timeout=30) as r:
         raw=r.read(5000001);final_url=r.geturl()
@@ -112,7 +117,16 @@ assert '51475' in season_values(elway), 'Elway career passing yards anchor'
 assert '15269' in season_values(barry), 'Sanders career rushing yards anchor'
 assert any(any(r[0].startswith('1971') for r in t['seasons']) for t in erving['tables']), 'Erving ABA seasons anchor'
 assert len(profiles)>=max(120,len(prior)),(len(profiles),missing)
-assert len({p['sourceUrl'] for p in profiles})==len(profiles),'Duplicate canonical article identity; inspect aliases before publication'
+# Merge only identical canonical article URLs; prioritize previously verified identities.
+by_url={}
+for p in sorted(profiles,key=lambda x:x['id'] not in prior):
+    if p['sourceUrl'] in by_url:
+        kept=by_url[p['sourceUrl']]
+        kept['groups']=list(dict.fromkeys(kept['groups']+p['groups']))
+        missing.append(dict(title=p['id'].replace('_',' '),reason='Duplicate canonical identity; see '+kept['name']))
+    else:by_url[p['sourceUrl']]=p
+profiles=list(by_url.values())
+assert len(profiles)>=len(prior)
 ROOT.mkdir(parents=True,exist_ok=True)
 data=dict(source='Wikipedia contributors',license='CC BY-SA 4.0',licenseUrl=LICENSE,note='Selected article season tables only; original source labels retained. Reported totals are not recalculated, never added across overlapping tables, and not linked to other provider IDs by name. College and professional sections remain separate. Missing articles are listed.',requested=len(titles),profiles=sorted(profiles,key=lambda p:p['name']),missing=missing)
 (ROOT/'archive.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
