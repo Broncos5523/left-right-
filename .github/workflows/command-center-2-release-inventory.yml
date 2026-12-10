@@ -3,6 +3,10 @@ on:
   push:
     paths:
       - tools/command-center-2-release-check.py
+      - command-center-2-review.html
+      - command-center-2-controls-review.html
+      - command-center-2-review.webmanifest
+      - research/command-center-2-coverage.json
       - .github/workflows/command-center-2-release-inventory.yml
   workflow_dispatch:
 permissions:
