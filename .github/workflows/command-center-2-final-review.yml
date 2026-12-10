@@ -1,0 +1,31 @@
+name: Command Center 2.0 consolidated mobile release review
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/command-center-2-final-review.yml'
+      - 'tests/command-center-2-final-review.mjs'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install mobile browser engines
+        run: npm install --no-save --no-package-lock playwright && npx playwright install --with-deps chromium webkit
+      - name: Verify consolidated review without device writes
+        run: |
+          python3 -m http.server 8765 >/tmp/mcsb-final-server.log 2>&1 &
+          node tests/command-center-2-final-review.mjs
+      - name: Preserve browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: command-center-final-mobile-review
+          path: review-evidence/
+          if-no-files-found: warn
