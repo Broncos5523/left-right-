@@ -108,6 +108,7 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
  await page.locator('[data-stats-league="NCAAB"]').click();
  await page.locator('[data-stats-browse="league-teams"]').click();
  await page.waitForFunction(()=>document.querySelectorAll('[data-stats-conference]').length>10);
+ assert.ok(await page.evaluate(()=>conferenceCache.get('NCAAB')?.conferences?.length>=30),'Validated same-origin conference fallback after empty upstream fixture');
  await page.locator('[data-stats-conference]:not([data-stats-conference="all"])').first().click();
  await page.locator('.stats-team-tile').first().waitFor();
  await page.locator('nav [data-go=home]').click();
