@@ -889,7 +889,7 @@ function renderSettings(){
  node.insertAdjacentHTML('afterbegin','<section id="touchdownFXSettings" class="settingsConnections" style="margin-bottom:12px"></section>');
  window.ManCaveTouchdownSettings?.render?.();
  node.insertAdjacentHTML('afterbegin','<section id="nhlGoalFXSettings" class="settingsConnections" style="margin-bottom:12px"></section>');
- node.insertAdjacentHTML('afterbegin','<section class="settingsConnections" style="margin-bottom:12px"><div class="settingsHeading"><strong>GAME DAY FX</strong><span>Automatic celebrations</span></div><p style="color:#a7c4d7;font-size:12px;line-height:1.5">Follow the game assigned to your wings and 32″ landscape Analytics Center. Use LIVE SYNC to match your broadcast; celebrations last eight seconds and return to the current board.</p></section>');
+ node.insertAdjacentHTML('afterbegin','<section class="settingsConnections" style="margin-bottom:12px"><div class="settingsHeading"><strong>GAME DAY FX</strong><span>Automatic celebrations</span></div><p style="color:#a7c4d7;font-size:12px;line-height:1.5">Follow the game assigned to your wings and 32″ landscape Analytics Center. Use LIVE SYNC to match your broadcast; football effects last eight seconds; NHL effects vary by event. The current board resumes afterward.</p></section>');
  window.ManCaveNHLSettings?.render?.();
  node.insertAdjacentHTML('beforeend','<section class="settingsBridge"><div class="settingsHeading"><strong>Firebase & Board Connections</strong><span>Live controls</span></div><div id="liveBridge"></div></section>');
  window.ManCaveBridge?.render?.();
@@ -950,12 +950,12 @@ render();
    else if(window.ManCaveRealGames?.state?.loaded){clearInterval(timer);document.querySelector('[data-nav="games"]')?.click()}
   }else if(board&&/^[a-z0-9-]{1,70}$/.test(board)){
    if(window.ManCaveBridge?.openLibraryBoard){clearInterval(timer);window.ManCaveBridge.openLibraryBoard(board)}
-  }else if(section&&['masterLiveSync','touchdownFXSettings','liveBridge'].includes(section)){
+  }else if(section&&['masterLiveSync','touchdownFXSettings','nhlGoalFXSettings','liveBridge'].includes(section)){
    const el=document.getElementById(section);if(el&&el.children.length){clearInterval(timer);el.scrollIntoView({block:'start'})}
   }else clearInterval(timer);
  },250);
 })();
-</script><script src="./command-center-2-control-events.js"></script><script src="./command-center-2-presets.js"></script></body>
+</script><script src="./command-center-2-control-events.js?v=2"></script><script src="./command-center-2-presets.js?v=2"></script></body>
 </html>
 
 
