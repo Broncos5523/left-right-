@@ -61,7 +61,7 @@ html,body,.frame,.board{background:#050810!important}
 <section class="panel"><div class="panel-title"><h2>POSSESSION INTELLIGENCE</h2></div><div id="periods" style="display:flex;flex-direction:column;flex:1;min-height:0"><div class="empty">Loading period scores…</div></div></section><section class="panel"><div class="panel-title"><h2>SCORING INTELLIGENCE</h2></div><div class="gaugeHead" id="gaugeHead"></div><div class="gauges6" id="gauges6"></div><div class="sixNote">SECOND CHANCE: PLAY-BY-PLAY EST. IF NOT REPORTED · — = UNAVAILABLE</div></section><div class="bottom"><section class="panel"><div class="panel-title"><h2>MOMENTUM TRACKER</h2></div><div id="prob" style="display:flex;flex-direction:column;flex:1;min-height:0"><div class="empty">Loading…</div></div></section>
 <section class="panel"><div class="panel-title"><h2>THE FOUR FACTORS</h2></div><div id="stats" style="display:flex;flex-direction:column;flex:1;min-height:0"><div class="empty">Loading…</div></div></section><section class="panel"><div class="panel-title"><h2>LINEUP INTELLIGENCE</h2><span class="lineupSub">FULL GAME TOTALS</span></div><div class="lineupBody" id="lineupBody"><div class="empty">Waiting for lineup data…</div></div><div class="sixNote" id="lineupNote"></div></section></div>
 </main></div>
-<script src="./live-sync-v1.js?v=1"></script><script>
+<script src="./live-sync-v1.js?v=1"></script><script src="./basketball-game-clock-v1.js?v=1"></script><script>
 (function(){
 'use strict';
 const $=id=>document.getElementById(id),arr=x=>Array.isArray(x)?x:[],esc=x=>String(x??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])),num=x=>x===null||x===undefined||x===''||!Number.isFinite(Number(x))?null:Number(x),same=(a,b)=>String(a??'')!==''&&String(a)===String(b);
@@ -283,6 +283,31 @@ function calculate(d,t,league,located){
  const recent=recentPossessions(plays,{score,reconciled,now,ended:state==='post'||clock===0,side});
  return {boxes,zones,located:located.counts,score,completed,recent,reliable,reconciled,unknown,series,run,largest,drought,now,wp};
 }
+const runningClock=window.ManCaveBasketballClock?.create({league:LEAGUE});let clockContext=null,clockBusy=false;
+function paintDrought(){
+ const el=document.getElementById('droughtValue'),ctx=clockContext,v=runningClock?.read();
+ if(!el||!ctx||!v||v.id!==selected||ctx.id!==selected||v.scoreKey!==ctx.scoreKey||v.period!==ctx.period)return;
+ const seconds=Math.max(0,Math.floor(v.elapsed-ctx.lastScore));
+ el.textContent=(v.estimated?'~':'')+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+ el.title=v.stale?'Awaiting fresh game clock':v.estimated?'Estimated from the internal running game clock':'Confirmed elapsed scoreless game time';
+}
+function syncDrought(a,d,t,who){
+ if(!who||!a.reconciled){clockContext=null;return}
+ const competition=t.competition,period=Number(competition.status?.period),scoreKey=window.ManCaveBasketballClock?.scoreKey(competition);
+ clockContext={id:selected,side:who,scoreKey,period,lastScore:a.now-a.drought[who],date:competition.date||null,live:competition.status?.type?.state==='in'};
+ runningClock?.ingest({id:selected,competition,plays:Array.isArray(d.plays)?d.plays:arr(d.plays?.allPlays)});paintDrought();
+}
+async function pollDroughtClock(){
+ const ctx=clockContext;if(clockBusy||!ctx?.live||ctx.id!==selected||!runningClock)return;clockBusy=true;
+ try{const stamp=ctx.date?new Date(ctx.date):new Date(),parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(stamp).map(x=>[x.type,x.value]));
+ const tail='scoreboard?dates='+parts.year+parts.month+parts.day+'&groups=50&limit=500';
+ const data=await fetchJSON((preferredHost==='ESPN alternate'?WEB:BASE)+tail,2500),event=arr(data.events).find(e=>String(e.id)===ctx.id),c=arr(event?.competitions)[0];
+ if(!c||ctx.id!==selected)return;const apply=()=>{if(ctx.id!==selected)return;runningClock.ingest({id:ctx.id,competition:c,clockOnly:true});paintDrought()};
+ if(window.ManCaveSync?.managed)window.ManCaveSync.submit('analytics-clock',apply);else apply();
+ }catch(e){}finally{clockBusy=false}
+}
+window.ManCaveInternalGameClock=runningClock;
+
 function renderV2(d,t,ac,hc){
  const a=calculate(d,t,LEAGUE,shotPoints(d,t)),colors={a:ac,h:hc},tag=s=>esc(t[s].abbreviation||s.toUpperCase()),fmt=(v,k=1)=>v===null||!Number.isFinite(v)?'—':v.toFixed(k),pct=v=>v===null?'—':fmt(v*100)+'%',time=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),val=(v)=>esc(v);
  const wp=a.wp===null?null:Math.round(a.wp*100);$('wp2').innerHTML=wp===null?'<span>WIN PROBABILITY —</span>':'<span style="color:'+ac+'">'+(100-wp)+'%</span><div class="wp-track"><i style="width:'+(100-wp)+'%;background:'+ac+'"></i><i style="width:'+wp+'%;background:'+hc+'"></i></div><span style="color:'+hc+'">'+wp+'%</span>';
@@ -294,12 +319,12 @@ function renderV2(d,t,ac,hc){
  const poss=s=>a.reliable?String(a.completed[s].length):boxes[s].poss===null?'—':fmt(boxes[s].poss,1);
  $('periods').innerHTML=head+row(a.reliable?'POINTS PER POSSESSION':'POINTS / POSSESSION (EST.)',fmt(ppp('a'),2),fmt(ppp('h'),2))+row(a.reliable?'OFFENSIVE RATING':'OFFENSIVE RATING (EST.)',fmt(ppp('a')===null?null:ppp('a')*100),fmt(ppp('h')===null?null:ppp('h')*100))+row(a.reliable?'COMPLETED POSSESSIONS':'EST. POSSESSIONS',poss('a'),poss('h'))+'<div class="recentLabel">LAST 10 COMPLETED POSSESSIONS · '+(a.reconciled?'PLAY-BY-PLAY EST.':'UNAVAILABLE')+'</div><div class="recent2">'+['a','h'].map(s=>'<div>'+Array.from({length:10},(_,i)=>{const list=a.recent[s].slice(-10),p=list[i-(10-list.length)];const known=p&&p.points!==null;return '<b class="'+(known&&p.inferred?'recent-inferred':'')+'" style="background:'+(known&&p.points>0?colors[s]+'70':'#26303e')+'" title="'+esc(p?.reason||'No completed possession')+'">'+(known?p.points:p?'?':'–')+'</b>'}).join('')+'</div>').join('')+'</div>';
  const run=a.run,who=run.side?(run.side==='a'?'h':'a'):null;
- if(!a.reconciled){$('prob').innerHTML=empty('Momentum unavailable','Play-by-play score has not reconciled with the game score.')}else{
+ if(!a.reconciled){clockContext=null;$('prob').innerHTML=empty('Momentum unavailable','Play-by-play score has not reconciled with the game score.')}else{
  const max=Math.max(5,...a.series.map(p=>Math.abs(p.margin))),W=850,H=165,L=45,R=835,T=10,B=135,x=p=>L+p.time/Math.max(1,a.now,a.series.at(-1).time)*(R-L),y=m=>T+(max-m)/(2*max)*(B-T);let o='';
  for(const m of [max,0,-max])o+='<path d="M'+L+' '+y(m)+' H'+R+'" stroke="#617083" stroke-dasharray="5 5"/><text x="0" y="'+(y(m)+5)+'" font-size="16" fill="#bbc5d3">'+(m>0?'+':'')+m+'</text>';
  let line='M'+x(a.series[0])+' '+y(a.series[0].margin);for(let i=1;i<a.series.length;i++)line+=' H'+x(a.series[i])+' V'+y(a.series[i].margin);line+=' H'+R;
  o+='<path class="neon-margin" d="'+line+'" stroke="'+hc+'" stroke-width="5" stroke-linejoin="round" fill="none"/><path d="'+line+'" stroke="#fff" stroke-opacity=".68" stroke-width="1.5" fill="none"/><text x="'+L+'" y="160" font-size="15" fill="#bbc5d3">TIP-OFF</text><text x="'+R+'" y="160" text-anchor="end" font-size="15" fill="#bbc5d3">LATEST · '+tag('h')+' MARGIN</text>';
- const lead=a.largest.a>=a.largest.h?'a':'h';const momentumMark=s=>s?'<span class="moment-mark">'+(logo(t[s])?img(logo(t[s]),''):'')+'<span>'+tag(s)+'</span></span>':'';$('prob').innerHTML='<div class="moment2"><div style="background:'+(run.side?colors[run.side]+'36':'#202b38')+'"><label>CURRENT SCORING RUN</label><strong>'+(run.side?run.points+'–0 '+momentumMark(run.side):'—')+'</strong></div><div style="background:'+(who?colors[who]+'25':'#202b38')+'"><label>SCORING DROUGHT</label><strong>'+(who?time(a.drought[who])+' '+momentumMark(who):'—')+'</strong></div></div><div class="recentLabel">SCORING MARGIN</div><div class="margin2">'+svg(W,H,o)+'</div><div class="v2foot momentum-foot">LARGEST LEAD: '+momentumMark(lead)+' +'+a.largest[lead]+'</div>'}
+ const lead=a.largest.a>=a.largest.h?'a':'h';const momentumMark=s=>s?'<span class="moment-mark">'+(logo(t[s])?img(logo(t[s]),''):'')+'<span>'+tag(s)+'</span></span>':'';$('prob').innerHTML='<div class="moment2"><div style="background:'+(run.side?colors[run.side]+'36':'#202b38')+'"><label>CURRENT SCORING RUN</label><strong>'+(run.side?run.points+'–0 '+momentumMark(run.side):'—')+'</strong></div><div style="background:'+(who?colors[who]+'25':'#202b38')+'"><label>SCORING DROUGHT</label><strong>'+(who?'<span id="droughtValue" class="drought-value">'+time(a.drought[who])+'</span> '+momentumMark(who):'—')+'</strong></div></div><div class="recentLabel">SCORING MARGIN</div><div class="margin2">'+svg(W,H,o)+'</div><div class="v2foot momentum-foot">LARGEST LEAD: '+momentumMark(lead)+' +'+a.largest[lead]+'</div>';syncDrought(a,d,t,who)}
  const factors=[['EFFECTIVE FIELD GOAL %','efg'],['TURNOVER RATE (EST.)','tov'],['OFFENSIVE REBOUND RATE','orbRate'],['FREE THROW ATTEMPT RATE','ftr']];
  $('stats').innerHTML=head+factors.map(([label,k])=>{const x=boxes.a[k],y=boxes.h[k],share=x!==null&&y!==null&&x+y>0?100*x/(x+y):null;return '<div class="v2row factor2"><strong style="color:'+ac+'">'+pct(x)+'</strong><div><label>'+label+'</label><div class="v2rule">'+(share===null?'':'<i style="width:'+share+'%;background:'+ac+'"></i><i style="width:'+(100-share)+'%;background:'+hc+'"></i>')+'</div></div><strong style="color:'+hc+'">'+pct(y)+'</strong></div>'}).join('')+'<div class="v2foot">LIVE TEAM EFFICIENCY COMPARISON</div>';
 }
@@ -386,6 +411,8 @@ $('lineupNote').textContent=ls.every(z=>z.valid)?'RECONSTRUCTED · SCORE, MINUTE
 }
 
 
+setInterval(paintDrought,200);
+setInterval(pollDroughtClock,2500);
 boot();
 })();
 </script></body></html>

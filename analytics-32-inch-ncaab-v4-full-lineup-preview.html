@@ -127,7 +127,7 @@ html,body,.frame,.board{background:#050810!important}
 <section class="panel tile-poss"><div class="panel-title"><h2>POSSESSION INTELLIGENCE</h2></div><div id="periods" style="display:flex;flex-direction:column;flex:1;min-height:0"><div class="empty">Loading period scores…</div></div></section><section class="panel tile-scoring"><div class="panel-title"><h2>SCORING INTELLIGENCE</h2></div><div class="gaugeHead" id="gaugeHead"></div><div class="gauges6" id="gauges6"></div></section><div class="bottom"><section class="panel tile-momentum"><div class="panel-title"><h2>MOMENTUM TRACKER</h2></div><div id="prob" style="display:flex;flex-direction:column;flex:1;min-height:0"><div class="empty">Loading…</div></div></section>
 <section class="panel tile-factors"><div class="panel-title"><h2>THE FOUR FACTORS</h2></div><div id="stats" style="display:flex;flex-direction:column;flex:1;min-height:0"><div class="empty">Loading…</div></div></section><section class="panel tile-lineup"><div class="panel-title"><h2>LINEUP INTELLIGENCE</h2><span class="lineupSub">FULL GAME TOTALS</span></div><div class="lineupBody" id="lineupBody"><div class="empty">Waiting for lineup data…</div></div><div class="sixNote" id="lineupNote" hidden></div></section></div>
 </main></div>
-<script src="./live-sync-v1.js?v=1"></script><script>
+<script src="./live-sync-v1.js?v=1"></script><script src="./basketball-game-clock-v1.js?v=1"></script><script>
 (function(){
 'use strict';
 const $=id=>document.getElementById(id),arr=x=>Array.isArray(x)?x:[],esc=x=>String(x??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])),num=x=>x===null||x===undefined||x===''||!Number.isFinite(Number(x))?null:Number(x),same=(a,b)=>String(a??'')!==''&&String(a)===String(b);
@@ -393,85 +393,31 @@ function calculate(d,t,league,located){
  return {boxes,zones,located:located.counts,score,completed,recent,reliable,reconciled,unknown,series,run,largest,drought,now,wp};
 }
 
-let droughtAnchor=null,clockContext=null,clockBusy=false;
-function makeDroughtAnchor(previous,input,wall){
- const {id,side,base,elapsed,period,remaining,running,stopped,scoreKey}=input;
- if(!side||!Number.isFinite(base))return null;
- const same=previous&&previous.id===id&&previous.side===side&&previous.period===period&&previous.scoreKey===scoreKey;
- const moved=same&&elapsed>previous.elapsed;
- const unchanged=same&&elapsed===previous.elapsed&&base===previous.base;
- const canTick=!stopped&&running!==false&&(running===true||moved||(unchanged&&previous.canTick));
- return {id,side,base,elapsed,period,remaining,scoreKey,canTick,explicit:running===true&&!stopped,wall:unchanged&&previous.canTick&&canTick?previous.wall:wall,stopped};
-}
-function droughtDisplay(anchor,wall){
- if(!anchor)return null;
- const age=Math.max(0,Math.floor((wall-anchor.wall)/1000));
- const extra=anchor.canTick?Math.min(age,anchor.explicit?20:12,Math.max(0,Math.floor(anchor.remaining??0))):0;
- return {seconds:Math.floor(anchor.base)+extra,estimated:extra>0};
-}
+const runningClock=window.ManCaveBasketballClock?.create({league:LEAGUE});let clockContext=null,clockBusy=false;
 function paintDrought(){
- const el=document.getElementById('droughtValue');if(!el||!droughtAnchor||droughtAnchor.id!==selected)return;
- const v=droughtDisplay(droughtAnchor,Date.now());if(!v)return;
- el.textContent=(v.estimated?'~':'')+Math.floor(v.seconds/60)+':'+String(v.seconds%60).padStart(2,'0');
- el.title=v.estimated?'Estimated elapsed scoreless game time; resyncs to game clock':'Confirmed elapsed scoreless game time';
-}
-function clockFields(st){
- const kind=st?.type||{},desc=[kind.name,kind.description,kind.detail,kind.shortDetail].join(' ');
- const raw=st?.displayClock??st?.clock,cm=String(raw??'').match(/^(\d+):(\d+(?:\.\d+)?)$/);
- const remaining=cm?+cm[1]*60+ +cm[2]:raw==null?NaN:Number(raw);
- const running=[st?.clockRunning,st?.isClockRunning,kind.clockRunning].find(v=>typeof v==='boolean');
- const period=Number(st?.period),reg=LEAGUE==='NBA'?4:2,len=LEAGUE==='NBA'?720:1200,dur=period<=reg?len:300;
- const stopped=kind.state!=='in'||kind.completed===true||!Number.isFinite(remaining)||remaining<=0||remaining>dur||/halftime|timeout|end of|end period|delayed|suspended|intermission/i.test(desc);
- const elapsed=Number.isInteger(period)&&period>0&&Number.isFinite(remaining)&&remaining>=0&&remaining<=dur?Math.min(period-1,reg)*len+Math.max(0,period-1-reg)*300+dur-remaining:null;
- return {remaining,running,stopped,period,elapsed,raw};
-}
-function scoreKeyOf(comp){
- const a=arr(comp?.competitors).find(c=>c.homeAway==='away'),h=arr(comp?.competitors).find(c=>c.homeAway==='home');
- return a?.score!=null&&h?.score!=null?String(a.score)+':'+String(h.score):null;
+ const el=document.getElementById('droughtValue'),ctx=clockContext,v=runningClock?.read();
+ if(!el||!ctx||!v||v.id!==selected||ctx.id!==selected||v.scoreKey!==ctx.scoreKey||v.period!==ctx.period)return;
+ const seconds=Math.max(0,Math.floor(v.elapsed-ctx.lastScore));
+ el.textContent=(v.estimated?'~':'')+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+ el.title=v.stale?'Awaiting fresh game clock':v.estimated?'Estimated from the internal running game clock':'Confirmed elapsed scoreless game time';
 }
 function syncDrought(a,d,t,who){
- if(!who||!a.reconciled){droughtAnchor=null;clockContext=null;return}
- const f=clockFields(t.competition.status),scoreKey=scoreKeyOf(t.competition),events=Array.isArray(d.plays)?d.plays:arr(d.plays?.allPlays);
- const latest=events.at(-1),eventDesc=String(latest?.type?.text||'')+' '+String(latest?.text||'');
- const atDeadBall=f.running!==true&&String(latest?.clock?.displayValue??'')===String(f.raw)&&Number(latest?.period?.number)===f.period&&/timeout|foul|free throw|substitution|subbing|end of/i.test(eventDesc);
- const context={id:selected,side:who,scoreKey,period:f.period,lastScore:a.now-a.drought[who],date:t.competition.date||null,live:t.competition.status?.type?.state==='in'};
- clockContext=context;
- const prev=droughtAnchor;
- // Do not rewind a newer clock-only sample with a stale full-summary clock.
- if(prev&&prev.id===selected&&prev.side===who&&prev.scoreKey===scoreKey&&prev.period===f.period&&prev.elapsed>a.now&&!f.stopped){paintDrought();return}
- droughtAnchor=makeDroughtAnchor(prev,{id:selected,side:who,base:a.drought[who],elapsed:a.now,period:f.period,remaining:f.remaining,running:f.running,stopped:f.stopped||atDeadBall,scoreKey},Date.now());
- paintDrought();
-}
-function applyClockSample(id,c){
- const ctx=clockContext,prev=droughtAnchor;
- if(!ctx||!prev||ctx.id!==id||selected!==id)return;
- const f=clockFields(c.status),scoreKey=scoreKeyOf(c);
- if(scoreKey!==ctx.scoreKey||f.period!==ctx.period){
-  droughtAnchor={...prev,canTick:false,wall:Date.now()};paintDrought();return;
- }
- if(f.elapsed===null||f.elapsed<prev.elapsed)return;
- const advanced=f.elapsed>prev.elapsed;
- // A repeated clock from a scoreboard with no explicit running flag cannot
- // undo a known dead ball. A new advancing clock can restart the estimate.
- const stopped=f.stopped||(!advanced&&prev.stopped&&f.running!==true);
- droughtAnchor=makeDroughtAnchor(prev,{id,side:ctx.side,base:Math.max(0,f.elapsed-ctx.lastScore),elapsed:f.elapsed,period:f.period,remaining:f.remaining,running:f.running,stopped,scoreKey},Date.now());
- paintDrought();
+ if(!who||!a.reconciled){clockContext=null;return}
+ const competition=t.competition,period=Number(competition.status?.period),scoreKey=window.ManCaveBasketballClock?.scoreKey(competition);
+ clockContext={id:selected,side:who,scoreKey,period,lastScore:a.now-a.drought[who],date:competition.date||null,live:competition.status?.type?.state==='in'};
+ runningClock?.ingest({id:selected,competition,plays:Array.isArray(d.plays)?d.plays:arr(d.plays?.allPlays)});paintDrought();
 }
 async function pollDroughtClock(){
- const ctx=clockContext;
- if(clockBusy||!ctx?.live||ctx.id!==selected)return;
- clockBusy=true;
- try{
-  const stamp=ctx.date?new Date(ctx.date):new Date();
-  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(stamp).map(x=>[x.type,x.value]));
-  const tail='scoreboard?dates='+parts.year+parts.month+parts.day+'&groups=50&limit=500';
-  const data=await fetchJSON((preferredHost==='ESPN alternate'?WEB:BASE)+tail,2500);
-  const event=arr(data.events).find(e=>String(e.id)===ctx.id),c=arr(event?.competitions)[0];
-  if(!c||ctx.id!==selected)return;
-  const apply=()=>applyClockSample(ctx.id,c);
-  if(window.ManCaveSync?.managed)window.ManCaveSync.submit('analytics-clock',apply);else apply();
+ const ctx=clockContext;if(clockBusy||!ctx?.live||ctx.id!==selected||!runningClock)return;clockBusy=true;
+ try{const stamp=ctx.date?new Date(ctx.date):new Date(),parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(stamp).map(x=>[x.type,x.value]));
+ const tail='scoreboard?dates='+parts.year+parts.month+parts.day+'&groups=50&limit=500';
+ const data=await fetchJSON((preferredHost==='ESPN alternate'?WEB:BASE)+tail,2500),event=arr(data.events).find(e=>String(e.id)===ctx.id),c=arr(event?.competitions)[0];
+ if(!c||ctx.id!==selected)return;const apply=()=>{if(ctx.id!==selected)return;runningClock.ingest({id:ctx.id,competition:c,clockOnly:true});paintDrought()};
+ if(window.ManCaveSync?.managed)window.ManCaveSync.submit('analytics-clock',apply);else apply();
  }catch(e){}finally{clockBusy=false}
 }
+window.ManCaveInternalGameClock=runningClock;
+
 function renderV2(d,t,ac,hc){
  const a=calculate(d,t,LEAGUE,shotPoints(d,t)),colors={a:ac,h:hc},tag=s=>esc(t[s].abbreviation||s.toUpperCase()),fmt=(v,k=1)=>v===null||!Number.isFinite(v)?'—':v.toFixed(k),pct=v=>v===null?'—':fmt(v*100)+'%',time=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),val=(v)=>esc(v);
  const wp=a.wp===null?null:Math.round(a.wp*100);$('wp2').innerHTML=wp===null?'<span>WIN PROBABILITY —</span>':'<span style="color:'+ac+'">'+(100-wp)+'%</span><div class="wp-track"><i style="width:'+(100-wp)+'%;background:'+ac+'"></i><i style="width:'+wp+'%;background:'+hc+'"></i></div><span style="color:'+hc+'">'+wp+'%</span>';
@@ -483,7 +429,7 @@ function renderV2(d,t,ac,hc){
  const poss=s=>a.reliable?String(a.completed[s].length):boxes[s].poss===null?'—':fmt(boxes[s].poss,1);
  $('periods').innerHTML=head+row(a.reliable?'PTS / POSSESSION':'PTS / POSS. (EST.)',fmt(ppp('a'),2),fmt(ppp('h'),2))+row(a.reliable?'OFFENSIVE RATING':'OFFENSIVE RATING (EST.)',fmt(ppp('a')===null?null:ppp('a')*100),fmt(ppp('h')===null?null:ppp('h')*100))+row(a.reliable?'COMPLETED POSSESSIONS':'EST. POSSESSIONS',poss('a'),poss('h'))+'<div class="recentLabel">LAST 10 COMPLETED POSSESSIONS · '+(a.reconciled?'PLAY-BY-PLAY EST.':'UNAVAILABLE')+'</div><div class="recent2">'+['a','h'].map(s=>'<div>'+Array.from({length:10},(_,i)=>{const list=a.recent[s].slice(-10),p=list[i-(10-list.length)];const known=p&&p.points!==null;return '<b class="'+(known&&p.inferred?'recent-inferred':'')+'" style="background:'+(known&&p.points>0?colors[s]+'70':'#26303e')+'" title="'+esc(p?.reason||'No completed possession')+'">'+(known?p.points:p?'?':'–')+'</b>'}).join('')+'</div>').join('')+'</div>';
  const run=a.run,who=run.side?(run.side==='a'?'h':'a'):null;
- if(!a.reconciled){droughtAnchor=null;$('prob').innerHTML=empty('Momentum unavailable','Waiting for a verified scoring sequence.')}else{
+ if(!a.reconciled){clockContext=null;$('prob').innerHTML=empty('Momentum unavailable','Waiting for a verified scoring sequence.')}else{
  const max=Math.max(5,...a.series.map(p=>Math.abs(p.margin))),W=1100,H=150,L=65,R=1075,T=15,B=116,x=p=>L+p.time/Math.max(1,a.now,a.series.at(-1).time)*(R-L),y=m=>T+(max-m)/(2*max)*(B-T);let o='';
  for(const m of [max,0,-max])o+='<path d="M'+L+' '+y(m)+' H'+R+'" stroke="#7f90a5" stroke-opacity=".7" stroke-dasharray="5 5"/><text x="0" y="'+(y(m)+5)+'" font-size="22" font-weight="700" fill="#e8eef6">'+(m>0?'+':'')+m+'</text>';
  let line='M'+x(a.series[0])+' '+y(a.series[0].margin);for(let i=1;i<a.series.length;i++)line+=' H'+x(a.series[i])+' V'+y(a.series[i].margin);line+=' H'+R;
