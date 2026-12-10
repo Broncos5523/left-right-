@@ -4,7 +4,8 @@ import json,pathlib,re,hashlib,urllib.request
 from bs4 import BeautifulSoup
 SPECS=[
  ('Pro football','List_of_Pro_Football_Hall_of_Fame_inductees',350,1963,'John Elway',2004),
- ('Basketball','List_of_members_of_the_Naismith_Memorial_Basketball_Hall_of_Fame',300,1959,'Michael Jordan',2009),
+ ('Basketball players','List_of_players_in_the_Naismith_Memorial_Basketball_Hall_of_Fame',150,1959,'Michael Jordan',2009),
+ ('Basketball coaches and contributors','List_of_members_of_the_Naismith_Memorial_Basketball_Hall_of_Fame',100,1959,'James Naismith',1959),
  ('Hockey','List_of_members_of_the_Hockey_Hall_of_Fame',350,1945,'Wayne Gretzky',1999),
  ('College football players','List_of_College_Football_Hall_of_Fame_inductees_(players)',1000,1951,'John Elway',2000),
  ('College football coaches','List_of_College_Football_Hall_of_Fame_inductees_(coaches)',200,1951,'Bear Bryant',1986),
@@ -44,7 +45,7 @@ def parse(soup,hall):
             vals=[occupied.get((i,b),'') for b in range(max(active)+1)]
             hs=[v.lower().strip(' *†‡#^') for v in vals]
             ni=next((k for k,h in enumerate(hs) if h in ('name','inductee','player','coach','member','team')),None)
-            yi=next((k for k,h in enumerate(hs) if h in ('year','class','inducted','year inducted','induction year','year of induction')),None)
+            yi=next((k for k,h in enumerate(hs) if h in ('year','class','inducted','year inducted','induction year','year of induction') or h.startswith(('year inducted (','induction year ('))),None)
             if ni is not None and yi is not None:headers=(hs,ni,yi);continue
             if not headers:continue
             hs,ni,yi=headers
@@ -52,7 +53,7 @@ def parse(soup,hall):
             y=season(vals[yi]);p=name(vals[ni]).strip(' ^*†‡#§').strip()
             if not y or not 1945<=y<=2026 or not p or p.lower() in ('none','no inductees'):continue
             role=next((vals[k] for k,h in enumerate(hs) if h.startswith('position') and k<len(vals)),None)
-            if not role:role='Coach' if hall.endswith('coaches') else 'Player' if hall.endswith('players') else section
+            if not role:role='Coach' if hall.endswith('coaches') else 'Player' if hall.endswith('players') else section or 'Role not supplied'
             role=role.strip(' ^*†‡#')
             affiliation=next((vals[k] for k,h in enumerate(hs) if h.startswith(('team','school','college')) and k!=ni and k<len(vals)),None)
             key=(p,y,role)
