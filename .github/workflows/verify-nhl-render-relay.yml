@@ -1,0 +1,51 @@
+name: Verify isolated NHL Render relay
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/verify-nhl-render-relay.yml
+      - nhl-six-panel-live-review-v1.js
+      - nhl-preview-xg-model.json
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check browser JavaScript and official relay data
+        run: |
+          node --check nhl-six-panel-live-review-v1.js
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          import assert from 'node:assert/strict';
+          const host='https://man-cave-nhl-preview-relay.onrender.com', game='2026020498';
+          const origin='https://broncos5523.github.io';
+          let bundle;
+          for(let i=0;i<5;i++){
+            try{
+              const r=await fetch(host+'/game/'+game,{headers:{Origin:origin,Accept:'application/json'},signal:AbortSignal.timeout(45000)});
+              console.log('RELAY',r.status,r.headers.get('access-control-allow-origin'));
+              assert.equal(r.status,200);
+              assert.equal(r.headers.get('access-control-allow-origin'),origin);
+              const d=await r.json();
+              assert.equal(String(d.play?.id),game);
+              assert.ok(Array.isArray(d.play.plays)&&d.box?.playerByGameStats&&Array.isArray(d.rail?.teamGameStats));
+              bundle=d;break;
+            }catch(e){console.log('Attempt',i+1,String(e));await new Promise(r=>setTimeout(r,5000))}
+          }
+          assert.ok(bundle,'Browser-compatible NHL relay unavailable');
+          const code=fs.readFileSync('nhl-six-panel-live-review-v1.js','utf8').replace(/const q=new URLSearchParams\(location.search\);[^\n]+\n/,'').split('async function fetchJ')[0];
+          const model=JSON.parse(fs.readFileSync('nhl-preview-xg-model.json','utf8'));
+          const elements=new Map();
+          const run=vm.runInNewContext(code+'\n;({official,render,setModel:m=>xgModel=m})',{document:{getElementById:id=>{if(!elements.has(id))elements.set(id,{innerHTML:'',textContent:''});return elements.get(id)}},console});
+          run.setModel(model);
+          const s=run.official(bundle.play,bundle.box,bundle.rail);
+          run.render(s);
+          assert.ok(s.sog.every(Number.isFinite)&&s.attempt.every(Number.isFinite));
+          for(const id of ['shot','pos','special','momentum','goalie','faceoff'])console.log('PANEL',id,elements.get(id)?.innerHTML?.length||0);
+          console.log('VERIFIED_STATS',JSON.stringify({source:s.source,sog:s.sog,attempt:s.attempt,xg:s.xg,ppxg:s.ppxg,ppt:s.ppt,goalies:s.goalies,zones:s.zones}));
+          JS
