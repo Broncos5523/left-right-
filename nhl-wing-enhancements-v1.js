@@ -39,7 +39,7 @@ function model(play,box){
  // Only attribute an active penalty timer when one simple minor matches the provider clock.
  const left=clock(situation.timeRemaining),active=[];
  if(isLive&&valid&&left!=null&&left>0&&now!=null){
-  for(const i of [0,1]){if(labels[i]!=='PENALTY KILL')continue;
+  for(const i of [0,1]){if(skaters[i]>=5||goalies[i]!==1)continue;
    const matches=penalties.filter(p=>p.team===ids[i]&&p.duration===120&&now>=p.t&&Math.abs(p.duration-(now-p.t)-left)<=2);
    if(matches.length===1)active.push({...matches[0],remaining:left});
   }
@@ -67,7 +67,7 @@ async function refreshOfficial(event){
  try{const response=await fetch('https://man-cave-nhl-preview-relay.onrender.com/espn/'+encodeURIComponent(event),{cache:'no-store',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(75000):undefined});if(!response.ok)throw Error('relay '+response.status);const d=await response.json();if(!d.play||!d.box)throw Error('missing official data');const m=model(d.play,d.box);if(m){bundle=m;}}
  catch(e){console.debug('NHL wing official data unavailable',e)}finally{pending=false;}
 }
-function apply(summary,match,rows,chosen){
+function apply(summary,match,rows,chosen,roster,renderRow){
  const status=summary.header?.competitions?.[0]?.status||{},live=status.type?.state==='in',event=String(summary.header?.id||new URLSearchParams(location.search).get('eventId')||''),a=abbr(match.team?.abbreviation),band=document.querySelector('#app .band');
  if(!band)return;
  if(live&&/^\d{5,15}$/.test(event))refreshOfficial(event);
@@ -76,12 +76,14 @@ function apply(summary,match,rows,chosen){
  const sc=clock(status.displayClock??status.clock?.displayValue),per=n(status.period),esNow=per&&sc!=null?(per-1)*1200+1200-sc:null;
  const fresh=live&&side>=0&&esTeams===ofTeams&&bundle.isLive&&esNow!=null&&bundle.now!=null&&bundle.now<=esNow&&esNow-bundle.now<=30;
  const m=fresh?bundle:null,label=m?.labels[side],approved=slogans[a];
+ const display=chosen.slice();
+ if(m&&band.textContent==='ON ICE'&&roster&&renderRow){for(const pen of m.active.filter(p=>p.team===m.ids[side])){const player=m.roster.get(pen.player),data=[...roster.values()].find(v=>matchPlayer(v.a.athlete,m,side)?.id===player?.id);if(!data||display.some(x=>x.id===data.id)||display.length>=rows.length)continue;renderRow(rows[display.length],data);display.push(data);}}
  band.classList.remove('nhl-situation-pp','nhl-situation-pk','nhl-situation-empty');band.querySelectorAll('.nhl-penalty-extra').forEach(x=>x.remove());
  if(live&&band.textContent==='ON ICE'&&(label||approved)){band.textContent=label||approved;if(label)band.classList.add(label==='POWER PLAY'?'nhl-situation-pp':label==='PENALTY KILL'?'nhl-situation-pk':'nhl-situation-empty');
  const pen=m?.active.find(p=>p.team===m.ids[label==='POWER PLAY'?1-side:side]);if(pen&&label!=='EMPTY NET'){const r=m.roster.get(pen.player),el=document.createElement('small');el.className='nhl-penalty-extra';el.textContent=[r?.name,pen.reason,fmt(pen.remaining)].filter(Boolean).join(' · ');band.appendChild(el);}}
- for(let i=0;i<rows.length;i++){const row=rows[i],data=chosen[i],name=row.querySelector('.player');row.classList.remove('nhl-hot','nhl-brick','nhl-cold','nhl-prison');name?.querySelectorAll('.nhl-toi,.nhl-streak-label').forEach(x=>x.remove());if(!data||!name)continue;
+ for(let i=0;i<rows.length;i++){const row=rows[i],data=display[i],name=row.querySelector('.player');row.classList.remove('nhl-hot','nhl-brick','nhl-cold','nhl-prison');name?.querySelectorAll('.nhl-toi,.nhl-streak-label').forEach(x=>x.remove());if(!data||!name)continue;
  const ix=data.keys.findIndex(x=>x==='timeonice'),value=ix>=0?data.a.stats?.[ix]:null,player=m?matchPlayer(data.a.athlete,m,side):null,st=m?stateFor(m,player):null;
- const pen=player&&m.active.find(p=>p.player===player.id);const sub=document.createElement('span');sub.className='nhl-toi';sub.textContent=pen?fmt(pen.remaining)+' · '+pen.reason:value?'TOI '+value:'TOI —';if(pen)row.classList.add('nhl-prison');name.appendChild(sub);
+ const pen=player&&m.active.find(p=>p.player===player.id);const sub=document.createElement('span');sub.className='nhl-toi';sub.textContent=pen?fmt(pen.remaining)+' · '+pen.reason:value?'TOI '+value:'TOI —';if(pen){row.classList.add('nhl-prison');sub.textContent='PENALTY BOX · '+fmt(pen.remaining)+' · '+pen.reason;}name.appendChild(sub);
  if(st){const mark=document.createElement('span');mark.className='nhl-streak-label';if(st.hot){row.classList.add('nhl-hot');mark.textContent='ON FIRE';}else if(st.brick){row.classList.add('nhl-brick');mark.textContent='BRICK WALL · '+st.streak+' SAVES';}else if(st.cold){row.classList.add('nhl-cold');mark.textContent='COLD STREAK';}else if(st.streak>0){mark.className='nhl-toi cyan';mark.textContent=st.streak+' CONSECUTIVE SAVES';}if(mark.textContent)name.appendChild(mark);}
  }
 }
