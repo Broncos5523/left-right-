@@ -86,11 +86,11 @@ function offer(ln,book){
  if(n===null||!Number.isInteger(n)||n===0||Math.abs(n)<100)return null;
  return american(n);
 }
-export function parseMarkets(event){
- if(!Array.isArray(event?.markets))return null;
+export function parseAllMarkets(event){
+ if(!Array.isArray(event?.markets))return [];
  const home=event.teams?.find(x=>x.is_home===true||x.isHome===true);
  const away=event.teams?.find(x=>x.is_home===false||x.isHome===false);
- if(!home||!away)return null;
+ if(!home||!away)return [];
  const options=[];
  for(const book of SOURCES){
   const odds={provider:SOURCE_NAMES[book],source:'TheRundown',moneyAway:null,moneyHome:null,
@@ -124,7 +124,9 @@ export function parseMarkets(event){
   if(completeness)options.push({completeness,odds});
  }
  options.sort((a,b)=>b.completeness-a.completeness);
- return options[0]?.odds||null;
+ return options.map(x=>x.odds);
+}
+export function parseMarkets(event){return parseAllMarkets(event)[0]||null;
 }
 export function addMatchedOdds(externalEvents,league,espnGames,destination){
  let matched=0,unmatched=0,quoted=0;
@@ -132,12 +134,12 @@ export function addMatchedOdds(externalEvents,league,espnGames,destination){
   const g=matchFixture(league,event,espnGames);
   if(!g){unmatched++;continue;}
   matched++;
-  const quote=parseMarkets(event);
+  const books=parseAllMarkets(event),quote=books[0];
   if(!quote)continue;
   const previous=destination[g.id];
   const coverage=odds=>['moneyAway','moneyHome','spreadAway','spreadHome','overUnder'].filter(k=>odds?.[k]).length;
   if(!previous||coverage(quote)>coverage(previous)){
-   destination[g.id]=quote;quoted++;
+   destination[g.id]={...quote,books};quoted++;
   }
  }
  return {matched,unmatched,quoted};
