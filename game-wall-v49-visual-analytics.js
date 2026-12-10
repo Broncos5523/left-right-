@@ -174,6 +174,9 @@ const PREGAME_ORDER={
  MLB:['avgRuns','runsPerGame','avgHits','battingAverage','onBasePct','earnedRunAverage']
 };
 function pregameRows(data,g){
+ // A stale upcoming selection can outlive kickoff. Never label game totals as season averages.
+ const state=data?.header?.competitions?.[0]?.status?.type?.state;
+ if(state&&state!=='pre')return [];
  const teams=arr(data?.boxscore?.teams);
  const find=side=>teams.find(x=>matching(x.team?.id,teamId(g,side)));
  const away=find('away'),home=find('home');
@@ -195,6 +198,8 @@ function pregameRows(data,g){
 }
 function pregameVisual(){
  const g=s.game,rows=pregameRows(s.data,g);
+ const state=s.data?.header?.competitions?.[0]?.status?.type?.state;
+ if(state&&state!=='pre')return reportCard('Game already started','Refresh the game selection to view current-game analytics. Season averages are no longer provided by this summary.');
  if(!rows.length){
   // For competitions without team season averages, compare ESPN's reported
   // category leaders. No invented stats, charts, or assumed player locations.
