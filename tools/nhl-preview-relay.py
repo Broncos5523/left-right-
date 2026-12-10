@@ -1,7 +1,7 @@
 """Dedicated read-only NHL preview relay. No arbitrary URLs or account credentials."""
 import json,os,re,time,threading,urllib.request,urllib.error,concurrent.futures
 from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit,parse_qs
 from html.parser import HTMLParser
 from datetime import datetime, timedelta, timezone
 ORIGIN="https://broncos5523.github.io"
@@ -100,46 +100,45 @@ def espn_game(eid):
         if len(MATCH_CACHE)>100:MATCH_CACHE.clear()
         MATCH_CACHE[eid]=(time.monotonic(),gid)
     return gid
-# Shared read-only NHL goal snapshot; a single upstream observation time per game.
-# All receivers see the same confirmation timestamp, independent of polling phase.
-FX_LOCKS={};FX_CACHE={}
-def goal_snapshot(eid):
-    with LOCK:
-        lock=FX_LOCKS.setdefault(eid,threading.Lock())
-    with lock:
-        previous=FX_CACHE.get(eid)
-        now=time.time()
-        if previous and now-previous["fetched"]<1.5:
-            return {**previous["payload"],"serverNow":int(time.time()*1000)}
-        d=fetch_json("https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event="+eid)
-        h=d.get("header") or {}
-        if str(h.get("id"))!=eid:raise ValueError("wrong game")
-        c=(h.get("competitions") or [{}])[0]
-        scores={str((x.get("team") or {}).get("id")):int(x.get("score") or 0) for x in c.get("competitors",[])}
-        plays={}
-        for p in (d.get("scoringPlays") or [])+(d.get("plays") or []):
-            if not isinstance(p,dict) or not p.get("id"):continue
-            key=str(p["id"])
-            plays[key]={**plays.get(key,{}),**p}
-        goals=[]
-        for p in plays.values():
-            typ=p.get("type") or {}
-            if "goal" not in [str(typ.get(k,"")).lower().strip() for k in ("text","type","abbreviation")]:continue
-            if p.get("scoringPlay") is False or p.get("shootout") is True or re.search(r"shoot.?out|no goal|disallowed|overturned|waved off|called back",str(p.get("text",""))+" "+str(p.get("period","")),re.I):continue
-            goals.append(p)
-        confirmed=dict(previous["payload"]["confirmed"]) if previous else {}
-        observed=int(time.time()*1000)
-        # A timestamp is assigned once a team's goal list reconciles with its reported score.
-        for tid,score in scores.items():
-            team_goals=[p for p in goals if str((p.get("team") or {}).get("id"))==tid]
-            if len(team_goals)==score:
-                for p in team_goals:confirmed.setdefault(str(p["id"]),observed)
-        # Remove disallowed goals; an overturned goal is never replayed.
-        valid_ids={str(p["id"]) for p in goals}
-        confirmed={k:v for k,v in confirmed.items() if k in valid_ids}
-        payload={"summary":{"header":h,"boxscore":{"players":(d.get("boxscore") or {}).get("players",[])},"plays":goals},"confirmed":confirmed,"serverNow":observed}
-        FX_CACHE[eid]={"fetched":time.time(),"payload":payload}
-        return {**payload,"serverNow":int(time.time()*1000)}
+# Shared scoreboard/play-by-play snapshots for all seven leagues.
+# Read-only; one upstream fetch per game per interval; bounded replay journal.
+SPORTS={"nhl":"hockey/nhl","nfl":"football/nfl","cfb":"football/college-football","nba":"basketball/nba","cbb":"basketball/mens-college-basketball","wnba":"basketball/wnba","mlb":"baseball/mlb"}
+SYNC_LOCKS={};SYNC_CACHE={};SYNC_GUARD=threading.Lock()
+SYNC_INTERVAL=4.0
+SYNC_LEAD_MS=6500
+def compact_summary(d,league):
+    keys=("header","boxscore","scoringPlays","drives","plays") if league in ("nfl","cfb") else ("header","boxscore","scoringPlays","plays")
+    return {k:d[k] for k in keys if k in d}
+def shared_snapshot(league,eid,journal=False,since=0):
+    key=(league,eid)
+    with SYNC_GUARD:
+        if key not in SYNC_LOCKS:
+            if len(SYNC_LOCKS)>=24:
+                for old in list(SYNC_LOCKS):
+                    if old!=key and not SYNC_LOCKS[old].locked():
+                        SYNC_LOCKS.pop(old,None);SYNC_CACHE.pop(old,None);break
+            if len(SYNC_LOCKS)>=24:raise ValueError("busy")
+            SYNC_LOCKS[key]=threading.Lock()
+        lock=SYNC_LOCKS[key]
+        # Acquire under guard to prevent eviction of a lock while a request is using it.
+        lock.acquire()
+    try:
+        previous=SYNC_CACHE.get(key)
+        if not previous or time.monotonic()-previous["fetched"]>=SYNC_INTERVAL:
+            d=fetch_json("https://site.api.espn.com/apis/site/v2/sports/"+SPORTS[league]+"/summary?event="+eid)
+            if str((d.get("header") or {}).get("id"))!=eid:raise ValueError("wrong event")
+            observed=int(time.time()*1000)
+            if previous:observed=max(observed,previous["latest"]["seq"]+1)
+            latest={"seq":observed,"releaseAt":observed+SYNC_LEAD_MS,"summary":d}
+            history=(previous["history"] if previous else [])+[{"seq":observed,"releaseAt":observed+SYNC_LEAD_MS,"summary":compact_summary(d,league)}]
+            previous={"latest":latest,"history":history[-6:],"fetched":time.monotonic()}
+            SYNC_CACHE[key]=previous
+        latest=previous["latest"]
+        if journal:
+            records=[x for x in previous["history"] if x["seq"]>since] if since else previous["history"][-1:]
+            return {"league":league,"event":eid,"serverNow":int(time.time()*1000),"latestSeq":latest["seq"],"snapshots":records}
+        return {"league":league,"event":eid,"serverNow":int(time.time()*1000),**latest}
+    finally:lock.release()
 class Handler(BaseHTTPRequestHandler):
     def reply(self,d,status=200):
         raw=json.dumps(d,separators=(",",":")).encode()
@@ -156,10 +155,14 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         u=urlsplit(self.path)
         if u.path=="/health":return self.reply({"ok":True,"service":"nhl-preview-only"})
-        fx=re.fullmatch(r"/fx/(\d{5,15})",u.path)
-        if fx and not u.query:
-            try:return self.reply(goal_snapshot(fx[1]))
-            except Exception as e:print("Shared goal feed",type(e).__name__,str(e)[:120],flush=True);return self.reply({"error":"Shared goal feed unavailable"},503)
+        sync=re.fullmatch(r"/(sync|fx)/(nhl|nfl|cfb|nba|cbb|wnba|mlb)/(\d{5,15})",u.path)
+        if sync:
+            try:
+                params=parse_qs(u.query)
+                since=int(params.get("since",["0"])[0])
+                if since<0 or since>10**15:raise ValueError("invalid cursor")
+                return self.reply(shared_snapshot(sync[2],sync[3],sync[1]=="fx",since))
+            except Exception as e:print("Shared sports feed",type(e).__name__,str(e)[:120],flush=True);return self.reply({"error":"Shared sports feed unavailable"},503)
         m=re.fullmatch(r"/game/(20\d{8})",u.path)
         e=re.fullmatch(r"/espn/(\d{5,15})",u.path)
         if (not m and not e) or u.query:return self.reply({"error":"Only public gamecenter bundle supported"},404)
