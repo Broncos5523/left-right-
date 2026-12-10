@@ -9,7 +9,8 @@ assert.ok(html.includes('command-center-2-intro-portrait-review.js'));
 const originalArt='5f525560a675399782d4996533da004e708eded9faaa378bc17d4b9df42c4047';
 const intro=fs.readFileSync('command-center-2-awakening-portrait.html','utf8');
 const artPath=intro.match(/(?:src|href)="([^"]+\.png)(?:\?[^"]*)?"/)?.[1];
-if(artPath && fs.existsSync(artPath))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(artPath)).digest('hex'),originalArt);
+assert.ok(artPath && fs.existsSync(artPath),'Approved artwork must exist');
+assert.equal(crypto.createHash('sha256').update(fs.readFileSync(artPath)).digest('hex'),originalArt);
 const team=(id,abbreviation,displayName)=>({id,abbreviation,displayName});
 const away=team('2','BOS','Boston Celtics'),home=team('13','LAL','Los Angeles Lakers');
 const event='401999001';
@@ -28,7 +29,7 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
    if(u.origin===origin){
     // The review control page is real, but authenticated network modules are replaced
     // with a read-only mock. No Firebase or cable command can run in this suite.
-    if(u.pathname.endsWith('/command-center-2-remote-review.js'))return route.fulfill({contentType:'application/javascript',body:"window.ManCaveBridge={wingStatus:()=>({connected:true}),presetSnapshot:()=>({left:{type:'live'}}),openLibraryBoard:()=>false};window.dispatchEvent(new CustomEvent('man-cave-board-update',{detail:{side:'left',label:'Live Lookin'}}));"});
+    if(u.pathname.endsWith('/command-center-2-remote-review.js'))return route.fulfill({contentType:'application/javascript',body:"window.mockPresetReady=false;window.ManCaveBridge={wingStatus:()=>({connected:true}),presetStatus:()=>({connected:true,ready:window.mockPresetReady}),presetSnapshot:()=>window.mockPresetReady?{left:{type:'live'}}:null,openLibraryBoard:()=>false};window.dispatchEvent(new CustomEvent('man-cave-board-update',{detail:{side:'left',label:'Live Lookin'}}));"});
     if(u.pathname.includes('/game-wall-') && r.frame()?.parentFrame())return route.fulfill({contentType:'application/javascript',body:''});
     return route.continue();
    }
@@ -76,8 +77,13 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
  const frame=page.frameLocator('#ccControlFrame');
  await frame.getByRole('heading',{name:'Saved screen presets'}).waitFor({timeout:20000});
  await frame.getByText('Quick presets',{exact:true}).waitFor();
+ const save=frame.locator('#ccPresetForm button[type=submit]');
+ assert.equal(await save.isDisabled(),true);
  await frame.locator('#ccPresetName').fill('Test layout');
- await frame.locator('#ccPresetForm button[type=submit]').click();
+ await frame.locator('body').evaluate(()=>{window.mockPresetReady=true;window.dispatchEvent(new CustomEvent('mcsb2-preset-status'))});
+ assert.equal(await frame.locator('#ccPresetName').inputValue(),'Test layout');
+ assert.equal(await save.isEnabled(),true);
+ await save.click();
  await frame.getByRole('heading',{name:'Test layout'}).waitFor();
  await page.locator('#ccCloseControl').click();
  await page.locator('nav [data-go=home]').click();
@@ -86,6 +92,6 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
  // Browser errors are retained as evidence, but only the review main frame's
  // contract assertions are considered here; blocked external modules may log errors.
  fs.writeFileSync('review-evidence/'+name+'-browser-errors.json',JSON.stringify(errors,null,2));
- console.log('PASS '+name+' review intro, navigation, final score refresh, historical search, FX routes, saved presets, zero writes');
+ console.log('PASS '+name+' review intro, navigation, final score refresh, historical search, FX routes, saved preset readiness and draft preservation, zero writes');
  }finally{await browser.close()}
 }
