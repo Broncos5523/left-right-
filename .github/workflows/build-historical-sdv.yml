@@ -1,0 +1,59 @@
+name: Build four-league historical archives
+on:
+  push:
+    paths:
+      - scripts/build-historical-sdv.py
+      - .github/workflows/build-historical-sdv.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: historical-sdv-import
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix:
+        league: [nba, wnba, ncaab, ncaaf]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and validate league data
+        run: python3 scripts/build-historical-sdv.py ${{ matrix.league }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-${{ matrix.league }}
+          path: historical-data/${{ matrix.league }}/
+          retention-days: 1
+          compression-level: 6
+  publish:
+    needs: build
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: historical-*
+          path: /tmp/validated-archives
+      - name: Publish only successfully validated datasets
+        run: |
+          for l in nba wnba ncaab ncaaf; do
+            if test -f /tmp/validated-archives/historical-$l/manifest.json; then
+              mkdir -p historical-data/$l
+              cp -a /tmp/validated-archives/historical-$l/. historical-data/$l/
+            fi
+          done
+          git config user.name "MCSB Historical Data"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add historical-data
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish validated SportsDataverse historical league archives"
+          git pull --rebase origin main
+          git push origin HEAD:main
