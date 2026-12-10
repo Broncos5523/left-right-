@@ -24,7 +24,7 @@
     archiveBusy=true;archiveHits=[];archiveWarnings=[];render();const query=normalizeName(q);
     try {
       const tokens=query.split(' ').filter(x=>x.length>=2),token=tokens.slice().sort((a,b)=>b.length-a.length)[0];
-      if(token){const rows=await index('search/prefix/'+token.slice(0,2)+'.json');if(seq!==archiveSeq)return;archiveHits=M.dedupeHits(arr(rows).filter(x=>tokens.every(t=>String(x.search||'').includes(t)))).sort((a,b)=>Number(normalizeName(b.name)===query)-Number(normalizeName(a.name)===query)||a.name.localeCompare(b.name)).slice(0,100)}
+      if(token){const bucket=await index('search/prefix/'+token.slice(0,2)+'.json'),rows=Array.isArray(bucket)?bucket:arr(bucket.rows).map(r=>{const source=bucket.sources[r[0]];return {dir:source[0],league:source[1],provider:source[2],kind:r[1]?'team':'player',id:r[2],name:r[3],era:r[4],search:r[5]}});if(seq!==archiveSeq)return;archiveHits=M.dedupeHits(arr(rows).filter(x=>tokens.every(t=>String(x.search||'').includes(t)))).sort((a,b)=>Number(normalizeName(b.name)===query)-Number(normalizeName(a.name)===query)||a.name.localeCompare(b.name)).slice(0,100)}
     } catch {if(seq!==archiveSeq)return;archiveWarnings=['Historical search index'];}
     if(seq!==archiveSeq)return;
     archiveBusy=false;if(view==='search')render();

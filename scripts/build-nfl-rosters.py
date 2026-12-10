@@ -27,9 +27,9 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         signature=json.dumps(r,sort_keys=True);digest=hashlib.sha256(signature.encode()).hexdigest()
         if digest in seen:duplicates+=1;continue
         seen.add(digest);pid='gsis-'+gsis if re.fullmatch(r'\d{2}-\d+',gsis) else f'row-{year}-{team}-{digest[:16]}'
-        entry={'year':year,'team':team,'name':name,'position':r['position'],'historicalPosition':r['depth_chart_position'],'jerseyAsReported':r['jersey_number'] or None,'birthDate':r['birth_date'] or None,'heightInches':r['height'] or None,'weightPounds':r['weight'] or None,'college':r['college'] or None,'headshot':r['headshot_url'] or None,'gsisId':gsis or None,'espnId':r['espn_id'] or None,'pfrId':r['pfr_id'] or None}
+        entry={'sourceRecord':digest[:16],'year':year,'team':team,'name':name,'position':r['position'],'historicalPosition':r['depth_chart_position'],'jerseyAsReported':r['jersey_number'] or None,'birthDate':r['birth_date'] or None,'heightInches':r['height'] or None,'weightPounds':r['weight'] or None,'college':r['college'] or None,'headshot':r['headshot_url'] or None,'gsisId':gsis or None,'espnId':r['espn_id'] or None,'pfrId':r['pfr_id'] or None}
         p=players.setdefault(pid,{'id':pid,'name':name,'identityType':'canonical GSIS' if re.fullmatch(r'\d{2}-\d+',gsis) else 'source season/team record; career linkage unavailable','seasons':[]})
-        p['seasons'].append(entry);teams[team].append({'id':pid,**entry});total+=1
+        p['seasons'].append(entry);teams[team].append({'id':pid,'name':name,'position':entry['position'],'historicalPosition':entry['historicalPosition'],'sourceRecord':entry['sourceRecord']});total+=1
     years.append([year,len(rows),len(teams)]);sources.append(meta)
     for team,rs in teams.items():team_index.append([f'{year}-{team}',f'{team} {year} roster',[],year,year])
     save(OUT/'years'/f'{year}.json',{'year':year,'teams':dict(teams),'sourceUrl':meta['url'],'sourceSha256':meta['sha256']})
@@ -44,7 +44,7 @@ for pid,p in list(players.items()):
             players[rid]={'id':rid,'name':r['name'],'identityType':'source row; canonical ID has conflicting birth dates','seasons':[r]}
             d=json.loads((OUT/'years'/f"{r['year']}.json").read_text())
             for row in d['teams'][r['team']]:
-                if row['id']==pid and all(row.get(k)==v for k,v in r.items()):row['id']=rid
+                if row['id']==pid and row['sourceRecord']==r['sourceRecord']:row['id']=rid
             save(OUT/'years'/f"{r['year']}.json",d)
 shards=collections.defaultdict(dict);index=[]
 for pid,p in players.items():

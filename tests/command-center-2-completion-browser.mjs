@@ -80,8 +80,8 @@ try{
  await page.locator('[data-go=records]').first().click();await page.locator('#recordsLeague').selectOption('WNBA');await page.locator('#recordScope').selectOption('career');await page.locator('#recordsForm button').click();
  await page.getByText('Diana Taurasi',{exact:true}).waitFor();assert.ok((await page.locator('#page').innerText()).includes('10646'));
  evidence.push('ABA first/final championship seasons; verified team home venue; WNBA bounded career record leaders');
- await page.locator('nav [data-go=home]').click();await page.locator('[data-research-tool=nfl-rosters]').click();await page.getByText('John Elway',{exact:true}).waitFor();
- await page.locator('#nflRosterYear').fill('1920');await page.locator('#nflRosterForm button').click();await page.locator('#nflRosterTeam').selectOption('CAN');await page.getByText('Jim Thorpe',{exact:true}).click();await page.getByRole('heading',{name:'Jim Thorpe',exact:true}).waitFor();await page.locator('[data-close]').click();
+ await page.locator('nav [data-go=home]').click();await page.locator('[data-research-tool=nfl-rosters]').click();await page.locator('[data-nfl-roster-player]').filter({hasText:'John Elway'}).waitFor();
+ await page.locator('#nflRosterYear').fill('1920');await page.locator('#nflRosterForm button').click();await page.locator('#nflRosterTeam').selectOption('CAN');await page.locator('[data-nfl-roster-player]').filter({hasText:'Jim Thorpe'}).click();await page.getByRole('heading',{name:'Jim Thorpe',exact:true}).waitFor();await page.locator('[data-close]').click();
  evidence.push('1920 Canton roster → Jim Thorpe source identity; 1998 Broncos roster');
  for(const [league,payload]of Object.entries(realFeeds)){
   await page.evaluate(async({league,payload})=>{const g=normalize(payload.header,league);if(!g)throw Error('Game normalization failed: '+league);games.push(g);await openDetail(g.id,'deep')},{league,payload});
