@@ -22,8 +22,10 @@ const get=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(45000)});a
 const relay='https://man-cave-nhl-preview-relay.onrender.com';
 const cases=[['nfl','football/nfl','20261206'],['cfb','football/college-football','20261205'],['nhl','hockey/nhl','20261209'],['nba','basketball/nba','20261209'],['cbb','basketball/mens-college-basketball','20261209'],['wnba','basketball/wnba','20260712'],['mlb','baseball/mlb','20260712']];
 for(const [league,sport,date] of cases){
- const sb=await get('https://site.api.espn.com/apis/site/v2/sports/'+sport+'/scoreboard?dates='+date);
- const event=sb.events?.find(e=>e.status?.type?.completed)||sb.events?.[0];assert.ok(event?.id,league+' fixture');
+ let event;
+ const day=new Date(date.slice(0,4)+'-'+date.slice(4,6)+'-'+date.slice(6)+'T12:00:00Z');
+ for(let i=0;i<14&&!event;i++){const ds=new Date(day.getTime()-i*86400000).toISOString().slice(0,10).replaceAll('-','');const sb=await get('https://site.api.espn.com/apis/site/v2/sports/'+sport+'/scoreboard?dates='+ds);event=sb.events?.find(e=>e.status?.type?.completed)||sb.events?.[0];}
+ assert.ok(event?.id,league+' fixture');
  const [a,b]=await Promise.all([get(relay+'/fx/'+league+'/'+event.id),get(relay+'/sync/'+league+'/'+event.id)]);
  const s=a.snapshots.at(-1);assert.equal(a.event,String(event.id));assert.equal(b.event,String(event.id));assert.equal(s.seq,b.seq);assert.equal(s.releaseAt,b.releaseAt);assert.equal(String(b.summary.header.id),String(event.id));assert.equal(b.releaseAt-b.seq,6500);
  console.log('LIVE_SHARED_FEED_PASS',league,event.id,s.seq);
