@@ -5,6 +5,7 @@ on:
       - command-center-2-pro-championships-review.js
       - scripts/build-championship-history.py
       - historical-data/championships/nfl-super-bowl.json
+      - historical-data/championships/nfl-early.json
       - historical-data/championships/basketball-pro.json
       - historical-data/championships/stanley-cup.json
       - .github/workflows/build-championship-history.yml
@@ -78,6 +79,16 @@ jobs:
           assert.equal(nhl.at(-1).winner,'Carolina Hurricanes');assert.equal(nhl.at(-1).score,'4–2');
           assert.ok(api.search(nhl,'Toronto St. Patricks').some(r=>r.year===1967));
           await api.open('NHL');assert.ok(html.includes('112 matching seasons')&&html.includes('110 titles awarded'));
+          const early=api.normalize('NFL-1920',read('historical-data/championships/nfl-early.json'));
+          assert.equal(early.length,50);assert.ok(early.every((r,i)=>r.year===1920+i));
+          assert.equal(early.filter(r=>r.standingTitle).length,12);
+          assert.ok(early.filter(r=>r.standingTitle).every(r=>r.score===null&&r.loser===null));
+          assert.equal(api.count(early).find(r=>r.name==='Green Bay Packers').n,11);
+          assert.equal(api.count(early).find(r=>r.name==='Chicago Bears').n,8);
+          assert.equal(early.find(r=>r.year===1932).score,'9–0');
+          assert.equal(early.find(r=>r.year===1925).winner,'Chicago Cardinals');
+          assert.equal(early.at(-1).winner,'Minnesota Vikings');
+          await api.open('NFL-1920');assert.ok(html.includes('50 matching titles'));
           assert.equal(afl.length,10);assert.equal(aafc.length,4);assert.equal(aba.length,9);assert.equal(mlb.length,121);
           for(const r of [...afl,...aafc,...aba,...mlb])assert.ok(r.winner&&r.loser&&r.key);
           assert.equal(api.count(afl)[0].n,3);assert.equal(api.count(aafc)[0].n,4);
@@ -93,7 +104,7 @@ jobs:
           assert.ok(sandbox.home().includes('Original home')&&sandbox.home().includes('PROFESSIONAL CHAMPIONSHIPS'));
           assert.ok(fs.readFileSync('command-center-2-review.html','utf8').includes('command-center-2-pro-championships-review.js?v=1'));
           assert.ok(!fs.readFileSync('command-center-2-preview.html','utf8').includes('command-center-2-pro-championships-review.js'));
-          console.log('PASS: 426 professional season records (424 titles), franchise identities, search, counts, view integration');
+          console.log('PASS: 476 professional season records (474 titles), franchise identities, search, counts, view integration');
           JS
       - name: Publish validated derived championship archive only
         run: |
