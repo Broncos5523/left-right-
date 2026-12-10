@@ -100,6 +100,46 @@ def espn_game(eid):
         if len(MATCH_CACHE)>100:MATCH_CACHE.clear()
         MATCH_CACHE[eid]=(time.monotonic(),gid)
     return gid
+# Shared read-only NHL goal snapshot; a single upstream observation time per game.
+# All receivers see the same confirmation timestamp, independent of polling phase.
+FX_LOCKS={};FX_CACHE={}
+def goal_snapshot(eid):
+    with LOCK:
+        lock=FX_LOCKS.setdefault(eid,threading.Lock())
+    with lock:
+        previous=FX_CACHE.get(eid)
+        now=time.time()
+        if previous and now-previous["fetched"]<1.5:
+            return {**previous["payload"],"serverNow":int(time.time()*1000)}
+        d=fetch_json("https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event="+eid)
+        h=d.get("header") or {}
+        if str(h.get("id"))!=eid:raise ValueError("wrong game")
+        c=(h.get("competitions") or [{}])[0]
+        scores={str((x.get("team") or {}).get("id")):int(x.get("score") or 0) for x in c.get("competitors",[])}
+        plays={}
+        for p in (d.get("scoringPlays") or [])+(d.get("plays") or []):
+            if not isinstance(p,dict) or not p.get("id"):continue
+            key=str(p["id"])
+            plays[key]={**plays.get(key,{}),**p}
+        goals=[]
+        for p in plays.values():
+            typ=p.get("type") or {}
+            if "goal" not in [str(typ.get(k,"")).lower().strip() for k in ("text","type","abbreviation")]:continue
+            if p.get("scoringPlay") is False or p.get("shootout") is True or re.search(r"shoot.?out|no goal|disallowed|overturned|waved off|called back",str(p.get("text",""))+" "+str(p.get("period","")),re.I):continue
+            goals.append(p)
+        confirmed=dict(previous["payload"]["confirmed"]) if previous else {}
+        observed=int(time.time()*1000)
+        # A timestamp is assigned once a team's goal list reconciles with its reported score.
+        for tid,score in scores.items():
+            team_goals=[p for p in goals if str((p.get("team") or {}).get("id"))==tid]
+            if len(team_goals)==score:
+                for p in team_goals:confirmed.setdefault(str(p["id"]),observed)
+        # Remove disallowed goals; an overturned goal is never replayed.
+        valid_ids={str(p["id"]) for p in goals}
+        confirmed={k:v for k,v in confirmed.items() if k in valid_ids}
+        payload={"summary":{"header":h,"boxscore":{"players":(d.get("boxscore") or {}).get("players",[])},"plays":goals},"confirmed":confirmed,"serverNow":observed}
+        FX_CACHE[eid]={"fetched":time.time(),"payload":payload}
+        return {**payload,"serverNow":int(time.time()*1000)}
 class Handler(BaseHTTPRequestHandler):
     def reply(self,d,status=200):
         raw=json.dumps(d,separators=(",",":")).encode()
@@ -116,6 +156,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         u=urlsplit(self.path)
         if u.path=="/health":return self.reply({"ok":True,"service":"nhl-preview-only"})
+        fx=re.fullmatch(r"/fx/(\d{5,15})",u.path)
+        if fx and not u.query:
+            try:return self.reply(goal_snapshot(fx[1]))
+            except Exception as e:print("Shared goal feed",type(e).__name__,str(e)[:120],flush=True);return self.reply({"error":"Shared goal feed unavailable"},503)
         m=re.fullmatch(r"/game/(20\d{8})",u.path)
         e=re.fullmatch(r"/espn/(\d{5,15})",u.path)
         if (not m and not e) or u.query:return self.reply({"error":"Only public gamecenter bundle supported"},404)
