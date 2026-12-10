@@ -1,0 +1,42 @@
+name: Diagnose NCAA live feed
+on:
+  push:
+    paths:
+      - '.github/workflows/diagnose-ncaab-feed-20261209.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Examine public ESPN feed and analytics validators
+        run: |
+          node <<'NODE'
+          const fs=require('fs');
+          (async()=>{
+          const base='https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/';
+          const board=await (await fetch(base+'scoreboard?dates=20261209&groups=50&limit=300',{signal:AbortSignal.timeout(15000)})).json();
+          const match=board.events?.find(e=>/Michigan Wolverines/.test(e.name)&&/Rutgers Scarlet Knights/.test(e.name));
+          const id=match?.id||'401921887';
+          console.log('EVENT',id,match?.name);
+          const d=await (await fetch(base+'summary?event='+id,{signal:AbortSignal.timeout(15000)})).json();
+          const c=d.header?.competitions?.[0],a=c?.competitors?.find(x=>x.homeAway==='away'),h=c?.competitors?.find(x=>x.homeAway==='home');
+          console.log('HEADER',JSON.stringify({a:a?.team?.abbreviation,h:h?.team?.abbreviation,score:[a?.score,h?.score],status:c?.status,plays:d.plays?.length}));
+          let prev=[0,0],issues=[],sum=[0,0];const plays=(d.plays||[]).slice();
+          const clock=p=>{const m=String(p.clock?.displayValue||'').split(':').map(Number);return m.length===2?m[0]*60+m[1]:0};
+          plays.sort((a,b)=>a.period.number-b.period.number||clock(b)-clock(a)||Number(a.sequenceNumber||0)-Number(b.sequenceNumber||0));
+          for(const p of plays){let n=[Number(p.awayScore),Number(p.homeScore)];let delta=n.map((v,i)=>v-prev[i]);if(delta.some(v=>!Number.isFinite(v)||v<0||v>4)||delta.every(v=>v>0))issues.push({id:p.id,seq:p.sequenceNumber,clock:p.clock?.displayValue,period:p.period?.number,text:p.text,prev,n});if(n.every(Number.isFinite))prev=n;if(p.scoringPlay===true){let i=String(p.team?.id)===String(a?.team?.id)?0:String(p.team?.id)===String(h?.team?.id)?1:-1;if(i>=0)sum[i]+=Number(p.scoreValue||0)}}
+          console.log('SCORE',JSON.stringify({prev,sum,issues:issues.slice(0,25),issueCount:issues.length,first:plays.slice(0,5),last:plays.slice(-4)}));
+          const html=fs.readFileSync('analytics-32-inch-ncaab-v4-full-lineup-preview.html','utf8');
+          const js=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.includes('function calculate('));
+          const at=js.lastIndexOf('setInterval(paintDrought,1000);');
+          const extracted=js.slice(0,at).replace(/^\s*\(\(\)=>\s*\{/, '');
+          const names=['teams','recoverScoreTimeline','calculate','shotPoints','roster6','lineup6','secondChance6'];
+          // Evaluate pure functions from the script, excluding DOM initialization.
+          function extract(name){const start=js.indexOf('function '+name+'(');if(start<0)throw Error(name);let i=js.indexOf('{',start),depth=0;for(;i<js.length;i++){if(js[i]==='{')depth++;else if(js[i]==='}'&&!--depth)return js.slice(start,i+1)}throw Error(name+' incomplete')}
+          try{const t={a:a.team,h:h.team,competition:c};const helper=extract('recoverScoreTimeline');const out=new Function('const LEAGUE="NCAAB",arr=x=>Array.isArray(x)?x:[],num=x=>x==null||x===""||!Number.isFinite(Number(x))?null:Number(x);'+helper+';return recoverScoreTimeline')()(d,t);console.log('RECOVERY',!!out.scoreTimelineRecovered)}catch(e){console.log('RECOVERY_ERROR',e.message)}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          NODE
