@@ -15,20 +15,22 @@ jobs:
   pilot:
     if: github.ref == 'refs/heads/encyclopedia-historical-data'
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Import 2020–2025 player gamebooks and revalidate 2025
-        run: python3 scripts/build-mlb-player-gamebook.py --start 2020 --end 2025
+      - name: Import 2000–2025 player and team gamebooks and early-season pilot
+        run: |
+          python3 scripts/build-mlb-player-gamebook.py --start 2000 --end 2025
+          python3 scripts/build-mlb-player-gamebook.py --start 1897 --end 1899
       - name: Publish only to encyclopedia branch
         run: |
           git config user.name "MCSB Historical Data"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add historical-data/mlb-player-gamebook
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Publish attributed 2020–2025 MLB individual box scores"
+          git commit -m "Publish attributed 2000–2025 and 1897–1899 MLB player and team box scores"
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin encyclopedia-historical-data
             if git push origin HEAD:encyclopedia-historical-data; then exit 0; fi
