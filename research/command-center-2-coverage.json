@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T13:10:48Z",
-  "revision": "Verified championship archive and second selected career import",
+  "generatedAt": "2026-12-10T13:16:00Z",
+  "revision": "Verified championship, selected career and annual football leader archives",
   "archives": [
     {
       "league": "MLB",
@@ -85,6 +85,12 @@
       "players": null,
       "years": "1869–2026 (varies by competition)",
       "status": "12 verified competition categories; 586 professional and NCAA basketball season records plus 390 college football selection rows across 156 seasons. Early Stanley Cup records are seasonal holders, not every challenge game."
+    },
+    {
+      "league": "Historical football annual leaders",
+      "players": null,
+      "years": "NFL 1932–2025; AFL 1960–1969; AAFC 1946–1949",
+      "status": "17 league/category series; 695 reported leader records; annual leaders only, not individual career totals"
     }
   ],
   "limitations": [
@@ -112,6 +118,7 @@
     "Game leaders with supplied headshots, reported starter/active/on-ice flags and descriptive recent scoring changes",
     "Compact prefix search and scoped roster downloads reduce mobile transfer size",
     "Championship explorers for all seven supported sports, AFL, AAFC, ABA, early NFL, and Stanley Cup challenge-era holders; separate season/selector/league semantics.",
-    "Selected historical career tables integrated in universal search, preserving separate provider identity, original labels, regular season/postseason/college distinctions, and reported totals."
+    "Selected historical career tables integrated in universal search, preserving separate provider identity, original labels, regular season/postseason/college distinctions, and reported totals.",
+    "Historical annual football leaders with separate league identities, source tie records, category and year search."
   ]
 }
