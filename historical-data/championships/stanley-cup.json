@@ -1,0 +1,1858 @@
+{
+  "source": "Stanley Cup annual final results; adapted from Wikipedia contributors, CC BY-SA 4.0; official NHL records cross-reference.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_Stanley_Cup_champions",
+    "https://records.nhl.com/awards/stanley-cup/winners"
+  ],
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "yearConvention": "Season ending year",
+  "challengeEra": {
+    "first": 1893,
+    "last": 1914,
+    "note": "Challenge-era holders and defenses are not annual Finals; see separate source.",
+    "url": "https://en.wikipedia.org/wiki/List_of_Stanley_Cup_challenge_games"
+  },
+  "rows": [
+    {
+      "year": 1915,
+      "status": "awarded",
+      "winner": "Vancouver Millionaires",
+      "runnerUp": "Ottawa Senators (original)",
+      "franchise": "VAN0",
+      "franchiseName": "Vancouver Millionaires / Maroons",
+      "series": "3–0",
+      "competition": "Interleague Stanley Cup Final",
+      "aliases": [
+        "Vancouver Millionaires / Maroons",
+        "Vancouver Millionaires",
+        "Vancouver Maroons"
+      ],
+      "runnerAliases": [
+        "Ottawa Senators (original)"
+      ]
+    },
+    {
+      "year": 1916,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "Portland Rosebuds",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "3–2",
+      "competition": "Interleague Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "Portland Rosebuds"
+      ]
+    },
+    {
+      "year": 1917,
+      "status": "awarded",
+      "winner": "Seattle Metropolitans",
+      "runnerUp": "Montreal Canadiens",
+      "franchise": "SEA",
+      "franchiseName": "Seattle Metropolitans",
+      "series": "3–1",
+      "competition": "Interleague Stanley Cup Final",
+      "aliases": [
+        "Seattle Metropolitans"
+      ],
+      "runnerAliases": [
+        "Montreal Canadiens"
+      ]
+    },
+    {
+      "year": 1918,
+      "status": "awarded",
+      "winner": "Toronto Hockey Club",
+      "runnerUp": "Vancouver Millionaires",
+      "franchise": "TOR",
+      "franchiseName": "Toronto Maple Leafs",
+      "series": "3–2",
+      "competition": "Interleague Stanley Cup Final",
+      "aliases": [
+        "Toronto Maple Leafs",
+        "Toronto Hockey Club",
+        "Toronto St. Patricks"
+      ],
+      "runnerAliases": [
+        "Vancouver Millionaires / Maroons",
+        "Vancouver Millionaires",
+        "Vancouver Maroons"
+      ]
+    },
+    {
+      "year": 1919,
+      "status": "not-awarded",
+      "reason": "Final abandoned during influenza pandemic"
+    },
+    {
+      "year": 1920,
+      "status": "awarded",
+      "winner": "Ottawa Senators (original)",
+      "runnerUp": "Seattle Metropolitans",
+      "franchise": "OTT0",
+      "franchiseName": "Ottawa Senators (original)",
+      "series": "3–2",
+      "competition": "Interleague Stanley Cup Final",
+      "aliases": [
+        "Ottawa Senators (original)"
+      ],
+      "runnerAliases": [
+        "Seattle Metropolitans"
+      ]
+    },
+    {
+      "year": 1921,
+      "status": "awarded",
+      "winner": "Ottawa Senators (original)",
+      "runnerUp": "Vancouver Millionaires",
+      "franchise": "OTT0",
+      "franchiseName": "Ottawa Senators (original)",
+      "series": "3–2",
+      "competition": "Interleague Stanley Cup Final",
+      "aliases": [
+        "Ottawa Senators (original)"
+      ],
+      "runnerAliases": [
+        "Vancouver Millionaires / Maroons",
+        "Vancouver Millionaires",
+        "Vancouver Maroons"
+      ]
+    },
+    {
+      "year": 1922,
+      "status": "awarded",
+      "winner": "Toronto St. Patricks",
+      "runnerUp": "Vancouver Millionaires",
+      "franchise": "TOR",
+      "franchiseName": "Toronto Maple Leafs",
+      "series": "3–2",
+      "competition": "Interleague Stanley Cup Final",
+      "aliases": [
+        "Toronto Maple Leafs",
+        "Toronto Hockey Club",
+        "Toronto St. Patricks"
+      ],
+      "runnerAliases": [
+        "Vancouver Millionaires / Maroons",
+        "Vancouver Millionaires",
+        "Vancouver Maroons"
+      ]
+    },
+    {
+      "year": 1923,
+      "status": "awarded",
+      "winner": "Ottawa Senators (original)",
+      "runnerUp": "Edmonton Eskimos",
+      "franchise": "OTT0",
+      "franchiseName": "Ottawa Senators (original)",
+      "series": "2–0",
+      "competition": "Interleague Stanley Cup Final",
+      "aliases": [
+        "Ottawa Senators (original)"
+      ],
+      "runnerAliases": [
+        "Edmonton Eskimos"
+      ]
+    },
+    {
+      "year": 1924,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "Calgary Tigers",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "2–0",
+      "competition": "Interleague Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "Calgary Tigers"
+      ]
+    },
+    {
+      "year": 1925,
+      "status": "awarded",
+      "winner": "Victoria Cougars",
+      "runnerUp": "Montreal Canadiens",
+      "franchise": "VIC",
+      "franchiseName": "Victoria Cougars",
+      "series": "3–1",
+      "competition": "Interleague Stanley Cup Final",
+      "aliases": [
+        "Victoria Cougars"
+      ],
+      "runnerAliases": [
+        "Montreal Canadiens"
+      ]
+    },
+    {
+      "year": 1926,
+      "status": "awarded",
+      "winner": "Montreal Maroons",
+      "runnerUp": "Victoria Cougars",
+      "franchise": "MM",
+      "franchiseName": "Montreal Maroons",
+      "series": "3–1",
+      "competition": "Interleague Stanley Cup Final",
+      "aliases": [
+        "Montreal Maroons"
+      ],
+      "runnerAliases": [
+        "Victoria Cougars"
+      ]
+    },
+    {
+      "year": 1927,
+      "status": "awarded",
+      "winner": "Ottawa Senators (original)",
+      "runnerUp": "Boston Bruins",
+      "franchise": "OTT0",
+      "franchiseName": "Ottawa Senators (original)",
+      "series": "2–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Ottawa Senators (original)"
+      ],
+      "runnerAliases": [
+        "Boston Bruins"
+      ]
+    },
+    {
+      "year": 1928,
+      "status": "awarded",
+      "winner": "New York Rangers",
+      "runnerUp": "Montreal Maroons",
+      "franchise": "NYR",
+      "franchiseName": "New York Rangers",
+      "series": "3–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "New York Rangers"
+      ],
+      "runnerAliases": [
+        "Montreal Maroons"
+      ]
+    },
+    {
+      "year": 1929,
+      "status": "awarded",
+      "winner": "Boston Bruins",
+      "runnerUp": "New York Rangers",
+      "franchise": "BOS",
+      "franchiseName": "Boston Bruins",
+      "series": "2–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Boston Bruins"
+      ],
+      "runnerAliases": [
+        "New York Rangers"
+      ]
+    },
+    {
+      "year": 1930,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "Boston Bruins",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "2–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "Boston Bruins"
+      ]
+    },
+    {
+      "year": 1931,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "Chicago Black Hawks",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "3–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "Chicago Blackhawks",
+        "Chicago Black Hawks"
+      ]
+    },
+    {
+      "year": 1932,
+      "status": "awarded",
+      "winner": "Toronto Maple Leafs",
+      "runnerUp": "New York Rangers",
+      "franchise": "TOR",
+      "franchiseName": "Toronto Maple Leafs",
+      "series": "3–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Toronto Maple Leafs",
+        "Toronto Hockey Club",
+        "Toronto St. Patricks"
+      ],
+      "runnerAliases": [
+        "New York Rangers"
+      ]
+    },
+    {
+      "year": 1933,
+      "status": "awarded",
+      "winner": "New York Rangers",
+      "runnerUp": "Toronto Maple Leafs",
+      "franchise": "NYR",
+      "franchiseName": "New York Rangers",
+      "series": "3–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "New York Rangers"
+      ],
+      "runnerAliases": [
+        "Toronto Maple Leafs",
+        "Toronto Hockey Club",
+        "Toronto St. Patricks"
+      ]
+    },
+    {
+      "year": 1934,
+      "status": "awarded",
+      "winner": "Chicago Black Hawks",
+      "runnerUp": "Detroit Red Wings",
+      "franchise": "CHI",
+      "franchiseName": "Chicago Blackhawks",
+      "series": "3–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Chicago Blackhawks",
+        "Chicago Black Hawks"
+      ],
+      "runnerAliases": [
+        "Detroit Red Wings"
+      ]
+    },
+    {
+      "year": 1935,
+      "status": "awarded",
+      "winner": "Montreal Maroons",
+      "runnerUp": "Toronto Maple Leafs",
+      "franchise": "MM",
+      "franchiseName": "Montreal Maroons",
+      "series": "3–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Montreal Maroons"
+      ],
+      "runnerAliases": [
+        "Toronto Maple Leafs",
+        "Toronto Hockey Club",
+        "Toronto St. Patricks"
+      ]
+    },
+    {
+      "year": 1936,
+      "status": "awarded",
+      "winner": "Detroit Red Wings",
+      "runnerUp": "Toronto Maple Leafs",
+      "franchise": "DET",
+      "franchiseName": "Detroit Red Wings",
+      "series": "3–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Detroit Red Wings"
+      ],
+      "runnerAliases": [
+        "Toronto Maple Leafs",
+        "Toronto Hockey Club",
+        "Toronto St. Patricks"
+      ]
+    },
+    {
+      "year": 1937,
+      "status": "awarded",
+      "winner": "Detroit Red Wings",
+      "runnerUp": "New York Rangers",
+      "franchise": "DET",
+      "franchiseName": "Detroit Red Wings",
+      "series": "3–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Detroit Red Wings"
+      ],
+      "runnerAliases": [
+        "New York Rangers"
+      ]
+    },
+    {
+      "year": 1938,
+      "status": "awarded",
+      "winner": "Chicago Black Hawks",
+      "runnerUp": "Toronto Maple Leafs",
+      "franchise": "CHI",
+      "franchiseName": "Chicago Blackhawks",
+      "series": "3–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Chicago Blackhawks",
+        "Chicago Black Hawks"
+      ],
+      "runnerAliases": [
+        "Toronto Maple Leafs",
+        "Toronto Hockey Club",
+        "Toronto St. Patricks"
+      ]
+    },
+    {
+      "year": 1939,
+      "status": "awarded",
+      "winner": "Boston Bruins",
+      "runnerUp": "Toronto Maple Leafs",
+      "franchise": "BOS",
+      "franchiseName": "Boston Bruins",
+      "series": "4–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Boston Bruins"
+      ],
+      "runnerAliases": [
+        "Toronto Maple Leafs",
+        "Toronto Hockey Club",
+        "Toronto St. Patricks"
+      ]
+    },
+    {
+      "year": 1940,
+      "status": "awarded",
+      "winner": "New York Rangers",
+      "runnerUp": "Toronto Maple Leafs",
+      "franchise": "NYR",
+      "franchiseName": "New York Rangers",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "New York Rangers"
+      ],
+      "runnerAliases": [
+        "Toronto Maple Leafs",
+        "Toronto Hockey Club",
+        "Toronto St. Patricks"
+      ]
+    },
+    {
+      "year": 1941,
+      "status": "awarded",
+      "winner": "Boston Bruins",
+      "runnerUp": "Detroit Red Wings",
+      "franchise": "BOS",
+      "franchiseName": "Boston Bruins",
+      "series": "4–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Boston Bruins"
+      ],
+      "runnerAliases": [
+        "Detroit Red Wings"
+      ]
+    },
+    {
+      "year": 1942,
+      "status": "awarded",
+      "winner": "Toronto Maple Leafs",
+      "runnerUp": "Detroit Red Wings",
+      "franchise": "TOR",
+      "franchiseName": "Toronto Maple Leafs",
+      "series": "4–3",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Toronto Maple Leafs",
+        "Toronto Hockey Club",
+        "Toronto St. Patricks"
+      ],
+      "runnerAliases": [
+        "Detroit Red Wings"
+      ]
+    },
+    {
+      "year": 1943,
+      "status": "awarded",
+      "winner": "Detroit Red Wings",
+      "runnerUp": "Boston Bruins",
+      "franchise": "DET",
+      "franchiseName": "Detroit Red Wings",
+      "series": "4–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Detroit Red Wings"
+      ],
+      "runnerAliases": [
+        "Boston Bruins"
+      ]
+    },
+    {
+      "year": 1944,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "Chicago Black Hawks",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "4–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "Chicago Blackhawks",
+        "Chicago Black Hawks"
+      ]
+    },
+    {
+      "year": 1945,
+      "status": "awarded",
+      "winner": "Toronto Maple Leafs",
+      "runnerUp": "Detroit Red Wings",
+      "franchise": "TOR",
+      "franchiseName": "Toronto Maple Leafs",
+      "series": "4–3",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Toronto Maple Leafs",
+        "Toronto Hockey Club",
+        "Toronto St. Patricks"
+      ],
+      "runnerAliases": [
+        "Detroit Red Wings"
+      ]
+    },
+    {
+      "year": 1946,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "Boston Bruins",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "4–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "Boston Bruins"
+      ]
+    },
+    {
+      "year": 1947,
+      "status": "awarded",
+      "winner": "Toronto Maple Leafs",
+      "runnerUp": "Montreal Canadiens",
+      "franchise": "TOR",
+      "franchiseName": "Toronto Maple Leafs",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Toronto Maple Leafs",
+        "Toronto Hockey Club",
+        "Toronto St. Patricks"
+      ],
+      "runnerAliases": [
+        "Montreal Canadiens"
+      ]
+    },
+    {
+      "year": 1948,
+      "status": "awarded",
+      "winner": "Toronto Maple Leafs",
+      "runnerUp": "Detroit Red Wings",
+      "franchise": "TOR",
+      "franchiseName": "Toronto Maple Leafs",
+      "series": "4–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Toronto Maple Leafs",
+        "Toronto Hockey Club",
+        "Toronto St. Patricks"
+      ],
+      "runnerAliases": [
+        "Detroit Red Wings"
+      ]
+    },
+    {
+      "year": 1949,
+      "status": "awarded",
+      "winner": "Toronto Maple Leafs",
+      "runnerUp": "Detroit Red Wings",
+      "franchise": "TOR",
+      "franchiseName": "Toronto Maple Leafs",
+      "series": "4–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Toronto Maple Leafs",
+        "Toronto Hockey Club",
+        "Toronto St. Patricks"
+      ],
+      "runnerAliases": [
+        "Detroit Red Wings"
+      ]
+    },
+    {
+      "year": 1950,
+      "status": "awarded",
+      "winner": "Detroit Red Wings",
+      "runnerUp": "New York Rangers",
+      "franchise": "DET",
+      "franchiseName": "Detroit Red Wings",
+      "series": "4–3",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Detroit Red Wings"
+      ],
+      "runnerAliases": [
+        "New York Rangers"
+      ]
+    },
+    {
+      "year": 1951,
+      "status": "awarded",
+      "winner": "Toronto Maple Leafs",
+      "runnerUp": "Montreal Canadiens",
+      "franchise": "TOR",
+      "franchiseName": "Toronto Maple Leafs",
+      "series": "4–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Toronto Maple Leafs",
+        "Toronto Hockey Club",
+        "Toronto St. Patricks"
+      ],
+      "runnerAliases": [
+        "Montreal Canadiens"
+      ]
+    },
+    {
+      "year": 1952,
+      "status": "awarded",
+      "winner": "Detroit Red Wings",
+      "runnerUp": "Montreal Canadiens",
+      "franchise": "DET",
+      "franchiseName": "Detroit Red Wings",
+      "series": "4–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Detroit Red Wings"
+      ],
+      "runnerAliases": [
+        "Montreal Canadiens"
+      ]
+    },
+    {
+      "year": 1953,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "Boston Bruins",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "4–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "Boston Bruins"
+      ]
+    },
+    {
+      "year": 1954,
+      "status": "awarded",
+      "winner": "Detroit Red Wings",
+      "runnerUp": "Montreal Canadiens",
+      "franchise": "DET",
+      "franchiseName": "Detroit Red Wings",
+      "series": "4–3",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Detroit Red Wings"
+      ],
+      "runnerAliases": [
+        "Montreal Canadiens"
+      ]
+    },
+    {
+      "year": 1955,
+      "status": "awarded",
+      "winner": "Detroit Red Wings",
+      "runnerUp": "Montreal Canadiens",
+      "franchise": "DET",
+      "franchiseName": "Detroit Red Wings",
+      "series": "4–3",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Detroit Red Wings"
+      ],
+      "runnerAliases": [
+        "Montreal Canadiens"
+      ]
+    },
+    {
+      "year": 1956,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "Detroit Red Wings",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "4–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "Detroit Red Wings"
+      ]
+    },
+    {
+      "year": 1957,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "Boston Bruins",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "4–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "Boston Bruins"
+      ]
+    },
+    {
+      "year": 1958,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "Boston Bruins",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "Boston Bruins"
+      ]
+    },
+    {
+      "year": 1959,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "Toronto Maple Leafs",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "4–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "Toronto Maple Leafs",
+        "Toronto Hockey Club",
+        "Toronto St. Patricks"
+      ]
+    },
+    {
+      "year": 1960,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "Toronto Maple Leafs",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "4–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "Toronto Maple Leafs",
+        "Toronto Hockey Club",
+        "Toronto St. Patricks"
+      ]
+    },
+    {
+      "year": 1961,
+      "status": "awarded",
+      "winner": "Chicago Black Hawks",
+      "runnerUp": "Detroit Red Wings",
+      "franchise": "CHI",
+      "franchiseName": "Chicago Blackhawks",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Chicago Blackhawks",
+        "Chicago Black Hawks"
+      ],
+      "runnerAliases": [
+        "Detroit Red Wings"
+      ]
+    },
+    {
+      "year": 1962,
+      "status": "awarded",
+      "winner": "Toronto Maple Leafs",
+      "runnerUp": "Chicago Black Hawks",
+      "franchise": "TOR",
+      "franchiseName": "Toronto Maple Leafs",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Toronto Maple Leafs",
+        "Toronto Hockey Club",
+        "Toronto St. Patricks"
+      ],
+      "runnerAliases": [
+        "Chicago Blackhawks",
+        "Chicago Black Hawks"
+      ]
+    },
+    {
+      "year": 1963,
+      "status": "awarded",
+      "winner": "Toronto Maple Leafs",
+      "runnerUp": "Detroit Red Wings",
+      "franchise": "TOR",
+      "franchiseName": "Toronto Maple Leafs",
+      "series": "4–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Toronto Maple Leafs",
+        "Toronto Hockey Club",
+        "Toronto St. Patricks"
+      ],
+      "runnerAliases": [
+        "Detroit Red Wings"
+      ]
+    },
+    {
+      "year": 1964,
+      "status": "awarded",
+      "winner": "Toronto Maple Leafs",
+      "runnerUp": "Detroit Red Wings",
+      "franchise": "TOR",
+      "franchiseName": "Toronto Maple Leafs",
+      "series": "4–3",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Toronto Maple Leafs",
+        "Toronto Hockey Club",
+        "Toronto St. Patricks"
+      ],
+      "runnerAliases": [
+        "Detroit Red Wings"
+      ]
+    },
+    {
+      "year": 1965,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "Chicago Black Hawks",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "4–3",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "Chicago Blackhawks",
+        "Chicago Black Hawks"
+      ]
+    },
+    {
+      "year": 1966,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "Detroit Red Wings",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "Detroit Red Wings"
+      ]
+    },
+    {
+      "year": 1967,
+      "status": "awarded",
+      "winner": "Toronto Maple Leafs",
+      "runnerUp": "Montreal Canadiens",
+      "franchise": "TOR",
+      "franchiseName": "Toronto Maple Leafs",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Toronto Maple Leafs",
+        "Toronto Hockey Club",
+        "Toronto St. Patricks"
+      ],
+      "runnerAliases": [
+        "Montreal Canadiens"
+      ]
+    },
+    {
+      "year": 1968,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "St. Louis Blues",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "4–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "St. Louis Blues"
+      ]
+    },
+    {
+      "year": 1969,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "St. Louis Blues",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "4–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "St. Louis Blues"
+      ]
+    },
+    {
+      "year": 1970,
+      "status": "awarded",
+      "winner": "Boston Bruins",
+      "runnerUp": "St. Louis Blues",
+      "franchise": "BOS",
+      "franchiseName": "Boston Bruins",
+      "series": "4–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Boston Bruins"
+      ],
+      "runnerAliases": [
+        "St. Louis Blues"
+      ]
+    },
+    {
+      "year": 1971,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "Chicago Black Hawks",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "4–3",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "Chicago Blackhawks",
+        "Chicago Black Hawks"
+      ]
+    },
+    {
+      "year": 1972,
+      "status": "awarded",
+      "winner": "Boston Bruins",
+      "runnerUp": "New York Rangers",
+      "franchise": "BOS",
+      "franchiseName": "Boston Bruins",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Boston Bruins"
+      ],
+      "runnerAliases": [
+        "New York Rangers"
+      ]
+    },
+    {
+      "year": 1973,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "Chicago Black Hawks",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "Chicago Blackhawks",
+        "Chicago Black Hawks"
+      ]
+    },
+    {
+      "year": 1974,
+      "status": "awarded",
+      "winner": "Philadelphia Flyers",
+      "runnerUp": "Boston Bruins",
+      "franchise": "PHI",
+      "franchiseName": "Philadelphia Flyers",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Philadelphia Flyers"
+      ],
+      "runnerAliases": [
+        "Boston Bruins"
+      ]
+    },
+    {
+      "year": 1975,
+      "status": "awarded",
+      "winner": "Philadelphia Flyers",
+      "runnerUp": "Buffalo Sabres",
+      "franchise": "PHI",
+      "franchiseName": "Philadelphia Flyers",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Philadelphia Flyers"
+      ],
+      "runnerAliases": [
+        "Buffalo Sabres"
+      ]
+    },
+    {
+      "year": 1976,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "Philadelphia Flyers",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "4–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "Philadelphia Flyers"
+      ]
+    },
+    {
+      "year": 1977,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "Boston Bruins",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "4–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "Boston Bruins"
+      ]
+    },
+    {
+      "year": 1978,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "Boston Bruins",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "Boston Bruins"
+      ]
+    },
+    {
+      "year": 1979,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "New York Rangers",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "4–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "New York Rangers"
+      ]
+    },
+    {
+      "year": 1980,
+      "status": "awarded",
+      "winner": "New York Islanders",
+      "runnerUp": "Philadelphia Flyers",
+      "franchise": "NYI",
+      "franchiseName": "New York Islanders",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "New York Islanders"
+      ],
+      "runnerAliases": [
+        "Philadelphia Flyers"
+      ]
+    },
+    {
+      "year": 1981,
+      "status": "awarded",
+      "winner": "New York Islanders",
+      "runnerUp": "Minnesota North Stars",
+      "franchise": "NYI",
+      "franchiseName": "New York Islanders",
+      "series": "4–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "New York Islanders"
+      ],
+      "runnerAliases": [
+        "Dallas Stars",
+        "Minnesota North Stars"
+      ]
+    },
+    {
+      "year": 1982,
+      "status": "awarded",
+      "winner": "New York Islanders",
+      "runnerUp": "Vancouver Canucks",
+      "franchise": "NYI",
+      "franchiseName": "New York Islanders",
+      "series": "4–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "New York Islanders"
+      ],
+      "runnerAliases": [
+        "Vancouver Canucks"
+      ]
+    },
+    {
+      "year": 1983,
+      "status": "awarded",
+      "winner": "New York Islanders",
+      "runnerUp": "Edmonton Oilers",
+      "franchise": "NYI",
+      "franchiseName": "New York Islanders",
+      "series": "4–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "New York Islanders"
+      ],
+      "runnerAliases": [
+        "Edmonton Oilers"
+      ]
+    },
+    {
+      "year": 1984,
+      "status": "awarded",
+      "winner": "Edmonton Oilers",
+      "runnerUp": "New York Islanders",
+      "franchise": "EDM",
+      "franchiseName": "Edmonton Oilers",
+      "series": "4–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Edmonton Oilers"
+      ],
+      "runnerAliases": [
+        "New York Islanders"
+      ]
+    },
+    {
+      "year": 1985,
+      "status": "awarded",
+      "winner": "Edmonton Oilers",
+      "runnerUp": "Philadelphia Flyers",
+      "franchise": "EDM",
+      "franchiseName": "Edmonton Oilers",
+      "series": "4–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Edmonton Oilers"
+      ],
+      "runnerAliases": [
+        "Philadelphia Flyers"
+      ]
+    },
+    {
+      "year": 1986,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "Calgary Flames",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "4–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "Calgary Flames"
+      ]
+    },
+    {
+      "year": 1987,
+      "status": "awarded",
+      "winner": "Edmonton Oilers",
+      "runnerUp": "Philadelphia Flyers",
+      "franchise": "EDM",
+      "franchiseName": "Edmonton Oilers",
+      "series": "4–3",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Edmonton Oilers"
+      ],
+      "runnerAliases": [
+        "Philadelphia Flyers"
+      ]
+    },
+    {
+      "year": 1988,
+      "status": "awarded",
+      "winner": "Edmonton Oilers",
+      "runnerUp": "Boston Bruins",
+      "franchise": "EDM",
+      "franchiseName": "Edmonton Oilers",
+      "series": "4–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Edmonton Oilers"
+      ],
+      "runnerAliases": [
+        "Boston Bruins"
+      ]
+    },
+    {
+      "year": 1989,
+      "status": "awarded",
+      "winner": "Calgary Flames",
+      "runnerUp": "Montreal Canadiens",
+      "franchise": "CGY",
+      "franchiseName": "Calgary Flames",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Calgary Flames"
+      ],
+      "runnerAliases": [
+        "Montreal Canadiens"
+      ]
+    },
+    {
+      "year": 1990,
+      "status": "awarded",
+      "winner": "Edmonton Oilers",
+      "runnerUp": "Boston Bruins",
+      "franchise": "EDM",
+      "franchiseName": "Edmonton Oilers",
+      "series": "4–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Edmonton Oilers"
+      ],
+      "runnerAliases": [
+        "Boston Bruins"
+      ]
+    },
+    {
+      "year": 1991,
+      "status": "awarded",
+      "winner": "Pittsburgh Penguins",
+      "runnerUp": "Minnesota North Stars",
+      "franchise": "PIT",
+      "franchiseName": "Pittsburgh Penguins",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Pittsburgh Penguins"
+      ],
+      "runnerAliases": [
+        "Dallas Stars",
+        "Minnesota North Stars"
+      ]
+    },
+    {
+      "year": 1992,
+      "status": "awarded",
+      "winner": "Pittsburgh Penguins",
+      "runnerUp": "Chicago Blackhawks",
+      "franchise": "PIT",
+      "franchiseName": "Pittsburgh Penguins",
+      "series": "4–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Pittsburgh Penguins"
+      ],
+      "runnerAliases": [
+        "Chicago Blackhawks",
+        "Chicago Black Hawks"
+      ]
+    },
+    {
+      "year": 1993,
+      "status": "awarded",
+      "winner": "Montreal Canadiens",
+      "runnerUp": "Los Angeles Kings",
+      "franchise": "MTL",
+      "franchiseName": "Montreal Canadiens",
+      "series": "4–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Montreal Canadiens"
+      ],
+      "runnerAliases": [
+        "Los Angeles Kings"
+      ]
+    },
+    {
+      "year": 1994,
+      "status": "awarded",
+      "winner": "New York Rangers",
+      "runnerUp": "Vancouver Canucks",
+      "franchise": "NYR",
+      "franchiseName": "New York Rangers",
+      "series": "4–3",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "New York Rangers"
+      ],
+      "runnerAliases": [
+        "Vancouver Canucks"
+      ]
+    },
+    {
+      "year": 1995,
+      "status": "awarded",
+      "winner": "New Jersey Devils",
+      "runnerUp": "Detroit Red Wings",
+      "franchise": "NJD",
+      "franchiseName": "New Jersey Devils",
+      "series": "4–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "New Jersey Devils"
+      ],
+      "runnerAliases": [
+        "Detroit Red Wings"
+      ]
+    },
+    {
+      "year": 1996,
+      "status": "awarded",
+      "winner": "Colorado Avalanche",
+      "runnerUp": "Florida Panthers",
+      "franchise": "COL",
+      "franchiseName": "Colorado Avalanche",
+      "series": "4–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Colorado Avalanche"
+      ],
+      "runnerAliases": [
+        "Florida Panthers"
+      ]
+    },
+    {
+      "year": 1997,
+      "status": "awarded",
+      "winner": "Detroit Red Wings",
+      "runnerUp": "Philadelphia Flyers",
+      "franchise": "DET",
+      "franchiseName": "Detroit Red Wings",
+      "series": "4–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Detroit Red Wings"
+      ],
+      "runnerAliases": [
+        "Philadelphia Flyers"
+      ]
+    },
+    {
+      "year": 1998,
+      "status": "awarded",
+      "winner": "Detroit Red Wings",
+      "runnerUp": "Washington Capitals",
+      "franchise": "DET",
+      "franchiseName": "Detroit Red Wings",
+      "series": "4–0",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Detroit Red Wings"
+      ],
+      "runnerAliases": [
+        "Washington Capitals"
+      ]
+    },
+    {
+      "year": 1999,
+      "status": "awarded",
+      "winner": "Dallas Stars",
+      "runnerUp": "Buffalo Sabres",
+      "franchise": "DAL",
+      "franchiseName": "Dallas Stars",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Dallas Stars",
+        "Minnesota North Stars"
+      ],
+      "runnerAliases": [
+        "Buffalo Sabres"
+      ]
+    },
+    {
+      "year": 2000,
+      "status": "awarded",
+      "winner": "New Jersey Devils",
+      "runnerUp": "Dallas Stars",
+      "franchise": "NJD",
+      "franchiseName": "New Jersey Devils",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "New Jersey Devils"
+      ],
+      "runnerAliases": [
+        "Dallas Stars",
+        "Minnesota North Stars"
+      ]
+    },
+    {
+      "year": 2001,
+      "status": "awarded",
+      "winner": "Colorado Avalanche",
+      "runnerUp": "New Jersey Devils",
+      "franchise": "COL",
+      "franchiseName": "Colorado Avalanche",
+      "series": "4–3",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Colorado Avalanche"
+      ],
+      "runnerAliases": [
+        "New Jersey Devils"
+      ]
+    },
+    {
+      "year": 2002,
+      "status": "awarded",
+      "winner": "Detroit Red Wings",
+      "runnerUp": "Carolina Hurricanes",
+      "franchise": "DET",
+      "franchiseName": "Detroit Red Wings",
+      "series": "4–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Detroit Red Wings"
+      ],
+      "runnerAliases": [
+        "Carolina Hurricanes"
+      ]
+    },
+    {
+      "year": 2003,
+      "status": "awarded",
+      "winner": "New Jersey Devils",
+      "runnerUp": "Mighty Ducks of Anaheim",
+      "franchise": "NJD",
+      "franchiseName": "New Jersey Devils",
+      "series": "4–3",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "New Jersey Devils"
+      ],
+      "runnerAliases": [
+        "Anaheim Ducks",
+        "Mighty Ducks of Anaheim"
+      ]
+    },
+    {
+      "year": 2004,
+      "status": "awarded",
+      "winner": "Tampa Bay Lightning",
+      "runnerUp": "Calgary Flames",
+      "franchise": "TBL",
+      "franchiseName": "Tampa Bay Lightning",
+      "series": "4–3",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Tampa Bay Lightning"
+      ],
+      "runnerAliases": [
+        "Calgary Flames"
+      ]
+    },
+    {
+      "year": 2005,
+      "status": "not-awarded",
+      "reason": "Season canceled by lockout"
+    },
+    {
+      "year": 2006,
+      "status": "awarded",
+      "winner": "Carolina Hurricanes",
+      "runnerUp": "Edmonton Oilers",
+      "franchise": "CAR",
+      "franchiseName": "Carolina Hurricanes",
+      "series": "4–3",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Carolina Hurricanes"
+      ],
+      "runnerAliases": [
+        "Edmonton Oilers"
+      ]
+    },
+    {
+      "year": 2007,
+      "status": "awarded",
+      "winner": "Anaheim Ducks",
+      "runnerUp": "Ottawa Senators",
+      "franchise": "ANA",
+      "franchiseName": "Anaheim Ducks",
+      "series": "4–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Anaheim Ducks",
+        "Mighty Ducks of Anaheim"
+      ],
+      "runnerAliases": [
+        "Ottawa Senators"
+      ]
+    },
+    {
+      "year": 2008,
+      "status": "awarded",
+      "winner": "Detroit Red Wings",
+      "runnerUp": "Pittsburgh Penguins",
+      "franchise": "DET",
+      "franchiseName": "Detroit Red Wings",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Detroit Red Wings"
+      ],
+      "runnerAliases": [
+        "Pittsburgh Penguins"
+      ]
+    },
+    {
+      "year": 2009,
+      "status": "awarded",
+      "winner": "Pittsburgh Penguins",
+      "runnerUp": "Detroit Red Wings",
+      "franchise": "PIT",
+      "franchiseName": "Pittsburgh Penguins",
+      "series": "4–3",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Pittsburgh Penguins"
+      ],
+      "runnerAliases": [
+        "Detroit Red Wings"
+      ]
+    },
+    {
+      "year": 2010,
+      "status": "awarded",
+      "winner": "Chicago Blackhawks",
+      "runnerUp": "Philadelphia Flyers",
+      "franchise": "CHI",
+      "franchiseName": "Chicago Blackhawks",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Chicago Blackhawks",
+        "Chicago Black Hawks"
+      ],
+      "runnerAliases": [
+        "Philadelphia Flyers"
+      ]
+    },
+    {
+      "year": 2011,
+      "status": "awarded",
+      "winner": "Boston Bruins",
+      "runnerUp": "Vancouver Canucks",
+      "franchise": "BOS",
+      "franchiseName": "Boston Bruins",
+      "series": "4–3",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Boston Bruins"
+      ],
+      "runnerAliases": [
+        "Vancouver Canucks"
+      ]
+    },
+    {
+      "year": 2012,
+      "status": "awarded",
+      "winner": "Los Angeles Kings",
+      "runnerUp": "New Jersey Devils",
+      "franchise": "LAK",
+      "franchiseName": "Los Angeles Kings",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Los Angeles Kings"
+      ],
+      "runnerAliases": [
+        "New Jersey Devils"
+      ]
+    },
+    {
+      "year": 2013,
+      "status": "awarded",
+      "winner": "Chicago Blackhawks",
+      "runnerUp": "Boston Bruins",
+      "franchise": "CHI",
+      "franchiseName": "Chicago Blackhawks",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Chicago Blackhawks",
+        "Chicago Black Hawks"
+      ],
+      "runnerAliases": [
+        "Boston Bruins"
+      ]
+    },
+    {
+      "year": 2014,
+      "status": "awarded",
+      "winner": "Los Angeles Kings",
+      "runnerUp": "New York Rangers",
+      "franchise": "LAK",
+      "franchiseName": "Los Angeles Kings",
+      "series": "4–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Los Angeles Kings"
+      ],
+      "runnerAliases": [
+        "New York Rangers"
+      ]
+    },
+    {
+      "year": 2015,
+      "status": "awarded",
+      "winner": "Chicago Blackhawks",
+      "runnerUp": "Tampa Bay Lightning",
+      "franchise": "CHI",
+      "franchiseName": "Chicago Blackhawks",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Chicago Blackhawks",
+        "Chicago Black Hawks"
+      ],
+      "runnerAliases": [
+        "Tampa Bay Lightning"
+      ]
+    },
+    {
+      "year": 2016,
+      "status": "awarded",
+      "winner": "Pittsburgh Penguins",
+      "runnerUp": "San Jose Sharks",
+      "franchise": "PIT",
+      "franchiseName": "Pittsburgh Penguins",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Pittsburgh Penguins"
+      ],
+      "runnerAliases": [
+        "San Jose Sharks"
+      ]
+    },
+    {
+      "year": 2017,
+      "status": "awarded",
+      "winner": "Pittsburgh Penguins",
+      "runnerUp": "Nashville Predators",
+      "franchise": "PIT",
+      "franchiseName": "Pittsburgh Penguins",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Pittsburgh Penguins"
+      ],
+      "runnerAliases": [
+        "Nashville Predators"
+      ]
+    },
+    {
+      "year": 2018,
+      "status": "awarded",
+      "winner": "Washington Capitals",
+      "runnerUp": "Vegas Golden Knights",
+      "franchise": "WSH",
+      "franchiseName": "Washington Capitals",
+      "series": "4–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Washington Capitals"
+      ],
+      "runnerAliases": [
+        "Vegas Golden Knights"
+      ]
+    },
+    {
+      "year": 2019,
+      "status": "awarded",
+      "winner": "St. Louis Blues",
+      "runnerUp": "Boston Bruins",
+      "franchise": "STL",
+      "franchiseName": "St. Louis Blues",
+      "series": "4–3",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "St. Louis Blues"
+      ],
+      "runnerAliases": [
+        "Boston Bruins"
+      ]
+    },
+    {
+      "year": 2020,
+      "status": "awarded",
+      "winner": "Tampa Bay Lightning",
+      "runnerUp": "Dallas Stars",
+      "franchise": "TBL",
+      "franchiseName": "Tampa Bay Lightning",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Tampa Bay Lightning"
+      ],
+      "runnerAliases": [
+        "Dallas Stars",
+        "Minnesota North Stars"
+      ]
+    },
+    {
+      "year": 2021,
+      "status": "awarded",
+      "winner": "Tampa Bay Lightning",
+      "runnerUp": "Montreal Canadiens",
+      "franchise": "TBL",
+      "franchiseName": "Tampa Bay Lightning",
+      "series": "4–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Tampa Bay Lightning"
+      ],
+      "runnerAliases": [
+        "Montreal Canadiens"
+      ]
+    },
+    {
+      "year": 2022,
+      "status": "awarded",
+      "winner": "Colorado Avalanche",
+      "runnerUp": "Tampa Bay Lightning",
+      "franchise": "COL",
+      "franchiseName": "Colorado Avalanche",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Colorado Avalanche"
+      ],
+      "runnerAliases": [
+        "Tampa Bay Lightning"
+      ]
+    },
+    {
+      "year": 2023,
+      "status": "awarded",
+      "winner": "Vegas Golden Knights",
+      "runnerUp": "Florida Panthers",
+      "franchise": "VGK",
+      "franchiseName": "Vegas Golden Knights",
+      "series": "4–1",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Vegas Golden Knights"
+      ],
+      "runnerAliases": [
+        "Florida Panthers"
+      ]
+    },
+    {
+      "year": 2024,
+      "status": "awarded",
+      "winner": "Florida Panthers",
+      "runnerUp": "Edmonton Oilers",
+      "franchise": "FLA",
+      "franchiseName": "Florida Panthers",
+      "series": "4–3",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Florida Panthers"
+      ],
+      "runnerAliases": [
+        "Edmonton Oilers"
+      ]
+    },
+    {
+      "year": 2025,
+      "status": "awarded",
+      "winner": "Florida Panthers",
+      "runnerUp": "Edmonton Oilers",
+      "franchise": "FLA",
+      "franchiseName": "Florida Panthers",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Florida Panthers"
+      ],
+      "runnerAliases": [
+        "Edmonton Oilers"
+      ]
+    },
+    {
+      "year": 2026,
+      "status": "awarded",
+      "winner": "Carolina Hurricanes",
+      "runnerUp": "Vegas Golden Knights",
+      "franchise": "CAR",
+      "franchiseName": "Carolina Hurricanes",
+      "series": "4–2",
+      "competition": "Stanley Cup Final",
+      "aliases": [
+        "Carolina Hurricanes"
+      ],
+      "runnerAliases": [
+        "Vegas Golden Knights"
+      ]
+    }
+  ]
+}
