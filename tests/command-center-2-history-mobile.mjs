@@ -34,7 +34,17 @@ for (const [name, engine] of [['Chromium',chromium],['WebKit',webkit]]) test(nam
     if(fs.existsSync('historical-data/honors/expanded-halls.json'))await open('[data-expanded-hall-open]','Expanded Hall of Fame','matching induction records');
     if(fs.existsSync('historical-data/honors/retired-numbers.json'))await open('[data-retired-numbers-open]','Retired jersey numbers','164 matching honors');
     if(fs.existsSync('historical-data/coaches/mlb-managers.json'))await open('[data-manager-history-open]','Baseball managerial careers','931 matching managers');
-    if(fs.existsSync('historical-data/coaches/selected-coaches.json'))await open('[data-selected-coach-open]','Historical coaching careers','matching profiles');
+    if(fs.existsSync('historical-data/coaches/selected-coaches.json'))await open('[data-selected-coach-open]','Historical coaching careers','127 of 134 source articles imported');
+    if(fs.existsSync('historical-data/coaches/selected-coaches.json')){
+      await page.locator('[data-selected-coach-open]').first().click();
+      await modal.getByText('127 of 134 source articles imported',{exact:false}).waitFor();
+      await modal.locator('#selectedCoachQuery').fill('Mike Shanahan');
+      await modal.locator('#selectedCoachForm button[type=submit]').click();
+      await modal.locator('[data-selected-coach="Mike_Shanahan"]').click();
+      await modal.getByRole('heading',{name:'Mike Shanahan',exact:true}).waitFor();
+      assert.ok(await modal.locator('table').count()>0);
+      await modal.locator('[data-close]').click();
+    }
     assert.deepEqual(errors,[],'unexpected uncaught browser errors');
   }finally{await browser.close()}
 });
