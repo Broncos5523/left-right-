@@ -1,0 +1,60 @@
+name: Build historical football annual leaders
+on:
+  push:
+    paths:
+      - scripts/build-historical-football-leaders.py
+      - command-center-2-annual-leaders-review.js
+      - .github/workflows/build-historical-football-leaders.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: historical-football-leaders
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python -m pip install beautifulsoup4==4.13.4
+      - run: python scripts/build-historical-football-leaders.py
+      - name: Verify archive and UI
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          import assert from 'node:assert/strict';
+          const d=JSON.parse(fs.readFileSync('historical-data/annual-leaders/football.json','utf8'));
+          let html='',tables=[];const events={};
+          const sandbox={window:{},home:()=>'<main>Original home</main>',view:'other',E:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),modal:s=>{html=s},ccDataTable:(h,r)=>{tables.push(r);return '<table></table>'},fetch:async()=>({ok:true,json:async()=>d}),document:{addEventListener:(k,f)=>events[k]=f,getElementById:()=>({value:'Manning 2013'})}};
+          vm.runInNewContext(fs.readFileSync('command-center-2-annual-leaders-review.js','utf8'),sandbox);
+          const api=sandbox.window.MCSBAnnualLeaders;
+          assert.equal(api.matching(d.series['NFL|passing_yards'].rows,'Manning 2013')[0].value,'5477');
+          await api.open();assert.ok(html.includes('Historical football league leaders'));
+          events.submit({target:{id:'annualLeaderForm'},preventDefault(){}});
+          assert.equal(tables.at(-1)[0][2],'5477');
+          events.change({target:{id:'annualLeaderLeague',value:'AFL'}});
+          assert.ok(tables.at(-1).some(r=>r[0]===1960&&r[2]==='3038'));
+          events.change({target:{id:'annualLeaderLeague',value:'AAFC'}});
+          assert.ok(tables.at(-1).some(r=>r[0]===1947&&r[2]==='2753'));
+          assert.ok(sandbox.home().includes('Browse football record book'));
+          assert.ok(fs.readFileSync('command-center-2-review.html','utf8').includes('command-center-2-annual-leaders-review.js?v=1'));
+          assert.ok(!fs.readFileSync('command-center-2-preview.html','utf8').includes('command-center-2-annual-leaders-review.js'));
+          console.log('PASS',Object.keys(d.series).length,'league/category series');
+          JS
+      - name: Publish verified archive
+        run: |
+          git config user.name "MCSB Historical Data"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add historical-data/annual-leaders/football.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish validated NFL AFL AAFC annual leader archive"
+          git pull --rebase origin main
+          git push origin HEAD:main
