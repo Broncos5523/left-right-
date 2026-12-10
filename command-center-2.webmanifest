@@ -1,0 +1,18 @@
+{
+  "id": "./command-center-2-preview.html",
+  "name": "Man Cave Sports Book — Command Center 2.0",
+  "short_name": "Man Cave",
+  "start_url": "./command-center-2-preview.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090b0e",
+  "theme_color": "#090b0e",
+  "icons": [
+    {
+      "src": "./command-center-2-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
