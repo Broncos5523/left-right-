@@ -1,0 +1,54 @@
+name: Build historical MLB managerial careers
+on:
+  push:
+    paths:
+      - scripts/build-historical-mlb-managers.py
+      - command-center-2-manager-history-review.js
+      - .github/workflows/build-mlb-manager-history.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python3 scripts/build-historical-mlb-managers.py
+      - name: Validate manager records and review explorer
+        run: |
+          node --check command-center-2-manager-history-review.js
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          const d=JSON.parse(fs.readFileSync('historical-data/coaches/mlb-managers.json','utf8'));
+          let html='',tables=[];const events={};
+          const sandbox={window:{},home:()=>'<main>Original home</main>',view:'other',E:s=>String(s),modal:s=>{html=s},ccDataTable:(h,r)=>{tables.push(r);return '<table></table>'},fetch:async()=>({ok:true,json:async()=>d}),document:{addEventListener:(k,f)=>events[k]=f,getElementById:()=>({value:'Connie Mack'})}};
+          vm.runInNewContext(fs.readFileSync('command-center-2-manager-history-review.js','utf8'),sandbox);
+          const api=sandbox.window.MCSBManagerHistory;
+          await api.open();assert.ok(html.includes('Baseball managerial careers'));
+          const m=d.managers.find(r=>r.id==='mackco01');
+          assert.equal(m.career.wins,3731);
+          assert.ok(api.match(d.managers,'Connie Mack').some(r=>r.id===m.id));
+          events.submit({target:{id:'managerHistoryForm'},preventDefault(){}});
+          events.click({target:{closest:s=>s==='[data-manager-id]'?{dataset:{managerId:m.id}}:null}});
+          assert.ok(html.includes(m.name));
+          assert.equal(tables.at(-3)[0][1],3731);
+          assert.equal(tables.at(-2).length,m.seasons.length);
+          assert.ok(fs.readFileSync('command-center-2-review.html','utf8').includes('command-center-2-manager-history-review.js?v=1'));
+          assert.ok(!fs.readFileSync('command-center-2-preview.html','utf8').includes('command-center-2-manager-history-review.js'));
+          console.log('PASS managerial totals, search and details');
+          JS
+      - name: Publish verified archive
+        run: |
+          git config user.name "MCSB Historical Data"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add historical-data/coaches/mlb-managers.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish verified MLB managerial careers"
+          git pull --rebase origin main
+          git push origin HEAD:main
