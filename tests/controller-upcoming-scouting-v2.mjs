@@ -93,6 +93,7 @@ test('actual published Arizona Kansas State summary renders meaningful pregame c
  assert.equal(r.status,200);
  const data=await r.json();
  const {api}=harness(data);
+ console.log('SCOUTING_FEED_SCHEMA',JSON.stringify({state:data.header?.competitions?.[0]?.status?.type?.state,teams:data.boxscore?.teams?.map(t=>({id:t.team?.id,stats:t.statistics?.map(s=>({name:s.name,label:s.label,displayValue:s.displayValue}))}))}));
  const rows=Array.from(api.helpers.pregameRows(data,game));
  assert.ok(rows.length>=6,'Expected at least six published season averages');
  const points=rows.find(x=>x.key==='totalpointspergame');
