@@ -96,7 +96,7 @@ async function tick(key){
    if(summary?.header?.id&&String(summary.header.id)!==selected.event)throw Error('Summary belongs to another game');
    if(shared)cursor=snap.seq;
    const scores=cancelCorrections(summary);
-   for(const event of detector.ingest(summary)){
+   for(const event of detector.ingest(summary,shared?snap.seq:Date.now())){
     const record={id:event.id,event,minimum:event.confirmedScore??scores.get(event.tid),at:shared?shared.localAt(snap.releaseAt):at,shared:!!shared,generation:key,timer:0};
     if(pending.has(record.id)||lastEvent===record.id)continue;
     pending.set(record.id,record);schedule(record);
