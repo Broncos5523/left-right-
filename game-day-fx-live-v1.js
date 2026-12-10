@@ -45,12 +45,13 @@ function show(record){
   if(!doc?.body||identify(doc.location.href)?.key!==game.key)return;
   if(stop)stop();
   const kind=location.pathname.endsWith('/analytics-tv.html')?'analytics':'wing';
-  const remove=renderer().mount(doc.body,kind,record.event,8000,{fixed:true});
+  const duration=game.league==='nhl'?(record.event.special==='hat'?10000:record.event.special==='pp'?5000:8000):8000;
+  const remove=renderer().mount(doc.body,kind,record.event,duration,{fixed:true});
   const overlay=doc.body.lastElementChild;
   if(overlay?.classList.contains(game.league==='nhl'?'nhlgfx':'tdfx'))overlay.style.position='fixed';
   showing=true;lastEvent=record.id;status='celebrating';
   let ended=false;
-  const timer=setTimeout(()=>{if(!ended){ended=true;remove();showing=false;status='watching'}},8000);
+  const timer=setTimeout(()=>{if(!ended){ended=true;remove();showing=false;status='watching'}},duration);
   stop=()=>{if(ended)return;ended=true;clearTimeout(timer);remove();showing=false};
  }catch(error){status='overlay-unavailable';console.debug('Game Day FX overlay',error)}
 }
