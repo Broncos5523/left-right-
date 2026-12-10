@@ -32,6 +32,9 @@ for (const [name, engine] of [['Chromium',chromium],['WebKit',webkit]]) test(nam
     await open('[data-mlb-awards-open]','MLB historical awards','212 matching award records');
     if(fs.existsSync('historical-data/awards/extended.json'))await open('[data-extended-awards-open]','Extended award history','matching awards');
     if(fs.existsSync('historical-data/honors/expanded-halls.json'))await open('[data-expanded-hall-open]','Expanded Hall of Fame','matching induction records');
+    if(fs.existsSync('historical-data/honors/retired-numbers.json'))await open('[data-retired-numbers-open]','Retired jersey numbers','164 matching honors');
+    if(fs.existsSync('historical-data/coaches/mlb-managers.json'))await open('[data-manager-history-open]','Baseball managerial careers','931 matching managers');
+    if(fs.existsSync('historical-data/coaches/selected-coaches.json'))await open('[data-selected-coach-open]','Historical coaching careers','matching profiles');
     assert.deepEqual(errors,[],'unexpected uncaught browser errors');
   }finally{await browser.close()}
 });
