@@ -20,6 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: python3 -m pip install --user beautifulsoup4==4.13.4
       - name: Import and validate licensed championship data
         run: python3 scripts/build-college-football-championships.py
       - name: Verify selector searches, title counts and isolated controller
