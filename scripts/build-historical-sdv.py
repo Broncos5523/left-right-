@@ -6,7 +6,7 @@ import csv, io, json, pathlib, urllib.request, urllib.error, collections, concur
 BASE="https://github.com/sportsdataverse/sportsdataverse-data/releases/download/"
 CONFIG={
  "nba":("nba_stats","hoopR-nba-stats-data",range(1997,2027),"NBA Stats"),
- "wnba":("wnba_stats","wehoop-wnba-stats-data",range(1997,2027),"WNBA Stats"),
+ "wnba":("espn_wnba","wehoop-wnba-data",range(1997,2027),"ESPN / wehoop"),
  "ncaab":("espn_mens_college_basketball","hoopR-mbb-data",range(2003,2027),"ESPN / hoopR"),
  "ncaaf":("espn_cfb","cfbfastR-cfb-data",range(2003,2026),"ESPN / cfbfastR")}
 FIELDS="gp min fgm fga fg3m fg3a ftm fta oreb dreb reb ast tov stl blk pf pts".split()
@@ -45,16 +45,16 @@ def main(l):
     def put_season(t,y,k,metrics):
         t["seasons"].setdefault((y,k),{}).update(metrics)
     def load_year(y):
-        if l in ("nba","wnba"):
+        if l=="nba":
             return y,list(rows(prefix+"_player_season_stats","player_season_stats",y)),list(rows(prefix+"_team_season_stats","team_season_stats",y))
-        if l=="ncaab":
+        if l in ("ncaab","wnba"):
             return y,list(rows(prefix+"_player_season_stats","player_season_stats",y)),list(rows(prefix+"_team_season_stats","team_season_stats",y))
         return y,list(rows(prefix+"_player_box","player_box",y)),list(rows(prefix+"_schedules","cfb_schedule",y))
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
       for y,ps,ts in pool.map(load_year,years):
         if not ps:continue
         count=0
-        if l in ("nba","wnba"):
+        if l=="nba":
             seen={};ambiguous=set()
             for r in ps:
                 if norm(r.get("measure_type"))!="base" or norm(r.get("per_mode"))!="totals":continue
@@ -87,7 +87,7 @@ def main(l):
                 name=txt(r.get("team_name"));t=team(tid,name)
                 metrics={f:n(r.get(f)) for f in ["gp","w","l","pts","reb","ast","fgm","fga","fg3m","fg3a","ftm","fta"]}
                 if metrics["gp"] is not None:put_season(t,y,k,metrics)
-        elif l=="ncaab":
+        elif l in ("ncaab","wnba"):
             grouped={}
             for r in ps:
                 pid=ident(r.get("athlete_id"));tid=ident(r.get("team_id"));name=txt(r.get("athlete_display_name"))
@@ -151,7 +151,7 @@ def main(l):
         p["seasons"].sort(key=lambda s:(s["year"],s["type"],s.get("teamId") or ""))
         ys=[s["year"] for s in p["seasons"]]
         p["totals"]={}
-        if l=="ncaab":
+        if l in ("ncaab","wnba"):
             allowed={"totalpoints","totalrebounds","totalassists","totalsteals","totalblocks","totalturnovers","gamesplayed"}
             groups=[]
             for rec in p["seasons"]:
@@ -193,7 +193,7 @@ def main(l):
         assert any("Arizona" in t["name"] for t in teams.values())
     if l=="ncaaf":
         assert any("Arizona" in t["name"] for t in teams.values())
-    save(root,pathlib.Path("manifest.json"),{"league":l.upper(),"players":len(index),"teams":len(ti),"playerSeasons":coverage,"teamSeasons":teamcoverage,"excludedConflictingPlayerSeasons":conflicts,"source":source,"sourceUrl":"https://github.com/sportsdataverse/"+repo,"license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","note":"Source records transformed to indexed JSON; totals only across imported seasons. Team participants are observed statistical players, not complete rosters. Combined traded-player seasons are excluded from professional basketball team leaders. NCAA basketball reported season values are not summed as career totals."})
+    save(root,pathlib.Path("manifest.json"),{"league":l.upper(),"players":len(index),"teams":len(ti),"playerSeasons":coverage,"teamSeasons":teamcoverage,"excludedConflictingPlayerSeasons":conflicts,"source":source,"sourceUrl":"https://github.com/sportsdataverse/"+repo,"license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","note":"Source records transformed to indexed JSON; totals only across imported seasons. Team participants are observed statistical players, not complete rosters. Combined traded-player seasons are excluded from professional basketball team leaders. ESPN reported season averages are never summed as career totals; explicitly identified counting totals only."})
     (root/"LICENSE.txt").write_text("SportsDataverse "+repo+" contributors, CC BY 4.0. Source: https://github.com/sportsdataverse/"+repo+"\nhttps://creativecommons.org/licenses/by/4.0/\nTransformed into searchable season, career and team indexes.\n",encoding="utf-8")
     print(l,"VALIDATED",len(index),len(ti),coverage,flush=True)
 if __name__=="__main__":main(sys.argv[1])
