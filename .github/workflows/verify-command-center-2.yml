@@ -1,0 +1,22 @@
+name: Verify Command Center 2.0 preview
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - command-center-2-preview.html
+      - command-center-2-controls.html
+      - tests/command-center-2-preview.mjs
+      - .github/workflows/verify-command-center-2.yml
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --no-package-lock playwright && npx playwright install chromium
+      - run: |
+          python3 -m http.server 8765 >/tmp/mcsb2-server.log 2>&1 &
+          sleep 1
+          node tests/command-center-2-preview.mjs
