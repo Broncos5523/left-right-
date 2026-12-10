@@ -1,41 +1,41 @@
 {
-  "generatedAt": "2026-12-10T09:06:37.936505+00:00",
-  "revision": "20585836e6f6c1f4706d1c2f2d0c718b5facbb4f baseline + review branch",
+  "generatedAt": "2026-12-10T13:09:00Z",
+  "revision": "Command Center 2 review: verified championship archive and first selected career import",
   "archives": [
     {
       "league": "MLB",
       "players": 24015,
-      "years": "1871\u20132025",
+      "years": "1871–2025",
       "status": "Published archive; field coverage varies"
     },
     {
       "league": "NFL",
       "players": 11368,
-      "years": "1999\u20132025",
+      "years": "1999–2025",
       "status": "Partial historical coverage"
     },
     {
       "league": "NBA",
       "players": 2860,
-      "years": "1997\u20132026",
+      "years": "1997–2026",
       "status": "Partial historical coverage"
     },
     {
       "league": "WNBA",
       "players": 1209,
-      "years": "1997\u20132026",
+      "years": "1997–2026",
       "status": "Published archive; field coverage varies"
     },
     {
       "league": "NCAAF",
       "players": 58313,
-      "years": "2004\u20132025",
+      "years": "2004–2025",
       "status": "Partial historical coverage"
     },
     {
       "league": "NCAAB",
       "players": 79039,
-      "years": "2003\u20132026",
+      "years": "2003–2026",
       "status": "Partial historical coverage"
     },
     {
@@ -47,39 +47,51 @@
     {
       "league": "AFL / AAFC",
       "players": null,
-      "years": "1960\u20131969 / 1946\u20131949",
+      "years": "1960–1969 / 1946–1949",
       "status": "117 roster team-seasons; individual statistics incomplete"
     },
     {
       "league": "NFL draft snapshots",
       "players": 11173,
-      "years": "1980\u20132026",
+      "years": "1980–2026",
       "status": "12927 picks; reported career snapshots, not per-season coverage"
     },
     {
       "league": "ABA",
       "players": null,
-      "years": "1967\u20131976",
+      "years": "1967–1976",
       "status": "9 seasons, 95 team-seasons; individual statistics incomplete"
     },
     {
       "league": "NBA expanded careers",
       "players": 4968,
-      "years": "1946\u201347 through current season",
+      "years": "1946–47 through current season",
       "status": "Modern NBA Stats totals preferred; early eras remain partial; known Wilt discrepancy retained"
     },
     {
       "league": "NFL roster records",
       "players": null,
-      "years": "1920\u20132026",
+      "years": "1920–2026",
       "status": "142778 roster records; 2448 team-seasons; 72362 source identities, including season-scoped records"
+    },
+    {
+      "league": "Selected historical careers",
+      "players": 93,
+      "years": "Source-reported seasons; varies by player",
+      "status": "93 article identities, 230 tables, 2116 season rows; 10 unavailable targets; overlaps existing providers, not additional unique people"
+    },
+    {
+      "league": "Championship history",
+      "players": null,
+      "years": "1869–2026 (varies by competition)",
+      "status": "12 verified competition categories; 586 professional and NCAA basketball season records plus 390 college football selection rows across 156 seasons. Early Stanley Cup records are seasonal holders, not every challenge game."
     }
   ],
   "limitations": [
-    "The raw NBA box-score source has only one game with player rows in 2021\u201322. The expanded career archive replaces overlapping modern player-seasons with NBA Stats totals, including LeBron James 1695 points in 2021\u201322. Early-era and defunct-franchise gaps remain.",
-    "ABA now has attributed standings, champions and named venues for all nine seasons; individual player statistics and comprehensive franchise continuity remain incomplete.",
-    "NFL individual statistics before 1999 and AFL/AAFC career statistics remain incomplete. One old downloadable NFL dataset has an unknown license.",
-    "NCAA football player statistics before 2004 and NCAA basketball before 2003 are not complete. Early program identities are not player statistics.",
+    "The raw NBA box-score source has only one game with player rows in 2021–22. The expanded career archive replaces overlapping modern player-seasons with NBA Stats totals, including LeBron James 1695 points in 2021–22. Early-era and defunct-franchise gaps remain.",
+    "ABA standings, championships and venues cover nine seasons; selected ABA players now have source-reported statistics, not complete individual or franchise coverage.",
+    "NFL before 1999 and AFL/AAFC season statistics are supplemented by selected historical player tables; all-player coverage remains incomplete.",
+    "Selected early NCAA athlete tables supplement the 2004+ football and 2003+ basketball archives; comprehensive older individual statistics remain incomplete.",
     "The existing cinematic video ID was not found in the connected HeyGen account. No verified footage or original room reference was recovered.",
     "Physical TV playback and live authenticated command acceptance still require verification. Mocked transport tests do not establish production authentication.",
     "Historical search excludes 31 obvious Team aggregate rows from player results. Published archive player counts include these upstream identities.",
@@ -94,10 +106,12 @@
     "Honors index, 414 MLB/NFL records; earlier NFL and other leagues remain partial",
     "Four-factor, TS and possession calculations with explicit estimate labels; NHL event-derived possession intelligence; measured MLB pitch movement",
     "Same-origin authenticated controls with readback to TV wall; production command acceptance still not verified",
-    "NFL Next Gen released weekly / season summaries from 2016\u20132026; never represented as live tracking",
+    "NFL Next Gen released weekly / season summaries from 2016–2026; never represented as live tracking",
     "Manual saved screen presets restore real board assignments through the existing signed-in Firebase transport; physical playback remains unverified",
     "Bounded record tables for NFL, NBA, WNBA and both college sports; averages are never summed",
     "Game leaders with supplied headshots, reported starter/active/on-ice flags and descriptive recent scoring changes",
-    "Compact prefix search and scoped roster downloads reduce mobile transfer size"
+    "Compact prefix search and scoped roster downloads reduce mobile transfer size",
+    "Championship explorers for all seven supported sports, AFL, AAFC, ABA, early NFL, and Stanley Cup challenge-era holders; separate season/selector/league semantics.",
+    "Selected historical career tables integrated in universal search, preserving separate provider identity, original labels, regular season/postseason/college distinctions, and reported totals."
   ]
 }
