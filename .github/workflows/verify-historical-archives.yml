@@ -1,0 +1,22 @@
+name: Verify all seven historical archives
+on:
+  workflow_run:
+    workflows: ["Build four-league historical archives", "Build historical football archive", "Build historical baseball archive"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Audit published historical records
+        run: node --test tests/historical-archives-audit.mjs
