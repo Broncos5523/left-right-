@@ -1,0 +1,62 @@
+name: Championship history review audit
+on:
+  push:
+    paths:
+      - command-center-2-championships-review.js
+      - command-center-2-review.html
+      - .github/workflows/verify-championship-history-review.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify archive and actual review module behavior
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          const events={};
+          let html='',query='',tables=[];
+          const sandbox={window:{},home:()=>'<main>Original home</main>',view:'other',E:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),modal:s=>{html=s},ccDataTable:(head,rows)=>{tables.push({head,rows});return '<table></table>'},document:{addEventListener:(k,f)=>events[k]=f,getElementById:()=>({value:query})}};
+          vm.runInNewContext(fs.readFileSync('command-center-2-championships-review.js','utf8'),sandbox);
+          const api=sandbox.window.MCSBChampionships,rows=api.rows(),counts=Object.fromEntries(api.counts());
+          assert.equal(rows.length,88);
+          assert.equal(rows[0].year,1939);
+          assert.equal(rows.at(-1).year,2026);
+          assert.ok(rows.every((r,i)=>r.year===1939+i));
+          assert.equal(Object.values(counts).reduce((a,b)=>a+b,0),86);
+          assert.equal(counts.UCLA,11);
+          assert.equal(counts.UConn,6);
+          assert.equal(counts.Louisville,2);
+          assert.equal(counts['Oklahoma State'],2);
+          assert.equal(rows.find(r=>r.year===2013).status,'title-vacated');
+          assert.equal(rows.find(r=>r.year===2020).status,'canceled');
+          assert.equal(rows.filter(r=>r.status==='runner-vacated').length,5);
+          assert.ok(sandbox.home().includes('Original home')&&sandbox.home().includes('NCAA BASKETBALL CHAMPIONSHIPS'));
+          events.click({target:{closest:s=>s==='[data-championship-open]'?{}:null}});
+          assert.ok(html.includes('88 matching seasons'));
+          query='Arizona';
+          events.submit({target:{id:'ccChampionshipSearch'},preventDefault(){}});
+          assert.equal(tables.at(-1).rows.length,2);
+          assert.ok(tables.at(-1).rows.some(r=>r[0]===1997&&r[3]==='84-79 OT'));
+          query='John Wooden';
+          events.submit({target:{id:'ccChampionshipSearch'},preventDefault(){}});
+          events.click({target:{closest:s=>s==='[data-championship-mode]'?{dataset:{championshipMode:'coaches'}}:null}});
+          assert.equal(tables.at(-1).rows[0][0],'John Wooden');
+          assert.equal(tables.at(-1).rows[0][1],10);
+          query='UConn';
+          events.submit({target:{id:'ccChampionshipSearch'},preventDefault(){}});
+          events.click({target:{closest:s=>s==='[data-championship-mode]'?{dataset:{championshipMode:'schools'}}:null}});
+          assert.equal(tables.at(-1).rows.find(r=>r[0]==='UConn')[1],6);
+          assert.ok(fs.readFileSync('command-center-2-review.html','utf8').includes('command-center-2-championships-review.js?v=1'));
+          assert.ok(!fs.readFileSync('command-center-2-preview.html','utf8').includes('command-center-2-championships-review.js'));
+          console.log('PASS: 88 seasons, 86 official titles, aliases, vacaturs, Arizona result, coach leaders and isolated integration');
+          JS
