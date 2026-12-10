@@ -1,0 +1,34 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { chromium, webkit } from 'playwright';
+import fs from 'node:fs';
+
+for (const [name, engine] of [['Chromium',chromium],['WebKit',webkit]]) test(name+' mobile combined historical controller',async()=>{
+  const browser=await engine.launch({headless:true});
+  try {
+    const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true});
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    await page.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
+    await page.addInitScript(()=>sessionStorage.setItem('mcsb2-intro','1'));
+    await page.goto('http://127.0.0.1:8765/command-center-2-review.html',{waitUntil:'domcontentloaded'});
+    const modal=page.locator('#modal');
+    async function open(selector,heading,expected){
+      await page.locator(selector).first().click();
+      await modal.getByRole('heading',{name:heading,exact:true}).waitFor({timeout:10000});
+      if(expected)await modal.getByText(expected,{exact:false}).first().waitFor({timeout:15000});
+      assert.equal(await modal.locator('[data-close]').count(),1);
+      const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
+      assert.equal(overflow,false,'page must not horizontally overflow on mobile');
+      await modal.locator('[data-close]').click();
+      await modal.waitFor({state:'hidden'});
+    }
+    await open('[data-championship-open]','NCAA basketball championships','88 matching seasons');
+    await open('[data-selected-career-open]','Historical career tables','220 of 296');
+    await open('[data-annual-leaders]','Historical football league leaders','95 matching leader records');
+    await open('[data-mvp-open]','Historical award winners','71 matching awards');
+    await open('[data-mlb-awards-open]','MLB historical awards','212 matching award records');
+    if(fs.existsSync('historical-data/awards/extended.json'))await open('[data-extended-awards-open]','Extended award history','matching awards');
+    assert.deepEqual(errors,[],'unexpected uncaught browser errors');
+  }finally{await browser.close()}
+});
