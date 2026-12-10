@@ -44,7 +44,7 @@ def parse(soup,hall):
             if not active:continue
             vals=[occupied.get((i,b),'') for b in range(max(active)+1)]
             hs=[v.lower().strip(' *†‡#^') for v in vals]
-            ni=next((k for k,h in enumerate(hs) if h in ('name','inductee','player','coach','member','team')),None)
+            ni=next((k for k,h in enumerate(hs) if h in ('name','inductee','inductees','player','coach','member','team')),None)
             yi=next((k for k,h in enumerate(hs) if h in ('year','class','inducted','year inducted','induction year','year of induction') or h.startswith(('year inducted (','induction year ('))),None)
             if ni is not None and yi is not None:headers=(hs,ni,yi);continue
             if not headers:continue
