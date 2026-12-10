@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-12-10T08:17:04.594102+00:00",
+  "revision": "20585836e6f6c1f4706d1c2f2d0c718b5facbb4f baseline + review branch",
+  "archives": [
+    {
+      "league": "MLB",
+      "players": 24015,
+      "years": "1871\u20132025",
+      "status": "Published archive; field coverage varies"
+    },
+    {
+      "league": "NFL",
+      "players": 11368,
+      "years": "1999\u20132025",
+      "status": "Partial historical coverage"
+    },
+    {
+      "league": "NBA",
+      "players": 2860,
+      "years": "1997\u20132026",
+      "status": "Partial historical coverage"
+    },
+    {
+      "league": "WNBA",
+      "players": 1209,
+      "years": "1997\u20132026",
+      "status": "Published archive; field coverage varies"
+    },
+    {
+      "league": "NCAAF",
+      "players": 58313,
+      "years": "2004\u20132025",
+      "status": "Partial historical coverage"
+    },
+    {
+      "league": "NCAAB",
+      "players": 79039,
+      "years": "2003\u20132026",
+      "status": "Partial historical coverage"
+    },
+    {
+      "league": "NHL",
+      "players": null,
+      "years": "Official career / season API",
+      "status": "Verified representative career, franchise and roster cases"
+    },
+    {
+      "league": "AFL / AAFC",
+      "players": null,
+      "years": "1960\u20131969 / 1946\u20131949",
+      "status": "117 roster team-seasons; individual statistics incomplete"
+    }
+  ],
+  "limitations": [
+    "NBA all-era import is being independently audited. Known Wilt Chamberlain source sum: 31,417 versus official 31,419; no silent correction.",
+    "NFL individual statistics before 1999 and AFL/AAFC career statistics remain incomplete. One old downloadable NFL dataset has an unknown license.",
+    "NCAA football player statistics before 2004 and NCAA basketball before 2003 are not complete. Early program identities are not player statistics.",
+    "ABA structured statistics and comprehensive awards, draft history, venue histories and franchise records are not yet complete. Research links are not structured database coverage.",
+    "The existing cinematic video ID was not found in the connected HeyGen account. No verified footage or original room reference was recovered.",
+    "Physical TV playback and live authenticated command acceptance still require verification. Mocked transport tests do not establish production authentication.",
+    "Historical search excludes 31 obvious Team aggregate rows from player results. Published archive player counts include these upstream identities."
+  ]
+}

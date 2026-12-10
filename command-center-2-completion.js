@@ -1,0 +1,126 @@
+'use strict';
+(function(){
+  const M=window.MCSBMetrics;
+  const pct=v=>v===null||!Number.isFinite(v)?'—':(100*v).toFixed(1)+'%';
+  const fixed=v=>v===null||!Number.isFinite(v)?'—':v.toFixed(2);
+  const original={render,home,search:ccGlobalSearch,searchPage:ccSearchPage,deep:ccDeep,nhl:ccNHLTrack,mlb:ccMLBTrack,profile:ccProfileView,sdv:sdvPlayer,settings};
+  let archiveHits=[],archiveWarnings=[],archiveBusy=false,archiveSeq=0,coverageData=null,coverageError='';
+  const indexes=new Map(),archivePending=new Map();
+  const archiveSources=[['mlb','MLB','Lahman'],['nfl','NFL','nflverse'],['nba-all','NBA','Eoin Moore'],['nba','NBA','NBA Stats'],['wnba','WNBA','SportsDataverse'],['ncaaf','NCAAF','SportsDataverse'],['ncaab','NCAAB','SportsDataverse']];
+  async function index(path){
+    if(indexes.has(path))return indexes.get(path);
+    if(!archivePending.has(path))archivePending.set(path,json('./historical-data/'+path).then(d=>{indexes.set(path,d);return d}).finally(()=>archivePending.delete(path)));
+    return archivePending.get(path);
+  }
+  function normalizeName(s){return String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+  async function searchArchives(q,seq){
+    archiveBusy=true;archiveHits=[];archiveWarnings=[];render();const query=normalizeName(q);
+    try {
+      const tokens=query.split(' ').filter(x=>x.length>=2),token=tokens.slice().sort((a,b)=>b.length-a.length)[0];
+      if(token){const rows=await index('search/prefix/'+token.slice(0,2)+'.json');if(seq!==archiveSeq)return;archiveHits=M.dedupeHits(arr(rows).filter(x=>tokens.every(t=>String(x.search||'').includes(t)))).sort((a,b)=>Number(normalizeName(b.name)===query)-Number(normalizeName(a.name)===query)||a.name.localeCompare(b.name)).slice(0,100)}
+    } catch {if(seq!==archiveSeq)return;archiveWarnings=['Historical search index'];}
+    if(seq!==archiveSeq)return;
+    archiveBusy=false;if(view==='search')render();
+  }
+  ccGlobalSearch=async function(q){const seq=++archiveSeq;const p=original.search(q);if(String(q||'').trim())searchArchives(String(q).trim(),seq);return p};
+  ccSearchPage=function(){return original.searchPage()+'<section class="panel"><h3>Indexed historical results</h3><p class="sub">Records retain their source identities. Identical names and different source IDs stay separate.</p>'+(archiveBusy?'<p role="status">Searching historical indexes…</p>':'')+archiveHits.map((x,i)=>'<button class="ency-row" data-archive-hit="'+i+'"><span>'+E(x.name)+'</span><small>'+E([x.league,x.kind,x.era,x.provider].filter(Boolean).join(' · '))+' ›</small></button>').join('')+(!archiveBusy&&!archiveHits.length?'<p class="sub">No indexed matches in the available archives.</p>':'')+(archiveWarnings.length?'<p class="warning">Indexes unavailable: '+E(archiveWarnings.join(', '))+'</p>':'')+'</section>'};
+  document.addEventListener('click',e=>{const el=e.target.closest('[data-archive-hit]');if(!el)return;const x=archiveHits[Number(el.dataset.archiveHit)];if(!x)return;if(x.dir==='mlb')mlbArchiveOpen(x.kind,x.id);else if(x.dir==='nfl')nflArchiveOpen(x.kind,x.id);else{sdvLeague=x.dir;sdvOpen(x.kind,x.id)}});
+
+  // Keep authenticated controls in one persistent, same-origin frame. Selection
+  // opens the existing send dialog; commands still require its explicit Send.
+  const controlShell=document.createElement('section');
+  controlShell.id='ccControlShell';controlShell.className='cc-control hidden';controlShell.setAttribute('aria-label','Television controls');
+  controlShell.innerHTML='<div class="cc-control-toolbar"><button id="ccCloseControl">‹ Command Center</button><span class="eyebrow">TV CONTROL</span><a id="ccControlExternal" target="_blank" rel="noopener">Open full screen ↗</a></div><iframe id="ccControlFrame" title="Authenticated television controls" loading="lazy" allow="fullscreen"></iframe>';
+  document.body.append(controlShell);
+  const frame=controlShell.querySelector('iframe');let controlUrl='',boardState=new Map(),cableState=new Map();
+  function openControls(href){
+    const url=new URL(href,location.href);if(url.origin!==location.origin||!url.pathname.endsWith('/command-center-2-controls-review.html'))return;
+    controlShell.classList.remove('hidden');document.body.classList.add('control-open');
+    $('ccControlExternal').href=url.href;
+    if(controlUrl!==url.href){frame.src=url.href;controlUrl=url.href}
+    else frame.contentWindow?.postMessage({type:'mcsb2:status-request'},location.origin);
+  }
+  $('ccCloseControl').onclick=()=>{controlShell.classList.add('hidden');document.body.classList.remove('control-open')};
+  document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.id!=='ccControlExternal'&&a.getAttribute('href')?.includes('command-center-2-controls-review.html')){e.preventDefault();openControls(a.href)}});
+  window.addEventListener('message',e=>{
+    if(e.origin!==location.origin||e.source!==frame.contentWindow||!e.data||typeof e.data!=='object')return;
+    if(e.data.type==='mcsb2:board-state'&&['left','right','third','analytics'].includes(e.data.side)){
+      boardState.set(e.data.side,{label:String(e.data.label||'Unassigned').slice(0,180),at:Date.now()});if(view==='home')render();
+    }
+    if(e.data.type==='mcsb2:command-accepted'){
+      for(const name of e.data.cable||[])if(['Top Left','Top Right','Center','Side'].includes(name))cableState.set(name,{label:String(e.data.label||'').slice(0,160),at:Date.now()});if(view==='home')render();
+    }
+  });
+  home=function(){let s=original.home();return s.replace('Schematic layout · local preview assignments','Room layout · tap a screen to open its controls')+'<section class="panel"><h3>Assignment readback</h3><p class="sub">'+(boardState.size?'Saved Firebase assignments, read through your signed-in controller.':'Open TV controls to load your saved assignments.')+' These are database values, not television playback receipts.</p>'+[...boardState].map(([side,x])=>'<div class="stat"><b>'+E({left:'Left Wing',right:'Right Wing',third:'Portrait',analytics:'Analytics'}[side])+'</b><div>'+E(x.label)+'</div><small class="sub">Read '+E(new Date(x.at).toLocaleTimeString())+'</small></div>').join('')+'</section>'};
+  const originalScreen=screen;
+  screen=function(name,grid,key,cls=''){
+    const side={'left-wing':'left','right-wing':'right','portrait-32':'third','landscape-32':'analytics'}[key];
+    const read=side?boardState.get(side):cableState.get(screenRegistry.find(s=>s.key===key)?.source);
+    let s=originalScreen(name,grid,key,cls);
+    return read?s.replace(/<small>[\s\S]*?<\/small>/,'<small>'+E(read.label)+'</small>'):s;
+  };
+  openScreen=function(key){const s=screenRegistry.find(x=>x.key===key||x.id===key);if(s)openControls('./command-center-2-controls-review.html?tab=screens&screen='+encodeURIComponent(s.id))};
+  const originalAssign=assign;
+  assign=function(id){const g=games.find(x=>x.id===id)||Object.values(selected).find(x=>x?.id===id);if(!g)return;originalAssign(id);const sheet=$('modal').querySelector('.sheet');sheet?.insertAdjacentHTML('afterbegin','<a class="live-link" href="./command-center-2-controls-review.html?tab=games&game='+encodeURIComponent(g.id)+'">Choose TVs and send this game ›</a>')};
+  settings=function(){return original.settings().replace('Replay animated logo intro','Replay startup').replace('Animated CSS proof of concept, not a rendered video.','Cinematic footage is shown only after a verified video asset is installed. The approved logo is used while it is unavailable.')};
+
+  // Team analytics include every source field; calculations show their method.
+  function basketballInputs(g,d){return ['away','home'].map(side=>{
+    const r=ccStats(d,g,side),[fgm,fga]=ccPair(ccStat(r,'fieldGoalsMade-fieldGoalsAttempted','FG','fieldGoalsMadeFieldGoalsAttempted')),
+      [threeMade,threeAtt]=ccPair(ccStat(r,'threePointFieldGoalsMade-threePointFieldGoalsAttempted','3PT')),
+      [ftm,fta]=ccPair(ccStat(r,'freeThrowsMade-freeThrowsAttempted','FT'));
+    return {fgm,fga,threeMade,threeAtt,ftm,fta,pts:M.number(g[side].score),orb:ccNumber(r,'offensiveRebounds','OREB'),drb:ccNumber(r,'defensiveRebounds','DREB'),tov:ccNumber(r,'totalTurnovers','turnovers','TO')};
+  })}
+  function extraBasket(g,d){const v=M.basketball(...basketballInputs(g,d));return ccTable(g,'Four factors & efficiency',[
+    ['Effective FG %',...v.map(x=>pct(x.efg))],['Turnover %',...v.map(x=>pct(x.turnoverRate))],['Offensive rebound %',...v.map(x=>pct(x.offensiveReboundRate))],['Free throws made / FGA',...v.map(x=>fixed(x.freeThrowRate))],
+    ['True shooting % · estimate',...v.map(x=>pct(x.ts))],['Possessions · estimate',...v.map(x=>fixed(x.possessions))],['Points / 100 possessions · estimate',...v.map(x=>fixed(x.offensiveRating))]
+  ],'Box-score calculations. TS% = PTS / [2 × (FGA + 0.44 × FTA)]. Possessions = FGA − OREB + TOV + 0.44 × FTA; ratings use the mean of both teams. The 0.44 free-throw factor is an approximation, including for college. Missing inputs stay unavailable.')}
+  function extraFootball(g,d){const v=['away','home'].map(side=>M.football(ccFootballPlays(d,g[side].id)));
+    const rows=[['Observed play success %',...v.map(x=>pct(x.successRate))],...['short','medium','long'].flatMap((name,i)=>[[name+' distance · pass share',...v.map(x=>pct(x.distance[i].passRate))],[name+' distance · yards/play',...v.map(x=>fixed(x.distance[i].yardsPerPlay))]])];
+    const drives=[...arr(d.drives?.previous),...(d.drives?.current?[d.drives.current]:[])];
+    const seen=new Set(),unique=drives.filter(x=>{const id=x.id;if(id==null)return true;if(seen.has(String(id)))return false;seen.add(String(id));return true});
+    return ccTable(g,'Situational play calling',rows,'Observed sample only. Short: 1–3 yards; medium: 4–7; long: 8+. Play success means gaining 40% of needed yards on first down, 60% on second, and 100% on third/fourth. This is a descriptive measure, not EPA or Next Gen tracking.')+'<section class="panel"><h3>Drive intelligence</h3>'+ccDataTable(['Team','Drive','Plays','Yards','Possession','Result'],unique.map((r,i)=>[r.team?.abbreviation||r.team?.displayName,i+1,r.offensivePlays??r.plays?.length,r.yards,r.timeElapsed?.displayValue??r.timeElapsed,r.displayResult??r.result]))+'<p class="sub">Source drive summaries. Missing values stay unavailable. Player tracking, pressure rate and separation require measurements beyond play-by-play.</p></section>';
+  }
+  ccDeep=function(g,d){return original.deep(g,d)+(['NBA','WNBA','NCAAB'].includes(g.league)?extraBasket(g,d):['NFL','NCAAF'].includes(g.league)?extraFootball(g,d):'')};
+  ccNHLTrack=function(bundle){const v=M.hockey(bundle),p=bundle.play,g={away:{abbr:p.awayTeam?.abbrev||'AWAY'},home:{abbr:p.homeTeam?.abbrev||'HOME'}};
+    const zones=v.zoneShare,zone='<div class="cc-zones" role="img" aria-label="Location distribution of recorded events"><div>'+E(g.away.abbr)+' attack<br><b>'+pct(zones[0])+'</b></div><div>Neutral<br><b>'+pct(zones[1])+'</b></div><div>'+E(g.home.abbr)+' attack<br><b>'+pct(zones[2])+'</b></div></div>';
+    return '<section class="panel"><h3>Possession intelligence</h3><h4>Zone dominance · event share</h4>'+zone+'<p class="sub">Share of '+v.mapped+' spatially mapped shot, faceoff, hit and turnover events, oriented with the official home defending side. This measures event locations, not puck possession time.</p>'+ccTable(g,'Puck battle gauge',[
+      ['Shot attempts',...v.attempts],['Corsi share',...v.corsi.map(pct)],['Fenwick share',...v.fenwick.map(pct)],['Takeaways',...v.takeaways],['Giveaways',...v.giveaways],['Takeaway / (takeaway + giveaway)',...v.battle.map(pct)],['Power-play attempts observed',...v.powerPlayAttempts]
+    ],'Descriptive event calculations. Blocked attempts belong to the shooting team. The puck battle gauge uses recorded takeaways and giveaways; it is not a tracking-based duel win percentage. '+(v.powerPlayUnknown?'Some attempts lack strength codes.':''))+'</section>'+original.nhl(bundle);
+  };
+  ccMLBTrack=function(d){let out=original.mlb(d);const rows=[];
+    for(const p of arr(d.liveData?.plays?.allPlays))for(const ev of arr(p.playEvents))if(ev.isPitch){const a=ev.pitchData||{},b=a.breaks||{},c=a.coordinates||{};rows.push([p.matchup?.pitcher?.fullName,p.about?.inning,ev.details?.type?.description,ev.pitchNumber,M.number(a.startSpeed),M.number(a.endSpeed),M.number(b.spinRate),M.number(b.spinDirection),M.number(b.breakHorizontal),M.number(b.breakVertical),M.number(c.pfxX),M.number(c.pfxZ)])}
+    out+='<section class="panel"><h3>Measured pitch movement</h3>'+ccDataTable(['Pitcher','Inning','Type','#','Release mph','Plate mph','Spin rpm','Axis °','Horizontal break','Vertical break','pfxX','pfxZ'],rows.slice(-100).reverse())+'<p class="sub">MLB game-feed fields as reported. Missing measurements remain unavailable. Break and pfx fields use their upstream conventions; no conversion to induced vertical break or Stuff+ is inferred.</p></section>';return out;
+  };
+
+  function chart(rows,label){if(rows.length<2)return '<p class="sub">At least two observed seasons are needed for this chart.</p>';const max=Math.max(1,...rows.map(r=>r.v)),minY=Math.min(...rows.map(r=>r.y)),maxY=Math.max(...rows.map(r=>r.y));
+    return '<svg class="career-chart" viewBox="0 0 600 210" role="img" aria-label="'+E(label)+'"><path d="M40 15V175H585" fill="none" stroke="#657c91"/>'+rows.map(r=>{const x=40+530*(r.y-minY)/Math.max(1,maxY-minY),y=175-150*r.v/max;return '<circle tabindex="0" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="5" fill="#5ce0f3"><title>'+E(r.y+': '+r.v)+'</title></circle>'}).join('')+'<polyline fill="none" stroke="#9cff36" stroke-width="2" points="'+rows.map(r=>(40+530*(r.y-minY)/Math.max(1,maxY-minY)).toFixed(1)+','+(175-150*r.v/max).toFixed(1)).join(' ')+'"/><text x="40" y="200" fill="#aabbcc">'+minY+'</text><text x="545" y="200" fill="#aabbcc">'+maxY+'</text></svg>'+ccDataTable(['Season',label],rows.map(r=>[r.y,r.v]));
+  }
+  sdvPlayer=function(p){let out=original.sdv(p);if(arr(p.sourceDiscrepancies).length)out='<section class="panel warning"><h3>Source discrepancy</h3>'+p.sourceDiscrepancies.map(x=>'<p>'+E(x.stat)+': source '+E(x.sourceValue)+'; reference '+E(x.referenceValue)+'. '+E(x.note)+'</p>').join('')+'</section>'+out;
+    const rows=arr(p.seasons).filter(r=>r.type==='regularseason'),keys=sdvKeys(rows).filter(k=>rows.every(r=>M.number(r.stats?.[k])!==null));const key=keys.includes('pts')?'pts':keys[0];
+    if(key){const groups=new Map();for(const r of rows){const v=M.number(r.stats[key]);if(v!==null)groups.set(r.year,(groups.get(r.year)||0)+v)}out+='<section class="panel"><h3>Career season chart · '+E(key)+'</h3><p class="sub">Regular-season counting totals by ending year. Traded-team stints combine within the same provider identity.</p>'+chart([...groups].sort((a,b)=>a[0]-b[0]).map(([y,v])=>({y:Number(y),v})),key)+'</section>'}return out;
+  };
+
+  const toolsList=[['coverage','DATA COVERAGE','Published archive counts and remaining gaps'],['hall','HALL OF LEGENDS','Inductees and sourced career research'],['stadiums','STADIUM DATABASE','Team venues and historical arena research'],['rules','RULES & TERMINOLOGY','League rulebooks and definitions'],['aba','ABA ARCHIVE','League, franchise and player history']];
+  home=function(){return originalHomeWithReadback()+'<section class="hub-group"><h2><span class="section-num">04</span>RESEARCH TOOLS</h2><div class="grid">'+toolsList.map(([k,t,desc])=>'<button class="tile" data-research-tool="'+k+'"><span class="tile-copy"><b>'+t+'</b><small>'+desc+'</small></span><span>›</span></button>').join('')+'</div></section>'};
+  // Capture the readback-enhanced home before adding the research menu.
+  function originalHomeWithReadback(){let s=original.home();return s.replace('Schematic layout · local preview assignments','Room layout · tap a screen to open its controls')+'<section class="panel"><h3>Assignment readback</h3><p class="sub">'+(boardState.size?'Saved Firebase assignments.':'Open TV controls to load saved assignments.')+' Database values do not confirm television playback.</p>'+[...boardState].map(([side,x])=>'<div class="stat"><b>'+E({left:'Left Wing',right:'Right Wing',third:'Portrait',analytics:'Analytics'}[side])+'</b><div>'+E(x.label)+'</div></div>').join('')+'</section>'}
+  async function coverage(){if(!coverageData&&!coverageError)try{coverageData=await json('./research/command-center-2-coverage.json')}catch{coverageError='Coverage report not installed for this build.'}renderCoverage()}
+  function renderCoverage(){modal('<h2>Verified archive coverage</h2>'+(coverageError?'<p>'+E(coverageError)+'</p>':!coverageData?'<p>Loading coverage…</p>':'<p class="sub">Audit '+E(coverageData.generatedAt)+' · '+E(coverageData.revision)+'</p>'+ccDataTable(['Archive','Player IDs','Seasons','Status'],coverageData.archives.map(x=>[x.league,x.players??'Official API',x.years,x.status]))+'<h3>Remaining limitations</h3>'+coverageData.limitations.map(x=>'<p class="sub">'+E(x)+'</p>').join('')))}
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-research-tool]');if(!b)return;const type=b.dataset.researchTool;
+    if(type==='coverage'){renderCoverage();coverage();return}
+    const q={hall:'Basketball Hall of Fame Pro Football Hall of Fame Hockey Hall of Fame Baseball Hall of Fame',stadiums:'List of stadiums in North America',rules:'Sports rules terminology',aba:'American Basketball Association 1967 1976'}[type];
+    ccEncyclopedia(q);
+  });
+
+  // Sort any statistical table using its displayed values, without dropping its
+  // original order or treating missing values as numeric zero.
+  const tableState=new WeakMap();
+  document.addEventListener('click',e=>{const th=e.target.closest('th[data-sort-column]');if(!th)return;const table=th.closest('table'),body=table.tBodies[0];if(!body)return;const col=Number(th.dataset.sortColumn),previous=tableState.get(table),dir=previous?.col===col?-previous.dir:1;tableState.set(table,{col,dir});
+    const rows=Array.from(body.rows).map((r,i)=>({r,i,v:r.cells[col]?.textContent?.trim()||''}));rows.sort((a,b)=>{const empty=x=>!x||x==='—';if(empty(a.v)||empty(b.v))return Number(empty(a.v))-Number(empty(b.v));const n=x=>M.number(x.replace(/,/g,'').replace(/%$/,'')),an=n(a.v),bn=n(b.v);return (an!==null&&bn!==null?an-bn:a.v.localeCompare(b.v,undefined,{numeric:true}))*dir||a.i-b.i});rows.forEach(x=>body.append(x.r));table.querySelectorAll('th').forEach(x=>x.removeAttribute('aria-sort'));th.setAttribute('aria-sort',dir===1?'ascending':'descending');
+  });
+  document.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)&&e.target.matches('th[data-sort-column]')){e.preventDefault();e.target.click()}});
+  function polish(){document.querySelectorAll('#page table').forEach(t=>t.querySelectorAll('th').forEach((h,i)=>{h.dataset.sortColumn=i;h.tabIndex=0;h.title='Sort by '+h.textContent;h.setAttribute('role','columnheader')}));}
+  render=function(){original.render();polish()};
+  render();
+})();

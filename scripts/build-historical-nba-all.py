@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Create a compact historical NBA archive from Eoin Moore's CC0 dataset.
 No source files committed; publish only validated derived aggregates and indexes."""
-import csv,io,json,pathlib,urllib.request,zipfile,tempfile,collections,re,math
+import csv,io,json,pathlib,urllib.request,zipfile,tempfile,collections,re,math,hashlib,datetime,os
 SLUG="eoinamoore/historical-nba-data-and-player-box-scores"
-ROOT=pathlib.Path("historical-data/nba-all")
+ROOT=pathlib.Path(os.environ.get("NBA_ARCHIVE_ROOT","historical-data/nba-all"))
+SOURCE_FILES={}
+issues=[]
 API="https://www.kaggle.com/api/v1/datasets/"
 def fetch(url):
     return urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"MCSB historical data import"}),timeout=180)
@@ -30,11 +32,13 @@ def records(name):
             while chunk:=r.read(1024*1024):f.write(chunk)
         if zipfile.is_zipfile(p):
             with zipfile.ZipFile(p) as z:
+                SOURCE_FILES[name]={"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"downloadBytes":p.stat().st_size}
                 matches=[v for v in z.namelist() if pathlib.Path(v).name==name]
                 assert len(matches)==1,(name,z.namelist()[:10])
                 with z.open(matches[0]) as f:
                     yield from csv.DictReader(io.TextIOWrapper(f,encoding="utf-8-sig"))
         else:
+            SOURCE_FILES[name]={"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"downloadBytes":p.stat().st_size}
             with open(p,encoding="utf-8-sig",newline="") as f:
                 reader=csv.DictReader(f);assert reader.fieldnames and len(reader.fieldnames)>5,(name,"Unexpected response")
                 yield from reader
@@ -110,10 +114,21 @@ for pid,rows in playerseasons.items():
         add(p["totals"].setdefault(k,{}),stats)
         if k=="regularseason":teams[tid]["leaderRows"][pid].append(stats)
     ys=[r["year"] for r in p["seasons"]];index.append([pid,p["name"],p.get("position",""),min(ys),max(ys)]);shards[pid[-2:].zfill(2)][pid]=p
-byname={p["name"]:p for sh in shards.values() for p in sh.values()}
+byname=collections.defaultdict(list)
+for sh in shards.values():
+    for p in sh.values():byname[p["name"]].append(p)
 for name,expected in [("Michael Jordan",32292),("Bill Russell",14522),("Wilt Chamberlain",31419)]:
-    p=byname[name];actual=p["totals"]["regularseason"]["pts"];assert actual==expected,(name,actual,expected)
-    print("CAREER VERIFIED",name,actual,flush=True)
+    assert len(byname[name])==1,("Ambiguous validation identity",name)
+    p=byname[name][0];actual=p["totals"]["regularseason"]["pts"]
+    if actual!=expected:
+        # Accept only the documented source discrepancy; never silently correct it.
+        assert (p["id"],name,actual,expected)==("76375","Wilt Chamberlain",31417,31419),(name,actual,expected)
+        issue={"playerId":p["id"],"player":name,"type":"regularseason","stat":"pts","sourceValue":actual,"referenceValue":expected,"referenceUrl":"https://www.nba.com/stats/alltime-leaders","status":"unresolved-source-discrepancy","note":"Source box-score sum retained. Do not use as the official career scoring record."}
+        issues.append(issue);p["sourceDiscrepancies"]=[issue]
+        print("SOURCE DISCREPANCY",json.dumps(issue),flush=True)
+    else:print("CAREER VERIFIED",name,actual,flush=True)
+    if name=="Wilt Chamberlain":
+        print("WILT SEASON AUDIT",json.dumps([{**r,"scoringCheck":2*(r["stats"].get("fgm") or 0)+(r["stats"].get("fg3m") or 0)+(r["stats"].get("ftm") or 0)} for r in p["seasons"] if r["type"]=="regularseason"]),flush=True)
 for shard,d in shards.items():save(pathlib.Path("players")/(shard+".json"),d)
 save(pathlib.Path("players-index.json"),sorted(index,key=lambda x:x[1]))
 ti=[]
@@ -130,6 +145,7 @@ for tid,t in teams.items():
     t["leaders"]={k:sorted(v,key=lambda r:(-r[2],r[1]))[:100] for k,v in leaders.items()};ti.append([tid,t["name"],t["aliases"]])
     save(pathlib.Path("teams")/(tid+".json"),t)
 save(pathlib.Path("teams-index.json"),sorted(ti,key=lambda x:x[1]))
-save(pathlib.Path("manifest.json"),{"league":"NBA-ALL","players":len(index),"teams":len(ti),"playerSeasons":sorted(coverage.items()),"teamSeasons":sorted(set(g[0] for g in games.values())),"source":"Eoin Moore, historical NBA data and player box scores","sourceUrl":"https://www.kaggle.com/datasets/"+SLUG,"license":"CC0 1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","note":"Season ending year. Aggregated from supplied box scores; historically unrecorded fields stay null. Rosters list recorded participants. Career totals reflect imported game coverage.","games":len(games),"playerGames":len(seen),"validated":["Michael Jordan 32,292 points","Bill Russell 14,522 points","Wilt Chamberlain 31,419 points"]})
+save(pathlib.Path("manifest.json"),{"league":"NBA-ALL","players":len(index),"teams":len(ti),"playerSeasons":sorted(coverage.items()),"teamSeasons":sorted(set(g[0] for g in games.values())),"source":"Eoin Moore, historical NBA data and player box scores","sourceUrl":"https://www.kaggle.com/datasets/"+SLUG,"license":"CC0 1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","note":"Season ending year. Aggregated from supplied box scores; historically unrecorded fields stay null. Rosters list recorded participants. Career totals reflect imported game coverage.","games":len(games),"playerGames":len(seen),"importedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sourceVersion":meta.get("currentVersionNumber"),"sourceUpdatedAt":meta.get("lastUpdated"),"sourceFiles":SOURCE_FILES,"discrepancies":issues,"validated":["Michael Jordan 32,292 points","Bill Russell 14,522 points"],"validationStatus":"passed-with-explicit-source-discrepancy" if issues else "passed"})
 (ROOT/"LICENSE.txt").write_text("Eoin Moore historical NBA data and player box scores, CC0 1.0. https://www.kaggle.com/datasets/"+SLUG+"\nhttps://creativecommons.org/publicdomain/zero/1.0/\nTransformed into historical player, career, and franchise aggregates.\n")
-print("NBA ALL ERA VALIDATED",len(index),len(ti),len(games),flush=True)
+save(pathlib.Path("quality-issues.json"),issues)
+print("NBA ALL ERA IMPORTED",len(index),len(ti),len(games),flush=True)
