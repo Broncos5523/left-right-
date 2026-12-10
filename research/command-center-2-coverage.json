@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T13:22:36Z",
-  "revision": "Verified championship, selected career, annual football leader and historical awards archives",
+  "generatedAt": "2026-12-10T13:27:00Z",
+  "revision": "Verified championship, career, leader, MVP, MLB and extended awards archives",
   "archives": [
     {
       "league": "MLB",
@@ -103,6 +103,12 @@
       "players": null,
       "years": "Through 2025; varies by award",
       "status": "12101 award records across 85 award types; source identity and league retained"
+    },
+    {
+      "league": "Extended historical awards",
+      "players": null,
+      "years": "1933–2026, varies by award",
+      "status": "14 verified categories; 790 recipient rows; WNBA coach award benchmark corrected, pending rerun"
     }
   ],
   "limitations": [
