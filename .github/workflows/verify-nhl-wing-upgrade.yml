@@ -1,0 +1,25 @@
+name: Verify NHL wing upgrade
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - nhl-wing-enhancements-v1.js
+      - .github/workflows/verify-nhl-wing-upgrade.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect verified NHL data fields
+        run: |
+          node --input-type=module <<'JS'
+          const get=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json()};
+          const e=await get('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892893');
+          console.log('ESPN_NHL_SCHEMA',JSON.stringify({keys:Object.keys(e),teams:e.header?.competitions?.[0]?.competitors?.map(c=>({id:c.team.id,abbr:c.team.abbreviation})),groups:e.boxscore?.players?.[0]?.statistics?.map(g=>({keys:g.keys,labels:g.labels,first:g.athletes?.[0]})),play:e.plays?.find(p=>/penalty/i.test(p.type?.text||'')),shot:e.plays?.find(p=>/shot/i.test(p.type?.text||''))}).slice(0,18000));
+          const base='https://api-web.nhle.com/v1/gamecenter/2026020498/';
+          const [p,b]=await Promise.all([get(base+'play-by-play'),get(base+'boxscore')]);
+          console.log('OFFICIAL_NHL_SCHEMA',JSON.stringify({keys:Object.keys(p),code:p.situationCode,clock:p.clock,period:p.periodDescriptor,boxKeys:Object.keys(b),boxSituation:b.situation,teams:[p.awayTeam,p.homeTeam],roster:p.rosterSpots?.slice(0,2),penalties:p.plays?.filter(x=>x.typeDescKey==='penalty').slice(-3),shots:p.plays?.filter(x=>x.typeDescKey==='shot-on-goal').slice(-2),goals:p.plays?.filter(x=>x.typeDescKey==='goal').slice(-2),players:b.playerByGameStats?.awayTeam}).slice(0,24000));
+          JS
