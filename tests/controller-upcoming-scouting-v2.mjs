@@ -88,15 +88,16 @@ test('new iPhone sheet is cached separately without changing existing Stats or T
  assert.match(styles,/vaSeasonCard/);
  assert.match(styles,/vaSeasonTrack/);
 });
-test('actual published Arizona Kansas State summary renders meaningful pregame charts',async()=>{
+test('actual ESPN summary respects transition from pregame season averages to live or final game totals',async()=>{
  const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401856865',{signal:AbortSignal.timeout(13000)});
  assert.equal(r.status,200);
- const data=await r.json();
- const {api}=harness(data);
- console.log('SCOUTING_FEED_SCHEMA',JSON.stringify({state:data.header?.competitions?.[0]?.status?.type?.state,teams:data.boxscore?.teams?.map(t=>({id:t.team?.id,stats:t.statistics?.map(s=>({name:s.name,label:s.label,displayValue:s.displayValue}))}))}));
- const rows=Array.from(api.helpers.pregameRows(data,game));
- assert.ok(rows.length>=6,'Expected at least six published season averages');
- const points=rows.find(x=>x.key==='totalpointspergame');
- assert.ok(points?.away>0&&points?.home>0);
- console.log('VERIFIED_REAL_PREGAME_CHART',JSON.stringify({game:game.id,statCount:rows.length,points:points&&{Arizona:points.away,KansasState:points.home}}));
+ const data=await r.json(),state=data.header?.competitions?.[0]?.status?.type?.state;
+ assert.ok(['pre','in','post'].includes(state),'Verified game status required');
+ const {api}=harness(data),rows=Array.from(api.helpers.pregameRows(data,game));
+ if(state==='pre'){
+  assert.ok(rows.length>=6,'Expected published season averages');
+  const points=rows.find(x=>x.key==='totalpointspergame');
+  assert.ok(points?.away>0&&points?.home>0);
+ }else assert.equal(rows.length,0,'Live/final stats must never appear as season averages');
+ console.log('VERIFIED_REAL_SCOUTING_STATUS',state,rows.length);
 });
