@@ -26,7 +26,17 @@ for (const [name, engine] of [['Chromium',chromium],['WebKit',webkit]]) test(nam
     await open('[data-championship-open]','Championship history','88 matching seasons');
     await open('[data-pro-champ-open]','Professional championship history','60 matching titles');
     await open('[data-cfb-champ-open]','College football championship history','390 matching selections');
-    await open('[data-selected-career-open]','Historical career tables','220 of 296');
+    const careers=JSON.parse(fs.readFileSync('historical-data/selected-careers/archive.json','utf8'));
+    const careerCoverage=careers.profiles.length+' of '+careers.requested+' source articles imported';
+    await open('[data-selected-career-open]','Historical career tables',careerCoverage);
+    await page.locator('[data-selected-career-open]').first().click();
+    await modal.getByText(careerCoverage,{exact:false}).waitFor();
+    await modal.locator('#selectedCareerQuery').fill('John Elway');
+    await modal.locator('#selectedCareerForm button[type=submit]').click();
+    await modal.locator('[data-selected-career="John_Elway"]').click();
+    await modal.getByRole('heading',{name:'John Elway',exact:true}).waitFor();
+    assert.ok(await modal.locator('table').count()>0);
+    await modal.locator('[data-close]').click();
     await open('[data-annual-leaders]','Historical football league leaders','95 matching leader records');
     await open('[data-mvp-open]','Historical award winners','71 matching awards');
     await open('[data-mlb-awards-open]','MLB historical awards','212 matching award records');
