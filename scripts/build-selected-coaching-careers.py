@@ -36,7 +36,8 @@ def grid(table):
             out.append([occupied.get((i,c),'') for c in range(width)])
     return out
 def fetch(title):
-    url=URL+urllib.parse.quote(title.replace(' ','_'),safe='()')
+    aliases={"Mike D’Antoni":"Mike D'Antoni","Sean Miller (basketball)":"Sean Miller","Roy Williams (basketball)":"Roy Williams (basketball coach)"}
+    url=URL+urllib.parse.quote(aliases.get(title,title).replace(' ','_'),safe='()')
     request=urllib.request.Request(url,headers={'User-Agent':'ManCaveSportsBook historical research (personal noncommercial project)'})
     with urllib.request.urlopen(request,timeout=30) as r:
         raw=r.read(5000001);final_url=r.geturl()
@@ -72,20 +73,22 @@ def fetch(title):
                 if col<len(h) and h[col] and (not labels or h[col]!=labels[-1]):labels.append(h[col])
             headers.append(' / '.join(labels) or 'Column '+str(col+1))
         if not re.search(r'year|season',headers[0],re.I):continue
-        if not re.search(r'\b(?:w|l|wins?|losses|won|lost|record|pct|games|finish|conference)\b|%', ' '.join(headers),re.I):continue
+        if not re.search(r'\b(?:w|l|wins?|losses|won|lost|record|pct|games|finish|conference|overall|bowl|playoffs)\b|%', ' '.join(headers),re.I):continue
         seasons=[];totals=[]
         for row in g[first:]:
             if len(row)!=width:continue
             if YEAR.fullmatch(row[0]):seasons.append(row)
-            elif TOTAL.fullmatch(row[0]):totals.append(row)
+            elif TOTAL.fullmatch(row[0].strip().rstrip(':')):totals.append(row)
         if not seasons:continue
         tables.append(dict(context=context,headers=headers,seasons=seasons,reportedTotals=totals))
     if not tables:raise ValueError('no verified season table shape')
     return dict(id=title.replace(' ','_'),name=name,sourceUrl=canonical.get('href',final_url) if canonical else final_url,revision=rev.get('content') if rev else None,sourceSha256=hashlib.sha256(raw).hexdigest(),tables=tables,groups=[g for g,players in GROUPS.items() if title in players])
 titles=list(dict.fromkeys(t for ts in GROUPS.values() for t in ts))
 profiles=[];missing=[]
+existing=ROOT/'selected-coaches.json'
+prior={p['id']:p for p in json.loads(existing.read_text()).get('profiles',[])} if existing.exists() else {}
 def task(t):
-    try:return t,fetch(t),None
+    try:return t,prior.get(t.replace(' ','_')) or fetch(t),None
     except Exception as e:return t,None,str(e)[:240]
 with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
     for title,p,error in ex.map(task,titles):
