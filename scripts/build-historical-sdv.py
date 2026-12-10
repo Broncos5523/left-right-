@@ -3,6 +3,7 @@
 Keep source season/measure definitions; do not sum averages or assign traded players' combined totals to a single franchise.
 """
 import csv, io, json, pathlib, urllib.request, urllib.error, collections, concurrent.futures, sys, re, math
+from historical_counting import extract as explicit_counts,combine as combine_counts
 BASE="https://github.com/sportsdataverse/sportsdataverse-data/releases/download/"
 CONFIG={
  "nba":("nba_stats","hoopR-nba-stats-data",range(1997,2027),"NBA Stats"),
@@ -104,11 +105,7 @@ def main(l):
             for (pid,tid),rec in grouped.items():
                 players[pid]["seasons"].append(rec);count+=1
                 # Only explicitly named totals, never points-per-game or percentage averages.
-                metrics={}
-                for k,v in rec["stats"].items():
-                    short=norm(k.split(":",1)[-1])
-                    if short in ("totalpoints","totalrebounds","totalassists","totalsteals","totalblocks","totalturnovers","gamesplayed"):
-                        metrics[short]=n(v)
+                metrics=explicit_counts(rec["stats"])
                 if metrics:teams[tid]["leaderRows"][pid].append(metrics)
             for r in ts:
                 tid=ident(r.get("team_id"));stat=txt(r.get("stat_name")) or txt(r.get("stat_label"))
@@ -152,15 +149,8 @@ def main(l):
         ys=[s["year"] for s in p["seasons"]]
         p["totals"]={}
         if l in ("ncaab","wnba"):
-            allowed={"totalpoints","totalrebounds","totalassists","totalsteals","totalblocks","totalturnovers","gamesplayed"}
-            groups=[]
-            for rec in p["seasons"]:
-                metrics={}
-                for k,v in rec["stats"].items():
-                    short=norm(k.split(":",1)[-1])
-                    if short in allowed:metrics[short]=n(v)
-                groups.append(metrics)
-            if groups:p["reportedCountingTotals"]={k:sum(r[k] for r in groups) for k in sorted(allowed) if all(r.get(k) is not None for r in groups)}
+            groups=[explicit_counts(rec["stats"]) for rec in p["seasons"]]
+            p["reportedCountingTotals"]=combine_counts(groups)
         for kind in ("regularseason","playoffs"):
             group=[s["stats"] for s in p["seasons"] if s["type"]==kind]
             if group:

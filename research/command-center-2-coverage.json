@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T08:17:04.594102+00:00",
+  "generatedAt": "2026-12-10T08:33:05.986323+00:00",
   "revision": "20585836e6f6c1f4706d1c2f2d0c718b5facbb4f baseline + review branch",
   "archives": [
     {
@@ -49,15 +49,43 @@
       "players": null,
       "years": "1960\u20131969 / 1946\u20131949",
       "status": "117 roster team-seasons; individual statistics incomplete"
+    },
+    {
+      "league": "NBA extended source",
+      "players": 4927,
+      "years": "1946\u201347 through current season",
+      "status": "Imported with explicit source discrepancy; sparse early eras and 2021\u201322 player coverage"
+    },
+    {
+      "league": "NFL draft snapshots",
+      "players": 11173,
+      "years": "1980\u20132026",
+      "status": "12927 picks; reported career snapshots, not per-season coverage"
+    },
+    {
+      "league": "ABA",
+      "players": null,
+      "years": "1967\u20131976",
+      "status": "9 seasons, 95 team-seasons; individual statistics incomplete"
     }
   ],
   "limitations": [
-    "NBA all-era import is being independently audited. Known Wilt Chamberlain source sum: 31,417 versus official 31,419; no silent correction.",
+    "NBA extended source retains 31,417 Wilt points versus 31,419 official. Sparse early seasons and incomplete player rows in 2021\u201322 are explicitly flagged.",
+    "ABA now has attributed standings, champions and named venues for all nine seasons; individual player statistics and comprehensive franchise continuity remain incomplete.",
     "NFL individual statistics before 1999 and AFL/AAFC career statistics remain incomplete. One old downloadable NFL dataset has an unknown license.",
     "NCAA football player statistics before 2004 and NCAA basketball before 2003 are not complete. Early program identities are not player statistics.",
-    "ABA structured statistics and comprehensive awards, draft history, venue histories and franchise records are not yet complete. Research links are not structured database coverage.",
     "The existing cinematic video ID was not found in the connected HeyGen account. No verified footage or original room reference was recovered.",
     "Physical TV playback and live authenticated command acceptance still require verification. Mocked transport tests do not establish production authentication.",
     "Historical search excludes 31 obvious Team aggregate rows from player results. Published archive player counts include these upstream identities."
+  ],
+  "completedDuringReview": [
+    "Universal indexed historical search with separate provider identities",
+    "Corrected WNBA and NCAA basketball derived counting totals; Diana Taurasi 10646 points, Stephen Curry 2635 points",
+    "NFL draft class explorer and career snapshots for drafted players from 1980",
+    "ABA 9-season standings, champions and arena names",
+    "Current home-venue retrieval for all seven team directories",
+    "Honors index, 414 MLB/NFL records; earlier NFL and other leagues remain partial",
+    "Four-factor, TS and possession calculations with explicit estimate labels; NHL event-derived possession intelligence; measured MLB pitch movement",
+    "Same-origin authenticated controls with readback to TV wall; production command acceptance still not verified"
   ]
 }

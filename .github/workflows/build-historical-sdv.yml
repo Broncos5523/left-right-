@@ -1,6 +1,7 @@
 name: Build four-league historical archives
 on:
   push:
+    branches: [main]
     paths:
       - scripts/build-historical-sdv.py
       - .github/workflows/build-historical-sdv.yml
@@ -55,5 +56,5 @@ jobs:
           git add historical-data
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Publish validated SportsDataverse historical league archives"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin HEAD:"$GITHUB_REF_NAME"

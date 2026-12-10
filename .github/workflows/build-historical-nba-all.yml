@@ -5,6 +5,9 @@ on:
       - scripts/build-historical-nba-all.py
       - .github/workflows/build-historical-nba-all.yml
   workflow_dispatch:
+concurrency:
+  group: historical-import-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:

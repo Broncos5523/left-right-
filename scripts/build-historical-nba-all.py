@@ -85,19 +85,20 @@ def name_at(tid,y):
     eras=history[tid]
     matches=[r for r in eras if r["from"] is not None and r["through"] is not None and r["from"]<=y-1<=r["through"]]
     return matches[-1]["name"] if matches else teams[tid]["name"]
-playerseasons=collections.defaultdict(dict);seen=set()
+playerseasons=collections.defaultdict(dict);seen=set();accepted_games=collections.defaultdict(set);diagnostics=collections.defaultdict(collections.Counter);sample2022=[]
 for r in records("PlayerStatistics.csv"):
     gid=idstr(r.get("gameId"));pid=idstr(r.get("personId"));tid=idstr(r.get("playerteamId"))
     if gid not in games or not pid or not tid:continue
-    y,k,h,a=games[gid]
-    if tid not in (h,a):continue
+    y,k,h,a=games[gid];diagnostics[y]["sourceRows"]+=1
+    if y==2022 and len(sample2022)<3:sample2022.append(r)
+    if tid not in (h,a):diagnostics[y]["teamIdentityRejected"]+=1;continue
     stats=values(r,y)
-    if stats["pts"] is None:continue
+    if stats["pts"] is None:diagnostics[y]["missingPoints"]+=1;continue
     comment=str(r.get("comment") or "").lower().strip()
     if comment and any(x in comment for x in ("dnp","did not play","did not dress","inactive","not with team","suspended")):continue
     key=(gid,pid)
     if key in seen:continue
-    seen.add(key)
+    seen.add(key);accepted_games[y].add(gid);diagnostics[y]["acceptedPlayerGames"]+=1
     if pid not in people:
         name=" ".join(filter(None,(r.get("firstName"),r.get("lastName")))).strip()
         if not name:continue
@@ -106,6 +107,11 @@ for r in records("PlayerStatistics.csv"):
     acc=playerseasons[pid].setdefault((y,k,tid),{})
     add(acc,{"gp":1,**stats})
 assert len(seen)>1000000,len(seen)
+season_coverage=[]
+for year in sorted(set(g[0] for g in games.values())):
+    total=sum(g[0]==year for g in games.values());covered=len(accepted_games[year]);season_coverage.append({"endingYear":year,"sourceGames":total,"gamesWithPlayerRows":covered,"share":round(covered/total,4),"diagnostics":dict(diagnostics[year])})
+print("SEASON COVERAGE",json.dumps(season_coverage),flush=True)
+print("2022 SOURCE SAMPLES",json.dumps(sample2022),flush=True)
 shards=collections.defaultdict(dict);index=[];coverage=collections.Counter()
 for pid,rows in playerseasons.items():
     p={"id":pid,**people[pid],"seasons":[],"totals":{}}
@@ -145,7 +151,7 @@ for tid,t in teams.items():
     t["leaders"]={k:sorted(v,key=lambda r:(-r[2],r[1]))[:100] for k,v in leaders.items()};ti.append([tid,t["name"],t["aliases"]])
     save(pathlib.Path("teams")/(tid+".json"),t)
 save(pathlib.Path("teams-index.json"),sorted(ti,key=lambda x:x[1]))
-save(pathlib.Path("manifest.json"),{"league":"NBA-ALL","players":len(index),"teams":len(ti),"playerSeasons":sorted(coverage.items()),"teamSeasons":sorted(set(g[0] for g in games.values())),"source":"Eoin Moore, historical NBA data and player box scores","sourceUrl":"https://www.kaggle.com/datasets/"+SLUG,"license":"CC0 1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","note":"Season ending year. Aggregated from supplied box scores; historically unrecorded fields stay null. Rosters list recorded participants. Career totals reflect imported game coverage.","games":len(games),"playerGames":len(seen),"importedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sourceVersion":meta.get("currentVersionNumber"),"sourceUpdatedAt":meta.get("lastUpdated"),"sourceFiles":SOURCE_FILES,"discrepancies":issues,"validated":["Michael Jordan 32,292 points","Bill Russell 14,522 points"],"validationStatus":"passed-with-explicit-source-discrepancy" if issues else "passed"})
+save(pathlib.Path("manifest.json"),{"league":"NBA-ALL","players":len(index),"teams":len(ti),"playerSeasons":sorted(coverage.items()),"teamSeasons":sorted(set(g[0] for g in games.values())),"source":"Eoin Moore, historical NBA data and player box scores","sourceUrl":"https://www.kaggle.com/datasets/"+SLUG,"license":"CC0 1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","note":"Season ending year. Source early-era games are incomplete, and the source includes only 30 franchise identities. This is not a complete all-franchise NBA/BAA archive. Player tables and career sums reflect supplied box-score coverage; consult seasonGameCoverage. Historically unrecorded fields stay null. Rosters list recorded participants.","games":len(games),"playerGames":len(seen),"seasonGameCoverage":season_coverage,"importedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sourceVersion":meta.get("currentVersionNumber"),"sourceUpdatedAt":meta.get("lastUpdated"),"sourceFiles":SOURCE_FILES,"discrepancies":issues,"validated":["Michael Jordan 32,292 points","Bill Russell 14,522 points"],"validationStatus":"passed-with-explicit-source-discrepancy" if issues else "passed"})
 (ROOT/"LICENSE.txt").write_text("Eoin Moore historical NBA data and player box scores, CC0 1.0. https://www.kaggle.com/datasets/"+SLUG+"\nhttps://creativecommons.org/publicdomain/zero/1.0/\nTransformed into historical player, career, and franchise aggregates.\n")
 save(pathlib.Path("quality-issues.json"),issues)
 print("NBA ALL ERA IMPORTED",len(index),len(ti),len(games),flush=True)

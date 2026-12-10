@@ -19,7 +19,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: python3 scripts/fix-reported-counting-totals.py
+      - run: python3 tests/historical-counting-totals.py
       - run: node --test tests/command-center-2-metrics.cjs tests/historical-archives-audit.mjs tests/command-center-2-release-audit.mjs
+      - run: python3 scripts/build-historical-research.py
+      - run: python3 scripts/build-historical-aba.py
       - run: python3 scripts/build-historical-search.py
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium

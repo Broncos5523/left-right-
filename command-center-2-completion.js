@@ -24,7 +24,7 @@
   }
   ccGlobalSearch=async function(q){const seq=++archiveSeq;const p=original.search(q);if(String(q||'').trim())searchArchives(String(q).trim(),seq);return p};
   ccSearchPage=function(){return original.searchPage()+'<section class="panel"><h3>Indexed historical results</h3><p class="sub">Records retain their source identities. Identical names and different source IDs stay separate.</p>'+(archiveBusy?'<p role="status">Searching historical indexes…</p>':'')+archiveHits.map((x,i)=>'<button class="ency-row" data-archive-hit="'+i+'"><span>'+E(x.name)+'</span><small>'+E([x.league,x.kind,x.era,x.provider].filter(Boolean).join(' · '))+' ›</small></button>').join('')+(!archiveBusy&&!archiveHits.length?'<p class="sub">No indexed matches in the available archives.</p>':'')+(archiveWarnings.length?'<p class="warning">Indexes unavailable: '+E(archiveWarnings.join(', '))+'</p>':'')+'</section>'};
-  document.addEventListener('click',e=>{const el=e.target.closest('[data-archive-hit]');if(!el)return;const x=archiveHits[Number(el.dataset.archiveHit)];if(!x)return;if(x.dir==='mlb')mlbArchiveOpen(x.kind,x.id);else if(x.dir==='nfl')nflArchiveOpen(x.kind,x.id);else{sdvLeague=x.dir;sdvOpen(x.kind,x.id)}});
+  document.addEventListener('click',e=>{const el=e.target.closest('[data-archive-hit]');if(!el)return;const x=archiveHits[Number(el.dataset.archiveHit)];if(!x)return;if(x.dir==='nfl-draft'){window.MCSBResearch?.openNFLPlayer(x.id);return}if(x.dir==='mlb')mlbArchiveOpen(x.kind,x.id);else if(x.dir==='nfl')nflArchiveOpen(x.kind,x.id);else{sdvLeague=x.dir;sdvOpen(x.kind,x.id)}});
 
   // Keep authenticated controls in one persistent, same-origin frame. Selection
   // opens the existing send dialog; commands still require its explicit Send.
@@ -71,6 +71,8 @@
       [ftm,fta]=ccPair(ccStat(r,'freeThrowsMade-freeThrowsAttempted','FT'));
     return {fgm,fga,threeMade,threeAtt,ftm,fta,pts:M.number(g[side].score),orb:ccNumber(r,'offensiveRebounds','OREB'),drb:ccNumber(r,'defensiveRebounds','DREB'),tov:ccNumber(r,'totalTurnovers','turnovers','TO')};
   })}
+  fullAnalytics=function(g){const route=analyticsRoutes[g.league]+'?event='+encodeURIComponent(g.event)+(g.league==='NCAAF'?'&league=cfb':g.league==='NFL'?'&league=nfl':'');return '<section class="panel"><h3>Advanced Analytics Center</h3><p class="sub">The approved television analytics layout for this matchup. Rotate your phone for a larger view.</p><button data-embed-analytics="'+E(route)+'">Show full analytics here</button><a class="live-link" target="_blank" rel="noopener" href="./'+E(route)+'">Open analytics full screen ↗</a><div class="cc-board-preview"></div></section>'};
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-embed-analytics]');if(!b)return;const route=b.dataset.embedAnalytics;if(!Object.values(analyticsRoutes).some(x=>route.startsWith(x+'?event=')))return;const frame=document.createElement('iframe');frame.title='Approved sport analytics dashboard';frame.src='./'+route;frame.loading='lazy';frame.style.cssText='width:100%;aspect-ratio:16/9;border:1px solid #375069;margin-top:10px;background:black';b.closest('.panel').querySelector('.cc-board-preview').replaceChildren(frame);b.disabled=true});
   function extraBasket(g,d){const v=M.basketball(...basketballInputs(g,d));return ccTable(g,'Four factors & efficiency',[
     ['Effective FG %',...v.map(x=>pct(x.efg))],['Turnover %',...v.map(x=>pct(x.turnoverRate))],['Offensive rebound %',...v.map(x=>pct(x.offensiveReboundRate))],['Free throws made / FGA',...v.map(x=>fixed(x.freeThrowRate))],
     ['True shooting % · estimate',...v.map(x=>pct(x.ts))],['Possessions · estimate',...v.map(x=>fixed(x.possessions))],['Points / 100 possessions · estimate',...v.map(x=>fixed(x.offensiveRating))]
@@ -98,7 +100,7 @@
   }
   sdvPlayer=function(p){let out=original.sdv(p);if(arr(p.sourceDiscrepancies).length)out='<section class="panel warning"><h3>Source discrepancy</h3>'+p.sourceDiscrepancies.map(x=>'<p>'+E(x.stat)+': source '+E(x.sourceValue)+'; reference '+E(x.referenceValue)+'. '+E(x.note)+'</p>').join('')+'</section>'+out;
     const rows=arr(p.seasons).filter(r=>r.type==='regularseason'),keys=sdvKeys(rows).filter(k=>rows.every(r=>M.number(r.stats?.[k])!==null));const key=keys.includes('pts')?'pts':keys[0];
-    if(key){const groups=new Map();for(const r of rows){const v=M.number(r.stats[key]);if(v!==null)groups.set(r.year,(groups.get(r.year)||0)+v)}out+='<section class="panel"><h3>Career season chart · '+E(key)+'</h3><p class="sub">Regular-season counting totals by ending year. Traded-team stints combine within the same provider identity.</p>'+chart([...groups].sort((a,b)=>a[0]-b[0]).map(([y,v])=>({y:Number(y),v})),key)+'</section>'}return out;
+    if(key){const groups=new Map();for(const r of rows){const v=M.number(r.stats[key]);if(v!==null)groups.set(r.year,(groups.get(r.year)||0)+v)}out+='<section class="panel"><h3>Career season chart · '+E(key)+'</h3><p class="sub">Regular-season counting totals by ending year. Traded-team stints combine within the same provider identity.</p>'+chart([...groups].sort((a,b)=>a[0]-b[0]).map(([y,v])=>({y:Number(y),v})),key)+'</section>'}if(!key){const reported=arr(p.seasons).filter(r=>r.type==='reported'&&M.number(r.stats?.['totals:points'])!==null);if(reported.length>1){const years=new Map();for(const r of reported)years.set(r.year,(years.get(r.year)||0)+M.number(r.stats['totals:points']));out+='<section class="panel"><h3>Season scoring chart</h3><p class="sub">Explicitly reported season point totals. Postseason identity is not inferred.</p>'+chart([...years].sort((a,b)=>a[0]-b[0]).map(([y,v])=>({y:Number(y),v})),'Points')+'</section>'}}return out;
   };
 
   const toolsList=[['coverage','DATA COVERAGE','Published archive counts and remaining gaps'],['hall','HALL OF LEGENDS','Inductees and sourced career research'],['stadiums','STADIUM DATABASE','Team venues and historical arena research'],['rules','RULES & TERMINOLOGY','League rulebooks and definitions'],['aba','ABA ARCHIVE','League, franchise and player history']];
@@ -108,7 +110,7 @@
   async function coverage(){if(!coverageData&&!coverageError)try{coverageData=await json('./research/command-center-2-coverage.json')}catch{coverageError='Coverage report not installed for this build.'}renderCoverage()}
   function renderCoverage(){modal('<h2>Verified archive coverage</h2>'+(coverageError?'<p>'+E(coverageError)+'</p>':!coverageData?'<p>Loading coverage…</p>':'<p class="sub">Audit '+E(coverageData.generatedAt)+' · '+E(coverageData.revision)+'</p>'+ccDataTable(['Archive','Player IDs','Seasons','Status'],coverageData.archives.map(x=>[x.league,x.players??'Official API',x.years,x.status]))+'<h3>Remaining limitations</h3>'+coverageData.limitations.map(x=>'<p class="sub">'+E(x)+'</p>').join('')))}
   document.addEventListener('click',e=>{const b=e.target.closest('[data-research-tool]');if(!b)return;const type=b.dataset.researchTool;
-    if(type==='coverage'){renderCoverage();coverage();return}
+    if(type==='coverage'){renderCoverage();coverage();return}if(window.MCSBResearch?.open(type))return;
     const q={hall:'Basketball Hall of Fame Pro Football Hall of Fame Hockey Hall of Fame Baseball Hall of Fame',stadiums:'List of stadiums in North America',rules:'Sports rules terminology',aba:'American Basketball Association 1967 1976'}[type];
     ccEncyclopedia(q);
   });
@@ -120,7 +122,7 @@
     const rows=Array.from(body.rows).map((r,i)=>({r,i,v:r.cells[col]?.textContent?.trim()||''}));rows.sort((a,b)=>{const empty=x=>!x||x==='—';if(empty(a.v)||empty(b.v))return Number(empty(a.v))-Number(empty(b.v));const n=x=>M.number(x.replace(/,/g,'').replace(/%$/,'')),an=n(a.v),bn=n(b.v);return (an!==null&&bn!==null?an-bn:a.v.localeCompare(b.v,undefined,{numeric:true}))*dir||a.i-b.i});rows.forEach(x=>body.append(x.r));table.querySelectorAll('th').forEach(x=>x.removeAttribute('aria-sort'));th.setAttribute('aria-sort',dir===1?'ascending':'descending');
   });
   document.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)&&e.target.matches('th[data-sort-column]')){e.preventDefault();e.target.click()}});
-  function polish(){document.querySelectorAll('#page table').forEach(t=>t.querySelectorAll('th').forEach((h,i)=>{h.dataset.sortColumn=i;h.tabIndex=0;h.title='Sort by '+h.textContent;h.setAttribute('role','columnheader')}));}
+  function polish(){document.getElementById('brandPick')?.closest('.panel')?.remove();document.querySelectorAll('#page table').forEach(t=>t.querySelectorAll('th').forEach((h,i)=>{h.dataset.sortColumn=i;h.tabIndex=0;h.title='Sort by '+h.textContent;h.setAttribute('role','columnheader')}));}
   render=function(){original.render();polish()};
   render();
 })();

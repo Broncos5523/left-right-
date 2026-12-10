@@ -58,10 +58,10 @@ try{
  await page.locator('#ccCloseControl').click();await page.locator('[data-close]').click();
  await page.locator('.games [data-detail=analytics]').first().click();await page.locator('[data-detail=deep]').click();
  await page.getByRole('heading',{name:'Four factors & efficiency',exact:true}).waitFor();
- assert.ok((await page.locator('#page').innerText()).includes('56.3%'));await page.locator('th[data-sort-column]').first().click();
+ assert.ok((await page.locator('#page').innerText()).includes('56.3%'));await page.locator('[data-detail=box]').click();await page.locator('th[data-sort-column]').first().click();
  assert.equal(await page.locator('th[aria-sort=ascending]').count(),1);
  evidence.push('Basketball four factors, explicit estimates, interactive table sorting');
- await page.screenshot({path:'review-evidence/iphone-analytics.png',fullPage:true});
+ await page.locator('[data-detail=deep]').click();await page.screenshot({path:'review-evidence/iphone-analytics.png',fullPage:true});
  assert.deepEqual(errors,[]);assert.deepEqual(unexpectedWrites,[]);
  fs.writeFileSync('review-evidence/browser-results.json',JSON.stringify({status:'passed',viewport:'390×844',evidence,errors,productionWrites:unexpectedWrites,transport:'mock Firebase; real existing command handlers'},null,2));
  console.log('PASS',evidence.join('; '));
