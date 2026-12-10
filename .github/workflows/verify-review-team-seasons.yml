@@ -24,5 +24,9 @@ jobs:
           git add review-data/favorite-team-seasons.json
           git diff --cached --quiet && exit 0
           git commit -m "Publish favorite-team season verification data"
-          git pull --rebase
-          git push
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
