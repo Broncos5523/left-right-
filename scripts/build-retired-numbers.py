@@ -10,7 +10,7 @@ def parse(soup,league):
         if t.name!='table':
             heading=clean(t).replace('[edit]','').strip().lower();continue
         if 'wikitable' not in t.get('class',[]) or t.find_parent('table'):continue
-        if heading not in ('retired numbers','list','former retired numbers','unofficially retired numbers','honoured numbers','former honoured numbers','list of retired numbers','list of pending number retirements'):continue
+        if heading not in ('retired numbers','list','former retired numbers','unofficially retired numbers','honoured numbers','former honoured numbers','list of retired numbers','list of all-time retired numbers','list of pending number retirements'):continue
         if league=='WNBA' and heading!='retired numbers':continue
         for sup in t.select('sup,.reference,.sortkey'):sup.decompose()
         occ={};headers=None
@@ -47,7 +47,8 @@ def parse(soup,league):
             try:
                 if datetime.datetime.strptime(date,'%B %d, %Y').date()>datetime.date(2026,12,10):status='scheduled'
             except ValueError:pass
-            if int(number)>99:status='symbolic honor / check status'
+            if team=='All MLB':status='league-wide retirement'
+            if int(number)>99 or (league=='MLB' and player in ('Bud Selig','Gene Autry','August Busch, Jr.')):status='symbolic honor / check status'
             key=(number,player,team,status)
             records[key]=dict(number=number,player=player,team=team,date=date,status=status)
     return sorted(records.values(),key=lambda r:(r['team'],int(r['number']),r['player']))
