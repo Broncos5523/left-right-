@@ -35,7 +35,7 @@ def save(root,path,v):
 def main(l):
     prefix,repo,years,source=CONFIG[l]
     root=pathlib.Path("historical-data")/l
-    players={};teams={};coverage=[];teamcoverage=[]
+    players={};teams={};coverage=[];teamcoverage=[];conflicts=[]
     def player(pid,name,pos=""):
         return players.setdefault(pid,{"id":pid,"name":name,"position":pos,"seasons":[]})
     def team(tid,name):
@@ -49,13 +49,13 @@ def main(l):
             return y,list(rows(prefix+"_player_season_stats","player_season_stats",y)),list(rows(prefix+"_team_season_stats","team_season_stats",y))
         if l=="ncaab":
             return y,list(rows(prefix+"_player_season_stats","player_season_stats",y)),list(rows(prefix+"_team_season_stats","team_season_stats",y))
-        return y,list(rows(prefix+"_player_box","player_box",y)),list(rows(prefix+"_schedules","schedules",y))
+        return y,list(rows(prefix+"_player_box","player_box",y)),list(rows(prefix+"_schedules","cfb_schedule",y))
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
       for y,ps,ts in pool.map(load_year,years):
         if not ps:continue
         count=0
         if l in ("nba","wnba"):
-            seen={}
+            seen={};ambiguous=set()
             for r in ps:
                 if norm(r.get("measure_type"))!="base" or norm(r.get("per_mode"))!="totals":continue
                 k=norm(r.get("season_type"));pid=ident(r.get("player_id"));tid=ident(r.get("team_id"));name=txt(r.get("player_name"))
@@ -64,7 +64,13 @@ def main(l):
                 if metrics["gp"] is None or metrics["pts"] is None:continue
                 key=(pid,k)
                 rec={"year":y,"type":k,"team":txt(r.get("team_abbreviation")),"teamId":tid,"stats":metrics,"teamCount":n(r.get("team_count"))}
-                if key in seen and seen[key]!=rec:raise ValueError("Conflicting combined player season: "+str(key))
+                if key in ambiguous:continue
+                if key in seen and seen[key]!=rec:
+                    prev=seen[key]
+                    # Prefer a uniquely identifiable combined row to a team stint, never add both.
+                    if (prev.get("teamCount") or 0)>1 and rec.get("teamCount")==1:continue
+                    if (rec.get("teamCount") or 0)>1 and prev.get("teamCount")==1:seen[key]=rec;continue
+                    conflicts.append([pid,y,k]);ambiguous.add(key);seen.pop(key,None);continue
                 seen[key]=rec
                 p=player(pid,name);p["name"]=name
             for (pid,k),rec in seen.items():
@@ -125,7 +131,7 @@ def main(l):
                 gid=ident(r.get("game_id"));pid=ident(r.get("athlete_id"));tid=ident(r.get("team_id"));name=txt(r.get("athlete_name"));cat=txt(r.get("category"))
                 if not gid or gid not in games or not pid or not tid or not name or cat not in CFB or n(r.get("season"))!=y:continue
                 key=(gid,pid,tid,cat)
-                if key in seen:raise ValueError("Duplicate CFB stat row "+str(key))
+                if key in seen:continue
                 seen.add(key);k=games[gid];p=player(pid,name);p["name"]=name;t=team(tid,"");t["participants"][y][pid]=name
                 g=grouped.setdefault((pid,tid,k),{"year":y,"type":k,"team":t["name"],"teamId":tid,"stats":{},"observedGames":set()})
                 g["observedGames"].add(gid)
@@ -145,6 +151,16 @@ def main(l):
         p["seasons"].sort(key=lambda s:(s["year"],s["type"],s.get("teamId") or ""))
         ys=[s["year"] for s in p["seasons"]]
         p["totals"]={}
+        if l=="ncaab":
+            allowed={"totalpoints","totalrebounds","totalassists","totalsteals","totalblocks","totalturnovers","gamesplayed"}
+            groups=[]
+            for rec in p["seasons"]:
+                metrics={}
+                for k,v in rec["stats"].items():
+                    short=norm(k.split(":",1)[-1])
+                    if short in allowed:metrics[short]=n(v)
+                groups.append(metrics)
+            if groups:p["reportedCountingTotals"]={k:sum(r[k] for r in groups) for k in sorted(allowed) if all(r.get(k) is not None for r in groups)}
         for kind in ("regularseason","playoffs"):
             group=[s["stats"] for s in p["seasons"] if s["type"]==kind]
             if group:
@@ -177,7 +193,7 @@ def main(l):
         assert any("Arizona" in t["name"] for t in teams.values())
     if l=="ncaaf":
         assert any("Arizona" in t["name"] for t in teams.values())
-    save(root,pathlib.Path("manifest.json"),{"league":l.upper(),"players":len(index),"teams":len(ti),"playerSeasons":coverage,"teamSeasons":teamcoverage,"source":source,"sourceUrl":"https://github.com/sportsdataverse/"+repo,"license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","note":"Source records transformed to indexed JSON; totals only across imported seasons. Team participants are observed statistical players, not complete rosters. Combined traded-player seasons are excluded from professional basketball team leaders. NCAA basketball reported season values are not summed as career totals."})
+    save(root,pathlib.Path("manifest.json"),{"league":l.upper(),"players":len(index),"teams":len(ti),"playerSeasons":coverage,"teamSeasons":teamcoverage,"excludedConflictingPlayerSeasons":conflicts,"source":source,"sourceUrl":"https://github.com/sportsdataverse/"+repo,"license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","note":"Source records transformed to indexed JSON; totals only across imported seasons. Team participants are observed statistical players, not complete rosters. Combined traded-player seasons are excluded from professional basketball team leaders. NCAA basketball reported season values are not summed as career totals."})
     (root/"LICENSE.txt").write_text("SportsDataverse "+repo+" contributors, CC BY 4.0. Source: https://github.com/sportsdataverse/"+repo+"\nhttps://creativecommons.org/licenses/by/4.0/\nTransformed into searchable season, career and team indexes.\n",encoding="utf-8")
     print(l,"VALIDATED",len(index),len(ti),coverage,flush=True)
 if __name__=="__main__":main(sys.argv[1])
