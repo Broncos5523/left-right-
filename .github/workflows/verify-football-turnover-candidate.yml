@@ -1,0 +1,58 @@
+name: Verify football turnover candidate
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - football-turnover-fx-live-candidate.js
+      - .github/workflows/verify-football-turnover-candidate.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate both football leagues and real ESPN drive data
+        run: |
+          node --check football-turnover-fx-live-candidate.js
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          import assert from 'node:assert/strict';
+          const c=vm.createContext({console});
+          for(const file of ['touchdown-fx-v1.js','football-turnover-fx-live-candidate.js'])vm.runInContext(fs.readFileSync(file,'utf8'),c);
+          const fx=c.ManCaveFootballTurnoverFX;
+          for(const league of ['nfl','cfb']){
+            const a={id:'7',abbreviation:league==='cfb'?'ARIZ':'DEN',displayName:league==='cfb'?'Arizona Wildcats':'Denver Broncos',location:'Arizona',name:'Wildcats'},b={id:'13',abbreviation:'LV',displayName:'Opponent'};
+            const base={header:{competitions:[{status:{type:{state:'in'}},competitors:[{team:a},{team:b}]}]},scoringPlays:[],drives:{previous:[],current:{id:'a',team:b}}};
+            for(const [kind,result,type,text] of [['int','Interception','Interception','Pass intercepted'],['fum','Fumble','Fumble Recovery','Fumble recovered by defense'],['downs','Downs','Pass Incompletion','Incomplete on fourth down']]){
+              const play={id:'p',type:{text:type},text,start:{down:4},period:{number:2},clock:{displayValue:'03:45'}};
+              const d=structuredClone(base);d.drives={previous:[{id:'a',team:b,result,plays:[play]}],current:{id:'b',team:a}};
+              const events=fx.extract(d,league);assert.equal(events.length,1);assert.equal(events[0].kind,kind);assert.equal(events[0].tid,'7');
+              const det=fx.detector(league);assert.equal(det.ingest(base).length,0);assert.equal(det.ingest(d).length,1);assert.equal(det.ingest(d).length,0);assert.equal(fx.detector(league).ingest(d).length,0);
+              const retained=structuredClone(d);retained.drives.current.team=b;assert.equal(fx.extract(retained,league).length,0);
+              const reversed=structuredClone(d);reversed.drives.previous[0].plays[0].text+=' overturned';assert.equal(fx.extract(reversed,league).length,0);
+              const scored=structuredClone(d);scored.scoringPlays=[{id:'p'}];assert.equal(fx.extract(scored,league).length,0);
+            }
+            console.log('SYNTHETIC_PASS',league);
+          }
+          const get=async url=>{const r=await fetch(url,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json()};
+          for(const [league,sport] of [['nfl','nfl'],['cfb','college-football']]){
+            let n=0,found=new Set();
+            for(let i=0;i<8&&n<12;i++){
+              const date=new Date(Date.now()-i*86400000).toISOString().slice(0,10).replaceAll('-','');
+              const board=await get('https://site.api.espn.com/apis/site/v2/sports/football/'+sport+'/scoreboard?dates='+date+'&limit=100');
+              for(const e of (board.events||[]).filter(x=>x.status?.type?.state==='post').slice(0,4)){
+                const d=await get('https://site.api.espn.com/apis/site/v2/sports/football/'+sport+'/summary?event='+e.id);
+                const events=fx.extract(d,league);n++;
+                assert.equal(fx.detector(league).ingest(d).length,0);
+                for(const v of events){found.add(v.kind);console.log('REAL_TURNOVER',league,e.id,v.kind,v.abbr,v.name,v.play)}
+                if(found.size===3)break;
+              }
+              if(found.size===3)break;
+            }
+            assert.ok(n>0&&found.size>0,'No real turnover validated for '+league);
+            console.log('LIVE_SCHEMA_PASS',league,'games',n,'types',[...found].join(','));
+          }
+          JS
