@@ -38,5 +38,12 @@ jobs:
           // Evaluate pure functions from the script, excluding DOM initialization.
           function extract(name){const start=js.indexOf('function '+name+'(');if(start<0)throw Error(name);let i=js.indexOf('{',start),depth=0;for(;i<js.length;i++){if(js[i]==='{')depth++;else if(js[i]==='}'&&!--depth)return js.slice(start,i+1)}throw Error(name+' incomplete')}
           try{const t={a:a.team,h:h.team,competition:c};const helper=extract('recoverScoreTimeline');const out=new Function('const LEAGUE="NCAAB",arr=x=>Array.isArray(x)?x:[],num=x=>x==null||x===""||!Number.isFinite(Number(x))?null:Number(x);'+helper+';return recoverScoreTimeline')()(d,t);console.log('RECOVERY',!!out.scoreTimelineRecovered)}catch(e){console.log('RECOVERY_ERROR',e.message)}
+          const vm=require('vm'),els=new Map(),el=id=>{if(!els.has(id))els.set(id,{style:{setProperty(){}},classList:{add(){}},clientWidth:1920,clientHeight:1080,innerHTML:'',textContent:'',value:''});return els.get(id)};
+          const code=js.replace('setInterval(paintDrought,1000);\nboot();','globalThis.api={teams,recoverScoreTimeline,calculate,shotPoints,roster6,lineup6,secondChance6,render};');
+          const ctx={document:{getElementById:el,addEventListener(){},body:{classList:{add(){}}}},location:{search:'?event='+id},window:{addEventListener(){}},URLSearchParams,URL,console,Date,Map,Set};
+          vm.createContext(ctx);vm.runInContext(code,ctx);
+          const api=ctx.api,t=api.teams(d),fixed=api.recoverScoreTimeline(d,t),calc=api.calculate(fixed,t,'NCAAB',api.shotPoints(fixed,t));
+          console.log('VALIDATION',JSON.stringify({reconciled:calc.reconciled,reliable:calc.reliable,recent:calc.recent,secondChance:api.secondChance6(fixed,t),lineups:['a','h'].map(s=>{const x=api.lineup6(fixed,t,s,api.roster6(fixed,t[s]));return {valid:x.valid,issues:x.issues,subs:x.subs,current:x.current,best:x.best}})}));
+          api.render(d);console.log('RENDER',JSON.stringify({momentum:el('prob').innerHTML.includes('SCORING MARGIN'),lineupNote:el('lineupNote').textContent,possessions:el('periods').innerHTML.slice(-900)}));
           })().catch(e=>{console.error(e);process.exitCode=1});
           NODE
