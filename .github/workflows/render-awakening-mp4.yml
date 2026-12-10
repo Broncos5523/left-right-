@@ -20,6 +20,12 @@ jobs:
           node-version: 22
       - run: npm install --no-save --no-package-lock playwright
       - run: npx playwright install --with-deps chromium
+      - name: Install and verify FFmpeg encoder
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
       - name: Render exact programmed canvas frames
         run: |
           python3 -m http.server 8765 >/tmp/awakening-server.log 2>&1 &
