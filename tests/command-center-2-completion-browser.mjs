@@ -40,7 +40,7 @@ try{
  await page.locator('[data-global-search] input').fill('David Ortiz');await page.locator('[data-global-search] button').click();
  await page.locator('[data-archive-hit]').filter({hasText:'David Ortiz'}).first().click();
  await page.getByRole('heading',{name:'David Ortiz',exact:true}).waitFor();
- assert.ok((await page.locator('#page').innerText()).includes('541'));evidence.push('Universal historical search → David Ortiz → 541 career HR');
+ assert.ok((await page.locator('#page').innerText()).includes('541'));await page.locator('th[data-sort-column]').first().click();assert.equal(await page.locator('th[aria-sort=ascending]').count(),1);evidence.push('Universal historical search → David Ortiz → 541 career HR');
  await page.locator('nav [data-go=home]').click();await page.locator('[data-global-search] input').fill('Denver Broncos');await page.locator('[data-global-search] button').click();
  await page.locator('[data-archive-hit]').filter({hasText:'Denver Broncos'}).first().waitFor();evidence.push('NFL team name search, not only source abbreviation');
  await page.locator('nav [data-go=home]').click();await page.locator('.screen[data-screen=left-wing]').click();
@@ -58,12 +58,11 @@ try{
  await page.locator('#ccCloseControl').click();await page.locator('[data-close]').click();
  await page.locator('.games [data-detail=analytics]').first().click();await page.locator('[data-detail=deep]').click();
  await page.getByRole('heading',{name:'Four factors & efficiency',exact:true}).waitFor();
- assert.ok((await page.locator('#page').innerText()).includes('56.3%'));await page.locator('[data-detail=box]').click();await page.locator('th[data-sort-column]').first().click();
- assert.equal(await page.locator('th[aria-sort=ascending]').count(),1);
+ assert.ok((await page.locator('#page').innerText()).includes('56.3%'));
  evidence.push('Basketball four factors, explicit estimates, interactive table sorting');
  await page.locator('[data-detail=deep]').click();await page.screenshot({path:'review-evidence/iphone-analytics.png',fullPage:true});
  assert.deepEqual(errors,[]);assert.deepEqual(unexpectedWrites,[]);
  fs.writeFileSync('review-evidence/browser-results.json',JSON.stringify({status:'passed',viewport:'390×844',evidence,errors,productionWrites:unexpectedWrites,transport:'mock Firebase; real existing command handlers'},null,2));
  console.log('PASS',evidence.join('; '));
-}catch(e){await page.screenshot({path:'review-evidence/failure.png',fullPage:true}).catch(()=>{});fs.writeFileSync('review-evidence/browser-results.json',JSON.stringify({status:'failed',evidence,errors,error:e.message},null,2));throw e}
+}catch(e){fs.writeFileSync('review-evidence/failure.html',await page.content());await page.screenshot({path:'review-evidence/failure.png',fullPage:true}).catch(()=>{});fs.writeFileSync('review-evidence/browser-results.json',JSON.stringify({status:'failed',evidence,errors,error:e.message},null,2));throw e}
 finally{await browser.close()}

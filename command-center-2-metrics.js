@@ -46,7 +46,7 @@
       result.attempts[side]++;if(k!=='blocked-shot')result.unblocked[side]++;
       const sc=String(v.situationCode||'');
       if(/^[01][3-6][3-6][01]$/.test(sc)){if(sc[0]==='1'&&sc[3]==='1'&&Number(sc[1+side])>Number(sc[2-side]))result.powerPlayAttempts[side]++}else result.powerPlayUnknown++;
-      result.shots.push({side,x:oriented?x:rawX,y:oriented?y:rawY,oriented,event:k,playerId:d.shootingPlayerId??d.scoringPlayerId,shotType:d.shotType});
+      result.shots.push({eventId:v.eventId,side,x:oriented?x:rawX,y:oriented?y:rawY,oriented,event:k,playerId:d.shootingPlayerId??d.scoringPlayerId,shotType:d.shotType});
     }
     const share=a=>a[0]+a[1]>0?a.map(x=>x/(a[0]+a[1])):[null,null];
     return {...result,corsi:share(result.attempts),fenwick:share(result.unblocked),zoneShare:result.mapped?result.zones.map(x=>x/result.mapped):[null,null,null],battle:result.takeaways.map((x,i)=>ratio(x,x+result.giveaways[i]))};

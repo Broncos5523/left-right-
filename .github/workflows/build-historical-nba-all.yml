@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - scripts/build-historical-nba-all.py
+      - scripts/build-nba-unified.py
       - .github/workflows/build-historical-nba-all.yml
   workflow_dispatch:
 concurrency:
@@ -18,13 +19,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.ref_name }}
       - run: python3 scripts/build-historical-nba-all.py
+      - run: python3 scripts/build-nba-unified.py
       - name: Publish validated all-era basketball archive
         run: |
           git config user.name "MCSB Historical Data"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python3 scripts/build-historical-search.py
-          git add historical-data/nba-all historical-data/search
+          git add historical-data/nba-all historical-data/nba-unified historical-data/search
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Publish validated NBA all-era archive"
           git pull --rebase origin "$GITHUB_REF_NAME"

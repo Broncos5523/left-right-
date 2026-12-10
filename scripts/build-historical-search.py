@@ -3,7 +3,7 @@
 import collections,datetime,json,pathlib,re,unicodedata
 ROOT=pathlib.Path('historical-data')
 OUT=ROOT/'search'
-SOURCES=[('mlb','MLB','Lahman'),('nfl','NFL','nflverse'),('nfl-draft','NFL','nflverse draft snapshot'),('nba-all','NBA','Eoin Moore'),('nba','NBA','NBA Stats'),('wnba','WNBA','SportsDataverse'),('ncaaf','NCAAF','SportsDataverse'),('ncaab','NCAAB','SportsDataverse')]
+SOURCES=[('mlb','MLB','Lahman'),('nfl','NFL','nflverse'),('nfl-draft','NFL','nflverse draft snapshot'),('nba-unified','NBA','NBA expanded career archive'),('nba-all','NBA','Eoin Moore'),('nba','NBA','NBA Stats'),('wnba','WNBA','SportsDataverse'),('ncaaf','NCAAF','SportsDataverse'),('ncaab','NCAAB','SportsDataverse')]
 def norm(v):return re.sub('[^a-z0-9]+',' ',unicodedata.normalize('NFKD',str(v)).encode('ascii','ignore').decode().lower()).strip()
 source=pathlib.Path('command-center-2-preview.html').read_text()
 literal=source.split('const nflTeamNames=',1)[1].split(';',1)[0]

@@ -1,6 +1,7 @@
 'use strict';
 (function(){
   const M=window.MCSBMetrics;
+  sdvLeagues["nba-unified"]="NBA · expanded career archive";sdvNames["nba-unified"]="NBA";sdvLeague="nba-unified";sdvLeagues["nba-all"]="NBA box-score source · partial";
   const pct=v=>v===null||!Number.isFinite(v)?'—':(100*v).toFixed(1)+'%';
   const fixed=v=>v===null||!Number.isFinite(v)?'—':v.toFixed(2);
   const original={render,home,search:ccGlobalSearch,searchPage:ccSearchPage,deep:ccDeep,nhl:ccNHLTrack,mlb:ccMLBTrack,profile:ccProfileView,sdv:sdvPlayer,settings};
