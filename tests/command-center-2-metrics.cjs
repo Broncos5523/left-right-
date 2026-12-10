@@ -29,3 +29,10 @@ test('same-name players and different leagues retain independent source identiti
  const base={name:'John Williams',kind:'player',provider:'ESPN',league:'NBA',id:'1'};
  const rows=M.dedupeHits([base,base,{...base,id:'2'},{...base,league:'NFL'},{...base,provider:'NBA Stats'}]);assert.equal(rows.length,4);
 });
+test('published season counting fields produce consistent browser career totals',()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ for(const [league,id,points,threes]of [['wnba','585',10646,1447],['ncaab','32284',2635,414]]){
+  const p=JSON.parse(fs.readFileSync(path.join(__dirname,'..','historical-data',league,'players',id.slice(-2)+'.json'),'utf8'))[id];const d=M.countingTotals(p.seasons);assert.equal(d.totalpoints,points);assert.equal(d.fg3m,threes);assert.ok(!('avgPoints' in d));
+ }
+ assert.equal(M.countingTotals([{stats:{'totals:points':'12'}},{stats:{'totals:points':null}}]).totalpoints,null);
+});

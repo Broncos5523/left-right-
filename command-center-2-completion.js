@@ -1,6 +1,12 @@
 'use strict';
 (function(){
   const M=window.MCSBMetrics;
+  const sourceJSON=json;
+  json=async function(url,timeout){const d=await sourceJSON(url,timeout),path=new URL(url,document.baseURI).pathname,match=path.match(/\/historical-data\/(wnba|ncaab)\/(players|teams)\/([^/]+)\.json$/);if(!match)return d;
+    if(match[2]==='players'){for(const p of Object.values(d))if(Array.isArray(p.seasons)){p.reportedCountingTotals=M.countingTotals(p.seasons);p.reportedCountingMethod='Only explicitly reported counting statistics; averages are never summed.'}}
+    else {try{const x=await sourceJSON('./historical-data/counting-leaders/'+match[1]+'/'+match[3]+'.json',timeout);if(String(x.teamId)!==String(d.id))throw Error('Team identity mismatch');d.leaders=x.leaders}catch{d.leaders={};d.leaderCoverageError='Corrected counting-stat leaders unavailable.'}}
+    return d;
+  };
   sdvLeagues["nba-unified"]="NBA · expanded career archive";sdvNames["nba-unified"]="NBA";sdvLeague="nba-unified";sdvLeagues["nba-all"]="NBA box-score source · partial";
   const pct=v=>v===null||!Number.isFinite(v)?'—':(100*v).toFixed(1)+'%';
   const fixed=v=>v===null||!Number.isFinite(v)?'—':v.toFixed(2);
@@ -25,7 +31,7 @@
   }
   ccGlobalSearch=async function(q){const seq=++archiveSeq;const p=original.search(q);if(String(q||'').trim())searchArchives(String(q).trim(),seq);return p};
   ccSearchPage=function(){return original.searchPage()+'<section class="panel"><h3>Indexed historical results</h3><p class="sub">Records retain their source identities. Identical names and different source IDs stay separate.</p>'+(archiveBusy?'<p role="status">Searching historical indexes…</p>':'')+archiveHits.map((x,i)=>'<button class="ency-row" data-archive-hit="'+i+'"><span>'+E(x.name)+'</span><small>'+E([x.league,x.kind,x.era,x.provider].filter(Boolean).join(' · '))+' ›</small></button>').join('')+(!archiveBusy&&!archiveHits.length?'<p class="sub">No indexed matches in the available archives.</p>':'')+(archiveWarnings.length?'<p class="warning">Indexes unavailable: '+E(archiveWarnings.join(', '))+'</p>':'')+'</section>'};
-  document.addEventListener('click',e=>{const el=e.target.closest('[data-archive-hit]');if(!el)return;const x=archiveHits[Number(el.dataset.archiveHit)];if(!x)return;if(x.dir==='nfl-draft'){window.MCSBResearch?.openNFLPlayer(x.id);return}if(x.dir==='mlb')mlbArchiveOpen(x.kind,x.id);else if(x.dir==='nfl')nflArchiveOpen(x.kind,x.id);else{sdvLeague=x.dir;sdvOpen(x.kind,x.id)}});
+  document.addEventListener('click',e=>{const el=e.target.closest('[data-archive-hit]');if(!el)return;const x=archiveHits[Number(el.dataset.archiveHit)];if(!x)return;if(x.dir==='nfl-rosters'){window.MCSBRosters?.openHit(x);return}if(x.dir==='nfl-draft'){window.MCSBResearch?.openNFLPlayer(x.id);return}if(x.dir==='mlb')mlbArchiveOpen(x.kind,x.id);else if(x.dir==='nfl')nflArchiveOpen(x.kind,x.id);else{sdvLeague=x.dir;sdvOpen(x.kind,x.id)}});
 
   // Keep authenticated controls in one persistent, same-origin frame. Selection
   // opens the existing send dialog; commands still require its explicit Send.

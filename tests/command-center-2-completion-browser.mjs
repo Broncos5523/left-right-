@@ -7,6 +7,7 @@ const engine=process.env.REVIEW_ENGINE==='webkit'?'webkit':'chromium';
 const browser=await (engine==='webkit'?webkit:chromium).launch({headless:true,...(engine==='chromium'?{args:['--no-sandbox']}:{} )});
 const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
 const errors=[],unexpectedWrites=[],evidence=[];
+const realFeeds=JSON.parse(fs.readFileSync('review-evidence/real-feed-fixtures.json','utf8'));let failSummary=false;
 page.on('pageerror',e=>errors.push(e.message));
 const game={id:'401999001',date:new Date().toISOString(),name:'Boston Celtics at Los Angeles Lakers',competitions:[{id:'401999001',date:new Date().toISOString(),status:{type:{state:'in',name:'STATUS_IN_PROGRESS',shortDetail:'Q3 2:00'}},competitors:[{homeAway:'away',score:'60',team:{id:'2',abbreviation:'BOS',displayName:'Boston Celtics',shortDisplayName:'Celtics'}},{homeAway:'home',score:'58',team:{id:'13',abbreviation:'LAL',displayName:'Los Angeles Lakers',shortDisplayName:'Lakers'}}],broadcasts:[{names:['ESPN']}]}]};
 const shooting=(team,id)=>({team:{id,displayName:team},statistics:[['fieldGoalsMade-fieldGoalsAttempted','FG','20-40'],['threePointFieldGoalsMade-threePointFieldGoalsAttempted','3PT','5-15'],['freeThrowsMade-freeThrowsAttempted','FT','15-20'],['offensiveRebounds','OREB','5'],['defensiveRebounds','DREB','15'],['turnovers','TO','6']].map(([name,label,displayValue])=>({name,label,displayValue}))});
@@ -22,7 +23,7 @@ await page.route('**/*',async route=>{
  if(u.origin===base){if(u.pathname==='/firebase.js')return route.fulfill({contentType:'application/javascript',body:firebaseMock});return route.continue()}
  if(r.method()!=='GET')unexpectedWrites.push(r.url());
  let d={};if(u.pathname.endsWith('/scoreboard'))d={events:u.pathname.includes('/basketball/nba/')?[game]:[]};
- else if(u.pathname.endsWith('/summary'))d=summary;
+ else if(u.pathname.endsWith('/summary')){if(failSummary)return route.fulfill({status:503,body:'Test outage'});d=Object.values(realFeeds).find(x=>String(x.header.id)===u.searchParams.get('event'))||summary;}
  else if(u.pathname==='/api/boxes')d={boxes:[]};
  else if(u.pathname.endsWith('/teams/2'))d={team:{id:'2',displayName:'Boston Celtics',franchise:{venue:{fullName:'TD Garden',address:{city:'Boston',state:'MA'},indoor:true}},nextEvent:[{competitions:[{venue:{fullName:'Opponent arena'}}]}]}};
  else if(u.pathname.endsWith('/teams'))d={sports:[{leagues:[{teams:[{team:{id:'2',displayName:'Boston Celtics'}}]}]}]};
@@ -57,7 +58,7 @@ try{
  const wing=writes.find(x=>x.path==='screens'&&x.patch?.left&&x.patch?.right);
  assert.ok(wing);assert.equal(wing.patch.left.team,'Boston Celtics');assert.equal(wing.patch.right.team,'Los Angeles Lakers');assert.ok(writes.some(x=>x.path==='screens/analytics'));
  evidence.push('Actual controller handlers → mocked Firebase transport: away left, home right, independent analytics path');
- await controls.locator('[data-nav=presets]').first().click();await controls.locator('#ccPresetName').fill('Test room');
+ await controls.locator('#closeModal').click();await controls.locator('[data-nav=presets]').first().click();await controls.locator('#ccPresetName').fill('Test room');
  const beforePreset=await child.evaluate(()=>window.__transportWrites.length);
  await controls.locator('#ccPresetForm button').click();
  assert.equal(await child.evaluate(()=>window.__transportWrites.length),beforePreset);
@@ -79,6 +80,18 @@ try{
  await page.locator('[data-go=records]').first().click();await page.locator('#recordsLeague').selectOption('WNBA');await page.locator('#recordScope').selectOption('career');await page.locator('#recordsForm button').click();
  await page.getByText('Diana Taurasi',{exact:true}).waitFor();assert.ok((await page.locator('#page').innerText()).includes('10646'));
  evidence.push('ABA first/final championship seasons; verified team home venue; WNBA bounded career record leaders');
+ await page.locator('nav [data-go=home]').click();await page.locator('[data-research-tool=nfl-rosters]').click();await page.getByText('John Elway',{exact:true}).waitFor();
+ await page.locator('#nflRosterYear').fill('1920');await page.locator('#nflRosterForm button').click();await page.locator('#nflRosterTeam').selectOption('CAN');await page.getByText('Jim Thorpe',{exact:true}).click();await page.getByRole('heading',{name:'Jim Thorpe',exact:true}).waitFor();await page.locator('[data-close]').click();
+ evidence.push('1920 Canton roster → Jim Thorpe source identity; 1998 Broncos roster');
+ for(const [league,payload]of Object.entries(realFeeds)){
+  await page.evaluate(async({league,payload})=>{const g=normalize(payload.header,league);if(!g)throw Error('Game normalization failed: '+league);games.push(g);await openDetail(g.id,'deep')},{league,payload});
+  await page.getByRole('heading',{name:'Complete reported team statistics',exact:true}).waitFor();
+  await page.locator('[data-detail=analytics]').click();await page.locator('[data-detail=plays]').click();
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=390),league+' horizontal overflow');
+ }
+ evidence.push('Actual provider game summaries render deep statistics, analytics and plays for all seven leagues');
+ failSummary=true;await page.evaluate(()=>ccRefreshSummary(detail.g,true));assert.ok((await page.locator('#page').innerText()).includes('refresh failed; retained data may be stale'));
+ evidence.push('Provider outage keeps prior data and explicitly marks it stale');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=390));
  assert.deepEqual(errors,[]);assert.deepEqual(unexpectedWrites,[]);
  fs.writeFileSync('review-evidence/'+engine+'-results.json',JSON.stringify({status:'passed',engine,viewport:'390×844',evidence,errors,productionWrites:unexpectedWrites,transport:'mock Firebase; real existing command handlers'},null,2));

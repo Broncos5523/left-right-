@@ -5,6 +5,12 @@
   const number=v=>v==null||typeof v==='boolean'||String(v).trim()===''?null:Number.isFinite(Number(v))?Number(v):null;
   const ratio=(a,b)=>a!==null&&b!==null&&b>0?a/b:null;
   const complete=(xs,fn)=>xs.every(x=>number(x)!==null)?fn(...xs.map(number)):null;
+  function countingTotals(seasons){
+    const names={points:'totalpoints',totalpoints:'totalpoints',rebounds:'totalrebounds',totalrebounds:'totalrebounds',assists:'totalassists',totalassists:'totalassists',steals:'totalsteals',totalsteals:'totalsteals',blocks:'totalblocks',totalblocks:'totalblocks',turnovers:'totalturnovers',totalturnovers:'totalturnovers',offensiverebounds:'offensiverebounds',defensiverebounds:'defensiverebounds',fouls:'fouls'};
+    const pairs={fieldgoalsmadefieldgoalsattempted:['fgm','fga'],threepointfieldgoalsmadethreepointfieldgoalsattempted:['fg3m','fg3a'],freethrowsmadefreethrowsattempted:['ftm','fta']};
+    const rows=seasons.map(r=>{const out={};for(const [key,value]of Object.entries(r.stats||{})){const [category,raw]=key.split(':');const field=String(raw||'').toLowerCase().replace(/[^a-z]/g,'');if(field==='gamesplayed'){out.gamesplayed=number(value);continue}if(category.toLowerCase()!=='totals')continue;if(names[field])out[names[field]]=number(value);if(pairs[field]){const match=String(value??'').match(/^\s*(\d+)\s*[-/]\s*(\d+)\s*$/),[made,attempts]=pairs[field];if(match&&+match[1]<=+match[2]){out[made]=+match[1];out[attempts]=+match[2]}else out[made]=out[attempts]=null}}return out});
+    return Object.fromEntries([...new Set(rows.flatMap(Object.keys))].sort().map(k=>[k,rows.every(r=>number(r[k])!==null)?rows.reduce((sum,r)=>sum+r[k],0):null]));
+  }
   function basketball(a,b){
     const one=(s,o)=>{
       const efg=complete([s.fgm,s.threeMade,s.fga],(fg,t,att)=>ratio(fg+.5*t,att));
@@ -52,6 +58,6 @@
     return {...result,corsi:share(result.attempts),fenwick:share(result.unblocked),zoneShare:result.mapped?result.zones.map(x=>x/result.mapped):[null,null,null],battle:result.takeaways.map((x,i)=>ratio(x,x+result.giveaways[i]))};
   }
   function dedupeHits(hits){return [...new Map(hits.map(x=>[[x.provider,x.league,x.kind,x.id].join(':'),x])).values()]}
-  const api={number,ratio,basketball,football,hockey,dedupeHits};
+  const api={countingTotals,number,ratio,basketball,football,hockey,dedupeHits};
   root.MCSBMetrics=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

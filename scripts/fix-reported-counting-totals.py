@@ -20,7 +20,7 @@ for league in ['wnba','ncaab']:
         for pid,rows in players.items():
             for k,v in combine([r[1] for r in rows]).items():
                 if v is not None and v>0:leaders[k].append([pid,rows[-1][0],v])
-        t['leaders']={k:sorted(v,key=lambda r:(-r[2],r[1]))[:100] for k,v in leaders.items()};file.write_text(json.dumps(t,separators=(',',':'),ensure_ascii=False,allow_nan=False))
+        t['leaders']={k:sorted(v,key=lambda r:(-r[2],r[1]))[:100] for k,v in leaders.items()};small=ROOT/'counting-leaders'/league/f'{tid}.json';small.parent.mkdir(parents=True,exist_ok=True);small.write_text(json.dumps({'teamId':tid,'leaders':t['leaders'],'revision':2},separators=(',',':'),ensure_ascii=False,allow_nan=False));file.write_text(json.dumps(t,separators=(',',':'),ensure_ascii=False,allow_nan=False))
     manifest=json.loads((base/'manifest.json').read_text());manifest['countingTotalsRevision']=2;manifest['countingTotalsDerivedAt']=datetime.datetime.now(datetime.timezone.utc).isoformat();manifest['countingTotalsNote']='Explicit totals:points, totals:assists and other counting totals now included. Season averages are excluded. Source season identity remains reported, not a guessed regular-season/postseason split.';(base/'manifest.json').write_text(json.dumps(manifest,separators=(',',':')))
     print(league,'derived player totals corrected',changed)
 def read(l,pid):return json.loads((ROOT/l/'players'/f'{pid[-2:]}.json').read_text())[pid]

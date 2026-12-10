@@ -26,7 +26,9 @@ jobs:
       - run: python3 scripts/build-historical-aba.py
       - run: python3 scripts/build-nba-unified.py
       - run: python3 scripts/build-recordbook.py
+      - run: python3 scripts/build-nfl-rosters.py
       - run: python3 scripts/build-historical-search.py
+      - run: node tests/command-center-2-live-audit.mjs
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium webkit
       - name: Real mobile browser verification
