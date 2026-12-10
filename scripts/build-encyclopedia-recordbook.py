@@ -48,11 +48,18 @@ class Book:
                 self.groups[(scope,period)][k].append([str(id),str(name),v])
     def finish(self):
         files=[]
-        for (scope,period),cats in sorted(self.groups.items()):
+        for (scope,period),cats in sorted(self.groups.items(), key=lambda item:(item[0][0],str(item[0][1]))):
             result={}
             for k,rows in sorted(cats.items()):
                 rows.sort(key=lambda r:(-r[2],r[1].casefold(),r[0]))
-                result[k]={"label":self.metrics[k],"eligible":len(rows),"rows":[[i+1,*row] for i,row in enumerate(rows)]}
+                ranked=[]
+                previous=None
+                rank=0
+                for i,row in enumerate(rows,1):
+                    if row[2]!=previous:rank=i
+                    previous=row[2]
+                    ranked.append([rank,*row])
+                result[k]={"label":self.metrics[k],"eligible":len(rows),"rows":ranked}
             p=OUT/self.league/(scope+"-"+str(period)+".json")
             write(p,{"league":self.league,"archive":self.archive,"scope":scope,"period":period,"coverageNote":self.note,"categories":result})
             files.append(str(p.relative_to(OUT)))
