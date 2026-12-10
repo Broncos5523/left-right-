@@ -85,13 +85,15 @@ function updateRow(node,data){
  }
  const goalie=position(data)==='G';
  const wanted=goalie?[
-  ['SV',['saves'],['sv']],['SA',['shotsagainst'],['sa']],['SV%',['savepct','savepercentage'],['sv']]
+  ['SV',['saves'],['sv']],['GA',['goalsagainst'],['ga']],['SV%',['savepct','savepercentage'],['sv%']]
+ ]:position(data)==='D'?[
+  ['PTS',['points'],['pts']],['HITS',['hits'],['ht']],['BLK',['blockedshots'],['bs']]
  ]:[
-  ['G',['goals'],['g']],['A',['assists'],['a']],['+/-',['plusminus'],['']]
+  ['G',['goals'],['g']],['A',['assists'],['a']],['SOG',['shotstotal','shotsongoal'],['s']]
  ];
  for(let i=0;i<Math.min(3,labels.length,vals.length);i++){
   labels[i].textContent=wanted[i][0];
-  vals[i].textContent=stat(data,wanted[i][1],wanted[i][2]);
+  if(wanted[i][0]==='PTS'){const g=stat(data,['goals'],['g']),a=stat(data,['assists'],['a']);vals[i].textContent=g!=='—'&&a!=='—'&&Number.isFinite(Number(g))&&Number.isFinite(Number(a))?String(Number(g)+Number(a)):'—';}else vals[i].textContent=stat(data,wanted[i][1],wanted[i][2]);
  }
 }
 function render(summary,match){
@@ -135,6 +137,7 @@ function render(summary,match){
   meta.textContent='ESPN · LIVE LINEUP NOT VERIFIED';
   note.textContent='Using game participants temporarily. ESPN has not supplied a complete verified on-ice lineup for this team.';
  }
+ window.ManCaveNHLWing?.apply(summary,match,nodes,chosen);
 }
 async function refresh(){
  if(!/^\d{5,15}$/.test(requested)){
