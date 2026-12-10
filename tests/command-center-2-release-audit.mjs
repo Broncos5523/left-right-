@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-const html=fs.readFileSync(new URL('../command-center-2-preview.html',import.meta.url),'utf8');
+const html=fs.readFileSync(new URL('../command-center-2-review.html',import.meta.url),'utf8');
 const js=html.split('<script>')[1].split('</script>')[0];
 const paths={NFL:'football/nfl',NBA:'basketball/nba',NHL:'hockey/nhl',MLB:'baseball/mlb',WNBA:'basketball/wnba',NCAAF:'football/college-football',NCAAB:'basketball/mens-college-basketball'};
 const fixtures={NFL:'401873041',NBA:'401910015',NHL:'401892739',MLB:'401817089',WNBA:'401918022',NCAAF:'401856864',NCAAB:'401909742'};
