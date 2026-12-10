@@ -46,6 +46,11 @@ jobs:
           const s=run.official(bundle.play,bundle.box,bundle.rail);
           run.render(s);
           assert.ok(s.sog.every(Number.isFinite)&&s.attempt.every(Number.isFinite));
-          for(const id of ['shot','pos','special','momentum','goalie','faceoff'])console.log('PANEL',id,elements.get(id)?.innerHTML?.length||0);
+          for(const id of ['shoot','pos','special','momentum','goalie','faceoff'])console.log('PANEL',id,elements.get(id)?.innerHTML?.length||0);
+          for(const id of ['shoot','pos','special','momentum','goalie','faceoff'])assert.ok(elements.get(id)?.innerHTML?.length>0,id);
+          const mapped=await fetch(host+'/espn/401892893',{headers:{Origin:origin},signal:AbortSignal.timeout(75000)});
+          assert.equal(mapped.status,200,'controller game mapping');
+          const md=await mapped.json();assert.equal(md.espnId,'401892893');assert.equal(String(md.play?.id),game);
+          console.log('CONTROLLER_MAPPING_PASS',md.espnId,md.play.id);
           console.log('VERIFIED_STATS',JSON.stringify({source:s.source,sog:s.sog,attempt:s.attempt,xg:s.xg,ppxg:s.ppxg,ppt:s.ppt,goalies:s.goalies,zones:s.zones}));
           JS
