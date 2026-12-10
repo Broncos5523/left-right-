@@ -8,6 +8,7 @@ on:
       - historical-data/championships/nfl-early.json
       - historical-data/championships/basketball-pro.json
       - historical-data/championships/stanley-cup.json
+      - historical-data/championships/stanley-challenge-era.json
       - .github/workflows/build-championship-history.yml
   workflow_dispatch:
 permissions:
@@ -89,6 +90,13 @@ jobs:
           assert.equal(early.find(r=>r.year===1925).winner,'Chicago Cardinals');
           assert.equal(early.at(-1).winner,'Minnesota Vikings');
           await api.open('NFL-1920');assert.ok(html.includes('50 matching titles'));
+          const challenge=api.normalize('NHL-1893',read('historical-data/championships/stanley-challenge-era.json'));
+          assert.equal(challenge.length,22);assert.ok(challenge.every((r,i)=>r.year===1893+i));
+          assert.equal(challenge[0].winner,'Montreal HC');assert.equal(challenge.at(-1).winner,'Toronto Blueshirts');
+          assert.equal(api.count(challenge).reduce((n,r)=>n+r.n,0),22);
+          assert.equal(api.count(challenge).find(r=>r.name==='Ottawa HC').n,5);
+          assert.ok(api.search(challenge,'Kenora Thistles').some(r=>r.year===1907));
+          await api.open('NHL-1893');assert.ok(html.includes('22 matching seasons')&&html.includes('Season-end totals'));
           assert.equal(afl.length,10);assert.equal(aafc.length,4);assert.equal(aba.length,9);assert.equal(mlb.length,121);
           for(const r of [...afl,...aafc,...aba,...mlb])assert.ok(r.winner&&r.loser&&r.key);
           assert.equal(api.count(afl)[0].n,3);assert.equal(api.count(aafc)[0].n,4);
@@ -104,7 +112,7 @@ jobs:
           assert.ok(sandbox.home().includes('Original home')&&sandbox.home().includes('PROFESSIONAL CHAMPIONSHIPS'));
           assert.ok(fs.readFileSync('command-center-2-review.html','utf8').includes('command-center-2-pro-championships-review.js?v=1'));
           assert.ok(!fs.readFileSync('command-center-2-preview.html','utf8').includes('command-center-2-pro-championships-review.js'));
-          console.log('PASS: 476 professional season records (474 titles), franchise identities, search, counts, view integration');
+          console.log('PASS: 498 professional season records, including 22 challenge-era season-end holders, franchise identities, search, counts, view integration');
           JS
       - name: Publish validated derived championship archive only
         run: |
