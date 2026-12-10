@@ -1,0 +1,24 @@
+name: Verify Command Center historical mobile integration
+on:
+  push:
+    paths:
+      - tests/command-center-2-history-mobile.mjs
+      - .github/workflows/verify-command-center-2-history-mobile.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - run: |
+          python3 -m http.server 8765 >/tmp/mcsb-history-server.log 2>&1 &
+          sleep 1
+          node --test tests/command-center-2-history-mobile.mjs
