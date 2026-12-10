@@ -58,28 +58,7 @@ def fetch(title):
         for sup in el.select('sup,.reference,.sortkey'):sup.decompose()
         try:g=grid(el)
         except (ValueError,TypeError):continue
-        yearcol=next((j for j in range(min(5,len(g[0]) if g else 0)) if any(j<len(row) and re.search(r'^year$|^season
-        if first is None or first==0 or first>5:continue
-        width=len(g[first])
-        if width<4 or width>45:continue
-        headers=[]
-        for col in range(width):
-            labels=[]
-            for h in g[:first]:
-                if col<len(h) and h[col] and (not labels or h[col]!=labels[-1]):labels.append(h[col])
-            headers.append(' / '.join(labels) or 'Column '+str(col+1))
-        if not re.search(r'year|season',headers[0],re.I):continue
-        if not re.search(r'\b(?:w|l|wins?|losses|won|lost|record|pct|games|finish|conference)\b|%', ' '.join(headers),re.I):continue
-        seasons=[];totals=[]
-        for row in g[first:]:
-            if len(row)!=width:continue
-            if YEAR.fullmatch(row[0]):seasons.append(row)
-            elif TOTAL.fullmatch(row[0]):totals.append(row)
-        if not seasons:continue
-        tables.append(dict(context=context,headers=headers,seasons=seasons,reportedTotals=totals))
-    if not tables:raise ValueError('no verified season table shape')
-    return dict(id=title.replace(' ','_'),name=name,sourceUrl=canonical.get('href',final_url) if canonical else final_url,revision=rev.get('content') if rev else None,sourceSha256=hashlib.sha256(raw).hexdigest(),tables=tables,groups=[g for g,players in GROUPS.items() if title in players])
-,row[j],re.I) for row in g[:4]) and any(j<len(row) and YEAR.fullmatch(row[j]) for row in g[1:])),None)
+        yearcol=next((j for j in range(min(5,len(g[0]) if g else 0)) if any(j<len(row) and re.fullmatch(r'year|season',row[j],re.I) for row in g[:4]) and any(j<len(row) and YEAR.fullmatch(row[j]) for row in g[1:])),None)
         if yearcol is None:continue
         if yearcol:g=[[r[yearcol]]+r[:yearcol]+r[yearcol+1:] for r in g if len(r)>yearcol]
         first=next((i for i,r in enumerate(g) if r and YEAR.fullmatch(r[0])),None)
@@ -103,7 +82,6 @@ def fetch(title):
         tables.append(dict(context=context,headers=headers,seasons=seasons,reportedTotals=totals))
     if not tables:raise ValueError('no verified season table shape')
     return dict(id=title.replace(' ','_'),name=name,sourceUrl=canonical.get('href',final_url) if canonical else final_url,revision=rev.get('content') if rev else None,sourceSha256=hashlib.sha256(raw).hexdigest(),tables=tables,groups=[g for g,players in GROUPS.items() if title in players])
-
 titles=list(dict.fromkeys(t for ts in GROUPS.values() for t in ts))
 profiles=[];missing=[]
 def task(t):
