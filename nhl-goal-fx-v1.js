@@ -42,9 +42,13 @@ function read(d){
   const name=player?.displayName||player?.fullName||(/^[A-Za-zÀ-ž.'’ -]{3,60}$/.test(prefix)&&prefix.includes(' ')&&prefix!==text?prefix:'GOAL SCORER');
   const shot=text.match(/\b(wrist shot|snap shot|slap shot|backhand|tip-in|deflection|wrap-around|empty net|power play|short handed)\b/i)?.[0]||'';
   const period=p.period?.number??p.period,clock=p.clock?.displayValue||'';
-  events.push({id:id(p.id),tid,abbr:a,team:teams[a][0],logo:safeImg(side.team.logo)||logo(a),name,face,jersey:player?.jersey||'',period,clock,shot,away:abbr(away.team.abbreviation),home:abbr(home.team.abbreviation),awayScore:score(away),homeScore:score(home)});
+  const strength=[p.strength?.text,p.strength?.displayName,p.strength?.name,p.strength?.abbreviation,p.strength,p.type?.text,p.text,p.shortText].filter(x=>typeof x==='string').join(' '),powerPlay=/\bpower[ -]?play\b|\bPPG\b/i.test(strength)&&!/short[ -]?handed/i.test(strength);const assists=participants.filter(x=>/assist/i.test(String(x.type?.text||x.type?.name||x.role||x.type||''))).map(x=>x.athlete?.displayName||x.athlete?.fullName).filter(Boolean).join(', ');events.push({playerId:id(player?.id),powerPlay,assists,id:id(p.id),tid,abbr:a,team:teams[a][0],logo:safeImg(side.team.logo)||logo(a),name,face,jersey:player?.jersey||'',period,clock,shot,away:abbr(away.team.abbreviation),home:abbr(home.team.abbreviation),awayScore:score(away),homeScore:score(home)});
  }
- return {state,scores:new Map([[id(home.team.id),score(home)],[id(away.team.id),score(away)]]),events};
+ const scores=new Map([[id(home.team.id),score(home)],[id(away.team.id),score(away)]]);
+ const time=e=>{const m=String(e.clock).match(/^(\d+):(\d+)$/);return m?Number(m[1])*60+Number(m[2]):null};
+ const ordered=events.slice().sort((a,b)=>Number(a.period)-Number(b.period)||(time(b)??0)-(time(a)??0));
+ const count=new Map();for(const e of ordered){if(e.powerPlay)e.special='pp';if(!e.playerId||!Number.isFinite(Number(e.period))||time(e)===null)continue;const key=e.tid+':'+e.playerId,n=(count.get(key)||0)+1;count.set(key,n);if(n===3&&events.filter(v=>v.tid===e.tid).length===scores.get(e.tid))e.special='hat';}
+ return {state,scores,events};
 }
 function detector(){
  let last=null,seen=new Set(),pending=new Map(),credits=new Map();
@@ -82,5 +86,30 @@ function mount(host,kind,e,duration=8000,options={}){
  let done=false,fade=0,end=0;const remove=()=>{if(done)return;done=true;clearTimeout(fade);clearTimeout(end);el.remove()};
  fx.classList.add('on');if(!options.manual){if(duration>550)fade=setTimeout(()=>fx.classList.add('fade'),duration-550);end=setTimeout(remove,duration);}return remove;
 }
-g.ManCaveNHLGoalFX={teams,abbr,read,detector,mount};
+const specialCss=".nhlgfx .special-title{font-size:10cqw;letter-spacing:-.35cqw;line-height:1.08}.nhlgfx .bottom .special-title{font-size:6.1cqw;letter-spacing:-.18cqw;margin-bottom:1cqw}.nhlgfx .bottom .special-assists{font-size:2.25cqw;line-height:1.18;color:#fff;margin-top:.8cqw}.nhlgfx .special-lightning{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:hidden}.nhlgfx .special-lightning path{fill:none;stroke:#ffdf5a;stroke-width:1.1;stroke-linejoin:round;filter:drop-shadow(0 0 2px #ffb72b);animation:nhlPreviewElectric 1.3s ease-in-out infinite alternate}.nhlgfx .special-lightning path:nth-child(2n){stroke:#fff8ba;stroke-width:.4;animation-delay:-.65s}.nhlgfx .hat-field{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}.nhlgfx .hat-particle{position:absolute;top:-24%;width:var(--size);height:auto;left:var(--x);filter:drop-shadow(0 2px 2px #000b);animation:nhlPreviewHats var(--duration) linear infinite;animation-delay:var(--delay);opacity:.95}.nhlgfx .bottom .hat-particle{opacity:.82}.nhlgfx .bottom .copy{z-index:5}.nhlgfx .wing .teamLogo{z-index:2}.nhlgfx .hat-mode .goalTitle,.nhlgfx .hat-mode .teamName,.nhlgfx .hat-mode .score{z-index:7;text-shadow:0 2px 5px #000,0 0 9px #000}.nhlgfx .wing .special-title{top:17%;font-size:13cqw}.nhlgfx .wing.pp-mode .special-title{font-size:10.8cqw}.nhlgfx .bottom .hat-field{z-index:4}.nhlgfx .bottom .hat-field .hat-particle{width:var(--size)}@keyframes nhlPreviewElectric{0%{opacity:.32;transform:translateX(-.3%)}100%{opacity:.95;transform:translateX(.3%)}}@keyframes nhlPreviewHats{from{transform:translate3d(0,-10%,0) rotate(var(--rot))}to{transform:translate3d(var(--drift),var(--fall),0) rotate(calc(var(--rot) + 300deg))}}@media(prefers-reduced-motion:reduce){.nhlgfx .hat-particle,.nhlgfx .special-lightning path{animation-play-state:paused}}";
+function lightning(){
+ return '<svg class="special-lightning" viewBox="0 0 100 180" preserveAspectRatio="none" aria-hidden="true">'+[0,1,2,3,4,5].map(i=>{const x=2+i*2.1;return '<path d="M'+x+' 0 L'+(x+10)+' 24 L'+(x+3)+' 38 L'+(x+13)+' 61 L'+(x+1)+' 79 L'+(x+10)+' 107 L'+(x+2)+' 123 L'+(x+12)+' 145 L'+x+' 180"/><path d="M'+(100-x)+' 0 L'+(90-x)+' 24 L'+(97-x)+' 38 L'+(87-x)+' 61 L'+(99-x)+' 79 L'+(90-x)+' 107 L'+(98-x)+' 123 L'+(88-x)+' 145 L'+(100-x)+' 180"/>'}).join('')+'</svg>';
+}
+function hats(analytics,image){
+ const n=analytics?24:46;
+ return '<div class="hat-field" aria-hidden="true">'+Array.from({length:n},(_,i)=>{
+ const rng=(k)=>((i*73+k*37+13)%101)/101;
+ const x=analytics?(i%2===0?1+rng(2)*12:85+rng(2)*11):rng(2)*96;
+ const size=analytics?3.5+rng(3)*3:10+rng(3)*11;
+ const primary=i%3===0?'#eee':'var(--primary)';
+ return '<svg class="hat-particle" style="--x:'+x+'%;--size:'+size+'%;--duration:'+(2.6+rng(5)*2.1)+'s;--delay:-'+(rng(7)*5.1)+'s;--rot:'+(rng(8)*120-60)+'deg;--drift:'+(rng(9)*35-17)+'px" viewBox="0 0 90 55"><path d="M12 36 Q9 5 34 4 Q59 3 64 36 Z" fill="'+primary+'" stroke="#111" stroke-width="2"/><path d="M36 35 Q40 12 34 4" fill="none" stroke="#0005" stroke-width="1.6"/><path d="M11 35 Q52 29 82 42 Q89 49 68 52 Q39 52 11 42Z" fill="var(--secondary)" stroke="#bbb8" stroke-width="1.2"/><image href="'+esc(image)+'" x="22" y="11" width="25" height="23" preserveAspectRatio="xMidYMid meet"/></svg>'
+ }).join('')+'</div>';
+}
+function specialMount(host,kind,e,duration,options={}){
+ const stop=mount(host,kind,e,duration,options),root=host.querySelector('.nhlgfx:last-child'),fx=root?.querySelector('.fx');if(!fx)return stop;
+ const analytics=kind==='analytics',hat=e.special==='hat',label=hat?'HAT TRICK':'POWER PLAY GOAL';
+ const style=host.ownerDocument.createElement('style');style.textContent=g.CSS?.supports?.('font-size','1cqw')?specialCss:specialCss.replace(/(-?[\d.]+)cqw/g,(_,n)=>(Number(n)*(host.clientWidth||host.ownerDocument.documentElement.clientWidth||720)/100)+'px');root.appendChild(style);fx.classList.add(hat?'hat-mode':'pp-mode');fx.style.setProperty('--fall',Math.ceil((host.clientHeight||host.ownerDocument.documentElement.clientHeight||720)*1.4)+'px');
+ const title=fx.querySelector('.goalTitle');title.classList.add('special-title');title.textContent=label;
+ if(hat)fx.insertAdjacentHTML('beforeend',hats(analytics,safeImg(e.logo)||logo(e.abbr)));else if(!analytics)fx.insertAdjacentHTML('beforeend',lightning());
+ if(analytics){const details=fx.querySelector('.details');details.textContent=[hat?'3RD GOAL TONIGHT': 'POWER PLAY',e.shot,e.distance,e.period?'P'+e.period:'',e.clock].filter(Boolean).join(' · ').toUpperCase();const assists=host.ownerDocument.createElement('div');assists.className='special-assists';assists.textContent='ASSISTS: '+(e.assists||'UNAVAILABLE');details.after(assists);}
+ return stop;
+}
+
+
+g.ManCaveNHLGoalFX={teams,abbr,read,detector,mount:(host,kind,e,duration,options)=>e.special==='hat'||e.special==='pp'?specialMount(host,kind,e,duration,options):mount(host,kind,e,duration,options),specialMount};
 })(typeof window==='undefined'?globalThis:window);
