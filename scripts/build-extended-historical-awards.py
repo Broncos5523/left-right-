@@ -17,7 +17,7 @@ SPECS=[
  ('WNBA','Rookie of the Year','WNBA_Rookie_of_the_Year_Award',1998,2026,[],'Caitlin Clark',1),
  ('WNBA','Defensive Player of the Year','WNBA_Defensive_Player_of_the_Year_Award',1997,2026,[],'Tamika Catchings',5),
  ('WNBA','Finals MVP','WNBA_Finals_Most_Valuable_Player_Award',1997,2026,[],'Cynthia Cooper',4),
- ('WNBA','Coach of the Year','WNBA_Coach_of_the_Year_Award',1997,2026,[],'Cheryl Reeve',4),
+ ('WNBA','Coach of the Year','WNBA_Coach_of_the_Year_Award',1997,2026,[],'Cheryl Reeve',5) # WNBA official 2026 announcement: https://www.wnba.com/webview/news/reeve-named-2026-coach-of-the-year,
 ]
 def clean(x):return re.sub(r'\s+',' ',x.get_text(' ',strip=True)).strip()
 def season(s):
