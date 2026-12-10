@@ -26,7 +26,12 @@ function extract(d,league='nfl'){
   const roster=arr(d.boxscore?.players).filter(x=>id(x.team?.id)===def).flatMap(x=>arr(x.statistics).flatMap(y=>arr(y.athletes).map(z=>z.athlete).filter(Boolean)));
   const parts=arr(p.participants),role=x=>String(x.type?.text||x.type?.name||x.type||x.role||'');
   const member=parts.find(x=>(kind==='int'?/intercept/i:kind==='fum'?/recover/i:/tackl|defend/i).test(role(x))&&roster.some(y=>id(y.id)===id(x.athlete?.id)));
-  const athlete=member&&roster.find(x=>id(x.id)===id(member.athlete?.id));
+  const norm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const named=kind==='int'?desc.match(/intercepted\s+by\s+(?:#\d+\s+)?([A-Z][A-Za-z.'’-]+(?:\s+[A-Z][a-z.'’-]+){0,2})/i):kind==='fum'?desc.match(/recovered\s+by\s+(?:[A-Z]{2,4}[-\s]+)?(?:#\d+\s+)?([A-Z][A-Za-z.'’-]+(?:\s+[A-Z][a-z.'’-]+){0,2})/i):null;
+  const wanted=norm(named?.[1]?.split(/\s+(?:at|to|for|in|return|qb|end|on)\b/i)[0]);
+  const matches=wanted?roster.filter(x=>{const words=String(x.displayName||x.fullName||'').split(/\s+/);return [x.displayName,x.fullName,x.shortName,(words[0]||'').charAt(0)+words.slice(1).join(' ')].some(n=>norm(n)===wanted)}):[];
+  const unique=[...new Map(matches.map(x=>[id(x.id),x])).values()];
+  const athlete=(member&&roster.find(x=>id(x.id)===id(member.athlete?.id)))||(unique.length===1?unique[0]:null);
   const logo=ci?.logo||'https://a.espncdn.com/i/teamlogos/nfl/500/'+a.toLowerCase()+'.png',face=athlete?.id?'https://a.espncdn.com/i/headshots/'+(college?'college-football':'nfl')+'/players/full/'+id(athlete.id)+'.png':'';
   out.push({id:id(p.id),tid:def,abbr:a,team:ci?.name||t.displayName||a,logo,name:athlete?.displayName||athlete?.fullName||'TEAM DEFENSE',jersey:athlete?.jersey||'',face,kind,turnover:true,play:String(p.text||p.shortText||labels[kind]),period:p.period?.number,clock:p.clock?.displayValue,position:p.end?.yardLine??null,...(college?{league:'cfb',schoolId:def,identity:ci}:{})});
  }
