@@ -9,13 +9,17 @@ def download(slug):
     url=BASE+slug
     with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'ManCaveSportsBook historical research (personal noncommercial archive)'}),timeout=45) as r:raw=r.read(6000000)
     return url,hashlib.sha256(raw).hexdigest(),BeautifulSoup(raw,'html.parser')
-def tables(soup):
-    for t in soup.select('table.wikitable'):
+def tables(soup,metric=None):
+    heading=''
+    for t in soup.find_all(['h2','h3','table']):
+        if t.name!='table':
+            heading=clean(t).replace('[edit]','').strip()
+            continue
+        if 'wikitable' not in t.get('class',[]) or t.find_parent('table'):continue
         cap=t.find('caption')
-        if not cap:continue
-        title=clean(cap)
-        m=re.search(r'\b(NFL|AFL|AAFC) annual (.+?) leaders by season\b',title,re.I)
-        if not m or m[2].lower() not in METRICS.values():continue
+        title=clean(cap) if cap else heading
+        category=metric or next((label for label in METRICS.values() if label==heading.lower() or re.search(r'\b'+re.escape(label)+r'\b',title,re.I)),None)
+        if not category:continue
         for sup in t.select('sup,.reference,.sortkey'):sup.decompose()
         headers=[];rows=[];occupied={}
         for i,tr in enumerate(t.find_all('tr')):
@@ -24,7 +28,7 @@ def tables(soup):
             for cell in tr.find_all(['th','td'],recursive=False):
                 while (i,j) in occupied:j+=1
                 value=clean(cell);rs=int(cell.get('rowspan',1));cs=int(cell.get('colspan',1))
-                assert 1<=rs<=30 and 1<=cs<=20,(title,rs,cs)
+                assert 1<=rs<=100 and 1<=cs<=30,(title,rs,cs)
                 for a in range(i,i+rs):
                     for b in range(j,j+cs):
                         assert (a,b) not in occupied,(title,i,j)
@@ -33,23 +37,36 @@ def tables(soup):
             active=[b for a,b in occupied if a==i]
             if not active:continue
             vals=[occupied.get((i,b),'') for b in range(max(active)+1)]
-            if vals[0].lower() in ('season','year'):headers=vals;continue
-            if not headers or not re.fullmatch(r'(19|20)\\d{2}',vals[0]):continue
+            if vals[0].lower() in ('season','year'):
+                headers=vals
+                continue
+            if not headers or not re.fullmatch(r'(19|20)\d{2}',vals[0]):continue
             current=int(vals[0])
             if not 1932<=current<=2025:continue
-            assert len(vals)==len(headers),(title,current,vals,headers)
+            # Identify fields by headings, not their position: rushing uses Team before Yards.
+            names=[h.lower() for h in headers]
+            pi=next((n for n,h in enumerate(names) if re.match(r'(leader|winner|player)\b',h)),None)
+            vi=next((n for n,h in enumerate(names) if re.match(r'(yds|yards|tds?|touchdowns|rec|receptions)\b',h)),None)
+            if pi is None or vi is None:continue
+            if max(pi,vi)>=len(vals):raise ValueError((title,current,vals,headers))
+            player=re.sub(r'\s*\(\d+\)\s*',' ',vals[pi]).strip(' ^†‡*')
+            value=vals[vi].strip(' ^†‡*').replace(',','')
+            assert player and re.fullmatch(r'\d+(?:\.\d+)?%?',value),(title,current,vals)
             cols=list(zip(headers,vals))
-            player=re.sub(r'\\s*\\(\\d+\\)\\s*',' ',vals[1]).strip(' ^†‡*')
-            value=vals[2].strip(' ^†‡*').replace(',','')
-            assert player and re.fullmatch(r'\\d+(?:\\.\\d+)?%?',value),(title,current,vals)
-            row=dict(year=current,player=player,value=value,team=next((v for h,v in cols if h.lower().startswith('team')),''),games=next((v for h,v in cols if h.lower().startswith('gp')),''))
+            row=dict(year=current,player=player,value=value,team=next((v for h,v in cols if h.lower().startswith('team')),''),games=next((v for h,v in cols if h.lower().startswith(('gp','games'))),''))
             if row not in rows:rows.append(row)
-        if rows:yield m[1].upper(),m[2].lower(),rows
+        if not rows:continue
+        years={r['year'] for r in rows}
+        # Entire season range uniquely identifies each league; heading/caption is supporting context.
+        expected={ 'NFL':set(range(1932,2026)), 'AFL':set(range(1960,1970)), 'AAFC':set(range(1946,1950))}
+        league=next((l for l,ys in expected.items() if ys==years),None)
+        print('TABLE',title,category,len(rows),min(years),max(years),league,flush=True)
+        if league:yield league,category,rows
 data={};sources=[]
 for metric,label in METRICS.items():
     url,sha,soup=download('List_of_NFL_annual_'+label.replace(' ','_')+'_leaders')
     sources.append(dict(url=url,sha256=sha))
-    for league,category,rows in tables(soup):
+    for league,category,rows in tables(soup,label):
         if category==label and league in ('NFL','AFL'):
             data[league+'|'+metric]=dict(league=league,metric=label,sourceUrl=url,rows=rows)
 url,sha,soup=download('List_of_AAFC_annual_statistics_leaders')
