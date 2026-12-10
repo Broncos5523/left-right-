@@ -1,0 +1,66 @@
+name: Build extended historical awards
+on:
+  push:
+    paths:
+      - scripts/build-extended-historical-awards.py
+      - command-center-2-extended-awards-review.js
+      - .github/workflows/build-extended-historical-awards.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: extended-historical-awards
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python -m pip install beautifulsoup4==4.13.4
+      - run: python scripts/build-extended-historical-awards.py
+      - name: Verify independent category coverage and review browser
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          import assert from 'node:assert/strict';
+          const d=JSON.parse(fs.readFileSync('historical-data/awards/extended.json','utf8'));
+          assert.ok(Object.keys(d.series).length>=5);
+          assert.equal(d.requested,Object.keys(d.series).length+d.gaps.length);
+          for(const s of Object.values(d.series)){
+            const ys=new Set(s.rows.map(r=>r.year));
+            for(let y=s.first;y<=s.last;y++)assert.equal(ys.has(y),!s.excluded.includes(y));
+            assert.ok(s.sourceUrl.startsWith('https://en.wikipedia.org/'));
+          }
+          let html='',tables=[];const events={};
+          const sandbox={window:{},home:()=>'<main>Original home</main>',view:'other',E:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),modal:s=>{html=s},ccDataTable:(h,r)=>{tables.push(r);return '<table></table>'},fetch:async()=>({ok:true,json:async()=>d}),document:{addEventListener:(k,f)=>events[k]=f,getElementById:()=>({value:''})}};
+          vm.runInNewContext(fs.readFileSync('command-center-2-extended-awards-review.js','utf8'),sandbox);
+          const api=sandbox.window.MCSBExtendedAwards;
+          await api.open();assert.ok(html.includes('Extended award history'));
+          if(d.gaps.length)assert.ok(html.includes('Unverified categories'));
+          const key=Object.keys(d.series).at(-1);
+          events.click({target:{closest:s=>s==='[data-extended-awards-league]'?{dataset:{extendedAwardsLeague:key}}:null}});
+          assert.equal(tables.at(-1).length,d.series[key].rows.length);
+          events.click({target:{closest:s=>s==='[data-extended-awards-mode]'?{dataset:{extendedAwardsMode:'counts'}}:null}});
+          assert.equal(tables.at(-1).reduce((n,r)=>n+r[1],0),d.series[key].rows.length);
+          assert.ok(sandbox.home().includes('Explore additional awards'));
+          assert.ok(fs.readFileSync('command-center-2-review.html','utf8').includes('command-center-2-extended-awards-review.js?v=1'));
+          assert.ok(!fs.readFileSync('command-center-2-preview.html','utf8').includes('command-center-2-extended-awards-review.js'));
+          console.log('PASS',Object.keys(d.series).length,'verified award categories, gaps and rankings');
+          JS
+      - name: Publish verified category archive only
+        run: |
+          git config user.name "MCSB Historical Data"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add historical-data/awards/extended.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish validated extended historical awards"
+          git pull --rebase origin main
+          git push origin HEAD:main
