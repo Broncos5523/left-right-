@@ -11,14 +11,14 @@ let tdSaved=tdNorm(td),tdMessage='',tdBusy=false;
 const nflAssignment=v=>!!v&&((v.type==='team'&&/^(nfl|cfb)-/.test(String(v.game||'')))||(v.type==='analytics'&&['NFL','NCAAF'].includes(v.league)));
 function tdRender(){
  const node=document.getElementById('touchdownFXSettings');if(!node)return;
- const blocked=!state.user||state.user.isAnonymous||tdBusy;
- node.innerHTML='<div class="settingsHeading"><strong>Football scoring &amp; turnover FX</strong><span>NFL + College Football · automatic</span></div><label style="display:flex;align-items:center;gap:10px;color:#f2f6fb;font-weight:bold;padding:10px 0"><input type="checkbox" id="tdfxEnable" '+(td.enabled?'checked':'')+'> Enable both wings + 32″ Analytics</label><button class="btn primary" type="button" id="tdfxSave" '+(blocked?'disabled':'')+'>Save celebration settings</button><p style="color:#a7c4d7;font-size:11px;line-height:1.4" role="status">'+safe(tdMessage||(!state.user||state.user.isAnonymous?'Sign in to save settings.':'Touchdown, Pick - 6, Field Goal, Safety, Interception, Fumble Recovery and Turnover on Downs. Both wings show team effects; 32″ Analytics shows player and play details. Eight seconds, then stats resume. Timing follows LIVE SYNC above.'))+'</p>';
+ const blocked=!state.user||state.user.isAnonymous||tdBusy||!fxReadReady();
+ node.innerHTML='<div class="settingsHeading"><strong>Football scoring &amp; turnover FX</strong><span>NFL + College Football · automatic</span></div><label style="display:flex;align-items:center;gap:10px;color:#f2f6fb;font-weight:bold;padding:10px 0"><input type="checkbox" id="tdfxEnable" '+(td.enabled?'checked':'')+'> Enable both wings + 32″ Analytics</label><button class="btn primary" type="button" id="tdfxSave" '+(blocked?'disabled':'')+'>Save celebration settings</button><p style="color:#a7c4d7;font-size:11px;line-height:1.4" role="status">'+safe(tdMessage||(!state.user||state.user.isAnonymous?'Sign in to save settings.':!fxReadReady()?'Waiting for existing wing and analytics assignments.':'Touchdown, Pick - 6, Field Goal, Safety, Interception, Fumble Recovery and Turnover on Downs. Both wings show team effects; 32″ Analytics shows player and play details. Eight seconds, then stats resume. Timing follows LIVE SYNC above.'))+'</p>';
  node.querySelector('#tdfxEnable').onchange=e=>{td.enabled=e.target.checked;tdMessage='Unsaved changes';node.querySelector('[role=status]').textContent=tdMessage;};
 
  node.querySelector('#tdfxSave').onclick=tdSave;
 }
 async function tdSave(){
- if(!state.user||state.user.isAnonymous||tdBusy)return;
+ if(!state.user||state.user.isAnonymous||tdBusy||!fxReadReady())return;
  tdBusy=true;tdMessage='Saving…';tdRender();
  const next=tdNorm({...td,delay:0}),patch={};
  // Existing authorized assignment paths only; never replace the current matchup.
@@ -37,12 +37,12 @@ try{const stored=localStorage.getItem(nhlKey);if(stored!==null)nhlEnabled=stored
 const nhlAssignment=v=>!!v&&((v.type==='team'&&String(v.game||'').startsWith('nhl-'))||(v.type==='analytics'&&v.league==='NHL'));
 function nhlRender(){
  const node=document.getElementById('nhlGoalFXSettings');if(!node)return;
- const blocked=!state.user||state.user.isAnonymous||nhlBusy;
- node.innerHTML='<div class="settingsHeading"><strong>NHL goal celebrations</strong><span>Automatic · visual only</span></div><label style="display:flex;align-items:center;gap:10px;color:#f2f6fb;font-weight:bold;padding:10px 0"><input type="checkbox" id="nhlfxEnable" '+(nhlEnabled?'checked':'')+(blocked?' disabled':'')+'> Enable synchronized goals</label><p style="color:#a7c4d7;font-size:11px;line-height:1.4" role="status">'+safe(nhlStatus||'Automatic goals, power-play goals and hat tricks with team logo and event-specific effects. Both wings + 32″ Analytics; regular goals 8s, power-play goals 5s, hat tricks 10s. Shared-clock timing follows LIVE SYNC above. Visual only.')+'</p><a href="./nhl-goal-fx-preview.html" target="_blank" rel="noopener noreferrer" style="color:#8dd3ff;font-size:12px">Open animation preview</a>';
+ const blocked=!state.user||state.user.isAnonymous||nhlBusy||!fxReadReady();
+ node.innerHTML='<div class="settingsHeading"><strong>NHL goal celebrations</strong><span>Automatic · visual only</span></div><label style="display:flex;align-items:center;gap:10px;color:#f2f6fb;font-weight:bold;padding:10px 0"><input type="checkbox" id="nhlfxEnable" '+(nhlEnabled?'checked':'')+(blocked?' disabled':'')+'> Enable synchronized goals</label><p style="color:#a7c4d7;font-size:11px;line-height:1.4" role="status">'+safe(nhlStatus||(!fxReadReady()?'Waiting for existing wing and analytics assignments.':'Automatic goals, power-play goals and hat tricks with team logo and event-specific effects. Both wings + 32″ Analytics; regular goals 8s, power-play goals 5s, hat tricks 10s. Shared-clock timing follows LIVE SYNC above. Visual only.'))+'</p><a href="./nhl-goal-fx-preview.html" target="_blank" rel="noopener noreferrer" style="color:#8dd3ff;font-size:12px">Open animation preview</a>';
  node.querySelector('#nhlfxEnable').onchange=e=>nhlSave(e.target.checked);
 }
 async function nhlSave(next){
- if(!state.user||state.user.isAnonymous||nhlBusy)return;
+ if(!state.user||state.user.isAnonymous||nhlBusy||!fxReadReady())return;
  nhlBusy=true;nhlStatus='Applying…';nhlRender();const patch={};
  for(const side of ['left','right','analytics'])if(nhlAssignment(state[side]))patch[side+'/nhlGoalFX']={enabled:next};
  try{if(Object.keys(patch).length)await update(ref(db,'screens'),patch);nhlEnabled=next;try{localStorage.setItem(nhlKey,next?'1':'0')}catch(e){}nhlStatus=next?'Enabled for current and future NHL assignments.':'Disabled for current and future NHL assignments.'}
@@ -60,12 +60,12 @@ try{const raw=localStorage.getItem(liveSyncKey);if(raw!==null){syncSeconds=syncS
 const syncTargets=v=>v?.type==='team'||v?.type==='analytics';
 function syncRender(){
  const node=document.getElementById('masterLiveSync');if(!node)return;
- const disabled=(!state.user||state.user.isAnonymous||syncBusy)?' disabled':'';
- node.innerHTML='<div class="settingsHeading"><strong>LIVE SYNC</strong><span>Wing TVs + Analytics</span></div><div style="text-align:center;font-size:34px;font-weight:900;color:#ff9854;margin:4px 0">'+syncSeconds+'s</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">'+[-1,1,-5,5].map(n=>'<button type="button" class="btn subtle" data-sync-step="'+n+'"'+disabled+'>'+ (n>0?'+':'−')+Math.abs(n)+' second'+(Math.abs(n)===1?'':'s')+'</button>').join('')+'</div><div style="display:flex;justify-content:space-between;font-size:11px;color:#b4c9dc;padding:7px 0"><span>Boards behind? Subtract.</span><span>Boards ahead? Add.</span></div><button type="button" class="btn primary" style="width:100%" data-sync-step="reset"'+disabled+'>Reset / Catch up</button><p style="font-size:11px;color:#b4c9dc;margin:7px 0 0" role="status">'+safe(syncStatus||(!state.user?'Connect Firebase to adjust timing.':'One delay for active game boards and celebrations. Shared-clock effects include a 6.5-second delivery buffer; subtract delay if the boards trail your broadcast.'))+'</p>';
+ const disabled=(!state.user||state.user.isAnonymous||syncBusy||!fxReadReady())?' disabled':'';
+ node.innerHTML='<div class="settingsHeading"><strong>LIVE SYNC</strong><span>Wing TVs + Analytics</span></div><div style="text-align:center;font-size:34px;font-weight:900;color:#ff9854;margin:4px 0">'+syncSeconds+'s</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">'+[-1,1,-5,5].map(n=>'<button type="button" class="btn subtle" data-sync-step="'+n+'"'+disabled+'>'+ (n>0?'+':'−')+Math.abs(n)+' second'+(Math.abs(n)===1?'':'s')+'</button>').join('')+'</div><div style="display:flex;justify-content:space-between;font-size:11px;color:#b4c9dc;padding:7px 0"><span>Boards behind? Subtract.</span><span>Boards ahead? Add.</span></div><button type="button" class="btn primary" style="width:100%" data-sync-step="reset"'+disabled+'>Reset / Catch up</button><p style="font-size:11px;color:#b4c9dc;margin:7px 0 0" role="status">'+safe(syncStatus||(!state.user?'Connect Firebase to adjust timing.':!fxReadReady()?'Waiting for existing wing and analytics assignments.':'One delay for active game boards and celebrations. Shared-clock effects include a 6.5-second delivery buffer; subtract delay if the boards trail your broadcast.'))+'</p>';
  node.querySelectorAll('[data-sync-step]').forEach(b=>b.onclick=()=>syncSave(b.dataset.syncStep==='reset'?0:syncSeconds+Number(b.dataset.syncStep)));
 }
 async function syncSave(value){
- if(syncBusy||!state.user||state.user.isAnonymous)return;
+ if(syncBusy||!state.user||state.user.isAnonymous||!fxReadReady())return;
  const next=syncClamp(value),patch={};syncBusy=true;syncSeconds=next;syncStatus='Applying…';syncRender();
  for(const side of ['left','right','analytics'])if(syncTargets(state[side]))patch[side+'/liveSync']=next;
  try{if(Object.keys(patch).length)await update(ref(db,'screens'),patch);syncHas=true;syncSaved=next;try{localStorage.setItem(liveSyncKey,String(next))}catch(e){}syncStatus=Object.keys(patch).length?'Saved · '+Object.keys(patch).length+' assignments updated':'Saved · applies when you send a game';}
@@ -91,7 +91,7 @@ function options(mode){return [['keep','Keep current'],['upcoming','Upcoming Gam
  '<option value="'+x[0]+'"'+(mode===x[0]?' selected':'')+'>'+x[1]+'</option>').join('');}
 function render(){
  tdRender();nhlRender();syncRender();const node=el();if(!node)return;
- const signed=!!state.user,blocked=state.busy||!signed,game=state.games.find(g=>g.key===state.gameId);
+ const signed=!!state.user&&!state.user.isAnonymous,blocked=state.busy||!signed,game=state.games.find(g=>g.key===state.gameId);
  const opts=state.games.map(g=>'<option value="'+safe(g.key)+'"'+(g.key===state.gameId?' selected':'')+'>'+safe(g.status+' · '+g.sport.toUpperCase()+' · '+g.away+' vs '+g.home)+'</option>').join('');
  node.innerHTML='<section class="liveBridge"><div class="liveHead"><div><span class="liveEyebrow">REAL FIREBASE COMMANDS · 4 TARGETS</span><h3>Live TV Link</h3><p>Left and Right wing player TVs, the portrait Onn board and the independent landscape Analytics Center. Cable TVs remain separate.</p></div><span class="liveTag">'+(signed?'SIGNED IN':'CONNECT')+'</span></div>'
  +'<div class="liveStatus" role="status">'+safe(state.message)+'</div>'
@@ -125,7 +125,7 @@ async function sendWingGame(game,options={}){
  const allowedDelays=[0,15,30,45,60,90,120];
  const requestedDelay=Number(options.broadcastDelay??0);
  const broadcastDelay=['nba','cbb','nhl'].includes(sport)&&allowedDelays.includes(requestedDelay)?requestedDelay:0;
- if(!state.user)throw Error('Wing boards are disconnected. Sign in under Settings → Firebase & Board Connections.');
+ if(!state.user||state.user.isAnonymous)throw Error('Wing boards are disconnected. Sign in under Settings → Firebase & Board Connections.');
  if(state.busy)throw Error('Another board command is in progress.');
  if(!left&&!right)throw Error('Select Left Wing or Right Wing first.');
  if(!sport||! /^\d{5,15}$/.test(eventId))throw Error('This game does not have a usable ESPN game ID.');
@@ -149,6 +149,7 @@ async function sendAnalyticsGame(game){
  return {saved:true};
 }
 const presetReadSides=new Set();
+function fxReadReady(){return ['left','right','analytics'].every(side=>presetReadSides.has(side))}
 function presetStatus(){return {connected:!!state.user&&!state.user.isAnonymous,ready:!!state.user&&!state.user.isAnonymous&&presetReadSides.size===4,busy:!!state.busy}}
 function presetSnapshot(){if(!presetStatus().ready)return null;return Object.fromEntries(['left','right','third','analytics'].filter(k=>state[k]&&typeof state[k]==='object').map(k=>[k,JSON.parse(JSON.stringify(state[k]))]))}
 async function sendPresetAssignments(assignments){
@@ -159,7 +160,7 @@ async function sendPresetAssignments(assignments){
  const saved=await send(patch,'Preset assignments saved.');if(!saved)throw Error(state.message||'Preset was not saved');return {saved:true,targets:Object.keys(patch)};
 }
 window.ManCaveBridge={render,renderBoardExtras,openScreenAssignment,openLibraryBoard,sendAnalyticsGame,presetSnapshot,presetStatus,sendPresetAssignments,
- sendWingGame,wingStatus:()=>({connected:!!state.user,busy:!!state.busy})};
+ sendWingGame,wingStatus:()=>({connected:!!state.user&&!state.user.isAnonymous,busy:!!state.busy})};
 let renderQueued=false;
 function scheduleRender(){
  if(renderQueued)return;
@@ -169,7 +170,7 @@ function scheduleRender(){
 let unsubs=[];
 function listen(){
  unsubs.forEach(fn=>fn());unsubs=[];presetReadSides.clear();state.left=null;state.right=null;state.third=null;state.analytics=null;window.dispatchEvent(new CustomEvent('mcsb2-preset-status'));
- if(!state.user)return;
+ if(!state.user||state.user.isAnonymous)return;
  [['left','left'],['right','right'],['third','third'],['analytics','analytics']].forEach(([side,path])=>{
   unsubs.push(onValue(ref(db,'screens/'+path),snap=>{
     state[side]=snap.val();presetReadSides.add(side);
@@ -179,7 +180,7 @@ function listen(){
     }));
     if(!state.busy)state.message='Signed in · Saved Firebase assignments loaded (not TV receipts).';
     scheduleRender();
-  },err=>{presetReadSides.delete(side);state[side]=null;state.message='Firebase read error: '+(err.code||err.message);window.dispatchEvent(new CustomEvent('mcsb2-preset-status'));render();}));
+  },err=>{presetReadSides.delete(side);state[side]=null;window.dispatchEvent(new CustomEvent('man-cave-board-read-error',{detail:{side}}));state.message='Firebase read error: '+(err.code||err.message);window.dispatchEvent(new CustomEvent('mcsb2-preset-status'));render();}));
  });
 }
 onAuthStateChanged(auth,user=>{
@@ -190,7 +191,7 @@ onAuthStateChanged(auth,user=>{
  window.dispatchEvent(new CustomEvent('mcsb2-preset-status'));render();
 },err=>{state.message='Auth error: '+(err.code||err.message);render();});
 async function send(patch,msg){
- if(!state.user||state.busy||!Object.keys(patch).length)return;
+ if(!state.user||state.user.isAnonymous||state.busy||!Object.keys(patch).length)return false;
  patch=Object.fromEntries(Object.entries(patch).map(([k,v])=>[k,tdFor(v)]));
  state.busy=true;state.message='Saving assignments to Firebase...';render();
  try{
@@ -364,7 +365,7 @@ function choiceFor(side,choice,now){
 async function submitBridgeModal(patch){
  const status=document.getElementById('liveModalStatus'),button=document.getElementById('liveModalSend');
  if(!status)return;
- if(!state.user){status.textContent='Sign in first. No command sent.';return;}
+ if(!state.user||state.user.isAnonymous){status.textContent='Sign in first. No command sent.';return;}
  if(!Object.keys(patch).length){status.textContent='Choose a board first. No command sent.';return;}
  if(button)button.disabled=true;
  status.textContent='Sending to Firebase…';
