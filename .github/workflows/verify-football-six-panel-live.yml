@@ -26,7 +26,12 @@ jobs:
           const example=(distance,type='P')=>({down:2,distance,type,yards:3});
           assert.equal(fx.chooseSituation(Array.from({length:5},()=>example(10)),2,10).source,'exact');
           assert.equal(fx.chooseSituation([example(10),...Array.from({length:4},()=>example(8))],2,10).source,'similar');
-          assert.equal(fx.chooseSituation([example(10)],2,10,Array.from({length:6},()=>example(10))).source,'history');
+          assert.equal(fx.chooseSituation([example(10)],2,10,Array.from({length:6},()=>example(10))).source,'exact');
+          assert.equal(fx.chooseSituation([example(8)],2,10,Array.from({length:6},()=>example(10))).source,'similar');
+          assert.equal(fx.chooseSituation([],2,10,Array.from({length:6},()=>example(10))).source,'history');
+          assert.equal(fx.chooseSituation([example(15)],2,10,Array.from({length:6},()=>example(10))).source,'history');
+          assert.equal(fx.chooseSituation([example(10)],2,10,Array.from({length:6},()=>example(10))).rows.length,1);
+          console.log('STRICT_CURRENT_GAME_PRIORITY_PASS');
           assert.equal(fx.chooseSituation([example(10),example(15)],2,10).rows.length,1);
           const get=async url=>{const r=await fetch(url,{signal:AbortSignal.timeout(15000)});assert.equal(r.status,200);return r.json()};
           for(const [league,sport,event] of [['nfl','nfl','401873108'],['cfb','college-football','401869545']]){
