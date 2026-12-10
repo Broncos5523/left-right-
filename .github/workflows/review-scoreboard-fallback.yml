@@ -1,0 +1,34 @@
+name: Refresh review sports scoreboard fallback
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/review-scoreboard-fallback.yml'
+      - 'scripts/refresh-review-scoreboards.mjs'
+  schedule:
+    - cron: '3,18,33,48 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: review-scoreboard-snapshot
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch ESPN schedule snapshot
+        run: node scripts/refresh-review-scoreboards.mjs
+      - name: Publish timestamped fallback
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add review-data/scoreboards.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh review ESPN scoreboard snapshot"
+          git pull --rebase
+          git push
