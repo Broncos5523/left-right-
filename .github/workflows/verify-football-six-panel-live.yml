@@ -34,6 +34,7 @@ jobs:
             const nodes=new Map();const node=k=>{if(!nodes.has(k))nodes.set(k,{innerHTML:'',textContent:'',style:{setProperty(){}}});return nodes.get(k)};
             const doc={body:node('body'),getElementById:node,querySelector:node,querySelectorAll:k=>[node(k+'1'),node(k+'2'),node(k+'3')]};
             fx.render(m,doc);
+            assert.ok((node('drives').innerHTML.match(/class="advance"/g)||[]).length>=6,'Missing drive advances');assert.ok(m.review&&m.scope.length>0,'Final game review situation missing');
             for(const k of ['left','right','drives','callstats','chart','situation'])assert.ok(node(k).innerHTML.length>0,k);
             console.log('FOOTBALL_MODEL_PASS',league,JSON.stringify({teams:m.teams.map(t=>t.abbreviation),scores:m.scores,drives:m.driveData.map(x=>x.length),off:m.off,def:m.def,situ:m.situ,momentum:m.points.length,wp:m.wp}));
             const simulated=structuredClone(d);simulated.header.competitions[0].status.type.state='in';simulated.situation={possession:m.teams[0].id,down:1,distance:10};const live=fx.model(simulated,league);assert.equal(live.side,0);assert.equal(live.down,1);assert.equal(live.distance,10);assert.ok(live.scope.every(p=>p.down===1&&p.distance===10));console.log('SITUATIONAL_PASS',league,'matches',live.scope.length);
