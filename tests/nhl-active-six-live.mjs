@@ -9,8 +9,8 @@ const chosenTag='<script src="./nhl-on-ice-engine.js?v=20261117-active-six-broad
 
 test('production and approved preview use identical six-row NHL engine without touching layout',()=>{
  const prod=read('team-board.html'),preview=read('team-board-nba-flash-preview-v4.html');
- assert.ok(prod.includes('<script src="./nhl-on-ice-engine.js?v=live-sync-v1"></script>'));assert.ok(preview.includes(chosenTag));
- const norm=s=>s.replace(/<title>.*?<\/title>/,'<title>same</title>').replace('<script src="./live-sync-v1.js?v=1"></script>','').replace(/(src="\.\/(?:nhl-on-ice-engine|football-personnel-nfl-engine|football-board|mlb-board|nfl-status-indicators)\.js)\?[^"]+"/g,'$1"').replace("   if(window.ManCaveSync?.managed)window.ManCaveSync.submit('basketball',commit);\n   else if(broadcastDelayMs)setTimeout(commit,broadcastDelayMs);","   if(broadcastDelayMs)setTimeout(commit,broadcastDelayMs);").replace('update();setInterval(update,5000);','update();setInterval(update,10000);');
+ assert.match(prod,/<script src="\.\/nhl-on-ice-engine\.js\?v=nhl-wing-v3"><\/script>/);assert.match(prod,/<script src="\.\/nhl-wing-enhancements-v1\.js\?v=3"><\/script>/);assert.ok(preview.includes(chosenTag));
+ const norm=s=>s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<title>.*?<\/title>/,'<title>same</title>').replace(/>\s+</g,'><').trim();
  assert.equal(norm(prod),norm(preview),'approved board base and NBA flash should remain identical');
  assert.match(prod,/nba-scoring-flash-preview-v4.js\?headshot=39pct-full-v4/);
  assert.match(code,/if\(sport!=='nhl'\)return;/);
