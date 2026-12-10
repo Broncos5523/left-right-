@@ -27,7 +27,9 @@ def parse(table,first,last,excluded):
         j=0
         for el in tr.find_all(['th','td'],recursive=False):
             while (i,j) in occupied:j+=1
-            v=clean(el);rs=int(el.get('rowspan',1));cs=int(el.get('colspan',1))
+            v=clean(el)
+            try:rs=int(str(el.get('rowspan',1)).strip('“”\"'));cs=int(str(el.get('colspan',1)).strip('“”\"'))
+            except ValueError:return []
             if not (1<=rs<=110 and 1<=cs<=30):return []
             for a in range(i,i+rs):
                 for b in range(j,j+cs):
@@ -47,6 +49,15 @@ def parse(table,first,last,excluded):
         if pi is None or max(pi,ti or 0)>=len(vals):continue
         p=name(vals[pi])
         if not p or p.lower() in ('not awarded','no award','vacated'):continue
+        players=[name(clean(a)) for a in tr.find_all('a',href=True) if a.find_parent(['td','th']) is not None and clean(a) and a.find_parent(['td','th']).get_text(' ',strip=True)==vals[pi]]
+        # Keep player cells as supplied except the two documented shared AP awards.
+        if first==1957 and y in (1997,2003):
+            players=['Brett Favre','Barry Sanders'] if y==1997 else ['Peyton Manning','Steve McNair']
+            teams=['Green Bay Packers','Detroit Lions'] if y==1997 else ['Indianapolis Colts','Tennessee Titans']
+            for player,team in zip(players,teams):
+                row=dict(year=y,player=player,team=team)
+                if row not in rows:rows.append(row)
+            continue
         row=dict(year=y,player=p,team=name(vals[ti]) if ti is not None else '')
         if row not in rows:rows.append(row)
     return rows
