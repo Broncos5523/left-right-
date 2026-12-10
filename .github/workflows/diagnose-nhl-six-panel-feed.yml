@@ -1,0 +1,21 @@
+name: Diagnose isolated NHL six-panel feed
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/diagnose-nhl-six-panel-feed.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Probe official NHL and ESPN game schemas
+        run: |
+          node --input-type=module <<'JS'
+          const n='https://api-web.nhle.com/v1/gamecenter/2026020498/';
+          const urls=[n+'play-by-play',n+'boxscore',n+'landing','https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892893','https://man-cave-28-page.broncos5523.workers.dev/proxy?url='+encodeURIComponent(n+'play-by-play')];
+          await Promise.all(urls.map(async url=>{try{const r=await fetch(url,{signal:AbortSignal.timeout(12000),headers:{Origin:'https://broncos5523.github.io',Accept:'application/json'}});const txt=await r.text();console.log('RESULT',url,r.status,'CORS',r.headers.get('access-control-allow-origin'),'bytes',txt.length);if(!r.ok)return;const d=JSON.parse(txt);console.log('SCHEMA',url,JSON.stringify({id:d.id,keys:Object.keys(d),state:d.gameState,away:d.awayTeam,home:d.homeTeam,playTypes:[...new Set((Array.isArray(d.plays)?d.plays:d.plays?.allPlays||[]).map(p=>p.typeDescKey||p.type?.text))],samplePlays:(Array.isArray(d.plays)?d.plays:d.plays?.allPlays||[]).slice(-7),teamStats:d.summary?.teamGameStats||d.boxscore?.teams,goalies:d.playerByGameStats?.awayTeam?.goalies||d.boxscore?.players?.map(t=>({team:t.team?.abbreviation,groups:t.statistics?.map(g=>({name:g.name,keys:g.keys,labels:g.labels,first:g.athletes?.[0]}))}))}).slice(0,24000))}catch(e){console.log('ERROR',url,String(e),String(e.cause||''))}}));
+          JS
