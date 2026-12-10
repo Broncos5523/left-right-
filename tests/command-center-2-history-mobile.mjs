@@ -15,7 +15,7 @@ for (const [name, engine] of [['Chromium',chromium],['WebKit',webkit]]) test(nam
     const modal=page.locator('#modal');
     async function open(selector,heading,expected){
       await page.locator(selector).first().click();
-      await modal.getByRole('heading',{name:heading,exact:true}).waitFor({timeout:10000});
+      try{await modal.getByRole('heading',{name:heading,exact:true}).waitFor({timeout:10000})}catch(e){console.log('Modal diagnostics',selector,await modal.innerText(),errors);throw e}
       if(expected)await modal.getByText(expected,{exact:false}).first().waitFor({timeout:15000});
       assert.equal(await modal.locator('[data-close]').count(),1);
       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
@@ -23,12 +23,15 @@ for (const [name, engine] of [['Chromium',chromium],['WebKit',webkit]]) test(nam
       await modal.locator('[data-close]').click();
       await modal.waitFor({state:'hidden'});
     }
-    await open('[data-championship-open]','NCAA basketball championships','88 matching seasons');
+    await open('[data-championship-open]','Championship history','88 matching seasons');
+    await open('[data-pro-champ-open]','Professional championship history','60 matching titles');
+    await open('[data-cfb-champ-open]','College football championship history','390 matching selections');
     await open('[data-selected-career-open]','Historical career tables','220 of 296');
     await open('[data-annual-leaders]','Historical football league leaders','95 matching leader records');
     await open('[data-mvp-open]','Historical award winners','71 matching awards');
     await open('[data-mlb-awards-open]','MLB historical awards','212 matching award records');
     if(fs.existsSync('historical-data/awards/extended.json'))await open('[data-extended-awards-open]','Extended award history','matching awards');
+    if(fs.existsSync('historical-data/honors/expanded-halls.json'))await open('[data-expanded-hall-open]','Expanded Hall of Fame','matching induction records');
     assert.deepEqual(errors,[],'unexpected uncaught browser errors');
   }finally{await browser.close()}
 });
