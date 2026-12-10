@@ -47,9 +47,10 @@ def parse(table,first,last,excluded):
         pi=next((k for k,h in enumerate(headers) if h in ('player','winner','recipient','name') or h.startswith('player name')),None)
         ti=next((k for k,h in enumerate(headers) if h.startswith(('team','school','college','university'))),None)
         if pi is None or max(pi,ti or 0)>=len(vals):continue
-        p=name(vals[pi])
+        p=name(vals[pi]).strip(' ^*†‡#').strip()
+        original=p
+        if first==1956 and p in ('Lew Alcindor','Kareem Abdul-Jabbar (Lew Alcindor)'):p='Kareem Abdul-Jabbar'
         if not p or p.lower() in ('not awarded','no award','vacated'):continue
-        players=[name(clean(a)) for a in tr.find_all('a',href=True) if a.find_parent(['td','th']) is not None and clean(a) and a.find_parent(['td','th']).get_text(' ',strip=True)==vals[pi]]
         # Keep player cells as supplied except the two documented shared AP awards.
         if first==1957 and y in (1997,2003):
             players=['Brett Favre','Barry Sanders'] if y==1997 else ['Peyton Manning','Steve McNair']
@@ -59,6 +60,7 @@ def parse(table,first,last,excluded):
                 if row not in rows:rows.append(row)
             continue
         row=dict(year=y,player=p,team=name(vals[ti]) if ti is not None else '')
+        if original!=p:row['sourcePlayer']=original
         if row not in rows:rows.append(row)
     return rows
 series={}
