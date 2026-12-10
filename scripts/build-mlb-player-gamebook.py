@@ -46,6 +46,19 @@ def build(y):
                     seen.add(key);games[gid][kind].append([pid,team,typ,*vals]);counts[kind]+=1;types[typ]+=1
                     if y==2025 and kind=="batting" and typ=="value" and gid[3:11]=="20250404" and pid=="judgea001":
                         checks["Judge_2025_04_04_HR"]=vals[fields.index("b_hr")]
+            # Independent cross-check against the existing Lahman archive; use the
+            # known Retrosheet/Lahman identity pair, not a fuzzy name match.
+            if y==2025:
+                fields=FIELDS["batting"]
+                ix=3+fields.index("b_hr")
+                hrs=sum(row[ix] or 0 for g in games.values()
+                        if g["game"].get("gametype")=="regular"
+                        for row in g["batting"]
+                        if row[0]=="judgea001" and row[2]=="value")
+                lahman=json.loads(pathlib.Path("historical-data/mlb/players/ju.json").read_text(encoding="utf-8"))
+                expected=next(r["HR"] for r in lahman["judgeaa01"]["stats"]["batting"]["seasons"] if r["year"]==y)
+                assert hrs==expected==53,("Judge regular season HR mismatch",hrs,expected)
+                checks["Judge_2025_regular_HR"]=hrs
             months=collections.defaultdict(list);game_types=collections.Counter();with_boxes=0
             for gid,g in sorted(games.items()):
                 month=gid[3:9]
