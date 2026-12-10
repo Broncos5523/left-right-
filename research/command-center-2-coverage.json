@@ -1,0 +1,103 @@
+{
+  "generatedAt": "2026-12-10T09:06:37.936505+00:00",
+  "revision": "20585836e6f6c1f4706d1c2f2d0c718b5facbb4f baseline + review branch",
+  "archives": [
+    {
+      "league": "MLB",
+      "players": 24015,
+      "years": "1871\u20132025",
+      "status": "Published archive; field coverage varies"
+    },
+    {
+      "league": "NFL",
+      "players": 11368,
+      "years": "1999\u20132025",
+      "status": "Partial historical coverage"
+    },
+    {
+      "league": "NBA",
+      "players": 2860,
+      "years": "1997\u20132026",
+      "status": "Partial historical coverage"
+    },
+    {
+      "league": "WNBA",
+      "players": 1209,
+      "years": "1997\u20132026",
+      "status": "Published archive; field coverage varies"
+    },
+    {
+      "league": "NCAAF",
+      "players": 58313,
+      "years": "2004\u20132025",
+      "status": "Partial historical coverage"
+    },
+    {
+      "league": "NCAAB",
+      "players": 79039,
+      "years": "2003\u20132026",
+      "status": "Partial historical coverage"
+    },
+    {
+      "league": "NHL",
+      "players": null,
+      "years": "Official career / season API",
+      "status": "Verified representative career, franchise and roster cases"
+    },
+    {
+      "league": "AFL / AAFC",
+      "players": null,
+      "years": "1960\u20131969 / 1946\u20131949",
+      "status": "117 roster team-seasons; individual statistics incomplete"
+    },
+    {
+      "league": "NFL draft snapshots",
+      "players": 11173,
+      "years": "1980\u20132026",
+      "status": "12927 picks; reported career snapshots, not per-season coverage"
+    },
+    {
+      "league": "ABA",
+      "players": null,
+      "years": "1967\u20131976",
+      "status": "9 seasons, 95 team-seasons; individual statistics incomplete"
+    },
+    {
+      "league": "NBA expanded careers",
+      "players": 4968,
+      "years": "1946\u201347 through current season",
+      "status": "Modern NBA Stats totals preferred; early eras remain partial; known Wilt discrepancy retained"
+    },
+    {
+      "league": "NFL roster records",
+      "players": null,
+      "years": "1920\u20132026",
+      "status": "142778 roster records; 2448 team-seasons; 72362 source identities, including season-scoped records"
+    }
+  ],
+  "limitations": [
+    "The raw NBA box-score source has only one game with player rows in 2021\u201322. The expanded career archive replaces overlapping modern player-seasons with NBA Stats totals, including LeBron James 1695 points in 2021\u201322. Early-era and defunct-franchise gaps remain.",
+    "ABA now has attributed standings, champions and named venues for all nine seasons; individual player statistics and comprehensive franchise continuity remain incomplete.",
+    "NFL individual statistics before 1999 and AFL/AAFC career statistics remain incomplete. One old downloadable NFL dataset has an unknown license.",
+    "NCAA football player statistics before 2004 and NCAA basketball before 2003 are not complete. Early program identities are not player statistics.",
+    "The existing cinematic video ID was not found in the connected HeyGen account. No verified footage or original room reference was recovered.",
+    "Physical TV playback and live authenticated command acceptance still require verification. Mocked transport tests do not establish production authentication.",
+    "Historical search excludes 31 obvious Team aggregate rows from player results. Published archive player counts include these upstream identities.",
+    "58 source GSIS identities have conflicting birth dates. Their roster rows are retained separately; no career linkage is inferred. Roster identity count does not equal unique people."
+  ],
+  "completedDuringReview": [
+    "Universal indexed historical search with separate provider identities",
+    "Corrected WNBA and NCAA basketball derived counting totals; Diana Taurasi 10646 points, Stephen Curry 2635 points",
+    "NFL draft class explorer and career snapshots for drafted players from 1980",
+    "ABA 9-season standings, champions and arena names",
+    "Current home-venue retrieval for all seven team directories",
+    "Honors index, 414 MLB/NFL records; earlier NFL and other leagues remain partial",
+    "Four-factor, TS and possession calculations with explicit estimate labels; NHL event-derived possession intelligence; measured MLB pitch movement",
+    "Same-origin authenticated controls with readback to TV wall; production command acceptance still not verified",
+    "NFL Next Gen released weekly / season summaries from 2016\u20132026; never represented as live tracking",
+    "Manual saved screen presets restore real board assignments through the existing signed-in Firebase transport; physical playback remains unverified",
+    "Bounded record tables for NFL, NBA, WNBA and both college sports; averages are never summed",
+    "Game leaders with supplied headshots, reported starter/active/on-ice flags and descriptive recent scoring changes",
+    "Compact prefix search and scoped roster downloads reduce mobile transfer size"
+  ]
+}

@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Command Center verification</title><style>body{background:#0a0f16;color:#dce8f3;font:15px/1.65 system-ui;max-width:1000px;margin:auto;padding:20px}h1,h2{color:#68e0f2}a{color:#b5f36b}p{overflow-wrap:anywhere}code{font-size:.88em;color:#bcddf8}.table{overflow:auto}table{border-collapse:collapse;font-size:13px}td{padding:12px;border:1px solid #3b5061;vertical-align:top}tr:first-child{font-weight:bold;background:#172c40}</style><a href="../command-center-2-review.html">‹ Controller review</a><h1>Command Center 2.0 — coverage and verification</h1>
+<p>Review date: December 10, 2026 (Eastern). Status: <b>working review build; production replacement is not approved and has not occurred.</b></p>
+<p>The review preserves the approved Command Center logo, existing television URLs and original shared board files. A separate review entry point opens the existing authenticated Firebase and Xfinity command paths. The database readback is deliberately distinguished from physical television playback.</p>
+<h2>What is implemented and checked</h2>
+<p>- Seven-sport score/schedule integration; complete reported team and player tables; game leaders, available headshots, starter/active/on-ice source flags, play explorer, scoring flow, injuries, news, standings, odds and available probability series. Missing fields remain unavailable.</p>
+<p>- Basketball shot charts and player/team filters, four factors, effective FG%, estimated true shooting and possessions. Football drive summaries and down/distance/play-success analysis. NHL official-event possession intelligence, event-location zone share, takeaways/giveaways and guarded model xG estimates. MLB pitch/strike-zone and measured movement tables with pitcher filtering.</p>
+<p>- Existing approved Analytics Center layouts can be opened inside the controller. Data-derived measures are labeled with their methods; tracking-only lineup performance, possession time and unavailable measurements are not invented.</p>
+<p>- Universal indexed historical search retains separate provider IDs. Career/season tables, career charts, franchise research, original MLB/NHL drafts and records, NFL draft classes, bounded counting-stat record tables, ABA seasons, Hall of Legends, current home-venue lookup and official rulebook references are connected.</p>
+<p>- Manual saved presets capture without sending and restore the four saved board assignments through the existing command transport. Existing automatic scoring celebrations and synchronization logic are preserved.</p>
+<p>- Compact search buckets and season roster payloads avoid downloading the entire historical index at startup.</p>
+<h2>Historical coverage actually present</h2>
+<div class="table"><table>
+<tr><td>Archive</td><td>Verified scope</td><td>Limits</td></tr>
+<tr><td>MLB</td><td>24,015 player IDs; 202 franchise identities; 1871–2025</td><td>Fields, leagues and eras vary; this is not a claim of complete records for every historical field</td></tr>
+<tr><td>NFL statistics</td><td>11,368 player IDs; 1999–2025; team results from 1920</td><td>Earlier individual season statistics remain incomplete</td></tr>
+<tr><td>Pro football rosters</td><td>142,778 source rows; 2,448 team-seasons; 1920–2026</td><td>72,362 source identities include season-scoped records, not unique people; no career linking by name</td></tr>
+<tr><td>NFL draft snapshots</td><td>12,927 selections, 1980–2026; 11,173 source player IDs</td><td>Reported career snapshots, not a replacement for missing per-season statistics; undrafted and earlier classes incomplete</td></tr>
+<tr><td>NBA expanded careers</td><td>4,968 canonical NBA player IDs; records starting with 1946–47</td><td>Early BAA/NBA and defunct-franchise coverage remain partial; modern NBA Stats rows replace overlapping source box-score sums</td></tr>
+<tr><td>WNBA</td><td>1,209 player IDs; 1997–2026</td><td>Source season type remains reported where regular/postseason identity was not retained</td></tr>
+<tr><td>NCAA Football</td><td>58,313 published source IDs; 2004–2025</td><td>Earlier individual statistics incomplete; early team identities are not early player statistics</td></tr>
+<tr><td>NCAA Men&#x27;s Basketball</td><td>79,039 published source IDs; 2003–2026</td><td>Earlier individual statistics incomplete; source field/type coverage varies</td></tr>
+<tr><td>NHL</td><td>Official career, season, franchise, roster and awards APIs</td><td>Availability varies by endpoint and era; no unsupported total-player count asserted</td></tr>
+<tr><td>AFL / AAFC</td><td>Existing 117 team-season rosters and all 14 championship results retained</td><td>Individual career and season statistics remain incomplete</td></tr>
+<tr><td>ABA</td><td>All nine seasons, 95 team-seasons, champions and reported arenas</td><td>Individual statistics and comprehensive franchise continuity remain incomplete</td></tr>
+<tr><td>NFL Next Gen</td><td>Released passing/rushing/receiving summaries, 2016–2026</td><td>Weekly/season source aggregates; not live player tracking for the selected game</td></tr>
+</table></div>
+<p>Published college player counts include 31 obvious aggregate <code>Team</code> identities; those records are retained in the archive and excluded from player search. Identity counts across providers must never be added as unique people.</p>
+<h2>Accuracy repairs and representative cases</h2>
+<p>- The NBA raw source sums Wilt Chamberlain to <b>31,417</b>, versus the official reference <b>31,419</b>. The import now succeeds while retaining an explicit discrepancy; it does not silently add two points.</p>
+<p>- Raw NBA source player rows cover only one game in 2021–22. The expanded archive chooses modern NBA Stats season totals for overlapping canonical player/year/type groups. LeBron James&#x27;s 2021–22 total is 1,695 points, from that modern source. Early gaps remain.</p>
+<p>- Michael Jordan: 32,292 regular-season points. Bill Russell: 14,522. These source checks are enforced by the import.</p>
+<p>- WNBA and NCAA basketball totals previously omitted <code>totals:points</code> and related counting fields. The correction matches Diana Taurasi&#x27;s 10,646 points/1,447 threes and Stephen Curry&#x27;s 2,635 college points/414 threes. Averages and percentages are never added as career totals.</p>
+<p>- David Ortiz: 541 career HR; Boston franchise leader Ted Williams: 521 Boston HR; 2004 Boston roster includes Ortiz.</p>
+<p>- Wayne Gretzky: 2,857 NHL regular-season points and 382 playoff points; official Boston franchise and season cases also checked.</p>
+<p>- 1920 Canton roster includes Jim Thorpe; 1946 Cleveland includes Otto Graham; 1960 Denver includes Frank Tripucka; 1998 Denver includes John Elway. The roster presence itself does not establish appearances or statistics.</p>
+<p>- First/final ABA championship cases: 1968 Pittsburgh Pipers and 1976 New York Nets.</p>
+<p>- 58 source GSIS IDs contain conflicting birth dates. Their roster rows are kept separately and flagged in the manifest. No disputed cross-season identity is inferred.</p>
+<h2>Verification evidence</h2>
+<p><a href="https://github.com/Broncos5523/left-right-/actions/runs/48511964406">Consolidated passing workflow ↗</a></p>
+<div class="table"><table>
+<tr><td>Check</td><td>Observed result</td><td>Practical boundary</td></tr>
+<tr><td>Automated data/logic checks</td><td>32 Node checks + 3 Python checks passed</td><td>Representative cases and invariants, not proof of every published row</td></tr>
+<tr><td>Seven public sports feeds</td><td>Scoreboards, summaries, news, standings and leaders returned successfully</td><td>Source retrieval time is not upstream freshness; NHL sample has no win-probability series</td></tr>
+<tr><td>Mobile Chromium and WebKit</td><td>Both passed at 390×844</td><td>Browser emulation, not a physical iPhone benchmark</td></tr>
+<tr><td>Actual seven-sport summary rendering</td><td>Deep statistics, analytics and plays rendered; no tested horizontal overflow or JS errors</td><td>Recorded actual provider responses were replayed for deterministic browser checks</td></tr>
+<tr><td>Search and research</td><td>Ortiz, Denver, ABA first/final seasons, Taurasi leaders, venue identity and early roster cases passed</td><td>Historical coverage remains bounded as above</td></tr>
+<tr><td>Controller sends and presets</td><td>Actual existing handlers saved away-left/home-right, analytics and presets through test transport</td><td>Firebase transport was mocked; authenticated production writes were not performed</td></tr>
+<tr><td>Live Cloudflare receiver</td><td>Connected to Firebase, read saved rotation assignment and displayed an approved board</td><td>Public read path; physical TV playback and authenticated controller writes remain unverified</td></tr>
+<tr><td>Xfinity Worker / NHL relay</td><td>Public health endpoint succeeded; NHL relay returned requested ESPN and NHL identities</td><td>Health/read success does not prove cable tuning or remote playback</td></tr>
+<tr><td>Stale data</td><td>Failed refresh retained the last data and visibly marked it stale</td><td>Outage test was controlled</td></tr>
+<tr><td>Video player</td><td>Muted inline playback, skip and audio-button cleanup passed in both engines</td><td>A synthetic codec test clip was used; this is not the requested cinematic footage</td></tr>
+<tr><td>Approved 28-board audit</td><td>In progress in the separate board repository</td><td>NFL standings/bracket inconsistency found and under investigation</td></tr>
+</table></div>
+<p>Browser evidence is retained as workflow artifacts. The test transport records zero unintended external write requests.</p>
+<h2>Remaining blockers and external limits</h2>
+<p><b>THE AWAKENING is not complete.</b> HeyGen ID <code>b7095049ccb85244ad0ff7fb7439ac61</code> was not found in the connected account. No verified cinematic footage or usable original room-reference photograph was recovered. The intro uses the approved logo while video is unavailable. No paid generation or subscription was initiated. A room reference and a confirmed free generation route are needed to produce the requested accurate moving footage.</p>
+<p><b>Production write/playback verification is not complete.</b> The cloud controller is signed out of Firebase. The live receiver read path is verified, but test-transport success is not authenticated command acceptance, cable tuning or physical television playback.</p>
+<p><b>NFL standings/bracket board needs a data correction.</b> The live board&#x27;s current division records disagreed with its early-season bracket records (for example, Denver 9–3 in the division table versus 2–2 in the bracket&#x27;s hunt section). The affected surface is the NFL Page 1 standings/bracket board. Its approved design remains untouched. This blocks an unqualified all-boards-verified claim.</p>
+<p><b>All-era encyclopedia coverage is still partial.</b> Full pre-1999 NFL individual seasons, AFL/AAFC individual statistics, early NCAA careers, ABA individual statistics, early/defunct NBA records, historical coaching/retired-number/draft/awards completeness and all historical games have not been recovered as complete permitted structured archives. Records existing somewhere does not establish a complete redistributable database. Sports Reference remains a linked research source; no restricted wholesale scrape was imported. A mirrored source&#x27;s license claim does not resolve upstream redistribution rights.</p>
+<p>These are not described as statistics that never existed. Some measurements were not recorded historically; other records exist but are not yet recovered in a complete, verified and permitted structured source.</p>
+<h2>Deployment preparation</h2>
+<p>The original controller is backed up at <code>backup/command-center-before-2-20261210</code>, based on <code>20585836e6f6c1f4706d1c2f2d0c718b5facbb4f</code>. Work is retained on <code>command-center-2-final-review</code>. The production preparation script defaults to a dry run and creates a timestamped local backup before any explicitly approved entry-point activation; it never commits, pushes or deploys by itself.</p>
+<p>A separate preview adds new files and archive directories. It does not replace the original controller, change television URLs or modify approved artwork. Corrected WNBA/college counting values are applied by the review reader and a separate leaders index; existing production archive files are preserved when the preview is published.</p>
+<p>Production replacement remains withheld pending resolution of the blockers, final validation and the user&#x27;s final approval.</p>
+<h2>Primary data sources</h2>
+<p>- <a href="https://github.com/sportsdataverse">SportsDataverse ↗</a> and <a href="https://github.com/sportsdataverse/hoopR-nba-stats-data">NBA Stats archive ↗</a></p>
+<p>- <a href="https://github.com/nflverse/nflverse-data">nflverse data and source licenses ↗</a></p>
+<p>- <a href="https://sabr.org/lahman-database/">SABR Lahman ↗</a></p>
+<p>- <a href="https://www.nhl.com/">Official NHL player and game services ↗</a></p>
+<p>- <a href="https://statsapi.mlb.com/">MLB Stats API ↗</a></p>
+<p>- Eoin Moore source manifests retain the Kaggle dataset version, original file hashes and CC0 provenance.</p>
+<p>- ABA source revisions and CC BY-SA attribution are retained in its manifest and season records.</p></html>
