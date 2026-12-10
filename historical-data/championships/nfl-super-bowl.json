@@ -1,0 +1,1116 @@
+{
+  "source": "Historical game facts; independently cross-referenced with NFL and Pro Football Hall of Fame championship histories. Historical team names preserved; franchise grouping explicit.",
+  "sources": [
+    "https://www.nfl.com/news/super-bowl-champions-09000d5d8267aa7e",
+    "https://www.profootballhof.com/football-history/hall-of-famers-in-the-super-bowl",
+    "https://www.profootballhof.com/nfl-champions"
+  ],
+  "yearConvention": "NFL season start year, gameYear is calendar year of Super Bowl",
+  "rows": [
+    {
+      "year": 1966,
+      "gameYear": 1967,
+      "number": 1,
+      "winner": "Green Bay Packers",
+      "runnerUp": "Kansas City Chiefs",
+      "winnerScore": 35,
+      "loserScore": 10,
+      "overtime": false,
+      "franchise": "GB",
+      "franchiseName": "Green Bay Packers",
+      "aliases": [
+        "Green Bay Packers"
+      ],
+      "runnerAliases": [
+        "Kansas City Chiefs"
+      ]
+    },
+    {
+      "year": 1967,
+      "gameYear": 1968,
+      "number": 2,
+      "winner": "Green Bay Packers",
+      "runnerUp": "Oakland Raiders",
+      "winnerScore": 33,
+      "loserScore": 14,
+      "overtime": false,
+      "franchise": "GB",
+      "franchiseName": "Green Bay Packers",
+      "aliases": [
+        "Green Bay Packers"
+      ],
+      "runnerAliases": [
+        "Las Vegas Raiders",
+        "Oakland Raiders",
+        "Los Angeles Raiders"
+      ]
+    },
+    {
+      "year": 1968,
+      "gameYear": 1969,
+      "number": 3,
+      "winner": "New York Jets",
+      "runnerUp": "Baltimore Colts",
+      "winnerScore": 16,
+      "loserScore": 7,
+      "overtime": false,
+      "franchise": "NYJ",
+      "franchiseName": "New York Jets",
+      "aliases": [
+        "New York Jets"
+      ],
+      "runnerAliases": [
+        "Indianapolis Colts",
+        "Baltimore Colts"
+      ]
+    },
+    {
+      "year": 1969,
+      "gameYear": 1970,
+      "number": 4,
+      "winner": "Kansas City Chiefs",
+      "runnerUp": "Minnesota Vikings",
+      "winnerScore": 23,
+      "loserScore": 7,
+      "overtime": false,
+      "franchise": "KC",
+      "franchiseName": "Kansas City Chiefs",
+      "aliases": [
+        "Kansas City Chiefs"
+      ],
+      "runnerAliases": [
+        "Minnesota Vikings"
+      ]
+    },
+    {
+      "year": 1970,
+      "gameYear": 1971,
+      "number": 5,
+      "winner": "Baltimore Colts",
+      "runnerUp": "Dallas Cowboys",
+      "winnerScore": 16,
+      "loserScore": 13,
+      "overtime": false,
+      "franchise": "IND",
+      "franchiseName": "Indianapolis Colts",
+      "aliases": [
+        "Indianapolis Colts",
+        "Baltimore Colts"
+      ],
+      "runnerAliases": [
+        "Dallas Cowboys"
+      ]
+    },
+    {
+      "year": 1971,
+      "gameYear": 1972,
+      "number": 6,
+      "winner": "Dallas Cowboys",
+      "runnerUp": "Miami Dolphins",
+      "winnerScore": 24,
+      "loserScore": 3,
+      "overtime": false,
+      "franchise": "DAL",
+      "franchiseName": "Dallas Cowboys",
+      "aliases": [
+        "Dallas Cowboys"
+      ],
+      "runnerAliases": [
+        "Miami Dolphins"
+      ]
+    },
+    {
+      "year": 1972,
+      "gameYear": 1973,
+      "number": 7,
+      "winner": "Miami Dolphins",
+      "runnerUp": "Washington Redskins",
+      "winnerScore": 14,
+      "loserScore": 7,
+      "overtime": false,
+      "franchise": "MIA",
+      "franchiseName": "Miami Dolphins",
+      "aliases": [
+        "Miami Dolphins"
+      ],
+      "runnerAliases": [
+        "Washington Commanders",
+        "Washington Redskins"
+      ]
+    },
+    {
+      "year": 1973,
+      "gameYear": 1974,
+      "number": 8,
+      "winner": "Miami Dolphins",
+      "runnerUp": "Minnesota Vikings",
+      "winnerScore": 24,
+      "loserScore": 7,
+      "overtime": false,
+      "franchise": "MIA",
+      "franchiseName": "Miami Dolphins",
+      "aliases": [
+        "Miami Dolphins"
+      ],
+      "runnerAliases": [
+        "Minnesota Vikings"
+      ]
+    },
+    {
+      "year": 1974,
+      "gameYear": 1975,
+      "number": 9,
+      "winner": "Pittsburgh Steelers",
+      "runnerUp": "Minnesota Vikings",
+      "winnerScore": 16,
+      "loserScore": 6,
+      "overtime": false,
+      "franchise": "PIT",
+      "franchiseName": "Pittsburgh Steelers",
+      "aliases": [
+        "Pittsburgh Steelers"
+      ],
+      "runnerAliases": [
+        "Minnesota Vikings"
+      ]
+    },
+    {
+      "year": 1975,
+      "gameYear": 1976,
+      "number": 10,
+      "winner": "Pittsburgh Steelers",
+      "runnerUp": "Dallas Cowboys",
+      "winnerScore": 21,
+      "loserScore": 17,
+      "overtime": false,
+      "franchise": "PIT",
+      "franchiseName": "Pittsburgh Steelers",
+      "aliases": [
+        "Pittsburgh Steelers"
+      ],
+      "runnerAliases": [
+        "Dallas Cowboys"
+      ]
+    },
+    {
+      "year": 1976,
+      "gameYear": 1977,
+      "number": 11,
+      "winner": "Oakland Raiders",
+      "runnerUp": "Minnesota Vikings",
+      "winnerScore": 32,
+      "loserScore": 14,
+      "overtime": false,
+      "franchise": "LV",
+      "franchiseName": "Las Vegas Raiders",
+      "aliases": [
+        "Las Vegas Raiders",
+        "Oakland Raiders",
+        "Los Angeles Raiders"
+      ],
+      "runnerAliases": [
+        "Minnesota Vikings"
+      ]
+    },
+    {
+      "year": 1977,
+      "gameYear": 1978,
+      "number": 12,
+      "winner": "Dallas Cowboys",
+      "runnerUp": "Denver Broncos",
+      "winnerScore": 27,
+      "loserScore": 10,
+      "overtime": false,
+      "franchise": "DAL",
+      "franchiseName": "Dallas Cowboys",
+      "aliases": [
+        "Dallas Cowboys"
+      ],
+      "runnerAliases": [
+        "Denver Broncos"
+      ]
+    },
+    {
+      "year": 1978,
+      "gameYear": 1979,
+      "number": 13,
+      "winner": "Pittsburgh Steelers",
+      "runnerUp": "Dallas Cowboys",
+      "winnerScore": 35,
+      "loserScore": 31,
+      "overtime": false,
+      "franchise": "PIT",
+      "franchiseName": "Pittsburgh Steelers",
+      "aliases": [
+        "Pittsburgh Steelers"
+      ],
+      "runnerAliases": [
+        "Dallas Cowboys"
+      ]
+    },
+    {
+      "year": 1979,
+      "gameYear": 1980,
+      "number": 14,
+      "winner": "Pittsburgh Steelers",
+      "runnerUp": "Los Angeles Rams",
+      "winnerScore": 31,
+      "loserScore": 19,
+      "overtime": false,
+      "franchise": "PIT",
+      "franchiseName": "Pittsburgh Steelers",
+      "aliases": [
+        "Pittsburgh Steelers"
+      ],
+      "runnerAliases": [
+        "Los Angeles Rams",
+        "St. Louis Rams"
+      ]
+    },
+    {
+      "year": 1980,
+      "gameYear": 1981,
+      "number": 15,
+      "winner": "Oakland Raiders",
+      "runnerUp": "Philadelphia Eagles",
+      "winnerScore": 27,
+      "loserScore": 10,
+      "overtime": false,
+      "franchise": "LV",
+      "franchiseName": "Las Vegas Raiders",
+      "aliases": [
+        "Las Vegas Raiders",
+        "Oakland Raiders",
+        "Los Angeles Raiders"
+      ],
+      "runnerAliases": [
+        "Philadelphia Eagles"
+      ]
+    },
+    {
+      "year": 1981,
+      "gameYear": 1982,
+      "number": 16,
+      "winner": "San Francisco 49ers",
+      "runnerUp": "Cincinnati Bengals",
+      "winnerScore": 26,
+      "loserScore": 21,
+      "overtime": false,
+      "franchise": "SF",
+      "franchiseName": "San Francisco 49ers",
+      "aliases": [
+        "San Francisco 49ers"
+      ],
+      "runnerAliases": [
+        "Cincinnati Bengals"
+      ]
+    },
+    {
+      "year": 1982,
+      "gameYear": 1983,
+      "number": 17,
+      "winner": "Washington Redskins",
+      "runnerUp": "Miami Dolphins",
+      "winnerScore": 27,
+      "loserScore": 17,
+      "overtime": false,
+      "franchise": "WAS",
+      "franchiseName": "Washington Commanders",
+      "aliases": [
+        "Washington Commanders",
+        "Washington Redskins"
+      ],
+      "runnerAliases": [
+        "Miami Dolphins"
+      ]
+    },
+    {
+      "year": 1983,
+      "gameYear": 1984,
+      "number": 18,
+      "winner": "Los Angeles Raiders",
+      "runnerUp": "Washington Redskins",
+      "winnerScore": 38,
+      "loserScore": 9,
+      "overtime": false,
+      "franchise": "LV",
+      "franchiseName": "Las Vegas Raiders",
+      "aliases": [
+        "Las Vegas Raiders",
+        "Oakland Raiders",
+        "Los Angeles Raiders"
+      ],
+      "runnerAliases": [
+        "Washington Commanders",
+        "Washington Redskins"
+      ]
+    },
+    {
+      "year": 1984,
+      "gameYear": 1985,
+      "number": 19,
+      "winner": "San Francisco 49ers",
+      "runnerUp": "Miami Dolphins",
+      "winnerScore": 38,
+      "loserScore": 16,
+      "overtime": false,
+      "franchise": "SF",
+      "franchiseName": "San Francisco 49ers",
+      "aliases": [
+        "San Francisco 49ers"
+      ],
+      "runnerAliases": [
+        "Miami Dolphins"
+      ]
+    },
+    {
+      "year": 1985,
+      "gameYear": 1986,
+      "number": 20,
+      "winner": "Chicago Bears",
+      "runnerUp": "New England Patriots",
+      "winnerScore": 46,
+      "loserScore": 10,
+      "overtime": false,
+      "franchise": "CHI",
+      "franchiseName": "Chicago Bears",
+      "aliases": [
+        "Chicago Bears"
+      ],
+      "runnerAliases": [
+        "New England Patriots"
+      ]
+    },
+    {
+      "year": 1986,
+      "gameYear": 1987,
+      "number": 21,
+      "winner": "New York Giants",
+      "runnerUp": "Denver Broncos",
+      "winnerScore": 39,
+      "loserScore": 20,
+      "overtime": false,
+      "franchise": "NYG",
+      "franchiseName": "New York Giants",
+      "aliases": [
+        "New York Giants"
+      ],
+      "runnerAliases": [
+        "Denver Broncos"
+      ]
+    },
+    {
+      "year": 1987,
+      "gameYear": 1988,
+      "number": 22,
+      "winner": "Washington Redskins",
+      "runnerUp": "Denver Broncos",
+      "winnerScore": 42,
+      "loserScore": 10,
+      "overtime": false,
+      "franchise": "WAS",
+      "franchiseName": "Washington Commanders",
+      "aliases": [
+        "Washington Commanders",
+        "Washington Redskins"
+      ],
+      "runnerAliases": [
+        "Denver Broncos"
+      ]
+    },
+    {
+      "year": 1988,
+      "gameYear": 1989,
+      "number": 23,
+      "winner": "San Francisco 49ers",
+      "runnerUp": "Cincinnati Bengals",
+      "winnerScore": 20,
+      "loserScore": 16,
+      "overtime": false,
+      "franchise": "SF",
+      "franchiseName": "San Francisco 49ers",
+      "aliases": [
+        "San Francisco 49ers"
+      ],
+      "runnerAliases": [
+        "Cincinnati Bengals"
+      ]
+    },
+    {
+      "year": 1989,
+      "gameYear": 1990,
+      "number": 24,
+      "winner": "San Francisco 49ers",
+      "runnerUp": "Denver Broncos",
+      "winnerScore": 55,
+      "loserScore": 10,
+      "overtime": false,
+      "franchise": "SF",
+      "franchiseName": "San Francisco 49ers",
+      "aliases": [
+        "San Francisco 49ers"
+      ],
+      "runnerAliases": [
+        "Denver Broncos"
+      ]
+    },
+    {
+      "year": 1990,
+      "gameYear": 1991,
+      "number": 25,
+      "winner": "New York Giants",
+      "runnerUp": "Buffalo Bills",
+      "winnerScore": 20,
+      "loserScore": 19,
+      "overtime": false,
+      "franchise": "NYG",
+      "franchiseName": "New York Giants",
+      "aliases": [
+        "New York Giants"
+      ],
+      "runnerAliases": [
+        "Buffalo Bills"
+      ]
+    },
+    {
+      "year": 1991,
+      "gameYear": 1992,
+      "number": 26,
+      "winner": "Washington Redskins",
+      "runnerUp": "Buffalo Bills",
+      "winnerScore": 37,
+      "loserScore": 24,
+      "overtime": false,
+      "franchise": "WAS",
+      "franchiseName": "Washington Commanders",
+      "aliases": [
+        "Washington Commanders",
+        "Washington Redskins"
+      ],
+      "runnerAliases": [
+        "Buffalo Bills"
+      ]
+    },
+    {
+      "year": 1992,
+      "gameYear": 1993,
+      "number": 27,
+      "winner": "Dallas Cowboys",
+      "runnerUp": "Buffalo Bills",
+      "winnerScore": 52,
+      "loserScore": 17,
+      "overtime": false,
+      "franchise": "DAL",
+      "franchiseName": "Dallas Cowboys",
+      "aliases": [
+        "Dallas Cowboys"
+      ],
+      "runnerAliases": [
+        "Buffalo Bills"
+      ]
+    },
+    {
+      "year": 1993,
+      "gameYear": 1994,
+      "number": 28,
+      "winner": "Dallas Cowboys",
+      "runnerUp": "Buffalo Bills",
+      "winnerScore": 30,
+      "loserScore": 13,
+      "overtime": false,
+      "franchise": "DAL",
+      "franchiseName": "Dallas Cowboys",
+      "aliases": [
+        "Dallas Cowboys"
+      ],
+      "runnerAliases": [
+        "Buffalo Bills"
+      ]
+    },
+    {
+      "year": 1994,
+      "gameYear": 1995,
+      "number": 29,
+      "winner": "San Francisco 49ers",
+      "runnerUp": "San Diego Chargers",
+      "winnerScore": 49,
+      "loserScore": 26,
+      "overtime": false,
+      "franchise": "SF",
+      "franchiseName": "San Francisco 49ers",
+      "aliases": [
+        "San Francisco 49ers"
+      ],
+      "runnerAliases": [
+        "Los Angeles Chargers",
+        "San Diego Chargers"
+      ]
+    },
+    {
+      "year": 1995,
+      "gameYear": 1996,
+      "number": 30,
+      "winner": "Dallas Cowboys",
+      "runnerUp": "Pittsburgh Steelers",
+      "winnerScore": 27,
+      "loserScore": 17,
+      "overtime": false,
+      "franchise": "DAL",
+      "franchiseName": "Dallas Cowboys",
+      "aliases": [
+        "Dallas Cowboys"
+      ],
+      "runnerAliases": [
+        "Pittsburgh Steelers"
+      ]
+    },
+    {
+      "year": 1996,
+      "gameYear": 1997,
+      "number": 31,
+      "winner": "Green Bay Packers",
+      "runnerUp": "New England Patriots",
+      "winnerScore": 35,
+      "loserScore": 21,
+      "overtime": false,
+      "franchise": "GB",
+      "franchiseName": "Green Bay Packers",
+      "aliases": [
+        "Green Bay Packers"
+      ],
+      "runnerAliases": [
+        "New England Patriots"
+      ]
+    },
+    {
+      "year": 1997,
+      "gameYear": 1998,
+      "number": 32,
+      "winner": "Denver Broncos",
+      "runnerUp": "Green Bay Packers",
+      "winnerScore": 31,
+      "loserScore": 24,
+      "overtime": false,
+      "franchise": "DEN",
+      "franchiseName": "Denver Broncos",
+      "aliases": [
+        "Denver Broncos"
+      ],
+      "runnerAliases": [
+        "Green Bay Packers"
+      ]
+    },
+    {
+      "year": 1998,
+      "gameYear": 1999,
+      "number": 33,
+      "winner": "Denver Broncos",
+      "runnerUp": "Atlanta Falcons",
+      "winnerScore": 34,
+      "loserScore": 19,
+      "overtime": false,
+      "franchise": "DEN",
+      "franchiseName": "Denver Broncos",
+      "aliases": [
+        "Denver Broncos"
+      ],
+      "runnerAliases": [
+        "Atlanta Falcons"
+      ]
+    },
+    {
+      "year": 1999,
+      "gameYear": 2000,
+      "number": 34,
+      "winner": "St. Louis Rams",
+      "runnerUp": "Tennessee Titans",
+      "winnerScore": 23,
+      "loserScore": 16,
+      "overtime": false,
+      "franchise": "LAR",
+      "franchiseName": "Los Angeles Rams",
+      "aliases": [
+        "Los Angeles Rams",
+        "St. Louis Rams"
+      ],
+      "runnerAliases": [
+        "Tennessee Titans"
+      ]
+    },
+    {
+      "year": 2000,
+      "gameYear": 2001,
+      "number": 35,
+      "winner": "Baltimore Ravens",
+      "runnerUp": "New York Giants",
+      "winnerScore": 34,
+      "loserScore": 7,
+      "overtime": false,
+      "franchise": "BAL",
+      "franchiseName": "Baltimore Ravens",
+      "aliases": [
+        "Baltimore Ravens"
+      ],
+      "runnerAliases": [
+        "New York Giants"
+      ]
+    },
+    {
+      "year": 2001,
+      "gameYear": 2002,
+      "number": 36,
+      "winner": "New England Patriots",
+      "runnerUp": "St. Louis Rams",
+      "winnerScore": 20,
+      "loserScore": 17,
+      "overtime": false,
+      "franchise": "NE",
+      "franchiseName": "New England Patriots",
+      "aliases": [
+        "New England Patriots"
+      ],
+      "runnerAliases": [
+        "Los Angeles Rams",
+        "St. Louis Rams"
+      ]
+    },
+    {
+      "year": 2002,
+      "gameYear": 2003,
+      "number": 37,
+      "winner": "Tampa Bay Buccaneers",
+      "runnerUp": "Oakland Raiders",
+      "winnerScore": 48,
+      "loserScore": 21,
+      "overtime": false,
+      "franchise": "TB",
+      "franchiseName": "Tampa Bay Buccaneers",
+      "aliases": [
+        "Tampa Bay Buccaneers"
+      ],
+      "runnerAliases": [
+        "Las Vegas Raiders",
+        "Oakland Raiders",
+        "Los Angeles Raiders"
+      ]
+    },
+    {
+      "year": 2003,
+      "gameYear": 2004,
+      "number": 38,
+      "winner": "New England Patriots",
+      "runnerUp": "Carolina Panthers",
+      "winnerScore": 32,
+      "loserScore": 29,
+      "overtime": false,
+      "franchise": "NE",
+      "franchiseName": "New England Patriots",
+      "aliases": [
+        "New England Patriots"
+      ],
+      "runnerAliases": [
+        "Carolina Panthers"
+      ]
+    },
+    {
+      "year": 2004,
+      "gameYear": 2005,
+      "number": 39,
+      "winner": "New England Patriots",
+      "runnerUp": "Philadelphia Eagles",
+      "winnerScore": 24,
+      "loserScore": 21,
+      "overtime": false,
+      "franchise": "NE",
+      "franchiseName": "New England Patriots",
+      "aliases": [
+        "New England Patriots"
+      ],
+      "runnerAliases": [
+        "Philadelphia Eagles"
+      ]
+    },
+    {
+      "year": 2005,
+      "gameYear": 2006,
+      "number": 40,
+      "winner": "Pittsburgh Steelers",
+      "runnerUp": "Seattle Seahawks",
+      "winnerScore": 21,
+      "loserScore": 10,
+      "overtime": false,
+      "franchise": "PIT",
+      "franchiseName": "Pittsburgh Steelers",
+      "aliases": [
+        "Pittsburgh Steelers"
+      ],
+      "runnerAliases": [
+        "Seattle Seahawks"
+      ]
+    },
+    {
+      "year": 2006,
+      "gameYear": 2007,
+      "number": 41,
+      "winner": "Indianapolis Colts",
+      "runnerUp": "Chicago Bears",
+      "winnerScore": 29,
+      "loserScore": 17,
+      "overtime": false,
+      "franchise": "IND",
+      "franchiseName": "Indianapolis Colts",
+      "aliases": [
+        "Indianapolis Colts",
+        "Baltimore Colts"
+      ],
+      "runnerAliases": [
+        "Chicago Bears"
+      ]
+    },
+    {
+      "year": 2007,
+      "gameYear": 2008,
+      "number": 42,
+      "winner": "New York Giants",
+      "runnerUp": "New England Patriots",
+      "winnerScore": 17,
+      "loserScore": 14,
+      "overtime": false,
+      "franchise": "NYG",
+      "franchiseName": "New York Giants",
+      "aliases": [
+        "New York Giants"
+      ],
+      "runnerAliases": [
+        "New England Patriots"
+      ]
+    },
+    {
+      "year": 2008,
+      "gameYear": 2009,
+      "number": 43,
+      "winner": "Pittsburgh Steelers",
+      "runnerUp": "Arizona Cardinals",
+      "winnerScore": 27,
+      "loserScore": 23,
+      "overtime": false,
+      "franchise": "PIT",
+      "franchiseName": "Pittsburgh Steelers",
+      "aliases": [
+        "Pittsburgh Steelers"
+      ],
+      "runnerAliases": [
+        "Arizona Cardinals"
+      ]
+    },
+    {
+      "year": 2009,
+      "gameYear": 2010,
+      "number": 44,
+      "winner": "New Orleans Saints",
+      "runnerUp": "Indianapolis Colts",
+      "winnerScore": 31,
+      "loserScore": 17,
+      "overtime": false,
+      "franchise": "NO",
+      "franchiseName": "New Orleans Saints",
+      "aliases": [
+        "New Orleans Saints"
+      ],
+      "runnerAliases": [
+        "Indianapolis Colts",
+        "Baltimore Colts"
+      ]
+    },
+    {
+      "year": 2010,
+      "gameYear": 2011,
+      "number": 45,
+      "winner": "Green Bay Packers",
+      "runnerUp": "Pittsburgh Steelers",
+      "winnerScore": 31,
+      "loserScore": 25,
+      "overtime": false,
+      "franchise": "GB",
+      "franchiseName": "Green Bay Packers",
+      "aliases": [
+        "Green Bay Packers"
+      ],
+      "runnerAliases": [
+        "Pittsburgh Steelers"
+      ]
+    },
+    {
+      "year": 2011,
+      "gameYear": 2012,
+      "number": 46,
+      "winner": "New York Giants",
+      "runnerUp": "New England Patriots",
+      "winnerScore": 21,
+      "loserScore": 17,
+      "overtime": false,
+      "franchise": "NYG",
+      "franchiseName": "New York Giants",
+      "aliases": [
+        "New York Giants"
+      ],
+      "runnerAliases": [
+        "New England Patriots"
+      ]
+    },
+    {
+      "year": 2012,
+      "gameYear": 2013,
+      "number": 47,
+      "winner": "Baltimore Ravens",
+      "runnerUp": "San Francisco 49ers",
+      "winnerScore": 34,
+      "loserScore": 31,
+      "overtime": false,
+      "franchise": "BAL",
+      "franchiseName": "Baltimore Ravens",
+      "aliases": [
+        "Baltimore Ravens"
+      ],
+      "runnerAliases": [
+        "San Francisco 49ers"
+      ]
+    },
+    {
+      "year": 2013,
+      "gameYear": 2014,
+      "number": 48,
+      "winner": "Seattle Seahawks",
+      "runnerUp": "Denver Broncos",
+      "winnerScore": 43,
+      "loserScore": 8,
+      "overtime": false,
+      "franchise": "SEA",
+      "franchiseName": "Seattle Seahawks",
+      "aliases": [
+        "Seattle Seahawks"
+      ],
+      "runnerAliases": [
+        "Denver Broncos"
+      ]
+    },
+    {
+      "year": 2014,
+      "gameYear": 2015,
+      "number": 49,
+      "winner": "New England Patriots",
+      "runnerUp": "Seattle Seahawks",
+      "winnerScore": 28,
+      "loserScore": 24,
+      "overtime": false,
+      "franchise": "NE",
+      "franchiseName": "New England Patriots",
+      "aliases": [
+        "New England Patriots"
+      ],
+      "runnerAliases": [
+        "Seattle Seahawks"
+      ]
+    },
+    {
+      "year": 2015,
+      "gameYear": 2016,
+      "number": 50,
+      "winner": "Denver Broncos",
+      "runnerUp": "Carolina Panthers",
+      "winnerScore": 24,
+      "loserScore": 10,
+      "overtime": false,
+      "franchise": "DEN",
+      "franchiseName": "Denver Broncos",
+      "aliases": [
+        "Denver Broncos"
+      ],
+      "runnerAliases": [
+        "Carolina Panthers"
+      ]
+    },
+    {
+      "year": 2016,
+      "gameYear": 2017,
+      "number": 51,
+      "winner": "New England Patriots",
+      "runnerUp": "Atlanta Falcons",
+      "winnerScore": 34,
+      "loserScore": 28,
+      "overtime": true,
+      "franchise": "NE",
+      "franchiseName": "New England Patriots",
+      "aliases": [
+        "New England Patriots"
+      ],
+      "runnerAliases": [
+        "Atlanta Falcons"
+      ]
+    },
+    {
+      "year": 2017,
+      "gameYear": 2018,
+      "number": 52,
+      "winner": "Philadelphia Eagles",
+      "runnerUp": "New England Patriots",
+      "winnerScore": 41,
+      "loserScore": 33,
+      "overtime": false,
+      "franchise": "PHI",
+      "franchiseName": "Philadelphia Eagles",
+      "aliases": [
+        "Philadelphia Eagles"
+      ],
+      "runnerAliases": [
+        "New England Patriots"
+      ]
+    },
+    {
+      "year": 2018,
+      "gameYear": 2019,
+      "number": 53,
+      "winner": "New England Patriots",
+      "runnerUp": "Los Angeles Rams",
+      "winnerScore": 13,
+      "loserScore": 3,
+      "overtime": false,
+      "franchise": "NE",
+      "franchiseName": "New England Patriots",
+      "aliases": [
+        "New England Patriots"
+      ],
+      "runnerAliases": [
+        "Los Angeles Rams",
+        "St. Louis Rams"
+      ]
+    },
+    {
+      "year": 2019,
+      "gameYear": 2020,
+      "number": 54,
+      "winner": "Kansas City Chiefs",
+      "runnerUp": "San Francisco 49ers",
+      "winnerScore": 31,
+      "loserScore": 20,
+      "overtime": false,
+      "franchise": "KC",
+      "franchiseName": "Kansas City Chiefs",
+      "aliases": [
+        "Kansas City Chiefs"
+      ],
+      "runnerAliases": [
+        "San Francisco 49ers"
+      ]
+    },
+    {
+      "year": 2020,
+      "gameYear": 2021,
+      "number": 55,
+      "winner": "Tampa Bay Buccaneers",
+      "runnerUp": "Kansas City Chiefs",
+      "winnerScore": 31,
+      "loserScore": 9,
+      "overtime": false,
+      "franchise": "TB",
+      "franchiseName": "Tampa Bay Buccaneers",
+      "aliases": [
+        "Tampa Bay Buccaneers"
+      ],
+      "runnerAliases": [
+        "Kansas City Chiefs"
+      ]
+    },
+    {
+      "year": 2021,
+      "gameYear": 2022,
+      "number": 56,
+      "winner": "Los Angeles Rams",
+      "runnerUp": "Cincinnati Bengals",
+      "winnerScore": 23,
+      "loserScore": 20,
+      "overtime": false,
+      "franchise": "LAR",
+      "franchiseName": "Los Angeles Rams",
+      "aliases": [
+        "Los Angeles Rams",
+        "St. Louis Rams"
+      ],
+      "runnerAliases": [
+        "Cincinnati Bengals"
+      ]
+    },
+    {
+      "year": 2022,
+      "gameYear": 2023,
+      "number": 57,
+      "winner": "Kansas City Chiefs",
+      "runnerUp": "Philadelphia Eagles",
+      "winnerScore": 38,
+      "loserScore": 35,
+      "overtime": false,
+      "franchise": "KC",
+      "franchiseName": "Kansas City Chiefs",
+      "aliases": [
+        "Kansas City Chiefs"
+      ],
+      "runnerAliases": [
+        "Philadelphia Eagles"
+      ]
+    },
+    {
+      "year": 2023,
+      "gameYear": 2024,
+      "number": 58,
+      "winner": "Kansas City Chiefs",
+      "runnerUp": "San Francisco 49ers",
+      "winnerScore": 25,
+      "loserScore": 22,
+      "overtime": true,
+      "franchise": "KC",
+      "franchiseName": "Kansas City Chiefs",
+      "aliases": [
+        "Kansas City Chiefs"
+      ],
+      "runnerAliases": [
+        "San Francisco 49ers"
+      ]
+    },
+    {
+      "year": 2024,
+      "gameYear": 2025,
+      "number": 59,
+      "winner": "Philadelphia Eagles",
+      "runnerUp": "Kansas City Chiefs",
+      "winnerScore": 40,
+      "loserScore": 22,
+      "overtime": false,
+      "franchise": "PHI",
+      "franchiseName": "Philadelphia Eagles",
+      "aliases": [
+        "Philadelphia Eagles"
+      ],
+      "runnerAliases": [
+        "Kansas City Chiefs"
+      ]
+    },
+    {
+      "year": 2025,
+      "gameYear": 2026,
+      "number": 60,
+      "winner": "Seattle Seahawks",
+      "runnerUp": "New England Patriots",
+      "winnerScore": 29,
+      "loserScore": 13,
+      "overtime": false,
+      "franchise": "SEA",
+      "franchiseName": "Seattle Seahawks",
+      "aliases": [
+        "Seattle Seahawks"
+      ],
+      "runnerAliases": [
+        "New England Patriots"
+      ]
+    }
+  ]
+}
