@@ -62,9 +62,10 @@ function schedule(record){
 function cancelCorrections(summary){
  const scores=new Map((summary?.header?.competitions?.[0]?.competitors||[]).map(x=>[String(x.team?.id||''),x.score==null||x.score===''?NaN:Number(x.score?.value??x.score)]));
  let changed=false;
+ const turnoverIds=game?.league!=='nhl'&&Array.isArray(summary?.drives?.previous)&&g.ManCaveFootballTurnoverFX?new Set(g.ManCaveFootballTurnoverFX.extract(summary,game.league).map(e=>e.id)):null;
  for(const [key,record] of pending){
   const score=scores.get(record.event.tid);
-  if(Number.isFinite(score)&&Number.isFinite(record.minimum)&&score<record.minimum){clearTimeout(record.timer);pending.delete(key);changed=true}
+  if((record.event.turnover&&turnoverIds&&!turnoverIds.has(record.id))||(!record.event.turnover&&Number.isFinite(score)&&Number.isFinite(record.minimum)&&score<record.minimum)){clearTimeout(record.timer);pending.delete(key);changed=true}
  }
  if(changed){g.ManCaveSync?.clear(channel);for(const record of [...pending.values()].sort((a,b)=>a.at-b.at))schedule(record)}
  return scores;
