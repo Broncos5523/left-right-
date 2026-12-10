@@ -37,7 +37,8 @@ for(const [name,create,fixture,points] of [['football',()=>td.detector(),footbal
 }
 let detector=td.detector();detector.ingest(football());
 const invalid=football({score:3,plays:['not-a-td']});invalid.scoringPlays[0].scoreValue=3;invalid.scoringPlays[0].type.text='Field Goal';
-assert.equal(detector.ingest(invalid).length,0);
+assert.equal(detector.ingest(invalid)[0]?.kind,'fieldgoal');
+for(const league of ['nfl','cfb'])for(const [kind,points,type,description] of [['touchdown',6,'Rushing Touchdown','Courtland Sutton 12 Yd Run'],['pick6',6,'Interception Return Touchdown','Courtland Sutton 32 Yd Interception Return'],['fieldgoal',3,'Field Goal','Courtland Sutton 42 Yd Field Goal'],['safety',2,'Safety','Safety']]){const d=td.detector(league),base={league,abbr:league==='cfb'?'ARIZ':'DEN'};d.ingest(football(base));const next=football({...base,score:points,plays:[kind]});Object.assign(next.scoringPlays[0],{type:{text:type},text:description,scoreValue:points});const ev=d.ingest(next);assert.equal(ev[0]?.kind,kind,league+' '+kind);assert.equal(ev[0]?.confirmedScore,points);assert.equal(d.ingest(next).length,0)}
 const overturned=football({score:6,plays:['overturned']});overturned.scoringPlays[0].text='No touchdown - overturned';
 assert.equal(detector.ingest(overturned).length,0);
 detector=td.detector('cfb');detector.ingest(football({league:'cfb',abbr:'ARIZ'}));
