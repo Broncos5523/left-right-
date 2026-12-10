@@ -25,13 +25,15 @@ jobs:
       - run: python3 scripts/build-historical-research.py
       - run: python3 scripts/build-historical-aba.py
       - run: python3 scripts/build-nba-unified.py
+      - run: python3 scripts/build-recordbook.py
       - run: python3 scripts/build-historical-search.py
       - run: npm install --no-save playwright
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
       - name: Real mobile browser verification
         run: |
           python3 -m http.server 8765 &
           node tests/command-center-2-completion-browser.mjs
+          REVIEW_ENGINE=webkit node tests/command-center-2-completion-browser.mjs
       - name: Preserve consolidated evidence
         if: always()
         uses: actions/upload-artifact@v4

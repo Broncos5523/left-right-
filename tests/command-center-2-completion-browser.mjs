@@ -1,9 +1,10 @@
-import {chromium} from 'playwright';
+import {chromium,webkit} from 'playwright';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const base=process.env.REVIEW_BASE||'http://127.0.0.1:8765';
 fs.mkdirSync('review-evidence',{recursive:true});
-const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+const engine=process.env.REVIEW_ENGINE==='webkit'?'webkit':'chromium';
+const browser=await (engine==='webkit'?webkit:chromium).launch({headless:true,...(engine==='chromium'?{args:['--no-sandbox']}:{} )});
 const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
 const errors=[],unexpectedWrites=[],evidence=[];
 page.on('pageerror',e=>errors.push(e.message));
@@ -23,7 +24,8 @@ await page.route('**/*',async route=>{
  let d={};if(u.pathname.endsWith('/scoreboard'))d={events:u.pathname.includes('/basketball/nba/')?[game]:[]};
  else if(u.pathname.endsWith('/summary'))d=summary;
  else if(u.pathname==='/api/boxes')d={boxes:[]};
- else if(u.pathname.endsWith('/teams'))d={sports:[]};
+ else if(u.pathname.endsWith('/teams/2'))d={team:{id:'2',displayName:'Boston Celtics',franchise:{venue:{fullName:'TD Garden',address:{city:'Boston',state:'MA'},indoor:true}},nextEvent:[{competitions:[{venue:{fullName:'Opponent arena'}}]}]}};
+ else if(u.pathname.endsWith('/teams'))d={sports:[{leagues:[{teams:[{team:{id:'2',displayName:'Boston Celtics'}}]}]}]};
  else if(u.pathname.includes('/search/v2'))d={results:[]};
  return route.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:JSON.stringify(d)});
 });
@@ -36,7 +38,7 @@ try{
  assert.equal(await page.locator('[data-go=automation]').count(),0);
  assert.ok(await page.locator('#brandImg').getAttribute('src').then(x=>x.endsWith('command-center-approved.jpg')));
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=390));
- await page.screenshot({path:'review-evidence/iphone-home.png',fullPage:true});evidence.push('390px home, approved logo, eight destinations, no overflow');
+ await page.screenshot({path:'review-evidence/'+engine+'-iphone-home.png',fullPage:true});evidence.push('390px home, approved logo, eight destinations, no overflow');
  await page.locator('[data-global-search] input').fill('David Ortiz');await page.locator('[data-global-search] button').click();
  await page.locator('[data-archive-hit]').filter({hasText:'David Ortiz'}).first().click();
  await page.getByRole('heading',{name:'David Ortiz',exact:true}).waitFor();
@@ -55,14 +57,31 @@ try{
  const wing=writes.find(x=>x.path==='screens'&&x.patch?.left&&x.patch?.right);
  assert.ok(wing);assert.equal(wing.patch.left.team,'Boston Celtics');assert.equal(wing.patch.right.team,'Los Angeles Lakers');assert.ok(writes.some(x=>x.path==='screens/analytics'));
  evidence.push('Actual controller handlers → mocked Firebase transport: away left, home right, independent analytics path');
+ await controls.locator('[data-nav=presets]').first().click();await controls.locator('#ccPresetName').fill('Test room');
+ const beforePreset=await child.evaluate(()=>window.__transportWrites.length);
+ await controls.locator('#ccPresetForm button').click();
+ assert.equal(await child.evaluate(()=>window.__transportWrites.length),beforePreset);
+ await controls.locator('[data-cc-preset]').click();
+ await controls.locator('#ccPresetStatus').filter({hasText:'Firebase accepted 4 board assignments'}).waitFor();
+ assert.ok(await child.evaluate(()=>window.__transportWrites.length)>beforePreset);
+ evidence.push('Manual presets capture without sending, then restore all four saved assignments through existing transport');
  await page.locator('#ccCloseControl').click();await page.locator('[data-close]').click();
  await page.locator('.games [data-detail=analytics]').first().click();await page.locator('[data-detail=deep]').click();
  await page.getByRole('heading',{name:'Four factors & efficiency',exact:true}).waitFor();
  assert.ok((await page.locator('#page').innerText()).includes('56.3%'));
  evidence.push('Basketball four factors, explicit estimates, interactive table sorting');
- await page.locator('[data-detail=deep]').click();await page.screenshot({path:'review-evidence/iphone-analytics.png',fullPage:true});
+ await page.locator('[data-detail=deep]').click();await page.screenshot({path:'review-evidence/'+engine+'-iphone-analytics.png',fullPage:true});
+ await page.locator('nav [data-go=home]').click();await page.locator('[data-research-tool=aba]').click();
+ await page.getByText('Champion: New York Nets',{exact:true}).waitFor();await page.locator('#abaYear').selectOption('1968');
+ await page.getByText('Champion: Pittsburgh Pipers',{exact:true}).waitFor();await page.locator('[data-close]').click();
+ await page.locator('[data-research-tool=stadiums]').click();await page.locator('#venueLeague').selectOption('NBA');await page.locator('[data-venue-team="2"]').click();
+ await page.getByRole('heading',{name:'TD Garden',exact:true}).waitFor();assert.ok(!(await page.locator('#modal').innerText()).includes('Opponent arena'));await page.locator('[data-close]').click();
+ await page.locator('[data-go=records]').first().click();await page.locator('#recordsLeague').selectOption('WNBA');await page.locator('#recordScope').selectOption('career');await page.locator('#recordsForm button').click();
+ await page.getByText('Diana Taurasi',{exact:true}).waitFor();assert.ok((await page.locator('#page').innerText()).includes('10646'));
+ evidence.push('ABA first/final championship seasons; verified team home venue; WNBA bounded career record leaders');
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=390));
  assert.deepEqual(errors,[]);assert.deepEqual(unexpectedWrites,[]);
- fs.writeFileSync('review-evidence/browser-results.json',JSON.stringify({status:'passed',viewport:'390×844',evidence,errors,productionWrites:unexpectedWrites,transport:'mock Firebase; real existing command handlers'},null,2));
+ fs.writeFileSync('review-evidence/'+engine+'-results.json',JSON.stringify({status:'passed',engine,viewport:'390×844',evidence,errors,productionWrites:unexpectedWrites,transport:'mock Firebase; real existing command handlers'},null,2));
  console.log('PASS',evidence.join('; '));
-}catch(e){fs.writeFileSync('review-evidence/failure.html',await page.content());await page.screenshot({path:'review-evidence/failure.png',fullPage:true}).catch(()=>{});fs.writeFileSync('review-evidence/browser-results.json',JSON.stringify({status:'failed',evidence,errors,error:e.message},null,2));throw e}
+}catch(e){fs.writeFileSync('review-evidence/'+engine+'-failure.html',await page.content());await page.screenshot({path:'review-evidence/'+engine+'-failure.png',fullPage:true}).catch(()=>{});fs.writeFileSync('review-evidence/'+engine+'-results.json',JSON.stringify({status:'failed',evidence,errors,error:e.message},null,2));throw e}
 finally{await browser.close()}

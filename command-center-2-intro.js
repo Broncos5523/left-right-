@@ -2,7 +2,7 @@
 (function(){
   let timer,video,configPromise;
   const config=()=>configPromise??=(fetch('./assets/gamecenter/awakening.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null));
-  function close(){clearTimeout(timer);if(video){video.pause();video.remove();video=null}document.getElementById('intro')?.classList.add('hidden')}
+  function close(){clearTimeout(timer);document.querySelectorAll('.cc-intro-audio').forEach(x=>x.remove());if(video){video.pause();video.remove();video=null}document.getElementById('intro')?.classList.add('hidden')}
   async function play(){
     close();const el=document.getElementById('intro');if(!el)return;
     const reveal=el.querySelector('.reveal');

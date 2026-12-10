@@ -7,6 +7,7 @@ on:
       - scripts/build-historical-search.py
       - scripts/build-historical-aba.py
       - scripts/build-nextgen-archive.py
+      - scripts/build-recordbook.py
       - scripts/fix-reported-counting-totals.py
       - scripts/historical_counting.py
       - .github/workflows/build-command-center-research.yml
@@ -29,12 +30,13 @@ jobs:
       - run: python3 scripts/build-historical-research.py
       - run: python3 scripts/build-historical-aba.py
       - run: python3 scripts/build-nextgen-archive.py
+      - run: python3 scripts/build-recordbook.py
       - run: python3 scripts/build-historical-search.py
       - name: Save research to its current branch
         run: |
           git config user.name "MCSB Historical Data"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add historical-data/nextgen historical-data/wnba historical-data/ncaab historical-data/nfl-draft historical-data/honors historical-data/aba historical-data/search
+          git add historical-data/recordbook historical-data/nextgen historical-data/wnba historical-data/ncaab historical-data/nfl-draft historical-data/honors historical-data/aba historical-data/search
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Index NFL draft snapshots and attributed Hall of Fame records"
           git pull --rebase origin "$GITHUB_REF_NAME"
