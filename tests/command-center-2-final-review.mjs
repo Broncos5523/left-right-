@@ -87,6 +87,11 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
  await frame.getByRole('heading',{name:'Test layout'}).waitFor();
  await page.locator('#ccCloseControl').click();
  await page.locator('nav [data-go=home]').click();
+ // Use the real embedded control frame as the message source; no device writes.
+ await frame.locator('body').evaluate(()=>{window.parent.postMessage({type:'mcsb2:connection',connected:true},location.origin);window.parent.postMessage({type:'mcsb2:board-state',side:'left',label:'Readback test',at:Date.now()},location.origin)});
+ await page.waitForFunction(()=>document.querySelector('#page')?.textContent.includes('Readback test'));
+ await frame.locator('body').evaluate(()=>window.parent.postMessage({type:'mcsb2:board-read-error',side:'left'},location.origin));
+ await page.waitForFunction(()=>!document.querySelector('#page')?.textContent.includes('Readback test'));
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  assert.deepEqual(writes,[]);
  // Browser errors are retained as evidence, but only the review main frame's
