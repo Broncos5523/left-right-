@@ -1,0 +1,69 @@
+name: Build selected historical player careers
+on:
+  push:
+    paths:
+      - scripts/build-selected-historical-careers.py
+      - command-center-2-selected-careers-review.js
+      - .github/workflows/build-selected-historical-careers.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: selected-historical-careers
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python -m pip install beautifulsoup4==4.13.4
+      - run: python scripts/build-selected-historical-careers.py
+      - name: Verify archive and integration
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          const d=JSON.parse(fs.readFileSync('historical-data/selected-careers/archive.json','utf8'));
+          assert.ok(d.profiles.length>=45);
+          assert.equal(d.requested,d.profiles.length+d.missing.length);
+          assert.equal(new Set(d.profiles.map(p=>p.id)).size,d.profiles.length);
+          for(const p of d.profiles){
+            assert.ok(p.sourceUrl.startsWith('https://en.wikipedia.org/'));
+            for(const t of p.tables){
+              assert.ok(t.seasons.length&&t.headers.length>=4);
+              assert.ok(t.seasons.every(r=>r.length===t.headers.length));
+              assert.ok(t.reportedTotals.every(r=>r.length===t.headers.length));
+            }
+          }
+          let html='',query='Elway';const events={};
+          const sandbox={window:{},home:()=>'<main>Original home</main>',ccSearchPage:()=>'<main>Original search</main>',globalQuery:'Elway',view:'other',E:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),modal:s=>{html=s},ccDataTable:()=>'<table></table>',fetch:async()=>({ok:true,json:async()=>d}),document:{addEventListener:(k,f)=>events[k]=f,getElementById:()=>({value:query})}};
+          vm.runInNewContext(fs.readFileSync('command-center-2-selected-careers-review.js','utf8'),sandbox);
+          const api=sandbox.window.MCSBSelectedCareers;
+          assert.equal(api.match(d.profiles,'John Elway')[0].id,'John_Elway');
+          assert.ok(api.match(d.profiles,'Julius Erving').length);
+          await api.open();
+          assert.ok(html.includes('Historical career tables'));
+          assert.ok(sandbox.ccSearchPage().includes('John Elway'));
+          await events.click({target:{closest:s=>s==='[data-selected-career]'?{dataset:{selectedCareer:'John_Elway'}}:null}});
+          assert.ok(html.includes('John Elway')&&html.includes('Source-reported totals'));
+          assert.ok(fs.readFileSync('command-center-2-review.html','utf8').includes('command-center-2-selected-careers-review.js?v=1'));
+          assert.ok(!fs.readFileSync('command-center-2-preview.html','utf8').includes('command-center-2-selected-careers-review.js'));
+          console.log('PASS',d.profiles.length,'source profiles, validated table dimensions, search, rendering and review-only integration');
+          JS
+      - name: Publish validated selected career archive only
+        run: |
+          git config user.name "MCSB Historical Data"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add historical-data/selected-careers/archive.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish validated selected historical career tables"
+          git pull --rebase origin main
+          git push origin HEAD:main
