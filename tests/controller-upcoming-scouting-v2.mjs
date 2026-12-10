@@ -80,7 +80,7 @@ test('missing verified two-sided data cannot be turned into invented averages',(
  assert.equal(api.helpers.pregameRows(bad,game).length,0);
 });
 test('new iPhone sheet is cached separately without changing existing Stats or Tune to TV',()=>{
- assert.match(html,/game-wall-v49-visual-analytics\.js\?v=real-pregame-scouting-v3/);
+ assert.match(html,/game-wall-v49-visual-analytics\.js\?v=real-pregame-scouting-v4/);
  assert.match(html,/game-wall-v49-visual-analytics\.css\?v=real-pregame-scouting-v3/);
  assert.match(html,/data-stats=/);
  assert.match(html,/data-analytics=/);
