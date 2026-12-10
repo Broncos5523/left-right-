@@ -53,6 +53,24 @@ jobs:
             console.log('PASS',name,'complete animation, replay, skip, logo decode, mobile viewport');
           }
           JS
+      - name: Verify actual hosted intro URL
+        run: |
+          python3 - <<'PY'
+          import time,urllib.request
+          url='https://broncos5523.github.io/left-right-/command-center-2-awakening-preview.html'
+          for i in range(8):
+              try:
+                  req=urllib.request.Request(url+'?v=20261210-2',headers={'Cache-Control':'no-cache','User-Agent':'MCSB-preview-check'})
+                  with urllib.request.urlopen(req,timeout=15) as r:
+                      assert r.status==200
+                      s=r.read().decode('utf-8')
+                  assert 'THE AWAKENING' in s and 'id="movie"' in s
+                  print('PASS public intro URL',url);break
+              except Exception as e:
+                  print('Public URL check:',str(e),flush=True)
+                  if i==7:raise
+                  time.sleep(8)
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: awakening-motion-preview-frames
