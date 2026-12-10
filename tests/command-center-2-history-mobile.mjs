@@ -12,6 +12,12 @@ for (const [name, engine] of [['Chromium',chromium],['WebKit',webkit]]) test(nam
     await page.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
     await page.addInitScript(()=>sessionStorage.setItem('mcsb2-intro','1'));
     await page.goto('http://127.0.0.1:8765/command-center-2-review.html',{waitUntil:'domcontentloaded'});
+    const manifestLink=await page.locator('link[rel="manifest"]').getAttribute('href');
+    assert.equal(manifestLink,'./command-center-2-review.webmanifest');
+    const manifest=JSON.parse(fs.readFileSync(manifestLink,'utf8'));
+    assert.equal(manifest.start_url,'./command-center-2-review.html');
+    assert.equal(manifest.id,'./command-center-2-review.html');
+    assert.equal(JSON.parse(fs.readFileSync('command-center-2.webmanifest','utf8')).start_url,'./command-center-2-preview.html');
     const modal=page.locator('#modal');
     async function open(selector,heading,expected){
       await page.locator(selector).first().click();
