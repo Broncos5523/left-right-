@@ -15,11 +15,16 @@ jobs:
       - uses: actions/checkout@v4
       - name: Inspect verified NHL data fields
         run: |
+          node --check nhl-wing-enhancements-v1.js
           node --input-type=module <<'JS'
+          import fs from 'node:fs'; import vm from 'node:vm'; import assert from 'node:assert/strict';
+          const ctx=vm.createContext({});vm.runInContext(fs.readFileSync('nhl-wing-enhancements-v1.js','utf8'),ctx);const wing=ctx.ManCaveNHLWingModel;
           const get=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json()};
           const e=await get('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892893');
           console.log('ESPN_NHL_SCHEMA',JSON.stringify({keys:Object.keys(e),teams:e.header?.competitions?.[0]?.competitors?.map(c=>({id:c.team.id,abbr:c.team.abbreviation})),groups:e.boxscore?.players?.[0]?.statistics?.map(g=>({keys:g.keys,labels:g.labels,first:g.athletes?.[0]})),play:e.plays?.find(p=>/penalty/i.test(p.type?.text||'')),shot:e.plays?.find(p=>/shot/i.test(p.type?.text||''))}).slice(0,18000));
           const base='https://api-web.nhle.com/v1/gamecenter/2026020498/';
           const [p,b]=await Promise.all([get(base+'play-by-play'),get(base+'boxscore')]);
+          const m=wing.model(p,b);assert.ok(m&&m.roster.size>30);assert.ok(m.abbreviations.includes('LA')&&m.abbreviations.includes('SJ'));console.log('WING_MODEL_PASS',JSON.stringify({teams:m.abbreviations,goalies:[...m.goalie.values()],situations:m.labels,roster:m.roster.size}));
+          const synthetic=structuredClone(p);synthetic.gameState='LIVE';synthetic.clock={secondsRemaining:600,inIntermission:false};synthetic.periodDescriptor={number:1,periodType:'REG'};synthetic.situation={situationCode:'1451',timeRemaining:'01:00'};synthetic.plays=[];let skater=synthetic.rosterSpots.find(x=>x.positionCode!=='G'&&x.teamId===synthetic.homeTeam.id),goalie=synthetic.rosterSpots.find(x=>x.positionCode==='G'&&x.teamId===synthetic.awayTeam.id);for(let i=0;i<20;i++)synthetic.plays.push({eventId:i+1,sortOrder:i,periodDescriptor:{number:1,periodType:'REG'},timeInPeriod:'05:'+String(i).padStart(2,'0'),typeDescKey:'shot-on-goal',details:{goalieInNetId:goalie.playerId}});let test=wing.model(synthetic,null);assert.equal(test.labels[0],'PENALTY KILL');assert.equal(test.labels[1],'POWER PLAY');assert.equal(wing.stateFor(test,test.roster.get(String(goalie.playerId))).brick,true);synthetic.plays.push({eventId:25,sortOrder:25,periodDescriptor:{number:1,periodType:'REG'},timeInPeriod:'06:00',typeDescKey:'goal',details:{goalieInNetId:goalie.playerId,scoringPlayerId:skater.playerId}});test=wing.model(synthetic,null);assert.equal(wing.stateFor(test,test.roster.get(String(goalie.playerId))).brick,false);console.log('NHL_SITUATION_AND_STREAK_PASS');
           console.log('OFFICIAL_NHL_SCHEMA',JSON.stringify({keys:Object.keys(p),code:p.situationCode,clock:p.clock,period:p.periodDescriptor,boxKeys:Object.keys(b),boxSituation:b.situation,teams:[p.awayTeam,p.homeTeam],roster:p.rosterSpots?.slice(0,2),penalties:p.plays?.filter(x=>x.typeDescKey==='penalty').slice(-3),shots:p.plays?.filter(x=>x.typeDescKey==='shot-on-goal').slice(-2),goals:p.plays?.filter(x=>x.typeDescKey==='goal').slice(-2),players:b.playerByGameStats?.awayTeam}).slice(0,24000));
           JS
