@@ -1,0 +1,22 @@
+name: Verify seven-sport shared synchronization clock
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - shared-sports-sync-v1.js
+      - tests/shared-sports-sync.mjs
+      - .github/workflows/verify-shared-sports-sync.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify seven-league timing and live shared endpoint
+        run: |
+          node --check shared-sports-sync-v1.js
+          node --check game-day-fx-live-v1.js
+          python -m py_compile tools/nhl-preview-relay.py
+          node tests/shared-sports-sync.mjs
