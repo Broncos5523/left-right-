@@ -1,0 +1,1776 @@
+{
+  "source": "Historical championship facts compiled with official league histories as cross-references. Franchise aliases are explicit; original team names retained. Original 1948 Baltimore Bullets are not the Washington franchise.",
+  "sources": {
+    "NBA": [
+      "https://www.nba.com/news/history-nba-champions",
+      "https://www.nba.com/news/history-season-recaps-index"
+    ],
+    "WNBA": [
+      "https://www.wnba.com/all-time-wnba-champions",
+      "https://www.wnba.com/playoffs/2026/news",
+      "https://en.wikipedia.org/wiki/List_of_WNBA_seasons"
+    ]
+  },
+  "yearConvention": "NBA ending year; WNBA calendar season",
+  "leagues": {
+    "NBA": {
+      "rows": [
+        {
+          "year": 1947,
+          "winner": "Philadelphia Warriors",
+          "runnerUp": "Chicago Stags",
+          "franchise": "GSW",
+          "franchiseName": "Golden State Warriors",
+          "series": "4–1",
+          "competition": "BAA Finals",
+          "aliases": [
+            "Golden State Warriors",
+            "Philadelphia Warriors",
+            "San Francisco Warriors"
+          ],
+          "runnerAliases": [
+            "Chicago Stags"
+          ]
+        },
+        {
+          "year": 1948,
+          "winner": "Baltimore Bullets",
+          "runnerUp": "Philadelphia Warriors",
+          "franchise": "BLB",
+          "franchiseName": "Baltimore Bullets",
+          "series": "4–2",
+          "competition": "BAA Finals",
+          "aliases": [
+            "Baltimore Bullets"
+          ],
+          "runnerAliases": [
+            "Golden State Warriors",
+            "Philadelphia Warriors",
+            "San Francisco Warriors"
+          ]
+        },
+        {
+          "year": 1949,
+          "winner": "Minneapolis Lakers",
+          "runnerUp": "Washington Capitols",
+          "franchise": "LAL",
+          "franchiseName": "Los Angeles Lakers",
+          "series": "4–2",
+          "competition": "BAA Finals",
+          "aliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ],
+          "runnerAliases": [
+            "Washington Capitols"
+          ]
+        },
+        {
+          "year": 1950,
+          "winner": "Minneapolis Lakers",
+          "runnerUp": "Syracuse Nationals",
+          "franchise": "LAL",
+          "franchiseName": "Los Angeles Lakers",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ],
+          "runnerAliases": [
+            "Philadelphia 76ers",
+            "Syracuse Nationals"
+          ]
+        },
+        {
+          "year": 1951,
+          "winner": "Rochester Royals",
+          "runnerUp": "New York Knicks",
+          "franchise": "SAC",
+          "franchiseName": "Sacramento Kings",
+          "series": "4–3",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Sacramento Kings",
+            "Rochester Royals"
+          ],
+          "runnerAliases": [
+            "New York Knicks"
+          ]
+        },
+        {
+          "year": 1952,
+          "winner": "Minneapolis Lakers",
+          "runnerUp": "New York Knicks",
+          "franchise": "LAL",
+          "franchiseName": "Los Angeles Lakers",
+          "series": "4–1",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ],
+          "runnerAliases": [
+            "New York Knicks"
+          ]
+        },
+        {
+          "year": 1953,
+          "winner": "Minneapolis Lakers",
+          "runnerUp": "New York Knicks",
+          "franchise": "LAL",
+          "franchiseName": "Los Angeles Lakers",
+          "series": "4–1",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ],
+          "runnerAliases": [
+            "New York Knicks"
+          ]
+        },
+        {
+          "year": 1954,
+          "winner": "Minneapolis Lakers",
+          "runnerUp": "Syracuse Nationals",
+          "franchise": "LAL",
+          "franchiseName": "Los Angeles Lakers",
+          "series": "4–3",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ],
+          "runnerAliases": [
+            "Philadelphia 76ers",
+            "Syracuse Nationals"
+          ]
+        },
+        {
+          "year": 1955,
+          "winner": "Syracuse Nationals",
+          "runnerUp": "Fort Wayne Pistons",
+          "franchise": "PHI",
+          "franchiseName": "Philadelphia 76ers",
+          "series": "4–3",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Philadelphia 76ers",
+            "Syracuse Nationals"
+          ],
+          "runnerAliases": [
+            "Detroit Pistons",
+            "Fort Wayne Pistons"
+          ]
+        },
+        {
+          "year": 1956,
+          "winner": "Philadelphia Warriors",
+          "runnerUp": "Fort Wayne Pistons",
+          "franchise": "GSW",
+          "franchiseName": "Golden State Warriors",
+          "series": "4–1",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Golden State Warriors",
+            "Philadelphia Warriors",
+            "San Francisco Warriors"
+          ],
+          "runnerAliases": [
+            "Detroit Pistons",
+            "Fort Wayne Pistons"
+          ]
+        },
+        {
+          "year": 1957,
+          "winner": "Boston Celtics",
+          "runnerUp": "St. Louis Hawks",
+          "franchise": "BOS",
+          "franchiseName": "Boston Celtics",
+          "series": "4–3",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Boston Celtics"
+          ],
+          "runnerAliases": [
+            "Atlanta Hawks",
+            "St. Louis Hawks"
+          ]
+        },
+        {
+          "year": 1958,
+          "winner": "St. Louis Hawks",
+          "runnerUp": "Boston Celtics",
+          "franchise": "ATL",
+          "franchiseName": "Atlanta Hawks",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Atlanta Hawks",
+            "St. Louis Hawks"
+          ],
+          "runnerAliases": [
+            "Boston Celtics"
+          ]
+        },
+        {
+          "year": 1959,
+          "winner": "Boston Celtics",
+          "runnerUp": "Minneapolis Lakers",
+          "franchise": "BOS",
+          "franchiseName": "Boston Celtics",
+          "series": "4–0",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Boston Celtics"
+          ],
+          "runnerAliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ]
+        },
+        {
+          "year": 1960,
+          "winner": "Boston Celtics",
+          "runnerUp": "St. Louis Hawks",
+          "franchise": "BOS",
+          "franchiseName": "Boston Celtics",
+          "series": "4–3",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Boston Celtics"
+          ],
+          "runnerAliases": [
+            "Atlanta Hawks",
+            "St. Louis Hawks"
+          ]
+        },
+        {
+          "year": 1961,
+          "winner": "Boston Celtics",
+          "runnerUp": "St. Louis Hawks",
+          "franchise": "BOS",
+          "franchiseName": "Boston Celtics",
+          "series": "4–1",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Boston Celtics"
+          ],
+          "runnerAliases": [
+            "Atlanta Hawks",
+            "St. Louis Hawks"
+          ]
+        },
+        {
+          "year": 1962,
+          "winner": "Boston Celtics",
+          "runnerUp": "Los Angeles Lakers",
+          "franchise": "BOS",
+          "franchiseName": "Boston Celtics",
+          "series": "4–3",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Boston Celtics"
+          ],
+          "runnerAliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ]
+        },
+        {
+          "year": 1963,
+          "winner": "Boston Celtics",
+          "runnerUp": "Los Angeles Lakers",
+          "franchise": "BOS",
+          "franchiseName": "Boston Celtics",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Boston Celtics"
+          ],
+          "runnerAliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ]
+        },
+        {
+          "year": 1964,
+          "winner": "Boston Celtics",
+          "runnerUp": "San Francisco Warriors",
+          "franchise": "BOS",
+          "franchiseName": "Boston Celtics",
+          "series": "4–1",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Boston Celtics"
+          ],
+          "runnerAliases": [
+            "Golden State Warriors",
+            "Philadelphia Warriors",
+            "San Francisco Warriors"
+          ]
+        },
+        {
+          "year": 1965,
+          "winner": "Boston Celtics",
+          "runnerUp": "Los Angeles Lakers",
+          "franchise": "BOS",
+          "franchiseName": "Boston Celtics",
+          "series": "4–1",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Boston Celtics"
+          ],
+          "runnerAliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ]
+        },
+        {
+          "year": 1966,
+          "winner": "Boston Celtics",
+          "runnerUp": "Los Angeles Lakers",
+          "franchise": "BOS",
+          "franchiseName": "Boston Celtics",
+          "series": "4–3",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Boston Celtics"
+          ],
+          "runnerAliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ]
+        },
+        {
+          "year": 1967,
+          "winner": "Philadelphia 76ers",
+          "runnerUp": "San Francisco Warriors",
+          "franchise": "PHI",
+          "franchiseName": "Philadelphia 76ers",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Philadelphia 76ers",
+            "Syracuse Nationals"
+          ],
+          "runnerAliases": [
+            "Golden State Warriors",
+            "Philadelphia Warriors",
+            "San Francisco Warriors"
+          ]
+        },
+        {
+          "year": 1968,
+          "winner": "Boston Celtics",
+          "runnerUp": "Los Angeles Lakers",
+          "franchise": "BOS",
+          "franchiseName": "Boston Celtics",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Boston Celtics"
+          ],
+          "runnerAliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ]
+        },
+        {
+          "year": 1969,
+          "winner": "Boston Celtics",
+          "runnerUp": "Los Angeles Lakers",
+          "franchise": "BOS",
+          "franchiseName": "Boston Celtics",
+          "series": "4–3",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Boston Celtics"
+          ],
+          "runnerAliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ]
+        },
+        {
+          "year": 1970,
+          "winner": "New York Knicks",
+          "runnerUp": "Los Angeles Lakers",
+          "franchise": "NYK",
+          "franchiseName": "New York Knicks",
+          "series": "4–3",
+          "competition": "NBA Finals",
+          "aliases": [
+            "New York Knicks"
+          ],
+          "runnerAliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ]
+        },
+        {
+          "year": 1971,
+          "winner": "Milwaukee Bucks",
+          "runnerUp": "Baltimore Bullets",
+          "franchise": "MIL",
+          "franchiseName": "Milwaukee Bucks",
+          "series": "4–0",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Milwaukee Bucks"
+          ],
+          "runnerAliases": [
+            "Washington Wizards",
+            "Baltimore Bullets",
+            "Washington Bullets"
+          ]
+        },
+        {
+          "year": 1972,
+          "winner": "Los Angeles Lakers",
+          "runnerUp": "New York Knicks",
+          "franchise": "LAL",
+          "franchiseName": "Los Angeles Lakers",
+          "series": "4–1",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ],
+          "runnerAliases": [
+            "New York Knicks"
+          ]
+        },
+        {
+          "year": 1973,
+          "winner": "New York Knicks",
+          "runnerUp": "Los Angeles Lakers",
+          "franchise": "NYK",
+          "franchiseName": "New York Knicks",
+          "series": "4–1",
+          "competition": "NBA Finals",
+          "aliases": [
+            "New York Knicks"
+          ],
+          "runnerAliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ]
+        },
+        {
+          "year": 1974,
+          "winner": "Boston Celtics",
+          "runnerUp": "Milwaukee Bucks",
+          "franchise": "BOS",
+          "franchiseName": "Boston Celtics",
+          "series": "4–3",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Boston Celtics"
+          ],
+          "runnerAliases": [
+            "Milwaukee Bucks"
+          ]
+        },
+        {
+          "year": 1975,
+          "winner": "Golden State Warriors",
+          "runnerUp": "Washington Bullets",
+          "franchise": "GSW",
+          "franchiseName": "Golden State Warriors",
+          "series": "4–0",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Golden State Warriors",
+            "Philadelphia Warriors",
+            "San Francisco Warriors"
+          ],
+          "runnerAliases": [
+            "Washington Wizards",
+            "Baltimore Bullets",
+            "Washington Bullets"
+          ]
+        },
+        {
+          "year": 1976,
+          "winner": "Boston Celtics",
+          "runnerUp": "Phoenix Suns",
+          "franchise": "BOS",
+          "franchiseName": "Boston Celtics",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Boston Celtics"
+          ],
+          "runnerAliases": [
+            "Phoenix Suns"
+          ]
+        },
+        {
+          "year": 1977,
+          "winner": "Portland Trail Blazers",
+          "runnerUp": "Philadelphia 76ers",
+          "franchise": "POR",
+          "franchiseName": "Portland Trail Blazers",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Portland Trail Blazers"
+          ],
+          "runnerAliases": [
+            "Philadelphia 76ers",
+            "Syracuse Nationals"
+          ]
+        },
+        {
+          "year": 1978,
+          "winner": "Washington Bullets",
+          "runnerUp": "Seattle SuperSonics",
+          "franchise": "WAS",
+          "franchiseName": "Washington Wizards",
+          "series": "4–3",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Washington Wizards",
+            "Baltimore Bullets",
+            "Washington Bullets"
+          ],
+          "runnerAliases": [
+            "Oklahoma City Thunder",
+            "Seattle SuperSonics"
+          ]
+        },
+        {
+          "year": 1979,
+          "winner": "Seattle SuperSonics",
+          "runnerUp": "Washington Bullets",
+          "franchise": "OKC",
+          "franchiseName": "Oklahoma City Thunder",
+          "series": "4–1",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Oklahoma City Thunder",
+            "Seattle SuperSonics"
+          ],
+          "runnerAliases": [
+            "Washington Wizards",
+            "Baltimore Bullets",
+            "Washington Bullets"
+          ]
+        },
+        {
+          "year": 1980,
+          "winner": "Los Angeles Lakers",
+          "runnerUp": "Philadelphia 76ers",
+          "franchise": "LAL",
+          "franchiseName": "Los Angeles Lakers",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ],
+          "runnerAliases": [
+            "Philadelphia 76ers",
+            "Syracuse Nationals"
+          ]
+        },
+        {
+          "year": 1981,
+          "winner": "Boston Celtics",
+          "runnerUp": "Houston Rockets",
+          "franchise": "BOS",
+          "franchiseName": "Boston Celtics",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Boston Celtics"
+          ],
+          "runnerAliases": [
+            "Houston Rockets"
+          ]
+        },
+        {
+          "year": 1982,
+          "winner": "Los Angeles Lakers",
+          "runnerUp": "Philadelphia 76ers",
+          "franchise": "LAL",
+          "franchiseName": "Los Angeles Lakers",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ],
+          "runnerAliases": [
+            "Philadelphia 76ers",
+            "Syracuse Nationals"
+          ]
+        },
+        {
+          "year": 1983,
+          "winner": "Philadelphia 76ers",
+          "runnerUp": "Los Angeles Lakers",
+          "franchise": "PHI",
+          "franchiseName": "Philadelphia 76ers",
+          "series": "4–0",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Philadelphia 76ers",
+            "Syracuse Nationals"
+          ],
+          "runnerAliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ]
+        },
+        {
+          "year": 1984,
+          "winner": "Boston Celtics",
+          "runnerUp": "Los Angeles Lakers",
+          "franchise": "BOS",
+          "franchiseName": "Boston Celtics",
+          "series": "4–3",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Boston Celtics"
+          ],
+          "runnerAliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ]
+        },
+        {
+          "year": 1985,
+          "winner": "Los Angeles Lakers",
+          "runnerUp": "Boston Celtics",
+          "franchise": "LAL",
+          "franchiseName": "Los Angeles Lakers",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ],
+          "runnerAliases": [
+            "Boston Celtics"
+          ]
+        },
+        {
+          "year": 1986,
+          "winner": "Boston Celtics",
+          "runnerUp": "Houston Rockets",
+          "franchise": "BOS",
+          "franchiseName": "Boston Celtics",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Boston Celtics"
+          ],
+          "runnerAliases": [
+            "Houston Rockets"
+          ]
+        },
+        {
+          "year": 1987,
+          "winner": "Los Angeles Lakers",
+          "runnerUp": "Boston Celtics",
+          "franchise": "LAL",
+          "franchiseName": "Los Angeles Lakers",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ],
+          "runnerAliases": [
+            "Boston Celtics"
+          ]
+        },
+        {
+          "year": 1988,
+          "winner": "Los Angeles Lakers",
+          "runnerUp": "Detroit Pistons",
+          "franchise": "LAL",
+          "franchiseName": "Los Angeles Lakers",
+          "series": "4–3",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ],
+          "runnerAliases": [
+            "Detroit Pistons",
+            "Fort Wayne Pistons"
+          ]
+        },
+        {
+          "year": 1989,
+          "winner": "Detroit Pistons",
+          "runnerUp": "Los Angeles Lakers",
+          "franchise": "DET",
+          "franchiseName": "Detroit Pistons",
+          "series": "4–0",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Detroit Pistons",
+            "Fort Wayne Pistons"
+          ],
+          "runnerAliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ]
+        },
+        {
+          "year": 1990,
+          "winner": "Detroit Pistons",
+          "runnerUp": "Portland Trail Blazers",
+          "franchise": "DET",
+          "franchiseName": "Detroit Pistons",
+          "series": "4–1",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Detroit Pistons",
+            "Fort Wayne Pistons"
+          ],
+          "runnerAliases": [
+            "Portland Trail Blazers"
+          ]
+        },
+        {
+          "year": 1991,
+          "winner": "Chicago Bulls",
+          "runnerUp": "Los Angeles Lakers",
+          "franchise": "CHI",
+          "franchiseName": "Chicago Bulls",
+          "series": "4–1",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Chicago Bulls"
+          ],
+          "runnerAliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ]
+        },
+        {
+          "year": 1992,
+          "winner": "Chicago Bulls",
+          "runnerUp": "Portland Trail Blazers",
+          "franchise": "CHI",
+          "franchiseName": "Chicago Bulls",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Chicago Bulls"
+          ],
+          "runnerAliases": [
+            "Portland Trail Blazers"
+          ]
+        },
+        {
+          "year": 1993,
+          "winner": "Chicago Bulls",
+          "runnerUp": "Phoenix Suns",
+          "franchise": "CHI",
+          "franchiseName": "Chicago Bulls",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Chicago Bulls"
+          ],
+          "runnerAliases": [
+            "Phoenix Suns"
+          ]
+        },
+        {
+          "year": 1994,
+          "winner": "Houston Rockets",
+          "runnerUp": "New York Knicks",
+          "franchise": "HOU",
+          "franchiseName": "Houston Rockets",
+          "series": "4–3",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Houston Rockets"
+          ],
+          "runnerAliases": [
+            "New York Knicks"
+          ]
+        },
+        {
+          "year": 1995,
+          "winner": "Houston Rockets",
+          "runnerUp": "Orlando Magic",
+          "franchise": "HOU",
+          "franchiseName": "Houston Rockets",
+          "series": "4–0",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Houston Rockets"
+          ],
+          "runnerAliases": [
+            "Orlando Magic"
+          ]
+        },
+        {
+          "year": 1996,
+          "winner": "Chicago Bulls",
+          "runnerUp": "Seattle SuperSonics",
+          "franchise": "CHI",
+          "franchiseName": "Chicago Bulls",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Chicago Bulls"
+          ],
+          "runnerAliases": [
+            "Oklahoma City Thunder",
+            "Seattle SuperSonics"
+          ]
+        },
+        {
+          "year": 1997,
+          "winner": "Chicago Bulls",
+          "runnerUp": "Utah Jazz",
+          "franchise": "CHI",
+          "franchiseName": "Chicago Bulls",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Chicago Bulls"
+          ],
+          "runnerAliases": [
+            "Utah Jazz"
+          ]
+        },
+        {
+          "year": 1998,
+          "winner": "Chicago Bulls",
+          "runnerUp": "Utah Jazz",
+          "franchise": "CHI",
+          "franchiseName": "Chicago Bulls",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Chicago Bulls"
+          ],
+          "runnerAliases": [
+            "Utah Jazz"
+          ]
+        },
+        {
+          "year": 1999,
+          "winner": "San Antonio Spurs",
+          "runnerUp": "New York Knicks",
+          "franchise": "SAS",
+          "franchiseName": "San Antonio Spurs",
+          "series": "4–1",
+          "competition": "NBA Finals",
+          "aliases": [
+            "San Antonio Spurs"
+          ],
+          "runnerAliases": [
+            "New York Knicks"
+          ]
+        },
+        {
+          "year": 2000,
+          "winner": "Los Angeles Lakers",
+          "runnerUp": "Indiana Pacers",
+          "franchise": "LAL",
+          "franchiseName": "Los Angeles Lakers",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ],
+          "runnerAliases": [
+            "Indiana Pacers"
+          ]
+        },
+        {
+          "year": 2001,
+          "winner": "Los Angeles Lakers",
+          "runnerUp": "Philadelphia 76ers",
+          "franchise": "LAL",
+          "franchiseName": "Los Angeles Lakers",
+          "series": "4–1",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ],
+          "runnerAliases": [
+            "Philadelphia 76ers",
+            "Syracuse Nationals"
+          ]
+        },
+        {
+          "year": 2002,
+          "winner": "Los Angeles Lakers",
+          "runnerUp": "New Jersey Nets",
+          "franchise": "LAL",
+          "franchiseName": "Los Angeles Lakers",
+          "series": "4–0",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ],
+          "runnerAliases": [
+            "Brooklyn Nets",
+            "New Jersey Nets"
+          ]
+        },
+        {
+          "year": 2003,
+          "winner": "San Antonio Spurs",
+          "runnerUp": "New Jersey Nets",
+          "franchise": "SAS",
+          "franchiseName": "San Antonio Spurs",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "San Antonio Spurs"
+          ],
+          "runnerAliases": [
+            "Brooklyn Nets",
+            "New Jersey Nets"
+          ]
+        },
+        {
+          "year": 2004,
+          "winner": "Detroit Pistons",
+          "runnerUp": "Los Angeles Lakers",
+          "franchise": "DET",
+          "franchiseName": "Detroit Pistons",
+          "series": "4–1",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Detroit Pistons",
+            "Fort Wayne Pistons"
+          ],
+          "runnerAliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ]
+        },
+        {
+          "year": 2005,
+          "winner": "San Antonio Spurs",
+          "runnerUp": "Detroit Pistons",
+          "franchise": "SAS",
+          "franchiseName": "San Antonio Spurs",
+          "series": "4–3",
+          "competition": "NBA Finals",
+          "aliases": [
+            "San Antonio Spurs"
+          ],
+          "runnerAliases": [
+            "Detroit Pistons",
+            "Fort Wayne Pistons"
+          ]
+        },
+        {
+          "year": 2006,
+          "winner": "Miami Heat",
+          "runnerUp": "Dallas Mavericks",
+          "franchise": "MIA",
+          "franchiseName": "Miami Heat",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Miami Heat"
+          ],
+          "runnerAliases": [
+            "Dallas Mavericks"
+          ]
+        },
+        {
+          "year": 2007,
+          "winner": "San Antonio Spurs",
+          "runnerUp": "Cleveland Cavaliers",
+          "franchise": "SAS",
+          "franchiseName": "San Antonio Spurs",
+          "series": "4–0",
+          "competition": "NBA Finals",
+          "aliases": [
+            "San Antonio Spurs"
+          ],
+          "runnerAliases": [
+            "Cleveland Cavaliers"
+          ]
+        },
+        {
+          "year": 2008,
+          "winner": "Boston Celtics",
+          "runnerUp": "Los Angeles Lakers",
+          "franchise": "BOS",
+          "franchiseName": "Boston Celtics",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Boston Celtics"
+          ],
+          "runnerAliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ]
+        },
+        {
+          "year": 2009,
+          "winner": "Los Angeles Lakers",
+          "runnerUp": "Orlando Magic",
+          "franchise": "LAL",
+          "franchiseName": "Los Angeles Lakers",
+          "series": "4–1",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ],
+          "runnerAliases": [
+            "Orlando Magic"
+          ]
+        },
+        {
+          "year": 2010,
+          "winner": "Los Angeles Lakers",
+          "runnerUp": "Boston Celtics",
+          "franchise": "LAL",
+          "franchiseName": "Los Angeles Lakers",
+          "series": "4–3",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ],
+          "runnerAliases": [
+            "Boston Celtics"
+          ]
+        },
+        {
+          "year": 2011,
+          "winner": "Dallas Mavericks",
+          "runnerUp": "Miami Heat",
+          "franchise": "DAL",
+          "franchiseName": "Dallas Mavericks",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Dallas Mavericks"
+          ],
+          "runnerAliases": [
+            "Miami Heat"
+          ]
+        },
+        {
+          "year": 2012,
+          "winner": "Miami Heat",
+          "runnerUp": "Oklahoma City Thunder",
+          "franchise": "MIA",
+          "franchiseName": "Miami Heat",
+          "series": "4–1",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Miami Heat"
+          ],
+          "runnerAliases": [
+            "Oklahoma City Thunder",
+            "Seattle SuperSonics"
+          ]
+        },
+        {
+          "year": 2013,
+          "winner": "Miami Heat",
+          "runnerUp": "San Antonio Spurs",
+          "franchise": "MIA",
+          "franchiseName": "Miami Heat",
+          "series": "4–3",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Miami Heat"
+          ],
+          "runnerAliases": [
+            "San Antonio Spurs"
+          ]
+        },
+        {
+          "year": 2014,
+          "winner": "San Antonio Spurs",
+          "runnerUp": "Miami Heat",
+          "franchise": "SAS",
+          "franchiseName": "San Antonio Spurs",
+          "series": "4–1",
+          "competition": "NBA Finals",
+          "aliases": [
+            "San Antonio Spurs"
+          ],
+          "runnerAliases": [
+            "Miami Heat"
+          ]
+        },
+        {
+          "year": 2015,
+          "winner": "Golden State Warriors",
+          "runnerUp": "Cleveland Cavaliers",
+          "franchise": "GSW",
+          "franchiseName": "Golden State Warriors",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Golden State Warriors",
+            "Philadelphia Warriors",
+            "San Francisco Warriors"
+          ],
+          "runnerAliases": [
+            "Cleveland Cavaliers"
+          ]
+        },
+        {
+          "year": 2016,
+          "winner": "Cleveland Cavaliers",
+          "runnerUp": "Golden State Warriors",
+          "franchise": "CLE",
+          "franchiseName": "Cleveland Cavaliers",
+          "series": "4–3",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Cleveland Cavaliers"
+          ],
+          "runnerAliases": [
+            "Golden State Warriors",
+            "Philadelphia Warriors",
+            "San Francisco Warriors"
+          ]
+        },
+        {
+          "year": 2017,
+          "winner": "Golden State Warriors",
+          "runnerUp": "Cleveland Cavaliers",
+          "franchise": "GSW",
+          "franchiseName": "Golden State Warriors",
+          "series": "4–1",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Golden State Warriors",
+            "Philadelphia Warriors",
+            "San Francisco Warriors"
+          ],
+          "runnerAliases": [
+            "Cleveland Cavaliers"
+          ]
+        },
+        {
+          "year": 2018,
+          "winner": "Golden State Warriors",
+          "runnerUp": "Cleveland Cavaliers",
+          "franchise": "GSW",
+          "franchiseName": "Golden State Warriors",
+          "series": "4–0",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Golden State Warriors",
+            "Philadelphia Warriors",
+            "San Francisco Warriors"
+          ],
+          "runnerAliases": [
+            "Cleveland Cavaliers"
+          ]
+        },
+        {
+          "year": 2019,
+          "winner": "Toronto Raptors",
+          "runnerUp": "Golden State Warriors",
+          "franchise": "TOR",
+          "franchiseName": "Toronto Raptors",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Toronto Raptors"
+          ],
+          "runnerAliases": [
+            "Golden State Warriors",
+            "Philadelphia Warriors",
+            "San Francisco Warriors"
+          ]
+        },
+        {
+          "year": 2020,
+          "winner": "Los Angeles Lakers",
+          "runnerUp": "Miami Heat",
+          "franchise": "LAL",
+          "franchiseName": "Los Angeles Lakers",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Los Angeles Lakers",
+            "Minneapolis Lakers"
+          ],
+          "runnerAliases": [
+            "Miami Heat"
+          ]
+        },
+        {
+          "year": 2021,
+          "winner": "Milwaukee Bucks",
+          "runnerUp": "Phoenix Suns",
+          "franchise": "MIL",
+          "franchiseName": "Milwaukee Bucks",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Milwaukee Bucks"
+          ],
+          "runnerAliases": [
+            "Phoenix Suns"
+          ]
+        },
+        {
+          "year": 2022,
+          "winner": "Golden State Warriors",
+          "runnerUp": "Boston Celtics",
+          "franchise": "GSW",
+          "franchiseName": "Golden State Warriors",
+          "series": "4–2",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Golden State Warriors",
+            "Philadelphia Warriors",
+            "San Francisco Warriors"
+          ],
+          "runnerAliases": [
+            "Boston Celtics"
+          ]
+        },
+        {
+          "year": 2023,
+          "winner": "Denver Nuggets",
+          "runnerUp": "Miami Heat",
+          "franchise": "DEN",
+          "franchiseName": "Denver Nuggets",
+          "series": "4–1",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Denver Nuggets"
+          ],
+          "runnerAliases": [
+            "Miami Heat"
+          ]
+        },
+        {
+          "year": 2024,
+          "winner": "Boston Celtics",
+          "runnerUp": "Dallas Mavericks",
+          "franchise": "BOS",
+          "franchiseName": "Boston Celtics",
+          "series": "4–1",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Boston Celtics"
+          ],
+          "runnerAliases": [
+            "Dallas Mavericks"
+          ]
+        },
+        {
+          "year": 2025,
+          "winner": "Oklahoma City Thunder",
+          "runnerUp": "Indiana Pacers",
+          "franchise": "OKC",
+          "franchiseName": "Oklahoma City Thunder",
+          "series": "4–3",
+          "competition": "NBA Finals",
+          "aliases": [
+            "Oklahoma City Thunder",
+            "Seattle SuperSonics"
+          ],
+          "runnerAliases": [
+            "Indiana Pacers"
+          ]
+        },
+        {
+          "year": 2026,
+          "winner": "New York Knicks",
+          "runnerUp": "San Antonio Spurs",
+          "franchise": "NYK",
+          "franchiseName": "New York Knicks",
+          "series": "4–1",
+          "competition": "NBA Finals",
+          "aliases": [
+            "New York Knicks"
+          ],
+          "runnerAliases": [
+            "San Antonio Spurs"
+          ]
+        }
+      ]
+    },
+    "WNBA": {
+      "rows": [
+        {
+          "year": 1997,
+          "winner": "Houston Comets",
+          "runnerUp": "New York Liberty",
+          "franchise": "HOU",
+          "franchiseName": "Houston Comets",
+          "series": "1–0",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Houston Comets"
+          ],
+          "runnerAliases": [
+            "New York Liberty"
+          ]
+        },
+        {
+          "year": 1998,
+          "winner": "Houston Comets",
+          "runnerUp": "Phoenix Mercury",
+          "franchise": "HOU",
+          "franchiseName": "Houston Comets",
+          "series": "2–1",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Houston Comets"
+          ],
+          "runnerAliases": [
+            "Phoenix Mercury"
+          ]
+        },
+        {
+          "year": 1999,
+          "winner": "Houston Comets",
+          "runnerUp": "New York Liberty",
+          "franchise": "HOU",
+          "franchiseName": "Houston Comets",
+          "series": "2–1",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Houston Comets"
+          ],
+          "runnerAliases": [
+            "New York Liberty"
+          ]
+        },
+        {
+          "year": 2000,
+          "winner": "Houston Comets",
+          "runnerUp": "New York Liberty",
+          "franchise": "HOU",
+          "franchiseName": "Houston Comets",
+          "series": "2–0",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Houston Comets"
+          ],
+          "runnerAliases": [
+            "New York Liberty"
+          ]
+        },
+        {
+          "year": 2001,
+          "winner": "Los Angeles Sparks",
+          "runnerUp": "Charlotte Sting",
+          "franchise": "LAS",
+          "franchiseName": "Los Angeles Sparks",
+          "series": "2–0",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Los Angeles Sparks"
+          ],
+          "runnerAliases": [
+            "Charlotte Sting"
+          ]
+        },
+        {
+          "year": 2002,
+          "winner": "Los Angeles Sparks",
+          "runnerUp": "New York Liberty",
+          "franchise": "LAS",
+          "franchiseName": "Los Angeles Sparks",
+          "series": "2–1",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Los Angeles Sparks"
+          ],
+          "runnerAliases": [
+            "New York Liberty"
+          ]
+        },
+        {
+          "year": 2003,
+          "winner": "Detroit Shock",
+          "runnerUp": "Los Angeles Sparks",
+          "franchise": "DAL",
+          "franchiseName": "Dallas Wings",
+          "series": "2–1",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Dallas Wings",
+            "Detroit Shock"
+          ],
+          "runnerAliases": [
+            "Los Angeles Sparks"
+          ]
+        },
+        {
+          "year": 2004,
+          "winner": "Seattle Storm",
+          "runnerUp": "Connecticut Sun",
+          "franchise": "SEA",
+          "franchiseName": "Seattle Storm",
+          "series": "2–1",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Seattle Storm"
+          ],
+          "runnerAliases": [
+            "Connecticut Sun"
+          ]
+        },
+        {
+          "year": 2005,
+          "winner": "Sacramento Monarchs",
+          "runnerUp": "Connecticut Sun",
+          "franchise": "SAC",
+          "franchiseName": "Sacramento Monarchs",
+          "series": "3–1",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Sacramento Monarchs"
+          ],
+          "runnerAliases": [
+            "Connecticut Sun"
+          ]
+        },
+        {
+          "year": 2006,
+          "winner": "Detroit Shock",
+          "runnerUp": "Sacramento Monarchs",
+          "franchise": "DAL",
+          "franchiseName": "Dallas Wings",
+          "series": "3–2",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Dallas Wings",
+            "Detroit Shock"
+          ],
+          "runnerAliases": [
+            "Sacramento Monarchs"
+          ]
+        },
+        {
+          "year": 2007,
+          "winner": "Phoenix Mercury",
+          "runnerUp": "Detroit Shock",
+          "franchise": "PHX",
+          "franchiseName": "Phoenix Mercury",
+          "series": "3–2",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Phoenix Mercury"
+          ],
+          "runnerAliases": [
+            "Dallas Wings",
+            "Detroit Shock"
+          ]
+        },
+        {
+          "year": 2008,
+          "winner": "Detroit Shock",
+          "runnerUp": "San Antonio Silver Stars",
+          "franchise": "DAL",
+          "franchiseName": "Dallas Wings",
+          "series": "3–0",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Dallas Wings",
+            "Detroit Shock"
+          ],
+          "runnerAliases": [
+            "Las Vegas Aces",
+            "San Antonio Silver Stars"
+          ]
+        },
+        {
+          "year": 2009,
+          "winner": "Phoenix Mercury",
+          "runnerUp": "Indiana Fever",
+          "franchise": "PHX",
+          "franchiseName": "Phoenix Mercury",
+          "series": "3–2",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Phoenix Mercury"
+          ],
+          "runnerAliases": [
+            "Indiana Fever"
+          ]
+        },
+        {
+          "year": 2010,
+          "winner": "Seattle Storm",
+          "runnerUp": "Atlanta Dream",
+          "franchise": "SEA",
+          "franchiseName": "Seattle Storm",
+          "series": "3–0",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Seattle Storm"
+          ],
+          "runnerAliases": [
+            "Atlanta Dream"
+          ]
+        },
+        {
+          "year": 2011,
+          "winner": "Minnesota Lynx",
+          "runnerUp": "Atlanta Dream",
+          "franchise": "MIN",
+          "franchiseName": "Minnesota Lynx",
+          "series": "3–0",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Minnesota Lynx"
+          ],
+          "runnerAliases": [
+            "Atlanta Dream"
+          ]
+        },
+        {
+          "year": 2012,
+          "winner": "Indiana Fever",
+          "runnerUp": "Minnesota Lynx",
+          "franchise": "IND",
+          "franchiseName": "Indiana Fever",
+          "series": "3–1",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Indiana Fever"
+          ],
+          "runnerAliases": [
+            "Minnesota Lynx"
+          ]
+        },
+        {
+          "year": 2013,
+          "winner": "Minnesota Lynx",
+          "runnerUp": "Atlanta Dream",
+          "franchise": "MIN",
+          "franchiseName": "Minnesota Lynx",
+          "series": "3–0",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Minnesota Lynx"
+          ],
+          "runnerAliases": [
+            "Atlanta Dream"
+          ]
+        },
+        {
+          "year": 2014,
+          "winner": "Phoenix Mercury",
+          "runnerUp": "Chicago Sky",
+          "franchise": "PHX",
+          "franchiseName": "Phoenix Mercury",
+          "series": "3–0",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Phoenix Mercury"
+          ],
+          "runnerAliases": [
+            "Chicago Sky"
+          ]
+        },
+        {
+          "year": 2015,
+          "winner": "Minnesota Lynx",
+          "runnerUp": "Indiana Fever",
+          "franchise": "MIN",
+          "franchiseName": "Minnesota Lynx",
+          "series": "3–2",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Minnesota Lynx"
+          ],
+          "runnerAliases": [
+            "Indiana Fever"
+          ]
+        },
+        {
+          "year": 2016,
+          "winner": "Los Angeles Sparks",
+          "runnerUp": "Minnesota Lynx",
+          "franchise": "LAS",
+          "franchiseName": "Los Angeles Sparks",
+          "series": "3–2",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Los Angeles Sparks"
+          ],
+          "runnerAliases": [
+            "Minnesota Lynx"
+          ]
+        },
+        {
+          "year": 2017,
+          "winner": "Minnesota Lynx",
+          "runnerUp": "Los Angeles Sparks",
+          "franchise": "MIN",
+          "franchiseName": "Minnesota Lynx",
+          "series": "3–2",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Minnesota Lynx"
+          ],
+          "runnerAliases": [
+            "Los Angeles Sparks"
+          ]
+        },
+        {
+          "year": 2018,
+          "winner": "Seattle Storm",
+          "runnerUp": "Washington Mystics",
+          "franchise": "SEA",
+          "franchiseName": "Seattle Storm",
+          "series": "3–0",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Seattle Storm"
+          ],
+          "runnerAliases": [
+            "Washington Mystics"
+          ]
+        },
+        {
+          "year": 2019,
+          "winner": "Washington Mystics",
+          "runnerUp": "Connecticut Sun",
+          "franchise": "WAS",
+          "franchiseName": "Washington Mystics",
+          "series": "3–2",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Washington Mystics"
+          ],
+          "runnerAliases": [
+            "Connecticut Sun"
+          ]
+        },
+        {
+          "year": 2020,
+          "winner": "Seattle Storm",
+          "runnerUp": "Las Vegas Aces",
+          "franchise": "SEA",
+          "franchiseName": "Seattle Storm",
+          "series": "3–0",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Seattle Storm"
+          ],
+          "runnerAliases": [
+            "Las Vegas Aces",
+            "San Antonio Silver Stars"
+          ]
+        },
+        {
+          "year": 2021,
+          "winner": "Chicago Sky",
+          "runnerUp": "Phoenix Mercury",
+          "franchise": "CHI",
+          "franchiseName": "Chicago Sky",
+          "series": "3–1",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Chicago Sky"
+          ],
+          "runnerAliases": [
+            "Phoenix Mercury"
+          ]
+        },
+        {
+          "year": 2022,
+          "winner": "Las Vegas Aces",
+          "runnerUp": "Connecticut Sun",
+          "franchise": "LVA",
+          "franchiseName": "Las Vegas Aces",
+          "series": "3–1",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Las Vegas Aces",
+            "San Antonio Silver Stars"
+          ],
+          "runnerAliases": [
+            "Connecticut Sun"
+          ]
+        },
+        {
+          "year": 2023,
+          "winner": "Las Vegas Aces",
+          "runnerUp": "New York Liberty",
+          "franchise": "LVA",
+          "franchiseName": "Las Vegas Aces",
+          "series": "3–1",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Las Vegas Aces",
+            "San Antonio Silver Stars"
+          ],
+          "runnerAliases": [
+            "New York Liberty"
+          ]
+        },
+        {
+          "year": 2024,
+          "winner": "New York Liberty",
+          "runnerUp": "Minnesota Lynx",
+          "franchise": "NYL",
+          "franchiseName": "New York Liberty",
+          "series": "3–2",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "New York Liberty"
+          ],
+          "runnerAliases": [
+            "Minnesota Lynx"
+          ]
+        },
+        {
+          "year": 2025,
+          "winner": "Las Vegas Aces",
+          "runnerUp": "Phoenix Mercury",
+          "franchise": "LVA",
+          "franchiseName": "Las Vegas Aces",
+          "series": "4–0",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Las Vegas Aces",
+            "San Antonio Silver Stars"
+          ],
+          "runnerAliases": [
+            "Phoenix Mercury"
+          ]
+        },
+        {
+          "year": 2026,
+          "winner": "Golden State Valkyries",
+          "runnerUp": "Atlanta Dream",
+          "franchise": "GSV",
+          "franchiseName": "Golden State Valkyries",
+          "series": "4–3",
+          "competition": "WNBA Finals",
+          "aliases": [
+            "Golden State Valkyries"
+          ],
+          "runnerAliases": [
+            "Atlanta Dream"
+          ]
+        }
+      ]
+    }
+  }
+}
