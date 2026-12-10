@@ -23,6 +23,11 @@ jobs:
           import assert from 'node:assert/strict';
           const context=vm.createContext({console});vm.runInContext(fs.readFileSync('football-six-panel-live-v1.js','utf8'),context);
           const fx=context.ManCaveFootballSixPanel;
+          const example=(distance,type='P')=>({down:2,distance,type,yards:3});
+          assert.equal(fx.chooseSituation(Array.from({length:5},()=>example(10)),2,10).source,'exact');
+          assert.equal(fx.chooseSituation([example(10),...Array.from({length:4},()=>example(8))],2,10).source,'similar');
+          assert.equal(fx.chooseSituation([example(10)],2,10,Array.from({length:6},()=>example(10))).source,'history');
+          assert.equal(fx.chooseSituation([example(10),example(15)],2,10).rows.length,1);
           const get=async url=>{const r=await fetch(url,{signal:AbortSignal.timeout(15000)});assert.equal(r.status,200);return r.json()};
           for(const [league,sport,event] of [['nfl','nfl','401873108'],['cfb','college-football','401869545']]){
             const d=await get('https://site.api.espn.com/apis/site/v2/sports/football/'+sport+'/summary?event='+event);
@@ -38,10 +43,17 @@ jobs:
             const nodes=new Map();const node=k=>{if(!nodes.has(k))nodes.set(k,{innerHTML:'',textContent:'',style:{setProperty(){}}});return nodes.get(k)};
             const doc={body:node('body'),getElementById:node,querySelector:node,querySelectorAll:k=>[node(k+'1'),node(k+'2'),node(k+'3')]};
             fx.render(m,doc);
+            console.log('EXPANDED_SITUATION',league,JSON.stringify({source:m.selection.source,down:m.down,distance:m.distance,rows:m.scope.length,pass:m.scope.filter(x=>x.type==='P').length,run:m.scope.filter(x=>x.type==='R').length}));
+            const team=m.teams[m.callSide],cutoff=Date.parse(d.header.competitions[0].date||d.header.date),season=d.header.season?.year??new Date(cutoff).getUTCFullYear();
+            const schedule=await get('https://site.api.espn.com/apis/site/v2/sports/football/'+sport+'/teams/'+team.id+'/schedule?season='+season);
+            const earlier=(schedule.events||[]).filter(e=>Date.parse(e.date)<cutoff&&e.id!==event&&e.competitions?.some(c=>c.status?.type?.completed||c.status?.type?.state==='post')).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,3);
+            assert.ok(earlier.length,'No previous completed games');
+            let history=[];for(const e of earlier){const past=await get('https://site.api.espn.com/apis/site/v2/sports/football/'+sport+'/summary?event='+e.id);history.push(...fx.extractOffense(past,team.id));}
+            assert.ok(history.length>0);console.log('HISTORY_FEED_PASS',league,earlier.length,history.length,history.filter(p=>p.down===m.down&&p.distance===m.distance).length);
             assert.ok((node('drives').innerHTML.match(/class="advance"/g)||[]).length>=6,'Missing drive advances');assert.ok(m.review&&m.scope.length>0,'Final game review situation missing');
             for(const k of ['left','right','drives','callstats','chart','situation'])assert.ok(node(k).innerHTML.length>0,k);
             console.log('FOOTBALL_MODEL_PASS',league,JSON.stringify({teams:m.teams.map(t=>t.abbreviation),scores:m.scores,drives:m.driveData.map(x=>x.length),off:m.off,def:m.def,situ:m.situ,momentum:m.points.length,wp:m.wp}));
-            const simulated=structuredClone(d);simulated.header.competitions[0].status.type.state='in';simulated.situation={possession:m.teams[0].id,down:1,distance:10};const live=fx.model(simulated,league);assert.equal(live.side,0);assert.equal(live.down,1);assert.equal(live.distance,10);assert.ok(live.scope.every(p=>p.down===1&&p.distance===10));console.log('SITUATIONAL_PASS',league,'matches',live.scope.length);
+            const simulated=structuredClone(d);simulated.header.competitions[0].status.type.state='in';simulated.situation={possession:m.teams[0].id,down:1,distance:10};const live=fx.model(simulated,league);assert.equal(live.side,0);assert.equal(live.down,1);assert.equal(live.distance,10);assert.ok(live.scope.every(p=>p.down===1&&Math.abs(p.distance-10)<=(live.selection.source==='similar'?2:0)));console.log('SITUATIONAL_PASS',league,'matches',live.scope.length);
           }
           const html=fs.readFileSync('analytics-32-inch-football-v5-live.html','utf8');assert.equal((html.match(/<section class="panel/g)||[]).length,6);assert.ok(!html.includes('SIMULATED DATA'));assert.ok(!html.includes('49.0'));console.log('DESIGN_STRUCTURE_PASS');
           JS
