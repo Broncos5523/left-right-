@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T13:28:33Z",
+  "generatedAt": "2026-12-10T13:41:33Z",
   "revision": "Verified championship, career, leader, MVP, MLB and extended awards archives",
   "archives": [
     {
@@ -109,6 +109,18 @@
       "players": null,
       "years": "1933–2026, varies by award",
       "status": "15 verified categories; 820 recipient rows; no outstanding category validation gaps in this import"
+    },
+    {
+      "league": "Expanded Hall of Fame",
+      "players": null,
+      "years": "1945–2026; varies by hall",
+      "status": "2,643 source induction records across six categories; not unique people"
+    },
+    {
+      "league": "Retired jersey numbers",
+      "players": null,
+      "years": "Source-listed honors through 2026",
+      "status": "865 source-listed numeric honors across five leagues; includes former, scheduled and symbolic honors"
     }
   ],
   "limitations": [
