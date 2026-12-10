@@ -49,22 +49,25 @@
   controlShell.id='ccControlShell';controlShell.className='cc-control hidden';controlShell.setAttribute('aria-label','Television controls');
   controlShell.innerHTML='<div class="cc-control-toolbar"><button id="ccCloseControl">‹ Command Center</button><span class="eyebrow">TV CONTROL</span><a id="ccControlExternal" target="_blank" rel="noopener">Open full screen ↗</a></div><iframe id="ccControlFrame" title="Authenticated television controls" loading="lazy" allow="fullscreen"></iframe>';
   document.body.append(controlShell);
-  const controlsName=control.split('/').at(-1);const frame=controlShell.querySelector('iframe');let controlUrl='',boardState=new Map(),cableState=new Map();
+  const controlsName=control.split('/').at(-1);const frame=controlShell.querySelector('iframe');let controlUrl='',boardState=new Map(),cableState=new Map(),boardConnected=null;
   function openControls(href){
     const url=new URL(href,location.href);if(url.origin!==location.origin||!url.pathname.endsWith('/'+controlsName))return;
     controlShell.classList.remove('hidden');document.body.classList.add('control-open');
     $('ccControlExternal').href=url.href;
-    if(controlUrl!==url.href){frame.src=url.href;controlUrl=url.href}
+    close();
+    if(controlUrl!==url.href){boardState.clear();boardConnected=null;frame.src=url.href;controlUrl=url.href}
     else frame.contentWindow?.postMessage({type:'mcsb2:status-request'},location.origin);
   }
-  $('ccCloseControl').onclick=()=>{controlShell.classList.add('hidden');document.body.classList.remove('control-open')};
+  frame.addEventListener('load',()=>frame.contentWindow?.postMessage({type:'mcsb2:status-request'},location.origin));
+  $('ccCloseControl').onclick=()=>{controlShell.classList.add('hidden');document.body.classList.remove('control-open');if(view==='home')render()};
   document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.id!=='ccControlExternal'&&a.getAttribute('href')?.includes(controlsName)){e.preventDefault();openControls(a.href)}});
   window.addEventListener('message',e=>{
     if(e.origin!==location.origin||e.source!==frame.contentWindow||!e.data||typeof e.data!=='object')return;
-    if(e.data.type==='mcsb2:board-state'&&['left','right','third','analytics'].includes(e.data.side)){
-      boardState.set(e.data.side,{label:String(e.data.label||'Unassigned').slice(0,180),at:Date.now()});if(view==='home')render();
+    if(e.data.type==='mcsb2:connection'&&typeof e.data.connected==='boolean'){boardConnected=e.data.connected;if(!boardConnected)boardState.clear();if(view==='home')render();return}
+    if(e.data.type==='mcsb2:board-state'&&boardConnected!==false&&['left','right','third','analytics'].includes(e.data.side)){
+      boardState.set(e.data.side,{label:String(e.data.label||'Unassigned').slice(0,180),at:Number.isFinite(e.data.at)?Math.min(e.data.at,Date.now()):Date.now()});if(view==='home')render();
     }
-    if(e.data.type==='mcsb2:command-accepted'){
+    if(e.data.type==='mcsb2:command-accepted'&&Array.isArray(e.data.cable)){
       for(const name of e.data.cable||[])if(['Top Left','Top Right','Center','Side'].includes(name))cableState.set(name,{label:String(e.data.label||'').slice(0,160),at:Date.now()});if(view==='home')render();
     }
   });
@@ -74,7 +77,7 @@
     const side={'left-wing':'left','right-wing':'right','portrait-32':'third','landscape-32':'analytics'}[key];
     const read=side?boardState.get(side):cableState.get(screenRegistry.find(s=>s.key===key)?.source);
     let s=originalScreen(name,grid,key,cls);
-    return read?s.replace(/<small>[\s\S]*?<\/small>/,'<small>'+E(read.label)+'</small>'):s;
+    return read?s.replace(/<small>[\s\S]*?<\/small>/,'<small>'+E(read.label)+(side?'':' · request accepted')+'</small>'):s;
   };
   openScreen=function(key){const s=screenRegistry.find(x=>x.key===key||x.id===key);if(s)openControls(control+'?tab=screens&screen='+encodeURIComponent(s.id))};
   const originalAssign=assign;
@@ -123,7 +126,7 @@
   const toolsList=[['coverage','DATA COVERAGE','Published archive counts and remaining gaps'],['hall','HALL OF LEGENDS','Inductees and sourced career research'],['stadiums','STADIUM DATABASE','Team venues and historical arena research'],['rules','RULES & TERMINOLOGY','League rulebooks and definitions'],['aba','ABA ARCHIVE','League, franchise and player history']];
   home=function(){return originalHomeWithReadback()+'<section class="hub-group"><h2><span class="section-num">05</span>RESEARCH TOOLS</h2><div class="grid">'+toolsList.map(([k,t,desc])=>'<button class="tile" data-research-tool="'+k+'"><span class="tile-copy"><b>'+t+'</b><small>'+desc+'</small></span><span>›</span></button>').join('')+'</div></section>'};
   // Capture the readback-enhanced home before adding the research menu.
-  function originalHomeWithReadback(){let s=original.home();return s.replace('Schematic layout · local preview assignments','Room layout · tap a screen to open its controls')+'<section class="panel"><h3>Assignment readback</h3><p class="sub">'+(boardState.size?'Saved Firebase assignments.':'Open TV controls to load saved assignments.')+' Database values do not confirm television playback.</p>'+[...boardState].map(([side,x])=>'<div class="stat"><b>'+E({left:'Left Wing',right:'Right Wing',third:'Portrait',analytics:'Analytics'}[side])+'</b><div>'+E(x.label)+'</div></div>').join('')+'</section>'}
+  function originalHomeWithReadback(){let s=original.home();return s.replace('Schematic layout · local preview assignments','Room layout · tap a screen to open its controls')+'<section class="panel"><h3>Assignment readback</h3><p class="sub">'+(boardConnected===false?'Board control is not signed in.':boardState.size?'Saved Firebase assignments.':boardConnected===true?'Signed in; awaiting saved assignment readbacks.':'Open TV controls to load saved assignments.')+' Database values and accepted tuning requests do not confirm television playback.</p>'+[...boardState].map(([side,x])=>'<div class="stat"><b>'+E({left:'Left Wing',right:'Right Wing',third:'Portrait',analytics:'Analytics'}[side])+'</b><div>'+E(x.label)+'</div><small class="sub">Read '+E(new Date(x.at).toLocaleTimeString())+'</small></div>').join('')+[...cableState].map(([name,x])=>'<div class="stat"><b>'+E(name)+'</b><div>'+E(x.label)+'</div><small class="sub">Tuning request accepted '+E(new Date(x.at).toLocaleTimeString())+' · playback unverified</small></div>').join('')+'</section>'}
   async function coverage(){if(!coverageData&&!coverageError)try{coverageData=await json('./research/command-center-2-coverage.json')}catch{coverageError='Coverage report not installed for this build.'}renderCoverage()}
   function renderCoverage(){modal('<h2>Verified archive coverage</h2><a class="live-link" href="./research/command-center-2-verification.html" target="_blank" rel="noopener">Read coverage & verification report ↗</a>'+(coverageError?'<p>'+E(coverageError)+'</p>':!coverageData?'<p>Loading coverage…</p>':'<p class="sub">Audit '+E(coverageData.generatedAt)+' · '+E(coverageData.revision)+'</p>'+ccDataTable(['Archive','Player IDs','Seasons','Status'],coverageData.archives.map(x=>[x.league,x.players??'—',x.years,x.status]))+'<h3>Remaining limitations</h3>'+coverageData.limitations.map(x=>'<p class="sub">'+E(x)+'</p>').join('')))}
   document.addEventListener('click',e=>{const b=e.target.closest('[data-research-tool]');if(!b)return;const type=b.dataset.researchTool;
