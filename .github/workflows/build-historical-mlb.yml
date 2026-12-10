@@ -1,0 +1,29 @@
+name: Build historical baseball archive
+on:
+  push:
+    paths:
+      - scripts/build-historical-mlb.py
+      - .github/workflows/build-historical-mlb.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: historical-mlb-import
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and validate historical baseball datasets
+        run: python3 scripts/build-historical-mlb.py
+      - name: Publish validated archive only
+        run: |
+          git config user.name "MCSB Historical Data"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add historical-data/mlb
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish validated SABR historical baseball archive"
+          git pull --rebase origin main
+          git push origin HEAD:main
