@@ -4,7 +4,7 @@ import csv, io, json, pathlib, urllib.request, collections, concurrent.futures, 
 ROOT=pathlib.Path("historical-data/nfl")
 BASE="https://github.com/nflverse/nflverse-data/releases/download/stats_player/"
 GAMES="https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
-EARLY="https://raw.githubusercontent.com/fivethirtyeight/data/master/nfl-elo/nfl_elo.csv"
+EARLY="https://raw.githubusercontent.com/fivethirtyeight/nfl-elo-game/master/data/nfl_games.csv"
 FIELDS="completions attempts passing_yards passing_tds passing_interceptions interceptions passing_first_downs carries rushing_yards rushing_tds rushing_first_downs receptions targets receiving_yards receiving_tds receiving_first_downs sack_fumbles sack_fumbles_lost rushing_fumbles receiving_fumbles def_tackles_solo def_tackles_with_assist def_tackle_assists def_sacks def_interceptions def_pass_defended def_fumbles_forced fg_made fg_att pat_made pat_att".split()
 def load(url):
     with urllib.request.urlopen(url,timeout=120) as f:
