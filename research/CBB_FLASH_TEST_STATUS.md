@@ -1,6 +1,6 @@
 # CBB Scoring Flash — Regression Results
 
-Run UTC: 2026-12-10T05:18:20.314Z
+Run UTC: 2026-12-10T05:24:23.235Z
 Test status: **FAIL**
 Node tests passed: unknown
 Node tests failed: unknown
@@ -21,7 +21,7 @@ s-serif;font-stretch:condensed;font-weight:900;letter-spacing:-1.5px;line-height
   }
 
 test at tests/nhl-active-six-live.mjs:10:1
-✖ production and approved preview use identical six-row NHL engine without touching layout (24.018312ms)
+✖ production and approved preview use identical six-row NHL engine without touching layout (75.205607ms)
   AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
   
     assert.ok(prod.includes('<script src="./nhl-on-ice-engine.js?v=live-sync-v1"></script>'))
