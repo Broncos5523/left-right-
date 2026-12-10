@@ -50,6 +50,8 @@ def main():
             for gid,g in sorted(games.items()):
                 year=int(gid[3:7]);month=gid[3:9]
                 c=coverage[year];c["games"]+=1
+                c["sourceBoxScoreGames"]+=g["game"].get("box")=="y"
+                c["sourcePlayByPlayGames"]+=g["game"].get("pbp")=="y"
                 c["gamesWithBatting"]+=bool(g["batting"])
                 c["gamesWithPitching"]+=bool(g["pitching"])
                 c["gamesWithBattingAndPitching"]+=bool(g["batting"] and g["pitching"])
@@ -62,6 +64,6 @@ def main():
                 put(pathlib.Path("seasons")/str(year)/(month+".json"),{"year":year,"month":month,"columns":schemas,"games":rows,"attribution":NOTICE})
             for year,c in coverage.items():
                 put(pathlib.Path("seasons")/str(year)/"index.json",{"year":year,"months":[[m,len(rs)] for (y,m),rs in months.items() if y==year],"coverage":dict(c)})
-            put(pathlib.Path("manifest.json"),{"ecosystem":"MLB","collection":"Negro Leagues","source":"Retrosheet","sourceUrl":URL,"sha256":digest.hexdigest(),"attribution":NOTICE,"years":sorted(coverage),"games":len(games),"gamesWithBattingAndPitching":sum(c["gamesWithBattingAndPitching"] for c in coverage.values()),"coverage":[{"year":y,**c} for y,c in sorted(coverage.items())],"gameTypes":dict(types),"statTypes":dict(stats),"unlinked":dict(unlinked),"sourceColumns":schemas,"policy":"Source game classifications and all stattype observations preserved. Includes exhibitions and all-star games where supplied. Do not include these automatically in recognized major league totals; use separately verified league and counting eligibility. Unknown and estimated values are not interchangeable with official values. Coverage is not complete."})
+            put(pathlib.Path("manifest.json"),{"ecosystem":"MLB","collection":"Negro Leagues","source":"Retrosheet","sourceUrl":URL,"sha256":digest.hexdigest(),"attribution":NOTICE,"years":sorted(coverage),"games":len(games),"gamesWithBattingAndPitching":sum(c["gamesWithBattingAndPitching"] for c in coverage.values()),"sourceBoxScoreGames":sum(c["sourceBoxScoreGames"] for c in coverage.values()),"sourcePlayByPlayGames":sum(c["sourcePlayByPlayGames"] for c in coverage.values()),"coverage":[{"year":y,**c} for y,c in sorted(coverage.items())],"gameTypes":dict(types),"statTypes":dict(stats),"unlinked":dict(unlinked),"sourceColumns":schemas,"policy":"Source game classifications and all stattype observations preserved. Includes exhibitions and all-star games where supplied. Do not include these automatically in recognized major league totals; use separately verified league and counting eligibility. Unknown and estimated values are not interchangeable with official values. Coverage is not complete."})
             print("Negro Leagues",len(games),"games",dict(stats),dict(unlinked),flush=True)
 if __name__=="__main__":main()
