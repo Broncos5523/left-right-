@@ -12,10 +12,29 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
+      - uses: actions/checkout@v4
       - name: Probe official NHL and ESPN game schemas
         run: |
           node --input-type=module <<'JS'
           const n='https://api-web.nhle.com/v1/gamecenter/2026020498/';
-          const urls=['https://man-cave-28-board-player.onrender.com/proxy?url='+encodeURIComponent(n+'play-by-play'),n+'right-rail',n+'play-by-play',n+'boxscore',n+'landing','https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892893','https://man-cave-28-page.broncos5523.workers.dev/proxy?url='+encodeURIComponent(n+'play-by-play')];
+          const urls=['https://man-cave-nhl-preview.broncos5523.workers.dev/game/2026020498','https://man-cave-28-board-player.onrender.com/proxy?url='+encodeURIComponent(n+'play-by-play'),n+'right-rail',n+'play-by-play',n+'boxscore',n+'landing','https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892893','https://man-cave-28-page.broncos5523.workers.dev/proxy?url='+encodeURIComponent(n+'play-by-play')];
           await Promise.all(urls.map(async url=>{try{const r=await fetch(url,{signal:AbortSignal.timeout(35000),headers:{Origin:'https://broncos5523.github.io',Accept:'application/json'}});const txt=await r.text();console.log('RESULT',url,r.status,'CORS',r.headers.get('access-control-allow-origin'),'bytes',txt.length);if(!r.ok)return;const d=JSON.parse(txt);console.log('SCHEMA',url,JSON.stringify({id:d.id,keys:Object.keys(d),state:d.gameState,away:d.awayTeam,home:d.homeTeam,playTypes:[...new Set((Array.isArray(d.plays)?d.plays:d.plays?.allPlays||[]).map(p=>p.typeDescKey||p.type?.text))],samplePlays:(Array.isArray(d.plays)?d.plays:d.plays?.allPlays||[]).slice(-7),teamStats:d.teamGameStats||d.summary?.teamGameStats||d.boxscore?.teams,goalies:d.playerByGameStats?.awayTeam?.goalies||d.boxscore?.players?.map(t=>({team:t.team?.abbreviation,groups:t.statistics?.map(g=>({name:g.name,keys:g.keys,labels:g.labels,first:g.athletes?.[0]}))}))}).slice(0,24000))}catch(e){console.log('ERROR',url,String(e),String(e.cause||''))}}));
+          JS
+      - name: Verify official NHL renderer against current game and dedicated browser relay
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          const n='https://api-web.nhle.com/v1/gamecenter/2026020498/';
+          const direct=await Promise.all(['play-by-play','boxscore','right-rail'].map(async path=>(await fetch(n+path)).json()));
+          const code=fs.readFileSync('nhl-six-panel-live-review-v1.js','utf8').replace(/const q=new URLSearchParams\(location.search\);[^\n]+\n/,'').split("async function fetchJ")[0];
+          const run=vm.runInNewContext(code+'\n;({official,render})',{document:{getElementById:()=>({innerHTML:'',textContent:''})},console});
+          const result=run.official(...direct);run.render(result);
+          console.log('REAL_GAME_RENDER',JSON.stringify({attempt:result.attempt,sog:result.sog,goals:result.goals,danger:result.danger,corsi:result.corsi,fenwick:result.fenwick,ppg:result.ppg,ppo:result.ppo,ppatt:result.ppatt,ppsog:result.ppsog,pphd:result.pphd,fo:result.fo,zones:result.zones,goalies:result.goalies,leaders:result.leaders,source:result.source}));
+          console.log('NHL_GAME_REPORTS',JSON.stringify(direct[2].gameReports));
+          console.log('PENALTY_SAMPLE',JSON.stringify(direct[0].plays.filter(p=>p.typeDescKey==='penalty').slice(0,6)));
+          let ok=false;
+          for(let i=0;i<6;i++){try{const r=await fetch('https://man-cave-nhl-preview.broncos5523.workers.dev/game/2026020498',{headers:{Origin:'https://broncos5523.github.io'}});console.log('RELAY',r.status,r.headers.get('access-control-allow-origin'));if(r.ok&&r.headers.get('access-control-allow-origin')==='https://broncos5523.github.io'){const d=await r.json();if(String(d.play?.id)==='2026020498'&&d.box&&d.rail){run.render(run.official(d.play,d.box,d.rail));ok=true;break}}else console.log((await r.text()).slice(0,200));}catch(e){console.log(String(e))}await new Promise(r=>setTimeout(r,5000))}
+          if(!ok)throw Error('Dedicated relay not verified');
+          console.log('PASS browser-compatible official bundle and renderer');
           JS
