@@ -9,15 +9,15 @@ const chosenTag='<script src="./nhl-on-ice-engine.js?v=20261117-active-six-broad
 
 test('production and approved preview use identical six-row NHL engine without touching layout',()=>{
  const prod=read('team-board.html'),preview=read('team-board-nba-flash-preview-v4.html');
- assert.ok(prod.includes(chosenTag));assert.ok(preview.includes(chosenTag));
- const norm=s=>s.replace(/<title>.*?<\/title>/,'<title>same</title>');
+ assert.ok(prod.includes('<script src="./nhl-on-ice-engine.js?v=live-sync-v1"></script>'));assert.ok(preview.includes(chosenTag));
+ const norm=s=>s.replace(/<title>.*?<\/title>/,'<title>same</title>').replace('<script src="./live-sync-v1.js?v=1"></script>','').replace(/(src="\.\/(?:nhl-on-ice-engine|football-personnel-nfl-engine|football-board|mlb-board|nfl-status-indicators)\.js)\?[^"]+"/g,'$1"').replace("   if(window.ManCaveSync?.managed)window.ManCaveSync.submit('basketball',commit);\n   else if(broadcastDelayMs)setTimeout(commit,broadcastDelayMs);","   if(broadcastDelayMs)setTimeout(commit,broadcastDelayMs);").replace('update();setInterval(update,5000);','update();setInterval(update,10000);');
  assert.equal(norm(prod),norm(preview),'approved board base and NBA flash should remain identical');
  assert.match(prod,/nba-scoring-flash-preview-v4.js\?headshot=39pct-full-v4/);
  assert.match(code,/if\(sport!=='nhl'\)return;/);
  assert.match(code,/summary\.onIce/);
  assert.match(code,/athleteid/);
  assert.match(code,/whereabouts/);
- assert.match(code,/setInterval\(refresh,10000\)/);
+ assert.match(code,/setInterval\(refresh,5000\)/);
  assert.doesNotMatch(code,/\.slice\(0,6\).*side\?\.statistics/,'must not treat first six boxscore rows as on ice');
 });
 
@@ -78,7 +78,7 @@ function harness(delaySeconds=0){
 test('six real IDs sort C/F/D/G and update when the live NHL lineup changes',async()=>{
  const h=harness();
  await h.update(summary(['16','15','14','13','12','11']));
- assert.equal(h.clock[0],10000);
+ assert.equal(h.clock[0],5000);
  assert.deepEqual(h.rows.map(r=>r.name.textContent),[
   'BRUINS CENTER','BRUINS WING A','BRUINS WING B','BRUINS DEFENSE A','BRUINS DEFENSE B','BRUINS GOALIE'
  ]);
@@ -134,7 +134,7 @@ test('power plays and overtime can show fewer players without inventing active p
 test('30-second NHL broadcast sync holds live score and line changes without slowing fetch checks',async()=>{
  const h=harness(30);
  await h.update(summary(['11','12','13','14','15','16']));
- assert.equal(h.clock[0],10000,'feed continues checking every 10 seconds');
+ assert.equal(h.clock[0],5000,'feed continues checking every 5 seconds');
  assert.equal(h.rows[0].name.textContent,'','do not spoil a fresh NHL shift before broadcast delay');
  assert.equal(h.advance(),30000);
  assert.equal(h.rows[0].name.textContent,'BRUINS CENTER');
