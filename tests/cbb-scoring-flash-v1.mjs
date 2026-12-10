@@ -9,7 +9,7 @@ const nbaCode=read('nba-scoring-flash-preview-v4.js');
 const live=read('team-board.html');
 const nbaPreview=read('team-board-nba-flash-preview-v4.html');
 const cbbPreview=read('team-board-cbb-flash-preview-v1.html');
-const normalized=s=>s.replace(/<title>.*?<\/title>/,'<title>same</title>');
+const normalized=s=>s.replace(/<title>.*?<\/title>/,'<title>same</title>').replace('<script src="./live-sync-v1.js?v=1"></script>','').replace(/(src="\.\/(?:nhl-on-ice-engine|football-personnel-nfl-engine|football-board|mlb-board|nfl-status-indicators)\.js)\?[^"]+"/g,'$1"').replace("   if(window.ManCaveSync?.managed)window.ManCaveSync.submit('basketball',commit);\n   else if(broadcastDelayMs)setTimeout(commit,broadcastDelayMs);","   if(broadcastDelayMs)setTimeout(commit,broadcastDelayMs);").replace('update();setInterval(update,5000);','update();setInterval(update,10000);');
 
 // Public ESPN field samples verified in the actual 61-game 2026-11-17 audit.
 // Compact, constructed test summaries, not a claim to replay an entire game.
@@ -112,7 +112,7 @@ test('CBB production, NBA review, and CBB review share the same locked scoreboar
  assert.match(live,/setTimeout\(\(\)=>window\.dispatchEvent/);
  assert.ok(live.indexOf("setScore(match.score??'—')")<live.indexOf("window.dispatchEvent(new CustomEvent('mancave-basketball-snapshot'"),'shared scoreboard update must precede the CBB flash event');
  assert.doesNotMatch(live,/<script>\s*if\(sport==='cbb'\)/,'old immediate, undelayed CBB header must be removed');
- for(const side of ['left','right'])assert.match(read(side+'.html'),/team-board\.html\?sport=/);
+ for(const side of ['left','right'])assert.match(read(side+'.html'),/basketball\?'\.\/team-board-basketball-fx-v1-test\.html':'\.\/team-board\.html'\)\+'\?sport=/);
 });
 
 test('CBB flash preserves the exact approved NBA V4 SVG, sizes, court and 6/8 second durations',()=>{
