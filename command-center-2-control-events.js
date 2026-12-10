@@ -10,6 +10,7 @@
     const value={type:'mcsb2:board-state',side:d.side,label:String(d.label||'Unassigned').slice(0,180),at:Date.now()};
     states.set(d.side,value);post(value);
   });
+  window.addEventListener('man-cave-board-read-error',e=>{const side=e.detail?.side;if(!['left','right','third','analytics'].includes(side))return;states.delete(side);post({type:'mcsb2:board-read-error',side});});
   window.addEventListener('mancave-game-command-accepted',e=>{
     const d=e.detail;if(!d||!Array.isArray(d.cable))return;
     const cable=d.cable.filter(x=>['Center','Top Left','Top Right','Side'].includes(x));if(!cable.length)return;
