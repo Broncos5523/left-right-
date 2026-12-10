@@ -1,0 +1,62 @@
+name: Build and verify professional championship history
+on:
+  push:
+    paths:
+      - command-center-2-pro-championships-review.js
+      - scripts/build-championship-history.py
+      - .github/workflows/build-championship-history.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pro-championship-history
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python3 scripts/build-championship-history.py
+      - name: Verify professional archive normalization, searches and display
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          const events={};let html='',tables=[],query='';
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          const sandbox={window:{},home:()=>'<main>Original home</main>',view:'other',E:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),modal:s=>{html=s},ccDataTable:(head,rows)=>{tables.push({head,rows});return '<table></table>'},fetch:async p=>({ok:true,json:async()=>read(p)}),document:{addEventListener:(k,f)=>events[k]=f,getElementById:()=>({value:query})}};
+          vm.runInNewContext(fs.readFileSync('command-center-2-pro-championships-review.js','utf8'),sandbox);
+          const api=sandbox.window.MCSBProChampionships;
+          const legacy=read('historical-data/legacy-football/leagues.json');
+          const afl=api.normalize('AFL',legacy),aafc=api.normalize('AAFC',legacy),aba=api.normalize('ABA',read('historical-data/aba/leagues.json')),mlb=api.normalize('MLB',read('historical-data/championships/mlb.json'));
+          assert.equal(afl.length,10);assert.equal(aafc.length,4);assert.equal(aba.length,9);assert.equal(mlb.length,121);
+          for(const r of [...afl,...aafc,...aba,...mlb])assert.ok(r.winner&&r.loser&&r.key);
+          assert.equal(api.count(afl)[0].n,3);assert.equal(api.count(aafc)[0].n,4);
+          assert.equal(aba[0].winner,'Pittsburgh Pipers');assert.equal(aba.at(-1).winner,'New York Nets');
+          assert.equal(mlb.find(r=>r.year===2004).winner,'Boston Red Sox');
+          assert.equal(api.count(mlb).find(r=>r.name==='Boston Red Sox').n,9);
+          assert.ok(api.search(mlb,'Boston Red Sox').some(r=>r.year===1903));
+          assert.ok(api.search(afl,'Dallas Texans').some(r=>r.year===1969));
+          await api.open('MLB');assert.ok(html.includes('121 matching titles'));
+          query='2004';events.submit({target:{id:'proChampSearch'},preventDefault(){}});assert.equal(tables.at(-1).rows.length,1);
+          await api.open('ABA');assert.ok(html.includes('9 matching titles'));
+          await api.open('AAFC');assert.ok(html.includes('4 matching titles'));
+          assert.ok(sandbox.home().includes('Original home')&&sandbox.home().includes('PROFESSIONAL CHAMPIONSHIPS'));
+          assert.ok(fs.readFileSync('command-center-2-review.html','utf8').includes('command-center-2-pro-championships-review.js?v=1'));
+          assert.ok(!fs.readFileSync('command-center-2-preview.html','utf8').includes('command-center-2-pro-championships-review.js'));
+          console.log('PASS: 144 championship results, franchise identities, search, counts, view integration');
+          JS
+      - name: Publish validated derived championship archive only
+        run: |
+          git config user.name "MCSB Historical Data"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add historical-data/championships/mlb.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish validated 1903–2025 World Series archive"
+          git pull --rebase origin main
+          git push origin HEAD:main
