@@ -45,7 +45,11 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
    let data={};if(u.pathname.endsWith('/scoreboard'))data={events:u.pathname.includes('/basketball/nba/')?[game]:[]};
    else if(u.pathname.endsWith('/summary'))data=summary;
    else if(u.hostname==='search.d3.nhle.com')data=[{playerId:8445621,name:'Ray Bourque',positionCode:'D'}];
-   else if(u.pathname.endsWith('/teams'))data={sports:[]};
+   else if(u.pathname.endsWith('/teams')){const l=u.pathname.includes('/basketball/nba/')?'NBA':u.pathname.includes('/football/nfl/')?'NFL':null;const records=JSON.parse(fs.readFileSync('review-data/team-directory.json','utf8')).leagues[l]?.teams||[];data={sports:[{leagues:[{teams:records.map(team=>({team}))}]}]}}
+   else if(u.pathname.endsWith('/teams/2/roster'))data={season:{year:2027},athletes:[{id:'77',displayName:'Test Player',position:{abbreviation:'G'}}]};
+   else if(u.pathname.includes('/athletes/77/'))data=u.pathname.endsWith('/overview')?{athlete:{id:'77',displayName:'Test Player'}}:{};
+   else if(u.pathname.endsWith('/teams/2'))data={team:away};
+   else if(u.pathname.endsWith('/teams/2/schedule'))data={season:{year:2027},events:[]};
    else if(u.pathname.includes('/search/v2'))data={results:[]};
    return route.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:JSON.stringify(data)});
  });
@@ -80,6 +84,32 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
  await page.locator('#ccAnalyticsClose').click();
  await page.locator('#ccAnalyticsReviewOverlay').waitFor({state:'hidden'});
 
+ // Verify the new league → team → player hierarchy using actual directory data.
+ await page.locator('nav [data-go=encyclopedia]').click();
+ assert.equal(await page.locator('[data-stats-league]').count(),7);
+ await page.locator('[data-stats-league="NBA"]').click();
+ await page.locator('[data-stats-browse="league-teams"]').click();
+ await page.locator('[data-team-profile="2"][data-team-league="NBA"]').waitFor();
+ await page.locator('#statsTeamFilter').fill('Boston');
+ assert.equal(await page.locator('.stats-team-tile').count(),1);
+ await page.locator('[data-team-profile="2"][data-team-league="NBA"]').click();
+ await page.waitForFunction(()=>teamSlots[teamActive]&&!teamSlots[teamActive].loading);
+ await page.locator('[data-team-hub-tab="seasons"]').click();
+ await page.waitForFunction(()=>teamHubArchiveCache.has('NBA:2'));
+ await page.locator('[data-team-hub-tab="roster"]').click();
+ await page.locator('[data-profile-id="77"]').first().click();
+ await page.locator('[data-player-hub-tab="seasons"]').waitFor();
+ await page.locator('[data-player-hub-tab="seasons"]').click();
+ await page.getByRole('heading',{name:'Season-by-season statistics'}).waitFor();
+ await page.locator('[data-player-hub-back]').click();
+ await page.locator('[data-team-hub-tab="roster"]').waitFor();
+ await page.screenshot({path:'review-evidence/'+name+'-team-hub.png',fullPage:true});
+ await page.locator('nav [data-go=encyclopedia]').click();
+ await page.locator('[data-stats-league="NCAAB"]').click();
+ await page.locator('[data-stats-browse="league-teams"]').click();
+ await page.waitForFunction(()=>document.querySelectorAll('[data-stats-conference]').length>10);
+ await page.locator('[data-stats-conference]:not([data-stats-conference="all"])').first().click();
+ await page.locator('.stats-team-tile').first().waitFor();
  await page.locator('nav [data-go=home]').click();
  await page.locator('#ccUniversalQuery').fill('John Elway');
  await page.locator('[data-global-search] button[type=submit]').click();
