@@ -12,7 +12,7 @@ async function read(path,date,league){
  return d.events;
 }
 const result={generatedAt:stamp,source:'ESPN server-fetched scoreboard',leagues:{}};
-const jobs=Object.entries(paths).flatMap(([l,p])=>Array.from({length:['NFL','NCAAF'].includes(l)?10:6},(_,i)=>({l,p,offset:i-2,date:day(i-2)}))).sort((a,b)=>Math.abs(a.offset)-Math.abs(b.offset)||a.offset-b.offset);
+const jobs=Object.entries(paths).flatMap(([l,p])=>Array.from({length:['NFL','NCAAF'].includes(l)?15:6},(_,i)=>{const offset=i-(['NFL','NCAAF'].includes(l)?7:2);return {l,p,offset,date:day(offset)}})).sort((a,b)=>Math.abs(a.offset)-Math.abs(b.offset)||a.offset-b.offset);
 const byLeague=Object.fromEntries(Object.keys(paths).map(l=>[l,{events:[],ok:[],failed:[]}]));
 for(let i=0;i<jobs.length;i+=10)await Promise.all(jobs.slice(i,i+10).map(async j=>{
  const r=byLeague[j.l];try{r.events.push(...await read(j.p,j.date,j.l));r.ok.push(j.date)}catch(e){r.failed.push(j.date);console.warn(j.l,j.date,e.message)}
