@@ -30,7 +30,11 @@ def reported_stats(stats):
     return s
 def combine(rows,metrics):
     # Any missing season input excludes that metric; never silently converts missing to zero.
-    return {k:sum(values) if rows and all(v is not None for v in (values:=[number(r.get(k)) for r in rows])) else None for k in metrics}
+    result={}
+    for k in metrics:
+        values=[number(r.get(k)) for r in rows]
+        result[k]=sum(values) if values and all(v is not None for v in values) else None
+    return result
 class Book:
     def __init__(self,league,archive,metrics,note):
         self.league,self.archive,self.metrics,self.note=league,archive,metrics,note
