@@ -76,7 +76,17 @@ for(const target of dateSorted){
  if(remaining!==null&&Number.isFinite(remaining)&&remaining<2000){console.log('LOW_QUOTA: Stopping safely with current matched odds.');break;}
  await sleep(1150); // TheRundown Free limits to 1 request/s.
 }
-const output={generatedAt:new Date().toISOString(),validUntil:new Date(now+30*3600000).toISOString(),
+const at=new Date().toISOString();
+let history={};try{history=JSON.parse(fs.readFileSync('odds-cache/therundown.json','utf8')).history||{}}catch{}
+const cutoff=now-14*86400000;
+for(const id of Object.keys(history)){history[id]=history[id].filter(x=>Date.parse(x.at)>=cutoff).slice(-60);if(!history[id].length)delete history[id]}
+for(const [id,q] of Object.entries(entries)){
+ const samples=history[id]||[],books=q.books||[q],last=samples.at(-1);
+ if(JSON.stringify(last?.books)!==JSON.stringify(books))samples.push({at,books});
+ history[id]=samples.slice(-60);
+}
+history=Object.fromEntries(Object.entries(history).sort((a,b)=>Date.parse(b[1].at(-1).at)-Date.parse(a[1].at(-1).at)).slice(0,300));
+const output={generatedAt:at,history,validUntil:new Date(now+30*3600000).toISOString(),
  source:'TheRundown pre-match odds (5-minute-delayed free tier)',games:entries,stats};
 fs.mkdirSync('odds-cache',{recursive:true});
 fs.writeFileSync('odds-cache/therundown.json',JSON.stringify(output,null,2)+'\n');
