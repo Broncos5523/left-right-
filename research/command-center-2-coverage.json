@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T13:57:48Z",
-  "revision": "Verified selected coaching careers and prior historical expansion; latest browser audit pending",
+  "generatedAt": "2026-12-10T14:06:38Z",
+  "revision": "Expanded historical player and coaching archives verified; read-only release integrity audit passed",
   "archives": [
     {
       "league": "MLB",
@@ -76,9 +76,9 @@
     },
     {
       "league": "Selected historical careers",
-      "players": 220,
+      "players": 302,
       "years": "Source-reported seasons; varies by player",
-      "status": "220 article identities, 463 tables, 4320 season rows; 76 unavailable targets; overlaps existing providers, not additional unique people"
+      "status": "302 article identities, 615 tables, 5666 season rows; 230 unavailable or duplicate targets; overlaps existing providers, not additional unique people"
     },
     {
       "league": "Championship history",
@@ -132,7 +132,7 @@
       "league": "Selected coaching careers",
       "players": null,
       "years": "Source-reported seasons; varies by coach",
-      "status": "127 coach profiles; 183 tables; 3130 season rows; 7 unavailable targets; selected coverage only"
+      "status": "131 coach profiles; 187 tables; 3214 season rows; 3 unavailable targets; selected coverage only"
     }
   ],
   "limitations": [
@@ -145,7 +145,8 @@
     "Historical search excludes 31 obvious Team aggregate rows from player results. Published archive player counts include these upstream identities.",
     "58 source GSIS identities have conflicting birth dates. Their roster rows are retained separately; no career linkage is inferred. Roster identity count does not equal unique people.",
     "The 28-page team-board audit is explicitly out of scope; original board designs, URLs and connections are unchanged.",
-    "Selected non-baseball coaching coverage remains incomplete: 127 of 134 targeted profiles; 7 unavailable. This is not all coaches."
+    "Selected coaching coverage remains incomplete: 131 of 134 targets; Lambeau, Julien and Adams unavailable.",
+    "Release integrity inventory verified 74 required local files and 4 unchanged production entrypoints; this is not physical playback verification."
   ],
   "completedDuringReview": [
     "Universal indexed historical search with separate provider identities",
@@ -167,6 +168,7 @@
     "Historical MVP and Heisman winners and recipient rankings across six competitions; MLB awards index using existing licensed Lahman data.",
     "Expanded Hall of Fame: 2643 source induction records across six categories; retired-number index: 865 numeric honors across five leagues; MLB managerial careers: 931 managers and 4410 stints.",
     "Combined historical mobile integration passed Chromium and WebKit at 390×844 through the retired-number and MLB managerial explorers; selected non-baseball coaching archive not yet included.",
-    "Selected coaching career archive verified: 127 profiles, 183 source tables and 3130 season rows across six sports. Latest integrated mobile audit pending."
+    "Selected coaching career archive verified: 127 profiles, 183 source tables and 3130 season rows across six sports. Latest integrated mobile audit pending.",
+    "Expanded player careers: 302 profiles and 5666 season rows; coaching recovery: 131 profiles and 3214 season rows. Release inventory and combined mobile audit passed prior to the latest player archive update."
   ]
 }
