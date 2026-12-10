@@ -46,3 +46,15 @@ test('NHL franchise seasons source matches team and regular-season identity',asy
  const d=await fetchJSON('https://records.nhl.com/site/api/franchise-season-results?cayenneExp='+encodeURIComponent('franchiseId=6 and gameTypeId=2')+'&limit=200');
  const rows=d.data||[];assert.ok(rows.some(x=>Number(x.franchiseId)===6&&Number(x.gameTypeId)===2&&String(x.seasonId)==='20232024'&&Number(x.gamesPlayed)===82));console.log('NHL_SEASON_ROWS',rows.length);
 });
+
+test('Published SABR archive: career totals and franchise history',()=>{
+ const read=p=>JSON.parse(fs.readFileSync(new URL('../historical-data/mlb/'+p,import.meta.url),'utf8'));
+ const m=read('manifest.json');assert.ok(m.players>=24000);assert.ok(m.franchises>=200);
+ const ortiz=read('players/or.json').ortizda01;assert.equal(ortiz.stats.batting.career.HR,541);assert.ok(ortiz.stats.batting.seasons.length>=20);
+ const bos=read('franchises/BOS.json');assert.equal(bos.seasons[0].year,1901);assert.equal(bos.seasons.at(-1).year,2025);assert.equal(bos.leaders.HR[0][1],'Ted Williams');assert.equal(bos.leaders.HR[0][2],521);assert.ok(bos.seasons.find(s=>s.year===2004).roster.some(x=>x[0]==='ortizda01'));
+});
+test('Official NHL historical player search, season and playoff career totals',async()=>{
+ const search=await fetchJSON('https://search.d3.nhle.com/api/v1/search/player?culture=en-us&limit=50&q=Wayne%20Gretzky');
+ const p=search.find(x=>x.name==='Wayne Gretzky');assert.ok(p?.playerId);
+ const d=await fetchJSON('https://api-web.nhle.com/v1/player/'+p.playerId+'/landing');assert.equal(String(d.playerId),String(p.playerId));assert.equal(d.careerTotals?.regularSeason?.points,2857);assert.equal(d.careerTotals?.playoffs?.points,382);assert.ok(d.seasonTotals?.some(x=>x.leagueAbbrev==='NHL'&&x.gameTypeId===2));console.log('NHL_GRETZKY_VERIFIED',d.careerTotals.regularSeason.points);
+});
