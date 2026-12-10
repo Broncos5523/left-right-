@@ -3,6 +3,7 @@ import json,os,re,time,threading,urllib.request,urllib.error,concurrent.futures
 from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
 from urllib.parse import urlsplit
 from html.parser import HTMLParser
+from datetime import datetime, timedelta, timezone
 ORIGIN="https://broncos5523.github.io"
 CACHE={}; LOCK=threading.Lock()
 def fetch_json(url):
@@ -64,6 +65,41 @@ def bundle(id):
         if len(CACHE)>50:CACHE.clear()
         CACHE[id]=(time.monotonic(),d)
     return d
+ALIASES={"SJ":"SJS","LA":"LAK","NJ":"NJD","TB":"TBL","MON":"MTL","WAS":"WSH","VEG":"VGK","UTAH":"UTA","PHX":"ARI"}
+MATCH_CACHE={}
+def norm_team(v):
+    v=str(v or "").upper()
+    return ALIASES.get(v,v)
+def instant(v):
+    return datetime.fromisoformat(str(v).replace("Z","+00:00")).astimezone(timezone.utc)
+def espn_game(eid):
+    with LOCK:
+        cached=MATCH_CACHE.get(eid)
+        if cached and time.monotonic()-cached[0]<1800:return cached[1]
+    d=fetch_json("https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event="+eid)
+    header=d.get("header") or {}
+    if str(header.get("id"))!=eid:return None
+    comp=(header.get("competitions") or [{}])[0]
+    teams={t.get("homeAway"):norm_team((t.get("team") or {}).get("abbreviation")) for t in comp.get("competitors",[])}
+    if not teams.get("away") or not teams.get("home"):return None
+    start=instant(comp.get("date") or header.get("date"))
+    # NHL game dates are local, so the week beginning the preceding UTC day contains both possible dates.
+    day=(start-timedelta(days=1)).date().isoformat()
+    sched=fetch_json("https://api-web.nhle.com/v1/schedule/"+day)
+    matches=[]
+    for week in sched.get("gameWeek",[]):
+        for g in week.get("games",[]):
+            if norm_team((g.get("awayTeam") or {}).get("abbrev"))!=teams["away"] or norm_team((g.get("homeTeam") or {}).get("abbrev"))!=teams["home"]:continue
+            try:delta=abs((instant(g.get("startTimeUTC"))-start).total_seconds())
+            except (TypeError,ValueError):continue
+            if delta<=6*3600:matches.append((delta,str(g.get("id"))))
+    matches=sorted(set(matches))
+    if not matches or (len(matches)>1 and matches[0][0]==matches[1][0]) or not re.fullmatch(r"20\d{8}",matches[0][1]):return None
+    gid=matches[0][1]
+    with LOCK:
+        if len(MATCH_CACHE)>100:MATCH_CACHE.clear()
+        MATCH_CACHE[eid]=(time.monotonic(),gid)
+    return gid
 class Handler(BaseHTTPRequestHandler):
     def reply(self,d,status=200):
         raw=json.dumps(d,separators=(",",":")).encode()
@@ -81,9 +117,13 @@ class Handler(BaseHTTPRequestHandler):
         u=urlsplit(self.path)
         if u.path=="/health":return self.reply({"ok":True,"service":"nhl-preview-only"})
         m=re.fullmatch(r"/game/(20\d{8})",u.path)
-        if not m or u.query:return self.reply({"error":"Only public gamecenter bundle supported"},404)
+        e=re.fullmatch(r"/espn/(\d{5,15})",u.path)
+        if (not m and not e) or u.query:return self.reply({"error":"Only public gamecenter bundle supported"},404)
         try:
-            d=bundle(m[1])
+            gid=m[1] if m else espn_game(e[1])
+            if not gid:return self.reply({"error":"No verified NHL game match"},404)
+            d=bundle(gid)
+            if d and e:d={**d,"espnId":e[1]}
             return self.reply(d if d else {"error":"Official NHL unavailable"},200 if d else 503)
         except Exception as e:print(type(e).__name__,str(e)[:120],flush=True);return self.reply({"error":"Feed unavailable"},503)
     def do_OPTIONS(self):
