@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T13:16:00Z",
-  "revision": "Verified championship, selected career and annual football leader archives",
+  "generatedAt": "2026-12-10T13:22:36Z",
+  "revision": "Verified championship, selected career, annual football leader and historical awards archives",
   "archives": [
     {
       "league": "MLB",
@@ -91,6 +91,18 @@
       "players": null,
       "years": "NFL 1932–2025; AFL 1960–1969; AAFC 1946–1949",
       "status": "17 league/category series; 695 reported leader records; annual leaders only, not individual career totals"
+    },
+    {
+      "league": "Historical MVP and Heisman awards",
+      "players": null,
+      "years": "1924–2026, varies by competition",
+      "status": "375 award recipient rows across six series; shared awards and documented aliases preserved"
+    },
+    {
+      "league": "MLB historical awards",
+      "players": null,
+      "years": "Through 2025; varies by award",
+      "status": "12101 award records across 85 award types; source identity and league retained"
     }
   ],
   "limitations": [
@@ -119,6 +131,7 @@
     "Compact prefix search and scoped roster downloads reduce mobile transfer size",
     "Championship explorers for all seven supported sports, AFL, AAFC, ABA, early NFL, and Stanley Cup challenge-era holders; separate season/selector/league semantics.",
     "Selected historical career tables integrated in universal search, preserving separate provider identity, original labels, regular season/postseason/college distinctions, and reported totals.",
-    "Historical annual football leaders with separate league identities, source tie records, category and year search."
+    "Historical annual football leaders with separate league identities, source tie records, category and year search.",
+    "Historical MVP and Heisman winners and recipient rankings across six competitions; MLB awards index using existing licensed Lahman data."
   ]
 }
