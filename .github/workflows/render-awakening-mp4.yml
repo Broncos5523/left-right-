@@ -1,0 +1,89 @@
+name: Render Awakening MP4 preview
+on:
+  push:
+    paths:
+      - .github/workflows/render-awakening-mp4.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: awakening-mp4-preview
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Render exact programmed canvas frames
+        run: |
+          python3 -m http.server 8765 >/tmp/awakening-server.log 2>&1 &
+          sleep 1
+          mkdir -p /tmp/awakening-render
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const browser=await chromium.launch();
+          try {
+            const page=await browser.newPage({viewport:{width:1280,height:720}});
+            const errors=[];page.on('pageerror',e=>errors.push(e.message));
+            await page.goto('http://127.0.0.1:8765/command-center-2-awakening-preview.html');
+            await page.locator('#cover img').evaluate(i=>i.decode());
+            await page.evaluate(()=>logo.decode());
+            for(let i=0;i<540;i++){
+              const data=await page.evaluate(i=>{draw(i/30);return document.getElementById('movie').toDataURL('image/jpeg',.91).split(',')[1]},i);
+              fs.writeFileSync('/tmp/awakening-render/'+String(i).padStart(5,'0')+'.jpg',Buffer.from(data,'base64'));
+            }
+            assert.deepEqual(errors,[]);
+            console.log('PASS exact animation: 540 frames');
+          } finally{await browser.close()}
+          JS
+      - name: Create original synth sound and H.264 preview
+        run: |
+          python3 - <<'PY'
+          import array,math,wave
+          rate=44100;duration=18;pcm=[0.0]*(rate*duration)
+          for n,t in enumerate([0,3.7,5.08,6.46,7.84,9.22,10.60,11.98,13.36]):
+              length=.9 if n==8 else .26; f=85 if n==8 else 160 if n==0 else 100+25*n; end=27 if n==8 else 62
+              for j in range(int(rate*length)):
+                  s=j/rate;i=int(t*rate)+j
+                  if i>=len(pcm):break
+                  k=math.log(end/f)/.2
+                  phase=2*math.pi*(f*(math.exp(k*min(s,.2))-1)/k+end*max(0,s-.2))
+                  amp=(.21 if n==8 else .075)*min(1,s/.025)*math.exp(-5*s/length)
+                  pcm[i]+=amp*math.sin(phase)
+          samples=array.array('h',(round(max(-1,min(1,x))*32767) for x in pcm))
+          with wave.open('/tmp/awakening-render/sound.wav','wb') as out:
+              out.setparams((1,2,rate,len(samples),'NONE','not compressed'));out.writeframes(samples.tobytes())
+          PY
+          mkdir -p assets/gamecenter
+          ffmpeg -hide_banner -loglevel error -y -framerate 30 -i /tmp/awakening-render/%05d.jpg -i /tmp/awakening-render/sound.wav -c:v libx264 -preset fast -crf 19 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart -t 18 assets/gamecenter/awakening-motion-preview.mp4
+          python3 - <<'PY'
+          import json,subprocess
+          p='assets/gamecenter/awakening-motion-preview.mp4'
+          d=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',p]))
+          v=next(s for s in d['streams'] if s['codec_type']=='video')
+          assert v['codec_name']=='h264' and (v['width'],v['height'])==(1280,720)
+          assert abs(float(d['format']['duration'])-18)<.1
+          assert any(s['codec_name']=='aac' for s in d['streams'])
+          print('PASS iPhone-compatible H.264/AAC MP4',d['format']['duration'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: awakening-motion-mp4
+          path: assets/gamecenter/awakening-motion-preview.mp4
+      - name: Publish preview media only
+        run: |
+          git config user.name "MCSB Motion Preview"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/gamecenter/awakening-motion-preview.mp4
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish verified Awakening motion preview MP4"
+          git pull --rebase origin main
+          git push origin HEAD:main
