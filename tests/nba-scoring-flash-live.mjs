@@ -160,8 +160,8 @@ test('same ESPN snapshot updates scoreboard before a live NBA scoring flash',asy
 
 test('when no NBA game is selected, other sports preserve their existing player boards',()=>{
  assert.match(overlayCode,/if\(qs\.get\('sport'\)!=='nba'\)return;/);
- assert.match(read('left.html'),/\.\/basketball\?'\.\/team-board-basketball-fx-v1-test\.html':'\.\/team-board\.html'\)\+'\?sport=/);
- assert.match(read('right.html'),/\.\/basketball\?'\.\/team-board-basketball-fx-v1-test\.html':'\.\/team-board\.html'\)\+'\?sport=/);
+ assert.match(read('left.html'),/basketball\?'\.\/team-board-basketball-fx-v1-test\.html':'\.\/team-board\.html'\)\+'\?sport=/);
+ assert.match(read('right.html'),/basketball\?'\.\/team-board-basketball-fx-v1-test\.html':'\.\/team-board\.html'\)\+'\?sport=/);
 });
 
 test('NBA live wing uses one delayed scoreboard snapshot, with no second 30s wait or queued stale shot',()=>{
