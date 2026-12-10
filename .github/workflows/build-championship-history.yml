@@ -5,6 +5,7 @@ on:
       - command-center-2-pro-championships-review.js
       - scripts/build-championship-history.py
       - historical-data/championships/nfl-super-bowl.json
+      - historical-data/championships/basketball-pro.json
       - .github/workflows/build-championship-history.yml
   workflow_dispatch:
 permissions:
@@ -45,6 +46,24 @@ jobs:
           assert.equal(api.count(nfl).find(r=>r.name==='Las Vegas Raiders').n,3);
           assert.ok(api.search(nfl,'Baltimore Colts').some(r=>r.year===2006));
           await api.open('NFL');assert.ok(html.includes('60 matching titles'));
+          const basketball=read('historical-data/championships/basketball-pro.json'),nba=api.normalize('NBA',basketball),wnba=api.normalize('WNBA',basketball);
+          assert.equal(nba.length,80);assert.equal(wnba.length,30);
+          assert.ok(nba.every((r,i)=>r.year===1947+i&&r.winner&&r.loser&&r.key));
+          assert.ok(wnba.every((r,i)=>r.year===1997+i&&r.winner&&r.loser&&r.key));
+          const nc=api.count(nba),wc=api.count(wnba);
+          assert.equal(nc.find(r=>r.name==='Boston Celtics').n,18);
+          assert.equal(nc.find(r=>r.name==='Los Angeles Lakers').n,17);
+          assert.equal(nc.find(r=>r.name==='Golden State Warriors').n,7);
+          assert.equal(wc.find(r=>r.name==='Indiana Fever').n,1);
+          assert.equal(wc.find(r=>r.name==='Dallas Wings').n,3);
+          assert.equal(wc.find(r=>r.name==='Houston Comets').n,4);
+          assert.equal(nba[1].key,'BLB');assert.equal(nba.find(r=>r.year===1978).key,'WAS');
+          assert.equal(nba.at(-1).winner,'New York Knicks');assert.equal(wnba.at(-1).winner,'Golden State Valkyries');
+          assert.equal(nba.at(-1).score,'4–1');assert.equal(wnba.at(-1).score,'4–3');
+          assert.equal(wnba.find(r=>r.year===2012).winner,'Indiana Fever');
+          assert.ok(api.search(nba,'Minneapolis Lakers').some(r=>r.year===2020));
+          await api.open('NBA');assert.ok(html.includes('80 matching titles'));
+          await api.open('WNBA');assert.ok(html.includes('30 matching titles'));
           assert.equal(afl.length,10);assert.equal(aafc.length,4);assert.equal(aba.length,9);assert.equal(mlb.length,121);
           for(const r of [...afl,...aafc,...aba,...mlb])assert.ok(r.winner&&r.loser&&r.key);
           assert.equal(api.count(afl)[0].n,3);assert.equal(api.count(aafc)[0].n,4);
@@ -60,7 +79,7 @@ jobs:
           assert.ok(sandbox.home().includes('Original home')&&sandbox.home().includes('PROFESSIONAL CHAMPIONSHIPS'));
           assert.ok(fs.readFileSync('command-center-2-review.html','utf8').includes('command-center-2-pro-championships-review.js?v=1'));
           assert.ok(!fs.readFileSync('command-center-2-preview.html','utf8').includes('command-center-2-pro-championships-review.js'));
-          console.log('PASS: 204 championship results, franchise identities, search, counts, view integration');
+          console.log('PASS: 314 championship results, franchise identities, search, counts, view integration');
           JS
       - name: Publish validated derived championship archive only
         run: |
