@@ -63,7 +63,7 @@ def main(l):
                 if gid not in games or not pid or not tid:skipped["unlinkedPlayer"]+=1;continue
                 g=games[gid]
                 if tid not in (g["homeId"],g["awayId"]):skipped["wrongTeam"]+=1;continue
-                if yes(first(r,"did_not_play","did_not_play_flag","dnp")) or no(first(r,"active")):skipped["nonparticipant"]+=1;continue
+                if yes(first(r,"did_not_play","did_not_play_flag","dnp")):skipped["nonparticipant"]+=1;continue
                 v=stats(r)
                 if v["pts"] is None:skipped["missingPoints"]+=1;continue
                 key=(pid,tid);p={"id":pid,"name":name or pid,"teamId":tid,"stats":v}
@@ -93,7 +93,8 @@ def main(l):
                     for k,v in p["stats"].items():
                         if v is not None and v>0:
                             key=(g["phase"],k);eligible[key]+=1;local[key].append([v,gid,p["id"],p["name"],p["teamId"],y])
-                    if l=="wnba" and p["name"]=="Liz Cambage" and g["date"]=="2018-07-17":checks["Cambage_53"]=p["stats"]["pts"]
+                    if l=="wnba" and p["id"]=="1017" and g["date"] in ("2018-07-17","2018-07-18"):
+                        if p["stats"]["pts"]==53:checks["Cambage_53"]=53
                 g["players"]=players;g["teamStats"]=team_boxes.get(gid,{})
                 months[monthkey].append(g)
             for month,rs in months.items():put(root,pathlib.Path("seasons")/str(y)/(month+".json"),{"season":y,"month":month,"games":rs})
@@ -104,6 +105,11 @@ def main(l):
     assert sum(c["games"] for c in coverage)>1000,coverage
     assert sum(c["playerRows"] for c in coverage)>10000,"No substantial player box coverage"
     if l=="wnba":assert checks.get("Cambage_53")==53,checks
+    recent=[c for c in coverage if 2015<=c["year"]<=2025 and c["gamesWithPlayerRows"]]
+    assert recent,"No modern coverage"
+    total_recent=sum(c["gamesWithPlayerRows"] for c in recent)
+    reconciled_recent=sum(c["bothTeamPointsReconciled"] for c in recent)
+    assert reconciled_recent/total_recent>=0.80,("Modern score reconciliation below 80%",reconciled_recent,total_recent)
     for (phase,k),rs in leaders.items():
         rank=0;prev=None;out=[]
         for i,r in enumerate(rs,1):
