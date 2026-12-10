@@ -928,6 +928,20 @@ render();
 })();
 </script>
 <script src="./game-wall-v43-wall-sync.js?v=v46-20261117"></script>
+<script>
+/* Command Center review bridge: readbacks only; never sends device commands. */
+(function(){
+ if(window.parent===window)return;
+ const boards=new Map(),allowedSides=new Set(['left','right','third','analytics']),allowedCable=new Set(['Top Left','Top Right','Center','Side']);
+ let connected=null;
+ function post(data){window.parent.postMessage(data,location.origin)}
+ function connection(){const status=window.ManCaveBridge?.wingStatus?.();if(!status)return;const next=status.connected===true;if(next!==connected){connected=next;if(!next)boards.clear();post({type:'mcsb2:connection',connected:next})}}
+ window.addEventListener('man-cave-board-update',e=>{const d=e.detail;if(!d||!allowedSides.has(d.side))return;connection();const value={type:'mcsb2:board-state',side:d.side,label:String(d.label||'No assignment').slice(0,180),at:Date.now()};boards.set(d.side,value);post(value)});
+ window.addEventListener('mancave-game-command-accepted',e=>{const d=e.detail;if(!d||!Array.isArray(d.cable))return;const cable=d.cable.filter(x=>allowedCable.has(x));if(!cable.length)return;const game=d.game||{},away=game.away?.abbr||game.away?.name||game.away?.fullName,home=game.home?.abbr||game.home?.name||game.home?.fullName;post({type:'mcsb2:command-accepted',cable,label:away&&home?String(away)+' vs '+String(home):'Tuning request accepted',at:Date.now()})});
+ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==window.parent||e.data?.type!=='mcsb2:status-request')return;connection();if(connected!==null)post({type:'mcsb2:connection',connected});for(const value of boards.values())post(value)});
+ setInterval(connection,1500);
+})();
+</script>
 <script type="module" src="./game-wall-v41-remote.js?v=shared-clock-20261210"></script>
 <script src="./game-wall-v12-tune.js" defer></script>
 <script type="module" src="./game-wall-v42-logo-lineup.js"></script>
