@@ -271,7 +271,8 @@ if(['nba','wnba','cbb'].includes(sport)){
  if(['nba','cbb'].includes(sport))window.ManCaveBasketballSharedFeed=true;
  let nextFetchSeq=0,lastAppliedSeq=0;
  band.textContent='ON COURT';
- const get=async()=>{const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/'+path+'/summary?event='+encodeURIComponent(id),{cache:'no-store'});if(!r.ok)throw Error('ESPN HTTP '+r.status);return r.json()};
+ const shared=(()=>{try{return window.parent!==window?window.parent.ManCaveSharedSports:null}catch{return null}})();let sharedSeq=0;
+ const get=async()=>{if(shared)return shared.snapshot(sport,String(id),typeof AbortSignal.timeout==='function'?AbortSignal.timeout(15000):undefined);const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/'+path+'/summary?event='+encodeURIComponent(id),{cache:'no-store'});if(!r.ok)throw Error('ESPN HTTP '+r.status);return {summary:await r.json()}};
  const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
  const pick=(data,keys,labels)=>{const idx=data.keys.findIndex(x=>keys.includes(norm(x)));const j=idx<0?data.labels.findIndex(x=>labels.includes(norm(x))):idx;return j<0?'—':data.a.stats?.[j]??'—'};
  function apply(data){
@@ -330,9 +331,12 @@ if(['nba','wnba','cbb'].includes(sport)){
   if(!id){meta.textContent='SELECT A LIVE GAME TO LOAD STATS';return}
   const seq=++nextFetchSeq;
   try{
-   const data=await get();
+   const packet=await get(),data=packet.summary;
+   if(shared&&packet.seq<=sharedSeq)return;if(shared)sharedSeq=packet.seq;
+   if(shared){data.__sharedReleaseAt=shared.localAt(packet.releaseAt);}
    const commit=()=>{if(seq<=lastAppliedSeq)return;lastAppliedSeq=seq;apply(data);};
-   if(window.ManCaveSync?.managed)window.ManCaveSync.submit('basketball',commit);
+   if(window.ManCaveSync?.managed)window.ManCaveSync.submit('basketball',commit,shared?data.__sharedReleaseAt:Date.now());
+   else if(shared)setTimeout(commit,Math.max(0,data.__sharedReleaseAt+broadcastDelayMs-Date.now()));
    else if(broadcastDelayMs)setTimeout(commit,broadcastDelayMs);
    else commit();
   }catch(e){meta.textContent='BASKETBALL FEED UNAVAILABLE · RETRYING';app.querySelector('.note').textContent='Unable to refresh current-game box score: '+e.message}
