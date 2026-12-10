@@ -28,9 +28,12 @@ for pid,rows in records.items():
 out.sort(key=lambda r:(-r['career']['wins'],r['name']))
 byid={r['id']:r for r in out}
 assert byid['mackco01']['career']['wins']==3731
-assert byid['larusto01']['career']['wins']==2902
-assert byid['torrejo01']['career']['wins']==2326
+assert byid['larusto01']['career']['wins']==2898
+assert byid['torrejo01']['career']['wins']==2322
+# Managerial credit conventions differ; do not change source stints to match another provider.
+for pid,official in [('larusto01',2902),('torrejo01',2326)]:
+    byid[pid]['comparison']={'officialMLBWins':official,'sourceStintWins':byid[pid]['career']['wins'],'sourceUrl':'https://www.mlb.com/news/managers-with-2000-career-wins'}
 assert len(out)>600 and sum(len(r['seasons']) for r in out)>3000
 p=pathlib.Path('historical-data/coaches');p.mkdir(exist_ok=True)
-(p/'mlb-managers.json').write_text(json.dumps(dict(source=manifest['source'],sourceUrl=manifest['sourceUrl'],license=manifest['license'],licenseUrl=manifest['licenseUrl'],copyright=manifest['copyright'],through=manifest['through'],note='Regular-season managerial stints only. Multiple stints per year are retained. Team rank does not imply a manager finished the season; postseason titles not inferred.',managers=out),ensure_ascii=False,separators=(',',':'))+'\n')
+(p/'mlb-managers.json').write_text(json.dumps(dict(source=manifest['source'],sourceUrl=manifest['sourceUrl'],license=manifest['license'],licenseUrl=manifest['licenseUrl'],copyright=manifest['copyright'],through=manifest['through'],note='Regular-season managerial stints only. Source-stint totals can differ from MLB career credit; documented comparisons are stored separately. Multiple stints per year are retained. Team rank does not imply a manager finished the season; postseason titles not inferred.',managers=out),ensure_ascii=False,separators=(',',':'))+'\n')
 print('VALIDATED',len(out),'managers',sum(len(r['seasons']) for r in out),'managerial stints')
