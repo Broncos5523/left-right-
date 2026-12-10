@@ -1,0 +1,27 @@
+name: Import legacy football rosters
+on:
+  push:
+    paths:
+      - scripts/build-legacy-football-rosters.py
+      - .github/workflows/build-legacy-football-rosters.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 scripts/build-legacy-football-rosters.py
+      - name: Publish verified legacy football rosters
+        run: |
+          git config user.name "MCSB Historical Data"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add historical-data/legacy-football/rosters
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish validated AFL and AAFC historical rosters"
+          git pull --rebase origin main
+          git push origin HEAD:main
