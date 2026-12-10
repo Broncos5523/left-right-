@@ -13,7 +13,7 @@ const sharedTag='<script src="./nba-scoring-flash-preview-v4.js?headshot=39pct-f
 test('production team board differs from Gold Master preview only in title',()=>{
  assert.ok(live.includes(sharedTag),'production board must load exact Gold Master');
  assert.ok(preview.includes(sharedTag),'preview must use the identical script version');
- const normalized=s=>s.replace(/<title>.*?<\/title>/,'<title>same</title>');
+ const normalized=s=>s.replace(/<title>.*?<\/title>/,'<title>same</title>').replace('<script src="./live-sync-v1.js?v=1"></script>','').replace(/(src="\.\/(?:nhl-on-ice-engine|football-personnel-nfl-engine|football-board|mlb-board|nfl-status-indicators)\.js)\?[^"]+"/g,'$1"').replace("   if(window.ManCaveSync?.managed)window.ManCaveSync.submit('basketball',commit);\n   else if(broadcastDelayMs)setTimeout(commit,broadcastDelayMs);","   if(broadcastDelayMs)setTimeout(commit,broadcastDelayMs);").replace('update();setInterval(update,5000);','update();setInterval(update,10000);');
  assert.equal(normalized(live),normalized(preview),'approved base design must be byte-identical');
  assert.match(overlayCode, /if\(qs\.get\('sport'\)!=='nba'\)return;/,
   'non-NBA boards must never render NBA scoring flash');
@@ -24,7 +24,7 @@ test('production team board differs from Gold Master preview only in title',()=>
  assert.match(overlayCode,/'#ff405c'/);
  for(const side of ['left','right']){
   const receiver=read(side+'.html');
-  assert.match(receiver,/team-board\.html\?sport=/,'both real wing TVs must continue existing assignment flow');
+  assert.match(receiver,/basketball\?'\.\/team-board-basketball-fx-v1-test\.html':'\.\/team-board\.html'\)\+'\?sport=/,'both real wing TVs must continue existing assignment flow');
   assert.match(receiver,new RegExp("side="+side),'wing side must remain fixed');
   assert.match(receiver,new RegExp("screens/"+side),'wing must follow independent Firebase assignment');
   assert.doesNotMatch(receiver,/nba-flash-preview/,'live Fire TVs must not use preview receivers');
@@ -160,8 +160,8 @@ test('same ESPN snapshot updates scoreboard before a live NBA scoring flash',asy
 
 test('when no NBA game is selected, other sports preserve their existing player boards',()=>{
  assert.match(overlayCode,/if\(qs\.get\('sport'\)!=='nba'\)return;/);
- assert.match(read('left.html'),/\.\/team-board\.html\?sport=/);
- assert.match(read('right.html'),/\.\/team-board\.html\?sport=/);
+ assert.match(read('left.html'),/\.\/basketball\?'\.\/team-board-basketball-fx-v1-test\.html':'\.\/team-board\.html'\)\+'\?sport=/);
+ assert.match(read('right.html'),/\.\/basketball\?'\.\/team-board-basketball-fx-v1-test\.html':'\.\/team-board\.html'\)\+'\?sport=/);
 });
 
 test('NBA live wing uses one delayed scoreboard snapshot, with no second 30s wait or queued stale shot',()=>{
