@@ -1,0 +1,64 @@
+name: Build expanded Hall of Fame index
+on:
+  push:
+    paths:
+      - scripts/build-expanded-hall-of-fame.py
+      - command-center-2-expanded-halls-review.js
+      - .github/workflows/build-expanded-hall-of-fame.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: expanded-hall-of-fame
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python -m pip install beautifulsoup4==4.13.4
+      - run: python scripts/build-expanded-hall-of-fame.py
+      - name: Verify induction records and browser module
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          import assert from 'node:assert/strict';
+          const d=JSON.parse(fs.readFileSync('historical-data/honors/expanded-halls.json','utf8'));
+          assert.equal(Object.keys(d.series).length+d.gaps.length,d.requested);
+          for(const s of Object.values(d.series)){
+            assert.ok(s.sourceUrl.startsWith('https://en.wikipedia.org/'));
+            assert.ok(s.rows.every(r=>r.name&&r.role&&r.year>=1945&&r.year<=2026&&Array.isArray(r.affiliations)));
+          }
+          let html='',tables=[];const events={};
+          const sandbox={window:{},home:()=>'<main>Original home</main>',view:'other',E:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),modal:s=>{html=s},ccDataTable:(h,r)=>{tables.push(r);return '<table></table>'},fetch:async()=>({ok:true,json:async()=>d}),document:{addEventListener:(k,f)=>events[k]=f,getElementById:()=>({value:''})}};
+          vm.runInNewContext(fs.readFileSync('command-center-2-expanded-halls-review.js','utf8'),sandbox);
+          const api=sandbox.window.MCSBExpandedHall;
+          await api.open();assert.ok(html.includes('Expanded Hall of Fame'));
+          for(const [key,s] of Object.entries(d.series)){
+            events.change({target:{id:'expandedHallSelect',value:key}});
+            assert.equal(tables.at(-1).length,Math.min(60,s.rows.length));
+            const sample=s.rows[0];
+            assert.ok(api.match(s.rows,sample.name+' '+sample.year).length);
+          }
+          assert.ok(sandbox.home().includes('Explore induction classes'));
+          assert.ok(fs.readFileSync('command-center-2-review.html','utf8').includes('command-center-2-expanded-halls-review.js?v=1'));
+          assert.ok(!fs.readFileSync('command-center-2-preview.html','utf8').includes('command-center-2-expanded-halls-review.js'));
+          console.log('PASS expanded induction search, paging and review integration');
+          JS
+      - name: Publish validated induction categories
+        run: |
+          git config user.name "MCSB Historical Data"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add historical-data/honors/expanded-halls.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish verified Hall of Fame induction archive"
+          git pull --rebase origin main
+          git push origin HEAD:main
