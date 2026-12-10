@@ -1,0 +1,22 @@
+/* Review-only Lahman award index; separate AL/NL and stable source IDs. */
+'use strict';
+(function(){
+ const norm=s=>String(s??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ const match=(rows,q,league)=>rows.filter(r=>(!league||r.league===league)&&norm(q).split(/\s+/).filter(Boolean).every(t=>norm([r.player,r.year,r.league].join(' ')).includes(t)));
+ const counts=rows=>{const m=new Map();for(const r of rows){const a=m.get(r.id)||{name:r.player,id:r.id,n:0};a.n++;m.set(r.id,a)}return [...m.values()].sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name))};
+ let data=null,award='Most Valuable Player',league='',q='',mode='seasons',error='',busy=false,page=0;
+ function show(){
+ const keys=Object.keys(data?.series||{}),all=data?.series[award]||[],leagues=[...new Set(all.map(r=>r.league))].sort(),rows=match(all,q,league),rank=counts(rows),size=60,total=mode==='seasons'?rows.length:rank.length;
+ page=Math.min(page,Math.max(0,Math.ceil(total/size)-1));
+ const options=(a,selected)=>a.map(v=>'<option '+(v===selected?'selected':'')+'>'+E(v)+'</option>').join('');
+ const table=mode==='seasons'?ccDataTable(['Year','Player','League','Tie flag'],rows.slice(page*size,(page+1)*size).map(r=>[r.year,r.player,r.league,r.tie||'—'])):ccDataTable(['Player','Awards'],rank.slice(page*size,(page+1)*size).map(r=>[r.name,r.n]));
+ modal('<h2>MLB historical awards</h2><p class="sub">SABR Lahman player awards. Stable player identities; no team membership inferred from award records.</p><form id="mlbAwardForm"><label for="mlbAwardType">Award</label><select class="cc-select" id="mlbAwardType">'+options(keys,award)+'</select><label for="mlbAwardLeague">League</label><select class="cc-select" id="mlbAwardLeague"><option value="">All leagues</option>'+options(leagues,league)+'</select><label for="mlbAwardQuery">Search player or year</label><input class="cc-select" id="mlbAwardQuery" value="'+E(q)+'"><button type="submit">Search</button></form><div class="grid"><button data-mlb-award-mode="seasons" aria-pressed="'+(mode==='seasons')+'">Season winners</button><button data-mlb-award-mode="counts" aria-pressed="'+(mode==='counts')+'">Award totals</button></div>'+(busy?'<p role="status">Loading…</p>':error?'<p role="alert">'+E(error)+'</p>':'<p class="sub">'+rows.length+' matching award records · '+(total?Math.min(page*size+1,total):0)+'–'+Math.min((page+1)*size,total)+' of '+total+'</p>'+table+'<div class="grid"><button data-mlb-award-page="-1" '+(page===0?'disabled':'')+'>Previous</button><button data-mlb-award-page="1" '+((page+1)*size>=total?'disabled':'')+'>Next</button></div>')+'<p class="sub">Award coverage varies by year and category. '+E(data?.copyright||'SABR Lahman')+' · <a href="https://sabr.org/lahman-database/" target="_blank" rel="noopener">Source</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</p>');
+ }
+ async function open(){error='';busy=true;page=0;q='';mode='seasons';show();try{if(!data){const r=await fetch('./historical-data/awards/mlb.json',{cache:'no-cache'});if(!r.ok)throw Error('Unavailable');const d=await r.json();if(!d.series||!d.series['Most Valuable Player']||d.records<3000)throw Error('Coverage mismatch');data=d}}catch{error='Verified MLB award archive unavailable.'}finally{busy=false;show()}}
+ const prior=home;home=function(){return prior()+'<section class="panel"><h3>Baseball award history</h3><p class="sub">MVP, Cy Young, Gold Gloves, postseason awards and more.</p><button data-mlb-awards-open>Explore MLB awards ›</button></section>'};
+ document.addEventListener('click',e=>{if(e.target.closest('[data-mlb-awards-open]')){open();return}const m=e.target.closest('[data-mlb-award-mode]');if(m){mode=m.dataset.mlbAwardMode;page=0;show()}const p=e.target.closest('[data-mlb-award-page]');if(p&&!p.disabled){page=Math.max(0,page+Number(p.dataset.mlbAwardPage));show()}});
+ document.addEventListener('change',e=>{if(e.target.id==='mlbAwardType'){award=e.target.value;league='';page=0;show()}if(e.target.id==='mlbAwardLeague'){league=e.target.value;page=0;show()}});
+ document.addEventListener('submit',e=>{if(e.target.id==='mlbAwardForm'){e.preventDefault();q=document.getElementById('mlbAwardQuery')?.value||'';page=0;show()}});
+ window.MCSBMLBAwards={match,counts,open};
+ if(typeof view!=='undefined'&&view==='home'&&typeof render==='function')render();
+})();
