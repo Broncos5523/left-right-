@@ -23,9 +23,10 @@ function chooseSituation(rows,down,distance,historical=[]){
  const history=historical.filter(p=>p.down===down&&p.distance===distance);
  if(exact.length>=MIN_SAMPLE)return {rows:exact,source:'exact',lo,hi};
  if(nearby.length>=MIN_SAMPLE)return {rows:nearby,source:'similar',lo,hi};
- if(history.length>=MIN_SAMPLE||history.length>Math.max(exact.length,nearby.length))return {rows:history,source:'history',lo,hi};
  if(nearby.length>exact.length)return {rows:nearby,source:'similar',lo,hi};
- return {rows:exact,source:'exact',lo,hi};
+ if(exact.length)return {rows:exact,source:'exact',lo,hi};
+ if(history.length)return {rows:history,source:'history',lo,hi};
+ return {rows:[],source:'exact',lo,hi};
 }
 function extractOffense(d,teamId){
  const drives=[...arr(d.drives?.previous),...(d.drives?.current?[d.drives.current]:[])],seen=new Set(),out=[];
@@ -98,7 +99,7 @@ async function loadHistorical(team,d){
 }
 async function update(){if(busy||!/^\d{5,15}$/.test(event||''))return;busy=true;try{const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/football/'+sport+'/summary?event='+event,{cache:'no-store',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(10000):undefined});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(id(d.header?.id)!==event)throw Error('Wrong matchup');const m=model(d,league);
  const key=m.callSide>=0?league+':'+id(m.teams[m.callSide].id)+':'+event:null;
- if(key&&m.scope.length<MIN_SAMPLE){const cached=historicalCache.get(key);if(cached){m.selection=chooseSituation(m.situationRows,m.down,m.distance,cached.rows);m.scope=m.selection.rows;m.historyGames=cached.games;}else if(m.down>=1&&m.distance>0)loadHistorical(m.teams[m.callSide],d);}
+ if(key&&m.scope.length===0){const cached=historicalCache.get(key);if(cached){m.selection=chooseSituation(m.situationRows,m.down,m.distance,cached.rows);m.scope=m.selection.rows;m.historyGames=cached.games;}else if(m.down>=1&&m.distance>0)loadHistorical(m.teams[m.callSide],d);}
  const apply=()=>{render(m,document);last=true};if(g.ManCaveSync?.managed)g.ManCaveSync.submit('analytics',apply);else apply()}catch(e){document.querySelector('.sample').textContent=last?'FEED INTERRUPTED · LAST DATA':'WAITING FOR ESPN · RETRYING';console.error(e)}finally{busy=false}}
 $('refresh').onclick=update;$('tv').onclick=()=>{document.body.classList.toggle('tv');fit()};if(q.get('tv')==='1')document.body.classList.add('tv');window.addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);window.visualViewport?.addEventListener('scroll',fit);if(typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe($('frame'));fit();update();setInterval(update,8000);
 })(typeof window==='undefined'?globalThis:window);
