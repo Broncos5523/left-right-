@@ -1,3 +1,4 @@
+
 // V4 NBA scoring spotlight; preview-only. Seamless black background. Live queue fix. No Firebase writes or approved-board design changes.
 (()=>{
 'use strict';
@@ -120,6 +121,9 @@ function plot(shots,lastKey){
 function display(entry,c,sample=false){
  const p=entry?.p,player=c?.shooter(entry);
  if(!p||!player)return;
+ if(window.WingFX?.deferShot(()=>display(entry,c,sample)))return;
+ const details=window.WingFX?.shotDetails(p,c.players,player.id)||{distance:'—',kind:'FIELD GOAL',assist:'—'};
+ overlay.classList.toggle('wing-score-hot',window.WingFX?.shotState(entry.key)?.hot===true);
  const attempts=c.shots.filter(x=>id(x.p)===player.id&&x.order<=entry.order);
  const makes=attempts.filter(x=>make(x.p));
  const threes=attempts.filter(x=>Number(x.p.pointsAttempted)===3||/3-pt|three point|three-pointer/i.test(x.p.text||''));
@@ -134,13 +138,13 @@ function display(entry,c,sample=false){
  '<div><div class="f-name">'+esc(player.name)+'</div><div class="f-pts">'+(pts===null?'—':esc(pts))+'<small>PTS</small></div>'+
  '<div class="f-plus">+'+(isThree?'3':'2')+' POINTS</div></div></div>'+
  '<div class="f-label">PLAYER SHOT CHART</div><div class="f-court">'+plot(attempts,entry.key)+'</div>'+
- '<div class="f-stats"><span>'+makes.length+'/'+attempts.length+'<small>FG</small></span>'+
- '<span>'+threes.filter(x=>make(x.p)).length+'/'+threes.length+'<small>3PT</small></span>'+
- '<span>'+attempts.filter(x=>loc(x.p)).length+'<small>LOCATED</small></span></div>'+
+ '<div class="f-stats"><span>'+esc(details.distance)+'<small>DISTANCE</small></span>'+
+ '<span>'+esc(details.kind)+'<small>SHOT TYPE</small></span>'+
+ '<span>'+esc(details.assist)+'<small>ASSISTED BY</small></span></div>'+
  '<div class="f-source">'+(sample?'SAMPLE GRAPHIC · NOT LIVE':usingArchive?'RECORDED ESPN GAME · ARCHIVE REPLAY':'ESPN PLAY BY PLAY · PROVIDER DELAY POSSIBLE')+'</div>';
- overlay.classList.add('active');
+ overlay.classList.add('active');document.body.classList.toggle('wing-hot-flash-active',overlay.classList.contains('wing-score-hot'));document.body.classList.toggle('wing-fire-basket-active',window.WingFX?.shotState(entry.key)?.wasHot===true);
  if(timer)clearTimeout(timer);
- timer=setTimeout(()=>{overlay.classList.remove('active');if(pending.length){const next=pending.shift();display(next.entry,next.c);}},isThree?8000:6000);
+ timer=setTimeout(()=>{overlay.classList.remove('active');document.body.classList.remove('wing-hot-flash-active','wing-fire-basket-active');if(pending.length){const next=pending.shift();display(next.entry,next.c);}},isThree?8000:6000);
 }
 function process(data){
  // Production receives the already-delayed, already-rendered scoreboard snapshot.
@@ -175,7 +179,7 @@ function process(data){
   // Do not modify approved animation durations or visual layout.
   pending.length=0;
   if(timer){clearTimeout(timer);timer=null;}
-  overlay.classList.remove('active');
+  overlay.classList.remove('active');document.body.classList.remove('wing-hot-flash-active','wing-fire-basket-active');
   display(fresh[fresh.length-1],c);
   return;
  }
