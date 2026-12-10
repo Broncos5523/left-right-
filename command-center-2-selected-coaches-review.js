@@ -1,0 +1,27 @@
+/* Review-only selected historical player season table explorer. Source identities remain separate. */
+'use strict';
+(function(){
+ const root='./historical-data/coaches/selected-coaches.json';
+ const norm=s=>String(s??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const match=(profiles,q)=>{const ts=norm(q).split(' ').filter(Boolean);return ts.length?profiles.filter(p=>ts.every(t=>norm(p.name+' '+p.id+' '+p.groups.join(' ')).includes(t))):profiles};
+ let archive=null,pending=null,query='',status='',seq=0;
+ async function load(){if(archive)return archive;if(!pending)pending=(async()=>{const r=await fetch(root,{cache:'no-cache'});if(!r.ok)throw Error('Historical career archive unavailable');const d=await r.json();if(!Array.isArray(d.profiles)||d.profiles.length<60||!Array.isArray(d.missing))throw Error('Archive coverage mismatch');archive=d;return d})().finally(()=>pending=null);return pending}
+ function buttons(rows){return rows.slice(0,100).map(p=>'<button type="button" class="ency-row" data-selected-coach="'+E(p.id)+'"><span>'+E(p.name)+'</span><small>'+E(p.groups.join(' · '))+' ›</small></button>').join('')}
+ function browse(){const rows=archive?match(archive.profiles,query):[];modal('<h2>Historical coaching careers</h2><p class="sub">Selected professional and college coaches. Source-reported seasons and totals; not a complete all-coach archive.</p><form id="selectedCoachForm"><input id="selectedCoachQuery" class="cc-select" value="'+E(query)+'" placeholder="Shanahan, Jackson, college football"><button type="submit">Search</button></form><p class="sub">'+E(status|| (archive?rows.length+' matching profiles · '+archive.profiles.length+' of '+archive.requested+' source articles imported':'Loading archive…'))+'</p>'+buttons(rows)+(archive?'<details><summary>Source coverage gaps ('+archive.missing.length+')</summary>'+archive.missing.map(x=>'<p class="sub">'+E(x.title)+' · '+E(x.reason)+'</p>').join('')+'</details>':'')+'<p class="sub">Wikipedia contributors · CC BY-SA 4.0. No cross-provider career merging.</p>')}
+ async function open(){const ticket=++seq;query='';status='';browse();try{await load()}catch{status='Historical career archive unavailable; no statistics inferred.'}if(ticket===seq)browse()}
+ function profile(p){++seq;const url=String(p.sourceUrl||'');const source=/^https:\/\/en\.wikipedia\.org\//.test(url)?'<a href="'+E(url)+'" target="_blank" rel="noopener">Original article and its references</a>':'Original source unavailable';modal('<h2>'+E(p.name)+'</h2><p class="sub">'+E(p.groups.join(' · '))+' · separate Wikipedia source identity</p><button type="button" data-selected-coach-back>Back to historical careers</button>'+p.tables.map(t=>'<section class="panel"><h3>'+E(t.context)+'</h3>'+ccDataTable(t.headers,t.seasons)+(t.reportedTotals.length?'<h4>Source-reported totals</h4>'+ccDataTable(t.headers,t.reportedTotals):'<p class="sub">No career total supplied in this table.</p>')+'</section>').join('')+'<p class="sub">'+source+' · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Values and headings retain source meanings. Regular season, playoffs and college are not added together. Blank or absent fields are not zero.</p>')}
+ const previousHome=home;home=function(){return previousHome()+'<section class="panel"><h3>Historical coaching careers</h3><p class="sub">Professional and college coaching seasons and reported records.</p><button type="button" data-selected-coach-open>Browse historical coaching careers ›</button></section>'};
+ let searchError='',searchSeq=0;
+ if(typeof ccGlobalSearch==='function'){
+  const priorGlobalSearch=ccGlobalSearch;
+  ccGlobalSearch=async function(q){const ticket=++searchSeq;searchError='';const result=priorGlobalSearch(q);
+   if(String(q||'').trim()&&!archive)load().then(()=>{if(ticket===searchSeq&&view==='search')render()}).catch(()=>{if(ticket===searchSeq){searchError='Additional historical archive unavailable.';if(view==='search')render()}});
+   return result;
+  };
+ }
+ const priorSearch=ccSearchPage;ccSearchPage=function(){const original=priorSearch();const q=typeof globalQuery==='string'?globalQuery:'';if(!q)return original;return original+'<section class="panel"><h3>Additional historical coaching careers</h3>'+(archive?(buttons(match(archive.profiles,q))||'<p class="sub">No matching selected historical careers.</p>'):(searchError?'<p class="sub">'+E(searchError)+'</p>':'<p class="sub">Historical source index loads automatically during search.</p>')+'<button type="button" data-selected-coach-search>Load / retry historical careers ›</button>')+'</section>'};
+ document.addEventListener('click',async e=>{if(e.target.closest('[data-selected-coach-open]')){open();return}if(e.target.closest('[data-selected-coach-search]')){try{await load();render()}catch{status='Archive unavailable';open()}return}if(e.target.closest('[data-selected-coach-back]')){browse();return}const b=e.target.closest('[data-selected-coach]');if(b){const p=archive?.profiles.find(p=>p.id===b.dataset.selectedCoach);if(p)profile(p)}});
+ document.addEventListener('submit',e=>{if(e.target.id==='selectedCoachForm'){e.preventDefault();query=document.getElementById('selectedCoachQuery')?.value||'';browse()}});
+ window.MCSBSelectedCoaches={match,load,open};
+ if(typeof view!=='undefined'&&view==='home'&&typeof render==='function')render();
+})();
