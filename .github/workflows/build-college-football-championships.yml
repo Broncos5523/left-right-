@@ -1,0 +1,65 @@
+name: Build and verify college football championship history
+on:
+  push:
+    paths:
+      - scripts/build-college-football-championships.py
+      - command-center-2-cfb-championships-review.js
+      - .github/workflows/build-college-football-championships.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: college-football-championships
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Import and validate licensed championship data
+        run: python3 scripts/build-college-football-championships.py
+      - name: Verify selector searches, title counts and isolated controller
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          const archive=JSON.parse(fs.readFileSync('historical-data/championships/college-football.json','utf8'));
+          let html='',tables=[],q='',scope='all';const events={};
+          const sandbox={window:{},home:()=>'<main>Original home</main>',view:'other',E:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),modal:s=>{html=s},ccDataTable:(head,rows)=>{tables.push({head,rows});return '<table></table>'},fetch:async()=>({ok:true,json:async()=>archive}),document:{addEventListener:(k,f)=>events[k]=f,getElementById:id=>({value:id==='cfbChampQ'?q:scope})}};
+          vm.runInNewContext(fs.readFileSync('command-center-2-cfb-championships-review.js','utf8'),sandbox);
+          const api=sandbox.window.MCSBCfbChampionships,r=archive.rows;
+          assert.equal(new Set(r.map(x=>x.year)).size,156);
+          assert.equal(api.matches(r,'1997','ap')[0].school,'Michigan');
+          assert.equal(api.matches(r,'1997','coaches')[0].school,'Nebraska');
+          assert.equal(api.matches(r,'2004','bcs')[0].status,'vacated');
+          assert.equal(api.tally(api.matches(r,'2004','bcs'),'school').length,0);
+          assert.equal(api.matches(r,'2025','cfp')[0].school,'Indiana');
+          assert.equal(api.matches(r,'2025','cfp')[0].coach,'Curt Cignetti');
+          assert.equal(api.matches(r,'UCF 2017','all').length,1);
+          assert.equal(api.matches(r,'UCF 2017','ap').length,0);
+          assert.equal(api.tally(api.matches(r,'','ap'),'school').find(x=>x[0]==='Alabama')[1],12);
+          await api.open();
+          assert.ok(html.includes('156 seasons'));
+          q='1997';scope='coaches';events.submit({target:{id:'cfbChampForm'},preventDefault(){}});
+          assert.equal(tables.at(-1).rows[0][1],'Nebraska');
+          events.click({target:{closest:s=>s==='[data-cfb-champ-mode]'?{dataset:{cfbChampMode:'schools'}}:null}});
+          assert.equal(tables.at(-1).rows[0][1],1);
+          assert.ok(sandbox.home().includes('Original home')&&sandbox.home().includes('COLLEGE FOOTBALL NATIONAL TITLES'));
+          assert.ok(fs.readFileSync('command-center-2-review.html','utf8').includes('command-center-2-cfb-championships-review.js?v=1'));
+          assert.ok(!fs.readFileSync('command-center-2-preview.html','utf8').includes('command-center-2-cfb-championships-review.js'));
+          console.log('PASS: 156 seasons, major selector distinctions, shared titles, vacated titles and controller integration');
+          JS
+      - name: Publish validated archive only
+        run: |
+          git config user.name "MCSB Historical Data"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add historical-data/championships/college-football.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish validated 1869–2025 college football championship selections"
+          git pull --rebase origin main
+          git push origin HEAD:main
