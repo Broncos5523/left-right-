@@ -23,6 +23,32 @@ jobs:
         run: |
           git fetch origin backup/command-center-before-2-20261210
           python3 tools/command-center-2-release-check.py > /tmp/command-center-2-release-inventory.json
+      - name: Check deployed review pages without issuing control commands
+        run: |
+          python3 - <<'PY'
+          import urllib.request, json, time
+          base='https://broncos5523.github.io/left-right-/'
+          checks={
+            'command-center-2-review.html': ['command-center-2-review.webmanifest','command-center-2-controls-review.html','command-center-2-selected-coaches-review.js'],
+            'command-center-2-controls-review.html': ['command-center-2-review.html?view=accounts'],
+            'command-center-2-review.webmanifest': ['"start_url": "./command-center-2-review.html"'],
+            'research/command-center-2-verification.html': ['5,666 season rows','3,214 season rows']
+          }
+          for path,markers in checks.items():
+            for attempt in range(4):
+              try:
+                req=urllib.request.Request(base+path+'?release-check='+str(time.time_ns()),headers={'Cache-Control':'no-cache','User-Agent':'MCSB-release-inventory'})
+                with urllib.request.urlopen(req,timeout=20) as f:
+                  assert f.status==200
+                  body=f.read().decode('utf-8')
+                assert all(m in body for m in markers),'Published content is stale or mismatched'
+                print('PASS public review URL',path)
+                break
+              except Exception as e:
+                if attempt==3:raise
+                print('Retry public URL',path,str(e))
+                time.sleep(10)
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: command-center-2-release-inventory
