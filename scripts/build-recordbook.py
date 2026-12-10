@@ -38,7 +38,7 @@ for league,(directory,fields) in CONFIG.items():
                 v=number(stats.get(key))
                 if v is not None and v>0:career_rows[key].append([pid,p['name'],'Archive career',v])
     note='Leaders within published counting-stat coverage, not a claim of complete all-time records. Missing inputs exclude that player/metric rather than becoming zero. NCAA/WNBA reported season types are not guessed. Averages and percentages are never summed.'
-    attribution={'sourceArchive':directory,'source':manifest.get('source'),'license':manifest.get('license'),'sourceUrl':manifest.get('sourceUrl'),'note':note,'years':sorted(all_years)}
+    attribution={'sourceArchive':directory,'source':manifest.get('source'),'license':manifest.get('license'),'sourceUrl':manifest.get('sourceUrl'),'note':note,'knownIssues':manifest.get('discrepancies',[]),'years':sorted(all_years)}
     for year,groups in season_rows.items():save(OUT/league/'years'/f'{year}.json',{**attribution,'league':league,'scope':'season','year':year,'categories':{k:{'label':fields[k],'rows':ranks(v)} for k,v in groups.items()}})
     save(OUT/league/'career.json',{**attribution,'league':league,'scope':'career','categories':{k:{'label':fields[k],'rows':ranks(v)} for k,v in career_rows.items()}})
     summary.append({'league':league,'sourceArchive':directory,'years':sorted(all_years),'categories':fields})

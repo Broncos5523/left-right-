@@ -7,7 +7,7 @@ const engine=process.env.REVIEW_ENGINE==='webkit'?'webkit':'chromium';
 const browser=await (engine==='webkit'?webkit:chromium).launch({headless:true,...(engine==='chromium'?{args:['--no-sandbox']}:{} )});
 const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
 const errors=[],unexpectedWrites=[],evidence=[];
-const realFeeds=JSON.parse(fs.readFileSync('review-evidence/real-feed-fixtures.json','utf8'));let failSummary=false;
+const realFeeds=JSON.parse(fs.readFileSync('review-evidence/real-feed-fixtures.json','utf8'));let failSummary=false,testIntro=false;
 page.on('pageerror',e=>errors.push(e.message));
 const game={id:'401999001',date:new Date().toISOString(),name:'Boston Celtics at Los Angeles Lakers',competitions:[{id:'401999001',date:new Date().toISOString(),status:{type:{state:'in',name:'STATUS_IN_PROGRESS',shortDetail:'Q3 2:00'}},competitors:[{homeAway:'away',score:'60',team:{id:'2',abbreviation:'BOS',displayName:'Boston Celtics',shortDisplayName:'Celtics'}},{homeAway:'home',score:'58',team:{id:'13',abbreviation:'LAL',displayName:'Los Angeles Lakers',shortDisplayName:'Lakers'}}],broadcasts:[{names:['ESPN']}]}]};
 const shooting=(team,id)=>({team:{id,displayName:team},statistics:[['fieldGoalsMade-fieldGoalsAttempted','FG','20-40'],['threePointFieldGoalsMade-threePointFieldGoalsAttempted','3PT','5-15'],['freeThrowsMade-freeThrowsAttempted','FT','15-20'],['offensiveRebounds','OREB','5'],['defensiveRebounds','DREB','15'],['turnovers','TO','6']].map(([name,label,displayValue])=>({name,label,displayValue}))});
@@ -20,7 +20,7 @@ export async function update(r,patch){window.__transportWrites.push({path:r.path
 export const onAuthStateChanged=(a,fn)=>{queueMicrotask(()=>fn(user));return()=>{}};export const signInWithEmailAndPassword=async()=>({user});export const signOut=async()=>{};`;
 await page.route('**/*',async route=>{
  const r=route.request(),u=new URL(r.url());
- if(u.origin===base){if(u.pathname==='/firebase.js')return route.fulfill({contentType:'application/javascript',body:firebaseMock});return route.continue()}
+ if(u.origin===base){if(testIntro&&u.pathname==='/assets/gamecenter/awakening.json')return route.fulfill({contentType:'application/json',body:JSON.stringify({status:'verified',video:'/test-intro.mp4'})});if(testIntro&&u.pathname==='/test-intro.mp4')return route.fulfill({contentType:'video/mp4',path:'/tmp/mcsb-intro-test.mp4'});if(u.pathname==='/firebase.js')return route.fulfill({contentType:'application/javascript',body:firebaseMock});return route.continue()}
  if(r.method()!=='GET')unexpectedWrites.push(r.url());
  let d={};if(u.pathname.endsWith('/scoreboard'))d={events:u.pathname.includes('/basketball/nba/')?[game]:[]};
  else if(u.pathname.endsWith('/summary')){if(failSummary)return route.fulfill({status:503,body:'Test outage'});d=Object.values(realFeeds).find(x=>String(x.header.id)===u.searchParams.get('event'))||summary;}
@@ -85,13 +85,16 @@ try{
  evidence.push('1920 Canton roster → Jim Thorpe source identity; 1998 Broncos roster');
  for(const [league,payload]of Object.entries(realFeeds)){
   await page.evaluate(async({league,payload})=>{const g=normalize(payload.header,league);if(!g)throw Error('Game normalization failed: '+league);games.push(g);await openDetail(g.id,'deep')},{league,payload});
-  await page.getByRole('heading',{name:'Complete reported team statistics',exact:true}).waitFor();
-  await page.locator('[data-detail=analytics]').click();await page.locator('[data-detail=plays]').click();
+  await page.getByRole('heading',{name:'Complete reported team statistics',exact:true}).waitFor();await page.getByRole('heading',{name:'Reported lineups & active players',exact:true}).waitFor();
+  await page.locator('[data-detail=analytics]').click();await page.getByRole('heading',{name:'Game leaders',exact:true}).waitFor();await page.locator('[data-detail=plays]').click();
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=390),league+' horizontal overflow');
  }
  evidence.push('Actual provider game summaries render deep statistics, analytics and plays for all seven leagues');
  failSummary=true;await page.evaluate(()=>ccRefreshSummary(detail.g,true));assert.ok((await page.locator('#page').innerText()).includes('refresh failed; retained data may be stale'));
  evidence.push('Provider outage keeps prior data and explicitly marks it stale');
+ failSummary=false;testIntro=true;await page.goto(base+'/command-center-2-review.html');await page.evaluate(()=>MCSBIntro.play());
+ await page.locator('#intro video').waitFor();assert.ok(await page.locator('#intro video').evaluate(v=>v.muted&&v.playsInline&&v.readyState>=2));await page.locator('#skip').click();assert.ok(!(await page.locator('#intro').isVisible()));assert.equal(await page.locator('.cc-intro-audio').count(),0);
+ evidence.push('Muted inline video playback and skip cleanup using a synthetic codec test clip; requested cinematic footage remains unavailable');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=390));
  assert.deepEqual(errors,[]);assert.deepEqual(unexpectedWrites,[]);
  fs.writeFileSync('review-evidence/'+engine+'-results.json',JSON.stringify({status:'passed',engine,viewport:'390×844',evidence,errors,productionWrites:unexpectedWrites,transport:'mock Firebase; real existing command handlers'},null,2));

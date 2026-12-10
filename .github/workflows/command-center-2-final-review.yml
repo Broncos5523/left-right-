@@ -33,6 +33,7 @@ jobs:
       - run: npx playwright install --with-deps chromium webkit
       - name: Real mobile browser verification
         run: |
+          ffmpeg -hide_banner -loglevel error -f lavfi -i color=c=black:s=390x844:d=4 -c:v libx264 -pix_fmt yuv420p -an /tmp/mcsb-intro-test.mp4
           python3 -m http.server 8765 &
           node tests/command-center-2-completion-browser.mjs
           REVIEW_ENGINE=webkit node tests/command-center-2-completion-browser.mjs

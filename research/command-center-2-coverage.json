@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T08:42:22.311421+00:00",
+  "generatedAt": "2026-12-10T09:06:37.936505+00:00",
   "revision": "20585836e6f6c1f4706d1c2f2d0c718b5facbb4f baseline + review branch",
   "archives": [
     {
@@ -67,6 +67,12 @@
       "players": 4968,
       "years": "1946\u201347 through current season",
       "status": "Modern NBA Stats totals preferred; early eras remain partial; known Wilt discrepancy retained"
+    },
+    {
+      "league": "NFL roster records",
+      "players": null,
+      "years": "1920\u20132026",
+      "status": "142778 roster records; 2448 team-seasons; 72362 source identities, including season-scoped records"
     }
   ],
   "limitations": [
@@ -76,7 +82,8 @@
     "NCAA football player statistics before 2004 and NCAA basketball before 2003 are not complete. Early program identities are not player statistics.",
     "The existing cinematic video ID was not found in the connected HeyGen account. No verified footage or original room reference was recovered.",
     "Physical TV playback and live authenticated command acceptance still require verification. Mocked transport tests do not establish production authentication.",
-    "Historical search excludes 31 obvious Team aggregate rows from player results. Published archive player counts include these upstream identities."
+    "Historical search excludes 31 obvious Team aggregate rows from player results. Published archive player counts include these upstream identities.",
+    "58 source GSIS identities have conflicting birth dates. Their roster rows are retained separately; no career linkage is inferred. Roster identity count does not equal unique people."
   ],
   "completedDuringReview": [
     "Universal indexed historical search with separate provider identities",
@@ -87,6 +94,10 @@
     "Honors index, 414 MLB/NFL records; earlier NFL and other leagues remain partial",
     "Four-factor, TS and possession calculations with explicit estimate labels; NHL event-derived possession intelligence; measured MLB pitch movement",
     "Same-origin authenticated controls with readback to TV wall; production command acceptance still not verified",
-    "NFL Next Gen released weekly / season summaries from 2016\u20132026; never represented as live tracking"
+    "NFL Next Gen released weekly / season summaries from 2016\u20132026; never represented as live tracking",
+    "Manual saved screen presets restore real board assignments through the existing signed-in Firebase transport; physical playback remains unverified",
+    "Bounded record tables for NFL, NBA, WNBA and both college sports; averages are never summed",
+    "Game leaders with supplied headshots, reported starter/active/on-ice flags and descriptive recent scoring changes",
+    "Compact prefix search and scoped roster downloads reduce mobile transfer size"
   ]
 }
