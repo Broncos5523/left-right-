@@ -1,0 +1,38 @@
+name: Verify deployed football results repair
+on:
+  push:
+    paths:
+      - '.github/workflows/verify-review-football-deployment.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect public Pages and raw data
+        run: |
+          curl -fsSL --max-time 25 -H 'Cache-Control: no-cache' "https://broncos5523.github.io/left-right-/command-center-2-review.html?revision=$(git rev-parse HEAD)" -o /tmp/review.html
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          s=Path('/tmp/review.html').read_text()
+          print('Public page has new past-results wording:', 'No completed games in this league' in s)
+          print('Public page has old empty message:', 'No games in this view. Try Past or Upcoming.' in s)
+          assert 'No completed games in this league' in s, 'Public deployment is stale'
+          assert "15:6" in s, 'Expanded football date window missing'
+          d=json.loads(Path('review-data/scoreboards.json').read_text())
+          finals=[e for e in d['leagues']['NFL']['events'] if e['competitions'][0]['status']['type']['state']=='post']
+          print('NFL completed events:',len(finals))
+          assert finals
+          PY
+          curl -fsSL --max-time 25 "https://raw.githubusercontent.com/Broncos5523/left-right-/main/review-data/scoreboards.json?revision=$(git rev-parse HEAD)" -o /tmp/scoreboards.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('/tmp/scoreboards.json'))
+          finals=[e for e in d['leagues']['NFL']['events'] if e['competitions'][0]['status']['type']['state']=='post']
+          print('Public raw NFL finals:',len(finals),'snapshot:',d['generatedAt'])
+          assert finals
+          PY
