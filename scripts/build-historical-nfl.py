@@ -58,7 +58,7 @@ def game_rows():
     for r in load(EARLY):
         y=n(r.get("season"));a=n(r.get("score1"));b=n(r.get("score2"))
         if y is not None and y<1999 and a is not None and b is not None:
-            yield y,r["team1"],r["team2"],a,b,"POST" if r.get("playoff") else "REG","FiveThirtyEight"
+            yield y,r["team1"],r["team2"],a,b,"POST" if str(r.get("playoff")).strip().lower() in ("1","true","yes") else "REG","FiveThirtyEight"
     for r in load(GAMES):
         y=n(r.get("season"));a=n(r.get("home_score"));b=n(r.get("away_score"))
         if y is not None and 1999<=y<=2025 and a is not None and b is not None:
