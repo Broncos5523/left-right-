@@ -1,0 +1,25 @@
+name: Command Center 2.0 release inventory
+on:
+  push:
+    paths:
+      - tools/command-center-2-release-check.py
+      - .github/workflows/command-center-2-release-inventory.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check local review dependencies and production entrypoints
+        run: |
+          git fetch origin backup/command-center-before-2-20261210
+          python3 tools/command-center-2-release-check.py > /tmp/command-center-2-release-inventory.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: command-center-2-release-inventory
+          path: /tmp/command-center-2-release-inventory.json
