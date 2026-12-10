@@ -1,0 +1,28 @@
+name: Verify review roster and career endpoints
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/verify-review-rosters.yml'
+      - 'scripts/verify-review-rosters.mjs'
+permissions:
+  contents: write
+jobs:
+  rosters:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/verify-review-rosters.mjs
+      - name: Publish roster verification data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add review-data/favorite-rosters.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish favorite-team roster verification"
+          git pull --rebase
+          git push
