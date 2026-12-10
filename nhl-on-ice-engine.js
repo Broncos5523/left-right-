@@ -137,7 +137,7 @@ function render(summary,match){
   meta.textContent='ESPN · LIVE LINEUP NOT VERIFIED';
   note.textContent='Using game participants temporarily. ESPN has not supplied a complete verified on-ice lineup for this team.';
  }
- window.ManCaveNHLWing?.apply(summary,match,nodes,chosen);
+ window.ManCaveNHLWing?.apply(summary,match,nodes,chosen,roster,updateRow);
 }
 async function refresh(){
  if(!/^\d{5,15}$/.test(requested)){
