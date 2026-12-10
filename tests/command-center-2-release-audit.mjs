@@ -16,3 +16,25 @@ test('ESPN athlete endpoints and response shapes',async()=>{for(const [l,id] of 
 test('MLB official draft and leaders',async()=>{const [d,r]=await Promise.all([fetchJSON('https://statsapi.mlb.com/api/v1/draft/2024'),fetchJSON('https://statsapi.mlb.com/api/v1/stats/leaders?leaderCategories=homeRuns&statGroup=hitting&season=2024&sportId=1&leaderGameTypes=R&limit=5')]);assert.ok(d.drafts?.rounds?.some(x=>x.picks?.length));assert.ok(r.leagueLeaders?.some(x=>x.leaders?.length));console.log('MLB_DRAFT_SHAPE',Object.keys(d.drafts.rounds[0].picks[0]));});
 test('NHL official draft and season leaders',async()=>{const [d,r]=await Promise.all([fetchJSON('https://api-web.nhle.com/v1/draft/picks/2024/1'),fetchJSON('https://api-web.nhle.com/v1/skater-stats-leaders/20242025/2?categories=points&limit=5')]);assert.ok(d.picks?.length);assert.ok(r.points?.length);console.log('NHL_DRAFT_SHAPE',Object.keys(d.picks[0]));});
 test('Wikimedia encyclopedia search',async()=>{const d=await fetchJSON('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=John%20Elway&srlimit=3&format=json&origin=*');assert.ok(d.query?.search?.some(x=>x.title==='John Elway'));});
+
+test('Universal search resolves named historical athletes and teams',async()=>{
+ const parseSource=js.slice(js.indexOf('const ccLeagueAliases='),js.indexOf('async function ccGlobalSearch'));
+ const parse=new Function('const arr=v=>Array.isArray(v)?v:[];'+parseSource+';return ccSearchResults')();
+ for(const [query,needle,league,kind] of [['John Elway','Elway','NFL','player'],['Denver Broncos','Broncos','NFL','team'],['Larry Bird','Bird','NBA','player'],['Wayne Gretzky','Gretzky','NHL','player'],['David Ortiz','Ortiz','MLB','player']]){
+  const d=await fetchJSON('https://site.web.api.espn.com/apis/search/v2?query='+encodeURIComponent(query)+'&limit=40');
+  console.log('SEARCH_SHAPE',query,JSON.stringify((d.results||[]).map(g=>({type:g.type,keys:Object.keys(g),sample:(g.contents||g.items||[]).slice(0,1).map(x=>({keys:Object.keys(x),uid:x.uid,displayName:x.displayName,defaultLeague:x.defaultLeague,link:x.link,href:x.href}))}))).slice(0,3500));
+  const hits=parse(d);assert.ok(hits.some(x=>x.name.includes(needle)&&x.l===league&&x.kind===kind),query+' did not resolve');
+ }
+});
+test('Historical NFL schedule and roster season identity',async()=>{
+ const path=site+'football/nfl/teams/7';
+ const [s,r]=await Promise.all([fetchJSON(path+'/schedule?season=1998&seasontype=2'),fetchJSON(path+'/roster?season=1998')]);
+ console.log('HISTORICAL_SHAPE',JSON.stringify({scheduleSeason:s.season,events:s.events?.length,firstScore:s.events?.[0]?.competitions?.[0]?.competitors?.[0]?.score,rosterSeason:r.season,rosterCount:(r.athletes||[]).flatMap(a=>Array.isArray(a.items)?a.items:[a]).length}));
+ assert.equal(String(s.season?.year),'1998');assert.ok(s.events?.length);
+});
+test('NHL official franchise career leaders',async()=>{
+ const f=await fetchJSON('https://records.nhl.com/site/api/franchise?limit=100');
+ const list=Array.isArray(f)?f:f.data;const b=list.find(x=>x.teamAbbrev==='BOS'||x.fullName==='Boston Bruins');assert.ok(b?.id);
+ const d=await fetchJSON('https://records.nhl.com/site/api/skater-career-scoring-regular-season?cayenneExp='+encodeURIComponent('franchiseId='+b.id)+'&sort='+encodeURIComponent('[{"property":"points","direction":"DESC"}]')+'&limit=10');
+ console.log('NHL_RECORD_SHAPE',JSON.stringify({franchise:b,first:d.data?.[0]}).slice(0,3500));assert.ok(d.data?.length);
+});
