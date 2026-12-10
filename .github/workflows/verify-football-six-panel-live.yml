@@ -27,6 +27,8 @@ jobs:
           for(const [league,sport,event] of [['nfl','nfl','401873108'],['cfb','college-football','401869545']]){
             const d=await get('https://site.api.espn.com/apis/site/v2/sports/football/'+sport+'/summary?event='+event);
             assert.equal(String(d.header.id),event);
+            console.log('DRIVE_SCHEMA',league,JSON.stringify((d.drives?.previous||[]).slice(-3).map(x=>({team:x.team?.id,start:x.start,end:x.end,yards:x.yards,result:x.result,first:x.plays?.[0]?.start,last:x.plays?.at(-1)?.end}))));
+            console.log('SITUATION_SCHEMA',league,JSON.stringify(d.situation||d.header?.competitions?.[0]?.situation||null));
             const m=fx.model(d,league);
             assert.ok(m.teams.every(t=>t.id));assert.ok(m.driveData.every(x=>x.length>0));assert.ok(m.off.every(x=>x.length===6));assert.ok(m.situ.length===5);
             const nodes=new Map();const node=k=>{if(!nodes.has(k))nodes.set(k,{innerHTML:'',textContent:'',style:{setProperty(){}}});return nodes.get(k)};
