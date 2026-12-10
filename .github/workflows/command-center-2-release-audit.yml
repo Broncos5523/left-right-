@@ -1,0 +1,21 @@
+name: Command Center 2.0 release audit
+on:
+  push:
+    paths:
+      - command-center-2-preview.html
+      - tests/command-center-2-release-audit.mjs
+      - .github/workflows/command-center-2-release-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  data-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify sports feeds and controller source
+        run: node --test tests/command-center-2-release-audit.mjs
