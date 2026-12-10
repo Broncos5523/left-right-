@@ -60,9 +60,6 @@ def parse(table,first,last,excluded):
         original=p
         if p in ('Lew Alcindor','Kareem Abdul-Jabbar (Lew Alcindor)'):p='Kareem Abdul-Jabbar'
         if not p or p.lower() in ('not awarded','no award','vacated'):continue
-        row=dict(year=y,player=player,team=team)
-                if row not in rows:rows.append(row)
-            continue
         row=dict(year=y,player=p,team=name(vals[ti]) if ti is not None else '')
         if original!=p:row['sourcePlayer']=original
         if row not in rows:rows.append(row)
