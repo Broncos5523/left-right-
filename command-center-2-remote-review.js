@@ -148,7 +148,9 @@ async function sendAnalyticsGame(game){
  await set(ref(db,'screens/analytics'),tdFor({type:'analytics',league,eventId,away,home,updatedAt:Date.now()}));
  return {saved:true};
 }
-function presetSnapshot(){return Object.fromEntries(['left','right','third','analytics'].filter(k=>state[k]&&typeof state[k]==='object').map(k=>[k,JSON.parse(JSON.stringify(state[k]))]))}
+const presetReadSides=new Set();
+function presetStatus(){return {connected:!!state.user&&!state.user.isAnonymous,ready:!!state.user&&!state.user.isAnonymous&&presetReadSides.size===4,busy:!!state.busy}}
+function presetSnapshot(){if(!presetStatus().ready)return null;return Object.fromEntries(['left','right','third','analytics'].filter(k=>state[k]&&typeof state[k]==='object').map(k=>[k,JSON.parse(JSON.stringify(state[k]))]))}
 async function sendPresetAssignments(assignments){
  if(!state.user||state.user.isAnonymous)throw Error('Connect Firebase before applying a preset.');
  const types=new Set(['team','analytics','live','upcoming','rotation','wrestling','board','gta-gallery','gta6','gta-neon','gta-street','gta-crew','gta-firefight','gta-map','broncos-legends','broncos-moments']);
@@ -156,7 +158,7 @@ async function sendPresetAssignments(assignments){
  if(!Object.keys(patch).length)throw Error('This preset has no saved board assignments.');
  const saved=await send(patch,'Preset assignments saved.');if(!saved)throw Error(state.message||'Preset was not saved');return {saved:true,targets:Object.keys(patch)};
 }
-window.ManCaveBridge={render,renderBoardExtras,openScreenAssignment,openLibraryBoard,sendAnalyticsGame,presetSnapshot,sendPresetAssignments,
+window.ManCaveBridge={render,renderBoardExtras,openScreenAssignment,openLibraryBoard,sendAnalyticsGame,presetSnapshot,presetStatus,sendPresetAssignments,
  sendWingGame,wingStatus:()=>({connected:!!state.user,busy:!!state.busy})};
 let renderQueued=false;
 function scheduleRender(){
@@ -166,18 +168,18 @@ function scheduleRender(){
 }
 let unsubs=[];
 function listen(){
- unsubs.forEach(fn=>fn());unsubs=[];state.left=null;state.right=null;state.third=null;state.analytics=null;
+ unsubs.forEach(fn=>fn());unsubs=[];presetReadSides.clear();state.left=null;state.right=null;state.third=null;state.analytics=null;window.dispatchEvent(new CustomEvent('mcsb2-preset-status'));
  if(!state.user)return;
  [['left','left'],['right','right'],['third','third'],['analytics','analytics']].forEach(([side,path])=>{
   unsubs.push(onValue(ref(db,'screens/'+path),snap=>{
-    state[side]=snap.val();
+    state[side]=snap.val();presetReadSides.add(side);
     window.dispatchEvent(new CustomEvent('man-cave-board-update',{
       detail:{side,label:side==='third'?thirdLabel(state[side]):side==='analytics'?(state.analytics?.type==='broncos-moments'?'Broncos Greatest Moments':state.analytics?.type==='gta-map'?'GTA VI · Leonida Map':state.analytics?.type==='analytics'?'Sports analytics · '+String(state.analytics.league||''):'No assignment'):label(state[side]),
      assignment:state[side]}
     }));
     if(!state.busy)state.message='Signed in · Saved Firebase assignments loaded (not TV receipts).';
     scheduleRender();
-  },err=>{state.message='Firebase read error: '+(err.code||err.message);render();}));
+  },err=>{presetReadSides.delete(side);state[side]=null;state.message='Firebase read error: '+(err.code||err.message);window.dispatchEvent(new CustomEvent('mcsb2-preset-status'));render();}));
  });
 }
 onAuthStateChanged(auth,user=>{
@@ -185,7 +187,7 @@ onAuthStateChanged(auth,user=>{
  state.user=user;
  state.message=user?'Signed in · Loading assignment data...':'Not signed in · Connect to send actual commands.';
  if(changed)listen();
- render();
+ window.dispatchEvent(new CustomEvent('mcsb2-preset-status'));render();
 },err=>{state.message='Auth error: '+(err.code||err.message);render();});
 async function send(patch,msg){
  if(!state.user||state.busy||!Object.keys(patch).length)return;
