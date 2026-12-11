@@ -889,6 +889,7 @@ function renderSettings(){
  window.ManCaveNHLSettings?.render?.();
  node.prepend(node.querySelector('#takeoverTestSettings'));
  node.insertAdjacentHTML('afterbegin','<section id="receiverManagement" class="settingsConnections" style="margin-bottom:12px"></section>');
+ node.insertAdjacentHTML('afterbegin','<section id="liveEventDiagnostics" class="settingsConnections" style="margin-bottom:12px"></section>');
  window.ManCaveReceiverSettings?.render?.();
  node.insertAdjacentHTML('beforeend','<section class="settingsBridge"><div class="settingsHeading"><strong>Firebase & Board Connections</strong><span>Live controls</span></div><div id="liveBridge"></div></section>');
  window.ManCaveBridge?.render?.();
@@ -928,7 +929,7 @@ render();
 </script>
 <script src="./game-wall-v43-wall-sync.js?v=v46-20261117"></script>
 <script src="./takeover-test-v1.js?v=20261211-5"></script>
-<script type="module" src="./game-wall-v41-remote.js?v=receiver-management-20261211-1"></script>
+<script type="module" src="./game-wall-v41-remote.js?v=live-diagnostics-20261211-1"></script>
 <script src="./game-wall-v12-tune.js" defer></script>
 <script type="module" src="./game-wall-v42-logo-lineup.js"></script>
 <script type="module" src="./game-wall-v47-streaming-cloudflare.js?v=v47-xfinity-stage"></script>
