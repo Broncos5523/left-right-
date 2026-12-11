@@ -191,7 +191,7 @@ class Handler(BaseHTTPRequestHandler):
                         packet["provider"]=health
                         since=packet["cursor"]
                     data=json.dumps(packet,separators=(",",":"))
-                    self.wfile.write(("id: "+str(since or 0)+"\nevent: "+(("basketball" if league in ("nba","cbb","wnba") else "football") if pilot else "shadow")+"\ndata: "+data+"\n\n").encode())
+                    self.wfile.write(("id: "+str(since or 0)+"\nevent: "+(("basketball" if league in ("nba","cbb","wnba") else "baseball" if league=="mlb" else "football") if pilot else "shadow")+"\ndata: "+data+"\n\n").encode())
                     self.wfile.flush()
                 except (BrokenPipeError,ConnectionResetError,TimeoutError):
                     break
@@ -226,6 +226,8 @@ class Handler(BaseHTTPRequestHandler):
         if women:return self.realtime_stream("wnba",women[1],True)
         college_football=re.fullmatch(r"/realtime/v1/college-football/(\d{5,15})",u.path)
         if college_football:return self.realtime_stream("cfb",college_football[1],True)
+        baseball=re.fullmatch(r"/realtime/v1/baseball/(\d{5,15})",u.path)
+        if baseball:return self.realtime_stream("mlb",baseball[1],True)
         stream=re.fullmatch(r"/realtime/v1/(nhl|nfl|cfb|nba|cbb|wnba|mlb)/(\d{5,15})",u.path)
         if stream:return self.realtime_stream(stream[1],stream[2])
         sync=re.fullmatch(r"/(sync|fx)/(nhl|nfl|cfb|nba|cbb|wnba|mlb)/(\d{5,15})",u.path)
