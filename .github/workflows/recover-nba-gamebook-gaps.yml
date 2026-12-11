@@ -6,6 +6,7 @@ on:
       - scripts/recover-nba-gamebook-gaps.py
       - scripts/recover-nba-1963-scoring.py
       - scripts/recover-nba-legacy-official.py
+      - scripts/build-nba-recovered-staging.py
       - .github/workflows/recover-nba-gamebook-gaps.yml
   workflow_dispatch:
 permissions:
@@ -14,7 +15,7 @@ jobs:
   recover:
     if: github.ref == 'refs/heads/encyclopedia-historical-data'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,30 +23,19 @@ jobs:
             scripts/recover-nba-gamebook-gaps.py
             scripts/recover-nba-1963-scoring.py
             scripts/recover-nba-legacy-official.py
+            scripts/build-nba-recovered-staging.py
             historical-data/nba-gamebook/players-index.json
             historical-data/nba-gamebook/manifest.json
-            historical-data/nba-gamebook/seasons/1963
-            historical-data/nba-gamebook/seasons/1989
-            historical-data/nba-gamebook/seasons/1993
-            historical-data/nba-gamebook/seasons/1995
-            historical-data/nba-gamebook/seasons/1997
-            historical-data/nba-gamebook/seasons/1999
-            historical-data/nba-gamebook/seasons/2000
-            historical-data/nba-gamebook/seasons/2001
-            historical-data/nba-gamebook/seasons/2003
-            historical-data/nba-gamebook/seasons/2004
-            historical-data/nba-gamebook/seasons/2005
-            historical-data/nba-gamebook/seasons/2010
-            historical-data/nba-gamebook/seasons/2012
-            historical-data/nba-gamebook/seasons/2018
-            historical-data/nba-gamebook/seasons/2022
-            historical-data/nba-gamebook/seasons/2027
+            historical-data/nba-gamebook/seasons
       - run: python3 scripts/recover-nba-gamebook-gaps.py
       - run: python3 scripts/recover-nba-1963-scoring.py
       - run: python3 scripts/recover-nba-legacy-official.py
+      - run: python3 scripts/build-nba-recovered-staging.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: nba-gap-recovery
-          path: nba-gap-recovery/
+          path: |
+            nba-gap-recovery/
+            nba-recovered-staging/
           if-no-files-found: error
