@@ -158,7 +158,7 @@ function basketballBandModel(data,match,league){
  const wnbaRallies={"ATL":"DREAM BIG","CHI":"SKY TOWN","CON":"SUN RISE","CT":"SUN RISE","DAL":"WINGS UP","GS":"VALKYRIE NATION","GSV":"VALKYRIE NATION","IND":"FEVER RISING","LV":"ALL IN","LVA":"ALL IN","LA":"SPARKS FLY","LAS":"SPARKS FLY","MIN":"RECOGNIZE","NY":"LIBERTY LOUD","NYL":"LIBERTY LOUD","PHX":"X-FACTOR","PHO":"X-FACTOR","POR":"FIRE UP","SEA":"FORCE OF NATURE","TOR":"SET THE TEMPO","WAS":"MYSTICS MAGIC","WSH":"MYSTICS MAGIC"},wnbaNames={"dream":"DREAM BIG","sky":"SKY TOWN","sun":"SUN RISE","wings":"WINGS UP","valkyries":"VALKYRIE NATION","fever":"FEVER RISING","aces":"ALL IN","sparks":"SPARKS FLY","lynx":"RECOGNIZE","liberty":"LIBERTY LOUD","mercury":"X-FACTOR","fire":"FIRE UP","storm":"FORCE OF NATURE","tempo":"SET THE TEMPO","mystics":"MYSTICS MAGIC"};
  const rally=(league==='nba'?nbaRallies[abbr]:league==='cbb'?collegeRallies[school]:wnbaRallies[abbr]||wnbaNames[String(t.name||'').toLowerCase()])||'ON COURT';
  const out=(label=rally,color='',pulse=false)=>({label,color,pulse});
- if(status.type?.completed===true||state==='post')return out('KEY PLAYERS');
+ if(status.type?.completed===true||state==='post')return out();
  if(state!=='in'||!tid||!other)return out();
  const regulation=league==='cbb'?2:4,length=league==='nba'?720:league==='wnba'?600:1200;
  const clock=v=>{const m=String(v??'').match(/^(\d+):(\d+(?:\.\d+)?)$/);return m?+m[1]*60+ +m[2]:num(v)};
