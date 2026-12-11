@@ -586,6 +586,14 @@ try{
  assert.equal(await cp.locator('#board').getAttribute('src'),prior);
  await advance([cp],8100);
  assert.equal(await cp.frameLocator('#board').locator('#mancaveTakeoverTestBadge').count(),0);
+ // Real renderer under conflicting player-board CSS; explicit geometry must work without aspect-ratio.
+ await cp.evaluate(()=>{const d=document.getElementById('board').contentDocument;const st=d.createElement('style');st.textContent='.logo{max-width:130px;width:100%;aspect-ratio:1}.tdfx-defense-emblem{aspect-ratio:auto}';d.head.appendChild(st);});
+ await cp.evaluate(()=>{const d=document.getElementById('board').contentDocument;window.__defenseRemove=window.ManCaveTouchdownFX.mount(d.body,'wing',{id:'visual',league:'nfl',kind:'int',turnover:true,abbr:'DEN',team:'Denver Broncos',logo:'https://a.espncdn.com/i/teamlogos/nfl/500/den.png',name:'TEST PLAYER'},8000);});
+ const emblem=await cp.frameLocator('#board').locator('.tdfx-defense-emblem').evaluate(el=>({box:el.getBoundingClientRect().toJSON(),w:el.ownerDocument.documentElement.clientWidth,h:el.ownerDocument.documentElement.clientHeight}));
+ assert.ok(emblem.box.width>emblem.w*.5&&emblem.box.height>emblem.h*.25);
+ assert.ok(Math.abs(emblem.box.x+emblem.box.width/2-emblem.w/2)<2);
+ await cp.evaluate(()=>window.__defenseRemove());
+ console.log('PASS defense emblem isolated from legacy player-board CSS and centered');
  console.log('PASS NHL independent sample test over football board; assignment preserved');
  console.log('PASS iPhone test command: scoped writes only, three actual receiver renderers, TEST ONLY label and automatic cleanup');
  assert.deepEqual(errors,[]);
