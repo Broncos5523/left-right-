@@ -19,6 +19,7 @@ on:
       - scripts/audit-wnba-career-controls.py
       - scripts/audit-wnba-full-archive.py
       - scripts/build-wnba-controller-index.py
+      - wnba-encyclopedia-staging.html
       - historical-data/wnba-review/**
       - .github/workflows/acquire-wnba-early-gamebooks.yml
   workflow_dispatch:
@@ -33,6 +34,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
+            wnba-encyclopedia-staging.html
             scripts
             historical-data/wnba-gamebook
             historical-data/wnba-review
@@ -58,6 +60,11 @@ jobs:
       - run: python3 scripts/build-wnba-game-identity-catalog.py
       - run: python3 scripts/audit-wnba-full-archive.py
       - run: python3 scripts/build-wnba-controller-index.py
+      - name: Package and syntax-check isolated encyclopedia preview
+        run: |
+          cp wnba-encyclopedia-staging.html wnba-controller-staging/index.html
+          python3 -c 'from pathlib import Path; s=Path("wnba-controller-staging/index.html").read_text(); Path("/tmp/wnba-preview.mjs").write_text(s.split("<script type=\"module\">",1)[1].split("</script>",1)[0])'
+          node --check /tmp/wnba-preview.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
