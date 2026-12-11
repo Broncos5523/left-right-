@@ -22,7 +22,7 @@ TEAM_ONLY_REVIEW={"1029800096":{"date":"1998-07-26","scores":{"Washington Mystic
 # Published box-score replacement for the inaugural Sacramento/Utah game.
 # Source minutes retained to the second; integer minutes are explicitly rounded.
 RECOVERY_ID="1029700003"
-RECOVERY_REFS=["https://wnba.acrossthetimeline.com/games/1029700003/","https://aces.wnba.com/aces-history-notable-dates-and-transactions","https://www.basketball-reference.com/wnba/boxscores/199706210UTA.html"]
+RECOVERY_REFS=["https://wnba.acrossthetimeline.com/games/1029700003/","https://aces.wnba.com/aces-history-notable-dates-and-transactions","https://www.basketball-reference.com/wnba/boxscores/199706210UTA.html","https://www.wnba.com/player/100020"]
 # name, time, FGM,FGA,3PM,3PA,FTM,FTA,OREB,DREB,REB,AST,STL,BLK,TOV,PF,PTS,plus_minus
 RECOVERY_ROWS={
 "1611661318":[
@@ -46,7 +46,7 @@ RECOVERY_ROWS={
 ("Dena Head","17:49",[1,5,0,3,1,1,0,1,1,1,2,0,1,2,3,0]),
 ("Kim Williams","15:16",[2,9,0,1,2,2,0,3,3,0,1,0,3,6,6,-5]),
 ("Jessie Hicks","4:24",[0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1])]}
-ALIASES={"Ruthie Bolton":["Ruthie Bolton-Holifield"],"Judy Mosley-McAfee":["Judy Mosley","Judy Mosley McAfee"],"Tajama Abraham":["Tajama Abraham-Ngongba","Tajama Ngongba"],"Wendy Palmer":["Wendy Palmer-Daniel"]}
+ALIASES={"Pamela McGee":["Pam McGee"],"Ruthie Bolton":["Ruthie Bolton-Holifield"],"Judy Mosley-McAfee":["Judy Mosley","Judy Mosley McAfee"],"Tajama Abraham":["Tajama Abraham-Ngongba","Tajama Ngongba"],"Wendy Palmer":["Wendy Palmer-Daniel"]}
 def namekey(s):
     import unicodedata
     return "".join(c for c in unicodedata.normalize("NFKD",str(s).casefold()) if c.isalnum())
@@ -68,6 +68,8 @@ def recover_inaugural(s,rows):
             assert st["pts"]==2*st["fgm"]+st["fg3m"]+st["ftm"] and st["reb"]==st["oreb"]+st["dreb"]
             assert st["fg3m"]<=st["fgm"]<=st["fga"] and st["ftm"]<=st["fta"] and st["fg3m"]<=st["fg3a"]<=st["fga"]
             p=candidates[0]
+            if name=="Pamela McGee":
+                assert str(p["playerId"])=="100020","McGee official WNBA player ID mismatch"
             recovered.append({**p,"name":name,"stats":st,"originalStats":p["stats"],"observedMinutesSeconds":seconds,"recoveryReferences":RECOVERY_REFS,"recoveryMethod":"published_box_score_with_independent_final_score"})
         if unresolved:continue
         # Early play-by-play clock records can have rounding discrepancies.
