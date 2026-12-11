@@ -10,18 +10,23 @@ ATTRIBUTION = ("The information used here was obtained free of charge from and i
 OUT.mkdir(exist_ok=True)
 manifest = {"schema": 1, "league": "NA", "attribution": ATTRIBUTION,
             "status": "staging only; exact-ID reconciliation; not normalized or certified complete",
-            "source": "https://www.retrosheet.org/game.htm", "seasons": []}
+            "source": "https://github.com/chadwickbureau/retrosheet/tree/118094bb3fc2ca292c25fccf54e7541762887bf6", "seasons": []}
 
 def write(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 for year in YEARS:
-    url = f"https://www.retrosheet.org/events/{year}box.zip"
+    # Pin Chadwick official upstream mirror, retaining original Retrosheet attribution.
+    url = f"https://raw.githubusercontent.com/chadwickbureau/retrosheet/118094bb3fc2ca292c25fccf54e7541762887bf6/seasons/{year}/{year}.EBN"
     with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "ManCaveSportsBook historical research"}), timeout=90) as response:
         raw = response.read(20_000_001)
     if len(raw) > 20_000_000:
         raise ValueError("unexpected archive size")
-    (OUT / f"{year}box.zip").write_bytes(raw)
+    (OUT / f"{year}.EBN").write_bytes(raw)
+    # Wrap raw file for the shared record parser, without changing the source bytes.
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as staging:
+        staging.writestr(f"{year}.EBN", raw)
     spine = {}
     for path in sorted((SPINE / str(year)).glob("[0-9][0-9].json")):
         for game in json.loads(path.read_text())["games"]:
@@ -33,7 +38,7 @@ for year in YEARS:
     games = {}
     counts = collections.Counter()
     members = []
-    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+    with zipfile.ZipFile(buffer) as archive:
         if archive.testzip() is not None:
             raise ValueError("bad ZIP CRC")
         for member in archive.infolist():
@@ -64,7 +69,7 @@ for year in YEARS:
                     current["rows"].append(row)
                     counts[row[0] + (":" + row[1] if row[0] == "stat" and len(row)>1 else "")] += 1
     if not games:
-        raise ValueError(f"no source games {year}; inspect member extensions")
+        raise ValueError(f"no source games {year}; inspect source records")
     matched = set(games) & set(spine)
     conflicts = []
     for gid in sorted(matched):
