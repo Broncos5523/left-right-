@@ -27,6 +27,11 @@ def main():
     for y in range(1997,2027):
         for row in rb.read(ROOT/"seasons"/f"{y}.json")["games"]:
             g=row["game"];phase=g["phase"];teams={};player_teams={};player_provider=None
+            if phase=="SPECIAL":
+                totals["excludedSpecialEventGames"]+=1
+                totals["excludedSpecialEventTeamRows"]+=2
+                totals["excludedSpecialEventPlayerRows"]+=len(g["players"])
+                continue
             if row["kind"]=="existing_spine":
                 t=g["espnTeams"];player_provider=g["playerProvider"]
                 for side in ("home","away"):
@@ -71,7 +76,7 @@ def main():
     for n,b in [("franchise-career",careers),("franchise-season",seasons),("player-franchise-career",pc),("player-franchise-season",ps)]:rb.write_buckets(OUT/(n+".json"),b)
     rb.put(OUT/"standings.json",[{"key":list(k),**v} for k,v in sorted(standings.items())])
     rb.put(OUT/"unresolved-teams.json",[{"year":y,"name":n,"rows":c} for (y,n),c in sorted(unknown.items())])
-    report={"schema":1,"totals":dict(totals),"franchiseKeys":len({k[0] for k in careers}),"playerFranchiseCareerPhaseRows":len(pc),"playerFranchiseSeasonPhaseRows":len(ps),"eras":[{"id":i,"name":n,"first":a,"last":b} for i,n,a,b in ERAS],"sources":SOURCES,"productionPromotionAllowed":False,"policy":"Provisional observed game totals. Explicit name-and-season mappings, no fuzzy aliases. Portland original and 2026 expansion kept as separate franchise entities, with shared brand history possible. Provider IDs never establish relocation history by themselves. Records remain incomplete pending independent game and player validation."}
+    report={"schema":1,"totals":dict(totals),"franchiseKeys":len({k[0] for k in careers}),"playerFranchiseCareerPhaseRows":len(pc),"playerFranchiseSeasonPhaseRows":len(ps),"eras":[{"id":i,"name":n,"first":a,"last":b} for i,n,a,b in ERAS],"sources":SOURCES,"productionPromotionAllowed":False,"policy":"Provisional observed game totals. Explicit name-and-season mappings, no fuzzy aliases. Portland original and 2026 expansion kept as separate franchise entities, with shared brand history possible. Provider IDs never establish relocation history by themselves. Special events excluded from franchise standings and player-franchise aggregates. Records remain incomplete pending independent game and player validation."}
     rb.put(OUT/"manifest.json",report)
     print("WNBA_FRANCHISE_STAGE",__import__("json").dumps({k:v for k,v in report.items() if k not in ("eras","sources")},sort_keys=True),flush=True)
     print("WNBA_FRANCHISE_UNMAPPED",__import__("json").dumps([{"year":y,"name":n,"rows":c} for (y,n),c in sorted(unknown.items())]),flush=True)
