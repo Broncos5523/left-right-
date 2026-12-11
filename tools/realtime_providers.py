@@ -186,9 +186,9 @@ class ProviderRouter:
                     self.journal.observe(league,event,summary,source=source,source_changed=switched)
                     observed=self.clock()
                     if state["snapshots"]:observed=max(observed,state["snapshots"][-1]["seq"]+1)
-                    if league in ("nfl","nba","cbb"):
+                    if league in ("nfl","nba","cbb","wnba"):
                         compact={k:summary[k] for k in ("header","boxscore","scoringPlays","drives","plays","situation","winprobability","winProbability","injuries","leaders","scoreboardSituation","scoreboardStatus","scoreboardScores","coreConfirmedEvents") if k in summary}
-                        if league in ("nba","cbb"):compact=summary  # preserve all approved analytics inputs
+                        if league in ("nba","cbb","wnba"):compact=summary  # preserve all approved analytics inputs
                         state["snapshots"].append({"seq":observed,"releaseAt":observed+2000,"summary":compact})
                     state.update(source=source,lastSuccess=self.clock(),httpMs=round((monotonic()-started)*1000))
                     state["errors"].pop(source,None)
