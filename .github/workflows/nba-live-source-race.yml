@@ -1,0 +1,91 @@
+name: NBA live source race and deployed stream smoke test
+on:
+  push:
+    paths: ['.github/workflows/nba-live-source-race.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  race:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Discover live NBA game and compare free ESPN feeds
+        run: |
+          python - <<'PY'
+          import concurrent.futures as cf, json, time, urllib.request, statistics
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          base="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/"
+          day=datetime.now(ZoneInfo("America/New_York")).strftime("%Y%m%d")
+          def fetch(url):
+              t=time.monotonic()
+              with urllib.request.urlopen(urllib.request.Request(url,headers={"Accept":"application/json","User-Agent":"ManCave personal sports benchmark"}),timeout=8) as r:
+                  d=json.loads(r.read(8_000_000))
+              return d,round((time.monotonic()-t)*1000)
+          board,_=fetch(base+"scoreboard?dates="+day+"&limit=30")
+          games=board.get("events",[])
+          live=[e for e in games if e.get("status",{}).get("type",{}).get("state")=="in"]
+          final=[e for e in games if e.get("status",{}).get("type",{}).get("state")=="post"]
+          if not live and not final:
+              print("NBA NO LIVE OR FINAL GAME");raise SystemExit(0)
+          game=(live or final)[-1];eid=str(game["id"]);assert eid.isdigit()
+          print("NBA RACE GAME",eid,game.get("name"),"live" if live else "historical schema only",flush=True)
+          endpoints={"summary":base+"summary?event="+eid,"scoreboard":base+"scoreboard?dates="+day+"&limit=30","core":f"https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/{eid}/competitions/{eid}/plays?limit=1000"}
+          def sample(source,url):
+              try:
+                  d,ms=fetch(url)
+                  if source=="summary":
+                      assert str(d.get("header",{}).get("id"))==eid
+                      plays=d.get("plays",[]);comp=d["header"]["competitions"][0]
+                  elif source=="scoreboard":
+                      comp=next(e for e in d["events"] if str(e["id"])==eid)["competitions"][0];plays=[(comp.get("situation") or {}).get("lastPlay") or {}]
+                  else:
+                      items=d.get("items",[])
+                      if d.get("pageCount",1)>1:
+                          d,extra=fetch(url+"&page="+str(int(d["pageCount"])));ms+=extra;items=d.get("items",[])
+                      if not any(p.get("id") for p in items):
+                          prefix=f"https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/{eid}/competitions/{eid}/plays/"
+                          refs=[p.get("$ref","").replace("http://","https://") for p in items[-5:]]
+                          refs=[r for r in refs if r.startswith(prefix) and r[len(prefix):].split("?")[0].isdigit()]
+                          with cf.ThreadPoolExecutor(max_workers=5) as pool:items=[x[0] for x in pool.map(fetch,refs)]
+                      plays=[p for p in items if str(p.get("id","")).startswith(eid)]
+                      assert plays,"no verified game plays";comp={}
+                  records={str(p["id"]):{"type":p.get("type",{}).get("text"),"scoringPlay":p.get("scoringPlay"),"scoreValue":p.get("scoreValue"),"homeScore":p.get("homeScore"),"awayScore":p.get("awayScore"),"team":p.get("team"),"coordinate":p.get("coordinate"),"participants":p.get("participants"),"wallclock":p.get("wallclock"),"text":str(p.get("text",""))[:150]} for p in plays if p.get("id")}
+                  return {"source":source,"at":int(time.time()*1000),"httpMs":ms,"records":records,"state":comp.get("status",{}).get("type",{}).get("state")}
+              except Exception as e:return {"source":source,"at":int(time.time()*1000),"error":str(e)}
+          baseline=set();arrivals={};seen={};rows=[]
+          for i in range(16 if live else 1):
+              with cf.ThreadPoolExecutor(max_workers=3) as pool:results=list(pool.map(lambda x:sample(*x),endpoints.items()))
+              if i==0:baseline={k for r in results for k in r.get("records",{})}
+              for r in results:
+                  records=r.pop("records",{});source=r["source"]
+                  fresh=[k for k in records if k not in baseline and k not in seen.setdefault(source,set())];seen.setdefault(source,set()).update(records)
+                  for k in fresh:arrivals.setdefault(k,{})[source]=r["at"]
+                  r.update(round=i,count=len(records),new=fresh)
+                  if i==0:r["scoringExamples"]=[{"id":k,**p} for k,p in records.items() if p["scoringPlay"]][-2:]
+                  print("NBA SOURCE SAMPLE",json.dumps(r),flush=True);rows.append(r)
+              if not live or all(r.get("state")=="post" for r in results if r["source"] in ("summary","scoreboard")):break
+              if i<15:time.sleep(3)
+          pairs=[{"id":k,"firstSeen":v,"leadMs":max(v.values())-min(v.values())} for k,v in arrivals.items() if len(v)>1]
+          print("NBA RACE RESULT",json.dumps({"matchedNewPlays":pairs,"note":"Sampled arrival, not broadcast latency"}),flush=True)
+          open("nba-race.json","w").write(json.dumps({"event":eid,"samples":rows,"matchedNewPlays":pairs},indent=2))
+          url="https://man-cave-realtime-engine.onrender.com/realtime/v1/basketball/"+eid
+          with urllib.request.urlopen(url,timeout=20) as r:
+              packet={}
+              for _ in range(40):
+                  line=r.readline().decode().strip()
+                  if line.startswith("data: "):packet=json.loads(line[6:]);break
+              assert packet.get("league")=="nba" and packet.get("event")==eid
+              snap=packet["snapshots"][-1];s=snap["summary"]
+              assert str(s["header"]["id"])==eid and "boxscore" in s and "plays" in s
+              print("PASS DEPLOYED NBA STREAM",json.dumps({"event":eid,"seq":snap["seq"],"releaseAt":snap["releaseAt"],"keys":list(s),"provider":packet.get("provider")}),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nba-race
+          path: nba-race.json
