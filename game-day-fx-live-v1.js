@@ -111,7 +111,11 @@ function processSnapshots(snapshots,selected,key,localAt,shared,wall=false){
   for(const event of detector.ingest(summary,shared?snap.seq:Date.now())){
    lastDetected=event.kind+' '+event.id+' '+(event.clock||'');
    const age=wall?wallAge(event,summary,snap.seq):eventAge(event,summary,selected.league);
-   if(age!==null&&age>(wall?30000:90)){lastFailure='Stale play: '+age+(wall?' ms':' game seconds');continue;}
+   // The provider's play timestamp measures feed delay, not when the confirmed event arrived.
+   // The fresh shared snapshot and detector baseline prevent historic replay. Do not drop a
+   // newly confirmed NFL turnover just because ESPN took more than 30 seconds to verify it.
+   if(!wall&&age!==null&&age>90){lastFailure='Stale play: '+age+' game seconds';continue;}
+   if(wall&&age!==null&&age>30000)console.info('Late confirmed realtime play',event.id,age+' ms');
    const record={id:event.id,event,minimum:event.confirmedScore??scores.get(event.tid),at:shared?localAt(snap.releaseAt):localAt(),shared:!!shared,generation:key,timer:0};
    if(pending.has(record.id)||lastEvent===record.id)continue;
    pending.set(record.id,record);schedule(record);
