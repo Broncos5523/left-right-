@@ -2,7 +2,7 @@
 'use strict';
 const array=x=>Array.isArray(x)?x:[];
 function fields(st,league){
- const k=st?.type||{},desc=[k.name,k.description,k.detail,k.shortDetail].join(' '),raw=st?.displayClock??st?.clock,m=String(raw??'').match(/^(\d+):(\d+(?:\.\d+)?)$/),remaining=m?+m[1]*60+ +m[2]:raw==null?NaN:Number(raw),period=Number(st?.period),reg=league==='NBA'?4:2,len=league==='NBA'?720:1200,dur=period<=reg?len:300;
+ const k=st?.type||{},desc=[k.name,k.description,k.detail,k.shortDetail].join(' '),raw=st?.displayClock??st?.clock,m=String(raw??'').match(/^(\d+):(\d+(?:\.\d+)?)$/),remaining=m?+m[1]*60+ +m[2]:raw==null?NaN:Number(raw),period=Number(st?.period),reg=league==='NCAAB'?2:4,len=league==='NBA'?720:league==='WNBA'?600:1200,dur=period<=reg?len:300;
  const running=[st?.clockRunning,st?.isClockRunning,k.clockRunning].find(v=>typeof v==='boolean');
  const elapsed=Number.isInteger(period)&&period>0&&Number.isFinite(remaining)&&remaining>=0&&remaining<=dur?Math.min(period-1,reg)*len+Math.max(0,period-1-reg)*300+dur-remaining:null;
  const stopped=k.state!=='in'||k.completed===true||elapsed===null||remaining<=0||/halftime|timeout|end of|end period|delayed|suspended|intermission/i.test(desc);
