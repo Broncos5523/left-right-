@@ -42,7 +42,7 @@ function show(c,v){
  if(selector&&!doc.querySelector(selector)){remove();return}
  alignAnimations(selector?doc.querySelector(selector):null,elapsed);
  // Clearly distinguish every synthetic effect from a real sporting event.
- const badge=doc.createElement('div');badge.id='mancaveTakeoverTestBadge';badge.textContent='TEST ONLY · '+league.toUpperCase()+' · '+label(league,e).toUpperCase();
+ const badge=doc.createElement('div');badge.id='mancaveTakeoverTestBadge';badge.textContent='TEST ONLY · R5 · '+league.toUpperCase()+' · '+label(league,e).toUpperCase()+' · '+Math.round(elapsed)+'ms late';
  badge.style.cssText='position:fixed;z-index:2147483647;top:3px;left:50%;transform:translateX(-50%);padding:6px 12px;background:#ffd54a;color:#111;font:bold 14px Arial,sans-serif;white-space:nowrap;border-radius:3px;pointer-events:none';
  doc.body.appendChild(badge);
  let done=false;stop=()=>{if(done)return;done=true;badge.remove();if(typeof remove==='function')remove()};
@@ -62,6 +62,6 @@ function receive(v){
  const fire=()=>{timer=0;if(current?.id!==c.id||serverNow()>c.expires)return;const wait=c.at-serverNow();if(wait>0){timer=setTimeout(fire,wait);return}show(c,v)};
  timer=setTimeout(fire,Math.max(0,c.at-serverNow()));
 }
-g.ManCaveTakeoverTest=Object.freeze({catalog,leagueOf,kindOf,supports,label,receive,assignmentKey,canPreview,setClockOffset,serverNow,durationOf});
+g.ManCaveTakeoverTest=Object.freeze({catalog,leagueOf,kindOf,supports,label,receive,assignmentKey,canPreview,setClockOffset,serverNow,durationOf,revision:5});
 g.addEventListener('pagehide',cleanup);
 })(window);
