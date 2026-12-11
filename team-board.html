@@ -141,6 +141,43 @@ app.style.setProperty('--accent',teamAccent({displayName:team}));
 /* LOCKED BROADCAST BAND LABELS: presentation only, not an assertion of
    physical on-field/on-ice/on-court tracking.
    Final status is based on ESPN's selected-event status. */
+/* Football wing banner: reuse the approved Game Day FX rally identity. */
+const footballRallies={
+BUF:['BILLS MAFIA','00338D','C60C30'],MIA:['FINS UP','008E97','FC4C02'],NE:['DO YOUR JOB','002244','C60C30'],NYJ:['J-E-T-S! JETS! JETS! JETS!','125740','FFFFFF'],BAL:['RAVENS FLOCK','241773','9E7C0C'],CIN:['WHO DEY','FB4F14','000000'],CLE:['DAWG POUND','FF3C00','311D00'],PIT:['HERE WE GO','FFB612','101820'],HOU:['SWARM','03202F','A71930'],IND:['FOR THE SHOE','002C5F','A2AAAD'],JAX:['DUUUVAL','006778','D7A22A'],TEN:['TITAN UP','0C2340','4B92DB'],DEN:['BRONCOS COUNTRY','FB4F14','002244'],KC:['CHIEFS KINGDOM','E31837','FFB81C'],LV:['RAIDER NATION','A5ACAF','101010'],LAC:['BOLT UP','0080C6','FFC20E'],DAL:["HOW 'BOUT THEM COWBOYS",'003594','869397'],NYG:['BIG BLUE','0B2265','A71930'],PHI:['FLY EAGLES FLY','004C54','A5ACAF'],WSH:['RAISE HAIL','5A1414','FFB612'],CHI:['BEAR DOWN','C83803','0B162A'],DET:['ONE PRIDE','0076B6','B0B7BC'],GB:['GO PACK GO','203731','FFB612'],MIN:['SKOL VIKINGS','4F2683','FFC62F'],ATL:['RISE UP','A71930','000000'],CAR:['KEEP POUNDING','0085CA','101820'],NO:['WHO DAT','D3BC8D','101820'],TB:['FIRE THE CANNONS','D50A0A','FF7900'],ARI:['BIRD GANG','97233F','101010'],LAR:['RAMS HOUSE','003594','FFD100'],SF:['FAITHFUL TO THE BAY','AA0000','B3995D'],SEA:['GO HAWKS','002244','69BE28']};
+const footballSchoolRallies={'arizona':'BEAR DOWN','arizona state':'FORKS UP','alabama':'ROLL TIDE','auburn':'WAR EAGLE','georgia':'GO DAWGS','florida':'GO GATORS','lsu':'GEAUX TIGERS','tennessee':'GO VOLS','ohio state':'GO BUCKS','michigan':'GO BLUE','michigan state':'GO GREEN','penn state':'WE ARE PENN STATE','nebraska':'GO BIG RED','wisconsin':'ON WISCONSIN','purdue':'BOILER UP','texas':"HOOK 'EM HORNS",'oklahoma':'BOOMER SOONER','texas tech':"WRECK 'EM",'oklahoma state':'GO POKES','kansas':'ROCK CHALK','kansas state':'EMAW','kentucky':'GO BIG BLUE','texas a&m':"GIG 'EM",'north carolina':'GO HEELS','florida state':'GO NOLES','clemson':'GO TIGERS','usc':'FIGHT ON','oregon':'SCO DUCKS','washington':'GO DAWGS','washington state':'GO COUGS','colorado':'GO BUFFS','utah':'GO UTES','byu':'GO COUGS','boise state':'GO BRONCOS','nc state':'GO PACK','virginia tech':"LET'S GO HOKIES",'west virginia':"LET'S GO MOUNTAINEERS",'louisville':'GO CARDS','minnesota':'SKI-U-MAH','indiana':'GO HOOSIERS','south carolina':'GO GAMECOCKS','ole miss':'HOTTY TODDY','mississippi state':'HAIL STATE','missouri':'M-I-Z','vanderbilt':'ANCHOR DOWN','arkansas':'WOO PIG SOOIE','pittsburgh':'HAIL TO PITT','notre dame':'GO IRISH','miami':'GO CANES','iowa':'GO HAWKS','iowa state':'GO CYCLONES','baylor':'SIC EM BEARS','tcu':'GO FROGS','houston':'GO COOGS','smu':'PONY UP','ucf':'CHARGE ON','cincinnati':'GO BEARCATS','ucla':'GO BRUINS','oregon state':'GO BEAVS','army':'GO ARMY','navy':'GO NAVY','air force':'GO FALCONS','fresno state':'GO DOGS','san diego state':'GO AZTECS','app state':'GO APPS','james madison':'GO DUKES','marshall':'GO HERD','tulane':'ROLL WAVE','memphis':'GO TIGERS','ut san antonio':'BIRDS UP','utsa':'BIRDS UP','north dakota state':'GO BISON','montana':'GO GRIZ','montana state':'GO CATS','south dakota state':'GO JACKS'};
+function setFootballBand(data,board,match,mode){
+ const band=app.querySelector('.band');if(!band)return;
+ const summary=data?.header?.competitions?.[0]||{};
+ const boardEvent=Array.isArray(board?.events)?board.events.find(e=>String(e.id)===String(p.get('eventId'))):board;
+ const live=boardEvent?.competitions?.[0]||{};
+ const status=live.status||summary.status||data?.header?.status||{};
+ const state=String(status.type?.state||status.state||'').toLowerCase();
+ const completed=state==='post'||status.type?.completed===true||summary.status?.type?.completed===true||summary.status?.type?.state==='post';
+ const t=match?.team||match||{};
+ const abbr=String(t.abbreviation||app.querySelector('.team-abbr')?.textContent||'').toUpperCase();
+ const canonical=({JAC:'JAX',WAS:'WSH',OAK:'LV',SD:'LAC',STL:'LAR'}[abbr]||abbr);
+ const school=String(t.location||t.shortDisplayName||'').trim().toLowerCase();
+ const mascot=String(t.name||t.shortDisplayName||t.location||team||'TEAM');
+ let label=sport==='nfl'?(footballRallies[canonical]?.[0]||'GO '+mascot.toUpperCase()):(footballSchoolRallies[school]||'GO '+mascot.toUpperCase()),color='';
+ const situation=live.situation||summary.situation||data?.situation||{};
+ const period=Number(status.period??summary.status?.period);
+ const clock=String(status.displayClock??summary.status?.displayClock??'');
+ const clockParts=clock.match(/^(\d{1,2}):(\d{2})$/);
+ const remaining=clockParts?Number(clockParts[1])*60+Number(clockParts[2]):(typeof status.clock==='number'?status.clock:NaN);
+ const down=Number(situation.down??(String(situation.downDistanceText||situation.shortDownDistanceText||'').match(/^([1-4])(?:st|nd|rd|th)\b/i)||[])[1]);
+ const redZone=situation.isRedZone===true||situation.isRedZone===1||situation.isRedZone==='true';
+ if(completed)label='KEY PLAYERS';
+ else if(state==='in'){
+  if(period>4){label='OVERTIME';color='#00E5FF'}
+  else if(down===4){label='4TH DOWN';color='#FFD54A'}
+  else if(redZone){label='RED ZONE ALERT';color='#FF3838'}
+  else if((period===2||period===4)&&Number.isFinite(remaining)&&remaining>0&&remaining<=120){label='2 MIN DRILL';color='#39FF14'}
+ }
+ band.textContent=label;band.style.color=color;
+ band.style.fontSize=label.length>24?'clamp(10px,3.5vw,20px)':'';
+ band.dataset.footballSituation=color?label:'';
+}
+
 function setGamePhaseHeading(data){
  const band=app.querySelector('.band');
  if(!band)return false;
@@ -245,4 +282,4 @@ if(['nba','wnba','cbb'].includes(sport)){
  update();setInterval(update,5000);
 }
 </script>
-<script src="./football-personnel.js?v=cfb-edge-stats-v1"></script><script src="./football-personnel-nfl-engine.js?v=live-sync-v1"></script><script src="./football-board.js?v=live-sync-v1"></script><script src="./mlb-board.js?v=live-sync-v1"></script><script src="./nfl-status-indicators.js?v=live-sync-v1"></script><script src="./nba-scoring-flash-preview-v4.js?headshot=39pct-full-v4&score-sync=single-snapshot-20261118"></script><script src="./cbb-scoring-flash-preview-v1.js?gold-master-nba-v4&cbb-score-locked-20261118"></script></body></html>
+<script src="./football-personnel.js?v=cfb-edge-stats-v1"></script><script src="./football-personnel-nfl-engine.js?v=rally-situations-20261210"></script><script src="./football-board.js?v=rally-situations-20261210"></script><script src="./mlb-board.js?v=live-sync-v1"></script><script src="./nfl-status-indicators.js?v=live-sync-v1"></script><script src="./nba-scoring-flash-preview-v4.js?headshot=39pct-full-v4&score-sync=single-snapshot-20261118"></script><script src="./cbb-scoring-flash-preview-v1.js?gold-master-nba-v4&cbb-score-locked-20261118"></script></body></html>
