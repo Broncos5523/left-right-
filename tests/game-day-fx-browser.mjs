@@ -273,12 +273,23 @@ try{
   await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?realtime=1&fxRelease='+release);
   await until(page,()=>window.__PUSH_STREAMS__.some(x=>!x.closed&&x.handlers.football));
   await page.frameLocator('#board').locator('body').waitFor({state:'attached'});
+  await page.waitForFunction(()=>{const w=document.getElementById('board').contentWindow;return w?.ManCaveSync?.managed===true});
  }
  const push=async(d,seq)=>{for(const page of realtimePages)await page.evaluate(({d,seq,event})=>{
   const packet={league:'nfl',event,serverNow:seq,provider:{mode:'primary'},snapshots:[{seq,releaseAt:seq+2000,summary:d}]};
   window.__PUSH_STREAMS__.filter(s=>!s.closed).forEach(s=>s.handlers.football?.({data:JSON.stringify(packet)}));
  },{d,seq,event:realtimeEvent})};
- const matchNames=d=>{for(const x of d.header.competitions[0].competitors)x.team.displayName=x.homeAway==='home'?'Denver Broncos':'Las Vegas Raiders';return d};
+ const matchNames=d=>{
+  const comp=d.header.competitions[0];comp.date='2026-12-09T15:00:00Z';comp.status.period=3;comp.status.displayClock='0:19';
+  for(const x of comp.competitors)x.team.displayName=x.homeAway==='home'?'Denver Broncos':'Las Vegas Raiders';
+  d.situation={possession:'7',down:1,distance:10};
+  const home=d.boxscore.players[0];home.statistics[0].name='passing';home.statistics[0].keys=['passingYards'];home.statistics[0].athletes.forEach((x,i)=>{x.athlete.position={abbreviation:i===0?'QB':'WR'};x.stats=['20']});
+  const away=comp.competitors.find(x=>x.homeAway==='away').team;
+  d.boxscore.players.push({team:away,statistics:[{name:'defensive',keys:['totalTackles'],athletes:[{athlete:{id:'101',displayName:'Fixture Defender',position:{abbreviation:'LB'}},stats:['2']}]}]});
+  d.boxscore.teams=comp.competitors.map(x=>({team:x.team,statistics:[]}));
+  d.drives.previous=[];d.drives.current.id='fixture-drive';d.drives.current.team={id:'7'};
+  return d;
+ };
  const b=matchNames(football());await push(b,mockNow);await advance(realtimePages,2100);
  const newSeq=mockNow;const n=matchNames(football({score:6,plays:['push-td']}));await push(n,newSeq);await advance(realtimePages,2100);
  for(let i=0;i<realtimePages.length;i++){
@@ -287,6 +298,14 @@ try{
   assert.equal(await page.evaluate(()=>window.ManCaveGameDayFX.getState().transport),'push');
  }
  console.log('PASS NFL real board frames: identical push snapshot sequence across wings and Analytics, one stream per receiver');
+ // Real ESPN opponent-recovery shape: first published during current drive,
+ // timestamp is deliberately older than 30s, next drive has not started.
+ await advance(realtimePages,8000);
+ const fum=structuredClone(n);fum.drives.current={id:'opponent-drive',team:{id:'13'},plays:[{id:'4018731092955',type:{id:'29',text:'Fumble Recovery (Opponent)'},text:'(Shotgun) K.Cousins FUMBLES (Aborted) at MIN 36, RECOVERED by NE-K.Byard at MIN 39.',period:{number:3},clock:{displayValue:'0:19'},start:{down:3,distance:3,team:{id:'13'}},end:{down:1,distance:10,team:{id:'7'}},wallclock:new Date(mockNow-45000).toISOString()}]};
+ await push(fum,mockNow);await advance(realtimePages,2100);
+ for(const p of realtimePages){await until(p,()=>window.ManCaveGameDayFX.getState().lastEvent==='4018731092955'&&window.ManCaveGameDayFX.getState().showing);assert.equal(await p.frameLocator('#board').locator('.tdfx-turnover').count(),1)}
+ console.log('PASS actual opponent recovery schema: delayed wallclock, no next drive, all three receivers display fumble takeover');
+
 
  const initial={left:footballAssignment('left'),right:footballAssignment('right'),analytics:footballAssignment('analytics'),third:{type:'broncos-legends',view:'random'}};
  const ctx=await context({width:390,height:844},initial);contexts.push(ctx);const phone=await ctx.newPage();phone.on('pageerror',e=>errors.push(String(e)));
