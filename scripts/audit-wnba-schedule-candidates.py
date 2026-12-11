@@ -19,6 +19,65 @@ DISTINCT={
 # This game has independently corroborated final scores; only a team-level
 # scoring identity is inconsistent. Player totals must reconcile independently.
 TEAM_ONLY_REVIEW={"1029800096":{"date":"1998-07-26","scores":{"Washington Mystics":65,"Sacramento Monarchs":79},"references":["https://www.basketball-reference.com/wnba/boxscores/199807260WAS.html","https://wnba.acrossthetimeline.com/games/1029800096/","https://www.statmuse.com/wnba/game/7-26-1998-sac-at-was-8108"]}}
+# Published box-score replacement for the inaugural Sacramento/Utah game.
+# Source minutes retained to the second; integer minutes are explicitly rounded.
+RECOVERY_ID="1029700003"
+RECOVERY_REFS=["https://wnba.acrossthetimeline.com/games/1029700003/","https://aces.wnba.com/aces-history-notable-dates-and-transactions","https://www.basketball-reference.com/wnba/boxscores/199706210UTA.html"]
+# name, time, FGM,FGA,3PM,3PA,FTM,FTA,OREB,DREB,REB,AST,STL,BLK,TOV,PF,PTS,plus_minus
+RECOVERY_ROWS={
+"1611661318":[
+("Chantel Tremitiere","37:48",[2,7,0,1,3,6,1,2,3,4,0,0,2,2,7,8]),
+("Ruthie Bolton","35:25",[5,17,2,8,6,8,3,8,11,2,6,0,5,5,18,11]),
+("Bridgette Gordon","32:38",[3,7,0,0,6,8,2,1,3,3,3,0,6,4,12,7]),
+("Judy Mosley-McAfee","31:53",[5,7,0,0,0,0,5,2,7,0,1,0,3,3,10,8]),
+("Pamela McGee","18:00",[2,6,0,0,2,4,1,2,3,1,1,0,2,6,6,6]),
+("Mikiko Hagiwara","16:32",[1,4,1,2,0,0,0,0,0,0,0,0,0,2,3,16]),
+("Tajama Abraham","14:23",[1,7,0,0,2,2,5,3,8,0,0,0,3,2,4,-3]),
+("Corissa Yasen","6:52",[1,3,0,0,2,2,0,0,0,0,1,1,0,0,4,0]),
+("Denique Graves","3:22",[1,3,0,0,0,0,1,2,3,0,0,2,0,0,2,7]),
+("Latasha Byears","3:07",[2,2,0,0,0,0,1,1,2,0,0,0,2,3,4,0])],
+"1611661319":[
+("Tammi Reiss","38:56",[5,14,2,7,2,2,5,2,7,2,1,0,4,3,14,-10]),
+("Wendy Palmer","30:15",[2,8,0,0,6,8,2,5,7,0,0,0,2,4,10,-7]),
+("Lady Grooms","30:12",[3,11,0,1,0,0,2,2,4,6,1,0,3,4,6,-12]),
+("Karen Booker","21:07",[2,4,0,0,2,6,4,1,5,0,1,0,5,3,6,-14]),
+("Deborah Carter","15:40",[4,5,0,0,0,0,0,0,0,0,0,0,1,3,8,-5]),
+("Elena Baranova","26:21",[3,10,0,0,1,2,3,4,7,2,1,5,2,3,7,-8]),
+("Dena Head","17:49",[1,5,0,3,1,1,0,1,1,1,2,0,1,2,3,0]),
+("Kim Williams","15:16",[2,9,0,1,2,2,0,3,3,0,1,0,3,6,6,-5]),
+("Jessie Hicks","4:24",[0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1])]}
+ALIASES={"Ruthie Bolton":["Ruthie Bolton-Holifield"],"Judy Mosley-McAfee":["Judy Mosley","Judy Mosley McAfee"],"Tajama Abraham":["Tajama Abraham-Ngongba","Tajama Ngongba"],"Wendy Palmer":["Wendy Palmer-Daniel"]}
+def namekey(s):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKD",str(s).casefold()) if c.isalnum())
+def recover_inaugural(s,rows):
+    assert s["sourceGameId"]==RECOVERY_ID and len(rows)==1
+    assert rows[0]["date"]=="1997-06-21" and rows[0]["homeScore"]==60 and rows[0]["awayScore"]==70
+    assert set(s["teams"])==set(RECOVERY_ROWS)
+    fields="fgm fga fg3m fg3a ftm fta oreb dreb reb ast stl blk tov pf pts plus_minus".split()
+    recovered=[];unresolved=[]
+    for tid,items in RECOVERY_ROWS.items():
+        secsum=0
+        for name,clock,values in items:
+            keys={namekey(n) for n in [name]+ALIASES.get(name,[])}
+            candidates=[p for p in s["players"] if str(p["teamId"])==tid and namekey(p["name"]) in keys]
+            if len(candidates)!=1:
+                unresolved.append({"name":name,"candidateIds":[p["playerId"] for p in candidates]});continue
+            m,sec=map(int,clock.split(":"));seconds=60*m+sec;secsum+=seconds
+            st=dict(zip(fields,values));st["min"]=int((seconds+30)//60)
+            assert st["pts"]==2*st["fgm"]+st["fg3m"]+st["ftm"] and st["reb"]==st["oreb"]+st["dreb"]
+            assert st["fg3m"]<=st["fgm"]<=st["fga"] and st["ftm"]<=st["fta"] and st["fg3m"]<=st["fg3a"]<=st["fga"]
+            p=candidates[0]
+            recovered.append({**p,"name":name,"stats":st,"originalStats":p["stats"],"observedMinutesSeconds":seconds,"recoveryReferences":RECOVERY_REFS,"recoveryMethod":"published_box_score_with_independent_final_score"})
+        if unresolved:continue
+        # Early play-by-play clock records can have rounding discrepancies.
+        assert abs(secsum-12000)<=10,(tid,secsum)
+        assert sum(p["stats"]["pts"] for p in recovered if str(p["teamId"])==tid)==s["teams"][tid]["stats"]["pts"]
+    if unresolved:
+        print("WNBA_INAUGURAL_ID_REVIEW",json.dumps(unresolved,sort_keys=True),flush=True);return None
+    assert len(recovered)==len({str(p["playerId"]) for p in recovered})==19
+    return {"players":recovered,"references":RECOVERY_REFS,"originalIssues":s["issues"],"withholdTeamIds":list(RECOVERY_ROWS),"policy":"Published replacement box; independently corroborated final score, not independently verified every player field. All disputed team non-score metrics withheld; original raw stats retained."}
+
 def main():
     totals=collections.Counter();coverage=[];sources=[];allids=set()
     for y in range(1997,2027):
@@ -105,10 +164,16 @@ def main():
                 team_review={**review,"originalIssues":s["issues"],"policy":"All non-score fields on affected team rows withheld; original evidence retained."}
                 reasons=[]
                 counts["documentedTeamOnlyExceptions"]+=1
+            player_review=None
+            if sid==RECOVERY_ID and set(reasons)=={"source_statistical_issues"}:
+                player_review=recover_inaugural(s,rows)
+                if player_review:
+                    reasons=[];counts["documentedPlayerBoxRecoveries"]+=1
+                    print("WNBA_INAUGURAL_RECOVERED",json.dumps({"sourceGameId":sid,"players":len(player_review["players"]),"references":RECOVERY_REFS}),flush=True)
             status="schedule_corroborated_candidate" if not reasons else "review_required"
             counts[status]+=1
             for reason in set(reasons):counts[reason]+=1
-            audited.append({"sourceGameId":sid,"status":status,"reasons":sorted(set(reasons)),"nearbyEspnGameIds":near,"nearbyExactScoreEspnGameIds":matches,"distinctGameEvidence":distinct,"teamOnlyReview":team_review,"schedule":rows,"productionPromotionAllowed":False})
+            audited.append({"sourceGameId":sid,"status":status,"reasons":sorted(set(reasons)),"nearbyEspnGameIds":near,"nearbyExactScoreEspnGameIds":matches,"distinctGameEvidence":distinct,"teamOnlyReview":team_review,"playerBoxReview":player_review,"schedule":rows,"productionPromotionAllowed":False})
         counts["unmatchedCandidates"]=len(audited)
         counts["scheduleOnlyIds"]=len(set(schedule)-linked-{str(c["sourceGame"]["sourceGameId"]) for c in data["unmatchedCandidates"]})
         assert counts["schedule_corroborated_candidate"]+counts["review_required"]==len(audited)
