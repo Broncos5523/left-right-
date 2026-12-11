@@ -11,8 +11,9 @@ function report(){
 }
 function start(target,send){
  if(side)return;side=target;reporter=typeof send==='function'?send:null;
- connected=true;report();timer=setInterval(report,45000);
+ timer=setInterval(report,45000);
 }
+function setConnected(value){const was=connected;connected=value===true;if(connected&&!was)report()}
 function receive(value){
  const c=value?.receiverRefresh;if(!validId(c?.id)||!Number.isFinite(c.at)||!Number.isFinite(c.expires)||c.expires-c.at>120000||now()>c.expires||c.at-now()>15000)return false;
  const u=new URL(location.href);
@@ -22,6 +23,6 @@ function receive(value){
  // Keep original receiver path, rotation, and existing query parameters.
  location.replace(u.href);return true;
 }
-g.ManCaveReceiverMaintenance=Object.freeze({start,receive,revision,status:()=>({side,revision,reportError})});
+g.ManCaveReceiverMaintenance=Object.freeze({start,receive,setConnected,revision,status:()=>({side,revision,reportError,connected})});
 g.addEventListener('pagehide',()=>{clearInterval(timer);connected=false});
 })(window);
