@@ -20,6 +20,7 @@ on:
       - scripts/audit-wnba-full-archive.py
       - scripts/build-wnba-controller-index.py
       - wnba-encyclopedia-staging.html
+      - scripts/test-wnba-controller-preview.cjs
       - historical-data/wnba-review/**
       - .github/workflows/acquire-wnba-early-gamebooks.yml
   workflow_dispatch:
@@ -65,6 +66,11 @@ jobs:
           cp wnba-encyclopedia-staging.html wnba-controller-staging/index.html
           python3 -c 'from pathlib import Path; s=Path("wnba-controller-staging/index.html").read_text(); Path("/tmp/wnba-preview.mjs").write_text(s.split("<script type=\"module\">",1)[1].split("</script>",1)[0])'
           node --check /tmp/wnba-preview.mjs
+      - name: Run local mobile browser smoke tests
+        run: |
+          npm install --prefix "$RUNNER_TEMP/wnba-preview-test" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/wnba-preview-test/node_modules/.bin/playwright" install --with-deps chromium
+          NODE_PATH="$RUNNER_TEMP/wnba-preview-test/node_modules" node scripts/test-wnba-controller-preview.cjs wnba-controller-staging
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -86,4 +92,5 @@ jobs:
             wnba-career-validation/
             wnba-full-archive-audit/
             wnba-controller-staging/
+            wnba-browser-test/
           if-no-files-found: error
