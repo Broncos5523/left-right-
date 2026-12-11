@@ -6,6 +6,7 @@ const qs=new URLSearchParams(location.search),interval=5000,channel='game-day-fx
 const clamp=n=>Math.max(0,Math.min(120,Number(n)||0));
 let game=null,detector=null,generation=0,poll=0,abort=null,stop=null,showing=false,suspended=false,status='waiting',lastEvent='',cursor=0;
 const pending=new Map();
+let lastPollAt=0,lastSuccessAt=0,lastDetected='',lastFailure='';
 function identify(href){
  try{
   const url=new URL(href||frame.getAttribute('src')||'',location.href);
@@ -56,7 +57,7 @@ function show(record){
  for(const [key,item] of pending)if(item.at<=record.at){clearTimeout(item.timer);pending.delete(key)}
  try{
   const doc=frame.contentDocument;
-  if(!doc?.body||identify(doc.location.href)?.key!==game.key)return;
+  if(!doc?.body||identify(doc.location.href)?.key!==game.key){status='overlay-unavailable';lastFailure='Assigned iframe not ready';return;}
   if(stop)stop();
   const kind=location.pathname.endsWith('/analytics-tv.html')?'analytics':'wing';
   const fullDuration=game.league==='nhl'?(record.event.special==='hat'?10000:record.event.special==='pp'?5000:8000):8000;
@@ -70,7 +71,7 @@ function show(record){
   let ended=false;
   const timer=setTimeout(()=>{if(!ended){ended=true;remove();showing=false;status='watching'}},duration);
   stop=()=>{if(ended)return;ended=true;clearTimeout(timer);remove();showing=false};
- }catch(error){status='overlay-unavailable';console.debug('Game Day FX overlay',error)}
+ }catch(error){status='overlay-unavailable';lastFailure=String(error.message||error);console.debug('Game Day FX overlay',error)}
 }
 function schedule(record){
  clearTimeout(record.timer);
@@ -90,7 +91,7 @@ function cancelCorrections(summary){
 }
 async function tick(key){
  if(key!==generation||!game||suspended)return;
- const selected={...game},at=Math.floor(Date.now()/interval)*interval+interval;
+ lastPollAt=Date.now();const selected={...game},at=Math.floor(Date.now()/interval)*interval+interval;
  const request=new AbortController();abort=request;
  const shared=g.ManCaveSharedSports;
  const timeout=setTimeout(()=>request.abort(),shared?14000:4000);
@@ -104,6 +105,7 @@ async function tick(key){
    snapshots=[{summary:await response.json()}];
   }
   if(key!==generation||game?.key!==selected.key)return;
+  lastSuccessAt=Date.now();
   for(const snap of snapshots){
    if(shared&&snap.seq<=cursor)continue;
    const summary=snap.summary;
@@ -111,14 +113,15 @@ async function tick(key){
    if(shared)cursor=snap.seq;
    const scores=cancelCorrections(summary);
    for(const event of detector.ingest(summary,shared?snap.seq:Date.now())){
-    const age=eventAge(event,summary,selected.league);if(age!==null&&age>90){lastEvent=event.id;continue;}
+    lastDetected=event.kind+' '+event.id+' '+(event.clock||'');
+    const age=eventAge(event,summary,selected.league);if(age!==null&&age>90){lastEvent=event.id;lastFailure='Stale play: '+age+' game seconds';continue;}
     const record={id:event.id,event,minimum:event.confirmedScore??scores.get(event.tid),at:shared?shared.localAt(snap.releaseAt):at,shared:!!shared,generation:key,timer:0};
     if(pending.has(record.id)||lastEvent===record.id)continue;
     pending.set(record.id,record);schedule(record);
    }
   }
   if(!showing)status='watching';
- }catch(error){if(key===generation){status='feed-retrying';console.debug('Game Day FX feed retry',error)}}
+ }catch(error){if(key===generation){status='feed-retrying';lastFailure=String(error.message||error);console.debug('Game Day FX feed retry',error)}}
  finally{
   clearTimeout(timeout);if(abort===request)abort=null;
   if(key===generation&&!suspended)poll=setTimeout(()=>tick(key),shared?1500:Math.max(200,interval-Date.now()%interval));
@@ -143,7 +146,11 @@ function refresh(){
  const key=generation;
  poll=setTimeout(()=>tick(key),(interval-Date.now()%interval)%interval);
 }
-g.ManCaveGameDayFX={getState:()=>({game:game?.key||'',status,queued:pending.size,showing,lastEvent,delay:g.ManCaveSync?.managed?g.ManCaveSync.delay:game?settings(game.league).delay:0})};
+g.ManCaveGameDayFX={getState:()=>({version:'FX diagnostics 2026-12-11',game:game?.key||identify()?.key||'',status,queued:pending.size,showing,lastEvent,delay:g.ManCaveSync?.managed?g.ManCaveSync.delay:game?settings(game.league).delay:0,lastPollAt,lastSuccessAt,lastDetected,lastFailure,enabled:identify()?settings(identify().league).enabled:false})};
+if(qs.get('fxdebug')==='1'){
+ const panel=document.createElement('div');panel.style.cssText='position:fixed;top:8px;left:8px;right:8px;z-index:100001;background:#000e;color:#fff;padding:10px;border:1px solid #888;font:15px monospace;white-space:pre-wrap;pointer-events:none';document.body.appendChild(panel);
+ const draw=()=>{const s=g.ManCaveGameDayFX.getState(),ago=t=>t?Math.max(0,Math.round((Date.now()-t)/1000))+'s ago':'never';panel.textContent=[s.version,s.game||'No game',s.status+' · '+(s.enabled?'enabled':'disabled')+' · delay '+s.delay+'s','Poll: '+ago(s.lastPollAt)+' · OK: '+ago(s.lastSuccessAt),'Detected: '+(s.lastDetected||'none'),'Last event: '+(s.lastEvent||'none'),s.lastFailure].filter(Boolean).join('\n')};draw();setInterval(draw,1000);
+}
 new MutationObserver(refresh).observe(frame,{attributes:true,attributeFilter:['src']});
 frame.addEventListener('load',()=>{if(stop)stop();stop=null;showing=false;refresh()});
 for(const event of ['mancave-td-config','mancave-nhl-fx-config','mancave-live-sync'])g.addEventListener(event,refresh);
