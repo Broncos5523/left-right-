@@ -418,7 +418,7 @@ try{
   await c.addInitScript(()=>{window.__PUSH_STREAMS__=[];window.EventSource=class{constructor(url){this.url=url;this.handlers={};window.__PUSH_STREAMS__.push(this)}addEventListener(n,f){this.handlers[n]=f}close(){this.closed=true}}});
   await c.route('https://man-cave-realtime-engine.onrender.com/realtime/v1/clock',r=>r.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({serverNow:mockNow})}));
   const page=await c.newPage();nbaPages.push(page);const t=new Date(mockNow);await page.clock.install({time:t});await page.clock.pauseAt(t);
-  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?fxRelease='+release);
+  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?syncdebug=1&fxRelease='+release);
   await until(page,()=>window.__PUSH_STREAMS__.some(x=>!x.closed&&x.handlers.basketball));
  }
  const pushNBA=async(d,seq)=>{for(const page of nbaPages)await page.evaluate(({d,seq,event})=>{const packet={league:'nba',event,serverNow:seq,provider:{mode:'primary'},snapshots:[{seq,releaseAt:seq+2000,summary:d}]};window.__PUSH_STREAMS__.filter(x=>!x.closed).forEach(x=>x.handlers.basketball?.({data:JSON.stringify(packet)}));},{d,seq,event:nbaEvent})};
@@ -444,6 +444,8 @@ try{
  assert.equal(await nbaPages[0].frameLocator('#board').locator('.score').textContent(),'6');
  assert.equal(await nbaPages[0].frameLocator('#board').locator('#nbaFlash.active').count(),1,'New post-recovery score must flash');
  assert.equal(await nbaPages[1].frameLocator('#board').locator('#nbaFlash.active').count(),0);
+ for(const page of nbaPages){const d=await page.evaluate(()=>window.ManCaveRealtimeFeed.diagnostics());assert.equal(d.transport,'push');assert.equal(d.latestSeq,d.board.seq);assert.ok(Number.isFinite(d.receiveAfterObservationMs));assert.ok(Number.isFinite(d.clockRttMs));assert.ok(Number.isFinite(d.board.renderObservationMs));assert.match(await page.locator('#manCaveRealtimeDiagnostics').textContent(),/LOCAL TIMING/);}
+ console.log('PASS opt-in receiver timing diagnostics: actual shared sequence, receipt, clock RTT and render observation');
  console.log('PASS NBA three-receiver fallback and automatic recovery: no historical flash, next basket animates');
 
  // WNBA: actual assigned locked wing and analytics documents, identical release clock.
