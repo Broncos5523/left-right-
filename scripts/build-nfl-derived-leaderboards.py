@@ -66,11 +66,19 @@ def main():
             "Brady_regular_passTD":player_metric(career["REG"],"passing_tds","Tom Brady"),
             "Manning_2013_regular_passYards":player_metric(seasons[("REG",2013)],"passing_yards","Peyton Manning"),
             "Manning_2013_regular_passTD":player_metric(seasons[("REG",2013)],"passing_tds","Peyton Manning")}
-    assert checks=={"Brady_regular_passYards":89214,"Brady_regular_passTD":649,"Manning_2013_regular_passYards":5477,"Manning_2013_regular_passTD":55},checks
-    for phase,b in career.items():put(pathlib.Path("career")/(phase+".json"),{"phase":phase,"rankings":b.finish(NAMES)})
+    # The previously published nflverse season archive documents the exact
+    # two-yard discrepancy. Verify against its source record, not an arbitrary tolerance.
+    bid=next(pid for pid,name in NAMES.items() if name=="Tom Brady" and pid in career["REG"].totals["passing_yards"])
+    prior=load(ROOT.parent/"nfl"/"players"/(bid[-2:]+".json"))[bid]
+    discrepancy=next(d for d in prior["sourceDiscrepancies"] if d["stat"]=="passing_yards")
+    assert discrepancy["sourceValue"]==checks["Brady_regular_passYards"]==89216 and discrepancy["referenceValue"]==89214,discrepancy
+    assert {k:v for k,v in checks.items() if k!="Brady_regular_passYards"}=={"Brady_regular_passTD":649,"Manning_2013_regular_passYards":5477,"Manning_2013_regular_passTD":55},checks
+    discrepancies=[{"playerId":bid,"name":"Tom Brady","phase":"REG","metric":"passing_yards","recordedTotal":89216,"referenceTotal":89214,"difference":2,"status":"documentedSourceDiscrepancy","note":"Source-derived total preserved; not an official career record."}]
+    put(pathlib.Path("discrepancies.json"),{"discrepancies":discrepancies})
+    for phase,b in career.items():put(pathlib.Path("career")/(phase+".json"),{"phase":phase,"rankings":b.finish(NAMES),"sourceDiscrepancies":[d for d in discrepancies if d["phase"]==phase]})
     for (phase,y),b in seasons.items():put(pathlib.Path("seasons")/phase/(str(y)+".json"),{"phase":phase,"year":y,"rankings":b.finish(NAMES)})
     for (phase,team),b in source_teams.items():put(pathlib.Path("source-teams")/phase/(team+".json"),{"phase":phase,"sourceTeam":team,"rankings":b.finish(NAMES)})
-    put(pathlib.Path("manifest.json"),{"league":"NFL","scope":"1999–2025 observed game counting totals","source":"nflverse","license":m["license"],"sourceUrls":m["sourceUrls"],"coverage":coverage,"rows":allrows,"metrics":METRICS,"checks":checks,"policy":"No pre-1999 player observations; career totals refer to observed source years only. Source statistical participants are not an independently complete participation log. Null excluded, genuine zero and negative yardage retained. Source team codes are not a franchise crosswalk. Rate rankings not computed."})
+    put(pathlib.Path("manifest.json"),{"league":"NFL","scope":"1999–2025 observed game counting totals","source":"nflverse","license":m["license"],"sourceUrls":m["sourceUrls"],"coverage":coverage,"rows":allrows,"metrics":METRICS,"checks":checks,"sourceDiscrepancies":discrepancies,"policy":"No pre-1999 player observations; career totals refer to observed source years only. Source statistical participants are not an independently complete participation log. Null excluded, genuine zero and negative yardage retained. Source team codes are not a franchise crosswalk. Rate rankings not computed."})
     print("NFL derived leaderboards",allrows,"rows",len(NAMES),"players",len(METRICS),"metrics",checks,flush=True)
 if __name__=="__main__":
     b=Book();b.add("p",2020,{"passing_yards":-3,"passing_tds":0});b.add("p",2020,{"passing_yards":None,"passing_tds":None})
