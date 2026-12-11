@@ -175,8 +175,9 @@ function footballSituation(data,live,situation,status){
  // A new, explicitly identified first-down possession on a different play can resume
  // normal alerts even if the separate summary still ends at the preceding scoring play.
  const lastId=String(play.id||''),currentId=String(situation.lastPlay?.id||'');
- const currentScrimmage=validDown&&!terminal&&!breakInPlay;
- return {down:currentScrimmage?down:NaN,redZone:currentScrimmage&&(locationKnown?locationRed:explicit),deadBall:terminal||breakInPlay};
+ const liveFourth=down===4&&data?.scoreboardSituation===situation&&!!owner&&!breakInPlay&&(/^(?:4th)\b/i.test(String(situation.downDistanceText||situation.shortDownDistanceText||'')))&&!/field goal good|touchdown|safety|kickoff|punt|interception|fumble recovery/i.test(String(situation.lastPlay?.type?.text||''));
+ const currentScrimmage=validDown&&(!terminal||liveFourth)&&!breakInPlay;
+ return {down:currentScrimmage?down:NaN,redZone:currentScrimmage&&(locationKnown?locationRed:explicit),deadBall:(!liveFourth&&terminal)||breakInPlay};
 }
 
 function setFootballBand(data,board,match,mode){
@@ -184,7 +185,7 @@ function setFootballBand(data,board,match,mode){
  const summary=data?.header?.competitions?.[0]||{};
  const boardEvent=Array.isArray(board?.events)?board.events.find(e=>String(e.id)===String(p.get('eventId'))):board;
  const live=boardEvent?.competitions?.[0]||{};
- const status=live.status||summary.status||data?.header?.status||{};
+ const status=data?.scoreboardStatus||live.status||summary.status||data?.header?.status||{};
  const state=String(status.type?.state||status.state||'').toLowerCase();
  const completed=state==='post'||status.type?.completed===true||summary.status?.type?.completed===true||summary.status?.type?.state==='post';
  const t=match?.team||match||{};
@@ -193,7 +194,7 @@ function setFootballBand(data,board,match,mode){
  const school=String(t.location||t.shortDisplayName||'').trim().toLowerCase();
  const mascot=String(t.name||t.shortDisplayName||t.location||team||'TEAM');
  let label=sport==='nfl'?(footballRallies[canonical]?.[0]||'GO '+mascot.toUpperCase()):(footballSchoolRallies[school]||'ON FIELD'),color='';
- const situation=live.situation||summary.situation||data?.situation||{};
+ const situation=data?.scoreboardSituation||live.situation||summary.situation||data?.situation||{};
  const period=Number(status.period??summary.status?.period);
  const clock=String(status.displayClock??summary.status?.displayClock??'');
  const clockParts=clock.match(/^(\d{1,2}):(\d{2})$/);
