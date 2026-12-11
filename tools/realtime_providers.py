@@ -171,7 +171,7 @@ class ProviderRouter:
                                 summary=nfl_situation(summary,board,event)
                                 state["errors"].pop("nfl-scoreboard",None)
                             except Exception as e:state["errors"]["nfl-scoreboard"]=str(e)[:160]
-                    if league=="nfl" and event=="401873109" and (summary.get("header",{}).get("competitions") or [{}])[0].get("status",{}).get("type",{}).get("state")=="in":
+                    if league=="nfl" and (summary.get("header",{}).get("competitions") or [{}])[0].get("status",{}).get("type",{}).get("state")=="in":
                         try:
                             items=core_plays(self.fetch,event)
                             summary={**summary,"coreConfirmedEvents":core_confirmed(summary,items,state,event)}
