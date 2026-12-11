@@ -329,6 +329,21 @@ try{
  await push(catchup,mockNow);await advance(realtimePages,2100);
  for(const p of realtimePages)assert.equal(await p.frameLocator('#board').locator('.tdfx').count(),0,'Summary catchup must not replay Core field goal');
  console.log('PASS verified Core field goal before summary and no duplicate on summary catchup');
+ // Real football receivers must recover automatically without replaying a missed touchdown.
+ feeds.set(realtimeEvent,catchup);
+ for(const page of realtimePages)await page.evaluate(event=>{const p={league:'nfl',event,provider:{mode:'degraded'},snapshots:[]};window.__PUSH_STREAMS__.filter(x=>!x.closed).forEach(x=>x.handlers.football?.({data:JSON.stringify(p)}));},realtimeEvent);
+ for(const page of realtimePages)await until(page,event=>window.ManCaveRealtimeFeed.health('nfl',event)==='fallback',realtimeEvent);
+ await advance(realtimePages,6500);
+ for(const page of realtimePages)await until(page,()=>window.__PUSH_STREAMS__.length>=2&&window.__PUSH_STREAMS__.filter(x=>!x.closed).length===1);
+ const missed=structuredClone(catchup);missed.header.competitions[0].competitors.find(x=>x.homeAway==='home').score='18';
+ missed.scoringPlays.push({id:realtimeEvent+'9991',type:{text:'Rushing Touchdown'},text:'Fixture Runner 12 Yd Run',team:{id:'7'},homeScore:18,awayScore:0,scoreValue:6,scoringPlay:true,period:{number:4},clock:{displayValue:'10:00'}});
+ const restoredSeq=mockNow;await push(missed,restoredSeq);await advance(realtimePages,2400);
+ for(let i=0;i<realtimePages.length;i++){const page=realtimePages[i];await until(page,({i,seq})=>{const w=document.getElementById('board').contentWindow;return (i===2?w.__ManCaveAnalyticsSync:w.__LR_NFL_SYNC__)?.snapshotSeq===seq},{i,seq:restoredSeq});assert.equal(await page.evaluate(()=>window.ManCaveGameDayFX.getState().transport),'push');assert.equal(await page.frameLocator('#board').locator('.tdfx').count(),0,'Recovery baseline cannot replay missed TD');}
+ const nextTD=structuredClone(missed);nextTD.header.competitions[0].competitors.find(x=>x.homeAway==='home').score='24';nextTD.scoringPlays.push({...missed.scoringPlays.at(-1),id:realtimeEvent+'9992',homeScore:24,clock:{displayValue:'09:30'}});
+ await push(nextTD,mockNow);await advance(realtimePages,2400);
+ for(const page of realtimePages)await until(page,event=>window.ManCaveGameDayFX.getState().lastEvent===event+'9992'&&window.ManCaveGameDayFX.getState().showing,realtimeEvent);
+ console.log('PASS NFL actual three-receiver recovery: missed touchdown stays silent, next touchdown animates');
+
 
  // Actual college football wings, six-panel Analytics and Game Day FX on one shared stream.
  const collegeEvent='401999126',collegePages=[];
