@@ -175,7 +175,15 @@ const labels={int:'INTERCEPTION',fum:'FUMBLE RECOVERY',downs:'TURNOVER ON DOWNS'
 function extract(d,league='nfl'){
  const comp=d?.header?.competitions?.[0],teams=new Map(arr(comp?.competitors).map(t=>[id(t.team?.id),{...arr(d?.boxscore?.teams).find(y=>id(y.team?.id)===id(t.team?.id))?.team,...t.team}]));
  if(teams.size!==2||!Array.isArray(d?.drives?.previous))return [];
- const current=d.drives.current,prior=[...d.drives.previous];if(current?.id&&!prior.some(x=>x.id===current.id)&&/interception|\bINT\b/i.test([current.result?.text,current.result?.displayName,current.result?.abbreviation,current.result].filter(x=>typeof x==='string').join(' ')))prior.push(current);const drives=[...prior,...(current&&!prior.some(x=>x.id===current.id)?[current]:[])],out=[];
+ const current=d.drives.current,prior=[...d.drives.previous];
+ // ESPN may append the official interception play before updating the drive result.
+ // A typed interception at the end of the drive is sufficient; exclude reviews/no plays,
+ // scoring plays and ambiguous fumbles in the shared extraction below.
+ const currentLast=arr(current?.plays).filter(p=>p.id&&!/end of|timeout|two.minute warning/i.test(String(p.type?.text||''))).at(-1);
+ const currentResult=[current?.result?.text,current?.result?.displayName,current?.result?.abbreviation,current?.result].filter(x=>typeof x==='string').join(' ');
+ const currentType=String(currentLast?.type?.text||currentLast?.type?.abbreviation||'');
+ if(current?.id&&!prior.some(x=>x.id===current.id)&&(/\binterception\b|\bINT\b/i.test(currentResult)||/^(?:pass )?(?:interception|intercepted pass)(?: return)?$/i.test(currentType)))prior.push(current);
+ const drives=[...prior,...(current&&!prior.some(x=>x.id===current.id)?[current]:[])],out=[];
  const scoring=new Set(arr(d.scoringPlays).map(p=>id(p.id)));
  for(let i=0;i<prior.length;i++){
   const drive=prior[i],next=drives.slice(i+1).find(x=>x?.id!==drive.id),off=id(drive.team?.id);
