@@ -23,7 +23,7 @@ function identify(href){
 function settings(league){
  const hockey=league==='nhl',config=(hockey?g.ManCaveNHLConfig:g.ManCaveTDConfig)||{};
  const override=qs.get(hockey?'nhlfx':'tdfx');
- const enabled=override==='1'||(override!=='0'&&(hockey?config.enabled!==false:config.enabled===true));
+ const enabled=override==='1'||(override!=='0'&&config.enabled!==false);
  return {enabled,delay:clamp(!hockey&&qs.has('tdDelay')?qs.get('tdDelay'):config.delay)};
 }
 function renderer(){return game?.league==='nhl'?g.ManCaveNHLGoalFX:g.ManCaveTouchdownFX}
