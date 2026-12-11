@@ -93,14 +93,14 @@ function extractScoring(d,league='nfl'){
 }
 
 function detector(league='nfl'){
- let last=null,seen=new Set(),pending=new Map(),credits=new Map();
+ let last=null,baselineScores=null,seen=new Set(),pending=new Map(),credits=new Map();
  return {ingest(d,now=Date.now()){
   const c=d?.header?.competitions?.[0],state=c?.status?.type?.state||'';
   const valid=Array.isArray(d?.scoringPlays)||(league==='cfb'&&(Array.isArray(d?.drives?.previous)||Array.isArray(d?.plays)||state==='pre'));
   const scores=new Map(arr(c?.competitors).map(x=>[id(x.team?.id),x.score==null||x.score===''?NaN:Number(x.score?.value??x.score)]));
   if(!valid||!state||scores.size!==2||[...scores].some(([tid,n])=>!tid||!Number.isFinite(n)))return [];
   const events=extractScoring(d,league),snapshot={state,scores};
-  if(!last||state==='pre'){last=snapshot;pending.clear();credits.clear();events.forEach(e=>seen.add(e.id));return []}
+  if(!last||state==='pre'){last=snapshot;baselineScores=new Map(scores);pending.clear();credits.clear();events.forEach(e=>seen.add(e.id));return []}
   if(last.state==='post'){last=snapshot;events.forEach(e=>seen.add(e.id));return []}
   for(const [tid,n] of scores){
    const old=last.scores.get(tid);if(!Number.isFinite(old))continue;
@@ -111,7 +111,7 @@ function detector(league='nfl'){
    credits.set(tid,credit);
   }
   const current=new Set(events.map(e=>e.id));
-  for(const [key,item] of pending)if(!current.has(key)||now-item.at>45000)pending.delete(key);
+  for(const [key,item] of pending)if(!current.has(key)||now-item.at>(league==='nfl'&&item.e.kind==='fieldgoal'?180000:45000))pending.delete(key);
   for(const e of events){
    if(!seen.has(e.id)){seen.add(e.id);pending.set(e.id,{e,at:now})}
    else if(pending.has(e.id))pending.get(e.id).e=e;
@@ -120,7 +120,19 @@ function detector(league='nfl'){
   for(const [key,item] of pending){
    const credit=credits.get(item.e.tid);
    const required=item.e.points||6;
-   if(credit?.points>=required){credit.points-=required;pending.delete(key);out.push({...item.e,confirmedScore:scores.get(item.e.tid)})}
+   // A confirmed NFL field goal can arrive long after the team total changed.
+   // Verify the official cumulative scoring row's exact three-point increment,
+   // never a historical goal already included in our opening baseline.
+   let officialTarget=null;
+   if(league==='nfl'&&item.e.kind==='fieldgoal'){
+    const side=arr(c.competitors).find(x=>id(x.team?.id)===item.e.tid)?.homeAway;
+    const field=side==='home'?'homeScore':side==='away'?'awayScore':null;
+    const rows=arr(d.scoringPlays),index=rows.findIndex(x=>id(x.id)===key);
+    const row=rows[index],raw=field&&row?row[field]:null,prior=index>0&&field?rows[index-1][field]:0;
+    const target=raw==null||raw===''?NaN:Number(raw),previous=prior==null||prior===''?NaN:Number(prior);
+    if(field&&index>=0&&Number.isFinite(target)&&Number.isFinite(previous)&&target-previous===3&&target>baselineScores.get(item.e.tid)&&scores.get(item.e.tid)>=target)officialTarget=target;
+   }
+   if(credit?.points>=required||officialTarget!==null){if(credit)credit.points=Math.max(0,credit.points-required);pending.delete(key);out.push({...item.e,confirmedScore:officialTarget??scores.get(item.e.tid)})}
   }
   last=snapshot;
   return out.slice(-1);
