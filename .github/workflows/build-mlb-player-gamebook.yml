@@ -20,16 +20,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Import 1900–1949 historical player and team gamebooks
+      - name: Import 1950–1999 historical player and team gamebooks
         run: |
-          python3 scripts/build-mlb-player-gamebook.py --start 1900 --end 1949
+          python3 scripts/build-mlb-player-gamebook.py --start 1950 --end 1999
       - name: Publish only to encyclopedia branch
         run: |
           git config user.name "MCSB Historical Data"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add historical-data/mlb-player-gamebook
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Publish attributed 1900–1949 MLB player and team box scores"
+          git commit -m "Publish attributed 1950–1999 MLB player and team box scores"
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin encyclopedia-historical-data
             if git push origin HEAD:encyclopedia-historical-data; then exit 0; fi
