@@ -1,5 +1,6 @@
 
 import {db,auth,ref,set,update,onValue,signInWithEmailAndPassword,onAuthStateChanged,signOut} from './firebase.js';
+onValue(ref(db,'.info/serverTimeOffset'),s=>window.ManCaveTakeoverTest?.setClockOffset(s.val()),()=>{});
 const state={user:null,busy:false,message:'Checking Firebase session...',left:null,right:null,third:null,analytics:null,thirdMode:'keep',
  leftMode:'keep',rightMode:'keep',games:[],gameId:'',swap:false,gamesStatus:'Use Refresh to load actual ESPN games.'};
 
@@ -55,8 +56,8 @@ function fxTestRender(){
  node.querySelector('#fxTestSend').onclick=async()=>{
   if(blocked||fxTestBusy)return;
   fxTestBusy=true;fxTestMessage='Sending test…';fxTestRender();
-  const now=Date.now(),id='fx-'+now.toString(36)+'-'+Math.random().toString(36).slice(2,10),patch={};
-  for(const side of targets){const v=state[side];patch[side+'/fxTest']={id,league:fxTestLeague,effect:fxTestEffect,eventId:String(v.eventId||''),at:now+2000,expires:now+17000,...(fxTestLeague==='nhl'&&!matches(side)?{preview:true,assignmentKey:api.assignmentKey(v)}:{})};}
+  const now=api.serverNow(),id='fx-'+now.toString(36)+'-'+Math.random().toString(36).slice(2,10),patch={};
+  for(const side of targets){const v=state[side];patch[side+'/fxTest']={id,league:fxTestLeague,effect:fxTestEffect,eventId:String(v.eventId||''),at:now+4000,expires:now+19000,...(fxTestLeague==='nhl'&&!matches(side)?{preview:true,assignmentKey:api.assignmentKey(v)}:{})};}
   try{await update(ref(db,'screens'),patch);fxTestMessage='Firebase accepted the test for '+targets.map(x=>names[x]).join(', ')+'. Look for TEST ONLY on the TVs. This is not a device receipt.';}
   catch(e){fxTestMessage='Test send failed: '+String(e.code||e.message||e)}
   finally{fxTestBusy=false;fxTestRender()}
