@@ -286,7 +286,10 @@ function pump(){
  if(shown||flashActive()||Date.now()<alertHoldUntil)return;
  if(shotQueue.length){const item=shotQueue.shift();if(Date.now()-item.at<=8000){item.cb();return}}
  if(!queue.length||!lastLive)return;
- const item=queue.shift(),el=document.createElement('div');el.id='wingFxTakeover';el.className=item.type==='foulout'?'fx-foulout':'';
+ renderPersonnel(queue.shift());
+}
+function renderPersonnel(item){
+ const el=document.createElement('div');el.id='wingFxTakeover';el.className=item.type==='foulout'?'fx-foulout':'';
  if(item.type==='foulout'){const p=item.player;el.innerHTML='<h1>FOULED OUT</h1><div class="fx-single">'+photo(p)+'</div><h2>'+esc(p.name)+'</h2><div class="fx-final">'+p.stats.map((v,i)=>'<div>'+esc(v)+'<small>'+['PTS','REB','AST','STL','BLK','MIN'][i]+'</small></div>').join('')+'</div>'}
  else el.innerHTML='<h1>SUBSTITUTION</h1><h2 class="fx-out">OUT</h2>'+group(item.out)+'<h2 class="fx-in">IN</h2>'+group(item.in);
  document.body.appendChild(el);shown=true;timer=setTimeout(()=>{el.remove();shown=false;timer=null;pump()},5000);
@@ -314,7 +317,7 @@ function snapshot(data,ranked,players,active){
  for(const [id,p] of people)if(p.fouls!==null)priorFouls.set(id,p.fouls);
  initialized=true;setTimeout(pump,350);
 }
-window.WingFX={snapshot,shotDetails,shotState:key=>streaks.at.get(String(key)),deferShot:cb=>{if(!shown)return false;shotQueue=[{cb,at:Date.now()}];return true}};
+window.WingFX={demo:type=>{if(shown||flashActive()||!['sub','foulout'].includes(type))return false;const p={name:'TEST PLAYER',photo:'',stats:['24','6','4','1','1','28']};renderPersonnel(type==='foulout'?{type,player:p}:{type,out:[{...p,name:'TEST PLAYER OUT'}],in:[{...p,name:'TEST PLAYER IN'}]});return true;},snapshot,shotDetails,shotState:key=>streaks.at.get(String(key)),deferShot:cb=>{if(!shown)return false;shotQueue=[{cb,at:Date.now()}];return true}};
 setInterval(pump,150);
 })();
 </script><script>
@@ -660,14 +663,14 @@ const api={
   }
   return false;
  },
- demo:()=>{
+ demo:(points=3)=>{
   const player={id:'demo',name:'SAMPLE PLAYER',headshot:'',points:24,teamId:'demo'};
   const shot=[
    {p:{athleteId:'demo',shootingPlay:true,scoringPlay:true,scoreValue:2,coordinate:{x:25,y:4},period:{number:4},clock:{displayValue:'03:24'}},key:'1',order:1},
    {p:{athleteId:'demo',shootingPlay:true,scoringPlay:false,scoreValue:0,coordinate:{x:40,y:17}},key:'2',order:2},
    {p:{athleteId:'demo',shootingPlay:true,scoringPlay:true,scoreValue:3,pointsAttempted:3,coordinate:{x:4,y:4},text:'makes three point jumper',period:{number:4},clock:{displayValue:'02:10'}},key:'3',order:3}
   ];
-  const c={shots:shot,all:shot,shooter:()=>player};display(shot[2],c,true);
+  const c={shots:shot,all:shot,shooter:()=>player};display(points===2?shot[0]:shot[2],c,true);
  }
 };
 window.ManCaveNbaFlash=Object.freeze(api);
@@ -918,14 +921,14 @@ const api={
   }
   return false;
  },
- demo:()=>{
+ demo:(points=3)=>{
   const player={id:'demo',name:'SAMPLE PLAYER',headshot:'',points:24,teamId:'demo'};
   const shot=[
    {p:{athleteId:'demo',shootingPlay:true,scoringPlay:true,scoreValue:2,coordinate:{x:25,y:4},period:{number:4},clock:{displayValue:'03:24'}},key:'1',order:1},
    {p:{athleteId:'demo',shootingPlay:true,scoringPlay:false,scoreValue:0,coordinate:{x:40,y:17}},key:'2',order:2},
    {p:{athleteId:'demo',shootingPlay:true,scoringPlay:true,scoreValue:3,pointsAttempted:3,coordinate:{x:4,y:4},text:'makes three point jumper',period:{number:4},clock:{displayValue:'02:10'}},key:'3',order:3}
   ];
-  const c={shots:shot,all:shot,shooter:()=>player};display(shot[2],c,true);
+  const c={shots:shot,all:shot,shooter:()=>player};display(points===2?shot[0]:shot[2],c,true);
  }
 };
 window.ManCaveCbbFlash=Object.freeze(api);
