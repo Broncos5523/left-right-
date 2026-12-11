@@ -17,13 +17,22 @@ EVENTS={
 2018:("team delle donne","team parker"),2019:("team delle donne","team wilson"),
 2021:("team usa","team wnba"),2022:("team stewart","team wilson"),2023:("team stewart","team wilson"),
 2024:("team usa","team wnba"),2025:("team clark","team collier"),2026:("team coop","team spoon")}
+# Explicit Cup championship games only; qualifying games stay REG.
+CUP_FINALS={
+"401353913":(2021,"2021-08-12","Seattle Storm","Connecticut Sun",79,57),
+"401430112":(2022,"2022-07-26","Chicago Sky","Las Vegas Aces",83,93),
+"401507376":(2023,"2023-08-15","Las Vegas Aces","New York Liberty",63,82),
+"401677672":(2024,"2024-06-25","New York Liberty","Minnesota Lynx",89,94),
+"401736430":(2025,"2025-07-01","Minnesota Lynx","Indiana Fever",59,74),
+"401857321":(2026,"2026-06-30","New York Liberty","Las Vegas Aces",93,85)}
+CUP_REFS=["https://developer.sportradar.com/basketball/docs/wnba-ig-playoffs","https://www.wnba.com/commissioners-cup/2023/about-the-cup","https://www.wnba.com/game/lva-vs-nyl-1052600001"]
 def main():
     links={str(r["espnPlayerId"]):str(r["wnbaStatsPlayerId"]) for r in rb.read(CROSS/"player-crosswalk.json") if r["status"]=="repeated_game_stat_match"}
     assert len(links)==len(set(links.values()))
     career=collections.defaultdict(rb.bucket);season=collections.defaultdict(rb.bucket)
     team_season=collections.defaultdict(rb.bucket);team_history=collections.defaultdict(rb.bucket)
     unresolved=collections.defaultdict(rb.bucket);totals=collections.Counter();coverage=[]
-    games_seen=set();source_seen=set();player_seen=set();events=[]
+    games_seen=set();source_seen=set();player_seen=set();events=[];cup=[]
     def player(gid,y,phase,p,provider,c):
         raw=str(p["playerId"] if provider=="wnba_stats" else p["id"])
         pid=raw if provider=="wnba_stats" else links.get(raw)
@@ -59,7 +68,16 @@ def main():
                 assert sid not in source_seen;source_seen.add(sid)
             c["existingGames"]+=1
             t=g["espnTeams"]
-            if y in EVENTS and {norm(t["home"]),norm(t["away"])}==set(EVENTS[y]):
+            if g["espnGameId"] in CUP_FINALS:
+                expected=CUP_FINALS[g["espnGameId"]]
+                assert (y,g["date"][:10],t["home"],t["away"],t["homeScore"],t["awayScore"])==expected
+                assert g["phase"]=="REG"
+                g={**g,"originalPhase":g["phase"],"phase":"CUP","eventCategory":"commissioners_cup_championship","classificationReferences":CUP_REFS}
+                cup.append({"year":y,"gameId":gid,"date":g["date"],"teams":t,"originalPhase":"REG","phase":"CUP","hasSelectedPlayerBox":bool(g["playerProvider"]),"references":CUP_REFS})
+                c["cupFinalGames"]+=1
+                c["cupFinalPlayerRows"]+=len(g["players"])
+                if not g["playerProvider"]:c["cupFinalsMissingPlayerBox"]+=1
+            elif y in EVENTS and {norm(t["home"]),norm(t["away"])}==set(EVENTS[y]):
                 assert not sid,("event unexpectedly matched league schedule",gid)
                 g={**g,"originalPhase":g["phase"],"phase":"SPECIAL","eventCategory":"non_league_special_event"}
                 events.append({"year":y,"gameId":gid,"date":g["date"],"teams":t,"originalPhase":g["originalPhase"],"phase":"SPECIAL","hasSelectedPlayerBox":bool(g["playerProvider"])})
@@ -133,10 +151,12 @@ def main():
     assert sum(b["games"] for b in team_season.values())==totals["teamRows"]
     for name,values in [("player-career",career),("player-season",season),("unresolved-player-season",unresolved),("team-season",team_season),("team-provider-id-history",team_history)]:
         rb.write_buckets(OUT/(name+".json"),values)
-    assert len(events)==totals["specialEventGames"] and totals["leagueGames"]+len(events)==len(games_seen)
+    assert len(events)==totals["specialEventGames"] and totals["leagueGames"]+len(events)+len(cup)==len(games_seen)
     assert len({e["year"] for e in events})==len(events)==len(EVENTS)
+    assert len(cup)==totals["cupFinalGames"]==len(CUP_FINALS)
+    rb.put(OUT/"cup-finals.json",cup)
     rb.put(OUT/"special-events.json",events)
-    report={"schema":2,"expandedGames":len(games_seen),"totals":dict(totals),"coverage":coverage,"canonicalPlayerIds":len({k[0] for k in career}),"playerCareerPhaseRows":len(career),"playerSeasonPhaseRows":len(season),"teamSeasonPhaseRows":len(team_season),"productionPromotionAllowed":False,"policy":"Expanded provisional archive, not official publication. Added games are schedule-corrobated by the same upstream provider, not independently authenticated. Team links are season-specific one-to-one candidate mappings; provider ID history is not verified franchise history. One team-stat provider per team-game. Unknown metrics remain null; unresolved players remain separate. SPECIAL event phase is isolated from REG and POST for player and team aggregates; raw original phase retained."}
+    report={"schema":2,"expandedGames":len(games_seen),"totals":dict(totals),"coverage":coverage,"canonicalPlayerIds":len({k[0] for k in career}),"playerCareerPhaseRows":len(career),"playerSeasonPhaseRows":len(season),"teamSeasonPhaseRows":len(team_season),"productionPromotionAllowed":False,"policy":"Expanded provisional archive, not official publication. Added games are schedule-corrobated by the same upstream provider, not independently authenticated. Team links are season-specific one-to-one candidate mappings; provider ID history is not verified franchise history. One team-stat provider per team-game. Unknown metrics remain null; unresolved players remain separate. SPECIAL and CUP event phases are isolated from REG and POST for player and team aggregates; raw original phase retained."}
     rb.put(OUT/"manifest.json",report)
     print("WNBA_EXPANDED_STAGE",json.dumps({k:v for k,v in report.items() if k!="coverage"},sort_keys=True),flush=True)
 if __name__=="__main__":main()
