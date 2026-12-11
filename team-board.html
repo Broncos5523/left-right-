@@ -242,7 +242,9 @@ if(['nba','wnba','cbb'].includes(sport)){
  // Share ONE scoreboard/PBP snapshot after the configured broadcast delay.
  // Both approved NBA and CBB flashes consume it rather than polling independently.
  if(['nba','cbb'].includes(sport))window.ManCaveBasketballSharedFeed=true;
- let nextFetchSeq=0,lastAppliedSeq=0;
+ let nextFetchSeq=0,lastAppliedSeq=0,pushSeq=0,pushState='inactive',pushOff=null;
+ const realtime=(()=>{try{return sport==='nba'&&window.parent!==window?window.parent.ManCaveRealtimeFeed:null}catch{return null}})();
+ const pushActive=()=>['connecting','push','reconnecting'].includes(pushState);
  band.textContent='ON COURT';
  const shared=(()=>{try{return window.parent!==window?window.parent.ManCaveSharedSports:null}catch{return null}})();let sharedSeq=0;
  const get=async()=>{if(shared)return shared.snapshot(sport,String(id),typeof AbortSignal.timeout==='function'?AbortSignal.timeout(15000):undefined);const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/'+path+'/summary?event='+encodeURIComponent(id),{cache:'no-store'});if(!r.ok)throw Error('ESPN HTTP '+r.status);return {summary:await r.json()}};
@@ -300,10 +302,12 @@ if(['nba','wnba','cbb'].includes(sport)){
   }catch(e){meta.textContent='BASKETBALL FEED UNAVAILABLE · RETRYING';app.querySelector('.note').textContent='Unable to refresh current-game box score: '+e.message}
  }
  async function update(){
+  if(pushActive())return;
   if(!id){meta.textContent='SELECT A LIVE GAME TO LOAD STATS';return}
   const seq=++nextFetchSeq;
   try{
    const packet=await get(),data=packet.summary;
+   if(pushActive())return;
    if(shared&&packet.seq<=sharedSeq)return;if(shared)sharedSeq=packet.seq;
    if(shared){data.__sharedReleaseAt=shared.localAt(packet.releaseAt);}
    const commit=()=>{if(seq<=lastAppliedSeq)return;lastAppliedSeq=seq;apply(data);};
@@ -312,6 +316,14 @@ if(['nba','wnba','cbb'].includes(sport)){
    else if(broadcastDelayMs)setTimeout(commit,broadcastDelayMs);
    else commit();
   }catch(e){meta.textContent='BASKETBALL FEED UNAVAILABLE · RETRYING';app.querySelector('.note').textContent='Unable to refresh current-game box score: '+e.message}
+ }
+ if(realtime?.eligible(sport,id)){
+  pushOff=realtime.subscribe(sport,id,packet=>{
+   if(packet.seq<=pushSeq)return;pushSeq=packet.seq;const seq=++nextFetchSeq;
+   const commit=()=>{if(seq<=lastAppliedSeq)return;lastAppliedSeq=seq;apply(packet.summary);window.__ManCaveNBASync={transport:'push',snapshotSeq:packet.seq,releaseAt:packet.localReleaseAt}};
+   if(window.ManCaveSync?.managed)window.ManCaveSync.submit('basketball',commit,packet.localReleaseAt);else setTimeout(commit,Math.max(0,packet.localReleaseAt+broadcastDelayMs-Date.now()));
+  },state=>{pushState=state;if(state==='fallback'){window.__ManCaveNBASync={transport:'fallback',snapshotSeq:pushSeq};update()}});
+  window.addEventListener('pagehide',()=>pushOff?.(),{once:true});
  }
  update();setInterval(update,5000);
 }
