@@ -97,6 +97,9 @@ def main():
                 assert stats["reb"]==stats["oreb"]+stats["dreb"]
                 assert 0<=stats["fg3m"]<=stats["fgm"]<=stats["fga"] and stats["fg3m"]<=stats["fg3a"]<=stats["fga"] and 0<=stats["ftm"]<=stats["fta"]
                 match=[pid for pid in roster[tid] if norm(names.get(pid,""))==norm(name)]
+                # Archive abbreviates this specific historical player, not a fuzzy surname join.
+                if not match and (year,gid,tid,name)==(1995,"29400387","1610612755","Clarence Weatherspoon"):
+                    if names.get("221")=="Clar. Weatherspoon" and "221" in roster[tid]:match=["221"]
                 if len(match)!=1:unresolved.append({"name":name,"teamId":tid,"candidates":match,"stats":stats});continue
                 players.append({"playerId":match[0],"name":name,"teamId":tid,"stats":stats})
             assert total==(hs if tid==h else away)
