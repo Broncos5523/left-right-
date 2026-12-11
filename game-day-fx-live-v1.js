@@ -154,7 +154,7 @@ function processSnapshots(snapshots,selected,key,localAt,shared,wall=false){
  if(!showing&&status!=='overlay-unavailable'&&status!=='expired')status='watching';
 }
 const pilotBase='https://man-cave-realtime-engine.onrender.com';
-function wantsPilot(selected){return selected?.league==='nfl'&&qs.get('realtime')!=='0'&&(qs.get('realtime')==='1'||selected.event==='401873109')&&typeof EventSource==='function'}
+function wantsPilot(selected){return !!g.ManCaveRealtimeFeed?.eligible(selected?.league,selected?.event)}
 function startPilot(key){
  transport='connecting';const selected={...game};
  const fallback=reason=>{
