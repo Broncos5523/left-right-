@@ -292,7 +292,7 @@ function renderPersonnel(item){
  const el=document.createElement('div');el.id='wingFxTakeover';el.className=item.type==='foulout'?'fx-foulout':'';
  if(item.type==='foulout'){const p=item.player;el.innerHTML='<h1>FOULED OUT</h1><div class="fx-single">'+photo(p)+'</div><h2>'+esc(p.name)+'</h2><div class="fx-final">'+p.stats.map((v,i)=>'<div>'+esc(v)+'<small>'+['PTS','REB','AST','STL','BLK','MIN'][i]+'</small></div>').join('')+'</div>'}
  else el.innerHTML='<h1>SUBSTITUTION</h1><h2 class="fx-out">OUT</h2>'+group(item.out)+'<h2 class="fx-in">IN</h2>'+group(item.in);
- document.body.appendChild(el);shown=true;timer=setTimeout(()=>{el.remove();shown=false;timer=null;pump()},5000);
+ document.body.appendChild(el);if(!item.diagnosticTest)try{window.parent.ManCaveEventDiagnostics?.record({stage:'personnel',league:sport,game:qs.get('eventId'),kind:item.type,detail:'Confirmed lineup/foul change displayed'})}catch{}shown=true;timer=setTimeout(()=>{el.remove();shown=false;timer=null;pump()},5000);
 }
 function snapshot(data,ranked,players,active){
  const comp=data?.header?.competitions?.[0]||{},status=comp.status||{},live=status.type?.state==='in';
@@ -317,7 +317,7 @@ function snapshot(data,ranked,players,active){
  for(const [id,p] of people)if(p.fouls!==null)priorFouls.set(id,p.fouls);
  initialized=true;setTimeout(pump,350);
 }
-window.WingFX={demo:type=>{if(shown||flashActive()||!['sub','foulout'].includes(type))return false;const p={name:'TEST PLAYER',photo:'',stats:['24','6','4','1','1','28']};renderPersonnel(type==='foulout'?{type,player:p}:{type,out:[{...p,name:'TEST PLAYER OUT'}],in:[{...p,name:'TEST PLAYER IN'}]});return true;},snapshot,shotDetails,shotState:key=>streaks.at.get(String(key)),deferShot:cb=>{if(!shown)return false;shotQueue=[{cb,at:Date.now()}];return true}};
+window.WingFX={demo:type=>{if(shown||flashActive()||!['sub','foulout'].includes(type))return false;const p={name:'TEST PLAYER',photo:'',stats:['24','6','4','1','1','28']};renderPersonnel(type==='foulout'?{type,player:p,diagnosticTest:true}:{type,diagnosticTest:true,out:[{...p,name:'TEST PLAYER OUT'}],in:[{...p,name:'TEST PLAYER IN'}]});return true;},snapshot,shotDetails,shotState:key=>streaks.at.get(String(key)),deferShot:cb=>{if(!shown)return false;shotQueue=[{cb,at:Date.now()}];return true}};
 setInterval(pump,150);
 })();
 </script><script>
@@ -539,6 +539,7 @@ function plot(shots,lastKey){
   '</g>'+
  '</svg>';
 }
+const liveDiag=(stage,entry,c,extra={})=>{try{if(preview||usingArchive||window.parent===window)return;const q=new URLSearchParams(location.search);const clock=window.parent.ManCaveTakeoverTest;const local=Date.now(),server=clock?.serverNow?.()??local,due=Number.isFinite(c.releaseAt)?c.releaseAt+(window.ManCaveSync?.managed?window.ManCaveSync.delay*1000:broadcastDelayMs)+220:null;window.parent.ManCaveEventDiagnostics?.record({stage,league:q.get('sport'),game:eventId,event:String(entry.key),kind:Number(entry.p.scoreValue)===3?'three':'basket',team:team,source:'ESPN play by play',dueAt:due===null?null:due+server-local,lateMs:stage==='mounted'&&due!==null?local-due:null,...extra})}catch{}};
 function display(entry,c,sample=false){
  const p=entry?.p,player=c?.shooter(entry);
  if(!p||!player)return;
@@ -565,7 +566,7 @@ function display(entry,c,sample=false){
  '<span>'+esc(details.kind)+'<small>SHOT TYPE</small></span>'+
  '<span>'+esc(details.assist)+'<small>ASSISTED BY</small></span></div>'+
  '<div class="f-source">'+(sample?'SAMPLE GRAPHIC · NOT LIVE':usingArchive?'RECORDED ESPN GAME · ARCHIVE REPLAY':'ESPN PLAY BY PLAY · PROVIDER DELAY POSSIBLE')+'</div>';
- overlay.classList.add('active');document.body.classList.toggle('wing-hot-flash-active',overlay.classList.contains('wing-score-hot'));document.body.classList.toggle('wing-fire-basket-active',window.WingFX?.shotState(entry.key)?.wasHot===true);
+ overlay.classList.add('active');if(!sample)liveDiag('mounted',entry,c);document.body.classList.toggle('wing-hot-flash-active',overlay.classList.contains('wing-score-hot'));document.body.classList.toggle('wing-fire-basket-active',window.WingFX?.shotState(entry.key)?.wasHot===true);
  if(timer)clearTimeout(timer);
  timer=setTimeout(()=>{overlay.classList.remove('active');document.body.classList.remove('wing-hot-flash-active','wing-fire-basket-active');if(pending.length){const next=pending.shift();display(next.entry,next.c);}},remaining);
 }
@@ -596,7 +597,9 @@ function process(data){
  c.shotMakes.forEach(e=>seen.add(e.key));
  maxOrder=Math.max(maxOrder,...c.all.map(e=>e.order));
  if(phase!=='in'||!fresh.length)return;
+ for(const entry of fresh)liveDiag('detected',entry,c);
  if(shared){
+  for(const entry of fresh.slice(0,-1))liveDiag('superseded',entry,c,{detail:'Latest made basket prioritized'});
   // In LIVE wing mode, new scoreboard snapshots take priority over a backlog of
   // earlier 6/8-second animations. Otherwise several makes can lag by 45+ seconds.
   // Do not modify approved animation durations or visual layout.
@@ -808,6 +811,7 @@ function plot(shots,lastKey){
   '</g>'+
  '</svg>';
 }
+const liveDiag=(stage,entry,c,extra={})=>{try{if(preview||usingArchive||window.parent===window)return;const q=new URLSearchParams(location.search);const clock=window.parent.ManCaveTakeoverTest;const local=Date.now(),server=clock?.serverNow?.()??local,due=Number.isFinite(c.releaseAt)?c.releaseAt+(window.ManCaveSync?.managed?window.ManCaveSync.delay*1000:broadcastDelayMs)+220:null;window.parent.ManCaveEventDiagnostics?.record({stage,league:q.get('sport'),game:eventId,event:String(entry.key),kind:Number(entry.p.scoreValue)===3?'three':'basket',team:team,source:'ESPN play by play',dueAt:due===null?null:due+server-local,lateMs:stage==='mounted'&&due!==null?local-due:null,...extra})}catch{}};
 function display(entry,c,sample=false){
  const p=entry?.p,player=c?.shooter(entry);
  if(!p||!player)return;
@@ -834,7 +838,7 @@ function display(entry,c,sample=false){
  '<span>'+esc(details.kind)+'<small>SHOT TYPE</small></span>'+
  '<span>'+esc(details.assist)+'<small>ASSISTED BY</small></span></div>'+
  '<div class="f-source">'+(sample?'SAMPLE GRAPHIC · NOT LIVE':usingArchive?'RECORDED ESPN GAME · ARCHIVE REPLAY':'ESPN PLAY BY PLAY · PROVIDER DELAY POSSIBLE')+'</div>';
- overlay.classList.add('active');document.body.classList.toggle('wing-hot-flash-active',overlay.classList.contains('wing-score-hot'));document.body.classList.toggle('wing-fire-basket-active',window.WingFX?.shotState(entry.key)?.wasHot===true);
+ overlay.classList.add('active');if(!sample)liveDiag('mounted',entry,c);document.body.classList.toggle('wing-hot-flash-active',overlay.classList.contains('wing-score-hot'));document.body.classList.toggle('wing-fire-basket-active',window.WingFX?.shotState(entry.key)?.wasHot===true);
  if(timer)clearTimeout(timer);
  timer=setTimeout(()=>{overlay.classList.remove('active');document.body.classList.remove('wing-hot-flash-active','wing-fire-basket-active');if(pending.length){const next=pending.shift();display(next.entry,next.c);}},remaining);
 }
@@ -868,7 +872,9 @@ function process(data){
  c.shotMakes.forEach(e=>seen.add(e.key));
  maxOrder=Math.max(maxOrder,...c.all.map(e=>e.order));
  if(phase!=='in'||!fresh.length)return;
+ for(const entry of fresh)liveDiag('detected',entry,c);
  if(shared){
+  for(const entry of fresh.slice(0,-1))liveDiag('superseded',entry,c,{detail:'Latest made basket prioritized'});
   // In LIVE wing mode, new scoreboard snapshots take priority over a backlog of
   // earlier 6/8-second animations. Otherwise several makes can lag by 45+ seconds.
   // Do not modify approved animation durations or visual layout.
