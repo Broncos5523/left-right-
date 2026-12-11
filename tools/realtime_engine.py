@@ -116,7 +116,7 @@ class RealtimeJournal:
         self.games=OrderedDict()
         self.seq=self.clock()*1000
 
-    def observe(self, league, event, summary):
+    def observe(self, league, event, summary, source='espn-summary', source_changed=False):
         event=str(event)
         if league not in LEAGUES or not re.fullmatch(r"\d{5,15}",event):
             raise ValueError("invalid game")
@@ -145,9 +145,10 @@ class RealtimeJournal:
                 game["seen"].add(pid)
                 if state=="pre" or prev=="post":continue
                 stamp=p["providerAt"]
+                if source_changed and stamp is None:continue
                 if stamp is not None and observed-stamp>MAX_AGE_MS:continue
                 self.seq+=1
-                fresh.append({**p,"id":league+":"+event+":"+pid,
+                fresh.append({**p,"source":source,"id":league+":"+event+":"+pid,
                               "seq":self.seq,"league":league,"event":event,
                               "observedAt":observed,"releaseAt":observed+LEAD_MS,
                               "expiresAt":observed+LEAD_MS+8000,
