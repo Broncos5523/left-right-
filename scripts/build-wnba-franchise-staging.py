@@ -20,7 +20,7 @@ def main():
     for fid,name,a,b in ERAS:
         for y in range(a,b+1):
             k=(y,norm(name));assert k not in lookup,k;lookup[k]=fid
-    links={str(r["espnPlayerId"]):str(r["wnbaStatsPlayerId"]) for r in rb.read(CROSS/"player-crosswalk.json") if r["status"]=="repeated_game_stat_match"}
+    links={str(r["espnPlayerId"]):str(r["wnbaStatsPlayerId"]) for r in rb.read(CROSS/"player-crosswalk.json") if r["status"]in ("repeated_game_stat_match","official_profile_game_match")}
     careers=collections.defaultdict(rb.bucket);seasons=collections.defaultdict(rb.bucket)
     pc=collections.defaultdict(rb.bucket);ps=collections.defaultdict(rb.bucket)
     standings=collections.defaultdict(collections.Counter);unknown=collections.Counter();totals=collections.Counter()
