@@ -168,6 +168,62 @@ try{
  assert.deepEqual(errors,[]);
  console.log('PASS interception receivers: same shared start, approved wing FX, analytics detail, eight-second cleanup, no next drive required');
 
+ // Exercise every remaining scoring/turnover renderer and NHL special at the actual shared release.
+ for(const [i,spec] of [
+  ['nfl','pick6',6,'Interception Return Touchdown','Courtland Sutton 32 Yd Interception Return',8000],
+  ['nfl','fieldgoal',3,'Field Goal','Courtland Sutton 42 Yd Field Goal',8000],
+  ['nfl','safety',2,'Safety','Safety',8000],
+  ['nfl','fum',0,'Fumble Recovery','Fumble recovered by defense',8000],
+  ['nfl','downs',0,'Pass Incompletion','Incomplete on fourth down',8000],
+  ['cfb','touchdown',6,'Rushing Touchdown','Courtland Sutton 12 Yd Run',8000],
+  ['cfb','pick6',6,'Interception Return Touchdown','Courtland Sutton 32 Yd Interception Return',8000],
+  ['cfb','fieldgoal',3,'Field Goal','Courtland Sutton 42 Yd Field Goal',8000],
+  ['cfb','safety',2,'Safety','Safety',8000],
+  ['cfb','int',0,'Interception','Pass intercepted by defense',8000],
+  ['cfb','fum',0,'Fumble Recovery','Fumble recovered by defense',8000],
+  ['cfb','downs',0,'Pass Incompletion','Incomplete on fourth down',8000],
+  ['nhl','pp',1,'Goal','David Pastrnak scores power play goal',5000],
+  ['nhl','hat',3,'Goal','David Pastrnak scores wrist shot goal',10000]
+ ].entries()){
+  const [league,kind,points,type,description,duration]=spec,ev=String(401999100+i),hockeyGame=league==='nhl',abbr=league==='cfb'?'ARIZ':'DEN';
+  const baseData=hockeyGame?hockey({event:ev,score:kind==='hat'?2:0,plays:kind==='hat'?['first','second']:[]}):football({event:ev,league,abbr});
+  if(!hockeyGame)baseData.drives={previous:[],current:{id:'a',team:{id:'13'},plays:[]}};
+  feeds.set(ev,baseData);
+  for(let j=0;j<pages.length;j++){
+   const side=['left','right','analytics'][j],assignment=hockeyGame?hockeyAssignment(side):footballAssignment(side);
+   assignment.eventId=ev;if(side==='analytics')assignment.league=league==='cfb'?'NCAAF':league.toUpperCase();else assignment.game=league+'-'+ev;
+   await assign(pages[j],side,assignment);
+  }
+  await advance(pages,5000);
+  for(const page of pages)await until(page,()=>window.ManCaveGameDayFX.getState().status==='watching');
+  let next;
+  if(hockeyGame){
+   next=hockey({event:ev,score:points,plays:kind==='hat'?['first','second','third']:[kind]});
+   next.scoringPlays.at(-1).text=description;
+   if(kind==='hat')next.scoringPlays.forEach((p,j)=>p.clock={displayValue:['12:00','10:00','08:00'][j]});
+  }else if(points){
+   next=football({event:ev,league,abbr,score:points,plays:[kind]});Object.assign(next.scoringPlays[0],{type:{text:type},text:description,scoreValue:points});
+  }else{
+   next=structuredClone(baseData);next.drives={previous:[{id:'a',team:{id:'13'},result:kind==='fum'?'Fumble':kind==='int'?'INT':'Downs',plays:[{id:kind,type:{text:type},text:description,start:{down:4},period:{number:2},clock:{displayValue:'03:45'}}]}],current:{id:'b',team:{id:'7'}}};
+  }
+  const counts=await Promise.all(pages.map(p=>p.evaluate(()=>window.__FX_STARTS__.length)));
+  feeds.set(ev,next);await advance(pages,5000);
+  for(const page of pages)await until(page,()=>window.ManCaveGameDayFX.getState().queued===1);
+  await advance(pages,Math.max(0,due(ev)-mockNow-1));
+  for(let j=0;j<pages.length;j++)assert.equal(await pages[j].evaluate(()=>window.__FX_STARTS__.length),counts[j],league+' '+kind+' early');
+  await advance(pages,1);
+  for(const page of pages)await until(page,()=>window.ManCaveGameDayFX.getState().showing);
+  const starts=await Promise.all(pages.map(p=>p.evaluate(()=>window.__FX_STARTS__.at(-1).at)));assert.equal(new Set(starts).size,1,league+' '+kind+' synchronization');
+  const selector=hockeyGame?'.nhlgfx':'.tdfx';
+  for(const page of pages)assert.equal(await page.frameLocator('#board').locator(selector).count(),1);
+  await advance(pages,duration-100);
+  for(const page of pages)assert.equal(await page.frameLocator('#board').locator(selector).count(),1,league+' '+kind+' duration');
+  await advance(pages,110);
+  for(let j=0;j<pages.length;j++){assert.equal(await pages[j].frameLocator('#board').locator(selector).count(),0);assert.equal(await pages[j].evaluate(()=>window.__FX_STARTS__.length),counts[j]+1);}
+  console.log('PASS takeover timing',league,kind,duration+'ms','all three receivers, no early start, no duplicate, automatic cleanup');
+ }
+
+
 
  const initial={left:footballAssignment('left'),right:footballAssignment('right'),analytics:footballAssignment('analytics'),third:{type:'broncos-legends',view:'random'}};
  const ctx=await context({width:390,height:844},initial);contexts.push(ctx);const phone=await ctx.newPage();phone.on('pageerror',e=>errors.push(String(e)));
