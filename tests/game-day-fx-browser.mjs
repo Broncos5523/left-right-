@@ -142,7 +142,8 @@ try{
  const intBase=football({abbr:'NE'});
  intBase.drives={previous:[],current:{id:'live-drive',team:{id:'13'},plays:[]}};
  feeds.set('401999001',intBase);
- for(let i=0;i<pages.length;i++)await assign(pages[i],['left','right','analytics'][i],footballAssignment(['left','right','analytics'][i]));
+ // Reassignment from a legacy sender can omit touchdownFX. It must stay enabled by default.
+ for(let i=0;i<pages.length;i++){const value=footballAssignment(['left','right','analytics'][i]);delete value.touchdownFX;await assign(pages[i],['left','right','analytics'][i],value);}
  await advance(pages,5000);
  for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().status==='watching');
  const intPlay={id:'live-interception',type:{text:'Interception'},text:'Pass intercepted by J. Jones',period:{number:1},clock:{displayValue:'08:21'}};
