@@ -10,7 +10,11 @@ const assignmentKey=v=>JSON.stringify([v?.type||'',v?.game||'',v?.league||'',Str
 const canPreview=v=>!!v?.type&&['team','analytics','broncos-legends','broncos-moments','gta-map','gta-gallery','upcoming','live','wrestling','rotation','gta6','gta-neon','gta-street','gta-crew','gta-firefight'].includes(v.type);
 const supports=(league,effect,kind)=>!!catalog[league]?.some(([id])=>id===effect)&&(!(league==='nba'||league==='cbb'||league==='wnba')||kind==='wing');
 const label=(league,effect)=>catalog[league]?.find(([id])=>id===effect)?.[1]||'Delivery check';
-const seen=new Set();let current=null,timer=0,stop=null;
+const seen=new Set();let current=null,timer=0,stop=null,clockOffset=0;
+const serverNow=()=>Date.now()+clockOffset;
+function setClockOffset(v){if(typeof v==='number'&&Number.isFinite(v))clockOffset=v;}
+const durationOf=(league,effect)=>league==='nhl'?(effect==='hat'?10000:effect==='pp'?5000:8000):['nfl','cfb'].includes(league)?8000:['nba','wnba','cbb'].includes(league)?(effect==='basket'?6000:effect==='three'?8000:5000):4000;
+function alignAnimations(node,elapsed){if(elapsed<=0||!node)return;try{for(const a of node.getAnimations?.({subtree:true})||[])a.currentTime=elapsed}catch{}}
 const frame=()=>document.getElementById('board');
 function cleanup(){clearTimeout(timer);timer=0;if(stop){stop();stop=null}}
 function show(c,v){
@@ -20,29 +24,30 @@ function show(c,v){
  const preview=c.preview===true&&c.league==='nhl'&&c.assignmentKey===assignmentKey(v)&&canPreview(v);
  if((!preview&&String(eid)!==String(v.eventId))||url.origin!==location.origin||!supports(c.league,c.effect,kindOf(v)))return;
  if(doc.querySelector('.tdfx,.nhlgfx,#nbaFlash.active,#wingFxTakeover'))return; // never cover a live celebration
- const k=kindOf(v),e=c.effect,league=c.league;let remove=()=>{},duration=4000,selector='';
+ const k=kindOf(v),e=c.effect,league=c.league,full=durationOf(league,e),elapsed=Math.max(0,serverNow()-c.at);let remove=()=>{},duration=full-elapsed,selector='';if(duration<=0)return;
  if(league==='nfl'||league==='cfb'){
   const college=league==='cfb',t={id:'12',abbreviation:'ARIZ',location:'Arizona',name:'Wildcats',displayName:'Arizona Wildcats',color:'CC0033',alternateColor:'0C234B'};
   const identity=college?g.ManCaveTouchdownFX?.collegeIdentity(t):null;
   const logo=college?identity?.logo:'https://a.espncdn.com/i/teamlogos/nfl/500/den.png';
   const event={id:c.id,league,kind:e,turnover:['int','fum','downs'].includes(e),abbr:college?'ARIZ':'DEN',team:college?'Arizona Wildcats':'Denver Broncos',schoolId:'12',identity,logo,face:logo,name:'TEST PLAYER',play:'SAMPLE '+label(league,e).toUpperCase(),period:4,clock:'02:10',away:'LV',home:'DEN',awayScore:10,homeScore:17,points:e==='fieldgoal'?3:e==='safety'?2:6};
-  if(!g.ManCaveTouchdownFX)return;duration=8000;remove=g.ManCaveTouchdownFX.mount(doc.body,k,event,duration,{fixed:true});selector='.tdfx';
+  if(!g.ManCaveTouchdownFX)return;remove=g.ManCaveTouchdownFX.mount(doc.body,k,event,duration,{fixed:true,elapsedMs:elapsed});selector='.tdfx';
  }else if(league==='nhl'){
   if(!g.ManCaveNHLGoalFX)return;
-  duration=e==='hat'?10000:e==='pp'?5000:8000;
-  remove=g.ManCaveNHLGoalFX.mount(doc.body,k,{id:c.id,abbr:'BOS',team:'Boston Bruins',name:'TEST PLAYER',away:'NYR',home:'BOS',awayScore:1,homeScore:3,period:3,clock:'02:10',shot:'WRIST SHOT',distance:'20 FT',assists:'SAMPLE',special:e==='goal'?'':e},duration,{fixed:true});selector='.nhlgfx';
+  
+  remove=g.ManCaveNHLGoalFX.mount(doc.body,k,{id:c.id,abbr:'BOS',team:'Boston Bruins',name:'TEST PLAYER',away:'NYR',home:'BOS',awayScore:1,homeScore:3,period:3,clock:'02:10',shot:'WRIST SHOT',distance:'20 FT',assists:'SAMPLE',special:e==='goal'?'':e},duration,{fixed:true,elapsedMs:elapsed});selector='.nhlgfx';
  }else if(['nba','wnba','cbb'].includes(league)){
-  if(e==='sub'||e==='foulout'){if(!w.WingFX?.demo?.(e))return;duration=5000;selector='#wingFxTakeover';}
-  else{const api=league==='cbb'?w.ManCaveCbbFlash:w.ManCaveNbaFlash;if(!api?.demo)return;api.demo(e==='basket'?2:3);duration=e==='basket'?6000:8000;selector='#nbaFlash.active';}
+  if(e==='sub'||e==='foulout'){if(!w.WingFX?.demo?.(e))return;selector='#wingFxTakeover';}
+  else{const api=league==='cbb'?w.ManCaveCbbFlash:w.ManCaveNbaFlash;if(!api?.demo)return;api.demo(e==='basket'?2:3);selector='#nbaFlash.active';}
  }
  if(selector&&!doc.querySelector(selector)){remove();return}
+ alignAnimations(selector?doc.querySelector(selector):null,elapsed);
  // Clearly distinguish every synthetic effect from a real sporting event.
  const badge=doc.createElement('div');badge.id='mancaveTakeoverTestBadge';badge.textContent='TEST ONLY · '+league.toUpperCase()+' · '+label(league,e).toUpperCase();
  badge.style.cssText='position:fixed;z-index:2147483647;top:3px;left:50%;transform:translateX(-50%);padding:6px 12px;background:#ffd54a;color:#111;font:bold 14px Arial,sans-serif;white-space:nowrap;border-radius:3px;pointer-events:none';
  doc.body.appendChild(badge);
  let done=false;stop=()=>{if(done)return;done=true;badge.remove();if(typeof remove==='function')remove()};
- timer=setTimeout(()=>{stop?.();stop=null;timer=0},duration);
- g.__ManCaveTakeoverTest={id:c.id,league,effect:e,at:Date.now(),mode:selector?'renderer':'delivery-only'};
+ timer=setTimeout(()=>{stop?.();stop=null;timer=0},Math.max(0,c.at+full-serverNow()));
+ g.__ManCaveTakeoverTest={id:c.id,league,effect:e,at:serverNow(),localAt:Date.now(),scheduledAt:c.at,lateMs:elapsed,mode:selector?'renderer':'delivery-only'};
 }
 function receive(v){
  const c=v?.fxTest;
@@ -50,12 +55,13 @@ function receive(v){
  if(current&&current.assignment!==assignment){cleanup();current=null}
  const preview=c?.preview===true&&c.league==='nhl'&&canPreview(v)&&c.assignmentKey===assignment;
  if(!c||!catalog[c.league]||(!preview&&(leagueOf(v)!==c.league||String(v.eventId)!==String(c.eventId)))||!supports(c.league,c.effect,kindOf(v)))return;
- if(typeof c.id!=='string'||!/^[a-z0-9-]{8,80}$/i.test(c.id)||!Number.isFinite(c.at)||!Number.isFinite(c.expires)||c.expires-c.at>30000||Date.now()>c.expires||c.at-Date.now()>15000||seen.has(c.id))return;
+ if(typeof c.id!=='string'||!/^[a-z0-9-]{8,80}$/i.test(c.id)||!Number.isFinite(c.at)||!Number.isFinite(c.expires)||c.expires-c.at>30000||serverNow()>c.expires||c.at-serverNow()>15000||seen.has(c.id))return;
  try{if(sessionStorage.getItem('mancave-last-fx-test')===c.id)return;sessionStorage.setItem('mancave-last-fx-test',c.id)}catch{}
  seen.add(c.id);if(seen.size>100)seen.delete(seen.values().next().value);
  cleanup();current={assignment,id:c.id};
- timer=setTimeout(()=>{timer=0;if(current?.id===c.id&&Date.now()<=c.expires)show(c,v)},Math.max(0,c.at-Date.now()));
+ const fire=()=>{timer=0;if(current?.id!==c.id||serverNow()>c.expires)return;const wait=c.at-serverNow();if(wait>0){timer=setTimeout(fire,wait);return}show(c,v)};
+ timer=setTimeout(fire,Math.max(0,c.at-serverNow()));
 }
-g.ManCaveTakeoverTest=Object.freeze({catalog,leagueOf,kindOf,supports,label,receive,assignmentKey,canPreview});
+g.ManCaveTakeoverTest=Object.freeze({catalog,leagueOf,kindOf,supports,label,receive,assignmentKey,canPreview,setClockOffset,serverNow,durationOf});
 g.addEventListener('pagehide',cleanup);
 })(window);
