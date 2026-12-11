@@ -131,8 +131,8 @@ console.log('PASS basketball wing banners: NBA and NCAAB rally fallback, validat
 
 const ncaaMaster=fs.readFileSync(new URL('../analytics-32-inch-ncaab-v4-full-lineup-preview.html',import.meta.url),'utf8');
 const nbaMaster=fs.readFileSync(new URL('../analytics-32-inch-nba-v3-locked.html',import.meta.url),'utf8');
-const boardStyle=x=>x.match(/<style>([\\s\\S]*?)<\\/style>/)?.[1];
-const panelTitles=x=>[...x.matchAll(/<h2[^>]*>(.*?)<\\/h2>/g)].map(m=>m[1]);
+const boardStyle=x=>x.slice(x.indexOf('<style>')+7,x.indexOf('</style>'));
+const panelTitles=x=>x.split('<h2>').slice(1).map(s=>s.split('</h2>')[0]);
 assert.ok(boardStyle(ncaaMaster));
 assert.equal(boardStyle(nbaMaster),boardStyle(ncaaMaster),'NBA must preserve NCAA master stylesheet exactly');
 assert.deepEqual(panelTitles(nbaMaster),panelTitles(ncaaMaster));
