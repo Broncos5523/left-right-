@@ -253,9 +253,30 @@ async function verifiedSummary(d,id){
  return d;
 }
 
-async function update(force=false){if(busy&&!force)return;const my=++token,id=selected;if(!valid(id))return;busy=true;try{let d=await request(BASE+'summary?event='+encodeURIComponent(id));if(my!==token)return;d=await verifiedSummary(d,id);if(my!==token)return;pollStatus=d.header?.competitions?.[0]?.status||null;pollEvent=id;pollFailures=0;const apply=()=>{if(selected!==id)return;render(d);last=d;lastId=id};if(window.ManCaveSync?.managed)window.ManCaveSync.submit('analytics',apply);else apply()}catch(e){if(my!==token)return;pollFailures++;if(lastId!==id){$('flow').innerHTML=empty('Game data unavailable',String(e.message||'Retrying automatically.').slice(0,230));$('periods').innerHTML=empty('No data');$('prob').innerHTML=empty('No data');$('stats').innerHTML=empty('No data');clearSix()}$('meta').innerHTML='<span class="error">FEED INTERRUPTED</span><small>'+esc(lastId===id?'Last successful data retained':'Waiting for ESPN')+'</small>'}finally{if(my===token)busy=false}}
+const realtimeCBB=(()=>{try{return window.parent!==window?window.parent.ManCaveRealtimeFeed:null}catch{return null}})();
+let cbbPushId='',cbbPushOff=null,cbbPushState='inactive',cbbPushSeq=0;
+const cbbPushActive=()=>['connecting','push','reconnecting'].includes(cbbPushState);
+function connectCBB(){
+ if(cbbPushId===selected)return cbbPushActive();
+ cbbPushOff?.();cbbPushOff=null;cbbPushId=selected;cbbPushSeq=0;cbbPushState='inactive';window.ManCaveSync?.clear('analytics');window.ManCaveSync?.clear('analytics-clock');token++;busy=false;
+ if(!realtimeCBB?.eligible('cbb',selected))return false;
+ const id=selected;
+ cbbPushOff=realtimeCBB.subscribe('cbb',id,packet=>{
+  if(selected!==id||cbbPushId!==id||packet.seq<=cbbPushSeq)return;
+  cbbPushSeq=packet.seq;
+  const d=packet.summary;
+  pollStatus=d.header?.competitions?.[0]?.status||null;pollEvent=id;pollFailures=0;
+  const apply=()=>{if(selected!==id||cbbPushId!==id)return;try{sourceName='ESPN · REALTIME';render(d);last=d;lastId=id;window.__ManCaveNBASync={transport:'push',snapshotSeq:packet.seq,releaseAt:packet.localReleaseAt}}catch(e){pollFailures++;console.warn('CBB realtime render',e)}};
+  if(window.ManCaveSync?.managed)window.ManCaveSync.submit('analytics',apply,packet.localReleaseAt);else setTimeout(apply,Math.max(0,packet.localReleaseAt-Date.now()));
+ },state=>{if(cbbPushId!==id)return;cbbPushState=state;if(state==='fallback'){window.__ManCaveNBASync={transport:'fallback',snapshotSeq:cbbPushSeq};update(true)}});
+ return cbbPushActive();
+}
+window.addEventListener('pagehide',()=>cbbPushOff?.(),{once:true});
+
+
+async function update(force=false){if(connectCBB())return;if(busy&&!force)return;const my=++token,id=selected;if(!valid(id))return;busy=true;try{let d=await request(BASE+'summary?event='+encodeURIComponent(id));if(my!==token)return;d=await verifiedSummary(d,id);if(my!==token)return;pollStatus=d.header?.competitions?.[0]?.status||null;pollEvent=id;pollFailures=0;const apply=()=>{if(selected!==id)return;render(d);last=d;lastId=id};if(window.ManCaveSync?.managed)window.ManCaveSync.submit('analytics',apply);else apply()}catch(e){if(my!==token)return;pollFailures++;if(lastId!==id){$('flow').innerHTML=empty('Game data unavailable',String(e.message||'Retrying automatically.').slice(0,230));$('periods').innerHTML=empty('No data');$('prob').innerHTML=empty('No data');$('stats').innerHTML=empty('No data');clearSix()}$('meta').innerHTML='<span class="error">FEED INTERRUPTED</span><small>'+esc(lastId===id?'Last successful data retained':'Waiting for ESPN')+'</small>'}finally{if(my===token)busy=false}}
 $('games').onchange=()=>{window.ManCaveSync?.clear('analytics');selected=$('games').value;const u=new URL(location.href);u.searchParams.set('event',selected);history.replaceState(null,'',u);$('match').textContent='NCAAB';$('flow').innerHTML=empty('Loading selected game…');$('periods').innerHTML=empty('Loading…');$('prob').innerHTML=empty('Loading…');$('stats').innerHTML=empty('Loading…');clearSix();update(true)};
-$('gameDate').onchange=()=>{if(scheduleBusy)return;scheduleDate=$('gameDate').value;selected='';games=[];lastId='';token++;busy=false;const u=new URL(location.href);u.searchParams.delete('event');if(scheduleDate)u.searchParams.set('date',scheduleDate);else u.searchParams.delete('date');history.replaceState(null,'',u);$('match').textContent=LEAGUE;$('flow').innerHTML=empty('Loading selected date…');$('periods').innerHTML=empty('Loading…');$('prob').innerHTML=empty('Loading…');$('stats').innerHTML=empty('Loading…');clearSix();list().catch(()=>{}).then(()=>update())};$('refresh').onclick=()=>list().catch(()=>{}).then(()=>update(true));
+$('gameDate').onchange=()=>{if(scheduleBusy)return;scheduleDate=$('gameDate').value;selected='';connectCBB();games=[];lastId='';token++;busy=false;const u=new URL(location.href);u.searchParams.delete('event');if(scheduleDate)u.searchParams.set('date',scheduleDate);else u.searchParams.delete('date');history.replaceState(null,'',u);$('match').textContent=LEAGUE;$('flow').innerHTML=empty('Loading selected date…');$('periods').innerHTML=empty('Loading…');$('prob').innerHTML=empty('Loading…');$('stats').innerHTML=empty('Loading…');clearSix();list().catch(()=>{}).then(()=>update())};$('refresh').onclick=()=>list().catch(()=>{}).then(()=>update(true));
 let pollStatus=null,pollFailures=0,pollEvent='';
 function pollInterval(){if(!selected)return 8000;if(pollFailures)return Math.min(30000,2000*Math.pow(2,Math.min(4,pollFailures-1)));if(pollEvent!==selected||!pollStatus)return 3000;const st=pollStatus.type||{},desc=[st.name,st.description,st.detail,st.shortDetail].join(' ');if(st.completed||st.state==='post')return 30000;if(st.state==='in'&&!/halftime|end of (?:the )?(?:first|second|third|fourth|\d|quarter|period|half)|delayed|suspended/i.test(desc))return 1000;return 8000}
 async function pollLoop(){try{if(!selected){await list();await update()}else await update()}catch(e){pollFailures++}finally{timer=setTimeout(pollLoop,pollInterval())}}
@@ -411,7 +432,7 @@ function syncDrought(a,d,t,who){
  runningClock?.ingest({id:selected,competition,plays:Array.isArray(d.plays)?d.plays:arr(d.plays?.allPlays)});paintDrought();
 }
 async function pollDroughtClock(){
- const ctx=clockContext;if(clockBusy||!ctx?.live||ctx.id!==selected||!runningClock)return;clockBusy=true;
+ const ctx=clockContext;if(cbbPushActive()||clockBusy||!ctx?.live||ctx.id!==selected||!runningClock)return;clockBusy=true;
  try{const stamp=ctx.date?new Date(ctx.date):new Date(),parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(stamp).map(x=>[x.type,x.value]));
  const tail='scoreboard?dates='+parts.year+parts.month+parts.day+'&groups=50&limit=500';
  const data=await fetchJSON((preferredHost==='ESPN alternate'?WEB:BASE)+tail,2500),event=arr(data.events).find(e=>String(e.id)===ctx.id),c=arr(event?.competitions)[0];
