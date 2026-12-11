@@ -198,4 +198,25 @@ class StreamTests(unittest.TestCase):
             for c in clients:c.close()
             server.shutdown();server.server_close()
 
+    def test_mlb_three_receivers_shared_snapshot(self):
+        event="401999127"
+        data={"header":{"id":event,"competitions":[{"status":{"type":{"state":"in"}}}]},"plays":[],"boxscore":{"players":[]},"winprobability":[{"homeWinPercentage":0.6}]}
+        relay.REALTIME=RealtimeJournal()
+        relay.REALTIME_ROUTER=ProviderRouter(lambda url:data,relay.REALTIME,interval=10)
+        server=relay.ThreadingHTTPServer(("127.0.0.1",0),relay.Handler)
+        threading.Thread(target=server.serve_forever,daemon=True).start()
+        url="http://127.0.0.1:"+str(server.server_port)+"/realtime/v1/baseball/"+event
+        clients=[]
+        try:
+            for i in range(3):clients.append(urllib.request.urlopen(url,timeout=6))
+            packets=[read_packet(c) for c in clients]
+            snapshots=[p["snapshots"][0] for p in packets]
+            self.assertEqual(len({s["seq"] for s in snapshots}),1)
+            self.assertEqual(len({s["releaseAt"] for s in snapshots}),1)
+            self.assertTrue(all(p["league"]=="mlb" and p["event"]==event for p in packets))
+            self.assertTrue(all(s["summary"]["winprobability"]==data["winprobability"] for s in snapshots))
+        finally:
+            for c in clients:c.close()
+            server.shutdown();server.server_close()
+
 if __name__=="__main__":unittest.main()
