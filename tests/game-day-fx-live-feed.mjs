@@ -24,3 +24,26 @@ for(const sport of ['football/nfl','hockey/nhl']){
  }
  assert.ok(verified,'No recent '+sport+' scoring summary could be verified');
 }
+
+
+/* Permanent regression reference: MIN/NE game reported by the TV operator.
+   Read ESPN and the real shared relay; never send an assignment or replay a past event. */
+const reportedEvent='401873109';
+for(const [source,url] of [
+ ['ESPN','https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event='+reportedEvent],
+ ['shared relay','https://man-cave-nhl-preview-relay.onrender.com/sync/nfl/'+reportedEvent]
+]){
+ try{
+  const packet=await json(url),summary=source==='ESPN'?packet:packet.summary;
+  assert.equal(String(summary?.header?.id),reportedEvent);
+  const actual=context.ManCaveFootballTurnoverFX.extract(summary,'nfl');
+  const drives=[...(summary.drives?.previous||[]),...(summary.drives?.current?[summary.drives.current]:[])];
+  const candidates=drives.flatMap(d=>(d.plays||[]).filter(p=>/intercept/i.test(String(p.type?.text||'')+' '+String(p.text||''))).map(p=>({drive:d.id,result:d.result,offense:d.team?.id,id:p.id,type:p.type?.text,text:p.text,period:p.period?.number,clock:p.clock?.displayValue})));
+  console.log('PATRIOTS LIVE DIAGNOSTIC',source,JSON.stringify({event:reportedEvent,interceptions:candidates.slice(-8),detected:actual.map(e=>({id:e.id,kind:e.kind,team:e.abbr,name:e.name,clock:e.clock}))}));
+  const confirmed=drives.filter(d=>/\binterception\b|\bINT\b/i.test([d.result?.text,d.result?.displayName,d.result?.abbreviation,d.result].filter(x=>typeof x==='string').join(' '))).flatMap(d=>(d.plays||[]).filter(p=>p.id&&/intercept/i.test(String(p.type?.text||'')+' '+String(p.text||''))&&!/no play|overturned|nullified|reversed|touchdown|penalty accepted/i.test(String(p.text||''))));
+  for(const play of confirmed)assert.ok(actual.some(e=>e.id===String(play.id)),'Reported game confirmed interception missing: '+play.id);
+ }catch(error){
+  if(error.code==='ERR_ASSERTION')throw error;
+  console.log('PATRIOTS LIVE DIAGNOSTIC',source,'feed unavailable:',String(error.message||error));
+ }
+}
