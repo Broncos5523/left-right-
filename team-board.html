@@ -145,6 +145,40 @@ app.style.setProperty('--accent',teamAccent({displayName:team}));
 const footballRallies={
 BUF:['BILLS MAFIA','00338D','C60C30'],MIA:['FINS UP','008E97','FC4C02'],NE:['DO YOUR JOB','002244','C60C30'],NYJ:['J-E-T-S! JETS! JETS! JETS!','125740','FFFFFF'],BAL:['RAVENS FLOCK','241773','9E7C0C'],CIN:['WHO DEY','FB4F14','000000'],CLE:['DAWG POUND','FF3C00','311D00'],PIT:['HERE WE GO','FFB612','101820'],HOU:['SWARM','03202F','A71930'],IND:['FOR THE SHOE','002C5F','A2AAAD'],JAX:['DUUUVAL','006778','D7A22A'],TEN:['TITAN UP','0C2340','4B92DB'],DEN:['BRONCOS COUNTRY','FB4F14','002244'],KC:['CHIEFS KINGDOM','E31837','FFB81C'],LV:['RAIDER NATION','A5ACAF','101010'],LAC:['BOLT UP','0080C6','FFC20E'],DAL:["HOW 'BOUT THEM COWBOYS",'003594','869397'],NYG:['BIG BLUE','0B2265','A71930'],PHI:['FLY EAGLES FLY','004C54','A5ACAF'],WSH:['RAISE HAIL','5A1414','FFB612'],CHI:['BEAR DOWN','C83803','0B162A'],DET:['ONE PRIDE','0076B6','B0B7BC'],GB:['GO PACK GO','203731','FFB612'],MIN:['SKOL VIKINGS','4F2683','FFC62F'],ATL:['RISE UP','A71930','000000'],CAR:['KEEP POUNDING','0085CA','101820'],NO:['WHO DAT','D3BC8D','101820'],TB:['FIRE THE CANNONS','D50A0A','FF7900'],ARI:['BIRD GANG','97233F','101010'],LAR:['RAMS HOUSE','003594','FFD100'],SF:['FAITHFUL TO THE BAY','AA0000','B3995D'],SEA:['GO HAWKS','002244','69BE28']};
 const footballSchoolRallies={...{'arizona':'BEAR DOWN','arizona state':'FORKS UP','alabama':'ROLL TIDE','auburn':'WAR EAGLE','georgia':'GO DAWGS','florida':'GO GATORS','lsu':'GEAUX TIGERS','tennessee':'GO VOLS','ohio state':'GO BUCKS','michigan':'GO BLUE','michigan state':'GO GREEN','penn state':'WE ARE PENN STATE','nebraska':'GO BIG RED','wisconsin':'ON WISCONSIN','purdue':'BOILER UP','texas':"HOOK 'EM HORNS",'oklahoma':'BOOMER SOONER','texas tech':"WRECK 'EM",'oklahoma state':'GO POKES','kansas':'ROCK CHALK','kansas state':'EMAW','kentucky':'GO BIG BLUE','texas a&m':"GIG 'EM",'north carolina':'GO HEELS','florida state':'GO NOLES','clemson':'GO TIGERS','usc':'FIGHT ON','oregon':'SCO DUCKS','washington':'GO DAWGS','washington state':'GO COUGS','colorado':'GO BUFFS','utah':'GO UTES','byu':'GO COUGS','boise state':'GO BRONCOS','nc state':'GO PACK','virginia tech':"LET'S GO HOKIES",'west virginia':"LET'S GO MOUNTAINEERS",'louisville':'GO CARDS','minnesota':'SKI-U-MAH','indiana':'GO HOOSIERS','south carolina':'GO GAMECOCKS','ole miss':'HOTTY TODDY','mississippi state':'HAIL STATE','missouri':'M-I-Z','vanderbilt':'ANCHOR DOWN','arkansas':'WOO PIG SOOIE','pittsburgh':'HAIL TO PITT','notre dame':'GO IRISH','miami':'GO CANES','iowa':'GO HAWKS','iowa state':'GO CYCLONES','baylor':'SIC EM BEARS','tcu':'GO FROGS','houston':'GO COOGS','smu':'PONY UP','ucf':'CHARGE ON','cincinnati':'GO BEARCATS','ucla':'GO BRUINS','oregon state':'GO BEAVS','army':'GO ARMY','navy':'GO NAVY','air force':'GO FALCONS','fresno state':'GO DOGS','san diego state':'GO AZTECS','app state':'GO APPS','james madison':'GO DUKES','marshall':'GO HERD','tulane':'ROLL WAVE','memphis':'GO TIGERS','ut san antonio':'BIRDS UP','utsa':'BIRDS UP','north dakota state':'GO BISON','montana':'GO GRIZ','montana state':'GO CATS','south dakota state':'GO JACKS'},...{"boston college":"FOR BOSTON","syracuse":"BLEED ORANGE","virginia":"WAHOOWA","wake forest":"GO DEACS","duke":"CAMERON CRAZIES","georgia tech":"RAMBLIN' WRECK","stanford":"GO STANFORD","california":"GO BEARS","smu":"PONY UP","rutgers":"R-U! RAH! RAH!","maryland":"FEAR THE TURTLE","northwestern":"GO U NORTHWESTERN","illinois":"I-L-L! I-N-I!","indiana":"HOO HOO HOOSIERS","minnesota":"SKI-U-MAH","iowa":"GO HAWKS","ucla":"8-CLAP","usc":"FIGHT ON","washington":"BOW DOWN","colorado":"SKO BUFFS","arizona state":"FORKS UP","byu":"RISE AND SHOUT","cincinnati":"DOWN THE DRIVE","houston":"GO COOGS"}};
+// A situation can retain its red-zone/down flag after a scoring or possession-ending play.
+// Only use a current scrimmage situation; a field goal, kickoff, punt or turnover is not a red-zone snap.
+function footballSituation(data,live,situation,status){
+ const list=x=>Array.isArray(x)?x:[];
+ const pick=x=>x&&typeof x==='object'?x:null;
+ const plays=[...list(data?.drives?.previous).flatMap(d=>list(d.plays)),...list(data?.drives?.current?.plays),...list(data?.plays)];
+ const summaryLast=pick(data?.situation?.lastPlay)||pick(data?.header?.competitions?.[0]?.situation?.lastPlay)||plays.at(-1);
+ const boardLast=pick(live?.situation?.lastPlay);
+ const play=boardLast||summaryLast||{};
+ const text=[play.type?.text,play.type?.abbreviation,play.text,play.shortText,play.description].filter(Boolean).join(' ');
+ const overturned=/no play|overturned|nullified|reversed/i.test(text);
+ const terminal=!overturned&&(play.scoringPlay===true||/\b(?:field goal|touchdown|extra point|two.point conversion|safety|kickoff|punt|interception|intercepted|turnover on downs|fumble recovery|fumble recovered)\b/i.test(text));
+ const phaseText=[status?.type?.description,status?.type?.detail,status?.type?.shortDetail].filter(Boolean).join(' ');
+ const breakInPlay=/halftime|end of (?:the )?(?:quarter|half|game)|intermission|suspended|delayed/i.test(phaseText);
+ const down=Number(situation.down??(String(situation.downDistanceText||situation.shortDownDistanceText||'').match(/^([1-4])(?:st|nd|rd|th)\b/i)||[])[1]);
+ const possession=situation.possession;
+ const possId=String(possession?.team?.id??possession?.id??situation.possessionId??(typeof possession==='object'?'':possession??''));
+ const competitors=list(live?.competitors).length?live.competitors:list(data?.header?.competitions?.[0]?.competitors);
+ const owner=competitors.find(x=>String(x.team?.id)===possId)||competitors.find(x=>x.possession===true||x.hasPossession===true);
+ const norm=x=>{const a=String(x||'').toUpperCase();return ({JAC:'JAX',WAS:'WSH',OAK:'LV',SD:'LAC',STL:'LAR'}[a]||a)};
+ const ownAbbr=norm(owner?.team?.abbreviation);
+ const loc=String(situation.possessionText||situation.downDistanceText||situation.shortDownDistanceText||'').match(/(?:^|\bat\s+)([A-Z]{2,5})\s*(\d{1,2})(?:\b|$)/i);
+ // The displayed location must be on the opponent's 1–20, not the offense's own 20.
+ const locationKnown=!!(loc&&ownAbbr&&competitors.some(x=>norm(x.team?.abbreviation)===norm(loc[1])));
+ const locationRed=locationKnown&&norm(loc[1])!==ownAbbr&&Number(loc[2])>=1&&Number(loc[2])<=20;
+ const explicit=situation.isRedZone===true||situation.isRedZone===1||situation.isRedZone==='true';
+ const validDown=Number.isInteger(down)&&down>=1&&down<=4;
+ // A new, explicitly identified first-down possession on a different play can resume
+ // normal alerts even if the separate summary still ends at the preceding scoring play.
+ const lastId=String(play.id||''),currentId=String(situation.lastPlay?.id||'');
+ const currentScrimmage=validDown&&!terminal&&!breakInPlay;
+ return {down:currentScrimmage?down:NaN,redZone:currentScrimmage&&(locationKnown?locationRed:explicit),deadBall:terminal||breakInPlay};
+}
+
 function setFootballBand(data,board,match,mode){
  const band=app.querySelector('.band');if(!band)return;
  const summary=data?.header?.competitions?.[0]||{};
@@ -164,14 +198,13 @@ function setFootballBand(data,board,match,mode){
  const clock=String(status.displayClock??summary.status?.displayClock??'');
  const clockParts=clock.match(/^(\d{1,2}):(\d{2})$/);
  const remaining=clockParts?Number(clockParts[1])*60+Number(clockParts[2]):(typeof status.clock==='number'?status.clock:NaN);
- const down=Number(situation.down??(String(situation.downDistanceText||situation.shortDownDistanceText||'').match(/^([1-4])(?:st|nd|rd|th)\b/i)||[])[1]);
- const redZone=situation.isRedZone===true||situation.isRedZone===1||situation.isRedZone==='true';
+ const {down,redZone,deadBall}=footballSituation(data,live,situation,status);
  if(completed)label='KEY PLAYERS';
  else if(state==='in'){
   if(period>4){label='OVERTIME';color='#00E5FF'}
-  else if(down===4){label='4TH DOWN';color='#FFD54A'}
-  else if(redZone){label='RED ZONE ALERT';color='#FF3838'}
-  else if((period===2||period===4)&&Number.isFinite(remaining)&&remaining>0&&remaining<=120){label='2 MIN DRILL';color='#39FF14'}
+  else if(!deadBall&&down===4){label='4TH DOWN';color='#FFD54A'}
+  else if(!deadBall&&redZone){label='RED ZONE ALERT';color='#FF3838'}
+  else if(!deadBall&&(period===2||period===4)&&Number.isFinite(remaining)&&remaining>0&&remaining<=120){label='2 MIN DRILL';color='#39FF14'}
  }
  band.textContent=label;band.style.color=color;
  band.style.fontSize=label.length>24?'clamp(10px,3.5vw,20px)':'';
