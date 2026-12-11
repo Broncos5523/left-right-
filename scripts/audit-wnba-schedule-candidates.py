@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Audit unmatched WNBA games against separately published league schedule, without publishing."""
+import collections,csv,datetime,hashlib,io,json,pathlib,re,urllib.request
+ROOT=pathlib.Path("wnba-unified-staging")
+OUT=pathlib.Path("wnba-schedule-audit")
+BASE="https://github.com/sportsdataverse/sportsdataverse-data/releases/download/wnba_stats_schedules/"
+def read(p):return json.loads(p.read_text())
+def put(p,d):
+    p.parent.mkdir(parents=True,exist_ok=True)
+    p.write_text(json.dumps(d,ensure_ascii=False,separators=(",",":"))+"\n")
+def norm(s):return " ".join(re.sub(r"[^a-z0-9]+"," ",str(s).lower()).split())
+def day(s):return datetime.date.fromisoformat(str(s)[:10])
+def signature(teams):return tuple(sorted((norm(t[0]),int(t[1])) for t in teams))
+def pair(teams):return tuple(sorted(norm(t[0]) for t in teams))
+def main():
+    totals=collections.Counter();coverage=[];sources=[];allids=set()
+    for y in range(1997,2027):
+        data=read(ROOT/"seasons"/f"{y}.json")
+        url=BASE+f"wnba_schedule_{y}.csv"
+        with urllib.request.urlopen(url,timeout=90) as f:raw=f.read(5_000_001)
+        assert len(raw)<=5_000_000
+        reader=csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
+        required=set("game_id season season_type game_date home_team_id home_team_name home_pts away_team_id away_team_name away_pts".split())
+        assert required<=set(reader.fieldnames),(y,reader.fieldnames)
+        schedule=collections.defaultdict(list);counts=collections.Counter()
+        for r in reader:
+            phase={"regular-season":"REG","playoffs":"POST"}.get(r["season_type"])
+            if not phase:counts["otherPhaseRows"]+=1;continue
+            assert int(r["season"])==y
+            try:
+                score=[int(r[k]) for k in ("home_pts","away_pts")]
+                if min(score)<0 or score[0]==score[1]:raise ValueError("invalid final")
+                d=day(r["game_date"])
+            except (ValueError,TypeError):
+                counts["nonFinalOrInvalidRows"]+=1;continue
+            schedule[r["game_id"]].append({"date":str(d),"phase":phase,"homeId":r["home_team_id"],"awayId":r["away_team_id"],"home":r["home_team_name"],"away":r["away_team_name"],"homeScore":score[0],"awayScore":score[1],"raw":r})
+        counts["scheduleGameIds"]=len(schedule)
+        counts["duplicateScheduleIds"]=sum(len(v)!=1 for v in schedule.values())
+        assert not allids.intersection(schedule);allids.update(schedule)
+        old_by_pair=collections.defaultdict(list)
+        linked=set()
+        for g in data["existingSpine"]:
+            t=g["espnTeams"];teams=[(t["home"],t["homeScore"]),(t["away"],t["awayScore"])]
+            old_by_pair[pair(teams)].append((day(g["date"]),signature(teams),g["gameId"]))
+            if g["wnbaStatsGameId"]:linked.add(str(g["wnbaStatsGameId"]))
+        audited=[]
+        for c in data["unmatchedCandidates"]:
+            s=c["sourceGame"];sid=str(s["sourceGameId"]);rows=schedule.get(sid,[])
+            reasons=[];matches=[];near=[]
+            if len(rows)!=1:reasons.append("missing_or_ambiguous_schedule_id")
+            if len(s["teams"])!=2:reasons.append("incomplete_team_box")
+            if s["issues"]:reasons.append("source_statistical_issues")
+            if not s["players"]:reasons.append("missing_player_box")
+            if len(rows)==1 and len(s["teams"])==2:
+                r=rows[0]
+                try:
+                    st=signature([(t["name"],t["stats"]["pts"]) for t in s["teams"].values()])
+                    rt=signature([(r["home"],r["homeScore"]),(r["away"],r["awayScore"])])
+                    if st!=rt or day(s["dateSource"])!=day(r["date"]) or s["phase"]!=r["phase"]:reasons.append("schedule_box_scope_or_score_conflict")
+                    if str(r["homeId"]) not in s["teams"] or str(r["awayId"]) not in s["teams"]:reasons.append("schedule_team_id_conflict")
+                    else:
+                        for side,marker in (("home"," vs. "),("away"," @ ")):
+                            if marker not in s["teams"][str(r[side+"Id"])]["matchup"]:reasons.append("schedule_home_away_conflict")
+                    for d,sg,eid in old_by_pair[pair([(r["home"],r["homeScore"]),(r["away"],r["awayScore"])])]:
+                        if abs((d-day(r["date"])).days)<=1:
+                            near.append(eid)
+                            if sg==rt:matches.append(eid)
+                except (ValueError,TypeError,KeyError):reasons.append("unreadable_game_identity")
+            if near:reasons.append("possible_existing_spine_overlap")
+            if c["identityStatus"]=="identity_review":reasons.append("prior_identity_review")
+            status="schedule_corroborated_candidate" if not reasons else "review_required"
+            counts[status]+=1
+            for reason in set(reasons):counts[reason]+=1
+            audited.append({"sourceGameId":sid,"status":status,"reasons":sorted(set(reasons)),"nearbyEspnGameIds":near,"nearbyExactScoreEspnGameIds":matches,"schedule":rows,"productionPromotionAllowed":False})
+        counts["unmatchedCandidates"]=len(audited)
+        counts["scheduleOnlyIds"]=len(set(schedule)-linked-{str(c["sourceGame"]["sourceGameId"]) for c in data["unmatchedCandidates"]})
+        assert counts["schedule_corroborated_candidate"]+counts["review_required"]==len(audited)
+        source={"year":y,"url":url,"sha256":hashlib.sha256(raw).hexdigest()};sources.append(source)
+        put(OUT/"seasons"/f"{y}.json",{"year":y,"source":source,"audit":audited,"scheduleOnlyIds":sorted(set(schedule)-linked-{str(c["sourceGame"]["sourceGameId"]) for c in data["unmatchedCandidates"]})})
+        report={"year":y,**counts};coverage.append(report);totals.update(counts)
+        print("WNBA_SCHEDULE_SEASON",json.dumps(report,sort_keys=True),flush=True)
+    report={"schema":1,"coverage":coverage,"totals":dict(totals),"sources":sources,"productionPromotionAllowed":False,"policy":"Leaguegamefinder schedule corroborates game log identity but shares WNBA Stats upstream; not independent authentication. Possible ESPN overlap within one day and any scope or statistical issue block candidate status. Schedule-only IDs are gap candidates, not automatically new games."}
+    put(OUT/"manifest.json",report)
+    print("WNBA_SCHEDULE_AUDIT",json.dumps({"totals":dict(totals),"productionPromotionAllowed":False},sort_keys=True),flush=True)
+if __name__=="__main__":main()
