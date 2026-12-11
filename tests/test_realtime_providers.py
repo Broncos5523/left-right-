@@ -22,6 +22,9 @@ class ProviderTests(unittest.TestCase):
         self.alt=game([play("old")])
         self.calls=[]
         def fetch(url):
+            if "sports.core.api.espn.com" in url:
+                self.calls.append("core")
+                return {"items":[]}
             primary="site.api" in url
             self.calls.append("primary" if primary else "alternate")
             result=self.primary if primary else self.alt
@@ -64,7 +67,7 @@ class ProviderTests(unittest.TestCase):
         self.router.interval=4
         self.router.poll("nfl",EVENT)
         self.router.poll("nfl",EVENT)
-        self.assertEqual(self.calls,["primary"])
+        self.assertEqual(self.calls,["primary","core"])
 
 
     def test_scoreboard_situation_same_game(self):
