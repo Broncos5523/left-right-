@@ -4,6 +4,7 @@ on:
     branches: [encyclopedia-historical-data]
     paths:
       - scripts/acquire-cfb-documentary-research.py
+      - scripts/reconcile-cfb-documentary-games.py
       - .github/workflows/acquire-cfb-documentary-research.yml
   workflow_dispatch:
 permissions:
@@ -16,10 +17,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: scripts
+          sparse-checkout: |
+            scripts
+            historical-data/ncaaf-gamebook
       - run: python3 scripts/acquire-cfb-documentary-research.py
+      - run: python3 scripts/reconcile-cfb-documentary-games.py
       - uses: actions/upload-artifact@v4
         with:
           name: cfb-documentary-acquisition
-          path: cfb-documentary-acquisition/
+          path: |
+            cfb-documentary-acquisition/
+            cfb-documentary-reconciliation/
           if-no-files-found: error
