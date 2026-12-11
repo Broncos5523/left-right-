@@ -1,0 +1,27 @@
+name: Verify Man Cave Realtime Engine shadow
+on:
+  push:
+    branches: [realtime-engine-v1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify server code and deterministic realtime journal
+        run: |
+          python -m py_compile tools/realtime_engine.py tools/nhl-preview-relay.py
+          python -m unittest discover -s tests -p test_realtime_engine.py -v
+      - name: Smoke test existing read-only relay health route
+        run: |
+          PORT=8876 python tools/nhl-preview-relay.py >/tmp/realtime-relay.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in {1..10}; do curl -fsS http://127.0.0.1:8876/health && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8876/health | python -c 'import json,sys; assert json.load(sys.stdin)["ok"]'
