@@ -73,6 +73,7 @@ def core_confirmed(summary,items,state,event):
     seen=state.get("coreSeen")
     if seen is None:
         state["coreSeen"]=ids
+        state["coreBaselineScores"]={str(x.get("team",{}).get("id")):x.get("score") for x in (summary.get("header",{}).get("competitions") or [{}])[0].get("competitors",[])}
         return []
     state["coreSeen"]=seen|ids
     candidates=state.setdefault("corePending",{})
@@ -119,7 +120,11 @@ def core_confirmed(summary,items,state,event):
             board=score((summary.get("scoreboardScores") or {}).get(tid))
             old=score(teams[tid].get("score"))
             # Exact official scoreboard score, never infer points from text alone.
-            if target is None or board!=target or old is None or target<old:continue
+            base=score(state.get("coreBaselineScores",{}).get(tid))
+            if target is None or board!=target or old is None or base is None or target<=base or target<old:continue
+            typ=str((p.get("type") or {}).get("text","")).lower()
+            points=3 if "field goal" in typ else 2 if "safety" in typ else 6
+            if target-old not in (0,points,points+1 if points==6 else points):continue
         confirmed.append(entry)
     return confirmed[-12:]
 
