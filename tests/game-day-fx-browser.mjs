@@ -415,6 +415,22 @@ try{
  assert.equal(await nbaPages[0].frameLocator('#board').locator('#nbaFlash.active').count(),1);
  assert.equal(await nbaPages[1].frameLocator('#board').locator('#nbaFlash.active').count(),0);
  console.log('PASS NBA actual three-board synchronized push snapshots, team scores and correct scoring wing flash');
+ // Recover from a provider outage without reloading or replaying missed baskets.
+ for(const page of nbaPages)await page.evaluate(event=>{const p={league:'nba',event,provider:{mode:'degraded'},snapshots:[]};window.__PUSH_STREAMS__.filter(x=>!x.closed).forEach(x=>x.handlers.basketball?.({data:JSON.stringify(p)}));},nbaEvent);
+ for(const page of nbaPages)await until(page,event=>window.ManCaveRealtimeFeed.health('nba',event)==='fallback',nbaEvent);
+ await advance(nbaPages,6500);
+ for(const page of nbaPages)await until(page,()=>window.__PUSH_STREAMS__.length>=2&&window.__PUSH_STREAMS__.filter(x=>!x.closed).length===1);
+ const cumulativeNBA=score=>{const d=nbaFixture(score);d.plays=Array.from({length:score/2},(_,i)=>({...d.plays[0],id:nbaEvent+String(i+1),sequenceNumber:String(i+1),awayScore:(i+1)*2}));return d};
+ const recoverySeq=mockNow;await pushNBA(cumulativeNBA(4),recoverySeq);await advance(nbaPages,2400);
+ for(const page of nbaPages){await until(page,seq=>document.getElementById('board').contentWindow.__ManCaveNBASync?.snapshotSeq===seq,recoverySeq);assert.equal(await page.evaluate(event=>window.ManCaveRealtimeFeed.health('nba',event),nbaEvent),'push');}
+ assert.equal(await nbaPages[0].frameLocator('#board').locator('.score').textContent(),'4');
+ assert.equal(await nbaPages[0].frameLocator('#board').locator('#nbaFlash.active').count(),0,'Recovered history must not flash');
+ await pushNBA(cumulativeNBA(6),mockNow);await advance(nbaPages,2400);
+ assert.equal(await nbaPages[0].frameLocator('#board').locator('.score').textContent(),'6');
+ assert.equal(await nbaPages[0].frameLocator('#board').locator('#nbaFlash.active').count(),1,'New post-recovery score must flash');
+ assert.equal(await nbaPages[1].frameLocator('#board').locator('#nbaFlash.active').count(),0);
+ console.log('PASS NBA three-receiver fallback and automatic recovery: no historical flash, next basket animates');
+
  // WNBA: actual assigned locked wing and analytics documents, identical release clock.
  const wnbaEvent='401999125',wnbaPages=[];
  const wnbaTeam=(id,abbr,name)=>({id,abbreviation:abbr,displayName:name,name:name.split(' ').at(-1),color:'224488'});
