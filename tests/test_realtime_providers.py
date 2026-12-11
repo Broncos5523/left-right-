@@ -1,0 +1,69 @@
+import sys
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
+from realtime_engine import RealtimeJournal
+from realtime_providers import ProviderRouter
+
+EVENT="401873109"
+def game(plays, event=EVENT):
+    return {"header":{"id":event,"competitions":[{"status":{"type":{"state":"in"}}}]},"plays":plays}
+def play(id,stamp=None):
+    p={"id":id,"type":{"text":"Pass Interception Return"},"text":"Pass intercepted by defender"}
+    if stamp is not None:p["wallclock"]=datetime.fromtimestamp(stamp/1000,timezone.utc).isoformat()
+    return p
+
+class ProviderTests(unittest.TestCase):
+    def setUp(self):
+        self.now=1796958000000
+        self.j=RealtimeJournal(clock=lambda:self.now)
+        self.primary=game([play("old")])
+        self.alt=game([play("old")])
+        self.calls=[]
+        def fetch(url):
+            primary="site.api" in url
+            self.calls.append("primary" if primary else "alternate")
+            result=self.primary if primary else self.alt
+            if isinstance(result,Exception):raise result
+            return result if primary else {"gamepackageJSON":result}
+        self.router=ProviderRouter(fetch,self.j,clock=lambda:self.now,interval=0)
+    def test_fallback_recovery_and_backfill(self):
+        health=self.router.poll("nfl",EVENT)
+        self.assertEqual(health["source"],"espn-summary")
+        cursor=self.j.read("nfl",EVENT)["cursor"]
+        self.now+=2000
+        self.primary=TimeoutError("test")
+        self.alt=game([play("old"),play("backfilled"),play("new",self.now-500)])
+        health=self.router.poll("nfl",EVENT)
+        self.assertEqual(health["mode"],"fallback")
+        self.assertIn("espn-summary",health["errors"])
+        out=self.j.read("nfl",EVENT,cursor)["events"]
+        self.assertEqual([p["playId"] for p in out],["new"])
+        self.assertEqual(out[0]["source"],"espn-cdn")
+        self.primary=game([play("old"),play("backfilled"),play("new",self.now-500),play("newer",self.now)])
+        health=self.router.poll("nfl",EVENT)
+        self.assertEqual(health["mode"],"primary")
+        self.assertEqual([p["playId"] for p in self.j.read("nfl",EVENT,out[0]["seq"])["events"]],["newer"])
+    def test_wrong_game_rejected(self):
+        self.primary=game([],"401000001")
+        self.alt=game([],"401000002")
+        health=self.router.poll("nfl",EVENT)
+        self.assertEqual(health["mode"],"degraded")
+        self.assertEqual(len(health["errors"]),2)
+    def test_both_down_keeps_last_success(self):
+        self.router.poll("nfl",EVENT)
+        self.primary=TimeoutError("primary unavailable")
+        self.alt=TimeoutError("alternate unavailable")
+        self.now+=16000
+        health=self.router.poll("nfl",EVENT)
+        self.assertEqual(health["mode"],"degraded")
+        self.assertEqual(health["ageMs"],16000)
+        self.assertEqual(health["source"],"espn-summary")
+    def test_interval_dedupes_upstream_reads(self):
+        self.router.interval=4
+        self.router.poll("nfl",EVENT)
+        self.router.poll("nfl",EVENT)
+        self.assertEqual(self.calls,["primary"])
+
+if __name__=="__main__":unittest.main()
