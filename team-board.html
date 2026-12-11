@@ -310,7 +310,7 @@ if(['nba','wnba','cbb'].includes(sport)){
    if(pushActive())return;
    if(shared&&packet.seq<=sharedSeq)return;if(shared)sharedSeq=packet.seq;
    if(shared){data.__sharedReleaseAt=shared.localAt(packet.releaseAt);}
-   const commit=()=>{if(seq<=lastAppliedSeq)return;lastAppliedSeq=seq;apply(data);};
+   const commit=()=>{if(pushActive()||seq<=lastAppliedSeq)return;lastAppliedSeq=seq;apply(data);};
    if(window.ManCaveSync?.managed)window.ManCaveSync.submit('basketball',commit,shared?data.__sharedReleaseAt:Date.now());
    else if(shared)setTimeout(commit,Math.max(0,data.__sharedReleaseAt+broadcastDelayMs-Date.now()));
    else if(broadcastDelayMs)setTimeout(commit,broadcastDelayMs);
