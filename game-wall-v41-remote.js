@@ -5,7 +5,7 @@ const state={user:null,busy:false,message:'Checking Firebase session...',left:nu
 
 const tdKey='mancave-touchdown-fx-settings-v1';
 const tdDelays=[0,5,10,15,20,30,45,60,90,120];
-const tdNorm=v=>({enabled:v?.enabled===true,delay:tdDelays.includes(Number(v?.delay))?Number(v.delay):0});
+const tdNorm=v=>({enabled:v?.enabled!==false,delay:tdDelays.includes(Number(v?.delay))?Number(v.delay):0});
 let td=tdNorm(null);try{td=tdNorm(JSON.parse(localStorage.getItem(tdKey)||'null'))}catch(e){}
 let tdSaved=tdNorm(td),tdMessage='',tdBusy=false;
 const nflAssignment=v=>!!v&&((v.type==='team'&&/^(nfl|cfb)-/.test(String(v.game||'')))||(v.type==='analytics'&&['NFL','NCAAF'].includes(v.league)));
