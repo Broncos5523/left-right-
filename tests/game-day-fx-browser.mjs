@@ -440,6 +440,24 @@ try{
  assert.equal(await nbaPages[0].frameLocator('#board').locator('#nbaFlash.active').count(),1);
  assert.equal(await nbaPages[1].frameLocator('#board').locator('#nbaFlash.active').count(),0);
  console.log('PASS NBA actual three-board synchronized push snapshots, team scores and correct scoring wing flash');
+ // Cup final banner: both wing orientations, exact championship event, normal NBA unaffected.
+ for(const side of ['left','right']){
+  const page=nbaPages[side==='left'?0:1];
+  assert.equal(await page.frameLocator('#board').locator('.band.nba-cup-final').count(),0);
+  const ctx=await context({width:600,height:1067});contexts.push(ctx);
+  const cup=await ctx.newPage();
+  // Allow the actual renderer rather than the generic iframe fixture.
+  await ctx.unroute('**/team-board.html?*');
+  await cup.goto(base+'/team-board-basketball-fx-v1-test.html?sport=nba&team='+encodeURIComponent(side==='left'?'San Antonio Spurs':'Boston Celtics')+'&eventId=401909456&side='+side+'&tv=1&preview=1');
+  await cup.locator('.band.nba-cup-final').waitFor();
+  assert.equal(await cup.locator('.band').textContent(),'BATTLE FOR THE CUP');
+  const style=await cup.locator('.band').evaluate(el=>({bg:getComputedStyle(el).backgroundImage,rect:el.getBoundingClientRect().toJSON(),rows:document.querySelectorAll('.row').length}));
+  assert.ok(style.bg.includes('data:image/webp;base64,'));
+  assert.ok(style.rect.height>0&&style.rows===5);
+  assert.equal(await cup.evaluate(async()=>{const bg=getComputedStyle(document.querySelector('.band')).backgroundImage;const img=new Image();img.src=bg.slice(5,-2);try{await img.decode();return img.naturalWidth>0}catch{return false}}),true);
+ }
+ console.log('PASS championship-specific original banner: both wings, decoded image, five rows preserved, normal NBA unaffected');
+
  // Recover from a provider outage without reloading or replaying missed baskets.
  for(const page of nbaPages)await page.evaluate(event=>{const p={league:'nba',event,provider:{mode:'degraded'},snapshots:[]};window.__PUSH_STREAMS__.filter(x=>!x.closed).forEach(x=>x.handlers.basketball?.({data:JSON.stringify(p)}));},nbaEvent);
  for(const page of nbaPages)await until(page,event=>window.ManCaveRealtimeFeed.health('nba',event)==='fallback',nbaEvent);
