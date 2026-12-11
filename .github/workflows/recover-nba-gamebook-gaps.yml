@@ -5,6 +5,7 @@ on:
     paths:
       - scripts/recover-nba-gamebook-gaps.py
       - scripts/recover-nba-1963-scoring.py
+      - scripts/recover-nba-legacy-official.py
       - .github/workflows/recover-nba-gamebook-gaps.yml
   workflow_dispatch:
 permissions:
@@ -20,6 +21,7 @@ jobs:
           sparse-checkout: |
             scripts/recover-nba-gamebook-gaps.py
             scripts/recover-nba-1963-scoring.py
+            scripts/recover-nba-legacy-official.py
             historical-data/nba-gamebook/players-index.json
             historical-data/nba-gamebook/manifest.json
             historical-data/nba-gamebook/seasons/1963
@@ -40,6 +42,7 @@ jobs:
             historical-data/nba-gamebook/seasons/2027
       - run: python3 scripts/recover-nba-gamebook-gaps.py
       - run: python3 scripts/recover-nba-1963-scoring.py
+      - run: python3 scripts/recover-nba-legacy-official.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
