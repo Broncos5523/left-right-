@@ -4,7 +4,7 @@
 'use strict';
 const base='https://man-cave-realtime-engine.onrender.com',qs=new URLSearchParams(location.search);
 let current=null;
-const eligible=(league,event)=>league==='nfl'&&qs.get('realtime')!=='0'&&/^\d{5,15}$/.test(String(event))&&typeof EventSource==='function';
+const eligible=(league,event)=>['nfl','nba'].includes(league)&&qs.get('realtime')!=='0'&&/^\d{5,15}$/.test(String(event))&&typeof EventSource==='function';
 function notify(s,state,reason=''){s.state=state;s.reason=reason;for(const l of s.listeners)try{l.status(state,reason)}catch(e){console.warn(e)}}
 function close(s){clearTimeout(s.watch);s.stream?.close();s.closed=true}
 function arm(s){clearTimeout(s.watch);s.watch=setTimeout(()=>fail(s,'Realtime stream unavailable'),12000)}
@@ -16,8 +16,9 @@ async function start(s){
   const d=await r.json(),end=Date.now();if(!Number.isFinite(d.serverNow))throw Error('Invalid clock');
   if(s.closed||s.state==='fallback')return;
   s.offset=d.serverNow-(t+end)/2;
-  s.stream=new EventSource(base+'/realtime/v1/football/'+s.event);
-  s.stream.addEventListener('football',e=>{
+  const channel=s.league==='nba'?'basketball':'football';
+  s.stream=new EventSource(base+'/realtime/v1/'+channel+'/'+s.event);
+  s.stream.addEventListener(channel,e=>{
    if(s.closed||s.state==='fallback')return;
    try{
     const p=JSON.parse(e.data);
