@@ -62,3 +62,11 @@ try{
  const plays=drives.flatMap((d,i)=>(d.plays||[]).filter(p=>/fumble/i.test([p.type?.text,p.text,p.shortText].join(' '))).map(p=>({id:p.id,drive:d.id,result:d.result,offense:d.team?.id,nextTeam:drives[i+1]?.team?.id,type:p.type,text:p.text,clock:p.clock,period:p.period,start:p.start,end:p.end,wallclock:p.wallclock||p.wallClock||p.timeActual,detected:detected.find(e=>e.id===String(p.id))?.kind||null})));
  console.log('PATRIOTS FUMBLE AUDIT',JSON.stringify({status:s.header?.competitions?.[0]?.status,plays,detected:detected.filter(e=>e.kind==='fum').map(e=>({id:e.id,team:e.abbr,name:e.name,clock:e.clock,period:e.period}))}));
 }catch(e){console.log('PATRIOTS FUMBLE AUDIT unavailable',String(e.message||e))}
+
+try{
+ const summary=await json('https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event='+reportedEvent);
+ const comp=summary.header.competitions[0];
+ const drives=[...(summary.drives?.previous||[]),...(summary.drives?.current?[summary.drives.current]:[])];
+ const rows=(summary.scoringPlays||[]).map(p=>{const full=drives.flatMap(d=>d.plays||[]).find(x=>x.id===p.id);return {id:p.id,type:p.type,text:p.text,team:p.team,scoreValue:p.scoreValue,homeScore:p.homeScore,awayScore:p.awayScore,scoringPlay:p.scoringPlay,period:p.period,clock:p.clock,wallclock:full?.wallclock,fullHome:full?.homeScore,fullAway:full?.awayScore}});
+ console.log('PATRIOTS SCORING AUDIT',JSON.stringify({scores:comp.competitors.map(c=>({id:c.team.id,homeAway:c.homeAway,score:c.score})),rows,detected:context.ManCaveTouchdownFX.extract(summary).map(x=>({id:x.id,kind:x.kind,tid:x.tid,points:x.points}))}));
+}catch(e){console.log('PATRIOTS SCORING AUDIT unavailable',String(e.message||e))}
