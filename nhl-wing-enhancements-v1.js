@@ -75,11 +75,11 @@ function apply(summary,match,rows,chosen,roster,renderRow){
  // Never show a future official snapshot against a delayed ESPN board.
  const sc=clock(status.displayClock??status.clock?.displayValue),per=n(status.period),esNow=per&&sc!=null?(per-1)*1200+1200-sc:null;
  const fresh=live&&side>=0&&esTeams===ofTeams&&bundle.isLive&&esNow!=null&&bundle.now!=null&&bundle.now<=esNow&&esNow-bundle.now<=30;
- const m=fresh?bundle:null,label=m?.labels[side],approved=slogans[a];
+ const m=fresh?bundle:null,label=m?.labels[side],approved=slogans[a]||'GO '+String(match.team?.name||match.team?.shortDisplayName||a||'TEAM').toUpperCase();
  const display=chosen.slice();
  if(m&&band.textContent==='ON ICE'&&roster&&renderRow){for(const pen of m.active.filter(p=>p.team===m.ids[side])){const player=m.roster.get(pen.player),data=[...roster.values()].find(v=>matchPlayer(v.a.athlete,m,side)?.id===player?.id);if(!data||display.some(x=>x.id===data.id)||display.length>=rows.length)continue;renderRow(rows[display.length],data);display.push(data);}}
  band.classList.remove('nhl-situation-pp','nhl-situation-pk','nhl-situation-empty');band.querySelectorAll('.nhl-penalty-extra').forEach(x=>x.remove());
- if(live&&band.textContent==='ON ICE'&&(label||approved)){band.textContent=label||approved;if(label)band.classList.add(label==='POWER PLAY'?'nhl-situation-pp':label==='PENALTY KILL'?'nhl-situation-pk':'nhl-situation-empty');
+ if(live&&(label||approved)){band.textContent=label||approved;if(label)band.classList.add(label==='POWER PLAY'?'nhl-situation-pp':label==='PENALTY KILL'?'nhl-situation-pk':'nhl-situation-empty');
  const pen=m?.active.find(p=>p.team===m.ids[label==='POWER PLAY'?1-side:side]);if(pen&&label!=='EMPTY NET'){const r=m.roster.get(pen.player),el=document.createElement('small');el.className='nhl-penalty-extra';el.textContent=[r?.name,pen.reason,fmt(pen.remaining)].filter(Boolean).join(' · ');band.appendChild(el);}}
  for(let i=0;i<rows.length;i++){const row=rows[i],data=display[i],name=row.querySelector('.player');row.classList.remove('nhl-hot','nhl-brick','nhl-cold','nhl-prison');name?.querySelectorAll('.nhl-toi,.nhl-streak-label').forEach(x=>x.remove());if(!data||!name)continue;
  const ix=data.keys.findIndex(x=>x==='timeonice'),value=ix>=0?data.a.stats?.[ix]:null,player=m?matchPlayer(data.a.athlete,m,side):null,st=m?stateFor(m,player):null;
