@@ -3,6 +3,8 @@
 if(sport!=='mlb')return;
 const eventId=p.get('eventId');
 const band=app.querySelector('.band'),note=app.querySelector('.note');
+const mlbRallies={"ARI":"EMBRACE THE CHAOS","ATH":"LET'S GO A'S","OAK":"LET'S GO A'S","ATL":"THE CHOP","BAL":"BIRDLAND","BOS":"RED SOX NATION","CHC":"GO CUBS GO","CHW":"SOUTHSIDE","CWS":"SOUTHSIDE","CIN":"LET'S GO REDLEGS","CLE":"GUARDS BALL","COL":"ROCKTOBER","DET":"EAT 'EM UP TIGERS","HOU":"LET'S GO STROS","KC":"FOREVER ROYAL","KCR":"FOREVER ROYAL","LAA":"LIGHT THAT BABY UP","LAD":"BLEED DODGER BLUE","MIA":"LET'S GO FISH","MIL":"BREW CREW","MIN":"TWINS TERRITORY","NYM":"YA GOTTA BELIEVE","NYY":"BRONX BOMBERS","PHI":"FIGHTIN' PHILS","PIT":"RAISE THE JOLLY ROGER","SD":"FAITHFUL TO THE FRIARS","SDP":"FAITHFUL TO THE FRIARS","SF":"ORANGE & BLACK","SFG":"ORANGE & BLACK","SEA":"REFUSE TO LOSE","STL":"CARDINAL NATION","TB":"RAYS UP","TBR":"RAYS UP","TEX":"GO AND TAKE IT","TOR":"CANADA'S TEAM","WSH":"STAY IN THE FIGHT","WAS":"STAY IN THE FIGHT"};
+function mlbRally(match){const a=String(match?.team?.abbreviation||'').toUpperCase();return mlbRallies[a]||'LIVE GAME';}
 const rows=[...app.querySelectorAll('.row')];
 const norm=v=>String(v??'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const content=document.createElement('div');
@@ -166,7 +168,7 @@ async function update(){if(syncBusy)return;
   batters.forEach(x=>add(x,'TEAM BATTER'));
   own.pitching.forEach(x=>add(x,'TEAM PITCHER'));
   rows.forEach((row,i)=>drawPlayer(row,selected[i]?.item,selected[i]?.role||''));
-  band.textContent=live?'LIVE GAME':'GAME CONTRIBUTORS';
+  band.textContent=live?mlbRally(match):'GAME CONTRIBUTORS';
   setGamePhaseHeading(data);
   note.textContent=live
    ?'B/S/O, occupied bases, batter, pitcher, and last play appear only when the live feed supplies them. Batting numbers are current-game stats; pitchers show game IP/K and ERA when published. H/AB is used when plate appearances are unavailable.'
