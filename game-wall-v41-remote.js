@@ -34,6 +34,36 @@ async function tdSave(){
 function tdFor(v){return syncFor(nhlFor(nflAssignment(v)?{...v,touchdownFX:tdNorm(tdSaved)}:v))}
 window.ManCaveTouchdownSettings={render:tdRender};
 
+
+// Scoped maintenance commands; never replace screen assignments or touch cable boxes.
+const receiverNames={left:'Left wing',right:'Right wing',analytics:'32″ Analytics'};
+const receiverReports={};const receiverRequests={};let receiverStatusError='',receiverBusy=false,receiverMessage='';
+function receiverRender(){
+ const node=document.getElementById('receiverManagement');if(!node)return;
+ const now=window.ManCaveTakeoverTest?.serverNow?.()??Date.now(),signed=!!state.user&&!state.user.isAnonymous;
+ const rows=Object.entries(receiverNames).map(([side,name])=>{
+  const r=receiverReports[side],fresh=Number.isFinite(r?.seenAt)&&now-r.seenAt<120000&&r.seenAt<=now+15000,request=receiverRequests[side];
+  const version=fresh?'Reporting · '+String(r.revision||'unknown'):r?'Last reported '+String(r.revision||'unknown')+' · stale':'Not reported';
+  const receipt=request?(fresh&&r.refreshId===request.id?' · Refresh confirmed':now>request.expires?' · No receipt':' · Awaiting TV receipt'):'';
+  return '<div style="border-top:1px solid #304459;padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:8px"><div><b>'+safe(name)+'</b><div style="font-size:11px;color:#b4c9dc;margin-top:4px">'+safe(version+receipt)+'</div></div><button class="btn" type="button" data-receiver-refresh="'+side+'" '+(!signed||receiverBusy||!state[side]?'disabled':'')+'>Refresh</button></div>';
+ }).join('');
+ node.innerHTML='<div class="settingsHeading"><strong>REMOTE TV MANAGEMENT</strong><span>Receiver R6</span></div><p style="font-size:12px;color:#b4c9dc;line-height:1.5">Refresh your three Game Day FX receivers without changing their assignments or pairing. The TV briefly reloads. First install requires a manual refresh on each TV.</p>'+rows+'<button class="btn primary" id="receiverRefreshAll" type="button" '+(!signed||receiverBusy||!Object.keys(receiverNames).some(side=>state[side])?'disabled':'')+'>REFRESH ALL ASSIGNED TVs</button><p role="status" style="font-size:12px;color:#ffd54a">'+safe(receiverMessage||receiverStatusError||(!signed?'Sign in to send maintenance commands.':'No report is not proof a TV is offline. Status depends on receiver access.'))+'</p>';
+ node.querySelectorAll('[data-receiver-refresh]').forEach(b=>b.onclick=()=>receiverSend([b.dataset.receiverRefresh]));
+ node.querySelector('#receiverRefreshAll').onclick=()=>receiverSend(Object.keys(receiverNames).filter(side=>state[side]));
+}
+async function receiverSend(targets){
+ if(receiverBusy||!state.user||state.user.isAnonymous||!targets.length)return;
+ if(!window.confirm('Refresh '+targets.map(side=>receiverNames[side]).join(', ')+'? Current boards will briefly reload.'))return;
+ receiverBusy=true;receiverMessage='Sending refresh…';receiverRender();
+ const now=window.ManCaveTakeoverTest?.serverNow?.()??Date.now(),id='refresh-'+now.toString(36)+'-'+Math.random().toString(36).slice(2,10),patch={};
+ for(const side of targets)patch[side+'/receiverRefresh']={id,at:now,expires:now+90000};
+ try{await update(ref(db,'screens'),patch);for(const side of targets)receiverRequests[side]=patch[side+'/receiverRefresh'];receiverMessage='Firebase accepted refresh. Only a matching receiver report confirms it.';}
+ catch(e){receiverMessage='Refresh send failed: '+String(e.code||e.message||e);}
+ finally{receiverBusy=false;receiverRender();}
+}
+window.ManCaveReceiverSettings={render:receiverRender};
+setInterval(()=>{if(document.getElementById('receiverManagement'))receiverRender()},15000);
+
 let fxTestLeague='nfl',fxTestEffect='touchdown',fxTestTarget='all',fxTestBusy=false,fxTestMessage='';
 function fxTestRender(){
  const node=document.getElementById('takeoverTestSettings'),api=window.ManCaveTakeoverTest;if(!node||!api)return;
@@ -127,7 +157,7 @@ function label(v){if(!v)return 'No Firebase assignment yet';return (v.type==='te
 function options(mode){return [['keep','Keep current'],['upcoming','Upcoming Games'],['live','Live Lookin · Live Games / Results'],['wrestling','Inside the Squared Circle'],['rotation','League Deep Dive · All 28 Sports Pages'],['gta-gallery','GTA VI Gallery · 19 pictures']].map(x=>
  '<option value="'+x[0]+'"'+(mode===x[0]?' selected':'')+'>'+x[1]+'</option>').join('');}
 function render(){
- tdRender();nhlRender();syncRender();fxTestRender();const node=el();if(!node)return;
+ tdRender();nhlRender();syncRender();fxTestRender();receiverRender();const node=el();if(!node)return;
  const signed=!!state.user,blocked=state.busy||!signed,game=state.games.find(g=>g.key===state.gameId);
  const opts=state.games.map(g=>'<option value="'+safe(g.key)+'"'+(g.key===state.gameId?' selected':'')+'>'+safe(g.status+' · '+g.sport.toUpperCase()+' · '+g.away+' vs '+g.home)+'</option>').join('');
  node.innerHTML='<section class="liveBridge"><div class="liveHead"><div><span class="liveEyebrow">REAL FIREBASE COMMANDS · 4 TARGETS</span><h3>Live TV Link</h3><p>Left and Right wing player TVs, the portrait Onn board and the independent landscape Analytics Center. Cable TVs remain separate.</p></div><span class="liveTag">'+(signed?'SIGNED IN':'CONNECT')+'</span></div>'
@@ -196,7 +226,9 @@ function scheduleRender(){
 let unsubs=[];
 function listen(){
  unsubs.forEach(fn=>fn());unsubs=[];state.left=null;state.right=null;state.third=null;state.analytics=null;
+ for(const k of Object.keys(receiverReports))delete receiverReports[k];receiverStatusError='';
  if(!state.user)return;
+ try{unsubs.push(onValue(ref(db,'receiverStatus'),snap=>{const v=snap.val()||{};for(const side of Object.keys(receiverNames))receiverReports[side]=v[side]||null;receiverRender()},err=>{receiverStatusError='TV status unavailable: '+String(err.code||err.message||err);receiverRender()}))}catch(e){receiverStatusError='TV status unavailable';}
  [['left','left'],['right','right'],['third','third'],['analytics','analytics']].forEach(([side,path])=>{
   unsubs.push(onValue(ref(db,'screens/'+path),snap=>{
     state[side]=snap.val();
