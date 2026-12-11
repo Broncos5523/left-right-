@@ -272,14 +272,15 @@ try{
   const page=await ctx.newPage();realtimePages.push(page);const t=new Date(mockNow);await page.clock.install({time:t});await page.clock.pauseAt(t);
   await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?realtime=1&fxRelease='+release);
   await until(page,()=>window.__PUSH_STREAMS__.some(x=>!x.closed&&x.handlers.football));
-  await page.frameLocator('#board').locator('body').waitFor();
+  await page.frameLocator('#board').locator('body').waitFor({state:'attached'});
  }
  const push=async(d,seq)=>{for(const page of realtimePages)await page.evaluate(({d,seq,event})=>{
   const packet={league:'nfl',event,serverNow:seq,provider:{mode:'primary'},snapshots:[{seq,releaseAt:seq+2000,summary:d}]};
   window.__PUSH_STREAMS__.filter(s=>!s.closed).forEach(s=>s.handlers.football?.({data:JSON.stringify(packet)}));
  },{d,seq,event:realtimeEvent})};
- const b=football();await push(b,mockNow);await advance(realtimePages,2100);
- const newSeq=mockNow;const n=football({score:6,plays:['push-td']});await push(n,newSeq);await advance(realtimePages,2100);
+ const matchNames=d=>{for(const x of d.header.competitions[0].competitors)x.team.displayName=x.homeAway==='home'?'Denver Broncos':'Las Vegas Raiders';return d};
+ const b=matchNames(football());await push(b,mockNow);await advance(realtimePages,2100);
+ const newSeq=mockNow;const n=matchNames(football({score:6,plays:['push-td']}));await push(n,newSeq);await advance(realtimePages,2100);
  for(let i=0;i<realtimePages.length;i++){
   const page=realtimePages[i];await until(page,({i,seq})=>{const w=document.getElementById('board').contentWindow;return (i===2?w.__ManCaveAnalyticsSync:w.__LR_NFL_SYNC__)?.snapshotSeq===seq},{i,seq:newSeq});
   assert.equal(await page.evaluate(()=>window.__PUSH_STREAMS__.filter(x=>!x.closed).length),1,'One shared push stream per receiver');
