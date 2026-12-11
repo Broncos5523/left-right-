@@ -246,4 +246,12 @@ try{
  write=await phone.evaluate(()=>window.__MOCK_WRITES__.at(-1));assert.deepEqual(Object.keys(write.value),['left/nhlGoalFX','right/nhlGoalFX','analytics/nhlGoalFX']);assert.ok(Object.values(write.value).every(x=>x.enabled===false));
  assert.deepEqual(errors,[]);
  console.log('PASS iPhone controller: Game Day FX settings, scoped enable/disable writes, shared delay, inherited future-game settings, and unchanged third-TV assignment; mocked Firebase only');
+ // Missing master delay must not retain a previous assignment's intentional delay.
+ for(let j=0;j<pages.length;j++){
+  const side=['left','right','analytics'][j],value=footballAssignment(side);value.liveSync=35;await assign(pages[j],side,value);
+  assert.equal(await pages[j].evaluate(()=>window.ManCaveSync.delay),35);
+  delete value.liveSync;await assign(pages[j],side,value);
+  assert.equal(await pages[j].evaluate(()=>window.ManCaveSync.delay),0);
+ }
+ console.log('PASS Live Sync assignment readback: explicit delay preserved; missing delay clears stale receiver setting');
 }finally{for(const ctx of contexts)await ctx.close();await browser.close();}
