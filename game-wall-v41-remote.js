@@ -37,11 +37,12 @@ let fxTestLeague='nfl',fxTestEffect='touchdown',fxTestTarget='all',fxTestBusy=fa
 function fxTestRender(){
  const node=document.getElementById('takeoverTestSettings'),api=window.ManCaveTakeoverTest;if(!node||!api)return;
  const leagues={nfl:'NFL',cfb:'NCAA Football',nba:'NBA',cbb:'NCAA Basketball',wnba:'WNBA',nhl:'NHL',mlb:'MLB'},names={left:'Left wing',right:'Right wing',analytics:'32″ Analytics'};
- const eligible=['left','right','analytics'].filter(side=>api.leagueOf(state[side])===fxTestLeague&&/^\d{5,15}$/.test(String(state[side]?.eventId||''))&&api.supports(fxTestLeague,fxTestEffect,api.kindOf(state[side])));
+ const matches=side=>api.leagueOf(state[side])===fxTestLeague&&/^\d{5,15}$/.test(String(state[side]?.eventId||''));
+ const eligible=['left','right','analytics'].filter(side=>(matches(side)||(fxTestLeague==='nhl'&&api.canPreview(state[side])))&&api.supports(fxTestLeague,fxTestEffect,side==='analytics'?'analytics':'wing'));
  const targets=eligible.filter(side=>fxTestTarget==='all'||side===fxTestTarget);
  const blocked=fxTestBusy||!state.user||state.user.isAnonymous||!targets.length;
  node.innerHTML='<div class="settingsHeading"><strong>TAKEOVER TEST LAB</strong><span>Test-only · actual TVs</span></div>'+
- '<p style="color:#b4c9dc;font-size:12px;line-height:1.5">Assign a game (including a final) from the selected league to your TVs first. Send an approved sample effect without changing the score or assignment. Football uses sample Denver/Arizona branding; hockey uses Boston. Basketball tests run on the wings. MLB has a delivery check, not a full-screen takeover.</p>'+
+ '<p style="color:#b4c9dc;font-size:12px;line-height:1.5">NHL tests can run over any supported assigned board; other leagues require a matching game (a final works too). Send an approved sample effect without changing the score or assignment. Football uses sample Denver/Arizona branding; hockey uses Boston. Basketball tests run on the wings. MLB has a delivery check, not a full-screen takeover.</p>'+
  '<div style="display:grid;gap:8px"><label>League<select id="fxTestLeague">'+Object.entries(leagues).map(([id,n])=>'<option value="'+id+'"'+(id===fxTestLeague?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
  '<label>Effect<select id="fxTestEffect">'+api.catalog[fxTestLeague].map(([id,n])=>'<option value="'+id+'"'+(id===fxTestEffect?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
  '<label>Send to<select id="fxTestTarget">'+[['all','All eligible TVs'],...Object.entries(names)].map(([id,n])=>'<option value="'+id+'"'+(id===fxTestTarget?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
@@ -55,7 +56,7 @@ function fxTestRender(){
   if(blocked||fxTestBusy)return;
   fxTestBusy=true;fxTestMessage='Sending test…';fxTestRender();
   const now=Date.now(),id='fx-'+now.toString(36)+'-'+Math.random().toString(36).slice(2,10),patch={};
-  for(const side of targets)patch[side+'/fxTest']={id,league:fxTestLeague,effect:fxTestEffect,eventId:String(state[side].eventId),at:now+2000,expires:now+17000};
+  for(const side of targets){const v=state[side];patch[side+'/fxTest']={id,league:fxTestLeague,effect:fxTestEffect,eventId:String(v.eventId||''),at:now+2000,expires:now+17000,...(fxTestLeague==='nhl'&&!matches(side)?{preview:true,assignmentKey:api.assignmentKey(v)}:{})};}
   try{await update(ref(db,'screens'),patch);fxTestMessage='Firebase accepted the test for '+targets.map(x=>names[x]).join(', ')+'. Look for TEST ONLY on the TVs. This is not a device receipt.';}
   catch(e){fxTestMessage='Test send failed: '+String(e.code||e.message||e)}
   finally{fxTestBusy=false;fxTestRender()}
