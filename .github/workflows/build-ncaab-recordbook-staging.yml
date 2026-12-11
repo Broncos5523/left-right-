@@ -1,0 +1,31 @@
+name: Stage audited NCAA basketball recordbook
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-ncaab-recordbook-staging.py
+      - scripts/audit-ncaab-statistical-integrity.py
+      - .github/workflows/build-ncaab-recordbook-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/build-ncaab-recordbook-staging.py
+            scripts/audit-ncaab-statistical-integrity.py
+            historical-data/ncaab-gamebook/manifest.json
+            historical-data/ncaab-gamebook/seasons
+      - run: python3 scripts/build-ncaab-recordbook-staging.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ncaab-recordbook-staging
+          path: ncaab-recordbook-staging/
+          if-no-files-found: error
