@@ -6,7 +6,7 @@ YEARS = (1871, 1872, 1874)
 OUT = pathlib.Path("national-association-acquisition")
 SPINE = pathlib.Path("historical-data/mlb-gamebook/seasons")
 ATTRIBUTION = ("The information used here was obtained free of charge from and is copyrighted by Retrosheet. "
-               "Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.")
+               "Interested parties may contact Retrosheet at www.retrosheet.org.")
 OUT.mkdir(exist_ok=True)
 manifest = {"schema": 1, "league": "NA", "attribution": ATTRIBUTION,
             "status": "staging only; exact-ID reconciliation; not normalized or certified complete",
@@ -37,16 +37,21 @@ for year in YEARS:
         if archive.testzip() is not None:
             raise ValueError("bad ZIP CRC")
         for member in archive.infolist():
-            if member.is_dir() or not member.filename.lower().endswith((".ebx", ".eba", ".ebn", ".ebl", ".ebf", ".eb", ".eva", ".evn")):
+            if member.is_dir():
                 continue
+            print(f"ZIP member: {member.filename} ({member.file_size} bytes)", flush=True)
             if member.file_size > 20_000_000:
                 raise ValueError("unexpected member size")
+            data = archive.read(member).decode("latin-1")
+            rows = list(csv.reader(io.StringIO(data)))
+            if not any(row and row[0].strip().lstrip("\ufeff").lower() == "id" for row in rows):
+                continue
             members.append(member.filename)
             current = None
-            for row in csv.reader(io.StringIO(archive.read(member).decode("latin-1"))):
+            for row in rows:
                 if not row or not any(row):
                     continue
-                if row[0] == "id":
+                if row[0].strip().lstrip("\ufeff").lower() == "id":
                     if len(row) != 2 or not re.fullmatch(r"[A-Z0-9]{3}" + str(year) + r"\d{5}", row[1]):
                         raise ValueError(f"unexpected source ID {row!r}")
                     if row[1] in games:
