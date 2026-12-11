@@ -17,7 +17,7 @@ jobs:
   acquire:
     if: github.ref == 'refs/heads/encyclopedia-historical-data'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,8 +29,15 @@ jobs:
       - run: python3 scripts/stage-wnba-unified-gamebooks.py
       - run: python3 scripts/build-wnba-player-crosswalk.py
       - run: python3 scripts/build-wnba-recordbook-staging.py
+      - name: Ensure RDS reader available
+        run: |
+          if ! command -v Rscript >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends r-base-core
+          fi
       - run: python3 scripts/audit-wnba-schedule-candidates.py
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: wnba-early-gamebooks
           path: |
