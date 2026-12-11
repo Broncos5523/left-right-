@@ -31,3 +31,27 @@ jobs:
         with:
           name: realtime-provider-benchmark
           path: realtime-benchmark.json
+      - name: Discover and benchmark independently matched NBA and NHL games
+        run: |
+          PYTHONPATH=tools python - <<'PY'
+          import json, subprocess, sys
+          from realtime_official import discover
+          from realtime_benchmark import request
+          def fetch(url):
+              r=request(url)
+              if not r["ok"]: raise RuntimeError(r.get("error","request failed"))
+              return r["data"]
+          for league in ("nba","nhl"):
+              try:
+                  m=discover(league,fetch)
+                  print("OFFICIAL MATCH",league,json.dumps(m),flush=True)
+                  if m:
+                      subprocess.run([sys.executable,"tools/realtime_benchmark.py","--league",league,"--event",m["espnId"],"--official-id",m["officialId"],"--rounds","2","--output","realtime-"+league+".json"],check=True)
+              except Exception as e:
+                  print("OFFICIAL FEED UNVERIFIED",league,str(e),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: realtime-official-benchmark
+          path: realtime-*.json
+          if-no-files-found: warn
