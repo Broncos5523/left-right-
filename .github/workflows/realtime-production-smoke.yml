@@ -25,7 +25,7 @@ jobs:
             ("cfb","football/college-football","college-football",[(today-timedelta(days=i)).strftime("%Y%m%d") for i in (5,6,7,1,2,3,4,8,9,10,11,12,13,14)],"&groups=80&limit=500"),
             ("nba","basketball/nba","basketball",[(today-timedelta(days=i)).strftime("%Y%m%d") for i in (1,2,3,4,5)],"&limit=50"),
             ("cbb","basketball/mens-college-basketball","college-basketball",[(today-timedelta(days=i)).strftime("%Y%m%d") for i in (1,2,3,4,5)],"&groups=50&limit=500"),
-            ("wnba","basketball/wnba","wnba",["20260901","20260902","20260903","20260904","20260905","20260906","20260907","20260908"],"&limit=500"),
+            ("wnba","basketball/wnba","wnba",["20260901","20260902","20260801","20260802","20260715","20260716","20260614","20260615","20250614","20250517","20241020","20240922"],"&limit=500"),
             ("mlb","baseball/mlb","baseball",["20260901","20260902","20260903"],"&limit=200"),
           ]
           base="https://man-cave-realtime-engine.onrender.com/realtime/v1/"
