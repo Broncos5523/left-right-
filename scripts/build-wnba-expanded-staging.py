@@ -88,7 +88,9 @@ def main():
             player_review=a.get("playerBoxReview")
             if player_review:
                 assert g["issues"]==player_review["originalIssues"]
-                assert len(player_review["players"])==19
+                assert player_review["players"] and len(player_review["players"])==len({str(p["playerId"]) for p in player_review["players"]})
+                if sid=="1029700003":assert len(player_review["players"])==19
+                if sid=="1029800017":assert len(player_review["players"])==len(g["players"])
                 affected=set(player_review["withholdTeamIds"])
                 assert affected==set(g["teams"])
                 corrected_teams={}
