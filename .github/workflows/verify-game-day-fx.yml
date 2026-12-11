@@ -9,6 +9,11 @@ on:
       - left.html
       - right.html
       - analytics-tv.html
+      - analytics-32-inch-*.html
+      - nhl-six-panel-live-review-v1.html
+      - analytics-header-system-20261211.js
+      - analytics-venue-header-v1.js
+      - assets/analytics-header/**
       - game-wall-v41-remote.js
       - game-wall-v47-home-screen.html
       - tests/game-day-fx-*.mjs
@@ -21,6 +26,11 @@ on:
       - left.html
       - right.html
       - analytics-tv.html
+      - analytics-32-inch-*.html
+      - nhl-six-panel-live-review-v1.html
+      - analytics-header-system-20261211.js
+      - analytics-venue-header-v1.js
+      - assets/analytics-header/**
       - game-wall-v41-remote.js
       - game-wall-v47-home-screen.html
       - tests/game-day-fx-*.mjs
