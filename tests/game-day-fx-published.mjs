@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 const root='https://broncos5523.github.io/left-right-';
-const files=['game-wall-v47-home-screen.html','game-wall-v41-remote.js','left.html','right.html','analytics-tv.html','touchdown-fx-v1.js','game-day-fx-live-v1.js','team-board.html','football-personnel-nfl-engine.js','team-board-basketball-fx-v1-test.html','analytics-32-inch-nba-v3-locked.html','analytics-32-inch-ncaab-v4-full-lineup-preview.html'];
+const files=['game-wall-v47-home-screen.html','game-wall-v41-remote.js','left.html','right.html','analytics-tv.html','touchdown-fx-v1.js','game-day-fx-live-v1.js','team-board.html','football-personnel-nfl-engine.js','team-board-basketball-fx-v1-test.html','analytics-32-inch-nba-v3-locked.html','analytics-32-inch-ncaab-v4-full-lineup-preview.html','nhl-wing-enhancements-v1.js','basketball-game-clock-v1.js'];
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 let ready=false;
 for(let attempt=0;attempt<36;attempt++){
