@@ -1,13 +1,13 @@
 /* Remote receiver maintenance. No assignment writes, no arbitrary navigation. */
 (function(g){
 'use strict';
-const revision='R6',validId=x=>typeof x==='string'&&/^refresh-[a-z0-9-]{8,80}$/i.test(x);
+const revision='R7',validId=x=>typeof x==='string'&&/^refresh-[a-z0-9-]{8,80}$/i.test(x);
 const now=()=>g.ManCaveTakeoverTest?.serverNow?.()??Date.now();
-let side='',reporter=null,last='',timer=0,reportError='',connected=false;
+let side='',reporter=null,last='',timer=0,reportError='',connected=false,diagnosticTimer=0;
 function report(){
  if(!reporter||!connected)return;
  const id=new URL(location.href).searchParams.get('receiverRefresh')||'';
- Promise.resolve().then(()=>reporter({revision,seenAt:now(),refreshId:validId(id)?id:''})).then(()=>{reportError=''}).catch(e=>{reportError=String(e?.code||e?.message||e)});
+ Promise.resolve().then(()=>reporter({revision,seenAt:now(),refreshId:validId(id)?id:'',diagnostics:g.ManCaveEventDiagnostics?.snapshot?.()||{schema:1,events:[],feed:{}}})).then(()=>{reportError=''}).catch(e=>{reportError=String(e?.code||e?.message||e)});
 }
 function start(target,send){
  if(side)return;side=target;reporter=typeof send==='function'?send:null;
@@ -24,5 +24,6 @@ function receive(value){
  location.replace(u.href);return true;
 }
 g.ManCaveReceiverMaintenance=Object.freeze({start,receive,setConnected,revision,status:()=>({side,revision,reportError,connected})});
-g.addEventListener('pagehide',()=>{clearInterval(timer);connected=false});
+g.addEventListener('mancave-diagnostics-changed',()=>{if(connected&&!diagnosticTimer)diagnosticTimer=setTimeout(()=>{diagnosticTimer=0;report()},3000)});
+g.addEventListener('pagehide',()=>{clearInterval(timer);clearTimeout(diagnosticTimer);connected=false});
 })(window);
