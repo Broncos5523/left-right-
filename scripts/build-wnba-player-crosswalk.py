@@ -5,6 +5,10 @@ ROOT=pathlib.Path("wnba-unified-staging")
 SRC=pathlib.Path("wnba-early-gamebooks")
 ESPN=pathlib.Path("historical-data/wnba-gamebook")
 OUT=pathlib.Path("wnba-player-crosswalk")
+PROFILE_REVIEW={
+("4433634","1641695"):("Ashten Prechtel","https://www.wnba.com/player/1641695/ashten-prechtel/profile"),
+("5106145","1643440"):("Darianna Littlepage-Buggs","https://www.wnba.com/player/1643440/darianna-littlepage-buggs/bio"),
+("5345473","1643424"):("Costanza Verona","https://www.wnba.com/player/1643424/costanza-verona")}
 METRICS="pts reb ast stl blk tov fgm fga fg3m fg3a ftm fta".split()
 def read(p):return json.loads(p.read_text())
 def put(p,d):
@@ -65,12 +69,15 @@ def main():
         games=sorted(evidence[(e,w)])
         unique=len(leftlinks[e])==len(rightlinks[w])==1
         status="repeated_game_stat_match" if unique and len(games)>=2 else "identity_collision_review" if not unique else "insufficient_evidence"
-        if status=="repeated_game_stat_match":accepted[e]=w
-        rows.append({"espnPlayerId":e,"wnbaStatsPlayerId":w,"names":sorted(aliases),"evidenceGameCount":len(games),"evidenceGameIds":games,"status":status})
+        reviewed=PROFILE_REVIEW.get((e,w))
+        if reviewed and unique and len(games)>=1 and {norm(n) for n in aliases}=={norm(reviewed[0])}:
+            status="official_profile_game_match"
+        if status in ("repeated_game_stat_match","official_profile_game_match"):accepted[e]=w
+        rows.append({"espnPlayerId":e,"wnbaStatsPlayerId":w,"names":sorted(aliases),"evidenceGameCount":len(games),"evidenceGameIds":games,"status":status,"officialProfile":reviewed[1] if status=="official_profile_game_match" else None})
         stats[status]+=1
     assert len(accepted)==len(set(accepted.values()))
     remaining=[{"provider":p,"id":i,"selectedRows":selected[(p,i)]} for p,i in sorted(all_selected) if p=="espn" and i not in accepted]
-    report={"schema":1,"acceptedCrosswalkCandidates":len(accepted),"selectedProviderIdentities":len(all_selected),"selectedEspnIdentities":sum(p=="espn" for p,i in all_selected),"unmappedSelectedEspnIdentities":len(remaining),"unmappedSelectedEspnRows":sum(r["selectedRows"] for r in remaining),"diagnostics":dict(stats),"productionPromotionAllowed":False,"policy":"Candidate links require unique exact normalized name on matched team/game, agreement on at least six shared integer metrics including points, at least two different games, and no observed identity collision. No fuzzy autojoins or career total publication."}
+    report={"schema":1,"acceptedCrosswalkCandidates":len(accepted),"selectedProviderIdentities":len(all_selected),"selectedEspnIdentities":sum(p=="espn" for p,i in all_selected),"unmappedSelectedEspnIdentities":len(remaining),"unmappedSelectedEspnRows":sum(r["selectedRows"] for r in remaining),"diagnostics":dict(stats),"productionPromotionAllowed":False,"policy":"Candidate links require unique exact normalized name on matched team/game, agreement on at least six shared integer metrics including points, at least two different games, and no observed identity collision. Explicit reviewed profiles may use one exact game/stat match when the association is unique and all observed names match. No fuzzy autojoins or career total publication."}
     put(OUT/"player-crosswalk.json",rows)
     put(OUT/"unmapped-selected-espn.json",remaining)
     put(OUT/"manifest.json",report)
