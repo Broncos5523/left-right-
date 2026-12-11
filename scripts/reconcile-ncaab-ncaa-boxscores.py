@@ -85,7 +85,13 @@ def team_key(v):
 def player_name(v):
     if not v:return None
     # Keep punctuation, suffixes and token order; normalize accents and whitespace only.
-    return " ".join("".join(c for c in unicodedata.normalize("NFKD",str(v).casefold()) if not unicodedata.combining(c)).split()) or None
+    normalized=" ".join("".join(c for c in unicodedata.normalize("NFKD",str(v).casefold()) if not unicodedata.combining(c)).split())
+    # Explicit Last, First source formatting; do not reorder unpunctuated names.
+    if normalized.count(",")==1:
+        last,first=(x.strip() for x in normalized.split(","))
+        if first and last and first not in ("jr.","sr.","jr","sr","ii","iii","iv"):
+            normalized=first+" "+last
+    return normalized or None
 
 class PlayerCrosswalk:
     def __init__(self):
@@ -94,24 +100,41 @@ class PlayerCrosswalk:
         self.names=collections.defaultdict(set)
         self.espn_names=collections.defaultdict(set)
         self.observations=collections.Counter()
+        self.diagnostics=collections.Counter()
+        self.examples={}
+        self.metric_disagreements=collections.Counter()
+        self.diagnostics_by_year=collections.defaultdict(collections.Counter)
     def observe(self,y,g,rows,team_map=None):
         # Only score-reconciled original games provide identity evidence.
         if not points_match(g):return
+        d=self.diagnostics_by_year[y]
+        d["observed_games"]+=1
         original=collections.defaultdict(list);alternate=collections.defaultdict(list)
+        d["original_player_rows"]+=len(g["players"])
+        d["alternate_player_rows"]+=len(rows)
+        if y not in self.examples and rows and g["players"]:
+            self.examples[y]={"gameId":g["id"],"originalNames":[p.get("name") for p in g["players"][:3]],"sourceNames":[{"player":r.get("player"),"cleanName":r.get("clean_name"),"sourcePlayerId":r.get("player_id"),"team":r.get("team"),"gameDate":r.get("game_date")} for r in rows[:3]]}
         for p in g["players"]:
             name=player_name(p.get("name"))
             if name:original[(p["teamId"],name)].append(p)
         for r in rows:
             pid=str(r.get("player_id") or "").strip()
-            if not pid or pid.lower() in ("na","null","nan","none","0"):continue
+            if not pid or pid.lower() in ("na","null","nan","none","0"):
+                d["missing_source_id"]+=1;continue
             tid=team_map.get(team_key(r.get("team"))) if team_map is not None else ident(r.get("team_espn_team_id"))
             name=player_name(r.get("player"))
+            if tid not in (g["homeId"],g["awayId"]):d["source_team_mismatch"]+=1;continue
+            if not name:d["missing_source_name"]+=1;continue
+            if dateval(r.get("game_date"))!=g["date"]:d["source_date_mismatch"]+=1;continue
             if tid in (g["homeId"],g["awayId"]) and name and dateval(r.get("game_date"))==g["date"]:
+                d["eligible_source_rows"]+=1
                 alternate[(tid,name)].append(r)
                 self.names[pid].add(name)
         for key,src in alternate.items():
             dest=original.get(key,[])
-            if len(src)!=1 or len(dest)!=1:continue
+            if not dest:d["name_not_found_same_team"]+=len(src);continue
+            if len(src)!=1 or len(dest)!=1:d["ambiguous_name_match"]+=len(src);continue
+            d["unique_name_match"]+=1
             r,p=src[0],dest[0];pid=str(r["player_id"]).strip();eid=ident(p.get("id"))
             if not eid:continue
             self.espn_names[eid].add(key[1])
@@ -119,9 +142,15 @@ class PlayerCrosswalk:
             for metric in ("pts","fgm","fga","ftm","fta","fg3m","fg3a","ast","oreb","dreb","pf"):
                 a=integer(r.get(FIELDS[metric]));b=integer(p.get("stats",{}).get(metric))
                 if a is not None and b is not None:common.append((metric,a,b))
-            if len(common)<6 or not any(k=="pts" for k,a,b in common) or any(a!=b for k,a,b in common):continue
+            if len(common)<6 or not any(k=="pts" for k,a,b in common):d["insufficient_shared_metrics"]+=1;continue
+            if any(a!=b for k,a,b in common):
+                d["stat_fingerprint_conflict"]+=1
+                for k,a,b in common:
+                    if a!=b:self.metric_disagreements[k]+=1
+                continue
             # Avoid all-zero stat lines as identity evidence.
-            if not any(a>0 for k,a,b in common):continue
+            if not any(a>0 for k,a,b in common):d["zero_only_fingerprint"]+=1;continue
+            d["exact_fingerprint_match"]+=1
             key_game=(y,g["id"])
             self.forward[pid][eid].add(key_game);self.reverse[eid][pid].add(key_game)
             self.observations[y]+=1
@@ -169,6 +198,11 @@ class PlayerCrosswalk:
         put(OUT/"player-crosswalk.json",{"mappings":mappings,"productionPromotionAllowed":False})
         put(OUT/"fully-linked-box-review.json",linked)
         put(OUT/"partially-linked-box-review.json",unlinked)
+        for d in self.diagnostics_by_year.values():self.diagnostics.update(d)
+        diagnostic={"totals":dict(self.diagnostics),"metricDisagreements":dict(self.metric_disagreements),"byYear":[{"year":y,**d} for y,d in sorted(self.diagnostics_by_year.items())],"examples":self.examples,"productionPromotionAllowed":False}
+        put(OUT/"player-crosswalk-diagnostics.json",diagnostic)
+        print("NCAAB_PLAYER_IDENTITY_DIAGNOSTICS",json.dumps({k:v for k,v in diagnostic.items() if k!="examples"},sort_keys=True),flush=True)
+        print("NCAAB_PLAYER_IDENTITY_NAME_FORMATS",json.dumps(self.examples,sort_keys=True),flush=True)
         report={"candidateGames":len(candidates),"crossValidatedIdentityLinks":len(mappings),"observedSourceIdentities":len(self.forward),"identityEvidenceRowsByYear":dict(self.observations),"totals":dict(totals),"coverage":[{"year":y,**v} for y,v in sorted(by_year.items())],"productionPromotionAllowed":False,"policy":"Exact normalized same-game same-team names, at least six agreeing observed box fields including points, nonzero evidence, at least three distinct already score-reconciled games, bidirectional unique IDs and no competing name variants. Candidate games never supply identity evidence. No official player identity merge; unmatched identities remain source-native. No synthetic statistics."}
         put(OUT/"player-crosswalk-report.json",report)
         print("NCAAB_PLAYER_CROSSWALK",json.dumps(report,sort_keys=True),flush=True)
