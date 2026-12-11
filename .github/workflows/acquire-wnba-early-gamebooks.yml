@@ -13,6 +13,7 @@ on:
       - scripts/build-wnba-exception-review.py
       - scripts/build-wnba-franchise-staging.py
       - scripts/audit-wnba-season-counts.py
+      - scripts/build-wnba-game-identity-catalog.py
       - .github/workflows/acquire-wnba-early-gamebooks.yml
   workflow_dispatch:
 permissions:
@@ -44,6 +45,7 @@ jobs:
       - run: python3 scripts/build-wnba-exception-review.py
       - run: python3 scripts/build-wnba-franchise-staging.py
       - run: python3 scripts/audit-wnba-season-counts.py
+      - run: python3 scripts/build-wnba-game-identity-catalog.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -59,4 +61,5 @@ jobs:
             wnba-exception-review/
             wnba-franchise-staging/
             wnba-independent-validation/
+            wnba-game-identity-catalog/
           if-no-files-found: error
