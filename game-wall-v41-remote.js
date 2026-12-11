@@ -33,6 +33,37 @@ async function tdSave(){
 function tdFor(v){return syncFor(nhlFor(nflAssignment(v)?{...v,touchdownFX:tdNorm(tdSaved)}:v))}
 window.ManCaveTouchdownSettings={render:tdRender};
 
+let fxTestLeague='nfl',fxTestEffect='touchdown',fxTestTarget='all',fxTestBusy=false,fxTestMessage='';
+function fxTestRender(){
+ const node=document.getElementById('takeoverTestSettings'),api=window.ManCaveTakeoverTest;if(!node||!api)return;
+ const leagues={nfl:'NFL',cfb:'NCAA Football',nba:'NBA',cbb:'NCAA Basketball',wnba:'WNBA',nhl:'NHL',mlb:'MLB'},names={left:'Left wing',right:'Right wing',analytics:'32″ Analytics'};
+ const eligible=['left','right','analytics'].filter(side=>api.leagueOf(state[side])===fxTestLeague&&/^\d{5,15}$/.test(String(state[side]?.eventId||''))&&api.supports(fxTestLeague,fxTestEffect,api.kindOf(state[side])));
+ const targets=eligible.filter(side=>fxTestTarget==='all'||side===fxTestTarget);
+ const blocked=fxTestBusy||!state.user||state.user.isAnonymous||!targets.length;
+ node.innerHTML='<div class="settingsHeading"><strong>TAKEOVER TEST LAB</strong><span>Test-only · actual TVs</span></div>'+
+ '<p style="color:#b4c9dc;font-size:12px;line-height:1.5">Assign a game (including a final) from the selected league to your TVs first. Send an approved sample effect without changing the score or assignment. Football uses sample Denver/Arizona branding; hockey uses Boston. Basketball tests run on the wings. MLB has a delivery check, not a full-screen takeover.</p>'+
+ '<div style="display:grid;gap:8px"><label>League<select id="fxTestLeague">'+Object.entries(leagues).map(([id,n])=>'<option value="'+id+'"'+(id===fxTestLeague?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
+ '<label>Effect<select id="fxTestEffect">'+api.catalog[fxTestLeague].map(([id,n])=>'<option value="'+id+'"'+(id===fxTestEffect?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
+ '<label>Send to<select id="fxTestTarget">'+[['all','All eligible TVs'],...Object.entries(names)].map(([id,n])=>'<option value="'+id+'"'+(id===fxTestTarget?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
+ '<button class="btn primary" id="fxTestSend" type="button" '+(blocked?'disabled':'')+'>SEND TEST TAKEOVER</button></div>'+
+ '<p style="font-size:12px;color:#a7c4d7">Eligible: '+safe(eligible.map(x=>names[x]).join(' · ')||'No matching assigned boards')+'</p>'+
+ '<p role="status" style="font-size:12px;color:#ffd54a">'+safe(fxTestMessage||(!state.user||state.user.isAnonymous?'Sign in to send tests.':'Tests are labeled TEST ONLY and expire automatically. Watch the TVs to confirm receipt.'))+'</p>';
+ node.querySelector('#fxTestLeague').onchange=e=>{fxTestLeague=e.target.value;fxTestEffect=api.catalog[fxTestLeague][0][0];fxTestMessage='';fxTestRender()};
+ node.querySelector('#fxTestEffect').onchange=e=>{fxTestEffect=e.target.value;fxTestMessage='';fxTestRender()};
+ node.querySelector('#fxTestTarget').onchange=e=>{fxTestTarget=e.target.value;fxTestMessage='';fxTestRender()};
+ node.querySelector('#fxTestSend').onclick=async()=>{
+  if(blocked||fxTestBusy)return;
+  fxTestBusy=true;fxTestMessage='Sending test…';fxTestRender();
+  const now=Date.now(),id='fx-'+now.toString(36)+'-'+Math.random().toString(36).slice(2,10),patch={};
+  for(const side of targets)patch[side+'/fxTest']={id,league:fxTestLeague,effect:fxTestEffect,eventId:String(state[side].eventId),at:now+2000,expires:now+17000};
+  try{await update(ref(db,'screens'),patch);fxTestMessage='Firebase accepted the test for '+targets.map(x=>names[x]).join(', ')+'. Look for TEST ONLY on the TVs. This is not a device receipt.';}
+  catch(e){fxTestMessage='Test send failed: '+String(e.code||e.message||e)}
+  finally{fxTestBusy=false;fxTestRender()}
+ };
+}
+window.ManCaveTakeoverTestSettings={render:fxTestRender};
+
+
 const nhlKey='mancave-nhl-goal-fx-settings-v1';
 let nhlEnabled=true,nhlBusy=false,nhlStatus='';
 try{const stored=localStorage.getItem(nhlKey);if(stored!==null)nhlEnabled=stored!=='0'}catch(e){}
@@ -94,7 +125,7 @@ function label(v){if(!v)return 'No Firebase assignment yet';return (v.type==='te
 function options(mode){return [['keep','Keep current'],['upcoming','Upcoming Games'],['live','Live Lookin · Live Games / Results'],['wrestling','Inside the Squared Circle'],['rotation','League Deep Dive · All 28 Sports Pages'],['gta-gallery','GTA VI Gallery · 19 pictures']].map(x=>
  '<option value="'+x[0]+'"'+(mode===x[0]?' selected':'')+'>'+x[1]+'</option>').join('');}
 function render(){
- tdRender();nhlRender();syncRender();const node=el();if(!node)return;
+ tdRender();nhlRender();syncRender();fxTestRender();const node=el();if(!node)return;
  const signed=!!state.user,blocked=state.busy||!signed,game=state.games.find(g=>g.key===state.gameId);
  const opts=state.games.map(g=>'<option value="'+safe(g.key)+'"'+(g.key===state.gameId?' selected':'')+'>'+safe(g.status+' · '+g.sport.toUpperCase()+' · '+g.away+' vs '+g.home)+'</option>').join('');
  node.innerHTML='<section class="liveBridge"><div class="liveHead"><div><span class="liveEyebrow">REAL FIREBASE COMMANDS · 4 TARGETS</span><h3>Live TV Link</h3><p>Left and Right wing player TVs, the portrait Onn board and the independent landscape Analytics Center. Cable TVs remain separate.</p></div><span class="liveTag">'+(signed?'SIGNED IN':'CONNECT')+'</span></div>'
