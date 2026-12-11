@@ -4,6 +4,7 @@ on:
     branches: [encyclopedia-historical-data]
     paths:
       - scripts/recover-nba-gamebook-gaps.py
+      - scripts/recover-nba-1963-scoring.py
       - .github/workflows/recover-nba-gamebook-gaps.yml
   workflow_dispatch:
 permissions:
@@ -18,6 +19,8 @@ jobs:
         with:
           sparse-checkout: |
             scripts/recover-nba-gamebook-gaps.py
+            scripts/recover-nba-1963-scoring.py
+            historical-data/nba-gamebook/players-index.json
             historical-data/nba-gamebook/manifest.json
             historical-data/nba-gamebook/seasons/1963
             historical-data/nba-gamebook/seasons/1989
@@ -36,6 +39,7 @@ jobs:
             historical-data/nba-gamebook/seasons/2022
             historical-data/nba-gamebook/seasons/2027
       - run: python3 scripts/recover-nba-gamebook-gaps.py
+      - run: python3 scripts/recover-nba-1963-scoring.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
