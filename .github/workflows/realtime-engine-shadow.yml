@@ -16,8 +16,8 @@ jobs:
           python-version: '3.12'
       - name: Verify server code and deterministic realtime journal
         run: |
-          python -m py_compile tools/realtime_engine.py tools/nhl-preview-relay.py
-          python -m unittest discover -s tests -p test_realtime_engine.py -v
+          python -m py_compile tools/realtime_engine.py tools/realtime_providers.py tools/nhl-preview-relay.py
+          python -m unittest discover -s tests -p 'test_realtime_*.py' -v
       - name: Smoke test existing read-only relay health route
         run: |
           PORT=8876 python tools/nhl-preview-relay.py >/tmp/realtime-relay.log 2>&1 &
