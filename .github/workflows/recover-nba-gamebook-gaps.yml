@@ -18,8 +18,18 @@ jobs:
         with:
           sparse-checkout: |
             scripts/recover-nba-gamebook-gaps.py
+            historical-data/nba-gamebook/seasons/1997
+            historical-data/nba-gamebook/seasons/1999
+            historical-data/nba-gamebook/seasons/2000
             historical-data/nba-gamebook/seasons/2001
+            historical-data/nba-gamebook/seasons/2003
+            historical-data/nba-gamebook/seasons/2004
+            historical-data/nba-gamebook/seasons/2005
+            historical-data/nba-gamebook/seasons/2010
+            historical-data/nba-gamebook/seasons/2012
+            historical-data/nba-gamebook/seasons/2018
             historical-data/nba-gamebook/seasons/2022
+            historical-data/nba-gamebook/seasons/2027
       - run: python3 scripts/recover-nba-gamebook-gaps.py
       - uses: actions/upload-artifact@v4
         if: always()
