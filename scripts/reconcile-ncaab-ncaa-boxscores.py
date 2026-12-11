@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Audit NCAA-origin contests against ESPN archive and stage exact, score-reconciled recovery candidates."""
-import collections,csv,datetime,gzip,hashlib,io,json,pathlib,decimal,urllib.request
+import collections,csv,datetime,gzip,hashlib,io,json,pathlib,decimal,urllib.request,unicodedata
 ROOT=pathlib.Path("historical-data/ncaab-gamebook")
 OUT=pathlib.Path("ncaab-ncaa-reconciliation")
 BASE="https://github.com/sportsdataverse/sportsdataverse-data/releases/download/"
@@ -82,7 +82,98 @@ def team_key(v):
     value=" ".join(str(v).casefold().split())
     return value if value and value not in ("na","nan","none","null") else None
 
-def held_out_fallback(y,games,schedule,players,teams,mapped):
+def player_name(v):
+    if not v:return None
+    # Keep punctuation, suffixes and token order; normalize accents and whitespace only.
+    return " ".join("".join(c for c in unicodedata.normalize("NFKD",str(v).casefold()) if not unicodedata.combining(c)).split()) or None
+
+class PlayerCrosswalk:
+    def __init__(self):
+        self.forward=collections.defaultdict(lambda:collections.defaultdict(set))
+        self.reverse=collections.defaultdict(lambda:collections.defaultdict(set))
+        self.names=collections.defaultdict(set)
+        self.espn_names=collections.defaultdict(set)
+        self.observations=collections.Counter()
+    def observe(self,y,g,rows,team_map=None):
+        # Only score-reconciled original games provide identity evidence.
+        if not points_match(g):return
+        original=collections.defaultdict(list);alternate=collections.defaultdict(list)
+        for p in g["players"]:
+            name=player_name(p.get("name"))
+            if name:original[(p["teamId"],name)].append(p)
+        for r in rows:
+            pid=str(r.get("player_id") or "").strip()
+            if not pid or pid.lower() in ("na","null","nan","none","0"):continue
+            tid=team_map.get(team_key(r.get("team"))) if team_map is not None else ident(r.get("team_espn_team_id"))
+            name=player_name(r.get("player"))
+            if tid in (g["homeId"],g["awayId"]) and name and dateval(r.get("game_date"))==g["date"]:
+                alternate[(tid,name)].append(r)
+                self.names[pid].add(name)
+        for key,src in alternate.items():
+            dest=original.get(key,[])
+            if len(src)!=1 or len(dest)!=1:continue
+            r,p=src[0],dest[0];pid=str(r["player_id"]).strip();eid=ident(p.get("id"))
+            if not eid:continue
+            self.espn_names[eid].add(key[1])
+            common=[]
+            for metric in ("pts","fgm","fga","ftm","fta","fg3m","fg3a","ast","oreb","dreb","pf"):
+                a=integer(r.get(FIELDS[metric]));b=integer(p.get("stats",{}).get(metric))
+                if a is not None and b is not None:common.append((metric,a,b))
+            if len(common)<6 or not any(k=="pts" for k,a,b in common) or any(a!=b for k,a,b in common):continue
+            # Avoid all-zero stat lines as identity evidence.
+            if not any(a>0 for k,a,b in common):continue
+            key_game=(y,g["id"])
+            self.forward[pid][eid].add(key_game);self.reverse[eid][pid].add(key_game)
+            self.observations[y]+=1
+    def accepted(self,pid):
+        edges=self.forward.get(pid,{})
+        if len(edges)!=1:return None
+        eid,fixtures=next(iter(edges.items()))
+        if len(fixtures)<3 or set(self.reverse[eid])!={pid}:return None
+        # A provider ID appearing with multiple normalized names is held for review.
+        if len(self.names[pid])!=1 or len(self.espn_names[eid])!=1:return None
+        if self.names[pid]!=self.espn_names[eid]:return None
+        return eid,fixtures
+    def finish(self,candidates):
+        linked=[];unlinked=[];totals=collections.Counter();by_year=collections.defaultdict(collections.Counter);seen=set()
+        for game in candidates:
+            gid=game["espnGameId"];assert gid not in seen;seen.add(gid)
+            output=[];ids=set();complete=True
+            for p in game["players"]:
+                pid=p["sourcePlayerId"];match=self.accepted(pid)
+                if match and player_name(p.get("name")) not in self.names[pid]:match=None
+                if match:
+                    eid,fixtures=match
+                    # No target game may be its own identity evidence.
+                    assert (game["year"],gid) not in fixtures
+                    if eid in ids:complete=False
+                    ids.add(eid)
+                    output.append({**p,"espnPlayerIdCandidate":eid,"identitySupportGames":len(fixtures),"identityStatus":"cross_validated_candidate"})
+                    totals["linkedPlayerRows"]+=1;by_year[game["year"]]["linkedPlayerRows"]+=1
+                else:
+                    complete=False;output.append({**p,"espnPlayerIdCandidate":None,"identityStatus":"source_only_review"})
+                    totals["unlinkedPlayerRows"]+=1;by_year[game["year"]]["unlinkedPlayerRows"]+=1
+            rec={**game,"players":output,"allPlayerIdentitiesCrossValidated":complete,"productionPromotionAllowed":False}
+            if complete:
+                linked.append(rec);totals["allPlayersLinkedGames"]+=1;by_year[game["year"]]["allPlayersLinkedGames"]+=1
+            else:
+                unlinked.append(rec);totals["gamesWithUnlinkedPlayers"]+=1;by_year[game["year"]]["gamesWithUnlinkedPlayers"]+=1
+        assert len(linked)+len(unlinked)==len(candidates)
+        assert totals["linkedPlayerRows"]+totals["unlinkedPlayerRows"]==sum(len(g["players"]) for g in candidates)
+        mappings=[]
+        for pid in sorted(self.forward):
+            result=self.accepted(pid)
+            if result:
+                eid,fixtures=result
+                mappings.append({"sourcePlayerId":pid,"espnPlayerIdCandidate":eid,"supportGames":len(fixtures),"supportSeasons":sorted({y for y,gid in fixtures}),"status":"cross_validated_candidate"})
+        put(OUT/"player-crosswalk.json",{"mappings":mappings,"productionPromotionAllowed":False})
+        put(OUT/"fully-linked-box-review.json",linked)
+        put(OUT/"partially-linked-box-review.json",unlinked)
+        report={"candidateGames":len(candidates),"crossValidatedIdentityLinks":len(mappings),"observedSourceIdentities":len(self.forward),"identityEvidenceRowsByYear":dict(self.observations),"totals":dict(totals),"coverage":[{"year":y,**v} for y,v in sorted(by_year.items())],"productionPromotionAllowed":False,"policy":"Exact normalized same-game same-team names, at least six agreeing observed box fields including points, nonzero evidence, at least three distinct already score-reconciled games, bidirectional unique IDs and no competing name variants. Candidate games never supply identity evidence. No official player identity merge; unmatched identities remain source-native. No synthetic statistics."}
+        put(OUT/"player-crosswalk-report.json",report)
+        print("NCAAB_PLAYER_CROSSWALK",json.dumps(report,sort_keys=True),flush=True)
+
+def held_out_fallback(y,games,schedule,players,teams,mapped,crosswalk):
     """Separate review pool: date and oriented scores + held-out team name identity.
     Never override a contradictory embedded game or team ID.
     """
@@ -125,7 +216,10 @@ def held_out_fallback(y,games,schedule,players,teams,mapped):
         if not all(ok for ok,n in checks):
             counts["insufficient_held_out_team_mapping"]+=1;continue
         counts["held_out_team_mapping_pass"]+=1
-        if points_match(g):counts["existing_score_reconciled_retained"]+=1;continue
+        if points_match(g):
+            counts["existing_score_reconciled_retained"]+=1
+            crosswalk.observe(y,g,players.get(cid,[]),pairs)
+            continue
         reason="missing_player_box" if not g["players"] else "original_score_conflict"
         counts["target_"+reason]+=1
         ts=teams.get(cid,[]);ps=players.get(cid,[]);issues=[]
@@ -148,7 +242,7 @@ def held_out_fallback(y,games,schedule,players,teams,mapped):
 
 def main():
     baseline={r["year"]:r for r in read(ROOT/"manifest.json")["coverage"]}
-    total=collections.Counter();fallback_total=collections.Counter();reports=[]
+    total=collections.Counter();fallback_total=collections.Counter();reports=[];crosswalk=PlayerCrosswalk();all_candidates=[]
     for y in YEARS:
         games=base_archive(y,baseline[y])
         schedule,sm=download(y,"schedule");players,pm=download(y,"player_box");teams,tm=download(y,"team_box")
@@ -184,7 +278,9 @@ def main():
                 continue
             status["exact_game_match"]+=1
             if points_match(g):
-                status["existing_score_reconciled_retained"]+=1;continue
+                status["existing_score_reconciled_retained"]+=1
+                crosswalk.observe(y,g,ps)
+                continue
             reason="missing_player_box" if not g["players"] else "original_score_conflict"
             status["target_"+reason]+=1
             issues,selected=validate_players(ps,g)
@@ -199,7 +295,8 @@ def main():
         assert status["exact_game_match"]==status["existing_score_reconciled_retained"]+status["target_missing_player_box"]+status["target_original_score_conflict"]
         assert len(candidates)==status["recovered_candidate"]+status["replacement_candidate"]
         assert len({g["espnGameId"] for g in candidates})==len(candidates)
-        fallback,fc,fr=held_out_fallback(y,games,schedule,players,teams,mapped)
+        fallback,fc,fr=held_out_fallback(y,games,schedule,players,teams,mapped,crosswalk)
+        all_candidates.extend(candidates+fc)
         fallback_total.update(fallback)
         put(OUT/"held-out-review"/f"{y}.json",{"year":y,"counts":fallback,"candidates":fc,"exceptions":fr,"productionPromotionAllowed":False})
         print("NCAAB_HELD_OUT_RECONCILIATION",json.dumps({"year":y,"counts":fallback},sort_keys=True),flush=True)
@@ -207,6 +304,7 @@ def main():
         reports.append(report);total.update(status)
         put(OUT/"seasons"/f"{y}.json",{"report":report,"candidates":candidates,"exceptions":exceptions})
         print("NCAAB_NCAA_RECONCILIATION",json.dumps({"year":y,"sourceContests":len(all_contests),"counts":dict(status)},sort_keys=True),flush=True)
+    crosswalk.finish(all_candidates)
     result={"schema":1,"totals":dict(total),"heldOutReviewTotals":dict(fallback_total),"seasons":reports,"productionPromotionAllowed":False,"sourceAttribution":"SportsDataverse ncaa-mbb-hoops-data, sourced from stats.ncaa.org; producer repository CC BY 4.0","policy":"Stage candidates only for unique embedded ESPN game IDs, exact oriented ESPN team IDs, schedule date, both final scores, reciprocal team box scores and individually reconciled player rows. NCAA player identities remain source-native; no career merge. Existing valid scoring boxes retained. Total rebounds derived only from both observed components. Missing metrics remain null. Competition phase inherited from original ESPN archive. Separate held-out review pool requires reciprocal unique date/oriented-score matches and at least five other distinct fixtures supporting each exact source team name mapping in both directions; existing embedded links are never replaced. These are not independent verification or accepted career rows. Source rights and completeness remain subject to review."}
     put(OUT/"manifest.json",result)
     print("NCAAB_HELD_OUT_TOTALS",json.dumps(dict(fallback_total),sort_keys=True),flush=True)
