@@ -16,9 +16,9 @@ def idstr(v):
 def put(p,obj):
     p.parent.mkdir(parents=True,exist_ok=True)
     p.write_text(json.dumps(obj,ensure_ascii=False,separators=(",",":"))+"\n")
-def main():
+def acquire(first_year,last_year,out,strict_early=False):
     coverage=[];sources=[];playerids=set();games_seen=set()
-    for y in range(1997,2002):
+    for y in range(first_year,last_year+1):
         url=BASE+f"player_game_logs_{y}.csv"
         with urllib.request.urlopen(url,timeout=90) as f:raw=f.read(5_000_001)
         assert len(raw)<=5_000_000
@@ -67,11 +67,17 @@ def main():
             counts["gamesWithoutDetectedConflicts"]+=not g["issues"]
             for issue in g["issues"]:counts[issue["kind"]]+=1
             g["officialPromotionAllowed"]=False
-        put(OUT/"seasons"/f"{y}.json",{"year":y,"games":list(games.values()),"source":source,"attribution":NOTICE})
+        put(out/"seasons"/f"{y}.json",{"year":y,"games":list(games.values()),"source":source,"attribution":NOTICE})
         coverage.append({"year":y,**counts})
         print("WNBA_EARLY",y,json.dumps(counts,sort_keys=True),flush=True)
     manifest={"schema":1,"coverage":coverage,"games":len(games_seen),"sourcePlayerIds":len(playerids),"sourceFiles":sources,"attribution":NOTICE,"license":"CC BY 4.0 producer dataset","newPublishedGameResults":0,"productionPromotionAllowed":False,"policy":"WNBA Stats IDs separate from ESPN IDs. Game logs may exclude DNPs or contain missing fields. Score reconciliation does not establish complete participation. Raw rows and detected conflicts retained. No automatic official record promotion."}
-    assert manifest["games"]>500
-    put(OUT/"manifest.json",manifest)
+    if strict_early:assert manifest["games"]>500
+    else:assert len(coverage)==last_year-first_year+1 and all(r["games"]>0 for r in coverage)
+    put(out/"manifest.json",manifest)
     print("WNBA_EARLY_TOTAL",json.dumps({k:v for k,v in manifest.items() if k!="sourceFiles"},sort_keys=True),flush=True)
+    return manifest
+def main():
+    acquire(1997,2001,OUT,strict_early=True)
+    # Separate supplementary archive; never overwrite or join ESPN rows.
+    acquire(2002,2008,OUT/"supplemental-2002-2008")
 if __name__=="__main__":main()
