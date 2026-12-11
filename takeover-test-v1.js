@@ -5,17 +5,20 @@ const football=[['touchdown','Touchdown'],['pick6','Pick - 6'],['fieldgoal','Fie
 const hoops=[['basket','Made basket'],['three','Three-pointer'],['sub','Substitution'],['foulout','Fouled out']];
 const catalog={nfl:football,cfb:football,nba:hoops,cbb:hoops,wnba:hoops,nhl:[['goal','Goal'],['pp','Power-play goal'],['hat','Hat trick']],mlb:[['receipt','Board delivery check']]};
 const leagueOf=v=>v?.type==='team'?String(v.game||'').split('-')[0].replace(/^ncaab$/,'cbb').replace(/^ncaaf$/,'cfb'):v?.type==='analytics'?({NFL:'nfl',NCAAF:'cfb',NBA:'nba',NCAAB:'cbb',WNBA:'wnba',NHL:'nhl',MLB:'mlb'}[v.league]||''):'';
-const kindOf=v=>v?.type==='analytics'?'analytics':'wing';
+const kindOf=v=>v?.type==='analytics'||location.pathname.endsWith('/analytics-tv.html')?'analytics':'wing';
+const assignmentKey=v=>JSON.stringify([v?.type||'',v?.game||'',v?.league||'',String(v?.eventId||''),String(v?.updatedAt||'')]);
+const canPreview=v=>!!v?.type&&['team','analytics','broncos-legends','broncos-moments','gta-map','gta-gallery','upcoming','live','wrestling','rotation','gta6','gta-neon','gta-street','gta-crew','gta-firefight'].includes(v.type);
 const supports=(league,effect,kind)=>!!catalog[league]?.some(([id])=>id===effect)&&(!(league==='nba'||league==='cbb'||league==='wnba')||kind==='wing');
 const label=(league,effect)=>catalog[league]?.find(([id])=>id===effect)?.[1]||'Delivery check';
 const seen=new Set();let current=null,timer=0,stop=null;
 const frame=()=>document.getElementById('board');
 function cleanup(){clearTimeout(timer);timer=0;if(stop){stop();stop=null}}
 function show(c,v){
- const f=frame(),doc=f?.contentDocument,w=f?.contentWindow;
- if(!doc?.body||!w)return;
- const url=new URL(doc.location.href),eid=url.searchParams.get('eventId')||url.searchParams.get('event');
- if(String(eid)!==String(v.eventId)||url.origin!==location.origin||!supports(c.league,c.effect,kindOf(v)))return;
+ const f=frame();if(!f||f.hidden||f.classList.contains('hidden'))return;
+ let doc,w,url;try{doc=f.contentDocument;w=f.contentWindow;if(!doc?.body||!w)return;url=new URL(doc.location.href)}catch{return}
+ const eid=url.searchParams.get('eventId')||url.searchParams.get('event');
+ const preview=c.preview===true&&c.league==='nhl'&&c.assignmentKey===assignmentKey(v)&&canPreview(v);
+ if((!preview&&String(eid)!==String(v.eventId))||url.origin!==location.origin||!supports(c.league,c.effect,kindOf(v)))return;
  if(doc.querySelector('.tdfx,.nhlgfx,#nbaFlash.active,#wingFxTakeover'))return; // never cover a live celebration
  const k=kindOf(v),e=c.effect,league=c.league;let remove=()=>{},duration=4000,selector='';
  if(league==='nfl'||league==='cfb'){
@@ -43,15 +46,16 @@ function show(c,v){
 }
 function receive(v){
  const c=v?.fxTest;
- const assignment=leagueOf(v)+':'+String(v?.eventId||'');
+ const assignment=assignmentKey(v);
  if(current&&current.assignment!==assignment){cleanup();current=null}
- if(!c||!catalog[c.league]||leagueOf(v)!==c.league||String(v.eventId)!==String(c.eventId)||!supports(c.league,c.effect,kindOf(v)))return;
+ const preview=c?.preview===true&&c.league==='nhl'&&canPreview(v)&&c.assignmentKey===assignment;
+ if(!c||!catalog[c.league]||(!preview&&(leagueOf(v)!==c.league||String(v.eventId)!==String(c.eventId)))||!supports(c.league,c.effect,kindOf(v)))return;
  if(typeof c.id!=='string'||!/^[a-z0-9-]{8,80}$/i.test(c.id)||!Number.isFinite(c.at)||!Number.isFinite(c.expires)||c.expires-c.at>30000||Date.now()>c.expires||c.at-Date.now()>15000||seen.has(c.id))return;
  try{if(sessionStorage.getItem('mancave-last-fx-test')===c.id)return;sessionStorage.setItem('mancave-last-fx-test',c.id)}catch{}
  seen.add(c.id);if(seen.size>100)seen.delete(seen.values().next().value);
  cleanup();current={assignment,id:c.id};
  timer=setTimeout(()=>{timer=0;if(current?.id===c.id&&Date.now()<=c.expires)show(c,v)},Math.max(0,c.at-Date.now()));
 }
-g.ManCaveTakeoverTest=Object.freeze({catalog,leagueOf,kindOf,supports,label,receive});
+g.ManCaveTakeoverTest=Object.freeze({catalog,leagueOf,kindOf,supports,label,receive,assignmentKey,canPreview});
 g.addEventListener('pagehide',cleanup);
 })(window);
