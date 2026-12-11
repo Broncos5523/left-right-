@@ -1,11 +1,23 @@
 #!/usr/bin/env python3
 """Staged WNBA game-level box-score selection; never mix provider player IDs."""
-import collections,json,pathlib,hashlib
+import collections,json,pathlib,hashlib,datetime,re
 SRC=pathlib.Path("wnba-early-gamebooks")
 REC=pathlib.Path("wnba-early-reconciliation")
 ESPN=pathlib.Path("historical-data/wnba-gamebook")
 OUT=pathlib.Path("wnba-unified-staging")
 BATCHES=[(1997,2001,""),(2002,2008,"supplemental-2002-2008"),(2009,2026,"supplemental-2009-2026")]
+# Reviewed game-specific score corrections; original ESPN values retained.
+CORRECTIONS={
+"220708005":{"year":2002,"date":"2002-07-08","sourceId":"1020200133","home":"Indiana Fever","away":"Cleveland Rockers","original":[68,59],"corrected":[68,57],"references":["https://basketball.realgm.com/wnba/boxscore/2002-07-08/Cleveland-at-Indiana/145947","https://www.basketball-reference.com/wnba/years/2002-schedule.html"]},
+"250811017":{"year":2005,"date":"2005-08-11","sourceId":"1020500177","home":"San Antonio Silver Stars","away":"Indiana Fever","original":[48,57],"corrected":[50,57],"references":["https://herhoopstats.com/stats/wnba/box_score/2005/08/11/indiana-fever-vs-san-antonio-silver-stars/","https://www.basketball-reference.com/wnba/years/2005-schedule.html"]},
+"260728019":{"year":2006,"date":"2006-07-28","sourceId":"1020600182","home":"Chicago Sky","away":"Minnesota Lynx","original":[83,65],"corrected":[79,65],"references":["https://www.basketball-reference.com/wnba/years/2006-schedule.html","https://www.statmuse.com/wnba/game/7-28-2006-min-at-chi-5604"]}}
+def day(v):
+    s=str(v).strip()
+    for fmt in ("%Y-%m-%d","%b %d, %Y","%B %d, %Y","%m/%d/%Y"):
+        try:return datetime.datetime.strptime(s,fmt).date().isoformat()
+        except ValueError:pass
+    return datetime.date.fromisoformat(s[:10]).isoformat()
+def norm(v):return " ".join(re.sub(r"[^a-z0-9]+"," ",str(v).lower()).split())
 def read(p):return json.loads(p.read_text())
 def put(p,d):
     p.parent.mkdir(parents=True,exist_ok=True)
@@ -47,19 +59,33 @@ def main():
             all_old.update(old);all_new.update(new)
             counts=collections.Counter();rows=[];candidates=[];used=set()
             for eid,g in old.items():
-                sid=exact.get(eid);s=new.get(sid)
+                sid=exact.get(eid);correction=CORRECTIONS.get(eid)
+                if correction:
+                    assert y==correction["year"] and day(g["date"])==correction["date"] and g["phase"]=="REG"
+                    assert [g["home"],g["away"]]==[correction["home"],correction["away"]]
+                    assert [g["homeScore"],g["awayScore"]]==correction["original"] and sid is None
+                    sid=correction["sourceId"];candidate=new[sid]
+                    assert sid not in exact.values() and source_valid(candidate)
+                    assert day(candidate["dateSource"])==correction["date"] and candidate["phase"]=="REG"
+                    for side,marker,score in zip(("home","away"),(" vs. "," @ "),correction["corrected"]):
+                        matching=[t for t in candidate["teams"].values() if norm(t["name"])==norm(correction[side])]
+                        assert len(matching)==1 and marker in matching[0]["matchup"] and matching[0]["stats"]["pts"]==score
+                    g={**g,"homeScore":correction["corrected"][0],"awayScore":correction["corrected"][1]}
+                    counts["documentedScoreCorrections"]+=1
+                    print("WNBA_SCORE_CORRECTION",eid,json.dumps(correction,sort_keys=True),flush=True)
+                s=new.get(sid)
                 if sid is not None:assert s is not None and sid not in used;used.add(sid)
                 canonical="espn:"+eid
                 assert canonical not in seen;seen.add(canonical)
                 selection="wnba_stats" if s is not None and source_valid(s) else "espn" if espn_valid(g) else None
                 counts["existingGames"]+=1
-                counts["exactMatches"]+=s is not None
+                counts["exactMatches"]+=s is not None and not correction
                 counts["sourceSelected" if selection=="wnba_stats" else "espnSelected" if selection=="espn" else "noValidatedPlayerBox"]+=1
                 if s is not None and not s["players"] and selection=="espn":counts["emptySourcePlayerBoxRecovered"]+=1
                 if s is not None and s["issues"] and selection=="espn":counts["sourceIssueFallback"]+=1
                 chosen=s["players"] if selection=="wnba_stats" else g["players"] if selection=="espn" else []
                 counts["selectedPlayerRows"]+=len(chosen)
-                rows.append({"gameId":canonical,"year":y,"date":g["date"],"phase":g["phase"],"espnGameId":eid,"wnbaStatsGameId":sid,"playerProvider":selection,"playerIdNamespace":selection,"players":chosen,"espnTeams":{"homeId":g["homeId"],"awayId":g["awayId"],"home":g["home"],"away":g["away"],"homeScore":g["homeScore"],"awayScore":g["awayScore"]},"espnTeamStats":g.get("teamStats"),"wnbaStatsTeams":s["teams"] if s else None,"sourceIssues":s["issues"] if s else [],"productionPromotionAllowed":False})
+                rows.append({"gameId":canonical,"year":y,"date":g["date"],"phase":g["phase"],"espnGameId":eid,"wnbaStatsGameId":sid,"playerProvider":selection,"playerIdNamespace":selection,"players":chosen,"espnTeams":{"homeId":g["homeId"],"awayId":g["awayId"],"home":g["home"],"away":g["away"],"homeScore":g["homeScore"],"awayScore":g["awayScore"]},"espnTeamStats":g.get("teamStats"),"wnbaStatsTeams":s["teams"] if s else None,"sourceIssues":s["issues"] if s else [],"scoreCorrection":{**correction,"originalEspnScores":correction["original"]} if correction else None,"productionPromotionAllowed":False})
             for sid,s in new.items():
                 if sid in used:continue
                 ix=index[sid]
@@ -72,7 +98,8 @@ def main():
             totals.update(counts);coverage.append(report)
             print("WNBA_STAGE_SEASON",json.dumps(report,sort_keys=True),flush=True)
     assert len(coverage)==30 and len(seen)==len(all_old)
-    report={"schema":1,"coverage":coverage,"totals":dict(totals),"sourceGames":len(all_new),"existingGames":len(all_old),"productionPromotionAllowed":False,"policy":"One selected player provider per existing game. Unmatched source games remain candidates. Provider player IDs are not interchangeable; career aggregation requires a validated crosswalk. Statistical checks do not guarantee all metrics or participants. ESPN and WNBA Stats team rows remain separate."}
+    assert totals["documentedScoreCorrections"]==len(CORRECTIONS)
+    report={"schema":1,"coverage":coverage,"totals":dict(totals),"sourceGames":len(all_new),"existingGames":len(all_old),"productionPromotionAllowed":False,"policy":"One selected player provider per existing game. Unmatched source games remain candidates. Provider player IDs are not interchangeable; career aggregation requires a validated crosswalk. Statistical checks do not guarantee all metrics or participants. ESPN and WNBA Stats team rows remain separate. Explicit reviewed score corrections retain original scores, corroborating references and source IDs; corrected matches counted separately."}
     put(OUT/"manifest.json",report)
     print("WNBA_STAGE_TOTAL",json.dumps({k:v for k,v in report.items() if k!="coverage"},sort_keys=True),flush=True)
 if __name__=="__main__":main()
