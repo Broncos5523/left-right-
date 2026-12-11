@@ -29,8 +29,7 @@ class JournalTests(unittest.TestCase):
             self.assertEqual(events[0]["timestampBasis"],"first-observed")
             self.assertEqual(self.j.observe(league,event,summary(event,[p])),[])
             self.assertEqual(self.j.read(league,event)["events"],[])
-            if cursor:
-                self.assertEqual(self.j.read(league,event,cursor)["events"],events)
+            self.assertEqual(self.j.read(league,event,cursor)["events"],events)
     def test_clock_and_reconnect(self):
         e="401873109"
         self.j.observe("nfl",e,summary(e,[play("old","Interception")]))
