@@ -58,7 +58,7 @@ jobs:
               return {"source":source,"at":int(time.time()*1000),"httpMs":ms,"cacheAge":age,"records":records,"state":comp.get("status",{}).get("type",{}).get("state"),"down":sit.get("down"),"possession":sit.get("possession"),"count":len(records)}
             except Exception as e:return {"source":source,"at":int(time.time()*1000),"error":str(e)}
           baseline=set();seen={};arrivals={};times={};report=[]
-          for i in range(12):
+          for i in range(20):
             with cf.ThreadPoolExecutor(max_workers=3) as pool:
               results=list(pool.map(lambda x:sample(*x),endpoints.items()))
             if i==0:baseline={k for r in results for k in r.get("records",{})}
@@ -69,9 +69,10 @@ jobs:
               seen.setdefault(source,set()).update(records)
               for p in fresh:arrivals.setdefault(p["id"],{})[source]=r["at"]
               r["new"]=fresh;r["round"]=i
+              if i==0:r["baselineLatest"]=list(records.values())[-3:]
               print("SOURCE_SAMPLE",json.dumps(r),flush=True);report.append(r)
             if all(r.get("state")=="post" for r in results if r["source"] in ("summary","scoreboard")):break
-            if i<11:time.sleep(3)
+            if i<19:time.sleep(3)
           pairs=[{"id":k,"firstSeen":v,"leadMs":max(v.values())-min(v.values())} for k,v in arrivals.items() if len(v)>1]
           result={"event":E,"medianHttpMs":{k:statistics.median(v) for k,v in times.items()},"matchedNewPlays":pairs,"samples":report,"note":"Only first observed matching new plays are compared. No broadcast latency claim."}
           print("SOURCE_RACE_RESULT",json.dumps({k:v for k,v in result.items() if k!="samples"}),flush=True)
