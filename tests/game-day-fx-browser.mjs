@@ -59,7 +59,7 @@ try{
  for(const side of ['left','right','analytics']){
   const ctx=await context();contexts.push(ctx);const page=await ctx.newPage();pages.push(page);page.on('pageerror',e=>errors.push(String(e)));
   const time=new Date('2026-12-09T15:00:00Z');await page.clock.install({time});await page.clock.pauseAt(new Date(time.getTime()+1000));
-  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?fxRelease='+release);
+  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?realtime=0&fxRelease='+release);
   await until(page,side=>!!window.__MOCK_ASSIGN__['screens/'+side],side);
   await page.evaluate(()=>{
    for(const name of ['ManCaveTouchdownFX','ManCaveNHLGoalFX']){
@@ -270,7 +270,7 @@ try{
   });
   await ctx.route('https://man-cave-realtime-engine.onrender.com/realtime/v1/clock',r=>r.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({serverNow:mockNow})}));
   const page=await ctx.newPage();realtimePages.push(page);const t=new Date(mockNow);await page.clock.install({time:t});await page.clock.pauseAt(t);
-  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?realtime=1&fxRelease='+release);
+  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?fxRelease='+release);
   await until(page,()=>window.__PUSH_STREAMS__.some(x=>!x.closed&&x.handlers.football));
   await page.frameLocator('#board').locator('body').waitFor({state:'attached'});
   await page.waitForFunction(()=>{const w=document.getElementById('board').contentWindow;return w?.ManCaveSync?.managed===true});
