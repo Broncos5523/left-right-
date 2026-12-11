@@ -47,6 +47,82 @@ def nfl_situation(summary,board,event):
     if isinstance(sp,int) and isinstance(bp,int) and bp<sp:return summary
     return {**summary,"situation":sit,"scoreboardSituation":sit,"scoreboardStatus":bc.get("status",{}),"scoreboardScores":{str(x.get("team",{}).get("id")):x.get("score") for x in bc.get("competitors",[])}}
 
+
+def core_plays(fetch,event):
+    url=f"https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/{event}/competitions/{event}/plays?limit=500"
+    data=fetch(url)
+    if data.get("pageCount",1)>1:
+        data=fetch(url+"&page="+str(int(data["pageCount"])))
+    items=data.get("items",[])
+    if not any(p.get("id") for p in items):
+        # Never follow arbitrary links from upstream.
+        from concurrent.futures import ThreadPoolExecutor
+        refs=[p.get("$ref","").replace("http://","https://") for p in items[-5:]]
+        prefix=f"https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/{event}/competitions/{event}/plays/"
+        refs=[r for r in refs if r.startswith(prefix) and r[len(prefix):].split("?")[0].isdigit()]
+        with ThreadPoolExecutor(max_workers=5) as pool:
+            items=list(pool.map(fetch,refs))
+    return [p for p in items if str(p.get("id","")).startswith(event) and str(p.get("id","")).isdigit()]
+
+def core_confirmed(summary,items,state,event):
+    """Isolate verified early events from the box score and analytics inputs.
+    Core never overrides player statistics. Scoring requires scoreboard corroboration."""
+    import re
+    from datetime import timezone
+    ids={str(p.get("id")) for p in items}
+    seen=state.get("coreSeen")
+    if seen is None:
+        state["coreSeen"]=ids
+        return []
+    state["coreSeen"]=seen|ids
+    candidates=state.setdefault("corePending",{})
+    comp=(summary.get("header",{}).get("competitions") or [{}])[0]
+    teams={str(x.get("team",{}).get("id")):x for x in comp.get("competitors",[])}
+    if len(teams)!=2 or comp.get("status",{}).get("type",{}).get("state")!="in":return []
+    def team_id(p):
+        if not isinstance(p,dict):return ""
+        t=p.get("team") or {}
+        if not isinstance(t,dict):return ""
+        return str(t.get("id") or str(t.get("$ref","")).split("?")[0].rstrip("/").split("/")[-1])
+    def score(v):
+        try:return int(v)
+        except (ValueError,TypeError):return None
+    official={str(p.get("id")) for p in summary.get("scoringPlays",[])}
+    for p in items:
+        pid=str(p["id"])
+        if pid in seen:continue
+        text=str(p.get("text",""))
+        typ=str((p.get("type") or {}).get("text",""))
+        if re.search(r"no play|overturned|nullified|reversed|penalty accepted",text,re.I):continue
+        start,end=team_id(p.get("start")),team_id(p.get("end"))
+        if re.search(r"fumble recovery\s*\(opponent\)|interception return",typ,re.I) and not re.search(r"touchdown",text,re.I) and start in teams and end in teams and start!=end:
+            candidates[pid]={"kind":"turnover","play":p,"offense":start,"defense":end}
+        elif re.search(r"field goal good|touchdown|safety",typ,re.I) and not re.search(r"no good|missed|blocked|extra point",text,re.I):
+            tid=team_id(p)
+            if tid in teams:
+                candidates[pid]={"kind":"score","play":p,"team":tid}
+    # The first Core observation is a baseline, not a historical replay.
+    # Keep only recent candidates and require exact score corroboration.
+    now=datetime.now(timezone.utc).timestamp()
+    confirmed=[]
+    for pid,entry in list(candidates.items()):
+        p=entry["play"]
+        try:age=now-datetime.fromisoformat(str(p.get("wallclock","")).replace("Z","+00:00")).timestamp()
+        except (ValueError,TypeError):age=1e9
+        if age>180 or age< -10 or pid in official:
+            candidates.pop(pid,None);continue
+        if entry["kind"]=="score":
+            tid=entry["team"]
+            side=teams[tid].get("homeAway")
+            if side not in ("home","away"):continue
+            target=score(p.get(side+"Score"))
+            board=score((summary.get("scoreboardScores") or {}).get(tid))
+            old=score(teams[tid].get("score"))
+            # Exact official scoreboard score, never infer points from text alone.
+            if target is None or board!=target or old is None or target<old:continue
+        confirmed.append(entry)
+    return confirmed[-12:]
+
 class ProviderRouter:
     """One request per active game per interval, alternate on error.
     Source changes seed un-timestamped unknown plays instead of replaying history.
@@ -88,12 +164,18 @@ class ProviderRouter:
                                 summary=nfl_situation(summary,board,event)
                                 state["errors"].pop("nfl-scoreboard",None)
                             except Exception as e:state["errors"]["nfl-scoreboard"]=str(e)[:160]
+                    if league=="nfl" and event=="401873109" and (summary.get("header",{}).get("competitions") or [{}])[0].get("status",{}).get("type",{}).get("state")=="in":
+                        try:
+                            items=core_plays(self.fetch,event)
+                            summary={**summary,"coreConfirmedEvents":core_confirmed(summary,items,state,event)}
+                            state["errors"].pop("espn-core",None)
+                        except Exception as e:state["errors"]["espn-core"]=str(e)[:160]
                     switched=state["source"] is not None and state["source"]!=source
                     self.journal.observe(league,event,summary,source=source,source_changed=switched)
                     observed=self.clock()
                     if state["snapshots"]:observed=max(observed,state["snapshots"][-1]["seq"]+1)
                     if league=="nfl":
-                        compact={k:summary[k] for k in ("header","boxscore","scoringPlays","drives","plays","situation","winprobability","winProbability","injuries","leaders","scoreboardSituation","scoreboardStatus","scoreboardScores") if k in summary}
+                        compact={k:summary[k] for k in ("header","boxscore","scoringPlays","drives","plays","situation","winprobability","winProbability","injuries","leaders","scoreboardSituation","scoreboardStatus","scoreboardScores","coreConfirmedEvents") if k in summary}
                         state["snapshots"].append({"seq":observed,"releaseAt":observed+2000,"summary":compact})
                     state.update(source=source,lastSuccess=self.clock(),httpMs=round((monotonic()-started)*1000))
                     state["errors"].pop(source,None)
