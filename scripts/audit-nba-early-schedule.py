@@ -75,7 +75,23 @@ def main():
     reverse=collections.defaultdict(set)
     for (y,src),dst in mapped.items():reverse[(y,dst)].add(src)
     mapped={k:v for k,v in mapped.items() if len(reverse[(k[0],v)])==1}
-    by_year=collections.defaultdict(collections.Counter);candidates=[];review=[]
+    # Additional mapping evidence from distinct fixtures. Exclude every fixture
+    # with ambiguous source identity and evaluate each target on held-out evidence.
+    fixture_frequency=collections.Counter(f['scheduleId'] for f,k,pairs in eligible.values())
+    broad_forward=collections.defaultdict(dict)
+    broad_reverse=collections.defaultdict(collections.defaultdict)
+    for gid,(f,k,pairs) in eligible.items():
+        sid=f['scheduleId'];y=f['year']
+        if fixture_frequency[sid]!=1:continue
+        for src,dst in pairs:
+            broad_forward[(y,src)].setdefault(dst,set()).add(sid)
+            broad_reverse[(y,dst)].setdefault(src,set()).add(sid)
+    def held_out_mapping(y,src,dst,sid):
+        forward={k:v-{sid} for k,v in broad_forward[(y,src)].items() if v-{sid}}
+        reverse={k:v-{sid} for k,v in broad_reverse[(y,dst)].items() if v-{sid}}
+        n=len(forward.get(dst,set()))
+        return set(forward)=={dst} and set(reverse)=={src} and n>=5,n
+    by_year=collections.defaultdict(collections.Counter);candidates=[];review=[];held_out=[]
     candidate_schedule=collections.Counter(f["scheduleId"] for gid,(f,k,pairs) in eligible.items())
     for gid,rows in source.items():
         if gid in old:continue
@@ -85,8 +101,13 @@ def main():
         f,k,pairs=eligible[gid];reasons=[]
         if old_keys.get(k):reasons.append("possible_existing_archive_overlap")
         if candidate_schedule[f["scheduleId"]]!=1:reasons.append("multiple_source_game_ids_for_schedule")
-        if not all(mapped.get((y,src))==dst for src,dst in pairs):reasons.append("insufficient_team_code_crosswalk")
+        prior_ok=all(mapped.get((y,src))==dst for src,dst in pairs)
+        held_checks=[held_out_mapping(y,src,dst,f["scheduleId"]) for src,dst in pairs]
+        if not prior_ok:reasons.append("insufficient_team_code_crosswalk")
         record={"sourceGameId":gid,"scheduleId":f["scheduleId"],"year":y,"date":f["date"],"phase":f["phase"],"teams":[{"sourceTeamCode":src,"scheduleTeamCode":dst} for src,dst in pairs],"scoreAndLocation":[{"teamCode":r["team"],"points":r["score"],"location":r["location"]} for r in f["sides"]],"reasons":reasons}
+        if reasons==["insufficient_team_code_crosswalk"] and all(ok for ok,n in held_checks):
+            held_out.append({**record,"heldOutDistinctFixtureSupport":[n for ok,n in held_checks],"status":"cross_validation_candidate_not_independent","productionPromotionAllowed":False})
+            c["heldOutMappingReviewCandidates"]+=1
         if reasons:
             review.append(record);c["identityReview"]+=1
             for reason in reasons:c[reason]+=1
@@ -96,9 +117,9 @@ def main():
     for c in by_year.values():totals.update(c)
     assert totals["sourceOnlyIds"]==totals["unmatchedOrConflicted"]+totals["identityReview"]+totals["scheduleCorroboratedCandidate"]
     assert len({r["scheduleId"] for r in candidates})==len(candidates)
-    report={"schema":1,"scheduleSource":SCHEDULE,"scheduleSha256":sh,"scheduleAttribution":"FiveThirtyEight historical NBA Elo; game information from Basketball-Reference.com; repository CC BY 4.0","playerSource":PLAYER,"playerSha256":ph,"scheduleGames":len(fixtures),"existingGames":len(old),"sourceGameIds":len(source),"teamSeasonCodeMappings":len(mapped),"sourceDiagnostics":dict(counts),"totals":dict(totals),"coverage":[{"year":y,**c} for y,c in sorted(by_year.items())],"productionPromotionAllowed":False,"policy":"Historical schedule corroboration only. Candidate game identity requires unique date, phase, scores, team codes supported by at least two existing game matches, and no possible original archive overlap. No player rows copied from unlicensed supplemental repository. Neutral site labels preserved. No new game publication or official completeness claim."}
+    report={"schema":1,"scheduleSource":SCHEDULE,"scheduleSha256":sh,"scheduleAttribution":"FiveThirtyEight historical NBA Elo; game information from Basketball-Reference.com; repository CC BY 4.0","playerSource":PLAYER,"playerSha256":ph,"scheduleGames":len(fixtures),"existingGames":len(old),"sourceGameIds":len(source),"teamSeasonCodeMappings":len(mapped),"heldOutMappingCandidates":len(held_out),"sourceDiagnostics":dict(counts),"totals":dict(totals),"coverage":[{"year":y,**c} for y,c in sorted(by_year.items())],"productionPromotionAllowed":False,"policy":"Historical schedule corroboration only. Candidate game identity requires unique date, phase, scores, team codes supported by at least two existing game matches, and no possible original archive overlap. Held-out mappings require five other distinct unique schedule fixtures and bidirectional code uniqueness; these are separate review candidates, not independent evidence or approved additions. No player rows copied from unlicensed supplemental repository. Neutral site labels preserved. No new game publication or official completeness claim."}
     OUT.mkdir(exist_ok=True)
-    for name,obj in (("manifest",report),("schedule-candidates",candidates),("identity-review",review)):
+    for name,obj in (("manifest",report),("schedule-candidates",candidates),("identity-review",review),("held-out-mapping-review",held_out)):
         (OUT/(name+".json")).write_text(json.dumps(obj,ensure_ascii=False,separators=(",",":"))+"\n")
     print("NBA_EARLY_SCHEDULE_AUDIT",json.dumps(report,sort_keys=True),flush=True)
 if __name__=="__main__":main()
