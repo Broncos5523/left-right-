@@ -60,6 +60,9 @@ def main():
             player_index[key].append(entry)
     for tag,rows in player_shards.items():put(pathlib.Path("players")/f"{tag}.json",rows)
     for tag,rows in player_index.items():put(pathlib.Path("player-index")/f"{tag}.json",sorted(rows,key=lambda r:(norm(r["names"][0]),r["id"])))
+    def named_player_record(r):
+        pid=r["key"][1]
+        return {**r,"playerName":players[pid]["names"][0],"playerPath":f"players/{bucket(pid)}.json"}
     for tid,s in schools.items():
         assert tid.isdigit(),tid
         statcheck(s["playerSums"]);statcheck(s["playerRecords"])
@@ -67,10 +70,10 @@ def main():
         for r in sorted(s["seasons"],key=lambda r:(r["year"],r["phase"])):
             y,phase=r["year"],r["phase"]
             path=f"schools/{tid}/{y}-{phase}.json";statcheck(r["playerRecords"])
-            put(pathlib.Path(path),r)
+            put(pathlib.Path(path),{**r,"playerRecords":[named_player_record(x) for x in r["playerRecords"]]})
             summary["seasons"].append({"year":y,"phase":phase,"gameResults":r["gameResults"],"path":path})
         summary["careerPlayerRecordsPath"]=f"schools/{tid}/career-players.json"
-        put(pathlib.Path(summary["careerPlayerRecordsPath"]),s["playerRecords"])
+        put(pathlib.Path(summary["careerPlayerRecordsPath"]),[named_player_record(x) for x in s["playerRecords"]])
         path=f"schools/{tid}/index.json";put(pathlib.Path(path),summary)
         school_index.append({"id":tid,"names":s["names"],"path":path,"firstYear":min(r["year"] for r in s["seasons"]),"lastYear":max(r["year"] for r in s["seasons"])})
     put(pathlib.Path("schools.json"),sorted(school_index,key=lambda r:(norm(r["names"][0]),r["id"])))
