@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "scope": "explicit_input_files_only",
+  "completeArchiveAudit": false,
+  "sources": [
+    {
+      "path": "historical-data/nba-gamebook/seasons/1980/11.json",
+      "sha256": "fca25b0bbff3fb7ed04261ff1227604fdebd3bd59fef83073703d0c4d7c2cbaa"
+    }
+  ],
+  "counts": {
+    "recordsInspected": 3155,
+    "checkedIdentities": 3155,
+    "consistent_observed_identities": 1732,
+    "unavailableMetricSlots": 0,
+    "quarantinedMetricSlots": 4269,
+    "conflicting": 1423
+  },
+  "byEcosystem": {
+    "NBA": {
+      "recordsInspected": 3155,
+      "checkedIdentities": 3155,
+      "consistent_observed_identities": 1732,
+      "unavailableMetricSlots": 0,
+      "quarantinedMetricSlots": 4269,
+      "conflicting": 1423
+    }
+  },
+  "truncated": false,
+  "quarantinePath": "historical-data/quarantine/nba-1980-11-rebound-conflicts.jsonl",
+  "rawValuesModified": false,
+  "correctedValues": 0,
+  "policy": "All original values retained. Contradictory groups are disputed, not individually corrected. Exclude affected metrics from verified aggregates and whole conflicted rows from blinded reconstruction. Consistency does not establish historical truth; missing and untested identities remain gaps."
+}
