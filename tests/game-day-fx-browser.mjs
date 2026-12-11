@@ -444,6 +444,7 @@ try{
  for(const side of ['left','right']){
   const page=nbaPages[side==='left'?0:1];
   assert.equal(await page.frameLocator('#board').locator('.band.nba-cup-final').count(),0);
+  assert.ok(!(await page.frameLocator('#board').locator('.header .logo').evaluate(el=>getComputedStyle(el).filter)).includes('cup-gold-metal'));
   const ctx=await context({width:600,height:1067});contexts.push(ctx);
   const cup=await ctx.newPage();
   // Allow the actual renderer rather than the generic iframe fixture.
@@ -456,6 +457,9 @@ try{
   assert.ok(style.rect.height>=75&&style.rows===5);
   const rules=await cup.locator('#app').evaluate(el=>{const css=s=>getComputedStyle(el.querySelector(s));return {theme:el.classList.contains('nba-cup-final-theme'),top:css('.band').borderTopWidth,header:css('.header').borderBottomColor,band:css('.band').borderBottomColor,row:css('.row').borderBottomColor,stats:css('.stats').borderLeftColor};});
   assert.equal(rules.theme,true);assert.equal(rules.top,'0px');for(const k of ['header','band','row','stats'])assert.equal(rules[k],'rgb(212, 175, 55)',k);
+  const logoStyle=await cup.locator('.header .logo').evaluate(el=>({filter:getComputedStyle(el).filter,metal:!!document.getElementById('cup-gold-metal')?.querySelector('feSpecularLighting'),playerFilter:getComputedStyle(document.querySelector('.portrait')).filter}));
+  assert.ok(logoStyle.filter.includes('cup-gold-metal')&&logoStyle.metal);
+  assert.ok(!logoStyle.playerFilter.includes('cup-gold-metal'));
   assert.equal(await cup.evaluate(async()=>{const bg=getComputedStyle(document.querySelector('.band')).backgroundImage;const img=new Image();img.src=bg.slice(5,-2);try{await img.decode();return img.naturalWidth>0}catch{return false}}),true);
  }
  console.log('PASS championship-specific original banner: both wings, decoded image, five rows preserved, normal NBA unaffected');
