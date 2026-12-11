@@ -23,7 +23,7 @@ def main():
             # Do not redistribute embedded excerpts from third-party pages.
             evidence=r.get("receipts") or []
             if not isinstance(evidence,list):raise ValueError(("invalid evidence",name,i))
-            refs=[{k:v for k,v in e.items() if k in ("url","retrieved","title","page")} for e in evidence if isinstance(e,dict)]
+            refs=[{k:v for k,v in e.items() if k in ("url","retrieved","title","page","sources")} for e in evidence if isinstance(e,dict)]
             receipts+=len(refs)
             clean={k:v for k,v in r.items() if k!="receipts"}
             if "receipts" in r:clean["receipts"]=refs
