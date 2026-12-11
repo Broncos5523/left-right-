@@ -888,6 +888,8 @@ function renderSettings(){
  node.insertAdjacentHTML('afterbegin','<section class="settingsConnections" style="margin-bottom:12px"><div class="settingsHeading"><strong>GAME DAY FX</strong><span>Automatic celebrations</span></div><p style="color:#a7c4d7;font-size:12px;line-height:1.5">Follow the game assigned to your wings and 32″ landscape Analytics Center. Use LIVE SYNC to match your broadcast; celebrations last eight seconds and return to the current board.</p></section>');
  window.ManCaveNHLSettings?.render?.();
  node.prepend(node.querySelector('#takeoverTestSettings'));
+ node.insertAdjacentHTML('afterbegin','<section id="receiverManagement" class="settingsConnections" style="margin-bottom:12px"></section>');
+ window.ManCaveReceiverSettings?.render?.();
  node.insertAdjacentHTML('beforeend','<section class="settingsBridge"><div class="settingsHeading"><strong>Firebase & Board Connections</strong><span>Live controls</span></div><div id="liveBridge"></div></section>');
  window.ManCaveBridge?.render?.();
  node.querySelector('[data-settings-jump="firebase"]')?.addEventListener('click',()=>document.getElementById('liveBridge')?.scrollIntoView({behavior:'smooth',block:'start'}));
@@ -926,7 +928,7 @@ render();
 </script>
 <script src="./game-wall-v43-wall-sync.js?v=v46-20261117"></script>
 <script src="./takeover-test-v1.js?v=20261211-5"></script>
-<script type="module" src="./game-wall-v41-remote.js?v=takeover-test-20261211-5"></script>
+<script type="module" src="./game-wall-v41-remote.js?v=receiver-management-20261211-1"></script>
 <script src="./game-wall-v12-tune.js" defer></script>
 <script type="module" src="./game-wall-v42-logo-lineup.js"></script>
 <script type="module" src="./game-wall-v47-streaming-cloudflare.js?v=v47-xfinity-stage"></script>
