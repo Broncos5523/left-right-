@@ -3,6 +3,7 @@ on:
   push:
     branches: [encyclopedia-historical-data]
     paths:
+      - historical-data/ncaaf-gamebook/manifest.json
       - scripts/build-ncaaf-derived-leaderboards.py
       - .github/workflows/verify-ncaaf-derived-leaderboards.yml
   workflow_dispatch:
