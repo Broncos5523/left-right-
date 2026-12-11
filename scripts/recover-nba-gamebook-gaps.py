@@ -23,7 +23,7 @@ def valid_player(s):
     return not all(s.get(k) is not None for k in ("reb","oreb","dreb")) or s["reb"]==s["oreb"]+s["dreb"]
 def main():
     reports=[]
-    for y in (2001,2022):
+    for y in (1997,1999,2000,2001,2003,2004,2005,2010,2012,2018,2022,2027):
         old={}
         for p in sorted((ROOT/"seasons"/str(y)).glob("[0-9][0-9].json")):
             for g in read(p)["games"]:
@@ -56,17 +56,23 @@ def main():
                 if not p or any(r["stats"]["pts"] is None for r in p) or sum(r["stats"]["pts"] for r in p)!=score:issues.append("player_points_conflict:"+tid)
                 t=[r for r in teams if r["teamId"]==tid]
                 if t and (len(t)!=1 or t[0]["stats"]["pts"]!=score):issues.append("team_points_conflict:"+tid)
-            status="existing_rows_retained" if g["players"] else "recovered_candidate" if not issues else "withheld"
+            old_points={tid:sum(p[2] for p in g["players"] if p[1]==tid and type(p[2]) is int) for tid in (h,a)}
+            old_valid=bool(g["players"]) and all(type(p[2]) is int for p in g["players"]) and old_points=={h:hs,a:away}
+            status="existing_rows_retained" if old_valid else ("replacement_candidate" if g["players"] else "recovered_candidate") if not issues else "withheld"
             counts[status]+=1
             for issue in issues:counts["issue:"+issue.split(":")[0]]+=1
             if status=="recovered_candidate":counts["recoveredPlayerRows"]+=len(players)
-            results.append({"game":g["game"],"status":status,"existingPlayers":g["players"],"sourcePlayers":players,"sourceTeamRows":teams,"issues":issues})
+            if status=="replacement_candidate":
+                counts["replacementPlayerRows"]+=len(players)
+                counts["replacedOriginalRows"]+=len(g["players"])
+                print("NBA_SCORE_CONFLICT_RECOVERY",json.dumps({"year":y,"gameId":gid,"date":date,"oldPoints":old_points,"expectedPoints":{h:hs,a:away},"originalPlayerRows":len(g["players"]),"candidatePlayerRows":len(players)},sort_keys=True),flush=True)
+            results.append({"game":g["game"],"status":status,"existingPlayers":g["players"],"existingPointsReconciled":old_valid,"sourcePlayers":players,"sourceTeamRows":teams,"issues":issues})
         for gid,rows in candidates.items():
             if gid not in old:unmatched.append({"gameId":gid,"rows":rows})
         counts["sourceOnlyGames"]=len(unmatched);counts["existingGames"]=len(old)
-        assert counts["existing_rows_retained"]+counts["recovered_candidate"]+counts["withheld"]==len(old)
+        assert counts["existing_rows_retained"]+counts["recovered_candidate"]+counts["replacement_candidate"]+counts["withheld"]==len(old)
         report={"year":y,"counts":dict(counts),"source":url,"sha256":hashlib.sha256(raw).hexdigest(),"sourceColumns":reader.fieldnames}
         put(OUT/f"{y}.json",{"report":report,"games":results,"sourceOnly":unmatched});reports.append(report)
         print("NBA_GAP_RECOVERY",json.dumps(report,sort_keys=True),flush=True)
-    put(OUT/"manifest.json",{"schema":1,"reports":reports,"productionPromotionAllowed":False,"policy":"Existing rows retained. New rows require exact NBA game ID, date, phase, team IDs and both final scores from player points, plus shooting/rebound checks. No inferred statistics, duplicate identity merge, or new game publication. Source-only games and all raw rows retained. SportsDataverse hoopR NBA Stats attribution; verify upstream rights before publishing."})
+    put(OUT/"manifest.json",{"schema":1,"reports":reports,"productionPromotionAllowed":False,"policy":"Existing score-reconciled rows retained. Conflicting boxes may be staged as replacement candidates but originals retained. Candidate rows require exact NBA game ID, date, phase, team IDs and both final scores from player points, plus shooting/rebound checks. No inferred statistics, duplicate identity merge, or new game publication. Source-only games and all raw rows retained. SportsDataverse hoopR NBA Stats attribution; verify upstream rights before publishing."})
 if __name__=="__main__":main()
