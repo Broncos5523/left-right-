@@ -1,0 +1,29 @@
+name: Recover NBA historical box score gaps
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/recover-nba-gamebook-gaps.py
+      - .github/workflows/recover-nba-gamebook-gaps.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/recover-nba-gamebook-gaps.py
+            historical-data/nba-gamebook/seasons/2001
+            historical-data/nba-gamebook/seasons/2022
+      - run: python3 scripts/recover-nba-gamebook-gaps.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nba-gap-recovery
+          path: nba-gap-recovery/
+          if-no-files-found: error
