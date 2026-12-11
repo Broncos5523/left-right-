@@ -169,7 +169,7 @@ async function update(packet){const fromPush=!!packet?.summary;if(!fromPush&&(sy
   batters.forEach(x=>add(x,'TEAM BATTER'));
   own.pitching.forEach(x=>add(x,'TEAM PITCHER'));
   rows.forEach((row,i)=>drawPlayer(row,selected[i]?.item,selected[i]?.role||''));
-  band.textContent=live?mlbRally(match):'GAME CONTRIBUTORS';
+  band.textContent=mlbRally(match);
   setGamePhaseHeading(data);
   note.textContent=live
    ?'B/S/O, occupied bases, batter, pitcher, and last play appear only when the live feed supplies them. Batting numbers are current-game stats; pitchers show game IP/K and ERA when published. H/AB is used when plate appearances are unavailable.'
