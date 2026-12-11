@@ -5,6 +5,7 @@ on:
     paths:
       - scripts/build-nba-early-schedule-staging.py
       - nba-early-history-staging.html
+      - scripts/test-nba-early-history.cjs
       - .github/workflows/build-nba-early-schedule-staging.yml
   workflow_dispatch:
 permissions:
@@ -13,13 +14,14 @@ jobs:
   stage:
     if: github.ref == 'refs/heads/encyclopedia-historical-data'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
             scripts/build-nba-early-schedule-staging.py
             nba-early-history-staging.html
+            scripts/test-nba-early-history.cjs
             historical-data/nba-gamebook/manifest.json
             historical-data/nba-gamebook/seasons/1947
             historical-data/nba-gamebook/seasons/1948
@@ -35,8 +37,17 @@ jobs:
           cp nba-early-history-staging.html nba-early-schedule-staging/index.html
           python3 -c 'import pathlib; s=pathlib.Path("nba-early-history-staging.html").read_text(); pathlib.Path("/tmp/early-history.mjs").write_text(s.split("<script type=\"module\">")[1].split("</script>")[0])'
           node --check /tmp/early-history.mjs
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Test actual staged mobile browser
+        run: node scripts/test-nba-early-history.cjs
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: nba-early-schedule-staging
-          path: nba-early-schedule-staging/
+          path: |
+            nba-early-schedule-staging/
+            nba-early-browser-test/
           if-no-files-found: error
