@@ -87,7 +87,7 @@ const fixtureBand=(abbr,period=1,displayClock='08:00',situation={},state='in',bo
 for(const [abbr,identity] of Object.entries(td.teams))assert.equal(fixtureBand(abbr),identity[0],abbr+' rally');
 assert.equal(fixtureBand('NE'),'DO YOUR JOB');
 assert.equal(fixtureBand('MIN'),'SKOL VIKINGS');
-assert.equal(fixtureBand('DEN',1,'08:00',{isRedZone:true}),'RED ZONE ALERT');
+assert.equal(fixtureBand('DEN',1,'08:00',{down:1,isRedZone:true}),'RED ZONE ALERT');
 assert.equal(fixtureBand('DEN',1,'08:00',{down:4}),'4TH DOWN');
 assert.equal(fixtureBand('DEN',1,'08:00',{downDistanceText:'4th & 3'}),'4TH DOWN');
 assert.equal(fixtureBand('DEN',2,'02:00'),'2 MIN DRILL');assert.equal(band.style.color,'#39FF14');
@@ -200,3 +200,17 @@ assert.ok(basketballTiming.includes('shotQueue=[{cb,at:Date.now()}]'));
 assert.ok(basketballTiming.includes('queue.push({type:\'foulout\',player:p,at:alertAt})'));
 assert.ok(basketballTiming.includes('},5000);'));
 console.log('PASS basketball source timing contract: six/eight-second shots, five-second personnel alerts, bounded queue, no double broadcast delay');
+
+/* A field-goal feed can retain the previous red-zone flag after the kick. */
+const situationStatus={period:2,displayClock:'03:20',type:{state:'in'}};
+const situationTeams=[{team:{id:'17',abbreviation:'NE'}},{team:{id:'16',abbreviation:'MIN'}}];
+const model=(situation,play)=>bannerContext.footballSituation({}, {competitors:situationTeams,situation:{...situation,lastPlay:play}},situation,situationStatus);
+assert.equal(model({possession:'17',down:1,isRedZone:true,possessionText:'MIN 18'},{type:{text:'Rush'},text:'Run for 3 yards'}).redZone,true);
+assert.equal(model({possession:'17',down:1,isRedZone:true,possessionText:'NE 18'},{type:{text:'Rush'}}).redZone,false);
+assert.equal(model({possession:'17',down:1,isRedZone:true,possessionText:'MIN 32'},{type:{text:'Rush'}}).redZone,false);
+for(const type of ['Field Goal Good','Field Goal Missed','Kickoff','Punt','Pass Interception Return','Touchdown']){
+ const actual=model({possession:'17',down:4,isRedZone:true,possessionText:'MIN 18'},{type:{text:type}});
+ assert.equal(actual.redZone,false,type);assert.equal(actual.deadBall,true,type);assert.ok(Number.isNaN(actual.down),type);
+}
+assert.equal(model({isRedZone:true},{type:{text:'Rush'}}).redZone,false,'No confirmed current down');
+console.log('PASS football situation: clear red zone and fourth down after field goals and terminal plays; reject own territory and outside the 20; restore genuine red zone');
