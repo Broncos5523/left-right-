@@ -101,3 +101,29 @@ assert.equal(fixtureBand('NE',1,'08:00',{down:2},'in',{down:4}),'4TH DOWN');
 assert.ok(nflSource.includes('setFootballBand(latestSummary,board,match,slotState.lastMode)'),'Fast scoreboard path updates banner');
 assert.ok(nflSource.includes('setFootballBand(data,scoreboard,match,mode)'),'Summary path updates banner');
 console.log('PASS NFL wing banners: all 32 rally cries, red zone, fourth down, neon-green two-minute drill, overtime, final heading, restore rally and fast scoreboard override');
+
+
+/* Execute the actual shipped basketball banner model against reconciled fixtures. */
+const basketballWing=fs.readFileSync(new URL('../team-board-basketball-fx-v1-test.html',import.meta.url),'utf8');
+const basketballCode=basketballWing.slice(basketballWing.indexOf('function basketballBandModel('),basketballWing.indexOf('function setBasketballBand('));
+const hoops=vm.createContext({});vm.runInContext(basketballCode,hoops);
+function hoopBanner({league='nba',period=1,clock='11:00',scores=[0,0],plays=[],state='in',side=0}={}){
+ const teams=[{team:{id:'1',abbreviation:'BOS',name:'Celtics',location:'Arizona'},score:String(scores[0])},{team:{id:'2',abbreviation:'NY',name:'Knicks'},score:String(scores[1])}];
+ const status={type:{state,completed:state==='post'},period,displayClock:clock};
+ const data={header:{competitions:[{status,competitors:teams}]},plays:plays.map(([team,points,at,per=period],i)=>({id:String(i),scoringPlay:true,scoreValue:points,team:{id:String(team)},period:{number:per},clock:{displayValue:at}}))};
+ return hoops.basketballBandModel(data,teams[side],league);
+}
+assert.equal(hoopBanner().label,'BLEED GREEN');
+assert.equal(hoopBanner({league:'cbb',clock:'19:00'}).label,'BEAR DOWN');
+assert.equal(hoopBanner({clock:'09:15'}).color,'#FFD54A');
+assert.equal(hoopBanner({clock:'08:00'}).color,'#FF3838');
+assert.equal(hoopBanner({clock:'07:00'}).pulse,true);
+const run8=[[1,2,'11:50'],[1,3,'11:00'],[1,3,'10:00']];
+assert.equal(hoopBanner({clock:'08:00',scores:[8,0],plays:run8}).label,'8–0 SCORING RUN');
+assert.equal(hoopBanner({clock:'08:00',scores:[8,0],plays:run8,side:1}).label,'8–0 RUN ALLOWED');
+assert.equal(hoopBanner({clock:'08:00',scores:[9,0],plays:run8}).label,'BLEED GREEN','Do not infer from incomplete play history');
+assert.equal(hoopBanner({league:'cbb',clock:'17:00',scores:[7,0],plays:[[1,3,'19:30'],[1,2,'19:00'],[1,2,'18:00']]}).label,'7–0 SCORING RUN');
+assert.equal(hoopBanner({period:4,clock:'01:45',scores:[90,88]}).label,'CRUNCH TIME');
+assert.equal(hoopBanner({period:5,clock:'04:00',scores:[100,100]}).label,'OVERTIME');
+assert.equal(hoopBanner({state:'post'}).label,'KEY PLAYERS');
+console.log('PASS basketball wing banners: NBA and NCAAB rally fallback, validated scoring run and run allowed, drought thresholds, crunch time, overtime and final');
