@@ -187,28 +187,32 @@
   const sync={eventId,lastAttempt:null,lastSuccess:null,lastError:null,players:[],scores:null,
     mode:null,possessionTeamId:null,possessionSource:null,rosterFallbackCount:0,verifiedCount:0};
   window.__LR_FOOTBALL_SYNC__=sync;
-  let fetching=false;
-  async function update(){
-    if(fetching)return;
+  let fetching=false,pushState='inactive',pushSeq=0;
+  const realtime=(()=>{try{return window.parent!==window?window.parent.ManCaveRealtimeFeed:null}catch{return null}})();
+  const pushActive=()=>['connecting','push','reconnecting'].includes(pushState);
+  const readyRosters=new Map();
+  async function update(packet){
+    const fromPush=!!packet?.summary;
+    if(!fromPush&&(fetching||pushActive()))return;
+    if(fromPush&&packet.seq<=pushSeq)return;
     if(!eventId){
       band.textContent='ON FIELD';
       note.textContent='Choose an actual NFL or college football matchup in the LEFT RIGHT controller to show current-game statistics.';
       return;
     }
     try{
-      fetching=true;
+      if(!fromPush)fetching=true;
       sync.lastAttempt=new Date().toISOString();
       const cacheKey=Math.floor(Date.now()/8000);
       const source='https://site.api.espn.com/apis/site/v2/sports/'+path+'/summary?event='+encodeURIComponent(eventId)+'&_='+cacheKey;
-      const response=await fetch(source,{cache:'no-store'});
-      if(!response.ok)throw Error('ESPN HTTP '+response.status);
-      const data=await response.json();
+      let data;if(fromPush){data=packet.summary;pushSeq=packet.seq;}else{const response=await fetch(source,{cache:'no-store'});if(!response.ok)throw Error('ESPN HTTP '+response.status);data=await response.json();if(pushActive())return;}
+      if(String(data.header?.id)!==String(eventId))throw Error('Wrong matchup');
       const competitors=data.header?.competitions?.[0]?.competitors||[];
       const match=competitors.find(x=>norm(x.team?.displayName)===norm(team)||norm(x.team?.name)===norm(team));
       if(!match)throw Error('Selected team is absent from event');
       const isFinal=Boolean(data.header?.competitions?.[0]?.status?.type?.completed||data.header?.competitions?.[0]?.status?.type?.state==='post');
-      let roster=null,scoreboard=null;if(sport==='cfb'&&personnel&&!isFinal){const season=Number(String(data.header?.competitions?.[0]?.date||'').slice(0,4))||new Date().getFullYear();const results=await Promise.allSettled([rosterFor(match.team.id,season),scoreboardFor(data,cacheKey)]);roster=results[0].status==='fulfilled'?results[0].value:null;scoreboard=results[1].status==='fulfilled'?results[1].value:null;}
-      const apply=()=>{setHeader(match);
+      let roster=null,scoreboard=null;if(sport==='cfb'&&personnel&&!isFinal){const season=Number(String(data.header?.competitions?.[0]?.date||'').slice(0,4))||new Date().getFullYear();if(fromPush){const key=String(match.team.id)+':'+season;roster=readyRosters.get(key)||null;rosterFor(match.team.id,season).then(r=>readyRosters.set(key,r)).catch(()=>{});if(data.scoreboardSituation)scoreboard={events:[{id:eventId,competitions:[{situation:data.scoreboardSituation,status:data.scoreboardStatus}]}]};}else{const results=await Promise.allSettled([rosterFor(match.team.id,season),scoreboardFor(data,cacheKey)]);roster=results[0].status==='fulfilled'?results[0].value:null;scoreboard=results[1].status==='fulfilled'?results[1].value:null;if(pushActive())return;}}
+      const apply=()=>{if(!fromPush&&pushActive())return;setHeader(match);
       setScore(match.score??'—');
       const src=logoFor(match.team);
       const logo=app.querySelector('.logo');
@@ -246,7 +250,7 @@
       sync.rosterFallbackCount=players.filter(x=>x&&x.verified===false).length;
       sync.verifiedCount=players.length-sync.rosterFallbackCount;
       sync.lastSuccess=new Date().toISOString();
-      sync.lastError=null;
+      sync.lastError=null;sync.snapshotSeq=fromPush?packet.seq:null;sync.transport=fromPush?'push':'poll';
       sync.players=players.map(x=>x.name||x.athlete?.displayName||x.athlete?.name||'');
       sync.scores={team:match.team?.displayName||team,score:match.score,state:data.header?.competitions?.[0]?.status?.type?.state};
       note.textContent=players.length
@@ -254,15 +258,17 @@
           :sync.mode==='offense'?'Offensive view: game contributors plus official roster fallback. Missing player game stats show dashes; no exact on-field personnel guarantee.'
           :'Final/other game contributors, based on verified ESPN box scores.')
         :'No player data available from ESPN; retained last-known details when possible.';
-      };if(window.ManCaveSync?.managed)window.ManCaveSync.submit('cfb',apply);else apply();
+      };if(window.ManCaveSync?.managed)window.ManCaveSync.submit('cfb',apply,fromPush?packet.localReleaseAt:Date.now());else if(fromPush)setTimeout(apply,Math.max(0,packet.localReleaseAt-Date.now()));else apply();
     }catch(e){
       /* Keep the most recent game-phase heading during ESPN outages. */
       sync.lastError=String(e.message||e);
       note.textContent='Could not update the selected football game: '+e.message+'. Previously received scoreboard data is retained where possible.';
     }finally{
-      fetching=false;
+      if(!fromPush)fetching=false;
     }
   }
+  const unsubscribe=realtime?.subscribe('cfb',eventId,packet=>update(packet),state=>{pushState=state;if(state==='fallback'){window.ManCaveSync?.clear('cfb');update()}});
+  window.addEventListener('pagehide',()=>unsubscribe?.(),{once:true});
   update();
   setInterval(update,8000);
   // Returning to a suspended Silk tab also triggers a fresh read.
