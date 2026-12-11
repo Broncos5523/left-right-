@@ -30,6 +30,9 @@ def reconcile(first,last,source,out):
             if p.stem=="index":continue
             for r in read(p)["games"]:
                 old.append({"id":r["id"],"year":y,"date":day(r["date"]),"phase":r["phase"],"teams":[{"id":r["homeId"],"name":r["home"],"points":r["homeScore"],"side":"home"},{"id":r["awayId"],"name":r["away"],"points":r["awayScore"],"side":"away"}]})
+        if not (source/"seasons"/f"{y}.json").exists():
+            assert y in {x["year"] for x in original.get("missingSourceYears",[])}
+            continue
         for r in read(source/"seasons"/f"{y}.json")["games"]:
             teams=[]
             for tid,t in r["teams"].items():
@@ -76,6 +79,7 @@ def reconcile(first,last,source,out):
         source_index.append({"sourceGameId":ident,"season":g["year"],"date":g["date"],"phase":g["phase"],"teams":g["teams"],"status":status,"detectedStatisticalIssues":len(g["issues"]),"officialPromotionAllowed":False})
     report={"schema":1,"sourceGames":len(new),"existingGames":len(old),"candidateMatchCounts":dict(counts),"linkedSourceGameIds":len(linked),"unmatchedSourceGameIds":len(unmatched),"teamSeasonMappingCandidates":len(aliases),"conflictingTeamSeasonCandidates":sum(len(x["espnTeamIds"])!=1 for x in aliases),"newPublishedGameResults":0,"productionPromotionAllowed":False,"policy":"Exact names/date/phase/score are cross-provider match candidates, not independent official authentication. Unmatched source IDs are not automatically distinct historical games. Maintain source IDs and quarantine any ambiguous identities. No source modification."}
     report["requestedYears"]=[first,last]
+    report["missingSourceYears"]=original.get("missingSourceYears",[])
     report["seasonCoverage"]=[{"year":y,"existingGames":sum(g["year"]==y for g in old),"sourceGames":sum(g["year"]==y for g in new),"exactMatches":sum(m["existing"]["year"]==y and m["status"]=="exact_date_names_phase_score_match" for m in mappings),"sourceGamesWithIssues":sum(g["year"]==y and bool(g["issues"]) for g in new),"identityReview":sum(i["season"]==y and i["status"]=="identity_review" for i in source_index)} for y in range(first,last+1)]
     put(out/"manifest.json",report)
     put(out/"game-matches.json",mappings)
@@ -85,4 +89,5 @@ def reconcile(first,last,source,out):
 def main():
     reconcile(1997,2001,SRC,OUT)
     reconcile(2002,2008,SRC/"supplemental-2002-2008",OUT/"supplemental-2002-2008")
+    reconcile(2009,2026,SRC/"supplemental-2009-2026",OUT/"supplemental-2009-2026")
 if __name__=="__main__":main()
