@@ -15,6 +15,7 @@ on:
       - scripts/audit-wnba-season-counts.py
       - scripts/build-wnba-game-identity-catalog.py
       - scripts/audit-wnba-unresolved-identities.py
+      - scripts/build-wnba-provider-only-records.py
       - .github/workflows/acquire-wnba-early-gamebooks.yml
   workflow_dispatch:
 permissions:
@@ -44,6 +45,7 @@ jobs:
           fi
       - run: python3 scripts/audit-wnba-schedule-candidates.py
       - run: python3 scripts/build-wnba-expanded-staging.py
+      - run: python3 scripts/build-wnba-provider-only-records.py
       - run: python3 scripts/build-wnba-exception-review.py
       - run: python3 scripts/build-wnba-franchise-staging.py
       - run: python3 scripts/audit-wnba-season-counts.py
@@ -65,4 +67,5 @@ jobs:
             wnba-independent-validation/
             wnba-game-identity-catalog/
             wnba-identity-review/
+            wnba-provider-only-records/
           if-no-files-found: error
