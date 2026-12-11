@@ -23,7 +23,7 @@ def export(key,b):
 def write_buckets(path,values):
     put(path,[export(k,b) for k,b in sorted(values.items())])
 def main():
-    links={str(r["espnPlayerId"]):str(r["wnbaStatsPlayerId"]) for r in read(CROSS/"player-crosswalk.json") if r["status"]in ("repeated_game_stat_match","official_profile_game_match")}
+    links={str(r["espnPlayerId"]):str(r["wnbaStatsPlayerId"]) for r in read(CROSS/"player-crosswalk.json") if r["status"]in ("repeated_game_stat_match","official_profile_game_match","reviewed_collision_primary")}
     assert len(links)==len(set(links.values()))
     career=collections.defaultdict(bucket);season=collections.defaultdict(bucket)
     source_career=collections.defaultdict(bucket);source_season=collections.defaultdict(bucket)
