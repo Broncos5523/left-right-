@@ -16,6 +16,9 @@ def pair(teams):return tuple(sorted(norm(t[0]) for t in teams))
 DISTINCT={
 "1020000051":{"neighbor":"espn:200614011","date":"2000-06-13","neighborDate":"2000-06-14","references":["https://www.basketball-reference.com/wnba/years/2000_games.html","https://wnba.acrossthetimeline.com/seasons/2000/games/regular/"]},
 "1040100015":{"neighbor":"espn:210826006","date":"2001-08-27","neighborDate":"2001-08-26","references":["https://www.basketball-reference.com/wnba/playoffs/2001_games.html","https://www.wnba.com/playoffs/2001"]}}
+# This game has independently corroborated final scores; only a team-level
+# scoring identity is inconsistent. Player totals must reconcile independently.
+TEAM_ONLY_REVIEW={"1029800096":{"date":"1998-07-26","scores":{"Washington Mystics":65,"Sacramento Monarchs":79},"references":["https://www.basketball-reference.com/wnba/boxscores/199807260WAS.html","https://wnba.acrossthetimeline.com/games/1029800096/","https://www.statmuse.com/wnba/game/7-26-1998-sac-at-was-8108"]}}
 def main():
     totals=collections.Counter();coverage=[];sources=[];allids=set()
     for y in range(1997,2027):
@@ -85,10 +88,27 @@ def main():
                     counts["documentedDistinctGames"]+=1
             if near:reasons.append("possible_existing_spine_overlap")
             if c["identityStatus"]=="identity_review":reasons.append("prior_identity_review")
+            team_review=None
+            if sid in TEAM_ONLY_REVIEW and set(reasons)=={"source_statistical_issues"}:
+                review=TEAM_ONLY_REVIEW[sid]
+                assert len(rows)==1 and rows[0]["date"]==review["date"] and not near
+                assert {t["name"]:t["stats"]["pts"] for t in s["teams"].values()}==review["scores"]
+                assert s["issues"] and all(i["kind"]=="scoring_identity_conflict" and i.get("playerId") is None for i in s["issues"])
+                for tid,t in s["teams"].items():
+                    players=[p for p in s["players"] if str(p["teamId"])==str(tid)]
+                    assert players and all(type(p["stats"].get("pts")) is int for p in players)
+                    assert sum(p["stats"]["pts"] for p in players)==t["stats"]["pts"]
+                    for p in players:
+                        st=p["stats"]
+                        if all(type(st.get(k)) is int for k in ("fgm","fg3m","ftm")):
+                            assert st["pts"]==2*st["fgm"]+st["fg3m"]+st["ftm"]
+                team_review={**review,"originalIssues":s["issues"],"policy":"All non-score fields on affected team rows withheld; original evidence retained."}
+                reasons=[]
+                counts["documentedTeamOnlyExceptions"]+=1
             status="schedule_corroborated_candidate" if not reasons else "review_required"
             counts[status]+=1
             for reason in set(reasons):counts[reason]+=1
-            audited.append({"sourceGameId":sid,"status":status,"reasons":sorted(set(reasons)),"nearbyEspnGameIds":near,"nearbyExactScoreEspnGameIds":matches,"distinctGameEvidence":distinct,"schedule":rows,"productionPromotionAllowed":False})
+            audited.append({"sourceGameId":sid,"status":status,"reasons":sorted(set(reasons)),"nearbyEspnGameIds":near,"nearbyExactScoreEspnGameIds":matches,"distinctGameEvidence":distinct,"teamOnlyReview":team_review,"schedule":rows,"productionPromotionAllowed":False})
         counts["unmatchedCandidates"]=len(audited)
         counts["scheduleOnlyIds"]=len(set(schedule)-linked-{str(c["sourceGame"]["sourceGameId"]) for c in data["unmatchedCandidates"]})
         assert counts["schedule_corroborated_candidate"]+counts["review_required"]==len(audited)
@@ -97,6 +117,7 @@ def main():
         report={"year":y,**counts};coverage.append(report);totals.update(counts)
         print("WNBA_SCHEDULE_SEASON",json.dumps(report,sort_keys=True),flush=True)
     assert totals["documentedDistinctGames"]==len(DISTINCT)
+    assert totals["documentedTeamOnlyExceptions"]==len(TEAM_ONLY_REVIEW)
     report={"schema":1,"coverage":coverage,"totals":dict(totals),"sources":sources,"productionPromotionAllowed":False,"policy":"Leaguegamefinder schedule corroborates game log identity but shares WNBA Stats upstream; not independent authentication. Possible ESPN overlap within one day and any scope or statistical issue block candidate status. Schedule-only IDs are gap candidates, not automatically new games."}
     put(OUT/"manifest.json",report)
     print("WNBA_SCHEDULE_AUDIT",json.dumps({"totals":dict(totals),"productionPromotionAllowed":False},sort_keys=True),flush=True)
