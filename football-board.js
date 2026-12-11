@@ -242,7 +242,7 @@
         sync.mode='final';
       }
       rows.forEach((row,i)=>renderPlayer(row,players[i]));
-      setGamePhaseHeading(data);
+      if(typeof setFootballBand==='function')setFootballBand(data,scoreboard,match,sync.mode);else setGamePhaseHeading(data);
       sync.rosterFallbackCount=players.filter(x=>x&&x.verified===false).length;
       sync.verifiedCount=players.length-sync.rosterFallbackCount;
       sync.lastSuccess=new Date().toISOString();
