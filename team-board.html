@@ -200,8 +200,7 @@ function setFootballBand(data,board,match,mode){
  const clockParts=clock.match(/^(\d{1,2}):(\d{2})$/);
  const remaining=clockParts?Number(clockParts[1])*60+Number(clockParts[2]):(typeof status.clock==='number'?status.clock:NaN);
  const {down,redZone,deadBall}=footballSituation(data,live,situation,status);
- if(completed)label='KEY PLAYERS';
- else if(state==='in'){
+ if(!completed&&state==='in'){
   if(period>4){label='OVERTIME';color='#00E5FF'}
   else if(!deadBall&&down===4){label='4TH DOWN';color='#FFD54A'}
   else if(!deadBall&&redZone){label='RED ZONE ALERT';color='#FF3838'}
@@ -221,7 +220,7 @@ function setGamePhaseHeading(data){
  const completed=status.type?.completed===true||status.completed===true||state==='post';
  const liveLabels={nba:'ON COURT',wnba:'ON COURT',cbb:'ON COURT',
                    nfl:'ON FIELD',cfb:'ON FIELD',nhl:'ON ICE'};
- if(completed)band.textContent='KEY PLAYERS';
+ if(completed&&sport!=='mlb')band.textContent='KEY PLAYERS';
  else if(liveLabels[sport])band.textContent=liveLabels[sport];
  return completed;
 }
