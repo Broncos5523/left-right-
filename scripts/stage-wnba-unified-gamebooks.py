@@ -179,6 +179,68 @@ def recover_final7(old,new):
         put(OUT/"finals-game7-recovery.json",{"status":"review_required","error":str(exc),"traceback":diagnostic,"references":FINAL7_REFS})
         return None
 
+# Published 2002 All-Star box score. Event team IDs are ESPN event-side IDs,
+# whereas player IDs are resolved against the 2002 WNBA Stats season.
+AS2002_REFS=["https://www.basketball-reference.com/wnba/allstar/WNBA_2002.html","https://wnba.acrossthetimeline.com/games/1030200001/","https://www.wnba.com/news/west-proves-best-star-game"]
+AS2002_ROWS={
+"99":[
+("Tina Thompson","28:23",[7,16,1,3,5,6,3,4,7,0,2,1,2,2,20]),
+("Lisa Leslie","28:21",[6,13,0,1,6,10,3,11,14,0,1,4,4,2,18]),
+("Sheryl Swoopes","23:29",[4,12,0,1,3,4,5,1,6,3,2,0,2,1,11]),
+("Ticha Penicheiro","21:47",[1,1,0,0,0,0,0,1,1,2,2,1,2,2,2]),
+("Sue Bird","21:07",[1,8,0,5,0,0,4,1,5,7,1,0,1,0,2]),
+("Lauren Jackson","19:32",[6,11,2,3,1,1,2,4,6,0,1,1,0,4,15]),
+("Mwadi Mabika","15:44",[1,5,0,3,0,0,1,5,6,1,0,0,1,1,2]),
+("Tamecka Dixon","13:00",[2,6,1,3,0,0,0,1,1,0,0,0,2,0,5]),
+("Katie Smith","10:36",[2,4,0,2,0,0,0,3,3,4,0,0,2,1,4]),
+("Marie Ferdinand-Harris","9:16",[1,3,0,0,0,0,0,0,0,1,0,0,1,0,2]),
+("Adrienne Goodson","8:45",[0,2,0,1,0,0,0,1,1,0,0,0,0,0,0])],
+"98":[
+("Tari Phillips","22:27",[1,9,0,0,2,2,5,5,10,0,0,0,5,6,4]),
+("Teresa Weatherspoon","21:18",[2,3,0,1,0,0,0,2,2,2,2,1,4,1,4]),
+("Tamika Catchings","21:15",[4,12,2,5,2,2,3,6,9,1,1,4,1,3,12]),
+("Andrea Stinson","20:22",[3,10,1,4,2,2,0,1,1,2,1,0,1,3,9]),
+("Dawn Staley","17:28",[2,5,0,0,0,0,1,3,4,5,1,0,1,0,4]),
+("Shannon Johnson","19:53",[2,7,2,6,0,0,2,0,2,3,1,0,0,3,6]),
+("Sheri Sam","18:42",[3,9,1,4,0,0,2,3,5,2,1,0,0,1,7]),
+("Penny Taylor","16:47",[4,8,0,2,1,1,1,2,3,0,2,0,0,0,9]),
+("Tammy Sutton-Brown","16:42",[3,5,0,0,3,4,1,3,4,1,0,3,0,1,9]),
+("Nykesha Sales","14:12",[3,11,0,2,3,3,1,0,1,0,2,0,2,2,9]),
+("Stacey Dales","10:54",[1,5,1,3,0,0,1,2,3,0,0,0,0,0,3])]}
+def recover_as2002(g,season_games):
+    assert str(g["id"])=="220715098" and day(g["date"])=="2002-07-15"
+    assert (str(g["homeId"]),str(g["awayId"]),g["homeScore"],g["awayScore"])==("98","99",76,81)
+    fields="fgm fga fg3m fg3a ftm fta oreb dreb reb ast stl blk tov pf pts".split()
+    aliases={"marieferdinandharris":{"marieferdinand","marieferdinandharris"},"staceydales":{"staceydales","staceydalesschuman"}}
+    def key(n):return "".join(c for c in norm(n) if c.isalnum())
+    allplayers=[p for x in season_games.values() for p in x["players"]]
+    selected=[];issues=[]
+    for tid,items in AS2002_ROWS.items():
+        secs=0
+        for name,clock,values in items:
+            k=key(name);allowed=aliases.get(k,{k})
+            ids={str(p["playerId"]) for p in allplayers if key(p["name"]) in allowed}
+            if len(ids)!=1:
+                issues.append({"name":name,"candidateIds":sorted(ids)});continue
+            st=dict(zip(fields,values));m,ss=map(int,clock.split(":"));seconds=60*m+ss;secs+=seconds
+            st["min"]=(seconds+30)//60
+            assert st["pts"]==2*st["fgm"]+st["fg3m"]+st["ftm"] and st["reb"]==st["oreb"]+st["dreb"]
+            assert st["fg3m"]<=st["fgm"]<=st["fga"] and st["fg3m"]<=st["fg3a"]<=st["fga"] and st["ftm"]<=st["fta"]
+            selected.append({"playerId":next(iter(ids)),"teamId":tid,"name":name,"stats":st,"observedMinutesSeconds":seconds,"teamIdNamespace":"espn_special_event","recoveryReferences":AS2002_REFS})
+        if not issues:
+            assert abs(secs-12000)<=10,(tid,secs)
+    if issues:
+        print("WNBA_AS2002_ID_REVIEW",json.dumps(issues),flush=True);return None
+    assert len(selected)==len({p["playerId"] for p in selected})==22
+    totals={"99":[31,81,4,22,15,21,18,32,50,18,9,7,17,13,81],"98":[28,84,7,27,13,14,17,27,44,16,11,8,14,20,76]}
+    for tid,expected in totals.items():
+        observed=[sum(p["stats"][k] for p in selected if p["teamId"]==tid) for k in fields]
+        # Team rebounds and turnovers may differ from sums of individual rows.
+        for k in ("fgm","fga","fg3m","fg3a","ftm","fta","pts"):
+            i=fields.index(k);assert observed[i]==expected[i],(tid,k,observed[i],expected[i])
+    print("WNBA_AS2002_RECOVERED",json.dumps({"players":len(selected),"refs":AS2002_REFS,"didNotPlay":["Chamique Holdsclaw"]}),flush=True)
+    return selected
+
 def main():
     totals=collections.Counter();coverage=[];seen=set();all_old=set();all_new=set()
     for first,last,sub in BATCHES:
@@ -248,6 +310,9 @@ def main():
                 assert canonical not in seen;seen.add(canonical)
                 selection="wnba_stats" if s is not None and source_valid(s) else "espn" if espn_valid(g) else None
                 recovered=recover_2000(g,s,new) if eid=="200712002" and s is not None and selection is None else None
+                event_recovered=recover_as2002(g,new) if eid=="220715098" and selection is None else None
+                if event_recovered:
+                    recovered=event_recovered;counts["specialEventBoxRecoveries"]+=1
                 if recovered:
                     selection="wnba_stats";counts["documentedBoxRecoveries"]+=1
                 counts["existingGames"]+=1
@@ -257,7 +322,7 @@ def main():
                 if s is not None and s["issues"] and selection=="espn":counts["sourceIssueFallback"]+=1
                 chosen=recovered if recovered else s["players"] if selection=="wnba_stats" else g["players"] if selection=="espn" else []
                 counts["selectedPlayerRows"]+=len(chosen)
-                rows.append({"gameId":canonical,"year":y,"date":g["date"],"phase":g["phase"],"espnGameId":eid,"espnGameAliases":[DUPLICATE_ALIAS["alias"]] if eid==DUPLICATE_ALIAS["canonical"] else [],"wnbaStatsGameId":sid,"playerProvider":selection,"playerIdNamespace":selection,"players":chosen,"espnTeams":{"homeId":g["homeId"],"awayId":g["awayId"],"home":g["home"],"away":g["away"],"homeScore":g["homeScore"],"awayScore":g["awayScore"]},"espnTeamStats":g.get("teamStats"),"wnbaStatsTeams":s["teams"] if s else None,"sourceIssues":s["issues"] if s else [],"documentedRecovery":g.get("documentedRecovery"),"incompleteSourceAlias":incomplete,"incompleteSourceEvidence":s if incomplete else None,"playerRecovery":{"references":RECOVERY_REFERENCES,"sourceIssuesRetained":True,"unresolvedFields":["Merlakia Jones fga","Chasity Melvin tov"]} if recovered else None,"scoreCorrection":{**correction,"originalEspnScores":correction["original"]} if correction else None,"productionPromotionAllowed":False})
+                rows.append({"gameId":canonical,"year":y,"date":g["date"],"phase":g["phase"],"espnGameId":eid,"espnGameAliases":[DUPLICATE_ALIAS["alias"]] if eid==DUPLICATE_ALIAS["canonical"] else [],"wnbaStatsGameId":sid,"playerProvider":selection,"playerIdNamespace":selection,"players":chosen,"espnTeams":{"homeId":g["homeId"],"awayId":g["awayId"],"home":g["home"],"away":g["away"],"homeScore":g["homeScore"],"awayScore":g["awayScore"]},"espnTeamStats":g.get("teamStats"),"wnbaStatsTeams":s["teams"] if s else None,"sourceIssues":s["issues"] if s else [],"documentedRecovery":g.get("documentedRecovery"),"incompleteSourceAlias":incomplete,"incompleteSourceEvidence":s if incomplete else None,"playerRecovery":({"references":AS2002_REFS,"eventGameId":"1030200001","teamIdNamespace":"espn_special_event","didNotPlay":["Chamique Holdsclaw"],"unresolvedFields":["plus_minus"]} if event_recovered else {"references":RECOVERY_REFERENCES,"sourceIssuesRetained":True,"unresolvedFields":["Merlakia Jones fga","Chasity Melvin tov"]}) if recovered else None,"scoreCorrection":{**correction,"originalEspnScores":correction["original"]} if correction else None,"productionPromotionAllowed":False})
             for sid,s in new.items():
                 if sid in used:continue
                 if sid==FORFEIT["sourceId"]:
