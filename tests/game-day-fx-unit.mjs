@@ -143,7 +143,7 @@ assert.ok(!nbaMaster.includes('/basketball/mens-college-basketball/'));
 console.log('PASS NBA/NCAAB six-panel layout parity, separate league feeds and identical master stylesheet');
 
 
-assert.equal(hoopBanner({league:'wnba',clock:'09:00'}).label,'GO CELTICS','WNBA must use its own team name, not the NBA abbreviation rally map');
+assert.equal(hoopBanner({league:'wnba',clock:'09:00'}).label,'ON COURT','Unknown WNBA identities must not inherit NBA slogans');
 assert.equal(hoopBanner({league:'wnba',period:4,clock:'01:30',scores:[80,77]}).label,'CRUNCH TIME');
 assert.equal(hoopBanner({league:'wnba',period:5,clock:'04:00'}).label,'OVERTIME');
 console.log('PASS WNBA banner rules: ten-minute quarters, pro regulation and overtime, own-team rally fallback');
@@ -170,3 +170,11 @@ assert.equal(earlyDetector.ingest(closed).length,0,'No repeat after drive closes
 const rejected=structuredClone(early);rejected.drives.current.plays[0].text='Interception overturned, no play';
 assert.equal(context.ManCaveFootballTurnoverFX.extract(rejected,'nfl').length,0);
 console.log('PASS interception at earliest typed current-drive play, no repeated effect when drive closes');
+
+const nhlRallyCode=fs.readFileSync(new URL('../nhl-wing-enhancements-v1.js',import.meta.url),'utf8');
+const nhlRallyMap=JSON.parse(nhlRallyCode.split('const slogans=')[1].split(';')[0]);
+assert.equal(Object.keys(nhlRallyMap).length,32);assert.equal(nhlRallyMap.BOS,'BLEED BLACK & GOLD');
+const mlbRallyCode=fs.readFileSync(new URL('../mlb-board.js',import.meta.url),'utf8');
+const mlbRallyMap=JSON.parse(mlbRallyCode.split('const mlbRallies=')[1].split(';')[0]);
+assert.equal(mlbRallyMap.TEX,'GO AND TAKE IT');assert.equal(mlbRallyMap.TOR,"CANADA'S TEAM");assert.equal(mlbRallyMap.BOS,'RED SOX NATION');
+console.log('PASS restored NHL and MLB approved rally catalogues');
