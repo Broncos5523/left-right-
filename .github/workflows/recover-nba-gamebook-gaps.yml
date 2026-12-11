@@ -18,6 +18,11 @@ jobs:
         with:
           sparse-checkout: |
             scripts/recover-nba-gamebook-gaps.py
+            historical-data/nba-gamebook/manifest.json
+            historical-data/nba-gamebook/seasons/1963
+            historical-data/nba-gamebook/seasons/1989
+            historical-data/nba-gamebook/seasons/1993
+            historical-data/nba-gamebook/seasons/1995
             historical-data/nba-gamebook/seasons/1997
             historical-data/nba-gamebook/seasons/1999
             historical-data/nba-gamebook/seasons/2000
