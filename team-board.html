@@ -158,7 +158,7 @@ function setFootballBand(data,board,match,mode){
  const canonical=({JAC:'JAX',WAS:'WSH',OAK:'LV',SD:'LAC',STL:'LAR'}[abbr]||abbr);
  const school=String(t.location||t.shortDisplayName||'').trim().toLowerCase();
  const mascot=String(t.name||t.shortDisplayName||t.location||team||'TEAM');
- let label=sport==='nfl'?(footballRallies[canonical]?.[0]||'GO '+mascot.toUpperCase()):(footballSchoolRallies[school]||'GO '+mascot.toUpperCase()),color='';
+ let label=sport==='nfl'?(footballRallies[canonical]?.[0]||'GO '+mascot.toUpperCase()):(footballSchoolRallies[school]||'ON FIELD'),color='';
  const situation=live.situation||summary.situation||data?.situation||{};
  const period=Number(status.period??summary.status?.period);
  const clock=String(status.displayClock??summary.status?.displayClock??'');
@@ -199,7 +199,7 @@ app.innerHTML='<div class="header '+(sidePosition==='right'?'right-side':'')+'">
 // NHL active-six engine runs in its own script; approved header and six-row layout unchanged.
 
 </script>
-<script src="./nhl-wing-enhancements-v1.js?v=4"></script><script src="./nhl-on-ice-engine.js?v=nhl-wing-v3"></script>
+<script src="./nhl-wing-enhancements-v1.js?v=rally-master-20261211"></script><script src="./nhl-on-ice-engine.js?v=nhl-wing-v3"></script>
 <script>
 if(['nba','wnba','cbb'].includes(sport)){
  const path={nba:'basketball/nba',wnba:'basketball/wnba',cbb:'basketball/mens-college-basketball'}[sport];
@@ -282,4 +282,4 @@ if(['nba','wnba','cbb'].includes(sport)){
  update();setInterval(update,5000);
 }
 </script>
-<script src="./football-personnel.js?v=cfb-edge-stats-v1"></script><script src="./football-personnel-nfl-engine.js?v=rally-situations-20261210"></script><script src="./football-board.js?v=rally-situations-20261210"></script><script src="./mlb-board.js?v=live-sync-v1"></script><script src="./nfl-status-indicators.js?v=live-sync-v1"></script><script src="./nba-scoring-flash-preview-v4.js?headshot=39pct-full-v4&score-sync=single-snapshot-20261118"></script><script src="./cbb-scoring-flash-preview-v1.js?gold-master-nba-v4&cbb-score-locked-20261118"></script></body></html>
+<script src="./football-personnel.js?v=cfb-edge-stats-v1"></script><script src="./football-personnel-nfl-engine.js?v=rally-situations-20261210"></script><script src="./football-board.js?v=rally-situations-20261210"></script><script src="./mlb-board.js?v=rally-master-20261211"></script><script src="./nfl-status-indicators.js?v=live-sync-v1"></script><script src="./nba-scoring-flash-preview-v4.js?headshot=39pct-full-v4&score-sync=single-snapshot-20261118"></script><script src="./cbb-scoring-flash-preview-v1.js?gold-master-nba-v4&cbb-score-locked-20261118"></script></body></html>
