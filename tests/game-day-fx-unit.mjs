@@ -113,7 +113,7 @@ function hoopBanner({league='nba',period=1,clock='11:00',scores=[0,0],plays=[],s
  const data={header:{competitions:[{status,competitors:teams}]},plays:plays.map(([team,points,at,per=period],i)=>({id:String(i),scoringPlay:true,scoreValue:points,team:{id:String(team)},period:{number:per},clock:{displayValue:at}}))};
  return hoops.basketballBandModel(data,teams[side],league);
 }
-assert.equal(hoopBanner().label,'BLEED GREEN');
+assert.equal(hoopBanner().label,'CELTICS PRIDE');
 assert.equal(hoopBanner({league:'cbb',clock:'19:00'}).label,'BEAR DOWN');
 assert.equal(hoopBanner({clock:'09:15'}).color,'#FFD54A');
 assert.equal(hoopBanner({clock:'08:00'}).color,'#FF3838');
@@ -121,7 +121,7 @@ assert.equal(hoopBanner({clock:'07:00'}).pulse,true);
 const run8=[[1,2,'11:50'],[1,3,'11:00'],[1,3,'10:00']];
 assert.equal(hoopBanner({clock:'08:00',scores:[8,0],plays:run8}).label,'8–0 SCORING RUN');
 assert.equal(hoopBanner({clock:'08:00',scores:[8,0],plays:run8,side:1}).label,'8–0 RUN ALLOWED');
-assert.equal(hoopBanner({clock:'08:00',scores:[9,0],plays:run8}).label,'BLEED GREEN','Do not infer from incomplete play history');
+assert.equal(hoopBanner({clock:'08:00',scores:[9,0],plays:run8}).label,'CELTICS PRIDE','Do not infer from incomplete play history');
 assert.equal(hoopBanner({league:'cbb',clock:'17:00',scores:[7,0],plays:[[1,3,'19:30'],[1,2,'19:00'],[1,2,'18:00']]}).label,'7–0 SCORING RUN');
 assert.equal(hoopBanner({period:4,clock:'01:45',scores:[90,88]}).label,'CRUNCH TIME');
 assert.equal(hoopBanner({period:5,clock:'04:00',scores:[100,100]}).label,'OVERTIME');
