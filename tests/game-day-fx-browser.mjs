@@ -561,6 +561,29 @@ try{
  for(const p of testPages){await until(p,()=>!!window.__ManCaveTakeoverTest);assert.equal(await p.frameLocator('#board').locator('.nhlgfx').count(),1);assert.match(await p.frameLocator('#board').locator('#mancaveTakeoverTestBadge').textContent(),/TEST ONLY/);assert.equal(await p.evaluate(()=>window.__ManCaveTakeoverTest.effect),'hat');}
  await advance(testPages,10100);
  for(const p of testPages)assert.equal(await p.frameLocator('#board').locator('#mancaveTakeoverTestBadge').count(),0);
+ // NHL test without an assigned NHL game; preserve the football assignment.
+ const cross=footballAssignment('left');
+ await phone.evaluate(value=>window.__MOCK_ASSIGN__['screens/left'](value),cross);
+ await phone.locator('#fxTestTarget').selectOption('left');
+ await phone.locator('#fxTestEffect').selectOption('goal');
+ await phone.locator('#fxTestSend').click();
+ await phone.waitForFunction(()=>window.__MOCK_WRITES__.length===6);
+ const crossWrite=await phone.evaluate(()=>window.__MOCK_WRITES__.at(-1));
+ assert.deepEqual(Object.keys(crossWrite.value),['left/fxTest']);
+ assert.equal(crossWrite.value['left/fxTest'].preview,true);
+ const crossCtx=await context({width:1920,height:1080},{left:cross});contexts.push(crossCtx);
+ const cp=await crossCtx.newPage();const ct=new Date(mockNow);await cp.clock.install({time:ct});await cp.clock.pauseAt(ct);
+ await cp.goto(base+'/left.html?realtime=0&fxRelease='+release);
+ await until(cp,()=>!!window.__MOCK_ASSIGN__['screens/left']&&!!window.ManCaveTakeoverTest);
+ await until(cp,()=>document.getElementById('board')?.contentDocument?.querySelector('#original-board'));
+ const prior=await cp.locator('#board').getAttribute('src');
+ await assign(cp,'left',{...cross,fxTest:{...crossWrite.value['left/fxTest'],at:mockNow+2000,expires:mockNow+17000}});
+ await advance([cp],2600);
+ assert.equal(await cp.frameLocator('#board').locator('.nhlgfx').count(),1);
+ assert.equal(await cp.locator('#board').getAttribute('src'),prior);
+ await advance([cp],8100);
+ assert.equal(await cp.frameLocator('#board').locator('#mancaveTakeoverTestBadge').count(),0);
+ console.log('PASS NHL independent sample test over football board; assignment preserved');
  console.log('PASS iPhone test command: scoped writes only, three actual receiver renderers, TEST ONLY label and automatic cleanup');
  assert.deepEqual(errors,[]);
  console.log('PASS iPhone controller: Game Day FX settings, scoped enable/disable writes, shared delay, inherited future-game settings, and unchanged third-TV assignment; mocked Firebase only');
