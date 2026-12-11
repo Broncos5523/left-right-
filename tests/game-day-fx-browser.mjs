@@ -606,4 +606,39 @@ try{
   assert.equal(await pages[j].evaluate(()=>window.ManCaveSync.delay),0);
  }
  console.log('PASS Live Sync assignment readback: explicit delay preserved; missing delay clears stale receiver setting');
+ // Scoped refresh and actual receiver navigation; no reassignment, no real Firebase writes.
+ await phone.locator('#receiverManagement').waitFor();
+ await phone.evaluate(()=>{window.confirm=()=>true});
+ await phone.locator('[data-receiver-refresh="left"]').click();
+ await phone.waitForFunction(()=>window.__MOCK_WRITES__.length===7);
+ let refresh=await phone.evaluate(()=>window.__MOCK_WRITES__.at(-1));
+ assert.deepEqual(Object.keys(refresh.value),['left/receiverRefresh']);
+ await phone.locator('#receiverRefreshAll').click();
+ await phone.waitForFunction(()=>window.__MOCK_WRITES__.length===8);
+ refresh=await phone.evaluate(()=>window.__MOCK_WRITES__.at(-1));
+ assert.deepEqual(Object.keys(refresh.value),['left/receiverRefresh','right/receiverRefresh','analytics/receiverRefresh']);
+ assert.equal(new Set(Object.values(refresh.value).map(v=>v.id)).size,1);
+ const cmd=refresh.value['left/receiverRefresh'];
+ const rc=await context({width:1920,height:1080},{left:cross});contexts.push(rc);const rp=await rc.newPage();
+ await rp.goto(base+'/left.html?realtime=0&rotate=off&fxRelease='+release);
+ await until(rp,()=>!!window.__MOCK_ASSIGN__['screens/left']&&!!window.ManCaveReceiverMaintenance);
+ await until(rp,()=>document.getElementById('board')?.contentDocument?.querySelector('#original-board'));
+ const oldSrc=await rp.locator('#board').getAttribute('src');
+ const local=await rp.evaluate(()=>Date.now());const valid={...cmd,at:local,expires:local+90000};
+ const expired={...valid,id:'refresh-expired-test',at:local-100000,expires:local-1000};
+ assert.equal(await rp.evaluate(c=>window.ManCaveReceiverMaintenance.receive({receiverRefresh:c}),expired),false);
+ await Promise.all([rp.waitForURL(u=>u.searchParams.get('receiverRefresh')===valid.id),assign(rp,'left',{...cross,receiverRefresh:valid})]);
+ await until(rp,()=>!!window.__MOCK_ASSIGN__['screens/left']&&!!window.ManCaveReceiverMaintenance);
+ await until(rp,()=>document.getElementById('board')?.contentDocument?.querySelector('#original-board'));
+ assert.equal(new URL(rp.url()).searchParams.get('rotate'),'off');
+ assert.equal(await rp.locator('#board').getAttribute('src'),oldSrc);
+ assert.equal(await rp.evaluate(c=>window.ManCaveReceiverMaintenance.receive({receiverRefresh:c}),valid),false);
+ await rp.evaluate(()=>window.__MOCK_ASSIGN__['.info/connected'](true));
+ await until(rp,()=>window.__MOCK_WRITES__.some(x=>x.path==='receiverStatus/left'));
+ const report=await rp.evaluate(()=>window.__MOCK_WRITES__.find(x=>x.path==='receiverStatus/left').value);
+ assert.equal(report.revision,'R6');assert.equal(report.refreshId,valid.id);
+ await phone.evaluate(report=>window.__MOCK_ASSIGN__['receiverStatus']({left:report}),report);
+ assert.match(await phone.locator('#receiverManagement').textContent(),/Refresh confirmed/);
+ console.log('PASS remote maintenance: scoped individual/all commands, real cache-busting navigation, rotation and board restored, expired/duplicate ignored, optional receipt verified in mock');
+
 }finally{for(const ctx of contexts)await ctx.close();await browser.close();}
