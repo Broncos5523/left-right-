@@ -95,7 +95,7 @@ assert.equal(fixtureBand('DEN',3,'01:00'),'BRONCOS COUNTRY');
 assert.equal(fixtureBand('DEN',4,'02:01'),'BRONCOS COUNTRY');
 assert.equal(fixtureBand('DEN',4,'01:45'),'2 MIN DRILL');
 assert.equal(fixtureBand('DEN',5,'08:00'),'OVERTIME');
-assert.equal(fixtureBand('DEN',4,'00:00',{down:4,isRedZone:true},'post'),'KEY PLAYERS');
+for(const [abbr,identity] of Object.entries(td.teams))assert.equal(fixtureBand(abbr,4,'00:00',{down:4,isRedZone:true},'post'),identity[0],abbr+' final rally');
 assert.equal(fixtureBand('DEN'),'BRONCOS COUNTRY');assert.equal(band.style.color,'');
 assert.equal(fixtureBand('NE',1,'08:00',{down:2},'in',{down:4}),'4TH DOWN');
 assert.ok(nflSource.includes('setFootballBand(latestSummary,board,match,slotState.lastMode)'),'Fast scoreboard path updates banner');
@@ -125,7 +125,8 @@ assert.equal(hoopBanner({clock:'08:00',scores:[9,0],plays:run8}).label,'CELTICS 
 assert.equal(hoopBanner({league:'cbb',clock:'17:00',scores:[7,0],plays:[[1,3,'19:30'],[1,2,'19:00'],[1,2,'18:00']]}).label,'7–0 SCORING RUN');
 assert.equal(hoopBanner({period:4,clock:'01:45',scores:[90,88]}).label,'CRUNCH TIME');
 assert.equal(hoopBanner({period:5,clock:'04:00',scores:[100,100]}).label,'OVERTIME');
-assert.equal(hoopBanner({state:'post'}).label,'KEY PLAYERS');
+assert.equal(hoopBanner({state:'post'}).label,'CELTICS PRIDE');
+assert.equal(hoopBanner({league:'cbb',state:'post'}).label,'BEAR DOWN');
 console.log('PASS basketball wing banners: NBA and NCAAB rally fallback, validated scoring run and run allowed, drought thresholds, crunch time, overtime and final');
 
 
