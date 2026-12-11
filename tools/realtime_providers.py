@@ -1,5 +1,5 @@
 """Shadow-only ESPN provider failover. Never chooses a provider based on RTT alone."""
-from collections import OrderedDict
+from collections import OrderedDict, deque
 from threading import Lock
 from time import monotonic
 from realtime_engine import LEAGUES, extract, now_ms
@@ -47,7 +47,7 @@ class ProviderRouter:
             state=self.games.get(key)
             if state is None:
                 if len(self.games)>=24:self.games.popitem(last=False)
-                state={"lastAttempt":-1e30,"source":None,"lastSuccess":None,"errors":{},"httpMs":None,"attempts":0}
+                state={"lastAttempt":-1e30,"source":None,"lastSuccess":None,"errors":{},"httpMs":None,"attempts":0,"snapshots":deque(maxlen=6)}
                 self.games[key]=state
             self.games.move_to_end(key)
             if monotonic()-state["lastAttempt"]<self.interval:return self.status(state)
@@ -59,12 +59,22 @@ class ProviderRouter:
                     summary=verified(source,self.fetch(url),event)
                     switched=state["source"] is not None and state["source"]!=source
                     self.journal.observe(league,event,summary,source=source,source_changed=switched)
+                    observed=self.clock()
+                    if state["snapshots"]:observed=max(observed,state["snapshots"][-1]["seq"]+1)
+                    if league=="nfl":
+                        compact={k:summary[k] for k in ("header","boxscore","scoringPlays","drives","plays") if k in summary}
+                        state["snapshots"].append({"seq":observed,"releaseAt":observed+2000,"summary":compact})
                     state.update(source=source,lastSuccess=self.clock(),httpMs=round((monotonic()-started)*1000))
                     state["errors"].pop(source,None)
                     return self.status(state)
                 except Exception as e:
                     state["errors"][source]=(type(e).__name__+": "+str(e))[:160]
             return self.status(state)
+    def snapshots(self,league,event,since=None):
+        with self.lock:
+            state=self.games.get((league,str(event)))
+            records=list(state["snapshots"]) if state else []
+            return records[-1:] if not since else [r for r in records if r["seq"]>since]
     def status(self,state):
         now=self.clock()
         last=state["lastSuccess"]
