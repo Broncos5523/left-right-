@@ -182,6 +182,52 @@ def recover_mccray(s,rows):
     assert len(players)==len({str(q["playerId"]) for q in players})
     return {"players":players,"references":refs,"originalIssues":s["issues"],"withholdTeamIds":list(s["teams"]),"policy":"Nikki McCray scoring corrected from documented 29 points and published 10-of-13 free throws; other player values retained; team non-score fields withheld."}
 
+# Published scoring columns from the July 31, 2000 Liberty box score;
+# independently corroborated final result and Johnson/Ferragut scoring lines.
+LIBERTY_SCORING={
+"Vickie Johnson":[6,9,3,4,5,5,20],
+"Teresa Weatherspoon":[4,5,0,1,3,3,11],
+"Tari Phillips":[3,9,0,0,1,2,7],
+"Becky Hammon":[3,6,2,4,0,0,8],
+"Tamika Whitmore":[2,8,0,0,4,6,8],
+"Crystal Robinson":[4,10,2,4,2,2,12],
+"Sue Wicks":[2,5,0,0,0,0,4],
+"Jessica Bibby":[0,1,0,0,2,2,2],
+"Olga Firsova":[0,2,0,1,0,0,0],
+"Marina Ferragut":[4,4,1,1,0,0,9],
+"Shea Mahoney":[0,1,0,0,0,0,0]}
+def recover_liberty(s,rows):
+    tid="1611661313";other="1611661314"
+    refs=["https://wnba.acrossthetimeline.com/games/1020000216/","https://liberty.wnba.com/new-york-liberty-2000-season","https://www.statmuse.com/wnba/player/vickie-johnson-1431/game-log?seasonYear=2000","https://www.statmuse.com/wnba/player/marina-ferragut-1560/game-log?playerStatsBreakdown=perGame&seasonYear=2000"]
+    assert s["sourceGameId"]=="1020000216" and len(rows)==1
+    assert rows[0]["date"]=="2000-07-31" and rows[0]["homeScore"]==81 and rows[0]["awayScore"]==56
+    assert set(s["teams"])=={tid,other}
+    names={namekey(n):v for n,v in LIBERTY_SCORING.items()}
+    pteam=[p for p in s["players"] if str(p["teamId"])==tid]
+    if len(pteam)!=len(names) or {namekey(p["name"]) for p in pteam}!=set(names):
+        print("WNBA_LIBERTY_ID_REVIEW",json.dumps([p["name"] for p in pteam]),flush=True);return None
+    assert sum(p["stats"]["pts"] for p in pteam)==78
+    fields="fgm fga fg3m fg3a ftm fta pts".split()
+    recovered=[];changes=[]
+    for p in s["players"]:
+        st=p["stats"]
+        if str(p["teamId"])==tid:
+            new={**st,**dict(zip(fields,names[namekey(p["name"])]))}
+            if new!=st:
+                changes.append({"name":p["name"],"changes":{k:[st.get(k),new[k]] for k in fields if st.get(k)!=new[k]}})
+                p={**p,"stats":new,"originalStats":st,"recoveryReferences":refs,"recoveryMethod":"published_scoring_columns"}
+        recovered.append(p)
+    assert changes
+    for t,team in s["teams"].items():
+        group=[p["stats"] for p in recovered if str(p["teamId"])==t]
+        assert group and sum(st["pts"] for st in group)==team["stats"]["pts"]
+        for st in group:
+            assert st["pts"]==2*st["fgm"]+st["fg3m"]+st["ftm"]
+            assert st["fg3m"]<=st["fgm"]<=st["fga"] and st["ftm"]<=st["fta"] and st["fg3m"]<=st["fg3a"]<=st["fga"]
+    assert [sum(p["stats"][k] for p in recovered if str(p["teamId"])==tid) for k in fields]==[28,60,8,15,17,20,81]
+    print("WNBA_LIBERTY_SCORING_CHANGES",json.dumps(changes,sort_keys=True),flush=True)
+    return {"players":recovered,"references":refs,"originalIssues":s["issues"],"withholdTeamIds":list(s["teams"]),"policy":"Published Liberty scoring columns replace inconsistent source shooting fields; other individual stats retained. Team non-score fields withheld; original source kept."}
+
 def main():
     totals=collections.Counter();coverage=[];sources=[];allids=set();score_evidence=[]
     for y in range(1997,2027):
@@ -279,6 +325,11 @@ def main():
                 if player_review:
                     reasons=[];counts["documentedPlayerBoxRecoveries"]+=1
                     print("WNBA_MCCRAY_RECOVERED",json.dumps({"sourceGameId":sid,"players":len(player_review["players"]),"references":player_review["references"]}),flush=True)
+            if sid=="1020000216" and set(reasons)=={"source_statistical_issues"}:
+                player_review=recover_liberty(s,rows)
+                if player_review:
+                    reasons=[];counts["documentedPlayerBoxRecoveries"]+=1
+                    print("WNBA_LIBERTY_RECOVERED",json.dumps({"sourceGameId":sid,"players":len(player_review["players"]),"references":player_review["references"]}),flush=True)
             status="schedule_corroborated_candidate" if not reasons else "review_required"
             if sid in FINAL_SCORE_EVIDENCE:
                 ev=FINAL_SCORE_EVIDENCE[sid]
