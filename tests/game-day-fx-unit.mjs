@@ -67,3 +67,37 @@ for(const prefix of ['/','/left-right-/']){
  }
 }
 console.log('PASS receiver routing: football, college football and NHL under both root and existing GitHub Pages subpaths');
+
+
+/* Execute the exact NFL production banner helper against deterministic feed snapshots. */
+const wingSource=fs.readFileSync(new URL('../team-board.html',import.meta.url),'utf8');
+const nflSource=fs.readFileSync(new URL('../football-personnel-nfl-engine.js',import.meta.url),'utf8');
+const bannerCode=wingSource.slice(wingSource.indexOf('const footballRallies='),wingSource.indexOf('function setGamePhaseHeading('));
+assert.ok(bannerCode.startsWith('const footballRallies='));
+const band={textContent:'ON FIELD',style:{},dataset:{}};
+const bannerContext=vm.createContext({sport:'nfl',team:'Denver Broncos',p:new URLSearchParams('eventId=401999001'),app:{querySelector:s=>s==='.band'?band:{textContent:'DEN'}}});
+vm.runInContext(bannerCode,bannerContext);
+const fixtureBand=(abbr,period=1,displayClock='08:00',situation={},state='in',boardSituation)=> {
+ const status={period,displayClock,type:{state,completed:state==='post'}};
+ const data={header:{competitions:[{status,situation}]}};
+ const board=boardSituation===undefined?null:{id:'401999001',competitions:[{status,situation:boardSituation}]};
+ bannerContext.setFootballBand(data,board,{team:{abbreviation:abbr,name:abbr}},'offense');
+ return band.textContent;
+};
+for(const [abbr,identity] of Object.entries(td.teams))assert.equal(fixtureBand(abbr),identity[0],abbr+' rally');
+assert.equal(fixtureBand('NE'),'DO YOUR JOB');
+assert.equal(fixtureBand('MIN'),'SKOL VIKINGS');
+assert.equal(fixtureBand('DEN',1,'08:00',{isRedZone:true}),'RED ZONE ALERT');
+assert.equal(fixtureBand('DEN',1,'08:00',{down:4}),'4TH DOWN');
+assert.equal(fixtureBand('DEN',1,'08:00',{downDistanceText:'4th & 3'}),'4TH DOWN');
+assert.equal(fixtureBand('DEN',2,'02:00'),'2 MIN DRILL');assert.equal(band.style.color,'#39FF14');
+assert.equal(fixtureBand('DEN',3,'01:00'),'BRONCOS COUNTRY');
+assert.equal(fixtureBand('DEN',4,'02:01'),'BRONCOS COUNTRY');
+assert.equal(fixtureBand('DEN',4,'01:45'),'2 MIN DRILL');
+assert.equal(fixtureBand('DEN',5,'08:00'),'OVERTIME');
+assert.equal(fixtureBand('DEN',4,'00:00',{down:4,isRedZone:true},'post'),'KEY PLAYERS');
+assert.equal(fixtureBand('DEN'),'BRONCOS COUNTRY');assert.equal(band.style.color,'');
+assert.equal(fixtureBand('NE',1,'08:00',{down:2},'in',{down:4}),'4TH DOWN');
+assert.ok(nflSource.includes('setFootballBand(latestSummary,board,match,slotState.lastMode)'),'Fast scoreboard path updates banner');
+assert.ok(nflSource.includes('setFootballBand(data,scoreboard,match,mode)'),'Summary path updates banner');
+console.log('PASS NFL wing banners: all 32 rally cries, red zone, fourth down, neon-green two-minute drill, overtime, final heading, restore rally and fast scoreboard override');
