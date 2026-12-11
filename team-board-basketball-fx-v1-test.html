@@ -303,6 +303,7 @@ function snapshot(data,ranked,players,active){
  });
  const five=active.length===5?active.map(item=>person(item)).filter(p=>p.id):[];const confirmed=five.length===5&&new Set(five.map(p=>p.id)).size===5;
  if(!live){queue=[];shotQueue=[];if(timer){clearTimeout(timer);timer=null;shown=false;document.getElementById('wingFxTakeover')?.remove()}initialized=false;priorFive=null;priorFouls=new Map();return}
+ if(data.__recoveryBaseline){initialized=false;priorFive=null;queue=[];shotQueue=[];}
  const fouled=new Set(),alertAt=Date.now();
  if(initialized)for(const [id,p] of people){const before=priorFouls.get(id);if(before!==null&&before!==undefined&&p.fouls!==null&&before<max&&p.fouls>=max){fouled.add(id);queue.push({type:'foulout',player:p,at:alertAt})}}
  if(initialized&&confirmed&&priorFive){
@@ -395,7 +396,7 @@ if(['nba','wnba','cbb'].includes(sport)){
     const data=packet.summary,seq=++nextFetchSeq;
     if(shared&&packet.seq<=sharedSeq)continue;if(shared)sharedSeq=packet.seq;
     if(shared)data.__sharedReleaseAt=shared.localAt(packet.releaseAt);
-    const commit=()=>{if(seq<=lastAppliedSeq)return;lastAppliedSeq=seq;apply(data);};
+    const commit=()=>{if(pushActive()||seq<=lastAppliedSeq)return;lastAppliedSeq=seq;apply(data);};
     if(window.ManCaveSync?.managed)window.ManCaveSync.submit('basketball',commit,shared?data.__sharedReleaseAt:Date.now());
     else if(shared)setTimeout(commit,Math.max(0,data.__sharedReleaseAt+broadcastDelayMs-Date.now()));
     else if(broadcastDelayMs)setTimeout(commit,broadcastDelayMs);
@@ -406,7 +407,7 @@ if(['nba','wnba','cbb'].includes(sport)){
  if(realtime?.eligible(sport,id)){
   pushOff=realtime.subscribe(sport,id,packet=>{
    if(packet.seq<=pushSeq)return;pushSeq=packet.seq;const seq=++nextFetchSeq;
-   const data={...packet.summary,__sharedReleaseAt:packet.localReleaseAt};
+   const data={...packet.summary,__sharedReleaseAt:packet.localReleaseAt,__recoveryBaseline:packet.recoveryBaseline===true};
    const commit=()=>{if(seq<=lastAppliedSeq)return;lastAppliedSeq=seq;apply(data);window.__ManCaveNBASync={transport:'push',snapshotSeq:packet.seq,releaseAt:packet.localReleaseAt}};
    if(window.ManCaveSync?.managed)window.ManCaveSync.submit('basketball',commit,packet.localReleaseAt);else setTimeout(commit,Math.max(0,packet.localReleaseAt+broadcastDelayMs-Date.now()));
   },state=>{pushState=state;if(state==='fallback'){window.__ManCaveNBASync={transport:'fallback',snapshotSeq:pushSeq};update()}});
@@ -578,12 +579,12 @@ function process(data){
  const lab=document.getElementById('nbaFeedStatus');if(lab)lab.textContent=c.selectedId?'NBA '+(phase||'loaded')+' · '+c.shots.length+' shots':'Team not found in game';
  if(!c.selectedId)return;
  last=c.shotMakes[c.shotMakes.length-1]||last;
- if(!loaded){
+ if(!loaded||data.__recoveryBaseline){
   loaded=true;
   // Baseline all already-scored baskets: never flash historical plays on load.
   // Do not mark *unscored* plays as seen; a late ESPN scoring correction
   // must remain eligible for a genuine new-basket flash.
-  seen=new Set(c.shotMakes.map(e=>e.key));
+  c.shotMakes.forEach(e=>seen.add(e.key));
   maxOrder=Math.max(-1,...c.all.map(e=>e.order));
   return;
  }
@@ -847,12 +848,12 @@ function process(data){
  const lab=document.getElementById('nbaFeedStatus');if(lab)lab.textContent=c.selectedId?'CBB '+(phase||'loaded')+' · '+c.shots.length+' shots':'Team not found in game';
  if(!c.selectedId)return;
  last=c.shotMakes[c.shotMakes.length-1]||last;
- if(!loaded){
+ if(!loaded||data.__recoveryBaseline){
   loaded=true;
   // Baseline all already-scored baskets: never flash historical plays on load.
   // Do not mark *unscored* plays as seen; a late ESPN scoring correction
   // must remain eligible for a genuine new-basket flash.
-  seen=new Set(c.shotMakes.map(e=>e.key));
+  c.shotMakes.forEach(e=>seen.add(e.key));
   maxOrder=Math.max(-1,...c.all.map(e=>e.order));
   return;
  }
