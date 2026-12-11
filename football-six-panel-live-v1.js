@@ -78,7 +78,9 @@ function render(m,doc){
 g.ManCaveFootballSixPanel={model,render,chooseSituation,extractOffense};if(typeof document==='undefined')return;
 const q=new URLSearchParams(location.search),league=q.get('league')==='cfb'?'cfb':'nfl',event=q.get('event'),sport=league==='cfb'?'college-football':'nfl';const $=x=>document.getElementById(x);
 function fit(){const f=$('frame'),b=$('board'),vv=window.visualViewport,rect=f.getBoundingClientRect(),w=Math.min(f.clientWidth,document.documentElement.clientWidth||f.clientWidth,vv?.width||f.clientWidth),h=Math.min(f.clientHeight,document.body.classList.contains('tv')?(vv?.height||window.innerHeight||f.clientHeight):f.clientHeight),s=Math.min(w/1920,h/1080);if(!(s>0))return;b.style.transform='scale('+s+')';b.style.left=Math.max(0,(w-1920*s)/2)+'px';b.style.top=Math.max(0,(h-1080*s)/2)+'px'}
-let busy=false,last=false;
+let busy=false,last=false,lastRealtimeSeq=0,realtimeState='inactive';
+const realtimeFeed=(()=>{try{return g.parent!==g?g.parent.ManCaveRealtimeFeed:null}catch{return null}})();
+const realtimeActive=()=>['connecting','push','reconnecting'].includes(realtimeState);
 const historicalCache=new Map(),historicalPending=new Map();
 async function getJSON(url){const r=await fetch(url,{signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(10000):undefined});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
 async function loadHistorical(team,d){
@@ -97,9 +99,11 @@ async function loadHistorical(team,d){
  })().then(x=>{historicalCache.set(key,x);return x}).catch(()=>{const x={rows:[],games:0};historicalCache.set(key,x);return x}).finally(()=>historicalPending.delete(key));
  historicalPending.set(key,task);return task;
 }
-async function update(){if(busy||!/^\d{5,15}$/.test(event||''))return;busy=true;try{const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/football/'+sport+'/summary?event='+event,{cache:'no-store',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(10000):undefined});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(id(d.header?.id)!==event)throw Error('Wrong matchup');const m=model(d,league);
+async function update(packet){const fromPush=!!packet?.summary;if(!/^\d{5,15}$/.test(event||'')||(!fromPush&&(busy||realtimeActive()))||(fromPush&&packet.seq<=lastRealtimeSeq))return;if(!fromPush)busy=true;try{let d;if(fromPush){d=packet.summary;lastRealtimeSeq=packet.seq}else{const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/football/'+sport+'/summary?event='+event,{cache:'no-store',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(10000):undefined});if(!r.ok)throw Error('HTTP '+r.status);d=await r.json();if(realtimeActive())return}if(id(d.header?.id)!==event)throw Error('Wrong matchup');const m=model(d,league);
  const key=m.callSide>=0?league+':'+id(m.teams[m.callSide].id)+':'+event:null;
  if(key&&m.scope.length===0){const cached=historicalCache.get(key);if(cached){m.selection=chooseSituation(m.situationRows,m.down,m.distance,cached.rows);m.scope=m.selection.rows;m.historyGames=cached.games;}else if(m.down>=1&&m.distance>0)loadHistorical(m.teams[m.callSide],d);}
- const apply=()=>{render(m,document);last=true};if(g.ManCaveSync?.managed)g.ManCaveSync.submit('analytics',apply);else apply()}catch(e){document.querySelector('.sample').textContent=last?'FEED INTERRUPTED · LAST DATA':'WAITING FOR ESPN · RETRYING';console.error(e)}finally{busy=false}}
+ const apply=()=>{if(!fromPush&&realtimeActive())return;render(m,document);last=true;g.__ManCaveAnalyticsSync={transport:fromPush?'push':'poll',snapshotSeq:fromPush?packet.seq:null,at:Date.now()}};if(g.ManCaveSync?.managed)g.ManCaveSync.submit('analytics',apply,fromPush?packet.localReleaseAt:Date.now());else if(fromPush)setTimeout(apply,Math.max(0,packet.localReleaseAt-Date.now()));else apply()}catch(e){document.querySelector('.sample').textContent=last?'FEED INTERRUPTED · LAST DATA':'WAITING FOR ESPN · RETRYING';console.error(e)}finally{if(!fromPush)busy=false}}
+const unsubscribe=league==='nfl'?realtimeFeed?.subscribe('nfl',event,packet=>update(packet),state=>{realtimeState=state;if(state==='fallback'){g.ManCaveSync?.clear('analytics');update()}}):null;
+window.addEventListener('pagehide',()=>unsubscribe?.(),{once:true});
 $('refresh').onclick=update;$('tv').onclick=()=>{document.body.classList.toggle('tv');fit()};if(q.get('tv')==='1')document.body.classList.add('tv');window.addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);window.visualViewport?.addEventListener('scroll',fit);if(typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe($('frame'));fit();update();setInterval(update,8000);
 })(typeof window==='undefined'?globalThis:window);
