@@ -127,3 +127,17 @@ assert.equal(hoopBanner({period:4,clock:'01:45',scores:[90,88]}).label,'CRUNCH T
 assert.equal(hoopBanner({period:5,clock:'04:00',scores:[100,100]}).label,'OVERTIME');
 assert.equal(hoopBanner({state:'post'}).label,'KEY PLAYERS');
 console.log('PASS basketball wing banners: NBA and NCAAB rally fallback, validated scoring run and run allowed, drought thresholds, crunch time, overtime and final');
+
+
+const ncaaMaster=fs.readFileSync(new URL('../analytics-32-inch-ncaab-v4-full-lineup-preview.html',import.meta.url),'utf8');
+const nbaMaster=fs.readFileSync(new URL('../analytics-32-inch-nba-v3-locked.html',import.meta.url),'utf8');
+const boardStyle=x=>x.match(/<style>([\\s\\S]*?)<\\/style>/)?.[1];
+const panelTitles=x=>[...x.matchAll(/<h2[^>]*>(.*?)<\\/h2>/g)].map(m=>m[1]);
+assert.ok(boardStyle(ncaaMaster));
+assert.equal(boardStyle(nbaMaster),boardStyle(ncaaMaster),'NBA must preserve NCAA master stylesheet exactly');
+assert.deepEqual(panelTitles(nbaMaster),panelTitles(ncaaMaster));
+assert.equal(panelTitles(nbaMaster).length,6);
+assert.ok(nbaMaster.includes("const LEAGUE='NBA';")&&nbaMaster.includes('/basketball/nba/'));
+assert.ok(ncaaMaster.includes("const LEAGUE='NCAAB';")&&ncaaMaster.includes('/basketball/mens-college-basketball/'));
+assert.ok(!nbaMaster.includes('/basketball/mens-college-basketball/'));
+console.log('PASS NBA/NCAAB six-panel layout parity, separate league feeds and identical master stylesheet');
