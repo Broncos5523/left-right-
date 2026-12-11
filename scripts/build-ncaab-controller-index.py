@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Create small searchable NCAA player and school profile shards from the audited recordbook."""
-import collections,hashlib,json,pathlib
+import collections,hashlib,json,pathlib,heapq
 SRC=pathlib.Path("ncaab-recordbook-staging");OUT=pathlib.Path("ncaab-controller-staging")
 def load(path):return json.loads(path.read_text())
 def put(path,v):
@@ -77,6 +77,27 @@ def main():
         path=f"schools/{tid}/index.json";put(pathlib.Path(path),summary)
         school_index.append({"id":tid,"names":s["names"],"path":path,"firstYear":min(r["year"] for r in s["seasons"]),"lastYear":max(r["year"] for r in s["seasons"])})
     put(pathlib.Path("schools.json"),sorted(school_index,key=lambda r:(norm(r["names"][0]),r["id"])))
+    # Compact top-100 observed rankings by metric, season and phase. Full
+    # player profiles remain available; these are not official NCAA rankings.
+    pools=collections.defaultdict(list)
+    for pid,p in players.items():
+        for r in p["career"]:pools[("career",r["key"][-1])].append((pid,r))
+        for r in p["seasons"]:pools[(str(r["year"]),r["key"][-1])].append((pid,r))
+    leaderboard_files=0
+    for (scope,phase),rows in sorted(pools.items()):
+        metrics=rows[0][1]["stats"].keys()
+        for metric in metrics:
+            eligible=[(pid,r["stats"][metric]) for pid,r in rows if r["stats"][metric]["observedSum"] is not None]
+            top=heapq.nsmallest(100,eligible,key=lambda x:(-x[1]["observedSum"],x[0]))
+            ranked=[]
+            last=None;rank=0
+            for i,(pid,v) in enumerate(top,1):
+                if v["observedSum"]!=last:rank=i;last=v["observedSum"]
+                ranked.append({"rank":rank,"id":pid,"name":players[pid]["names"][0],"path":f"players/{bucket(pid)}.json",**v})
+            assert all(ranked[i]["observedSum"]>=ranked[i+1]["observedSum"] for i in range(len(ranked)-1))
+            put(pathlib.Path(f"leaders/{scope}/{phase}/{metric}.json"),{"scope":scope,"phase":phase,"metric":metric,"eligiblePlayers":len(eligible),"limit":100,"rows":ranked,"policy":"Observed totals only. Top 100 entries; ties at cutoff may be truncated. Source scope includes non-Division-I opponents."})
+            leaderboard_files+=1
+    counts["leagueLeaderboardFiles"]=leaderboard_files
     files=list(OUT.rglob("*.json"));report={"schema":1,"league":"NCAAB","status":"staged_not_deployed","productionPromotionAllowed":False,"supplementalRecordsIncluded":False,"playerProfiles":len(players),"schoolProfiles":len(schools),"playerIndexInitials":sorted(player_index),"playerShardCount":len(player_shards),"files":len(files),"bytes":sum(p.stat().st_size for p in files),"counts":dict(counts),"coverage":m["coverage"],"totals":m["totals"],"policy":m["policy"]}
     put(pathlib.Path("manifest.json"),report)
     print("NCAAB_CONTROLLER_INDEX",json.dumps({k:v for k,v in report.items() if k!="coverage"},sort_keys=True),flush=True)
