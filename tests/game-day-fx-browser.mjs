@@ -524,7 +524,7 @@ try{
 
  const initial={left:footballAssignment('left'),right:footballAssignment('right'),analytics:footballAssignment('analytics'),third:{type:'broncos-legends',view:'random'}};
  const ctx=await context({width:390,height:844},initial);contexts.push(ctx);const phone=await ctx.newPage();phone.on('pageerror',e=>errors.push(String(e)));
- await phone.goto(base+'/game-wall-v47-home-screen.html?fxRelease='+release);await phone.waitForFunction(()=>window.ManCaveBridge?.wingStatus?.().connected);
+ await phone.goto(base+'/command-center-2-controls.html?fxRelease='+release);await phone.waitForFunction(()=>window.ManCaveBridge?.wingStatus?.().connected);
  await phone.locator('button.tab[data-nav="settings"]').click();
  assert.match(await phone.locator('#content').textContent(),/GAME DAY FX/);
  await phone.locator('#tdfxEnable').check();await phone.locator('#tdfxSave').click();
@@ -545,12 +545,22 @@ try{
  await phone.waitForFunction(()=>window.__MOCK_WRITES__.length===5);
  write=await phone.evaluate(()=>window.__MOCK_WRITES__.at(-1));assert.deepEqual(Object.keys(write.value),['left/fxTest','right/fxTest','analytics/fxTest']);
  assert.ok(Object.values(write.value).every(x=>x.league==='nhl'&&x.effect==='hat'&&x.eventId==='401999002'&&x.expires>x.at));
- // Deliver the identical test command through the same assignment listener as Firebase.
- for(let j=0;j<pages.length;j++){const side=['left','right','analytics'][j],v=hockeyAssignment(side);v.fxTest={...write.value[side+'/fxTest'],at:mockNow+2000,expires:mockNow+17000};await assign(pages[j],side,v);}
- await advance(pages,2600);
- for(const page of pages){assert.equal(await page.frameLocator('#board').locator('.nhlgfx').count(),1);assert.match(await page.frameLocator('#board').locator('#mancaveTakeoverTestBadge').textContent(),/TEST ONLY/);assert.equal(await page.evaluate(()=>window.__ManCaveTakeoverTest.effect),'hat');}
- await advance(pages,10100);
- for(const page of pages)assert.equal(await page.frameLocator('#board').locator('#mancaveTakeoverTestBadge').count(),0);
+ // Deliver to freshly loaded receivers on a common clock; no live effect may obscure the test.
+ const testPages=[];
+ feeds.set('401999002',hockey());
+ for(const side of ['left','right','analytics']){
+  const value={...hockeyAssignment(side),nhlGoalFX:{enabled:false},liveSync:0};
+  const testCtx=await context({width:1920,height:1080},{[side]:value});contexts.push(testCtx);
+  const p=await testCtx.newPage();testPages.push(p);const t=new Date(mockNow);await p.clock.install({time:t});await p.clock.pauseAt(t);
+  await p.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?realtime=0&fxRelease='+release);
+  await until(p,side=>!!window.__MOCK_ASSIGN__['screens/'+side]&&!!window.ManCaveTakeoverTest,side);
+  await until(p,()=>document.getElementById('board')?.contentDocument?.querySelector('#original-board'));
+  await assign(p,side,{...value,fxTest:{...write.value[side+'/fxTest'],at:mockNow+2000,expires:mockNow+17000}});
+ }
+ await advance(testPages,2600);
+ for(const p of testPages){await until(p,()=>!!window.__ManCaveTakeoverTest);assert.equal(await p.frameLocator('#board').locator('.nhlgfx').count(),1);assert.match(await p.frameLocator('#board').locator('#mancaveTakeoverTestBadge').textContent(),/TEST ONLY/);assert.equal(await p.evaluate(()=>window.__ManCaveTakeoverTest.effect),'hat');}
+ await advance(testPages,10100);
+ for(const p of testPages)assert.equal(await p.frameLocator('#board').locator('#mancaveTakeoverTestBadge').count(),0);
  console.log('PASS iPhone test command: scoped writes only, three actual receiver renderers, TEST ONLY label and automatic cleanup');
  assert.deepEqual(errors,[]);
  console.log('PASS iPhone controller: Game Day FX settings, scoped enable/disable writes, shared delay, inherited future-game settings, and unchanged third-TV assignment; mocked Firebase only');
