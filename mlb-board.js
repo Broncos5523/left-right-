@@ -129,17 +129,18 @@ function showSituation(situation,status,comp){
  if(lastText)last.textContent='LAST PLAY · '+lastText;
  return true;
 }
-let syncBusy=false;
-async function update(){if(syncBusy)return;
+let syncBusy=false,pushState='inactive',pushSeq=0;
+const realtime=(()=>{try{return window.parent!==window?window.parent.ManCaveRealtimeFeed:null}catch{return null}})();
+const pushActive=()=>['connecting','push','reconnecting'].includes(pushState);
+async function update(packet){const fromPush=!!packet?.summary;if(!fromPush&&(syncBusy||pushActive()))return;if(fromPush&&packet.seq<=pushSeq)return;
  if(!eventId){band.textContent='SELECT A GAME';note.textContent='Choose an actual MLB matchup in the controller to load game statistics.';return}
- syncBusy=true;try{
-  const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/summary?event='+encodeURIComponent(eventId),{cache:'no-store'});
-  if(!r.ok)throw Error('ESPN '+r.status);
-  const data=await r.json();
+ if(!fromPush)syncBusy=true;try{
+  let data;if(fromPush){data=packet.summary;pushSeq=packet.seq;}else{const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/summary?event='+encodeURIComponent(eventId),{cache:'no-store'});if(!r.ok)throw Error('ESPN '+r.status);data=await r.json();if(pushActive())return;}
+  if(String(data.header?.id)!==String(eventId))throw Error('Wrong MLB game');
   const comp=data.header?.competitions?.[0]||{};
   const match=(comp.competitors||[]).find(x=>norm(x.team?.displayName)===norm(team)||norm(x.team?.name)===norm(team));
   if(!match)throw Error('Team is not in the selected MLB event');
-  const situation=await scoreSituation(data);const apply=()=>{setHeader(match);setScore(match.score??'—');
+  const situation=fromPush?(data.scoreboardSituation||comp.situation||data.situation||null):await scoreSituation(data);if(!fromPush&&pushActive())return;const apply=()=>{if(!fromPush&&pushActive())return;setHeader(match);setScore(match.score??'—');
   const logo=app.querySelector('.logo'),t=match.team||{};
   const src=t.logo||t.logos?.[0]?.href||(t.id?'https://a.espncdn.com/i/teamlogos/mlb/500/'+encodeURIComponent(t.id)+'.png':'');
   if(src){logo.src=src;logo.hidden=false}
@@ -173,8 +174,11 @@ async function update(){if(syncBusy)return;
   note.textContent=live
    ?'B/S/O, occupied bases, batter, pitcher, and last play appear only when the live feed supplies them. Batting numbers are current-game stats; pitchers show game IP/K and ERA when published. H/AB is used when plate appearances are unavailable.'
    :'Selected team box-score contributors. Final scores and game statistics remain displayed until you select another board. No live count, baserunners, or current batter/pitcher are claimed after the game ends.';
-  };if(window.ManCaveSync?.managed)window.ManCaveSync.submit('mlb',apply);else apply();
- }catch(e){/* Retain last verified game-phase heading on feed outage. */note.textContent='MLB update unavailable: '+e.message+'. Retrying automatically.'}finally{syncBusy=false}
+  window.__ManCaveMLBSync={transport:fromPush?'push':'poll',snapshotSeq:fromPush?packet.seq:null,releaseAt:fromPush?packet.localReleaseAt:null};
+  };if(window.ManCaveSync?.managed)window.ManCaveSync.submit('mlb',apply,fromPush?packet.localReleaseAt:Date.now());else if(fromPush)setTimeout(apply,Math.max(0,packet.localReleaseAt-Date.now()));else apply();
+ }catch(e){/* Retain last verified game-phase heading on feed outage. */note.textContent='MLB update unavailable: '+e.message+'. Retrying automatically.'}finally{if(!fromPush)syncBusy=false}
 }
+const unsubscribe=realtime?.subscribe('mlb',eventId,packet=>update(packet),state=>{pushState=state;if(state==='fallback'){window.ManCaveSync?.clear('mlb');update()}});
+window.addEventListener('pagehide',()=>unsubscribe?.(),{once:true});
 update();setInterval(update,8000);
 })();
