@@ -165,10 +165,10 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply({"error":"stream capacity reached"},503)
         try:
             params=parse_qs(urlsplit(self.path).query)
-            raw=self.headers.get("Last-Event-ID") or params.get("since",["0"])[0]
-            if not re.fullmatch(r"\d{1,16}",str(raw)):
+            raw=self.headers.get("Last-Event-ID") or params.get("since",[None])[0]
+            if raw is not None and not re.fullmatch(r"\d{1,16}",str(raw)):
                 return self.reply({"error":"invalid cursor"},400)
-            since=int(raw)
+            since=int(raw) if raw is not None else None
             shared_snapshot(league,eid)
             self.send_response(200)
             self.send_header("Content-Type","text/event-stream; charset=utf-8")
