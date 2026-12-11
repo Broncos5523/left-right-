@@ -85,6 +85,19 @@ def main():
             if sid not in eligible:
                 deferred.append(candidate);c["deferredCandidates"]+=1;continue
             a=eligible[sid];assert not a["reasons"] and not a["nearbyEspnGameIds"]
+            team_review=a.get("teamOnlyReview")
+            if team_review:
+                assert g["issues"]==team_review["originalIssues"]
+                affected={str(i["teamId"]) for i in g["issues"]}
+                corrected_teams={}
+                for tid,t in g["teams"].items():
+                    if str(tid) in affected:
+                        st={k:(v if k=="pts" else None) for k,v in t["stats"].items()}
+                        corrected_teams[tid]={**t,"stats":st,"originalStats":t["stats"],"statisticalReview":team_review}
+                    else:corrected_teams[tid]=t
+                g={**g,"teams":corrected_teams,"originalIssues":g["issues"],"issues":[],"teamStatReview":team_review}
+                c["documentedTeamOnlyExceptions"]+=1
+                c["teamRowsWithheldFields"]+=len(affected)
             assert not g["issues"] and len(g["teams"])==2 and g["players"] and len(a["schedule"])==1
             assert sid not in source_seen;source_seen.add(sid)
             gid="wnba_stats:"+sid;assert gid not in games_seen;games_seen.add(gid)
@@ -92,7 +105,7 @@ def main():
             c["leagueGames"]+=1
             for p in g["players"]:player(gid,y,g["phase"],p,"wnba_stats",c)
             for tid,t in g["teams"].items():team(y,g["phase"],"wnba_stats:"+str(tid),t,"wnba_stats",c)
-            rows.append({"gameId":gid,"kind":"schedule_corroborated_candidate","game":g,"scheduleEvidence":a["schedule"][0]})
+            rows.append({"gameId":gid,"kind":"schedule_corroborated_candidate","game":g,"scheduleEvidence":a["schedule"][0],"teamOnlyReview":a.get("teamOnlyReview")})
         assert c["addedScheduleCorroboratedGames"]==len(eligible)
         assert c["teamRows"]==2*len(rows)
         assert len(rows)==c["existingGames"]+c["addedScheduleCorroboratedGames"]
