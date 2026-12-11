@@ -32,7 +32,7 @@ function display(value){const url=urls[value];document.documentElement.dataset.b
 const params=new URLSearchParams(location.search);const rotate=params.get('rotate');if(['cw','ccw','off'].includes(rotate))document.documentElement.dataset.rotation=rotate;display(params.get('board')||'');
 </script><script type="module">
 import {db,auth,ref,onValue,signInAnonymously} from './firebase.js';
-function startMaintenance(){window.ManCaveReceiverMaintenance?.start('left',async data=>{const fb=await import('./firebase.js');if(typeof fb.set!=='function')throw Error('Receiver status unavailable');await fb.set(fb.ref(fb.db,'receiverStatus/left'),data)});}
+function startMaintenance(){const m=window.ManCaveReceiverMaintenance;if(!m||m.status().side)return;m.start('left',async data=>{const fb=await import('./firebase.js');if(typeof fb.set!=='function')throw Error('Receiver status unavailable');await fb.set(fb.ref(fb.db,'receiverStatus/left'),data)});try{onValue(ref(db,'.info/connected'),s=>m.setConnected(s.val()===true),()=>m.setConnected(false))}catch(e){m.setConnected(false)}}
 try{onValue(ref(db,'.info/serverTimeOffset'),s=>window.ManCaveTakeoverTest?.setClockOffset(s.val()),()=>{})}catch(e){console.warn('FX clock unavailable',e)}
 import {legendsPlayerURL} from './broncos-legends-shared.js?v=20261208-1';
 const fallback=document.getElementById('fallback');
