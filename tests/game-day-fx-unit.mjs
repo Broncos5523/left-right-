@@ -141,3 +141,9 @@ assert.ok(nbaMaster.includes("const LEAGUE='NBA';")&&nbaMaster.includes('/basket
 assert.ok(ncaaMaster.includes("const LEAGUE='NCAAB';")&&ncaaMaster.includes('/basketball/mens-college-basketball/'));
 assert.ok(!nbaMaster.includes('/basketball/mens-college-basketball/'));
 console.log('PASS NBA/NCAAB six-panel layout parity, separate league feeds and identical master stylesheet');
+
+
+assert.equal(hoopBanner({league:'wnba',clock:'09:00'}).label,'GO CELTICS','WNBA must use its own team name, not the NBA abbreviation rally map');
+assert.equal(hoopBanner({league:'wnba',period:4,clock:'01:30',scores:[80,77]}).label,'CRUNCH TIME');
+assert.equal(hoopBanner({league:'wnba',period:5,clock:'04:00'}).label,'OVERTIME');
+console.log('PASS WNBA banner rules: ten-minute quarters, pro regulation and overtime, own-team rally fallback');
