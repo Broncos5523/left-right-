@@ -453,7 +453,9 @@ try{
   assert.equal(await cup.locator('.band').textContent(),'BATTLE FOR THE CUP');
   const style=await cup.locator('.band').evaluate(el=>({bg:getComputedStyle(el).backgroundImage,rect:el.getBoundingClientRect().toJSON(),rows:document.querySelectorAll('.row').length}));
   assert.ok(style.bg.includes('data:image/webp;base64,'));
-  assert.ok(style.rect.height>0&&style.rows===5);
+  assert.ok(style.rect.height>=75&&style.rows===5);
+  const rules=await cup.locator('#app').evaluate(el=>{const css=s=>getComputedStyle(el.querySelector(s));return {theme:el.classList.contains('nba-cup-final-theme'),top:css('.band').borderTopWidth,header:css('.header').borderBottomColor,band:css('.band').borderBottomColor,row:css('.row').borderBottomColor,stats:css('.stats').borderLeftColor};});
+  assert.equal(rules.theme,true);assert.equal(rules.top,'0px');for(const k of ['header','band','row','stats'])assert.equal(rules[k],'rgb(212, 175, 55)',k);
   assert.equal(await cup.evaluate(async()=>{const bg=getComputedStyle(document.querySelector('.band')).backgroundImage;const img=new Image();img.src=bg.slice(5,-2);try{await img.decode();return img.naturalWidth>0}catch{return false}}),true);
  }
  console.log('PASS championship-specific original banner: both wings, decoded image, five rows preserved, normal NBA unaffected');
