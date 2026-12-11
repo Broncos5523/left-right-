@@ -158,6 +158,30 @@ FINAL_SCORE_EVIDENCE={
     ]
   }
 }
+def recover_mccray(s,rows):
+    assert s["sourceGameId"]=="1029800017" and len(rows)==1
+    assert rows[0]["date"]=="1998-06-19" and rows[0]["homeScore"]==85 and rows[0]["awayScore"]==76
+    tid="1611661322"
+    refs=["https://www.washingtonpost.com/archive/sports/1998/06/20/mystics-set-mark-at-home/9d673124-a5df-4487-a658-9c7f1b55eee7/","https://wnba.acrossthetimeline.com/games/1029800017/"]
+    found=[p for p in s["players"] if str(p["teamId"])==tid and namekey(p["name"])=="nikkimccray"]
+    if len(found)!=1:return None
+    p=found[0];st=p["stats"]
+    expected={"pts":27,"fgm":8,"fga":20,"fg3m":3,"fg3a":5,"ftm":8,"fta":11,"reb":5,"ast":6,"tov":8}
+    if any(st.get(k)!=v for k,v in expected.items()):
+        print("WNBA_MCCRAY_SOURCE_REVIEW",json.dumps({"name":p["name"],"stats":st}),flush=True)
+        return None
+    updated={**st,"pts":29,"ftm":10,"fta":13}
+    players=[{**q,"stats":updated,"originalStats":st,"recoveryReferences":refs,"recoveryMethod":"published_player_field_correction"} if q is p else q for q in s["players"]]
+    for team,t in s["teams"].items():
+        group=[q for q in players if str(q["teamId"])==str(team)]
+        assert group and sum(q["stats"]["pts"] for q in group)==t["stats"]["pts"]
+        for q in group:
+            a=q["stats"]
+            if all(type(a.get(k)) is int for k in ("fgm","fg3m","ftm")):
+                assert a["pts"]==2*a["fgm"]+a["fg3m"]+a["ftm"]
+    assert len(players)==len({str(q["playerId"]) for q in players})
+    return {"players":players,"references":refs,"originalIssues":s["issues"],"withholdTeamIds":list(s["teams"]),"policy":"Nikki McCray scoring corrected from documented 29 points and published 10-of-13 free throws; other player values retained; team non-score fields withheld."}
+
 def main():
     totals=collections.Counter();coverage=[];sources=[];allids=set();score_evidence=[]
     for y in range(1997,2027):
@@ -250,14 +274,19 @@ def main():
                 if player_review:
                     reasons=[];counts["documentedPlayerBoxRecoveries"]+=1
                     print("WNBA_INAUGURAL_RECOVERED",json.dumps({"sourceGameId":sid,"players":len(player_review["players"]),"references":RECOVERY_REFS}),flush=True)
+            if sid=="1029800017" and set(reasons)=={"source_statistical_issues"}:
+                player_review=recover_mccray(s,rows)
+                if player_review:
+                    reasons=[];counts["documentedPlayerBoxRecoveries"]+=1
+                    print("WNBA_MCCRAY_RECOVERED",json.dumps({"sourceGameId":sid,"players":len(player_review["players"]),"references":player_review["references"]}),flush=True)
             status="schedule_corroborated_candidate" if not reasons else "review_required"
             if sid in FINAL_SCORE_EVIDENCE:
                 ev=FINAL_SCORE_EVIDENCE[sid]
                 assert len(rows)==1 and rows[0]["date"]==ev["date"]
                 assert {rows[0]["home"]:rows[0]["homeScore"],rows[0]["away"]:rows[0]["awayScore"]}==ev["scores"]
                 assert {t["name"]:t["stats"]["pts"] for t in s["teams"].values()}==ev["scores"]
-                assert status=="review_required" and not near
-                score_evidence.append({"sourceGameId":sid,"year":y,**ev,"boxScoreStatus":status,"playerBoxValidated":False,"productionPromotionAllowed":False})
+                assert status in ("review_required","schedule_corroborated_candidate") and not near
+                score_evidence.append({"sourceGameId":sid,"year":y,**ev,"boxScoreStatus":status,"playerBoxValidated":status=="schedule_corroborated_candidate","productionPromotionAllowed":False})
                 counts["corroboratedFinalScoreWithDisputedBox"]+=1
             counts[status]+=1
             for reason in set(reasons):counts[reason]+=1
