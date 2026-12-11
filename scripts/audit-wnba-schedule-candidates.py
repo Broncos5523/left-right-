@@ -78,8 +78,86 @@ def recover_inaugural(s,rows):
     assert len(recovered)==len({str(p["playerId"]) for p in recovered})==19
     return {"players":recovered,"references":RECOVERY_REFS,"originalIssues":s["issues"],"withholdTeamIds":list(RECOVERY_ROWS),"policy":"Published replacement box; independently corroborated final score, not independently verified every player field. All disputed team non-score metrics withheld; original raw stats retained."}
 
+# Final-score evidence only; never use as a player-stat correction.
+FINAL_SCORE_EVIDENCE={
+  "1020000216": {
+    "date": "2000-07-31",
+    "scores": {
+      "New York Liberty": 81,
+      "Charlotte Sting": 56
+    },
+    "references": [
+      "https://liberty.wnba.com/new-york-liberty-2000-season",
+      "https://www.basketball-reference.com/wnba/teams/NYL/2000_games.html"
+    ]
+  },
+  "1029700007": {
+    "date": "1997-06-24",
+    "scores": {
+      "Houston Comets": 70,
+      "Phoenix Mercury": 55
+    },
+    "references": [
+      "https://www.washingtonpost.com/archive/sports/1997/06/25/record-crowd-hails-league-in-houston/41b2ef6e-81c4-4f95-82ab-9a47b2c83faa/",
+      "https://basketball.realgm.com/wnba/scores/1997-06-24"
+    ],
+    "conflictingScore": {
+      "Houston Comets": 72,
+      "Phoenix Mercury": 55
+    },
+    "conflictingReferences": [
+      "https://wnba.acrossthetimeline.com/games/1029700007/"
+    ]
+  },
+  "1029700019": {
+    "date": "1997-07-02",
+    "scores": {
+      "New York Liberty": 70,
+      "Houston Comets": 67
+    },
+    "references": [
+      "https://liberty.wnba.com/new-york-liberty-1997-season",
+      "https://www.washingtonpost.com/archive/sports/1997/07/03/lobo-new-york-remain-perfect/cbff2acf-aa1b-46d6-bcea-600bbfe58f9d/"
+    ],
+    "conflictingScore": {
+      "New York Liberty": 72,
+      "Houston Comets": 67
+    },
+    "conflictingReferences": [
+      "https://wnba.acrossthetimeline.com/games/1029700019/"
+    ]
+  },
+  "1029700070": {
+    "date": "1997-08-02",
+    "scores": {
+      "New York Liberty": 78,
+      "Phoenix Mercury": 70
+    },
+    "references": [
+      "https://liberty.wnba.com/new-york-liberty-1997-season"
+    ],
+    "conflictingScore": {
+      "New York Liberty": 80,
+      "Phoenix Mercury": 70
+    },
+    "conflictingReferences": [
+      "https://wnba.acrossthetimeline.com/games/1029700070/"
+    ]
+  },
+  "1029800017": {
+    "date": "1998-06-19",
+    "scores": {
+      "Washington Mystics": 85,
+      "Utah Starzz": 76
+    },
+    "references": [
+      "https://www.washingtonpost.com/archive/sports/1998/06/20/mystics-set-mark-at-home/9d673124-a5df-4487-a658-9c7f1b55eee7/",
+      "https://www.basketball-reference.com/wnba/teams/WAS/1998_games.html"
+    ]
+  }
+}
 def main():
-    totals=collections.Counter();coverage=[];sources=[];allids=set()
+    totals=collections.Counter();coverage=[];sources=[];allids=set();score_evidence=[]
     for y in range(1997,2027):
         data=read(ROOT/"seasons"/f"{y}.json")
         url=BASE+f"wnba_schedule_{y}.rds"
@@ -171,6 +249,14 @@ def main():
                     reasons=[];counts["documentedPlayerBoxRecoveries"]+=1
                     print("WNBA_INAUGURAL_RECOVERED",json.dumps({"sourceGameId":sid,"players":len(player_review["players"]),"references":RECOVERY_REFS}),flush=True)
             status="schedule_corroborated_candidate" if not reasons else "review_required"
+            if sid in FINAL_SCORE_EVIDENCE:
+                ev=FINAL_SCORE_EVIDENCE[sid]
+                assert len(rows)==1 and rows[0]["date"]==ev["date"]
+                assert {rows[0]["home"]:rows[0]["homeScore"],rows[0]["away"]:rows[0]["awayScore"]}==ev["scores"]
+                assert {t["name"]:t["stats"]["pts"] for t in s["teams"].values()}==ev["scores"]
+                assert status=="review_required" and not near
+                score_evidence.append({"sourceGameId":sid,"year":y,**ev,"boxScoreStatus":status,"playerBoxValidated":False,"productionPromotionAllowed":False})
+                counts["corroboratedFinalScoreWithDisputedBox"]+=1
             counts[status]+=1
             for reason in set(reasons):counts[reason]+=1
             audited.append({"sourceGameId":sid,"status":status,"reasons":sorted(set(reasons)),"nearbyEspnGameIds":near,"nearbyExactScoreEspnGameIds":matches,"distinctGameEvidence":distinct,"teamOnlyReview":team_review,"playerBoxReview":player_review,"schedule":rows,"productionPromotionAllowed":False})
@@ -184,6 +270,9 @@ def main():
     assert totals["documentedDistinctGames"]==len(DISTINCT)
     assert totals["documentedTeamOnlyExceptions"]==len(TEAM_ONLY_REVIEW)
     report={"schema":1,"coverage":coverage,"totals":dict(totals),"sources":sources,"productionPromotionAllowed":False,"policy":"Leaguegamefinder schedule corroborates game log identity but shares WNBA Stats upstream; not independent authentication. Possible ESPN overlap within one day and any scope or statistical issue block candidate status. Schedule-only IDs are gap candidates, not automatically new games."}
+    assert len(score_evidence)==len(FINAL_SCORE_EVIDENCE)
+    put(OUT/"final-score-evidence.json",{"policy":"Independent score evidence only. Disputed player and team box scores not promoted; no guessed stats.","games":score_evidence})
+    print("WNBA_FINAL_SCORE_EVIDENCE",json.dumps({"games":len(score_evidence),"sourceGameIds":[g["sourceGameId"] for g in score_evidence]},sort_keys=True),flush=True)
     put(OUT/"manifest.json",report)
     print("WNBA_SCHEDULE_AUDIT",json.dumps({"totals":dict(totals),"productionPromotionAllowed":False},sort_keys=True),flush=True)
 if __name__=="__main__":main()
