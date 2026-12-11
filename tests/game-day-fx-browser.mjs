@@ -317,6 +317,19 @@ try{
  await push(fg,mockNow);await advance(realtimePages,2100);
  for(const p of realtimePages){await until(p,()=>window.ManCaveGameDayFX.getState().lastEvent==='4018731093089'&&window.ManCaveGameDayFX.getState().showing);assert.equal(await p.frameLocator('#board').locator('.tdfx').count(),1)}
  console.log('PASS live fourth-down scoreboard situation and actual field-goal scoring schema on shared push feed');
+ await advance(realtimePages,8000);
+ const coreBase=structuredClone(fg);coreBase.coreConfirmedEvents=[];
+ await push(coreBase,mockNow);await advance(realtimePages,2100);
+ const core=structuredClone(coreBase);core.scoreboardScores={'7':'12','13':'0'};
+ core.coreConfirmedEvents=[{kind:'score',team:'7',play:{id:realtimeEvent+'9920',type:{text:'Field Goal Good'},text:'Fixture Kicker 45 Yd Field Goal',team:{id:'7'},homeScore:12,awayScore:0,scoreValue:3,wallclock:new Date(mockNow).toISOString()}}];
+ await push(core,mockNow);await advance(realtimePages,2100);
+ for(const p of realtimePages)await until(p,()=>window.ManCaveGameDayFX.getState().lastEvent==='4019990019920'&&window.ManCaveGameDayFX.getState().showing);
+ await advance(realtimePages,8000);
+ const catchup=structuredClone(core);catchup.coreConfirmedEvents=[];catchup.header.competitions[0].competitors.find(x=>x.homeAway==='home').score='12';catchup.scoringPlays.push({...core.coreConfirmedEvents[0].play,scoringPlay:true});
+ await push(catchup,mockNow);await advance(realtimePages,2100);
+ for(const p of realtimePages)assert.equal(await p.frameLocator('#board').locator('.tdfx').count(),0,'Summary catchup must not replay Core field goal');
+ console.log('PASS verified Core field goal before summary and no duplicate on summary catchup');
+
 
 
 
