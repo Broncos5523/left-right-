@@ -4,7 +4,7 @@ The target is every surviving game-level individual and team box score, not mere
 
 | Source | Evidence / next step | Rights / access |
 |---|---|---|
-| Retrosheet National Association 1871, 1872, 1874 | https://www.retrosheet.org/game.htm ; published 1871box.zip, 1872box.zip, 1874box.zip links. Import raw source records, inspect format, reconcile to game logs. | Retrosheet attribution required. |
+| Retrosheet National Association 1871, 1872, 1874 | https://www.retrosheet.org/game.htm ; direct 1871 ZIP returned only team metadata in CI. Official Chadwick mirror pinned to 118094bb3fc2ca292c25fccf54e7541762887bf6 provides 127, 178, 232 distinct game IDs respectively (537 total), with 9,710 batting, 1,160 pitching and 10,298 fielding source records inspected. Exact-ID reconciliation and normalization pending; no claim of complete player coverage. https://github.com/chadwickbureau/retrosheet/tree/118094bb3fc2ca292c25fccf54e7541762887bf6 | Retrosheet attribution required. |
 | Retrosheet 1897–2025 | https://www.retrosheet.org/downloads/csvdownloads.html ; existing annual importer. | Attribution required. |
 | Retrosheet Negro Leagues | https://www.retrosheet.org/downloads/negroleagues.zip ; 8,215 games, 7,536 with batting and pitching rows, 4,652 with source box flag in published manifest. | Attribution required; estimates and official eligibility separate. |
 | PFRA Gamebooks Committee | https://www.profootballresearchers.com/gamebooks-committee.html ; organization reports historical inventory of 12,134 of 12,847 NFL/AFL regular/postseason games since 1960. This is a reported inventory snapshot, not independently verified current coverage. | Request written access and permission to extract structured factual statistics; no member-only scraping. |
