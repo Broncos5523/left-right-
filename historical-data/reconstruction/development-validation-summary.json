@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-11T01:25:22.031300+00:00",
+  "generatedAt": "2026-12-11T01:38:36.803948+00:00",
   "developmentValidation": "executed_with_explicit_source_quality_blocker",
   "productionDeploymentAllowed": false,
   "productionModified": false,
@@ -41,14 +41,28 @@
   ],
   "policy": "Estimates and unreviewed reconstruction candidates never enter official records. Build success is distinct from production acceptance.",
   "regressionTests": {
-    "pythonUnitTestsPassed": 136,
+    "pythonUnitTestsPassed": 152,
     "schemaTestsPassed": 10,
     "observationImportTestsPassed": 6,
-    "totalPythonTestsPassed": 152,
+    "totalPythonTestsPassed": 168,
     "exhaustiveIntegerOracleSystems": 100,
     "documentaryAdapterIntegration": "passed",
     "documentaryMembersVerified": 175,
     "actualSQLiteImportAndIntegrity": "passed",
     "duckDBMigrationSmoke": "passed"
+  },
+  "narrowNFLBoundsValidation": {
+    "acceptanceStatus": "narrow_bounds_sample_validated",
+    "qualifyingRows": 5,
+    "exactRecovery": {
+      "observedTargets": 5,
+      "recoveredTargets": 5,
+      "matchingTargets": 5,
+      "mismatchingTargets": 0,
+      "sourceAgreementPrecisionWithinQualifyingSubset": 1.0,
+      "qualifyingSubsetRecoveryRate": 1.0
+    },
+    "overallNFLRecoveryRate": null,
+    "allSevenSportHistoricalValidationComplete": false
   }
 }

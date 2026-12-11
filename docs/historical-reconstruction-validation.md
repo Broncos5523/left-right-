@@ -55,3 +55,5 @@ Statistical-estimate validation belongs to the separate analytical layer. This e
 - The 1897 MLB fixture exercises the source-defined plate-appearance accounting identity. Walks include intentional walks; sacrifice hits and sacrifice flies remain separate Retrosheet fields. It does not retroactively assert that every nineteenth-century official record used modern category conventions.
 
 The production gate remains closed. A successful unit suite or generated report is not equivalent to complete historical validation or production integration.
+
+A later, separate NFL bounds supplement tests five qualifying archived 1999 passing rows after a prespecified 32-game inspection. It proves a zero-interception bound for perfect-completion rows only. It does not change this original unfiltered benchmark, repair its NBA contradictions or establish general NFL historical reconstruction. See `historical-data/reconstruction/nfl-bounds-validation-report.json` and `scripts/validate-historical-nfl-bounds.py`.

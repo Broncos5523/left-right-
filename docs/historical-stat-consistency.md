@@ -39,3 +39,5 @@ The NBA derived leaderboard builder now excludes all three disputed rebound fiel
 For blinded validation, retain the unconditional attempted-recovery result as an error-detection benchmark. A separate cohort with source-conflicted rows quarantined can measure recovery among internally consistent source observations. Report its selection rule and exclusion counts; its accuracy is conditional on this reviewed input cohort and cannot replace unconditional results or establish independent historical accuracy.
 
 Tests cover the actual pinned 1980 conflicts, unchanged raw values, legitimate zeros, incomplete counts, negative counts, exact source identity, streamed limits and downstream aggregate exclusion. No full historical rebuild or user-side review is required to execute these tests.
+
+The subsequent historical-branch rebuild at commit `95e48e3637c8ed798f7ffb9c9d712d952dd72326` completed successfully: 71,638 source games and 1,440,058 player rows, preserving the known scoring checks. This produces fresh confidence-bounded artifacts. It does not replace production statistics or resolve the historical source contradictions.

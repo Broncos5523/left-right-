@@ -40,6 +40,11 @@ def run(output, build_database=False):
         raise RuntimeError('Unexpected reconstruction error: see raw validation report')
     if validation['acceptanceStatus']=='source_integrity_blocked' and steps[-1]['exitCode']!=1:
         raise RuntimeError('Historical source quality failure did not fail its promotion gate')
+    nfl_report=output/'nfl-bounds-validation.json'
+    steps.append(execute([python,'scripts/validate-historical-nfl-bounds.py','--output',str(nfl_report)]))
+    nfl_validation=json.loads(nfl_report.read_text())
+    if nfl_validation['acceptanceStatus']!='narrow_bounds_sample_validated':
+        raise RuntimeError('Narrow NFL bounds validation failed')
     consistency=output/'source-consistency-audit.json'
     steps.append(execute([python,'scripts/audit-historical-stat-consistency.py',
         'tests/fixtures/historical-reconstruction-source-sample.json',
@@ -68,6 +73,7 @@ def run(output, build_database=False):
          'fixtureSha256':hashlib.sha256(fixture.read_bytes()).hexdigest(),
          'historicalSourceAcceptance':validation['acceptanceStatus'],
          'exactRecovery':validation['exactRecovery'],
+         'narrowNFLBoundsValidation':{k:nfl_validation[k] for k in ('acceptanceStatus','qualifyingRows','exactRecovery','overallNFLRecoveryRate','allSevenSportHistoricalValidationComplete')},
          'steps':steps,
          'blockingIssues':['Contradictory NBA rebound observations in the unfiltered historical benchmark',
                            'NFL lacks a qualifying independent historical holdout in the selected fixture',

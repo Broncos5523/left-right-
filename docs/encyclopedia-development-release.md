@@ -15,7 +15,7 @@
 
 ## Validation and blockers
 
-**152 Python regression tests pass**, including 100 small bounded integer systems checked against an exhaustive independent oracle. The browser data adapter integration test verifies real game lookup, a historical player transaction lookup, stable source row IDs, caching and corruption refusal. SQLite integrity and foreign-key checks pass; both SQL migrations were smoke-tested with DuckDB.
+**168 Python regression tests pass**, including 100 small bounded integer systems checked against an exhaustive independent oracle. The browser data adapter integration test verifies real game lookup, a historical player transaction lookup, stable source row IDs, caching and corruption refusal. SQLite integrity and foreign-key checks pass; both SQL migrations were smoke-tested with DuckDB.
 
 The raw historical blinded benchmark includes 124 source-observed records from 95 games, seven source shards and six ecosystems. It hides 552 fields across 368 trials. Of 348 recovered fields, 332 agree with source observations and 16 disagree: **95.4% source agreement**, **63.0% field recovery**. Contradictory NBA source rows account for every mismatch. No failing rows were removed to inflate these results. Agreement with an archived observation is not independent authentication of the original historical document.
 
@@ -46,3 +46,13 @@ See [coverage report](encyclopedia-coverage-report.md), [raw validation report](
 The goal remains every player, game, team, statistic, season and era. This release does not certify that the goal has been reached. Major pre-modern football, basketball, hockey and college gaps, cross-provider identity work, official record reconciliation, current-season refresh integration and production consumption remain outstanding.
 
 Retrosheet attribution: The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at www.retrosheet.org. Upstream terms and source hashes are retained with the archive.
+
+## GitHub workflow verification
+
+All four workflows completed successfully for commit `95e48e3637c8ed798f7ffb9c9d712d952dd72326`: historical validation, NA acquisition, transaction acquisition and the NBA leaderboard rebuild. The validation log explicitly reports `source_integrity_blocked` and `productionDeploymentAllowed: false`. The NBA build processed 71,638 source games and 1,440,058 player rows; known Jordan, Kobe and Curry checks passed. Fresh generated NBA artifacts are available; production remains unchanged. Exact run and artifact identities are recorded in `historical-data/reconstruction/ci-verification.json`.
+
+The completed NBA artifact was downloaded and inspected: 69,059 games and 1,426,547 player rows meet the existing scoring-reconciliation gate, producing 2,905 metric files. Within those accepted rows, disputed rebound groups were excluded for 75,308 regular-season rows and 4,145 postseason rows. Counts are phase-specific; season/team outputs are not added again. Other statistical fields are retained.
+
+## Separate NFL bounds supplement
+
+A prespecified first-32-game 1999 NFL inspection retains all 88 positive-attempt rows from 2,095 statistical participant rows. Five source rows qualify for the documented perfect-completion interception bound. All five independently archived interception targets are recovered exactly. No target value determines eligibility, no auxiliary variable becomes an imported statistic, and no new game or official observation is counted. This tests that narrow zero bound only. The original unfiltered multi-sport benchmark and its NBA failures remain unchanged; general NFL and all-era historical acceptance remain incomplete. See `historical-data/reconstruction/nfl-bounds-validation-report.json`.
