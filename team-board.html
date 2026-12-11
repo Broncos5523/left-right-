@@ -243,7 +243,7 @@ if(['nba','wnba','cbb'].includes(sport)){
  // Both approved NBA and CBB flashes consume it rather than polling independently.
  if(['nba','cbb'].includes(sport))window.ManCaveBasketballSharedFeed=true;
  let nextFetchSeq=0,lastAppliedSeq=0,pushSeq=0,pushState='inactive',pushOff=null;
- const realtime=(()=>{try{return sport==='nba'&&window.parent!==window?window.parent.ManCaveRealtimeFeed:null}catch{return null}})();
+ const realtime=(()=>{try{return ['nba','cbb'].includes(sport)&&window.parent!==window?window.parent.ManCaveRealtimeFeed:null}catch{return null}})();
  const pushActive=()=>['connecting','push','reconnecting'].includes(pushState);
  band.textContent='ON COURT';
  const shared=(()=>{try{return window.parent!==window?window.parent.ManCaveSharedSports:null}catch{return null}})();let sharedSeq=0;
