@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Audit unmatched WNBA games against separately published league schedule, without publishing."""
-import collections,csv,datetime,hashlib,io,json,pathlib,re,urllib.request
+import collections,csv,datetime,hashlib,io,json,pathlib,re,urllib.request,subprocess,tempfile
 ROOT=pathlib.Path("wnba-unified-staging")
 OUT=pathlib.Path("wnba-schedule-audit")
 BASE="https://github.com/sportsdataverse/sportsdataverse-data/releases/download/wnba_stats_schedules/"
@@ -16,10 +16,14 @@ def main():
     totals=collections.Counter();coverage=[];sources=[];allids=set()
     for y in range(1997,2027):
         data=read(ROOT/"seasons"/f"{y}.json")
-        url=BASE+f"wnba_schedule_{y}.csv"
+        url=BASE+f"wnba_schedule_{y}.rds"
         with urllib.request.urlopen(url,timeout=90) as f:raw=f.read(5_000_001)
         assert len(raw)<=5_000_000
-        reader=csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
+        with tempfile.TemporaryDirectory() as tmp:
+            src=pathlib.Path(tmp)/"schedule.rds";dst=pathlib.Path(tmp)/"schedule.csv"
+            src.write_bytes(raw)
+            subprocess.run(["Rscript","--vanilla","-e",'a<-commandArgs(TRUE); x<-readRDS(a[1]); write.csv(as.data.frame(x),a[2],row.names=FALSE,na="")',str(src),str(dst)],check=True,timeout=60)
+            reader=csv.DictReader(io.StringIO(dst.read_text(encoding="utf-8-sig")))
         required=set("game_id season season_type game_date home_team_id home_team_name home_pts away_team_id away_team_name away_pts".split())
         assert required<=set(reader.fieldnames),(y,reader.fieldnames)
         schedule=collections.defaultdict(list);counts=collections.Counter()
