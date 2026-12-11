@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WNBA inaugural seasons: source game logs, score reconciliation, no guessed joins."""
+"""WNBA source game logs, score reconciliation, no guessed joins; quarantine conflicting rows."""
 import collections,csv,datetime,hashlib,io,json,pathlib,re,urllib.request,urllib.error
 OUT=pathlib.Path("wnba-early-gamebooks")
 BASE="https://github.com/sportsdataverse/sportsdataverse-data/releases/download/wnba_stats_player_game_logs/"
@@ -39,10 +39,14 @@ def acquire(first_year,last_year,out,strict_early=False,allow_missing=False):
             phase={"regular-season":"REG","playoffs":"POST"}.get(r["season_type"])
             if not phase:counts["otherPhaseRows"]+=1;continue
             d=r["game_date"]; key=(gid,tid,pid)
-            if key in duplicates:raise ValueError(("duplicate source grain",key))
-            duplicates.add(key)
             game=games.setdefault(gid,{"sourceGameId":gid,"year":y,"phase":phase,"dateSource":d,"teams":{},"players":[],"issues":[]})
-            assert game["phase"]==phase and game["dateSource"]==d,(gid,"scope")
+            if game["phase"]!=phase or game["dateSource"]!=d or key in duplicates:
+                kind="scope_conflict" if game["phase"]!=phase or game["dateSource"]!=d else "duplicate_source_grain"
+                game["issues"].append({"kind":kind,"sourceLine":line,"playerId":pid,"teamId":tid,"phase":phase,"dateSource":d})
+                game.setdefault("quarantinedRows",[]).append({"sourceLine":line,"raw":r})
+                counts["quarantinedRows"]+=1
+                continue
+            duplicates.add(key)
             stats={k:num(r[k]) for k in METRICS}
             row={"teamId":tid,"stats":stats,"sourceLine":line,"raw":r}
             if pid:
