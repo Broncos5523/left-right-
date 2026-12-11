@@ -82,6 +82,50 @@ def classify(league, p):
             return "home-run" if re.search(r"home run|homered",kind+" "+text,re.I) else "run-scored"
     return None
 
+def football_turnovers(summary):
+    """Credit defense using completed drive evidence, not the offensive play team."""
+    comp=obj((arr(obj(summary.get("header")).get("competitions")) or [{}])[0])
+    teams={str(obj(x.get("team")).get("id") or "") for x in arr(comp.get("competitors"))}
+    teams.discard("")
+    if len(teams)!=2:return {}
+    d=obj(summary.get("drives"))
+    previous=arr(d.get("previous"))
+    current=obj(d.get("current"))
+    drives=previous+([current] if current and not any(x.get("id")==current.get("id") for x in previous) else [])
+    scoring={str(p.get("id")) for p in arr(summary.get("scoringPlays"))}
+    out={}
+    for i,drive in enumerate(drives):
+        off=str(obj(drive.get("team")).get("id") or "")
+        if off not in teams or not drive.get("id"):continue
+        opponent=next(t for t in teams if t!=off)
+        r=drive.get("result")
+        result=" ".join(str(x) for x in (r if isinstance(r,str) else "",obj(r).get("text"),obj(r).get("displayName"),obj(r).get("shortDisplayName"),obj(r).get("abbreviation"),drive.get("description")) if x)
+        if re.search(r"touchdown|missed field goal|punt",result,re.I):continue
+        plays=[p for p in arr(drive.get("plays")) if p.get("id") and not re.search(r"end of|timeout|two.minute warning|end period",str(obj(p.get("type")).get("text") or ""),re.I)]
+        if not plays:continue
+        p=plays[-1];pid=str(p["id"])
+        kind=str(obj(p.get("type")).get("text") or obj(p.get("type")).get("abbreviation") or "")
+        desc=" ".join(str(x) for x in (kind,p.get("text"),p.get("shortText")) if x)
+        if pid in scoring or p.get("scoringPlay") is True or re.search(r"no play|overturned|nullified|reversed|touchdown|penalty accepted|incomplete.*intercept",desc,re.I):continue
+        explicit_int=bool(re.search(r"interception|intercepted",kind,re.I) or re.search(r"\bintercepted by\b|\bpass intercepted\b",desc,re.I))
+        int_result=bool(re.search(r"\binterception\b|\bINT\b",result,re.I))
+        downs_result=bool(re.search(r"turnover on downs|\bdowns\b",result,re.I))
+        explicit_downs=bool(re.search(r"turnover on downs",desc,re.I))
+        next_team=str(obj((drives[i+1] if i+1<len(drives) else {}).get("team")).get("id") or "")
+        end=obj(p.get("end"))
+        end_team=str(obj(end.get("team") or end.get("possessionTeam") or p.get("possessionTeam")).get("id") or "")
+        if explicit_int or int_result and re.search(r"intercept",desc,re.I):
+            if re.search(r"fumble",desc,re.I) and next_team!=opponent and end_team!=opponent:continue
+            event_kind="interception"
+        elif i<len(previous) and (downs_result or explicit_downs) and (str(obj(p.get("start")).get("down") or p.get("down"))=="4" or explicit_downs):
+            if not downs_result and next_team!=opponent and end_team!=opponent:continue
+            event_kind="downs-candidate"
+        elif i<len(previous) and re.search(r"\bfumble\b",result,re.I) and re.search(r"fumble",desc,re.I) and (next_team==opponent or end_team==opponent):
+            event_kind="fumble-candidate"
+        else:continue
+        out[pid]=(event_kind,opponent)
+    return out
+
 def extract(league, summary, observed):
     plays=arr(summary.get("plays"))
     drives=obj(summary.get("drives"))
@@ -96,13 +140,15 @@ def extract(league, summary, observed):
         if pid in unique:
             unique[pid]={**unique[pid],**p}
         else:unique[pid]=p
+    credits=football_turnovers(summary) if league in {'nfl','cfb'} else {}
     out={}
     for pid,p in unique.items():
         kind=classify(league,p)
+        if pid in credits:kind=credits[pid][0]
         if not kind:continue
         stamp=provider_time(p,observed)
         out[pid]={"playId":pid,"kind":kind,"providerAt":stamp,
-                  "teamId":str(obj(p.get("team")).get("id") or ""),
+                  "teamId":credits[pid][1] if pid in credits else str(obj(p.get("team")).get("id") or ""),
                   "period":obj(p.get("period")).get("number"),
                   "gameClock":obj(p.get("clock")).get("displayValue"),
                   "text":str(p.get("text") or p.get("shortText") or "")[:400],
