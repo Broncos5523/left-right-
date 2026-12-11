@@ -1,6 +1,7 @@
 """Shadow-only ESPN provider failover. Never chooses a provider based on RTT alone."""
 from collections import OrderedDict, deque
 from threading import Lock
+from contextlib import contextmanager
 from time import monotonic
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -170,19 +171,36 @@ class ProviderRouter:
         self.lock=Lock()
         self.games=OrderedDict()
         self.nba_shadow=NBACoreShadow(fetch,core_plays,clock)
+    @contextmanager
+    def game_state(self,key,create=True):
+        # The registry lock protects only lookup and eviction, never network I/O.
+        with self.lock:
+            state=self.games.get(key)
+            if state is None and create:
+                if len(self.games)>=24:
+                    idle=next((k for k,v in self.games.items() if not v["users"]),None)
+                    if idle is None:raise RuntimeError("active game capacity reached")
+                    self.games.pop(idle)
+                state={"lastAttempt":-1e30,"source":None,"lastSuccess":None,"errors":{},"httpMs":None,"attempts":0,"snapshots":deque(maxlen=6),"lock":Lock(),"users":0,"league":key[0],"event":key[1]}
+                self.games[key]=state
+            if state is not None:
+                state["users"]+=1
+                self.games.move_to_end(key)
+        if state is None:
+            yield None
+            return
+        try:
+            with state["lock"]:
+                yield state
+        finally:
+            with self.lock:
+                state["users"]-=1
     def poll(self,league,event):
         if league not in LEAGUES or not str(event).isdigit():raise ValueError("invalid game")
         event=str(event)
         key=(league,event)
-        # Shadow only; serialize one shared fetch per game, not per receiver.
-        with self.lock:
-            state=self.games.get(key)
-            if state is None:
-                if len(self.games)>=24:self.games.popitem(last=False)
-                state={"lastAttempt":-1e30,"source":None,"lastSuccess":None,"errors":{},"httpMs":None,"attempts":0,"snapshots":deque(maxlen=6)}
-                state["league"]=league;state["event"]=event
-                self.games[key]=state
-            self.games.move_to_end(key)
+        # Same-game readers share a fetch; different games do not block each other.
+        with self.game_state(key) as state:
             if monotonic()-state["lastAttempt"]<self.interval:return self.status(state)
             state["lastAttempt"]=monotonic()
             for source,url in urls(league,event).items():
@@ -224,8 +242,7 @@ class ProviderRouter:
                     state["errors"][source]=(type(e).__name__+": "+str(e))[:160]
             return self.status(state)
     def snapshots(self,league,event,since=None):
-        with self.lock:
-            state=self.games.get((league,str(event)))
+        with self.game_state((league,str(event)),create=False) as state:
             records=list(state["snapshots"]) if state else []
             return records[-1:] if not since else [r for r in records if r["seq"]>since]
     def status(self,state):
