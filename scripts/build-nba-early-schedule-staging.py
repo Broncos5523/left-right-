@@ -94,7 +94,60 @@ def main():
     put(OUT/"source-franchises.json",[{"sourceLabel":label,"teamSeasons":[{"season":y,"teamCode":code} for y,code in sorted(v)],"identityStatus":"source_native_not_canonical_franchise"} for label,v in sorted(franchises.items())])
     put(OUT/"team-season-coverage.json",[{"season":y,"sourceTeamCode":code,"sourceFranchiseLabel":f,**c} for (y,code,f),c in sorted(code_rows.items())])
     put(OUT/"original-unlinked-games.json",[{"game":g,"status":"no_cross_validated_schedule_link"} for gid,g in old.items() if gid not in mapped_old])
-    report={"schema":1,"source":URL,"sourceCommit":PIN,"sha256":sha,"sourceAttribution":"FiveThirtyEight historical NBA Elo, game information credited to Basketball-Reference.com; repository CC BY 4.0","originalArchiveGames":len(old),"sourceFranchiseLabels":len(franchises),"totals":dict(totals),"coverage":[{"season":y,**c} for y,c in sorted(by_year.items())],"productionPromotionAllowed":False,"policy":"Standalone schedule-only source catalog. No unlicensed supplemental player archive used. Source franchise labels are not canonical franchise identities. Existing overlap links are candidates only, based on reciprocal unique date/phase/score matches with held-out bidirectional team-code support. Never add source count to original total. Do not claim independent verification or complete historical universe. Preserve neutral sites and source league labels. Source rights and factual validation before publication."}
+    # Standings and team/franchise histories derived solely from the schedule.
+    # Regular and postseason records remain separate; neutral games stay neutral.
+    team_games=collections.defaultdict(list)
+    franchise_games=collections.defaultdict(list)
+    def record(rows):
+        n=len(rows);w=sum(r["result"]=="W" for r in rows);loss=n-w
+        pf=sum(r["points"] for r in rows);pa=sum(r["opponentPoints"] for r in rows)
+        loc={}
+        for l in ("H","A","N"):
+            rr=[r for r in rows if r["location"]==l];lw=sum(r["result"]=="W" for r in rr)
+            loc[l]={"games":len(rr),"wins":lw,"losses":len(rr)-lw}
+        return {"games":n,"wins":w,"losses":loss,"winPercentage":w/n if n else None,"pointsFor":pf,"pointsAgainst":pa,"pointDifferential":pf-pa,"pointsPerGame":pf/n if n else None,"opponentPointsPerGame":pa/n if n else None,"locationSplits":loc}
+    for g in schedule.values():
+        for r in g["teams"]:
+            row={**r,"gameId":g["id"],"date":g["date"],"season":g["season"],"phase":g["phase"]}
+            team_games[(g["season"],r["teamCode"],r["franchiseSourceLabel"],g["phase"])].append(row)
+            franchise_games[(r["franchiseSourceLabel"],g["phase"])].append(row)
+    standings=collections.defaultdict(list)
+    team_index=collections.defaultdict(list)
+    for (year,code,franchise,phase),rows in sorted(team_games.items()):
+        assert len({r["gameId"] for r in rows})==len(rows)
+        rows.sort(key=lambda r:(r["date"],r["gameId"]))
+        rec={"season":year,"sourceTeamCode":code,"sourceFranchiseLabel":franchise,"phase":phase,**record(rows),"identityStatus":"source_native_not_canonical"}
+        # Use a collision-free, URL-safe filename, never trust a source label as a path.
+        token=hashlib.sha256(json.dumps([year,code,franchise,phase],ensure_ascii=False).encode()).hexdigest()[:24]
+        path="team-history/"+token+".json"
+        put(OUT/path,{"record":rec,"games":rows,"productionPromotionAllowed":False})
+        standings[(year,phase)].append({**rec,"historyPath":path})
+        team_index[franchise].append({**rec,"historyPath":path})
+    for (year,phase),rows in sorted(standings.items()):
+        n=sum(g["phase"]==phase for g in seasons[year])
+        assert sum(r["games"] for r in rows)==2*n
+        assert sum(r["wins"] for r in rows)==sum(r["losses"] for r in rows)==n
+        assert sum(r["pointsFor"] for r in rows)==sum(r["pointsAgainst"] for r in rows)
+        for r in rows:
+            assert sum(x["games"] for x in r["locationSplits"].values())==r["games"]
+        rows.sort(key=lambda r:(-r["winPercentage"],r["sourceTeamCode"]))
+        put(OUT/"standings"/f"{year}-{phase}.json",{"season":year,"phase":phase,"teams":rows,"note":"Source-schedule win percentages, not official divisional standings or tiebreakers."})
+    fi=[]
+    for label,rows in sorted(team_index.items()):
+        records={phase:record(rr) for (f,phase),rr in franchise_games.items() if f==label}
+        for phase,rec in records.items():
+            assert rec["games"]==sum(r["games"] for r in rows if r["phase"]==phase)
+            assert rec["wins"]==sum(r["wins"] for r in rows if r["phase"]==phase)
+        token=hashlib.sha256(label.encode()).hexdigest()[:24]
+        path="franchise-history/"+token+".json"
+        put(OUT/path,{"sourceFranchiseLabel":label,"records":records,"teamSeasons":rows,"identityStatus":"source_native_not_canonical","productionPromotionAllowed":False})
+        fi.append({"sourceFranchiseLabel":label,"historyPath":path,"records":records})
+    put(OUT/"franchise-history-index.json",fi)
+    history_counts={"teamSeasonPhaseRecords":len(team_games),"standingsFiles":len(standings),"franchiseHistoryFiles":len(fi),"teamGameRows":sum(len(v) for v in team_games.values())}
+    assert history_counts["teamGameRows"]==2*len(schedule)
+    assert len(fi)==len(franchises)
+    print("NBA_EARLY_HISTORY_ROLLUPS",json.dumps(history_counts,sort_keys=True),flush=True)
+    report={"schema":1,"historyIndexes":history_counts,"source":URL,"sourceCommit":PIN,"sha256":sha,"sourceAttribution":"FiveThirtyEight historical NBA Elo, game information credited to Basketball-Reference.com; repository CC BY 4.0","originalArchiveGames":len(old),"sourceFranchiseLabels":len(franchises),"totals":dict(totals),"coverage":[{"season":y,**c} for y,c in sorted(by_year.items())],"productionPromotionAllowed":False,"policy":"Standalone schedule-only source catalog. No unlicensed supplemental player archive used. Source franchise labels are not canonical franchise identities. Existing overlap links are candidates only, based on reciprocal unique date/phase/score matches with held-out bidirectional team-code support. Never add source count to original total. Do not claim independent verification or complete historical universe. Preserve neutral sites and source league labels. Source rights and factual validation before publication."}
     put(OUT/"manifest.json",report)
     print("NBA_EARLY_SCHEDULE_STAGING",json.dumps(report,sort_keys=True),flush=True)
 if __name__=="__main__":main()
