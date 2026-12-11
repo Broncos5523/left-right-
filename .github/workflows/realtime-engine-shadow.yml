@@ -31,7 +31,7 @@ jobs:
         with:
           name: realtime-provider-benchmark
           path: realtime-benchmark.json
-      - name: Discover and benchmark independently matched NBA and NHL games
+      - name: Discover and benchmark independently matched league games
         run: |
           PYTHONPATH=tools python - <<'PY'
           import json, subprocess, sys
@@ -41,9 +41,9 @@ jobs:
               r=request(url)
               if not r["ok"]: raise RuntimeError(r.get("error","request failed"))
               return r["data"]
-          for league in ("nba","nhl"):
+          for league, date in (("nba",None),("nhl",None),("mlb","20260915"),("wnba",None)):
               try:
-                  m=discover(league,fetch)
+                  m=discover(league,fetch,date)
                   print("OFFICIAL MATCH",league,json.dumps(m),flush=True)
                   if m:
                       subprocess.run([sys.executable,"tools/realtime_benchmark.py","--league",league,"--event",m["espnId"],"--official-id",m["officialId"],"--rounds","2","--output","realtime-"+league+".json"],check=True)
