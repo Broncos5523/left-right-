@@ -129,7 +129,7 @@ function startPilot(key){
  transport='connecting';const selected={...game};
  const fallback=reason=>{
   if(key!==generation||transport==='fallback')return;
-  transport='fallback';lastFailure=reason;cursor=0;detector=renderer().detector(game.league);status='feed-retrying';poll=setTimeout(()=>tick(key),0);
+  transport='fallback';lastFailure=reason;cursor=0;status='feed-retrying';poll=setTimeout(()=>tick(key),0);
  };
  const feed=g.ManCaveRealtimeFeed;
  if(!feed){fallback('Shared realtime feed unavailable');return}
