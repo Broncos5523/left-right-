@@ -166,13 +166,13 @@ class ProviderRouter:
                 state["attempts"]+=1
                 try:
                     summary=verified(source,self.fetch(url),event)
-                    if league=="nfl":
+                    if league in ("nfl","cfb"):
                         comp=(summary.get("header",{}).get("competitions") or [{}])[0]
                         date=comp.get("date") or summary.get("header",{}).get("date")
                         if date and comp.get("status",{}).get("type",{}).get("state")=="in":
                             try:
                                 day=datetime.fromisoformat(date.replace("Z","+00:00")).astimezone(ZoneInfo("America/New_York")).strftime("%Y%m%d")
-                                board=self.fetch("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates="+day+"&limit=25")
+                                board=self.fetch("https://site.api.espn.com/apis/site/v2/sports/"+SPORTS[league]+"/scoreboard?dates="+day+("&limit=25" if league=="nfl" else "&limit=500&groups=80"))
                                 summary=nfl_situation(summary,board,event)
                                 state["errors"].pop("nfl-scoreboard",None)
                             except Exception as e:state["errors"]["nfl-scoreboard"]=str(e)[:160]
@@ -186,7 +186,7 @@ class ProviderRouter:
                     self.journal.observe(league,event,summary,source=source,source_changed=switched)
                     observed=self.clock()
                     if state["snapshots"]:observed=max(observed,state["snapshots"][-1]["seq"]+1)
-                    if league in ("nfl","nba","cbb","wnba"):
+                    if league in ("nfl","nba","cbb","wnba","cfb"):
                         compact={k:summary[k] for k in ("header","boxscore","scoringPlays","drives","plays","situation","winprobability","winProbability","injuries","leaders","scoreboardSituation","scoreboardStatus","scoreboardScores","coreConfirmedEvents") if k in summary}
                         if league in ("nba","cbb","wnba"):compact=summary  # preserve all approved analytics inputs
                         state["snapshots"].append({"seq":observed,"releaseAt":observed+2000,"summary":compact})
