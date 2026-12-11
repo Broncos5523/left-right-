@@ -80,6 +80,7 @@ try{
  for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().showing);
  const starts=await Promise.all(pages.map(p=>p.evaluate(()=>window.__FX_STARTS__[0].at)));
  assert.equal(new Set(starts).size,1,'All three receivers start on the same UTC slot plus master delay');
+ for(const p of pages){const d=await p.evaluate(()=>window.ManCaveEventDiagnostics.snapshot());assert.ok(d.events.some(x=>x.stage==='detected'&&x.event==='td-1'));assert.ok(d.events.some(x=>x.stage==='mounted'&&x.event==='td-1'&&Number.isFinite(x.lateMs)));}
  for(let i=0;i<pages.length;i++){
   const p=pages[i],frame=p.frameLocator('#board');
   assert.equal(await frame.locator('.tdfx').count(),1);
@@ -636,9 +637,14 @@ try{
  await rp.evaluate(()=>window.__MOCK_ASSIGN__['.info/connected'](true));
  await until(rp,()=>window.__MOCK_WRITES__.some(x=>x.path==='receiverStatus/left'));
  const report=await rp.evaluate(()=>window.__MOCK_WRITES__.find(x=>x.path==='receiverStatus/left').value);
- assert.equal(report.revision,'R6');assert.equal(report.refreshId,valid.id);
+ assert.equal(report.revision,'R7');assert.equal(report.refreshId,valid.id);assert.equal(report.diagnostics.schema,1);
  await phone.evaluate(report=>window.__MOCK_ASSIGN__['receiverStatus']({left:report}),report);
  assert.match(await phone.locator('#receiverManagement').textContent(),/Refresh confirmed/);
+ await phone.evaluate(report=>window.__MOCK_ASSIGN__['receiverStatus']({left:{...report,diagnostics:{schema:1,feed:{game:'nfl:401999001',transport:'push'},events:[{at:Date.now(),stage:'mounted',league:'nfl',kind:'touchdown',event:'fixture-diag',lateMs:15}]}}}),report);
+ assert.match(await phone.locator('#liveEventDiagnostics').textContent(),/NFL touchdown · Displayed/);
+ assert.match(await phone.locator('#liveEventDiagnostics').textContent(),/15 ms after target/);
+ const testLog=await cp.evaluate(()=>window.ManCaveEventDiagnostics.snapshot().events);assert.ok(!testLog.some(x=>x.event===undefined||x.event==='visual'||x.event?.startsWith('fx-')),'Manual takeover excluded');
+ console.log('PASS diagnostics: real detected/mounted milestones, scoped history report, controller rendering and manual exclusion');
  console.log('PASS remote maintenance: scoped individual/all commands, real cache-busting navigation, rotation and board restored, expired/duplicate ignored, optional receipt verified in mock');
 
 }finally{for(const ctx of contexts)await ctx.close();await browser.close();}
