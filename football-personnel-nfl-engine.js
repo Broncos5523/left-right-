@@ -610,7 +610,7 @@
           slotState.lastMode=nextMode;
           const selected=slotState[nextMode].map(id=>id?latestPool.find(c=>c.id===id)||null:null);
           rows.forEach((row,i)=>renderRow(row,selected[i],nextMode==='offense'&&i===1?'rushLeader':''));
-          band.textContent='ON FIELD';
+          // Banner is refreshed below even if the selected six players do not change.
           persistSlots();
           window.__LR_NFL_SYNC__={...(window.__LR_NFL_SYNC__||{}),
             mode:nextMode,possessionSource:possessionSource||'scoreboard',
@@ -618,6 +618,7 @@
             refreshedAt:new Date().toISOString(),lastError:null};
         }
       }
+      if(match&&typeof setFootballBand==='function')setFootballBand(latestSummary,board,match,slotState.lastMode);
       };if(window.ManCaveSync?.managed)window.ManCaveSync.submit('nfl-score',apply);else apply();
     }catch(e){
       // Keep the last confirmed score/personnel while a request retries.
@@ -886,7 +887,8 @@
       const shown=selectedIds.map(id=>id?pool.find(c=>c.id===id)||null:null);
       persistSlots();
       if(shown.every(x=>!x)&&rows.some(row=>!!row.querySelector('.player')?.textContent&&!/UNAVAILABLE|PENDING|PLAYER DATA/.test(row.querySelector('.player').textContent))){
-        band.textContent='GAME DATA DELAYED';
+        if(typeof setFootballBand==='function')setFootballBand(data,scoreboard,match,mode);
+        else band.textContent='GAME DATA DELAYED';
         note.textContent='Holding the previous game contributors while ESPN stats are unavailable.';
         return;
       }
@@ -894,7 +896,8 @@
       rows.forEach((row,i)=>renderRow(row,shown[i],mode==='offense'&&i===1?'rushLeader':''));
       // Keep the approved broadcast heading. Only the underlying six people
       // change; never restyle the locked portrait boards.
-      band.textContent=state==='post'?'KEY PLAYERS':mode?'ON FIELD':'POSSESSION PENDING';
+      if(typeof setFootballBand==='function')setFootballBand(data,scoreboard,match,mode);
+      else band.textContent=state==='post'?'KEY PLAYERS':mode?'ON FIELD':'POSSESSION PENDING';
       window.__LR_NFL_SYNC__={mode:mode||'unknown',state,teamId:String(tid),
         possessionSource:possessionSource||'unverified',players:shown.map(x=>x?.athlete?.displayName||''),
         refreshedAt:new Date().toISOString(),lastError:null};
