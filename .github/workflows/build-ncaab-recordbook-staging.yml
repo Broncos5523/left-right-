@@ -4,6 +4,7 @@ on:
     branches: [encyclopedia-historical-data]
     paths:
       - scripts/build-ncaab-recordbook-staging.py
+      - scripts/build-ncaab-controller-index.py
       - scripts/audit-ncaab-statistical-integrity.py
       - .github/workflows/build-ncaab-recordbook-staging.yml
   workflow_dispatch:
@@ -13,19 +14,24 @@ jobs:
   stage:
     if: github.ref == 'refs/heads/encyclopedia-historical-data'
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
             scripts/build-ncaab-recordbook-staging.py
+            scripts/build-ncaab-controller-index.py
             scripts/audit-ncaab-statistical-integrity.py
             historical-data/ncaab-gamebook/manifest.json
             historical-data/ncaab-gamebook/seasons
       - run: python3 scripts/build-ncaab-recordbook-staging.py
+      - name: Build searchable player and school profiles
+        run: python3 scripts/build-ncaab-controller-index.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ncaab-recordbook-staging
-          path: ncaab-recordbook-staging/
+          path: |
+            ncaab-recordbook-staging/
+            ncaab-controller-staging/
           if-no-files-found: error
