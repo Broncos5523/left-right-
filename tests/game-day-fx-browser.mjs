@@ -541,6 +541,17 @@ try{
  for(const side of ['left','right','analytics'])await phone.evaluate(({side,value})=>window.__MOCK_ASSIGN__['screens/'+side](value),{side,value:hockeyAssignment(side)});
  await phone.locator('#nhlfxEnable').uncheck();await phone.waitForFunction(()=>window.__MOCK_WRITES__.length===4);
  write=await phone.evaluate(()=>window.__MOCK_WRITES__.at(-1));assert.deepEqual(Object.keys(write.value),['left/nhlGoalFX','right/nhlGoalFX','analytics/nhlGoalFX']);assert.ok(Object.values(write.value).every(x=>x.enabled===false));
+ await phone.locator('#fxTestLeague').selectOption('nhl');await phone.locator('#fxTestEffect').selectOption('hat');await phone.locator('#fxTestSend').click();
+ await phone.waitForFunction(()=>window.__MOCK_WRITES__.length===5);
+ write=await phone.evaluate(()=>window.__MOCK_WRITES__.at(-1));assert.deepEqual(Object.keys(write.value),['left/fxTest','right/fxTest','analytics/fxTest']);
+ assert.ok(Object.values(write.value).every(x=>x.league==='nhl'&&x.effect==='hat'&&x.eventId==='401999002'&&x.expires>x.at));
+ // Deliver the identical test command through the same assignment listener as Firebase.
+ for(let j=0;j<pages.length;j++){const side=['left','right','analytics'][j],v=hockeyAssignment(side);v.fxTest={...write.value[side+'/fxTest'],at:mockNow+2000,expires:mockNow+17000};await assign(pages[j],side,v);}
+ await advance(pages,2600);
+ for(const page of pages){assert.equal(await page.frameLocator('#board').locator('.nhlgfx').count(),1);assert.match(await page.frameLocator('#board').locator('#mancaveTakeoverTestBadge').textContent(),/TEST ONLY/);assert.equal(await page.evaluate(()=>window.__ManCaveTakeoverTest.effect),'hat');}
+ await advance(pages,10100);
+ for(const page of pages)assert.equal(await page.frameLocator('#board').locator('#mancaveTakeoverTestBadge').count(),0);
+ console.log('PASS iPhone test command: scoped writes only, three actual receiver renderers, TEST ONLY label and automatic cleanup');
  assert.deepEqual(errors,[]);
  console.log('PASS iPhone controller: Game Day FX settings, scoped enable/disable writes, shared delay, inherited future-game settings, and unchanged third-TV assignment; mocked Firebase only');
  // Missing master delay must not retain a previous assignment's intentional delay.
