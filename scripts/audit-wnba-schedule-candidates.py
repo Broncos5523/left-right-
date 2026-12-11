@@ -12,6 +12,10 @@ def norm(s):return " ".join(re.sub(r"[^a-z0-9]+"," ",str(s).lower()).split())
 def day(s):return datetime.date.fromisoformat(str(s)[:10])
 def signature(teams):return tuple(sorted((norm(t[0]),int(t[1])) for t in teams))
 def pair(teams):return tuple(sorted(norm(t[0]) for t in teams))
+# Independently corroborated distinct consecutive-day games, not duplicate records.
+DISTINCT={
+"1020000051":{"neighbor":"espn:200614011","date":"2000-06-13","neighborDate":"2000-06-14","references":["https://www.basketball-reference.com/wnba/years/2000_games.html","https://wnba.acrossthetimeline.com/seasons/2000/games/regular/"]},
+"1040100015":{"neighbor":"espn:210826006","date":"2001-08-27","neighborDate":"2001-08-26","references":["https://www.basketball-reference.com/wnba/playoffs/2001_games.html","https://www.wnba.com/playoffs/2001"]}}
 def main():
     totals=collections.Counter();coverage=[];sources=[];allids=set()
     for y in range(1997,2027):
@@ -70,12 +74,21 @@ def main():
                             near.append(eid)
                             if sg==rt:matches.append(eid)
                 except (ValueError,TypeError,KeyError):reasons.append("unreadable_game_identity")
+            distinct=None
+            if sid in DISTINCT:
+                d=DISTINCT[sid]
+                if len(rows)==1 and near==[d["neighbor"]] and not matches and not reasons and rows[0]["date"]==d["date"]:
+                    old=next(g for g in data["existingSpine"] if g["gameId"]==d["neighbor"])
+                    assert str(day(old["date"]))==d["neighborDate"]
+                    distinct={**d,"reviewedNearbyEspnGameIds":near[:]}
+                    near=[]
+                    counts["documentedDistinctGames"]+=1
             if near:reasons.append("possible_existing_spine_overlap")
             if c["identityStatus"]=="identity_review":reasons.append("prior_identity_review")
             status="schedule_corroborated_candidate" if not reasons else "review_required"
             counts[status]+=1
             for reason in set(reasons):counts[reason]+=1
-            audited.append({"sourceGameId":sid,"status":status,"reasons":sorted(set(reasons)),"nearbyEspnGameIds":near,"nearbyExactScoreEspnGameIds":matches,"schedule":rows,"productionPromotionAllowed":False})
+            audited.append({"sourceGameId":sid,"status":status,"reasons":sorted(set(reasons)),"nearbyEspnGameIds":near,"nearbyExactScoreEspnGameIds":matches,"distinctGameEvidence":distinct,"schedule":rows,"productionPromotionAllowed":False})
         counts["unmatchedCandidates"]=len(audited)
         counts["scheduleOnlyIds"]=len(set(schedule)-linked-{str(c["sourceGame"]["sourceGameId"]) for c in data["unmatchedCandidates"]})
         assert counts["schedule_corroborated_candidate"]+counts["review_required"]==len(audited)
@@ -83,6 +96,7 @@ def main():
         put(OUT/"seasons"/f"{y}.json",{"year":y,"source":source,"audit":audited,"scheduleOnlyIds":sorted(set(schedule)-linked-{str(c["sourceGame"]["sourceGameId"]) for c in data["unmatchedCandidates"]})})
         report={"year":y,**counts};coverage.append(report);totals.update(counts)
         print("WNBA_SCHEDULE_SEASON",json.dumps(report,sort_keys=True),flush=True)
+    assert totals["documentedDistinctGames"]==len(DISTINCT)
     report={"schema":1,"coverage":coverage,"totals":dict(totals),"sources":sources,"productionPromotionAllowed":False,"policy":"Leaguegamefinder schedule corroborates game log identity but shares WNBA Stats upstream; not independent authentication. Possible ESPN overlap within one day and any scope or statistical issue block candidate status. Schedule-only IDs are gap candidates, not automatically new games."}
     put(OUT/"manifest.json",report)
     print("WNBA_SCHEDULE_AUDIT",json.dumps({"totals":dict(totals),"productionPromotionAllowed":False},sort_keys=True),flush=True)
