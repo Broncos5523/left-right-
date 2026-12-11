@@ -1,0 +1,76 @@
+name: Verify all six realtime production routes
+on:
+  push:
+    paths: ['.github/workflows/realtime-production-smoke.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check real upstream games and all six cloud routes
+        run: |
+          python - <<'PY'
+          import concurrent.futures as cf, json, time, urllib.request
+          from datetime import datetime,timedelta
+          from zoneinfo import ZoneInfo
+          today=datetime.now(ZoneInfo("America/New_York")).date()
+          sources=[
+            ("nfl","football/nfl","football",[(today-timedelta(days=7)).strftime("%Y%m%d")+"-"+today.strftime("%Y%m%d")],"&limit=50"),
+            ("cfb","football/college-football","college-football",[(today-timedelta(days=14)).strftime("%Y%m%d")+"-"+today.strftime("%Y%m%d")],"&groups=80&limit=500"),
+            ("nba","basketball/nba","basketball",[(today-timedelta(days=2)).strftime("%Y%m%d")+"-"+today.strftime("%Y%m%d")],"&limit=50"),
+            ("cbb","basketball/mens-college-basketball","college-basketball",[(today-timedelta(days=2)).strftime("%Y%m%d")+"-"+today.strftime("%Y%m%d")],"&groups=50&limit=500"),
+            ("wnba","basketball/wnba","wnba",["20260901-20261031","20260901-20260907"],"&limit=500"),
+            ("mlb","baseball/mlb","baseball",["20260901-20260907"],"&limit=200"),
+          ]
+          base="https://man-cave-realtime-engine.onrender.com/realtime/v1/"
+          def get(url):
+              with urllib.request.urlopen(urllib.request.Request(url,headers={"Accept":"application/json"}),timeout=20) as r:return json.loads(r.read(10_000_000))
+          def discover(row):
+              league,sport,route,dates,extra=row
+              for day in dates:
+                  d=get("https://site.api.espn.com/apis/site/v2/sports/"+sport+"/scoreboard?dates="+day+extra)
+                  games=[e for e in d.get("events",[]) if e.get("status",{}).get("type",{}).get("state")=="post" and str(e.get("id","")).isdigit()]
+                  if games:
+                      e=games[-1];return league,route,str(e["id"]),e.get("name")
+              raise ValueError("No completed real game discovered for "+league)
+          def probe(row):
+              league,route,eid,name=discover(row)
+              begin=time.monotonic()
+              with urllib.request.urlopen(base+route+"/"+eid,timeout=35) as r:
+                  assert "text/event-stream" in r.headers.get("Content-Type","")
+                  typ=None
+                  for _ in range(80):
+                      line=r.readline().decode().strip()
+                      if line.startswith("event: "):typ=line[7:]
+                      if not line.startswith("data: "):continue
+                      p=json.loads(line[6:])
+                      assert p.get("event")==eid and p.get("league")==league,(league,p.get("event"))
+                      assert typ==("football" if league in ("nfl","cfb") else "baseball" if league=="mlb" else "basketball")
+                      if not p.get("snapshots"):continue
+                      snap=p["snapshots"][-1];s=snap["summary"]
+                      assert str(s["header"]["id"])==eid and "boxscore" in s
+                      assert snap["releaseAt"]-snap["seq"]==2000
+                      assert p.get("provider",{}).get("mode")!="degraded"
+                      return {"league":league,"event":eid,"game":name,"mode":"historical route check","httpToPacketMs":round((time.monotonic()-begin)*1000),"source":p.get("provider",{}).get("source"),"seq":snap["seq"],"releaseAt":snap["releaseAt"]}
+              raise RuntimeError("No usable production snapshot "+league)
+          results=[];errors=[]
+          with cf.ThreadPoolExecutor(max_workers=3) as pool:
+              for row,f in [(row,pool.submit(probe,row)) for row in sources]:
+                  try:
+                      result=f.result();results.append(result);print("PASS PRODUCTION ROUTE",json.dumps(result),flush=True)
+                  except Exception as e:
+                      errors.append(row[0]);print("FAIL PRODUCTION ROUTE",row[0],repr(e),flush=True)
+          open("production-smoke.json","w").write(json.dumps({"results":results,"errors":errors,"note":"Completed-game payload checks, not live broadcast latency"},indent=2))
+          assert not errors,errors
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-smoke
+          path: production-smoke.json
