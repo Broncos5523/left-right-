@@ -27,7 +27,7 @@ CUP_FINALS={
 "401857321":(2026,"2026-06-30","New York Liberty","Las Vegas Aces",93,85)}
 CUP_REFS=["https://developer.sportradar.com/basketball/docs/wnba-ig-playoffs","https://www.wnba.com/commissioners-cup/2023/about-the-cup","https://www.wnba.com/game/lva-vs-nyl-1052600001"]
 def main():
-    links={str(r["espnPlayerId"]):str(r["wnbaStatsPlayerId"]) for r in rb.read(CROSS/"player-crosswalk.json") if r["status"]in ("repeated_game_stat_match","official_profile_game_match")}
+    links={str(r["espnPlayerId"]):str(r["wnbaStatsPlayerId"]) for r in rb.read(CROSS/"player-crosswalk.json") if r["status"]in ("repeated_game_stat_match","official_profile_game_match","reviewed_collision_primary")}
     assert len(links)==len(set(links.values()))
     career=collections.defaultdict(rb.bucket);season=collections.defaultdict(rb.bucket)
     team_season=collections.defaultdict(rb.bucket);team_history=collections.defaultdict(rb.bucket)
