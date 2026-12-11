@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Inventory exact NCAA men's basketball gaps; sample public ESPN summary availability."""
-import collections,hashlib,json,pathlib,re,time,urllib.request,urllib.error
+import collections,datetime,hashlib,json,pathlib,re,time,urllib.request,urllib.error
+from zoneinfo import ZoneInfo
 ROOT=pathlib.Path("historical-data/ncaab-gamebook")
 OUT=pathlib.Path("ncaab-historical-probe")
 YEARS=(2002,2003,2004,2005,2006,2007,2009,2017,2022,2025)
@@ -29,7 +30,20 @@ def validate(g,d):
     competition=next((c for c in d.get("header",{}).get("competitions",[]) if str(c.get("id"))==g["id"]),None)
     if not competition:return ["event_identity_unavailable"],[],None
     if not competition.get("status",{}).get("type",{}).get("completed"):issues.append("not_completed")
-    if str(competition.get("date",""))[:10]!=g["date"]:issues.append("date_conflict")
+    raw_date=str(competition.get("date",""))
+    dates={"reportedTimestamp":raw_date,"archiveDate":g["date"],"utcDate":None,"easternDate":None,"status":"unresolved"}
+    try:
+        dt=datetime.datetime.fromisoformat(raw_date.replace("Z","+00:00"))
+        if dt.tzinfo is not None:
+            dates["utcDate"]=dt.astimezone(datetime.timezone.utc).date().isoformat()
+            dates["easternDate"]=dt.astimezone(ZoneInfo("America/New_York")).date().isoformat()
+    except ValueError:pass
+    if raw_date[:10]==g["date"]:dates["status"]="exact_reported_date"
+    elif g["date"] in (dates["utcDate"],dates["easternDate"]):dates["status"]="explicit_timestamp_timezone_match"
+    else:issues.append("date_conflict")
+    # Date normalization is never sufficient by itself: IDs, final scores,
+    # completed status and home/away team orientation must still match.
+    competition={"dateEvidence":dates,"id":competition.get("id"),"competitors":competition.get("competitors"),"status":competition.get("status")}
     sides={c.get("homeAway"):(str(c.get("team",{}).get("id")),integer(c.get("score"))) for c in competition.get("competitors",[])}
     if sides!={"home":(g["homeId"],g["homeScore"]),"away":(g["awayId"],g["awayScore"])}:issues.append("team_or_final_score_conflict")
     for box in d.get("boxscore",{}).get("players",[]):
@@ -96,9 +110,15 @@ def main():
                 with urllib.request.urlopen(req,timeout=15) as resp:raw=resp.read(4000001)
                 assert len(raw)<=4000000
                 d=json.loads(raw);issues,players,c=validate(g,d)
-                r.update(status="recovered_candidate" if not issues else "source_review",issues=issues,playerRows=len(players),sha256=hashlib.sha256(raw).hexdigest())
+                r.update(status="recovered_candidate" if not issues else "source_review",issues=issues,playerRows=len(players),sha256=hashlib.sha256(raw).hexdigest(),dateEvidence=c.get("dateEvidence") if c else None)
+                # Retain exact team-side scoring observations as evidence for future review;
+                # a one-sided box is not a complete game and enters no career totals.
+                r["teamSideEvidence"]={}
+                for tid,score in ((g["homeId"],g["homeScore"]),(g["awayId"],g["awayScore"])):
+                    side=[p for p in players if p["teamId"]==tid];pts=[p["stats"]["pts"] for p in side]
+                    r["teamSideEvidence"][tid]={"rows":len(side),"expectedPoints":score,"observedPoints":sum(pts) if pts and all(type(v) is int for v in pts) else None,"scoringSumMatches":bool(pts) and all(type(v) is int for v in pts) and sum(pts)==score}
                 # Preserve candidate evidence locally in CI only; no raw records in repository.
-                if not issues:put(OUT/"candidate-boxes"/(g["id"]+".json"),{"game":g,"players":players,"source":r["source"],"sha256":r["sha256"],"productionPromotionAllowed":False})
+                if not issues:put(OUT/"candidate-boxes"/(g["id"]+".json"),{"game":g,"players":players,"source":r["source"],"sha256":r["sha256"],"dateEvidence":r["dateEvidence"],"productionPromotionAllowed":False})
             except urllib.error.HTTPError as e:
                 r.update(status="http_error",httpStatus=e.code)
                 if e.code in (401,403,429):stop=True
@@ -106,6 +126,6 @@ def main():
             time.sleep(1.5)
         results[r["status"]]+=1;reports.append(r)
         print("NCAAB_BOX_PROBE",json.dumps(r,sort_keys=True),flush=True)
-    put(OUT/"probe-report.json",{"results":dict(results),"games":reports,"productionPromotionAllowed":False,"policy":"Deterministic small public ESPN summary sample, not a representative estimate of all missing games. Exact game ID, date, oriented team IDs, final scores and player scoring sums required. Unknown metrics stay null; no synthetic players or statistics. No retries after access denial or rate limit. Rights/provenance review required before publishing."})
+    put(OUT/"probe-report.json",{"results":dict(results),"games":reports,"productionPromotionAllowed":False,"policy":"Deterministic small public ESPN summary sample, not a representative estimate of all missing games. Exact game ID, date or timestamp-supported UTC/Eastern date, oriented team IDs, final scores and player scoring sums required. Unknown metrics stay null; no synthetic players or statistics. No retries after access denial or rate limit. Rights/provenance review required before publishing."})
     print("NCAAB_PROBE_TOTALS",json.dumps(dict(results),sort_keys=True),flush=True)
 if __name__=="__main__":main()
