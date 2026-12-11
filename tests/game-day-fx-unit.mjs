@@ -159,3 +159,14 @@ for(const variant of ['no-next','typed-play','current-result','short-result']){
  const event=d.ingest(next)[0];assert.equal(event?.kind,'int',variant);assert.equal(event?.tid,'7',variant);assert.equal(d.ingest(next).length,0);
 }
 console.log('PASS live interception variants: completed drive before next possession, official type, current-drive result and abbreviated result');
+
+
+const earlyDetector=td.detector('nfl'),earlyBase=football({abbr:'NE'});
+earlyBase.drives={previous:[],current:{id:'early',team:{id:'13'},plays:[]}};earlyDetector.ingest(earlyBase);
+const early=structuredClone(earlyBase);early.drives.current.plays=[{id:'early-int',type:{text:'Interception'},text:'Pass intercepted by J. Jones',period:{number:1},clock:{displayValue:'08:21'}}];
+assert.equal(earlyDetector.ingest(early)[0]?.kind,'int','Official typed current-drive interception must not wait for the drive result');
+const closed=structuredClone(early);closed.drives={previous:[{...early.drives.current,result:'Interception'}],current:{id:'next',team:{id:'7'},plays:[]}};
+assert.equal(earlyDetector.ingest(closed).length,0,'No repeat after drive closes');
+const rejected=structuredClone(early);rejected.drives.current.plays[0].text='Interception overturned, no play';
+assert.equal(context.ManCaveFootballTurnoverFX.extract(rejected,'nfl').length,0);
+console.log('PASS interception at earliest typed current-drive play, no repeated effect when drive closes');
