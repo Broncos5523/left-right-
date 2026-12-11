@@ -3,6 +3,7 @@ import json,os,re,time,threading,urllib.request,urllib.error,concurrent.futures
 from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
 from urllib.parse import urlsplit,parse_qs
 from html.parser import HTMLParser
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 ORIGIN="https://broncos5523.github.io"
 CACHE={}; LOCK=threading.Lock()
@@ -197,6 +198,18 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         u=urlsplit(self.path)
         if u.path=="/health":return self.reply({"ok":True,"service":"nhl-preview-only"})
+        if u.path in ("/realtime/v1/dashboard","/realtime/v1/client.js"):
+            filename,ctype=("realtime-sync-intelligence-preview.html","text/html; charset=utf-8") if u.path.endswith("/dashboard") else ("realtime-shadow-client-v1.js","application/javascript; charset=utf-8")
+            raw=(Path(__file__).resolve().parents[1]/filename).read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type",ctype)
+            self.send_header("Content-Length",str(len(raw)))
+            self.send_header("Cache-Control","no-store")
+            self.send_header("X-Content-Type-Options","nosniff")
+            self.end_headers()
+            try:self.wfile.write(raw)
+            except (BrokenPipeError,ConnectionResetError):pass
+            return
         if u.path=="/realtime/v1/clock":return self.reply({"serverNow":int(time.time()*1000)})
         stream=re.fullmatch(r"/realtime/v1/(nhl|nfl|cfb|nba|cbb|wnba|mlb)/(\d{5,15})",u.path)
         if stream:return self.realtime_stream(stream[1],stream[2])
