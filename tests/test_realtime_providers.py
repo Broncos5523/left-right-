@@ -81,4 +81,23 @@ class ProviderTests(unittest.TestCase):
         board["events"][0]["competitions"][0]["status"]["period"]=3
         self.assertNotIn("scoreboardSituation",nfl_situation(summary,board,EVENT))
 
+
+    def test_core_early_fieldgoal_and_recovery(self):
+        from realtime_providers import core_confirmed
+        s=game([])
+        s["header"]["competitions"][0]["competitors"]=[{"team":{"id":"16"},"score":"10","homeAway":"away"},{"team":{"id":"17"},"score":"9","homeAway":"home"}]
+        s["scoreboardScores"]={"16":"10","17":"12"}
+        state={}
+        self.assertEqual(core_confirmed(s,[],state,EVENT),[])
+        stamp=datetime.now(timezone.utc).isoformat()
+        fg={"id":EVENT+"9001","type":{"text":"Field Goal Good"},"team":{"id":"17"},"homeScore":12,"awayScore":10,"wallclock":stamp}
+        fum={"id":EVENT+"9002","type":{"text":"Fumble Recovery (Opponent)"},"start":{"team":{"id":"16"}},"end":{"team":{"id":"17"}},"wallclock":stamp}
+        same={"id":EVENT+"9003","type":{"text":"Fumble Recovery (Opponent)"},"start":{"team":{"id":"16"}},"end":{"team":{"id":"16"}},"wallclock":stamp}
+        result=core_confirmed(s,[fg,fum,same],state,EVENT)
+        self.assertEqual([x["play"]["id"] for x in result],[fg["id"],fum["id"]])
+        s["scoreboardScores"]["17"]="9"
+        self.assertEqual([x["play"]["id"] for x in core_confirmed(s,[fg,fum,same],state,EVENT)],[fum["id"]])
+        s["drives"]={"previous":[{"plays":[fum]}]}
+        self.assertEqual(core_confirmed(s,[fg,fum,same],state,EVENT),[])
+
 if __name__=="__main__":unittest.main()
