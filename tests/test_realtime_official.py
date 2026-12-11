@@ -27,4 +27,20 @@ class OfficialTests(unittest.TestCase):
     def test_wrong_official_game(self):
         with self.assertRaises(ValueError):official_plays("nhl","2026020301",{"id":2026020302,"plays":[]})
 
+    def test_mlb_schedule_and_identity(self):
+        def fetch(url):
+            self.assertIn("statsapi.mlb.com/api/v1/schedule",url)
+            self.assertIn("hydrate=team",url)
+            return {"dates":[{"games":[{"gamePk":812345,"gameDate":"2026-12-11T01:00:00Z","teams":{"away":{"team":{"abbreviation":"CWS"}},"home":{"team":{"abbreviation":"BOS"}}}}]}]}
+        self.assertEqual(official_id("mlb",sample("CHW","BOS"),fetch),"812345")
+        self.assertEqual(official_plays("mlb","812345",{"gamePk":812345,"liveData":{"plays":{"allPlays":[{"atBatIndex":1}]}}}),[{"atBatIndex":1}])
+    def test_wnba_candidate(self):
+        def fetch(url):
+            self.assertIn("cdn.wnba.com",url)
+            return {"scoreboard":{"games":[{"gameId":"1022600001","awayTeam":{"teamTricode":"IND"},"homeTeam":{"teamTricode":"CHI"},"gameTimeUTC":"2026-12-11T01:00:00Z"}]}}
+        self.assertEqual(official_id("wnba",sample("IND","CHI"),fetch),"1022600001")
+        self.assertEqual(official_plays("wnba","1022600001",{"game":{"gameId":"1022600001","actions":[]}}),[])
+    def test_mlb_wrong_game(self):
+        with self.assertRaises(ValueError):official_plays("mlb","812345",{"gamePk":812346})
+
 if __name__=="__main__":unittest.main()
