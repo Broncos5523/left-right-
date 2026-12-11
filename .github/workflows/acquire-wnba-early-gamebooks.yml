@@ -10,6 +10,7 @@ on:
       - scripts/build-wnba-recordbook-staging.py
       - scripts/audit-wnba-schedule-candidates.py
       - scripts/build-wnba-expanded-staging.py
+      - scripts/build-wnba-exception-review.py
       - .github/workflows/acquire-wnba-early-gamebooks.yml
   workflow_dispatch:
 permissions:
@@ -38,6 +39,7 @@ jobs:
           fi
       - run: python3 scripts/audit-wnba-schedule-candidates.py
       - run: python3 scripts/build-wnba-expanded-staging.py
+      - run: python3 scripts/build-wnba-exception-review.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -50,4 +52,5 @@ jobs:
             wnba-recordbook-staging/
             wnba-schedule-audit/
             wnba-expanded-staging/
+            wnba-exception-review/
           if-no-files-found: error
