@@ -234,7 +234,7 @@ function recoverScoreTimeline(d,t){
  return {...d,plays:normalized,scoreTimelineRecovered:true};
 }
 
-function render(d){const t=teams(d),ac=color(t.a,'#ff8b43'),hc=color(t.h,'#f06579');d=recoverScoreTimeline(d,t);$('board').style.setProperty('--away',ac);$('board').style.setProperty('--home',hc);$('match').innerHTML=img(logo(t.a),t.a.abbreviation)+'<span class="away">'+esc(t.a.abbreviation)+'</span><span class="vs">VS</span><span class="home">'+esc(t.h.abbreviation)+'</span>'+img(logo(t.h),t.h.abbreviation);$('meta').innerHTML=esc(t.competition.status?.type?.shortDetail||'NBA')+'<small class="status">'+esc(sourceName)+' · UPDATED '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})+'</small>';flow(d,t,ac,hc);renderV2(d,t,ac,hc);renderSix(d,t,ac,hc)}
+function render(d){const t=teams(d),ac=color(t.a,'#ff8b43'),hc=color(t.h,'#f06579');window.ManCaveAnalyticsHeaderGame={date:t.competition?.date,away:t.a.abbreviation,home:t.h.abbreviation};window.ManCaveAnalyticsHeader?.game(window.ManCaveAnalyticsHeaderGame);d=recoverScoreTimeline(d,t);$('board').style.setProperty('--away',ac);$('board').style.setProperty('--home',hc);$('match').innerHTML=img(logo(t.a),t.a.abbreviation)+'<span class="away">'+esc(t.a.abbreviation)+'</span><span class="vs">VS</span><span class="home">'+esc(t.h.abbreviation)+'</span>'+img(logo(t.h),t.h.abbreviation);$('meta').innerHTML=esc(t.competition.status?.type?.shortDetail||'NBA')+'<small class="status">'+esc(sourceName)+' · UPDATED '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})+'</small>';flow(d,t,ac,hc);renderV2(d,t,ac,hc);renderSix(d,t,ac,hc)}
 
 let lastFallbackAt=0,lastFallbackId='';
 function scoreQuality(d){
@@ -548,4 +548,4 @@ setInterval(paintDrought,200);
 setInterval(pollDroughtClock,2500);
 boot();
 })();
-</script></body></html>
+</script><script src="./analytics-venue-header-v1.js?v=20261211" data-league="NBA"></script></body></html>
