@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Integrate schedule-corroborated candidates into a separate provisional recordbook."""
+import collections,importlib.util,json,pathlib,re
+spec=importlib.util.spec_from_file_location("recordbook",pathlib.Path(__file__).with_name("build-wnba-recordbook-staging.py"))
+rb=importlib.util.module_from_spec(spec);spec.loader.exec_module(rb)
+ROOT=pathlib.Path("wnba-unified-staging")
+AUDIT=pathlib.Path("wnba-schedule-audit")
+CROSS=pathlib.Path("wnba-player-crosswalk")
+OUT=pathlib.Path("wnba-expanded-staging")
+def norm(v):return " ".join(re.sub(r"[^a-z0-9]+"," ",str(v).lower()).split())
+def main():
+    links={str(r["espnPlayerId"]):str(r["wnbaStatsPlayerId"]) for r in rb.read(CROSS/"player-crosswalk.json") if r["status"]=="repeated_game_stat_match"}
+    assert len(links)==len(set(links.values()))
+    career=collections.defaultdict(rb.bucket);season=collections.defaultdict(rb.bucket)
+    team_season=collections.defaultdict(rb.bucket);team_history=collections.defaultdict(rb.bucket)
+    unresolved=collections.defaultdict(rb.bucket);totals=collections.Counter();coverage=[]
+    games_seen=set();source_seen=set();player_seen=set()
+    def player(gid,y,phase,p,provider,c):
+        raw=str(p["playerId"] if provider=="wnba_stats" else p["id"])
+        pid=raw if provider=="wnba_stats" else links.get(raw)
+        ident="wnba_stats:"+pid if pid else "espn:"+raw
+        grain=(gid,ident);assert grain not in player_seen,grain;player_seen.add(grain)
+        c["playerRows"]+=1
+        if pid:
+            rb.add(career[(ident,phase)],p,provider)
+            rb.add(season[(ident,str(y),phase)],p,provider);c["canonicalRows"]+=1
+        else:
+            rb.add(unresolved[(ident,str(y),phase)],p,provider);c["unresolvedRows"]+=1
+    def team(y,phase,tid,p,provider,c):
+        rb.add(team_season[(tid,str(y),phase)],p,provider)
+        rb.add(team_history[(tid,phase)],p,provider);c["teamRows"]+=1
+    for y in range(1997,2027):
+        data=rb.read(ROOT/"seasons"/f"{y}.json")
+        audit=rb.read(AUDIT/"seasons"/f"{y}.json")["audit"]
+        eligible={str(a["sourceGameId"]):a for a in audit if a["status"]=="schedule_corroborated_candidate"}
+        assert len(eligible)==sum(a["status"]=="schedule_corroborated_candidate" for a in audit)
+        c=collections.Counter();rows=[];deferred=[]
+        forward=collections.defaultdict(set);reverse=collections.defaultdict(set)
+        for g in data["existingSpine"]:
+            if not g["wnbaStatsGameId"] or not g["wnbaStatsTeams"]:continue
+            for side in ("home","away"):
+                t=g["espnTeams"];eid=str(t[side+"Id"])
+                ids=[str(sid) for sid,s in g["wnbaStatsTeams"].items() if norm(s["name"])==norm(t[side])]
+                if len(ids)==1:forward[eid].add(ids[0]);reverse[ids[0]].add(eid)
+        mapping={e:next(iter(w)) for e,w in forward.items() if len(w)==1 and len(reverse[next(iter(w))])==1}
+        for g in data["existingSpine"]:
+            gid=g["gameId"];assert gid not in games_seen;games_seen.add(gid)
+            sid=g["wnbaStatsGameId"]
+            if sid:
+                assert sid not in source_seen;source_seen.add(sid)
+            c["existingGames"]+=1
+            if not g["playerProvider"]:c["gamesMissingPlayerBox"]+=1
+            for p in g["players"]:player(gid,y,g["phase"],p,g["playerProvider"],c)
+            for side in ("home","away"):
+                t=g["espnTeams"];eid=str(t[side+"Id"]);wid=mapping.get(eid)
+                st=dict((g.get("espnTeamStats") or {}).get(eid) or {})
+                st["pts"]=t[side+"Score"];provider="espn"
+                source=(g.get("wnbaStatsTeams") or {}).get(wid)
+                if source and not g["sourceIssues"] and source["stats"].get("pts")==st["pts"]:
+                    st=source["stats"];provider="wnba_stats"
+                tid="wnba_stats:"+wid if wid else "espn:"+eid
+                team(y,g["phase"],tid,{"name":t[side],"stats":st},provider,c)
+                if not wid:c["unmappedTeamRows"]+=1
+            rows.append({"gameId":gid,"kind":"existing_spine","game":g})
+        for candidate in data["unmatchedCandidates"]:
+            g=candidate["sourceGame"];sid=str(g["sourceGameId"])
+            if sid not in eligible:
+                deferred.append(candidate);c["deferredCandidates"]+=1;continue
+            a=eligible[sid];assert not a["reasons"] and not a["nearbyEspnGameIds"]
+            assert not g["issues"] and len(g["teams"])==2 and g["players"] and len(a["schedule"])==1
+            assert sid not in source_seen;source_seen.add(sid)
+            gid="wnba_stats:"+sid;assert gid not in games_seen;games_seen.add(gid)
+            c["addedScheduleCorroboratedGames"]+=1
+            for p in g["players"]:player(gid,y,g["phase"],p,"wnba_stats",c)
+            for tid,t in g["teams"].items():team(y,g["phase"],"wnba_stats:"+str(tid),t,"wnba_stats",c)
+            rows.append({"gameId":gid,"kind":"schedule_corroborated_candidate","game":g,"scheduleEvidence":a["schedule"][0]})
+        assert c["addedScheduleCorroboratedGames"]==len(eligible)
+        assert c["teamRows"]==2*len(rows)
+        assert len(rows)==c["existingGames"]+c["addedScheduleCorroboratedGames"]
+        rb.put(OUT/"seasons"/f"{y}.json",{"year":y,"games":rows,"deferredCandidates":deferred,"productionPromotionAllowed":False})
+        totals.update(c);coverage.append({"year":y,**c})
+    assert len(games_seen)==totals["existingGames"]+totals["addedScheduleCorroboratedGames"]
+    assert totals["canonicalRows"]+totals["unresolvedRows"]==len(player_seen)==totals["playerRows"]
+    assert sum(b["games"] for b in career.values())==totals["canonicalRows"]
+    assert sum(b["games"] for b in team_season.values())==totals["teamRows"]
+    for name,values in [("player-career",career),("player-season",season),("unresolved-player-season",unresolved),("team-season",team_season),("team-provider-id-history",team_history)]:
+        rb.write_buckets(OUT/(name+".json"),values)
+    report={"schema":1,"expandedGames":len(games_seen),"totals":dict(totals),"coverage":coverage,"canonicalPlayerIds":len({k[0] for k in career}),"playerCareerPhaseRows":len(career),"playerSeasonPhaseRows":len(season),"teamSeasonPhaseRows":len(team_season),"productionPromotionAllowed":False,"policy":"Expanded provisional archive, not official publication. Added games are schedule-corrobated by the same upstream provider, not independently authenticated. Team links are season-specific one-to-one candidate mappings; provider ID history is not verified franchise history. One team-stat provider per team-game. Unknown metrics remain null; unresolved players remain separate."}
+    rb.put(OUT/"manifest.json",report)
+    print("WNBA_EXPANDED_STAGE",json.dumps({k:v for k,v in report.items() if k!="coverage"},sort_keys=True),flush=True)
+if __name__=="__main__":main()
