@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """WNBA inaugural seasons: source game logs, score reconciliation, no guessed joins."""
-import collections,csv,datetime,hashlib,io,json,pathlib,re,urllib.request
+import collections,csv,datetime,hashlib,io,json,pathlib,re,urllib.request,urllib.error
 OUT=pathlib.Path("wnba-early-gamebooks")
 BASE="https://github.com/sportsdataverse/sportsdataverse-data/releases/download/wnba_stats_player_game_logs/"
 NOTICE="SportsDataverse / wehoop WNBA Stats data, CC BY 4.0, upstream WNBA Stats. https://github.com/sportsdataverse/wehoop-wnba-stats-data"
@@ -16,12 +16,18 @@ def idstr(v):
 def put(p,obj):
     p.parent.mkdir(parents=True,exist_ok=True)
     p.write_text(json.dumps(obj,ensure_ascii=False,separators=(",",":"))+"\n")
-def acquire(first_year,last_year,out,strict_early=False):
-    coverage=[];sources=[];playerids=set();games_seen=set()
+def acquire(first_year,last_year,out,strict_early=False,allow_missing=False):
+    coverage=[];sources=[];playerids=set();games_seen=set();missing=[]
     for y in range(first_year,last_year+1):
         url=BASE+f"player_game_logs_{y}.csv"
-        with urllib.request.urlopen(url,timeout=90) as f:raw=f.read(5_000_001)
-        assert len(raw)<=5_000_000
+        try:
+            with urllib.request.urlopen(url,timeout=90) as f:raw=f.read(20_000_001)
+        except urllib.error.HTTPError as exc:
+            if not allow_missing or exc.code!=404:raise
+            missing.append({"year":y,"url":url,"reason":"source_not_found"})
+            print("WNBA_SOURCE_MISSING",y,flush=True)
+            continue
+        assert len(raw)<=20_000_000
         reader=csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
         assert set(METRICS+["player_id","team_id","game_id","game_date","season","season_type","matchup","wl","player_name"])<=set(reader.fieldnames),reader.fieldnames
         source={"url":url,"sha256":hashlib.sha256(raw).hexdigest(),"columns":reader.fieldnames};sources.append(source)
@@ -70,9 +76,9 @@ def acquire(first_year,last_year,out,strict_early=False):
         put(out/"seasons"/f"{y}.json",{"year":y,"games":list(games.values()),"source":source,"attribution":NOTICE})
         coverage.append({"year":y,**counts})
         print("WNBA_EARLY",y,json.dumps(counts,sort_keys=True),flush=True)
-    manifest={"schema":1,"coverage":coverage,"games":len(games_seen),"sourcePlayerIds":len(playerids),"sourceFiles":sources,"attribution":NOTICE,"license":"CC BY 4.0 producer dataset","newPublishedGameResults":0,"productionPromotionAllowed":False,"policy":"WNBA Stats IDs separate from ESPN IDs. Game logs may exclude DNPs or contain missing fields. Score reconciliation does not establish complete participation. Raw rows and detected conflicts retained. No automatic official record promotion."}
+    manifest={"schema":1,"coverage":coverage,"games":len(games_seen),"sourcePlayerIds":len(playerids),"sourceFiles":sources,"requestedYears":[first_year,last_year],"missingSourceYears":missing,"attribution":NOTICE,"license":"CC BY 4.0 producer dataset","newPublishedGameResults":0,"productionPromotionAllowed":False,"policy":"WNBA Stats IDs separate from ESPN IDs. Game logs may exclude DNPs or contain missing fields. Score reconciliation does not establish complete participation. Raw rows and detected conflicts retained. No automatic official record promotion."}
     if strict_early:assert manifest["games"]>500
-    else:assert len(coverage)==last_year-first_year+1 and all(r["games"]>0 for r in coverage)
+    else:assert len(coverage)+len(missing)==last_year-first_year+1 and all(r["games"]>0 for r in coverage) and coverage
     put(out/"manifest.json",manifest)
     print("WNBA_EARLY_TOTAL",json.dumps({k:v for k,v in manifest.items() if k!="sourceFiles"},sort_keys=True),flush=True)
     return manifest
@@ -80,4 +86,5 @@ def main():
     acquire(1997,2001,OUT,strict_early=True)
     # Separate supplementary archive; never overwrite or join ESPN rows.
     acquire(2002,2008,OUT/"supplemental-2002-2008")
+    acquire(2009,2026,OUT/"supplemental-2009-2026",allow_missing=True)
 if __name__=="__main__":main()
