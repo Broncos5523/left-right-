@@ -60,5 +60,14 @@ class JournalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.j.observe("nfl","401873109",summary("401000001",[]))
 
+    def test_defensive_team_and_turnover_on_downs(self):
+        e="401873109"
+        d=summary(e,[])
+        d["header"]["competitions"][0]["competitors"]=[{"team":{"id":"16"}},{"team":{"id":"17"}}]
+        self.j.observe("nfl",e,d)
+        d["drives"]={"previous":[{"id":"d1","team":{"id":"16"},"result":"Downs","plays":[play("downs","Incomplete Pass",start={"down":4})]}],"current":{"id":"d2","team":{"id":"17"},"plays":[play("int","Pass Interception Return",text="Pass intercepted by defender")]}}
+        out=self.j.observe("nfl",e,d)
+        self.assertEqual({x["playId"]:(x["kind"],x["teamId"]) for x in out},{"downs":("downs-candidate","17"),"int":("interception","16")})
+
 if __name__=="__main__":
     unittest.main()
