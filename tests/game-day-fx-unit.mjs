@@ -147,3 +147,15 @@ assert.equal(hoopBanner({league:'wnba',clock:'09:00'}).label,'GO CELTICS','WNBA 
 assert.equal(hoopBanner({league:'wnba',period:4,clock:'01:30',scores:[80,77]}).label,'CRUNCH TIME');
 assert.equal(hoopBanner({league:'wnba',period:5,clock:'04:00'}).label,'OVERTIME');
 console.log('PASS WNBA banner rules: ten-minute quarters, pro regulation and overtime, own-team rally fallback');
+
+
+/* A real live feed can close an interception before the next drive exists. */
+for(const variant of ['no-next','typed-play','current-result','short-result']){
+ const d=td.detector('nfl'),base=football({abbr:'NE'});
+ base.drives={previous:[],current:{id:'a',team:{id:'13'},plays:[]}};d.ingest(base);
+ const play={id:'int-live-'+variant,type:{text:'Interception'},text:'Pass intercepted by J. Jones',period:{number:1},clock:{displayValue:'08:21'}};
+ const drive={id:'a',team:{id:'13'},result:variant==='typed-play'?'':variant==='short-result'?{abbreviation:'INT'}:'Interception',plays:[play]};
+ const next=structuredClone(base);next.drives=variant==='current-result'?{previous:[],current:drive}:{previous:[drive]};
+ const event=d.ingest(next)[0];assert.equal(event?.kind,'int',variant);assert.equal(event?.tid,'7',variant);assert.equal(d.ingest(next).length,0);
+}
+console.log('PASS live interception variants: completed drive before next possession, official type, current-drive result and abbreviated result');
