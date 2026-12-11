@@ -4,6 +4,7 @@ on:
     branches: [encyclopedia-historical-data]
     paths:
       - scripts/acquire-national-association-boxscores.py
+      - scripts/normalize-national-association-boxscores.py
       - .github/workflows/acquire-national-association-boxscores.yml
   workflow_dispatch:
 permissions:
@@ -17,9 +18,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Acquire original archives and reconcile exact game IDs
         run: python3 scripts/acquire-national-association-boxscores.py
+      - name: Normalize historical player records and audit run totals
+        run: python3 scripts/normalize-national-association-boxscores.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: national-association-source-and-identity-audit
-          path: national-association-acquisition/
+          path: |
+            national-association-acquisition/
+            national-association-normalized/
           if-no-files-found: warn
