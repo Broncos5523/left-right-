@@ -9,6 +9,7 @@ on:
       - scripts/recover-nba-legacy-documentary.py
       - scripts/build-nba-recovered-staging.py
       - scripts/audit-nba-field-patterns.py
+      - scripts/audit-nba-null-preserving-source.py
       - .github/workflows/recover-nba-gamebook-gaps.yml
   workflow_dispatch:
 permissions:
@@ -28,6 +29,7 @@ jobs:
             scripts/recover-nba-legacy-documentary.py
             scripts/build-nba-recovered-staging.py
             scripts/audit-nba-field-patterns.py
+            scripts/audit-nba-null-preserving-source.py
             historical-data/nba-gamebook/players-index.json
             historical-data/nba-gamebook/manifest.json
             historical-data/nba-gamebook/seasons
@@ -37,6 +39,7 @@ jobs:
       - run: python3 scripts/recover-nba-legacy-documentary.py
       - run: python3 scripts/build-nba-recovered-staging.py
       - run: python3 scripts/audit-nba-field-patterns.py
+      - run: python3 scripts/audit-nba-null-preserving-source.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -45,4 +48,5 @@ jobs:
             nba-gap-recovery/
             nba-recovered-staging/
             nba-field-pattern-audit/
+            nba-alternate-source-audit/
           if-no-files-found: error
