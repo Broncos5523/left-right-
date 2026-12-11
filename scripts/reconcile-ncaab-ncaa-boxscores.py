@@ -72,7 +72,7 @@ def validate_players(rows,g,source_team_map=None):
             if any(not 0<=stats[m]<=stats[a] for m,a in (("fgm","fga"),("fg3m","fg3a"),("fg3m","fgm"),("fg3a","fga"),("ftm","fta"))):issues.add("shooting_bounds")
         # This source supplies rebound components, not a separately observed total.
         stats["reb"]=stats["oreb"]+stats["dreb"] if all(stats[k] is not None for k in ("oreb","dreb")) else None
-        selected.append({"playerId":"ncaa_source:"+pid,"sourcePlayerId":pid,"name":r.get("player"),"teamId":tid,"ncaaTeamId":ncaa_tid,"stats":stats,"derivedFields":["reb"] if stats["reb"] is not None else [],"minutesReported":r.get("mins"),"sourceMinutesUnitUnverified":True})
+        selected.append({"playerId":"ncaa_source:"+pid,"sourcePlayerId":pid,"name":source_display_name(r),"sourceRawName":r.get("player"),"sourceCleanName":r.get("clean_name"),"teamId":tid,"ncaaTeamId":ncaa_tid,"stats":stats,"derivedFields":["reb"] if stats["reb"] is not None else [],"minutesReported":r.get("mins"),"sourceMinutesUnitUnverified":True})
     for tid,score in ((g["homeId"],g["homeScore"]),(g["awayId"],g["awayScore"])):
         values=[r["stats"]["pts"] for r in selected if r["teamId"]==tid]
         if not values or any(v is None for v in values) or sum(values)!=score:issues.add("player_points_conflict:"+tid)
@@ -81,6 +81,14 @@ def team_key(v):
     if v is None:return None
     value=" ".join(str(v).casefold().split())
     return value if value and value not in ("na","nan","none","null") else None
+
+def source_display_name(row):
+    clean=str(row.get("clean_name") or "").strip()
+    if clean and clean.casefold() not in ("na","nan","null","none","."):
+        return clean
+    raw=str(row.get("player") or "").strip()
+    # No fuzzy matching or guessing punctuation for absent clean names.
+    return raw if raw and raw.casefold() not in ("na","nan","null","none",".") else None
 
 def player_name(v):
     if not v:return None
@@ -122,7 +130,7 @@ class PlayerCrosswalk:
             if not pid or pid.lower() in ("na","null","nan","none","0"):
                 d["missing_source_id"]+=1;continue
             tid=team_map.get(team_key(r.get("team"))) if team_map is not None else ident(r.get("team_espn_team_id"))
-            name=player_name(r.get("player"))
+            name=player_name(source_display_name(r))
             if tid not in (g["homeId"],g["awayId"]):d["source_team_mismatch"]+=1;continue
             if not name:d["missing_source_name"]+=1;continue
             if dateval(r.get("game_date"))!=g["date"]:d["source_date_mismatch"]+=1;continue
@@ -203,7 +211,7 @@ class PlayerCrosswalk:
         put(OUT/"player-crosswalk-diagnostics.json",diagnostic)
         print("NCAAB_PLAYER_IDENTITY_DIAGNOSTICS",json.dumps({k:v for k,v in diagnostic.items() if k!="examples"},sort_keys=True),flush=True)
         print("NCAAB_PLAYER_IDENTITY_NAME_FORMATS",json.dumps(self.examples,sort_keys=True),flush=True)
-        report={"candidateGames":len(candidates),"crossValidatedIdentityLinks":len(mappings),"observedSourceIdentities":len(self.forward),"identityEvidenceRowsByYear":dict(self.observations),"totals":dict(totals),"coverage":[{"year":y,**v} for y,v in sorted(by_year.items())],"productionPromotionAllowed":False,"policy":"Exact normalized same-game same-team names, at least six agreeing observed box fields including points, nonzero evidence, at least three distinct already score-reconciled games, bidirectional unique IDs and no competing name variants. Candidate games never supply identity evidence. No official player identity merge; unmatched identities remain source-native. No synthetic statistics."}
+        report={"candidateGames":len(candidates),"crossValidatedIdentityLinks":len(mappings),"observedSourceIdentities":len(self.forward),"identityEvidenceRowsByYear":dict(self.observations),"totals":dict(totals),"coverage":[{"year":y,**v} for y,v in sorted(by_year.items())],"productionPromotionAllowed":False,"policy":"Exact normalized same-game same-team names using the source-provided clean_name when present (raw name retained), at least six agreeing observed box fields including points, nonzero evidence, at least three distinct already score-reconciled games, bidirectional unique IDs and no competing name variants. Candidate games never supply identity evidence. No official player identity merge; unmatched identities remain source-native. No synthetic statistics."}
         put(OUT/"player-crosswalk-report.json",report)
         print("NCAAB_PLAYER_CROSSWALK",json.dumps(report,sort_keys=True),flush=True)
 
