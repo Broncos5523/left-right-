@@ -54,3 +54,11 @@ try{
  const summary=await json('https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event='+reportedEvent);
  console.log('PATRIOTS SITUATION DIAGNOSTIC',JSON.stringify({status:comp?.status,situation:comp?.situation,summarySituation:summary.situation,lastScoring:summary.scoringPlays?.slice(-3).map(p=>({id:p.id,type:p.type,text:p.text,start:p.start,end:p.end,clock:p.clock,period:p.period}))}));
 }catch(e){console.log('PATRIOTS SITUATION DIAGNOSTIC unavailable',String(e.message||e))}
+
+try{
+ const s=await json('https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event='+reportedEvent);
+ const drives=[...(s.drives?.previous||[]),...(s.drives?.current?[s.drives.current]:[])];
+ const detected=context.ManCaveFootballTurnoverFX.extract(s,'nfl');
+ const plays=drives.flatMap((d,i)=>(d.plays||[]).filter(p=>/fumble/i.test([p.type?.text,p.text,p.shortText].join(' '))).map(p=>({id:p.id,drive:d.id,result:d.result,offense:d.team?.id,nextTeam:drives[i+1]?.team?.id,type:p.type,text:p.text,clock:p.clock,period:p.period,start:p.start,end:p.end,wallclock:p.wallclock||p.wallClock||p.timeActual,detected:detected.find(e=>e.id===String(p.id))?.kind||null})));
+ console.log('PATRIOTS FUMBLE AUDIT',JSON.stringify({status:s.header?.competitions?.[0]?.status,plays,detected:detected.filter(e=>e.kind==='fum').map(e=>({id:e.id,team:e.abbr,name:e.name,clock:e.clock,period:e.period}))}));
+}catch(e){console.log('PATRIOTS FUMBLE AUDIT unavailable',String(e.message||e))}
