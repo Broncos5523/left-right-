@@ -106,6 +106,10 @@ SPORTS={"nhl":"hockey/nhl","nfl":"football/nfl","cfb":"football/college-football
 SYNC_LOCKS={};SYNC_CACHE={};SYNC_GUARD=threading.Lock()
 SYNC_INTERVAL=4.0
 SYNC_LEAD_MS=6500
+# Shadow engine is isolated from existing release timing and TV routes.
+from realtime_engine import RealtimeJournal
+REALTIME=RealtimeJournal()
+STREAM_SLOTS=threading.BoundedSemaphore(12)
 def compact_summary(d,league):
     keys=("header","boxscore","scoringPlays","drives","plays") if league in ("nfl","cfb") else ("header","boxscore","scoringPlays","plays")
     return {k:d[k] for k in keys if k in d}
@@ -133,6 +137,8 @@ def shared_snapshot(league,eid,journal=False,since=0):
             history=(previous["history"] if previous else [])+[{"seq":observed,"releaseAt":observed+SYNC_LEAD_MS,"summary":compact_summary(d,league)}]
             previous={"latest":latest,"history":history[-6:],"fetched":time.monotonic()}
             SYNC_CACHE[key]=previous
+            try:REALTIME.observe(league,eid,d)
+            except ValueError as e:print("Realtime shadow observation rejected",str(e),flush=True)
         latest=previous["latest"]
         if journal:
             records=[x for x in previous["history"] if x["seq"]>since] if since else previous["history"][-1:]
@@ -152,9 +158,46 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         try:self.wfile.write(raw)
         except (BrokenPipeError,ConnectionResetError):pass
+    def realtime_stream(self,league,eid):
+        # Bounded SSE connections. Existing shared fetch lock/cache deduplicates
+        # upstream reads; active readers receive the same centralized event IDs.
+        if not STREAM_SLOTS.acquire(blocking=False):
+            return self.reply({"error":"stream capacity reached"},503)
+        try:
+            params=parse_qs(urlsplit(self.path).query)
+            raw=self.headers.get("Last-Event-ID") or params.get("since",["0"])[0]
+            if not re.fullmatch(r"\d{1,16}",str(raw)):
+                return self.reply({"error":"invalid cursor"},400)
+            since=int(raw)
+            shared_snapshot(league,eid)
+            self.send_response(200)
+            self.send_header("Content-Type","text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control","no-cache, no-transform")
+            self.send_header("Access-Control-Allow-Origin",ORIGIN)
+            self.send_header("X-Accel-Buffering","no")
+            self.end_headers()
+            self.connection.settimeout(5)
+            deadline=time.monotonic()+25
+            while time.monotonic()<deadline:
+                try:
+                    shared_snapshot(league,eid)
+                    packet=REALTIME.read(league,eid,since)
+                    since=packet["cursor"]
+                    data=json.dumps(packet,separators=(",",":"))
+                    self.wfile.write(("id: "+str(since)+"\nevent: shadow\ndata: "+data+"\n\n").encode())
+                    self.wfile.flush()
+                except (BrokenPipeError,ConnectionResetError,TimeoutError):
+                    break
+                except Exception:
+                    break
+                time.sleep(1)
+        finally:
+            STREAM_SLOTS.release()
     def do_GET(self):
         u=urlsplit(self.path)
         if u.path=="/health":return self.reply({"ok":True,"service":"nhl-preview-only"})
+        stream=re.fullmatch(r"/realtime/v1/(nhl|nfl|cfb|nba|cbb|wnba|mlb)/(\d{5,15})",u.path)
+        if stream:return self.realtime_stream(stream[1],stream[2])
         sync=re.fullmatch(r"/(sync|fx)/(nhl|nfl|cfb|nba|cbb|wnba|mlb)/(\d{5,15})",u.path)
         if sync:
             try:
