@@ -113,4 +113,28 @@ class ProviderTests(unittest.TestCase):
         self.assertEqual(snapshots[-1]["summary"]["header"]["id"],event)
         self.assertEqual(snapshots[-1]["summary"]["coreConfirmedEvents"],[])
 
+
+    def test_mlb_situation_exact_game_inning_half_and_score(self):
+        from realtime_providers import mlb_situation
+        from copy import deepcopy
+        s=game([])
+        comp=s["header"]["competitions"][0]
+        comp["status"]={"period":5,"type":{"state":"in","shortDetail":"Top 5th"}}
+        comp["competitors"]=[{"team":{"id":"2"},"score":"3"},{"team":{"id":"10"},"score":"1"}]
+        bc=deepcopy(comp)
+        bc["situation"]={"balls":2,"strikes":1,"outs":1,"onFirst":True,"onSecond":False,"onThird":False}
+        board={"events":[{"id":EVENT,"competitions":[bc]}]}
+        self.assertEqual(mlb_situation(s,board,EVENT)["scoreboardSituation"],bc["situation"])
+        self.assertNotIn("scoreboardSituation",s)
+        bc["status"]["type"]["shortDetail"]="Bot 5th"
+        self.assertNotIn("scoreboardSituation",mlb_situation(s,board,EVENT))
+        bc["status"]["type"]["shortDetail"]="Top 5th"
+        bc["competitors"][0]["score"]="4"
+        self.assertNotIn("scoreboardSituation",mlb_situation(s,board,EVENT))
+        bc["competitors"][0]["score"]="3"
+        bc["status"]["period"]=4
+        self.assertNotIn("scoreboardSituation",mlb_situation(s,board,EVENT))
+        bc["status"]["period"]=5
+        self.assertNotIn("scoreboardSituation",mlb_situation(s,board,"999999999"))
+
 if __name__=="__main__":unittest.main()
