@@ -9,6 +9,7 @@ on:
       - scripts/build-wnba-player-crosswalk.py
       - scripts/build-wnba-recordbook-staging.py
       - scripts/audit-wnba-schedule-candidates.py
+      - scripts/build-wnba-expanded-staging.py
       - .github/workflows/acquire-wnba-early-gamebooks.yml
   workflow_dispatch:
 permissions:
@@ -36,6 +37,7 @@ jobs:
             sudo apt-get install -y --no-install-recommends r-base-core
           fi
       - run: python3 scripts/audit-wnba-schedule-candidates.py
+      - run: python3 scripts/build-wnba-expanded-staging.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -47,4 +49,5 @@ jobs:
             wnba-player-crosswalk/
             wnba-recordbook-staging/
             wnba-schedule-audit/
+            wnba-expanded-staging/
           if-no-files-found: error
