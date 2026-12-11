@@ -103,4 +103,14 @@ class ProviderTests(unittest.TestCase):
         s["drives"]={"previous":[{"plays":[fum]}]}
         self.assertEqual(core_confirmed(s,[fg,fum,same],state,EVENT),[])
 
+
+    def test_future_nfl_game_core_enrichment(self):
+        event="401999999"
+        self.primary=game([],event)
+        self.router.poll("nfl",event)
+        self.assertEqual(self.calls,["primary","core"])
+        snapshots=self.router.snapshots("nfl",event)
+        self.assertEqual(snapshots[-1]["summary"]["header"]["id"],event)
+        self.assertEqual(snapshots[-1]["summary"]["coreConfirmedEvents"],[])
+
 if __name__=="__main__":unittest.main()
