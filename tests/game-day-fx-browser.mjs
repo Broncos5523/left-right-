@@ -359,6 +359,36 @@ try{
  assert.equal(await nbaPages[0].frameLocator('#board').locator('#nbaFlash.active').count(),1);
  assert.equal(await nbaPages[1].frameLocator('#board').locator('#nbaFlash.active').count(),0);
  console.log('PASS NBA actual three-board synchronized push snapshots, team scores and correct scoring wing flash');
+ // WNBA: actual assigned locked wing and analytics documents, identical release clock.
+ const wnbaEvent='401999125',wnbaPages=[];
+ const wnbaTeam=(id,abbr,name)=>({id,abbreviation:abbr,displayName:name,name:name.split(' ').at(-1),color:'224488'});
+ const awayWNBA=wnbaTeam('5','IND','Indiana Fever'),homeWNBA=wnbaTeam('17','LV','Las Vegas Aces');
+ function wnbaFixture(score=0){
+  const teams=[awayWNBA,homeWNBA];
+  const competitors=teams.map((team,i)=>({team,homeAway:i?'home':'away',score:String(i?0:score),linescores:[{value:i?0:score}]}));
+  const players=teams.map((team,i)=>({team,statistics:[{name:'players',keys:['points','rebounds','assists'],labels:['PTS','REB','AST'],athletes:Array.from({length:5},(_,j)=>({active:true,athlete:{id:String(100+i*10+j),displayName:'Fixture Player '+(i*5+j),position:{abbreviation:'G'}},stats:[String(j===0&&!i?score:0),'0','0']}))}]}));
+  const plays=score?[{id:wnbaEvent+'1',sequenceNumber:'1',team:{id:'5'},type:{text:'Jump Shot'},text:'Fixture Player 0 makes two point jump shot',period:{number:1},clock:{displayValue:'9:40'},shootingPlay:true,scoringPlay:true,scoreValue:2,pointsAttempted:2,coordinate:{x:25,y:12},participants:[{athlete:{id:'100'}}],homeScore:0,awayScore:2}]:[];
+  return {header:{id:wnbaEvent,competitions:[{id:wnbaEvent,date:'2026-12-09T15:00:00Z',status:{period:1,displayClock:score?'9:40':'10:00',type:{state:'in',shortDetail:'1st Quarter'}},competitors}]},boxscore:{players,teams:teams.map(team=>({team,statistics:[]}))},plays};
+ }
+ for(const side of ['left','right','analytics']){
+  const assignment=side==='analytics'?{type:'analytics',league:'WNBA',eventId:wnbaEvent,away:awayWNBA.displayName,home:homeWNBA.displayName,liveSync:0}:{type:'team',game:'wnba-'+wnbaEvent,eventId:wnbaEvent,team:side==='left'?awayWNBA.displayName:homeWNBA.displayName,liveSync:0,updatedAt:1};
+  const c=await context({width:1920,height:1080},{[side]:assignment});contexts.push(c);
+  await c.unroute('**/analytics-32-inch-*.html?*');
+  await c.addInitScript(()=>{window.__PUSH_STREAMS__=[];window.EventSource=class{constructor(url){this.url=url;this.handlers={};window.__PUSH_STREAMS__.push(this)}addEventListener(n,f){this.handlers[n]=f}close(){this.closed=true}}});
+  await c.route('https://man-cave-realtime-engine.onrender.com/realtime/v1/clock',r=>r.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({serverNow:mockNow})}));
+  const page=await c.newPage();wnbaPages.push(page);const t=new Date(mockNow);await page.clock.install({time:t});await page.clock.pauseAt(t);
+  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?fxRelease='+release);
+  await until(page,()=>window.__PUSH_STREAMS__.some(x=>!x.closed&&x.handlers.basketball));
+ }
+ const pushWNBA=async(d,seq)=>{for(const page of wnbaPages)await page.evaluate(({d,seq,event})=>{const packet={league:'wnba',event,serverNow:seq,provider:{mode:'primary'},snapshots:[{seq,releaseAt:seq+2000,summary:d}]};window.__PUSH_STREAMS__.filter(x=>!x.closed).forEach(x=>x.handlers.basketball?.({data:JSON.stringify(packet)}));},{d,seq,event:wnbaEvent})};
+ await pushWNBA(wnbaFixture(),mockNow);await advance(wnbaPages,2400);
+ const wnbaSeq=mockNow;await pushWNBA(wnbaFixture(2),wnbaSeq);await advance(wnbaPages,2400);
+ for(const page of wnbaPages){await until(page,seq=>document.getElementById('board').contentWindow.__ManCaveNBASync?.snapshotSeq===seq,wnbaSeq);assert.equal(await page.evaluate(()=>window.__PUSH_STREAMS__.filter(x=>!x.closed).length),1);}
+ assert.equal(await wnbaPages[0].frameLocator('#board').locator('.score').textContent(),'2');
+ assert.equal(await wnbaPages[1].frameLocator('#board').locator('.score').textContent(),'0');
+ assert.equal(await wnbaPages[0].frameLocator('#board').locator('#nbaFlash.active').count(),1);
+ assert.equal(await wnbaPages[1].frameLocator('#board').locator('#nbaFlash.active').count(),0);
+ console.log('PASS WNBA actual three-board synchronized push snapshots, team scores and correct scoring wing flash');
  // NCAA basketball: actual assigned locked wing and analytics documents, identical release clock.
  const cbbEvent='401999124',cbbPages=[];
  const cbbTeam=(id,abbr,name)=>({id,abbreviation:abbr,displayName:name,name:name.split(' ').at(-1),color:'224488'});
