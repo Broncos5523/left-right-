@@ -4,7 +4,7 @@
 const arr=x=>Array.isArray(x)?x:[],id=x=>String(x??''),norm=x=>String(x??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,''),n=x=>x==null||x===''||!Number.isFinite(Number(x))?null:Number(x);
 const aliases={LAK:'LA',SJS:'SJ',NJD:'NJ',TBL:'TB',WAS:'WSH',UTAH:'UTA',UT:'UTA'};
 const abbr=x=>aliases[String(x||'').toUpperCase()]||String(x||'').toUpperCase();
-const slogans={LA:'GO KINGS GO',SJ:'THE SHARK TANK'};
+const slogans={"ANA":"LET'S GO DUCKS","BOS":"BLEED BLACK & GOLD","BUF":"LET'S GO BUFFALO","CGY":"C OF RED","CAR":"BUNCH OF JERKS","CHI":"LET'S GO HAWKS","COL":"GO AVS GO","CBJ":"THE 5TH LINE","DAL":"VICTORY GREEN","DET":"HOCKEYTOWN","EDM":"OIL COUNTRY","FLA":"RAT TRICK","LA":"GO KINGS GO","MIN":"STATE OF HOCKEY","MTL":"GO HABS GO","NSH":"SMASHVILLE","NJ":"LET'S GO DEVILS","NYI":"YES! YES! YES!","NYR":"LET'S GO RANGERS","OTT":"GO SENS GO","PHI":"BROAD STREET BULLIES","PIT":"LET'S GO PENS","SJ":"THE SHARK TANK","SEA":"RELEASE THE KRAKEN","STL":"LET'S GO BLUES","TB":"BE THE THUNDER","TOR":"GO LEAFS GO","UTA":"TUSKS UP","VAN":"GO CANUCKS GO","VGK":"GO KNIGHTS GO","WPG":"TRUE NORTH","WSH":"ROCK THE RED"};
 const clock=x=>{const m=String(x||'').match(/^(\d+):(\d{2})$/);return m?+m[1]*60+ +m[2]:null};
 const time=(period,c)=>{const v=clock(c);return period>=1&&v!=null?(period-1)*1200+v:null};
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
@@ -75,7 +75,7 @@ function apply(summary,match,rows,chosen,roster,renderRow){
  // Never show a future official snapshot against a delayed ESPN board.
  const sc=clock(status.displayClock??status.clock?.displayValue),per=n(status.period),esNow=per&&sc!=null?(per-1)*1200+1200-sc:null;
  const fresh=live&&side>=0&&esTeams===ofTeams&&bundle.isLive&&esNow!=null&&bundle.now!=null&&bundle.now<=esNow&&esNow-bundle.now<=30;
- const m=fresh?bundle:null,label=m?.labels[side],approved=slogans[a]||'GO '+String(match.team?.name||match.team?.shortDisplayName||a||'TEAM').toUpperCase();
+ const m=fresh?bundle:null,label=m?.labels[side],approved=slogans[a]||'ON ICE';
  const display=chosen.slice();
  if(m&&band.textContent==='ON ICE'&&roster&&renderRow){for(const pen of m.active.filter(p=>p.team===m.ids[side])){const player=m.roster.get(pen.player),data=[...roster.values()].find(v=>matchPlayer(v.a.athlete,m,side)?.id===player?.id);if(!data||display.some(x=>x.id===data.id)||display.length>=rows.length)continue;renderRow(rows[display.length],data);display.push(data);}}
  band.classList.remove('nhl-situation-pp','nhl-situation-pk','nhl-situation-empty');band.querySelectorAll('.nhl-penalty-extra').forEach(x=>x.remove());
