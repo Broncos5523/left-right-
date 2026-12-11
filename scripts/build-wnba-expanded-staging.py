@@ -85,6 +85,20 @@ def main():
             if sid not in eligible:
                 deferred.append(candidate);c["deferredCandidates"]+=1;continue
             a=eligible[sid];assert not a["reasons"] and not a["nearbyEspnGameIds"]
+            player_review=a.get("playerBoxReview")
+            if player_review:
+                assert g["issues"]==player_review["originalIssues"]
+                assert len(player_review["players"])==19
+                affected=set(player_review["withholdTeamIds"])
+                assert affected==set(g["teams"])
+                corrected_teams={}
+                for tid,t in g["teams"].items():
+                    st={k:(v if k=="pts" else None) for k,v in t["stats"].items()}
+                    corrected_teams[tid]={**t,"stats":st,"originalStats":t["stats"],"recoveryReferences":player_review["references"]}
+                    assert sum(p["stats"]["pts"] for p in player_review["players"] if str(p["teamId"])==tid)==st["pts"]
+                g={**g,"teams":corrected_teams,"players":player_review["players"],"originalPlayers":g["players"],"originalIssues":g["issues"],"issues":[],"playerBoxReview":{"references":player_review["references"],"policy":player_review["policy"]}}
+                c["documentedPlayerBoxRecoveries"]+=1
+                c["teamRowsWithheldFields"]+=len(affected)
             team_review=a.get("teamOnlyReview")
             if team_review:
                 assert g["issues"]==team_review["originalIssues"]
@@ -105,7 +119,7 @@ def main():
             c["leagueGames"]+=1
             for p in g["players"]:player(gid,y,g["phase"],p,"wnba_stats",c)
             for tid,t in g["teams"].items():team(y,g["phase"],"wnba_stats:"+str(tid),t,"wnba_stats",c)
-            rows.append({"gameId":gid,"kind":"schedule_corroborated_candidate","game":g,"scheduleEvidence":a["schedule"][0],"teamOnlyReview":a.get("teamOnlyReview")})
+            rows.append({"gameId":gid,"kind":"schedule_corroborated_candidate","game":g,"scheduleEvidence":a["schedule"][0],"teamOnlyReview":a.get("teamOnlyReview"),"playerBoxReview":g.get("playerBoxReview")})
         assert c["addedScheduleCorroboratedGames"]==len(eligible)
         assert c["teamRows"]==2*len(rows)
         assert len(rows)==c["existingGames"]+c["addedScheduleCorroboratedGames"]
