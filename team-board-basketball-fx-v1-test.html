@@ -281,8 +281,10 @@ function person(item){const a=item.a.athlete||{},get=(keys,labels)=>stat(item,ke
 const photo=p=>p.photo?'<img src="'+esc(p.photo)+'" alt="">':'<div class="fx-placeholder">HEADSHOT UNAVAILABLE</div>';
 const group=items=>'<div class="fx-group" style="--count:'+Math.min(5,Math.max(1,items.length))+'">'+items.map(p=>'<div>'+photo(p)+'<span>'+esc(p.name)+'</span></div>').join('')+'</div>';
 function pump(){
+ // Keep personnel alerts tied to the released snapshot, not a long queue behind shot flashes.
+ queue=queue.filter(item=>Date.now()-item.at<=8000);
  if(shown||flashActive()||Date.now()<alertHoldUntil)return;
- if(shotQueue.length){const cb=shotQueue.shift();cb();return}
+ if(shotQueue.length){const item=shotQueue.shift();if(Date.now()-item.at<=8000){item.cb();return}}
  if(!queue.length||!lastLive)return;
  const item=queue.shift(),el=document.createElement('div');el.id='wingFxTakeover';el.className=item.type==='foulout'?'fx-foulout':'';
  if(item.type==='foulout'){const p=item.player;el.innerHTML='<h1>FOULED OUT</h1><div class="fx-single">'+photo(p)+'</div><h2>'+esc(p.name)+'</h2><div class="fx-final">'+p.stats.map((v,i)=>'<div>'+esc(v)+'<small>'+['PTS','REB','AST','STL','BLK','MIN'][i]+'</small></div>').join('')+'</div>'}
@@ -301,17 +303,17 @@ function snapshot(data,ranked,players,active){
  });
  const five=active.length===5?active.map(item=>person(item)).filter(p=>p.id):[];const confirmed=five.length===5&&new Set(five.map(p=>p.id)).size===5;
  if(!live){queue=[];shotQueue=[];if(timer){clearTimeout(timer);timer=null;shown=false;document.getElementById('wingFxTakeover')?.remove()}initialized=false;priorFive=null;priorFouls=new Map();return}
- const fouled=new Set();
- if(initialized)for(const [id,p] of people){const before=priorFouls.get(id);if(before!==null&&before!==undefined&&p.fouls!==null&&before<max&&p.fouls>=max){fouled.add(id);queue.push({type:'foulout',player:p})}}
+ const fouled=new Set(),alertAt=Date.now();
+ if(initialized)for(const [id,p] of people){const before=priorFouls.get(id);if(before!==null&&before!==undefined&&p.fouls!==null&&before<max&&p.fouls>=max){fouled.add(id);queue.push({type:'foulout',player:p,at:alertAt})}}
  if(initialized&&confirmed&&priorFive){
   const nextIds=new Set(five.map(p=>p.id)),prevIds=new Set(priorFive.map(p=>p.id));let outs=priorFive.filter(p=>!nextIds.has(p.id)),ins=five.filter(p=>!prevIds.has(p.id));
-  if(outs.length&&outs.length===ins.length){const removed=outs.filter(p=>fouled.has(p.id)).length; if(removed===outs.length){}else if(removed===0)queue.push({type:'sub',out:outs.map(p=>people.get(p.id)||p),in:ins});else{/* Pairing of mixed foul-out and normal changes is not known; suppress rather than misidentify replacements. */}}
+  if(outs.length&&outs.length===ins.length){const removed=outs.filter(p=>fouled.has(p.id)).length; if(removed===outs.length){}else if(removed===0)queue.push({type:'sub',out:outs.map(p=>people.get(p.id)||p),in:ins,at:alertAt});else{/* Pairing of mixed foul-out and normal changes is not known; suppress rather than misidentify replacements. */}}
  }
  if(confirmed)priorFive=five;else priorFive=null;
  for(const [id,p] of people)if(p.fouls!==null)priorFouls.set(id,p.fouls);
  initialized=true;setTimeout(pump,350);
 }
-window.WingFX={snapshot,shotDetails,shotState:key=>streaks.at.get(String(key)),deferShot:cb=>{if(!shown)return false;shotQueue=[cb];return true}};
+window.WingFX={snapshot,shotDetails,shotState:key=>streaks.at.get(String(key)),deferShot:cb=>{if(!shown)return false;shotQueue=[{cb,at:Date.now()}];return true}};
 setInterval(pump,150);
 })();
 </script><script>
