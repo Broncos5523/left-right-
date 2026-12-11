@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 const root='https://broncos5523.github.io/left-right-';
-const files=['game-wall-v47-home-screen.html','game-wall-v41-remote.js','left.html','right.html','analytics-tv.html','touchdown-fx-v1.js','game-day-fx-live-v1.js','team-board.html','football-personnel-nfl-engine.js','team-board-basketball-fx-v1-test.html','analytics-32-inch-nba-v3-locked.html','analytics-32-inch-ncaab-v4-full-lineup-preview.html','nhl-wing-enhancements-v1.js','basketball-game-clock-v1.js','mlb-board.js','football-board.js','football-six-panel-live-v1.js','analytics-32-inch-football-v5-live.html','analytics-32-inch-wnba-v1.html','realtime-nfl-feed-v1.js','analytics-32-inch-mlb-v1.html'];
+const files=['command-center-2-controls.html','takeover-test-v1.js','game-wall-v47-home-screen.html','game-wall-v41-remote.js','left.html','right.html','analytics-tv.html','touchdown-fx-v1.js','game-day-fx-live-v1.js','team-board.html','football-personnel-nfl-engine.js','team-board-basketball-fx-v1-test.html','analytics-32-inch-nba-v3-locked.html','analytics-32-inch-ncaab-v4-full-lineup-preview.html','nhl-wing-enhancements-v1.js','basketball-game-clock-v1.js','mlb-board.js','football-board.js','football-six-panel-live-v1.js','analytics-32-inch-football-v5-live.html','analytics-32-inch-wnba-v1.html','realtime-nfl-feed-v1.js','analytics-32-inch-mlb-v1.html'];
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 let ready=false;
 for(let attempt=0;attempt<36;attempt++){
