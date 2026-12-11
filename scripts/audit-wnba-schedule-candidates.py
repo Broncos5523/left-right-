@@ -228,6 +228,55 @@ def recover_liberty(s,rows):
     print("WNBA_LIBERTY_SCORING_CHANGES",json.dumps(changes,sort_keys=True),flush=True)
     return {"players":recovered,"references":refs,"originalIssues":s["issues"],"withholdTeamIds":list(s["teams"]),"policy":"Published Liberty scoring columns replace inconsistent source shooting fields; other individual stats retained. Team non-score fields withheld; original source kept."}
 
+# RealGM and Basketball Reference publish a 70-point Houston box, consistent
+# with contemporary reporting. Replace only shooting fields, never infer them.
+HOUSTON_SCORING={
+"Janeth Arcain":[7,11,0,0,9,10,23],
+"Cynthia Cooper":[2,11,1,4,8,9,13],
+"Tina Thompson":[3,13,0,1,2,2,8],
+"Wanda Guyton":[2,2,0,0,0,0,4],
+"Kim Perrot":[1,2,0,0,3,4,5],
+"Tiffany Woosley":[3,9,1,4,0,1,7],
+"Tammy Jackson":[3,4,0,0,0,0,6],
+"Catarina Pollini":[1,3,0,0,2,2,4],
+"Fran Harris":[0,1,0,0,0,0,0],
+"Pietra Gay":[0,0,0,0,0,0,0]}
+def recover_houston(s,rows):
+    tid="1611661316";other="1611661317"
+    refs=["https://basketball.realgm.com/wnba/boxscore/1997-06-24/Phoenix-at-Houston/144801","https://www.basketball-reference.com/wnba/boxscores/199706240HOU.html","https://basketball.realgm.com/wnba/scores/1997-06-24"]
+    assert s["sourceGameId"]=="1029700007" and len(rows)==1
+    assert rows[0]["date"]=="1997-06-24" and rows[0]["homeScore"]==70 and rows[0]["awayScore"]==55
+    assert set(s["teams"])=={tid,other}
+    aliases={"cynthiacooperdyke":"cynthiacooper","tiffanywoosley":"tiffanywoosley"}
+    def key(p):
+        n=namekey(p["name"]);return aliases.get(n,n)
+    names={namekey(n):v for n,v in HOUSTON_SCORING.items()}
+    pteam=[p for p in s["players"] if str(p["teamId"])==tid]
+    if len(pteam)!=len(names) or {key(p) for p in pteam}!=set(names):
+        print("WNBA_HOUSTON_ID_REVIEW",json.dumps([{"name":p["name"],"id":p["playerId"],"pts":p["stats"].get("pts")} for p in pteam]),flush=True);return None
+    assert sum(p["stats"]["pts"] for p in pteam)==72
+    fields="fgm fga fg3m fg3a ftm fta pts".split()
+    recovered=[];changes=[]
+    for p in s["players"]:
+        st=p["stats"]
+        if str(p["teamId"])==tid:
+            new={**st,**dict(zip(fields,names[key(p)]))}
+            if new!=st:
+                changes.append({"name":p["name"],"changes":{k:[st.get(k),new[k]] for k in fields if st.get(k)!=new[k]}})
+                p={**p,"stats":new,"originalStats":st,"recoveryReferences":refs,"recoveryMethod":"published_scoring_columns"}
+        recovered.append(p)
+    assert changes
+    for t,team in s["teams"].items():
+        group=[p["stats"] for p in recovered if str(p["teamId"])==t]
+        assert group and sum(st["pts"] for st in group)==team["stats"]["pts"]
+        for st in group:
+            assert st["pts"]==2*st["fgm"]+st["fg3m"]+st["ftm"]
+            assert st["fg3m"]<=st["fgm"]<=st["fga"] and st["ftm"]<=st["fta"] and st["fg3m"]<=st["fg3a"]<=st["fga"]
+    assert [sum(p["stats"][k] for p in recovered if str(p["teamId"])==tid) for k in fields]==[22,56,2,9,24,28,70]
+    assert len(recovered)==len({str(p["playerId"]) for p in recovered})
+    print("WNBA_HOUSTON_SCORING_CHANGES",json.dumps(changes,sort_keys=True),flush=True)
+    return {"players":recovered,"references":refs,"originalIssues":s["issues"],"withholdTeamIds":list(s["teams"]),"policy":"Published Houston scoring columns replace inconsistent shooting fields; original source retained and disputed team non-score fields withheld."}
+
 def main():
     totals=collections.Counter();coverage=[];sources=[];allids=set();score_evidence=[]
     for y in range(1997,2027):
@@ -330,6 +379,11 @@ def main():
                 if player_review:
                     reasons=[];counts["documentedPlayerBoxRecoveries"]+=1
                     print("WNBA_LIBERTY_RECOVERED",json.dumps({"sourceGameId":sid,"players":len(player_review["players"]),"references":player_review["references"]}),flush=True)
+            if sid=="1029700007" and set(reasons)=={"source_statistical_issues"}:
+                player_review=recover_houston(s,rows)
+                if player_review:
+                    reasons=[];counts["documentedPlayerBoxRecoveries"]+=1
+                    print("WNBA_HOUSTON_RECOVERED",json.dumps({"sourceGameId":sid,"players":len(player_review["players"]),"references":player_review["references"]}),flush=True)
             status="schedule_corroborated_candidate" if not reasons else "review_required"
             if sid in FINAL_SCORE_EVIDENCE:
                 ev=FINAL_SCORE_EVIDENCE[sid]
