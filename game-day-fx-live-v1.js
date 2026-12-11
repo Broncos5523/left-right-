@@ -5,7 +5,8 @@ if(!frame)return;
 const qs=new URLSearchParams(location.search),interval=5000,channel='game-day-fx';
 const clamp=n=>Math.max(0,Math.min(120,Number(n)||0));
 let game=null,detector=null,generation=0,poll=0,abort=null,stop=null,showing=false,suspended=false,status='waiting',lastEvent='',cursor=0;
-const pending=new Map();
+const pending=new Map(),accepted=new Set();
+let coreBaselined=false;
 let lastPollAt=0,lastSuccessAt=0,lastDetected='',lastFailure='',transport='poll',stream=null,watchdog=0,pilotUnsubscribe=null;
 function identify(href){
  try{
@@ -35,7 +36,7 @@ function clearQueue(){
 }
 function reset(){
  generation++;pilotUnsubscribe?.();pilotUnsubscribe=null;clearTimeout(poll);clearTimeout(watchdog);stream?.close();stream=null;transport='poll';if(abort)abort.abort();abort=null;
- clearQueue();if(stop)stop();stop=null;showing=false;game=null;detector=null;cursor=0;
+ clearQueue();accepted.clear();coreBaselined=false;if(stop)stop();stop=null;showing=false;game=null;detector=null;cursor=0;
 }
 // Do not celebrate a play that first arrives far behind the current game clock.
 // This uses GAME time, before the user's deliberate broadcast synchronization delay.
@@ -84,9 +85,10 @@ function schedule(record){
 function cancelCorrections(summary){
  const scores=new Map((summary?.header?.competitions?.[0]?.competitors||[]).map(x=>[String(x.team?.id||''),x.score==null||x.score===''?NaN:Number(x.score?.value??x.score)]));
  let changed=false;
- const turnoverIds=game?.league!=='nhl'&&Array.isArray(summary?.drives?.previous)&&g.ManCaveFootballTurnoverFX?new Set(g.ManCaveFootballTurnoverFX.extract(summary,game.league).map(e=>e.id)):null;
+ const turnoverIds=game?.league!=='nhl'&&Array.isArray(summary?.drives?.previous)&&g.ManCaveFootballTurnoverFX?new Set([...g.ManCaveFootballTurnoverFX.extract(summary,game.league).map(e=>e.id),...(summary.coreConfirmedEvents||[]).filter(e=>e.kind==='turnover').map(e=>String(e.play?.id||''))]):null;
  for(const [key,record] of pending){
-  const score=scores.get(record.event.tid);
+  const summaryScore=scores.get(record.event.tid),boardScore=Number(summary.scoreboardScores?.[record.event.tid]);
+  const score=record.event.source==='espn-core'&&Number.isFinite(boardScore)?Math.max(summaryScore,boardScore):summaryScore;
   if((record.event.turnover&&turnoverIds&&!turnoverIds.has(record.id))||(!record.event.turnover&&Number.isFinite(score)&&Number.isFinite(record.minimum)&&score<record.minimum)){clearTimeout(record.timer);pending.delete(key);changed=true}
  }
  if(changed){g.ManCaveSync?.clear(channel);for(const record of [...pending.values()].sort((a,b)=>a.at-b.at))schedule(record)}
@@ -100,6 +102,32 @@ function wallAge(event,summary,observed){
  }
  return null;
 }
+
+function coreEvents(summary,selected){
+ if(selected.league!=='nfl'||!Array.isArray(summary.coreConfirmedEvents))return [];
+ const entries=summary.coreConfirmedEvents,wasReady=coreBaselined;coreBaselined=true;
+ if(!wasReady){for(const e of entries)if(e.play?.id)accepted.add(String(e.play.id));return []}
+ const teams=new Map((summary.header?.competitions?.[0]?.competitors||[]).map(x=>[String(x.team?.id),x]));
+ const events=[];
+ for(const entry of entries){
+  const p=entry.play,id=String(p?.id||'');
+  if(!id.startsWith(selected.event)||accepted.has(id))continue;
+  if(entry.kind==='score'&&teams.has(String(entry.team))){
+   const tid=String(entry.team),side=teams.get(tid).homeAway,target=Number(p[side+'Score']),board=Number(summary.scoreboardScores?.[tid]);
+   if(!['home','away'].includes(side)||!Number.isFinite(target)||target<=0||target!==board)continue;
+   const synthetic={...summary,scoringPlays:[{...p,team:{id:tid},scoringPlay:true}],drives:{previous:[],current:{plays:[]}},plays:[]};
+   const e=g.ManCaveTouchdownFX.extract(synthetic,'nfl').find(e=>e.id===id&&e.tid===tid);
+   if(e)events.push({...e,confirmedScore:target,source:'espn-core'});
+  }else if(entry.kind==='turnover'&&teams.has(String(entry.offense))&&teams.has(String(entry.defense))&&entry.offense!==entry.defense){
+   const off=String(entry.offense),def=String(entry.defense),play={...p,start:{...p.start,team:{id:off}},end:{...p.end,team:{id:def}}};
+   const synthetic={...summary,scoringPlays:[],drives:{previous:[{id:'core-'+id,team:{id:off},result:/fumble/i.test(p.type?.text||'')?'FUMBLE':'INT',plays:[play]}],current:{id:'next-'+id,team:{id:def},plays:[]}}};
+   const e=g.ManCaveFootballTurnoverFX.extract(synthetic,'nfl').find(e=>e.id===id&&e.tid===def);
+   if(e)events.push({...e,source:'espn-core'});
+  }
+ }
+ return events;
+}
+
 function processSnapshots(snapshots,selected,key,localAt,shared,wall=false){
  for(const snap of snapshots){
   if(shared&&snap.seq<=cursor)continue;
@@ -108,7 +136,9 @@ function processSnapshots(snapshots,selected,key,localAt,shared,wall=false){
   if(shared)cursor=snap.seq;
   if(wall&&Date.now()-localAt(snap.seq)>30000){detector.ingest(summary,snap.seq);continue}
   const scores=cancelCorrections(summary);
-  for(const event of detector.ingest(summary,shared?snap.seq:Date.now())){
+  const normal=detector.ingest(summary,shared?snap.seq:Date.now());
+  const early=wall?coreEvents(summary,selected):[];
+  for(const event of [...normal,...early]){
    lastDetected=event.kind+' '+event.id+' '+(event.clock||'');
    const age=wall?wallAge(event,summary,snap.seq):eventAge(event,summary,selected.league);
    // The provider's play timestamp measures feed delay, not when the confirmed event arrived.
@@ -117,8 +147,8 @@ function processSnapshots(snapshots,selected,key,localAt,shared,wall=false){
    if(!wall&&age!==null&&age>90){lastFailure='Stale play: '+age+' game seconds';continue;}
    if(wall&&age!==null&&age>30000)console.info('Late confirmed realtime play',event.id,age+' ms');
    const record={id:event.id,event,minimum:event.confirmedScore??scores.get(event.tid),at:shared?localAt(snap.releaseAt):localAt(),shared:!!shared,generation:key,timer:0};
-   if(pending.has(record.id)||lastEvent===record.id)continue;
-   pending.set(record.id,record);schedule(record);
+   if(pending.has(record.id)||lastEvent===record.id||accepted.has(record.id))continue;
+   accepted.add(record.id);pending.set(record.id,record);schedule(record);
   }
  }
  if(!showing&&status!=='overlay-unavailable'&&status!=='expired')status='watching';
