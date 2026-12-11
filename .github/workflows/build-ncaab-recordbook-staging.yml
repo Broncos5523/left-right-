@@ -5,6 +5,7 @@ on:
     paths:
       - scripts/build-ncaab-recordbook-staging.py
       - scripts/build-ncaab-controller-index.py
+      - ncaab-encyclopedia-staging.html
       - scripts/audit-ncaab-statistical-integrity.py
       - .github/workflows/build-ncaab-recordbook-staging.yml
   workflow_dispatch:
@@ -21,12 +22,18 @@ jobs:
           sparse-checkout: |
             scripts/build-ncaab-recordbook-staging.py
             scripts/build-ncaab-controller-index.py
+            ncaab-encyclopedia-staging.html
             scripts/audit-ncaab-statistical-integrity.py
             historical-data/ncaab-gamebook/manifest.json
             historical-data/ncaab-gamebook/seasons
       - run: python3 scripts/build-ncaab-recordbook-staging.py
       - name: Build searchable player and school profiles
         run: python3 scripts/build-ncaab-controller-index.py
+      - name: Package and syntax-check mobile encyclopedia
+        run: |
+          cp ncaab-encyclopedia-staging.html ncaab-controller-staging/index.html
+          python3 -c 'import pathlib; s=pathlib.Path("ncaab-encyclopedia-staging.html").read_text(); pathlib.Path("/tmp/ncaab-browser.mjs").write_text(s.split("<script type=\"module\">")[1].split("</script>")[0])'
+          node --check /tmp/ncaab-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
