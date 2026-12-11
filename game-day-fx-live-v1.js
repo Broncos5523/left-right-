@@ -164,20 +164,22 @@ function startPilot(key){
  const feed=g.ManCaveRealtimeFeed;
  if(!feed){fallback('Shared realtime feed unavailable');return}
  pilotUnsubscribe=feed.subscribe(selected.league,selected.event,packet=>{
-  if(key!==generation||transport==='fallback')return;
+  if(key!==generation)return;
+  clearTimeout(poll);if(abort)abort.abort();
   lastPollAt=lastSuccessAt=Date.now();transport='push';
-  try{processSnapshots([packet],selected,key,t=>packet.localReleaseAt+t-packet.releaseAt,true,true)}
+  try{if(packet.recoveryBaseline){cursor=packet.seq;cancelCorrections(packet.summary);for(const e of detector.ingest(packet.summary,packet.seq))accepted.add(e.id);coreBaselined=false;coreEvents(packet.summary,selected);if(!showing)status='watching';return}processSnapshots([packet],selected,key,t=>packet.localReleaseAt+t-packet.releaseAt,true,true)}
   catch(error){fallback(String(error.message||error))}
  },(state,reason)=>{
-  if(key!==generation||transport==='fallback')return;
+  if(key!==generation)return;
   if(state==='fallback'){fallback(reason);return}
+  if(state==='push'){clearTimeout(poll);if(abort)abort.abort()}
   transport=state;lastPollAt=Date.now();
   if(state==='reconnecting'){status='feed-retrying';lastFailure=reason}
  });
  if(!pilotUnsubscribe)fallback('Realtime pilot not available');
 }
 async function tick(key){
- if(key!==generation||!game||suspended)return;
+ if(key!==generation||!game||suspended||transport==='push'||transport==='reconnecting')return;
  lastPollAt=Date.now();const selected={...game},at=Math.floor(Date.now()/interval)*interval+interval;
  const request=new AbortController();abort=request;
  const shared=g.ManCaveSharedSports;
@@ -191,13 +193,13 @@ async function tick(key){
    if(!response.ok)throw Error('ESPN '+response.status);
    snapshots=[{summary:await response.json()}];
   }
-  if(key!==generation||game?.key!==selected.key)return;
+  if(key!==generation||game?.key!==selected.key||request.signal.aborted||transport==='push'||transport==='reconnecting')return;
   lastSuccessAt=Date.now();
   processSnapshots(snapshots,selected,key,shared?t=>shared.localAt(t):()=>at,!!shared,transport==='fallback'&&!!shared);
- }catch(error){if(key===generation){status='feed-retrying';lastFailure=String(error.message||error);console.debug('Game Day FX feed retry',error)}}
+ }catch(error){if(key===generation&&!request.signal.aborted&&transport!=='push'){status='feed-retrying';lastFailure=String(error.message||error);console.debug('Game Day FX feed retry',error)}}
  finally{
   clearTimeout(timeout);if(abort===request)abort=null;
-  if(key===generation&&!suspended)poll=setTimeout(()=>tick(key),shared?1500:Math.max(200,interval-Date.now()%interval));
+  if(key===generation&&!suspended&&transport!=='push'&&transport!=='reconnecting')poll=setTimeout(()=>tick(key),shared?1500:Math.max(200,interval-Date.now()%interval));
  }
 }
 function refresh(){
