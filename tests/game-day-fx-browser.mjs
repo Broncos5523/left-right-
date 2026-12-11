@@ -343,6 +343,15 @@ try{
  await push(nextTD,mockNow);await advance(realtimePages,2400);
  for(const page of realtimePages)await until(page,event=>window.ManCaveGameDayFX.getState().lastEvent===event+'9992'&&window.ManCaveGameDayFX.getState().showing,realtimeEvent);
  console.log('PASS NFL actual three-receiver recovery: missed touchdown stays silent, next touchdown animates');
+ const footballFinal=structuredClone(nextTD);footballFinal.header.competitions[0].status={period:4,displayClock:'0:00',type:{state:'post',completed:true}};delete footballFinal.scoreboardStatus;delete footballFinal.scoreboardSituation;
+ await push(footballFinal,mockNow);await advance(realtimePages,8500);
+ assert.equal(await realtimePages[0].frameLocator('#board').locator('.band').textContent(),'RAIDER NATION');
+ assert.equal(await realtimePages[1].frameLocator('#board').locator('.band').textContent(),'BRONCOS COUNTRY');
+ // Explicitly reproduce the Vikings final-game banner from the reported TV.
+ const vikingsRally=await realtimePages[0].evaluate(d=>{const w=document.getElementById('board').contentWindow;w.setFootballBand(d,null,{team:{abbreviation:'MIN',name:'Vikings'}},'final');return w.document.querySelector('.band').textContent;},footballFinal);
+ assert.equal(vikingsRally,'SKOL VIKINGS');
+ console.log('PASS completed NFL game retains team rally, including SKOL VIKINGS');
+
 
 
  // Actual college football wings, six-panel Analytics and Game Day FX on one shared stream.
