@@ -114,7 +114,7 @@ class RealtimeJournal:
         self.clock=clock
         self.lock=RLock()
         self.games=OrderedDict()
-        self.seq=0
+        self.seq=self.clock()*1000
 
     def observe(self, league, event, summary):
         event=str(event)
@@ -155,14 +155,14 @@ class RealtimeJournal:
             game["events"].extend(fresh)
             return fresh
 
-    def read(self,league,event,since=0):
+    def read(self,league,event,since=None):
         with self.lock:
             game=self.games.get((league,str(event)))
             events=list(game["events"]) if game else []
             now=self.clock()
-            cursor=events[-1]["seq"] if events else self.seq
+            cursor=self.seq
             # New clients baseline; reconnects receive unexpired missed events only.
             return {"league":league,"event":str(event),"serverNow":now,"cursor":cursor,
                     "observedAt":game["lastObserved"] if game else None,
-                    "events":[e for e in events if since and e["seq"]>since and e["expiresAt"]>now],
+                    "events":[e for e in events if since is not None and e["seq"]>since and e["expiresAt"]>now],
                     "mode":"shadow-candidates"}
