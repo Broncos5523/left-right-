@@ -23,11 +23,25 @@ def valid_player(s):
     return not all(s.get(k) is not None for k in ("reb","oreb","dreb")) or s["reb"]==s["oreb"]+s["dreb"]
 def main():
     reports=[]
+    baseline=read(ROOT/"manifest.json")["coverage"]
+    legacy_gaps=[]
+    for y in (1963,1989,1993,1995):
+        games=[g for p in sorted((ROOT/"seasons"/str(y)).glob("[0-9][0-9].json")) for g in read(p)["games"]]
+        assert len(games)==baseline[str(y)]["games"],("incomplete legacy checkout",y,len(games))
+        assert len({g["game"][0] for g in games})==len(games),("duplicate legacy game",y)
+        gaps=[g["game"] for g in games if not g["players"]]
+        assert len(gaps)==baseline[str(y)]["games"]-baseline[str(y)]["gamesWithPlayerRows"],("legacy gap count mismatch",y)
+        for gid,date,phase,h,a,hs,away in gaps:
+            row={"year":y,"gameId":gid,"date":date,"phase":phase,"homeTeamId":h,"awayTeamId":a,"homeScore":hs,"awayScore":away,"status":"missing_player_rows"}
+            legacy_gaps.append(row)
+            print("NBA_LEGACY_GAP",json.dumps(row,sort_keys=True),flush=True)
+    put(OUT/"legacy-missing-games.json",{"games":legacy_gaps,"productionPromotionAllowed":False})
     for y in (1997,1999,2000,2001,2003,2004,2005,2010,2012,2018,2022,2027):
         old={}
         for p in sorted((ROOT/"seasons"/str(y)).glob("[0-9][0-9].json")):
             for g in read(p)["games"]:
                 gid=ident(g["game"][0]);assert gid not in old;old[gid]=g
+        assert len(old)==baseline[str(y)]["games"] and len(old)>0,("incomplete season checkout",y,len(old),baseline[str(y)]["games"])
         url=BASE+f"player_game_logs_{y}.csv"
         with urllib.request.urlopen(url,timeout=120) as r:raw=r.read(25_000_001)
         assert len(raw)<25_000_001
