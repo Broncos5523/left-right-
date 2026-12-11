@@ -53,25 +53,28 @@ function eventAge(event,summary,league){
 }
 function show(record){
  if(!pending.has(record.id)||record.generation!==generation||identify()?.key!==game?.key||!settings(game.league).enabled)return;
- // Catch-up retains only the newest due celebration, rather than replaying a backlog.
- for(const [key,item] of pending)if(item.at<=record.at){clearTimeout(item.timer);pending.delete(key)}
+ const fullDuration=game.league==='nhl'?(record.event.special==='hat'?10000:record.event.special==='pp'?5000:8000):8000;
+ const delay=g.ManCaveSync?.managed?g.ManCaveSync.delay:settings(game.league).delay;
+ const start=record.at+delay*1000;
+ const duration=Math.min(fullDuration,Math.max(0,start+fullDuration-Date.now()));
+ if(Date.now()<start){record.timer=setTimeout(()=>show(record),start-Date.now());return}
+ if(duration<=0){pending.delete(record.id);lastFailure='Takeover expired before display: '+record.id;status='expired';return}
+ // Preserve the pending event if the iframe is between documents. Retry within the
+ // original shared window; never restart a full animation or replay a stale event.
  try{
   const doc=frame.contentDocument;
-  if(!doc?.body||identify(doc.location.href)?.key!==game.key){status='overlay-unavailable';lastFailure='Assigned iframe not ready';return;}
+  if(!doc?.body||identify(doc.location.href)?.key!==game.key){status='overlay-unavailable';lastFailure='Assigned iframe not ready';record.timer=setTimeout(()=>show(record),Math.min(200,duration));return;}
   if(stop)stop();
   const kind=location.pathname.endsWith('/analytics-tv.html')?'analytics':'wing';
-  const fullDuration=game.league==='nhl'?(record.event.special==='hat'?10000:record.event.special==='pp'?5000:8000):8000;
-  const delay=g.ManCaveSync?.managed?g.ManCaveSync.delay:settings(game.league).delay;
-  const duration=record.shared?g.ManCaveSharedSports.remaining(record.at,delay,fullDuration):fullDuration;
-  if(duration<=0){lastEvent=record.id;status='expired';return}
   const remove=renderer().mount(doc.body,kind,record.event,duration,{fixed:true});
   const overlay=doc.body.lastElementChild;
   if(overlay?.classList.contains(game.league==='nhl'?'nhlgfx':'tdfx'))overlay.style.position='fixed';
-  showing=true;lastEvent=record.id;status='celebrating';
+  for(const [key,item] of pending)if(item.at<=record.at){clearTimeout(item.timer);pending.delete(key)}
+  showing=true;lastEvent=record.id;lastFailure='';status='celebrating';
   let ended=false;
   const timer=setTimeout(()=>{if(!ended){ended=true;remove();showing=false;status='watching'}},duration);
   stop=()=>{if(ended)return;ended=true;clearTimeout(timer);remove();showing=false};
- }catch(error){status='overlay-unavailable';lastFailure=String(error.message||error);console.debug('Game Day FX overlay',error)}
+ }catch(error){status='overlay-unavailable';lastFailure=String(error.message||error);console.debug('Game Day FX overlay',error);record.timer=setTimeout(()=>show(record),Math.min(200,duration))}
 }
 function schedule(record){
  clearTimeout(record.timer);
@@ -120,7 +123,7 @@ async function tick(key){
     pending.set(record.id,record);schedule(record);
    }
   }
-  if(!showing)status='watching';
+  if(!showing&&status!=='overlay-unavailable'&&status!=='expired')status='watching';
  }catch(error){if(key===generation){status='feed-retrying';lastFailure=String(error.message||error);console.debug('Game Day FX feed retry',error)}}
  finally{
   clearTimeout(timeout);if(abort===request)abort=null;
@@ -152,7 +155,7 @@ if(qs.get('fxdebug')==='1'){
  const draw=()=>{const s=g.ManCaveGameDayFX.getState(),ago=t=>t?Math.max(0,Math.round((Date.now()-t)/1000))+'s ago':'never';panel.textContent=[s.version,s.game||'No game',s.status+' · '+(s.enabled?'enabled':'disabled')+' · delay '+s.delay+'s','Poll: '+ago(s.lastPollAt)+' · OK: '+ago(s.lastSuccessAt),'Detected: '+(s.lastDetected||'none'),'Last event: '+(s.lastEvent||'none'),s.lastFailure].filter(Boolean).join('\n')};draw();setInterval(draw,1000);
 }
 new MutationObserver(refresh).observe(frame,{attributes:true,attributeFilter:['src']});
-frame.addEventListener('load',()=>{if(stop)stop();stop=null;showing=false;refresh()});
+frame.addEventListener('load',()=>{if(stop)stop();stop=null;showing=false;refresh();for(const record of pending.values())if(record.at+(g.ManCaveSync?.managed?g.ManCaveSync.delay:settings(game.league).delay)*1000<=Date.now())show(record)});
 for(const event of ['mancave-td-config','mancave-nhl-fx-config','mancave-live-sync'])g.addEventListener(event,refresh);
 g.addEventListener('pagehide',()=>{suspended=true;reset();status='paused'});
 g.addEventListener('pageshow',event=>{if(event.persisted){suspended=false;refresh()}});
