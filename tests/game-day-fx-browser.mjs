@@ -254,6 +254,39 @@ try{
  for(const page of pages)assert.equal(await page.frameLocator('#board').locator('.tdfx-turnover').count(),0);
  console.log('PASS zero-delay actual ESPN interception type and receiver-ready retry within original shared window');
 
+
+ // Run actual NFL board frames with a mocked push transport, not placeholder frames.
+ const realtimeEvent='401999001',realtimePages=[];
+ for(const side of ['left','right','analytics']){
+  const ctx=await context({width:1920,height:1080},{[side]:{...footballAssignment(side),liveSync:0}});contexts.push(ctx);
+  await ctx.unroute('**/team-board.html?*');await ctx.unroute('**/analytics-32-inch-*.html?*');
+  await ctx.addInitScript(()=>{
+   window.__PUSH_STREAMS__=[];
+   window.EventSource=class{
+    constructor(url){this.url=url;this.handlers={};window.__PUSH_STREAMS__.push(this)}
+    addEventListener(name,fn){this.handlers[name]=fn}
+    close(){this.closed=true}
+   };
+  });
+  await ctx.route('https://man-cave-realtime-engine.onrender.com/realtime/v1/clock',r=>r.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({serverNow:mockNow})}));
+  const page=await ctx.newPage();realtimePages.push(page);const t=new Date(mockNow);await page.clock.install({time:t});await page.clock.pauseAt(t);
+  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?realtime=1&fxRelease='+release);
+  await until(page,()=>window.__PUSH_STREAMS__.some(x=>!x.closed&&x.handlers.football));
+  await page.frameLocator('#board').locator('body').waitFor();
+ }
+ const push=async(d,seq)=>{for(const page of realtimePages)await page.evaluate(({d,seq,event})=>{
+  const packet={league:'nfl',event,serverNow:seq,provider:{mode:'primary'},snapshots:[{seq,releaseAt:seq+2000,summary:d}]};
+  window.__PUSH_STREAMS__.filter(s=>!s.closed).forEach(s=>s.handlers.football?.({data:JSON.stringify(packet)}));
+ },{d,seq,event:realtimeEvent})};
+ const b=football();await push(b,mockNow);await advance(realtimePages,2100);
+ const newSeq=mockNow;const n=football({score:6,plays:['push-td']});await push(n,newSeq);await advance(realtimePages,2100);
+ for(let i=0;i<realtimePages.length;i++){
+  const page=realtimePages[i];await until(page,({i,seq})=>{const w=document.getElementById('board').contentWindow;return (i===2?w.__ManCaveAnalyticsSync:w.__LR_NFL_SYNC__)?.snapshotSeq===seq},{i,seq:newSeq});
+  assert.equal(await page.evaluate(()=>window.__PUSH_STREAMS__.filter(x=>!x.closed).length),1,'One shared push stream per receiver');
+  assert.equal(await page.evaluate(()=>window.ManCaveGameDayFX.getState().transport),'push');
+ }
+ console.log('PASS NFL real board frames: identical push snapshot sequence across wings and Analytics, one stream per receiver');
+
  const initial={left:footballAssignment('left'),right:footballAssignment('right'),analytics:footballAssignment('analytics'),third:{type:'broncos-legends',view:'random'}};
  const ctx=await context({width:390,height:844},initial);contexts.push(ctx);const phone=await ctx.newPage();phone.on('pageerror',e=>errors.push(String(e)));
  await phone.goto(base+'/game-wall-v47-home-screen.html?fxRelease='+release);await phone.waitForFunction(()=>window.ManCaveBridge?.wingStatus?.().connected);
