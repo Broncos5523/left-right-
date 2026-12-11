@@ -82,4 +82,35 @@ class StreamTests(unittest.TestCase):
             server.shutdown()
             server.server_close()
 
+    def test_nfl_pilot_snapshots_shared_release(self):
+        source={"plays":[]}
+        def fake_fetch(url):return snapshot(list(source["plays"]))
+        relay.REALTIME=RealtimeJournal()
+        relay.REALTIME_ROUTER=ProviderRouter(fake_fetch,relay.REALTIME,interval=0.1)
+        server=relay.ThreadingHTTPServer(("127.0.0.1",0),relay.Handler)
+        threading.Thread(target=server.serve_forever,daemon=True).start()
+        url="http://127.0.0.1:"+str(server.server_port)+"/realtime/v1/football/"+EVENT
+        clients=[]
+        try:
+            for i in range(3):
+                clients.append(urllib.request.urlopen(url,timeout=6))
+            baseline=[read_packet(c) for c in clients]
+            self.assertTrue(all(p["snapshots"] for p in baseline))
+            source["plays"].append({"id":"int2","type":{"text":"Pass Interception Return"}})
+            def receive(c):
+                for i in range(6):
+                    p=read_packet(c)
+                    for snap in p["snapshots"]:
+                        if snap["summary"]["plays"]:return snap
+                raise AssertionError("No new snapshot")
+            with ThreadPoolExecutor(max_workers=3) as pool:
+                records=list(pool.map(receive,clients))
+            self.assertEqual(len({p["seq"] for p in records}),1)
+            self.assertEqual(len({p["releaseAt"] for p in records}),1)
+            self.assertEqual(records[0]["releaseAt"]-records[0]["seq"],2000)
+            self.assertEqual(records[0]["summary"]["plays"][0]["id"],"int2")
+        finally:
+            for c in clients:c.close()
+            server.shutdown();server.server_close()
+
 if __name__=="__main__":unittest.main()
