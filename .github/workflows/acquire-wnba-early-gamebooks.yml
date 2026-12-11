@@ -5,6 +5,7 @@ on:
     paths:
       - scripts/acquire-wnba-early-gamebooks.py
       - scripts/reconcile-wnba-early-gamebooks.py
+      - scripts/stage-wnba-unified-gamebooks.py
       - .github/workflows/acquire-wnba-early-gamebooks.yml
   workflow_dispatch:
 permissions:
@@ -22,10 +23,12 @@ jobs:
             historical-data/wnba-gamebook
       - run: python3 scripts/acquire-wnba-early-gamebooks.py
       - run: python3 scripts/reconcile-wnba-early-gamebooks.py
+      - run: python3 scripts/stage-wnba-unified-gamebooks.py
       - uses: actions/upload-artifact@v4
         with:
           name: wnba-early-gamebooks
           path: |
             wnba-early-gamebooks/
             wnba-early-reconciliation/
+            wnba-unified-staging/
           if-no-files-found: error
