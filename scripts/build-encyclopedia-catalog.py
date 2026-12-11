@@ -9,7 +9,7 @@ def read(path):
 def manifest(folder):
     p=ROOT/folder/"manifest.json"
     return (str(p),read(p)) if p.is_file() else (None,None)
-def notes(m):return m.get("limitations") or m.get("coverageNote") or m.get("note")
+def notes(m):return m.get("limitations") or m.get("coverageNote") or m.get("note") or m.get("policy")
 def gamebook(folder,league):
     path,m=manifest(folder)
     if m is None:return {"status":"notPublished"}
@@ -21,7 +21,7 @@ def gamebook(folder,league):
     assert isinstance(count,int) and count>0,(folder,count)
     # NFL manifest lists detailed box-score coverage only, not early historical result counts.
     if league!="NFL":assert count==sum(r.get("games",0) for r in rows),(folder,count)
-    years=m.get("gameYears") or [rows[0]["year"],rows[-1]["year"]]
+    years=m.get("gameYears") or m.get("years") or [rows[0]["year"],rows[-1]["year"]]
     detail=[]
     for r in rows:
         y=r["year"]
@@ -44,8 +44,10 @@ def main():
     result["MLB"]["individualGamebook"]=gamebook("mlb-player-gamebook","MLB")
     result["NHL"]["modernSeasonArchive"]={"manifest":manifest("nhl-modern")[0],"status":"published" if manifest("nhl-modern")[1] else "notPublished","mergedWithLegacy":False}
     count=sum(v["gamebook"].get("games",0) for v in result.values())
-    assert count>=348159,count
+    assert count>=514318,count
+    assert all(v["gamebook"]["status"]=="published" for v in result.values()),"missing one or more league gamebooks"
     out={"schema":1,"policy":"Catalog reflects published manifest coverage, not official completeness. Null is unknown; no automatic cross-provider ID mapping or season equivalence. Recordbook sources are coverage-bounded and require attribution.","totalPublishedGameResults":count,"leagues":result}
+    out["supplementalGamebooks"]={"negroLeagues":gamebook("negro-leagues-gamebook","MLB")}
     OUT.write_text(json.dumps(out,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
     print("Catalog:",count,"games;",sum(v["gamebook"]["status"]=="published" for v in result.values()),"published league gamebooks")
 if __name__=="__main__":main()
