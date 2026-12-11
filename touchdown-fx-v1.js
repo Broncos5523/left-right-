@@ -182,7 +182,9 @@ function extract(d,league='nfl'){
  const currentLast=arr(current?.plays).filter(p=>p.id&&!/end of|timeout|two.minute warning/i.test(String(p.type?.text||''))).at(-1);
  const currentResult=[current?.result?.text,current?.result?.displayName,current?.result?.abbreviation,current?.result].filter(x=>typeof x==='string').join(' ');
  const currentType=String(currentLast?.type?.text||currentLast?.type?.abbreviation||'');
- if(current?.id&&!prior.some(x=>x.id===current.id)&&(/\binterception\b|\bINT\b/i.test(currentResult)||/^(?:pass )?(?:interception|intercepted pass)(?: return)?$/i.test(currentType)))prior.push(current);
+ const currentOff=id(current?.team?.id),currentEnd=id(currentLast?.end?.team?.id||currentLast?.end?.possessionTeam?.id||currentLast?.possessionTeam?.id);
+ const currentFumble=/fumble recovery\s*\(opponent\)/i.test(currentType)&&teams.has(currentOff)&&teams.has(currentEnd)&&currentEnd!==currentOff;
+ if(current?.id&&!prior.some(x=>x.id===current.id)&&(/\binterception\b|\bINT\b/i.test(currentResult)||/^(?:pass )?(?:interception|intercepted pass)(?: return)?$/i.test(currentType)||currentFumble))prior.push(current);
  const drives=[...prior,...(current&&!prior.some(x=>x.id===current.id)?[current]:[])],out=[];
  const scoring=new Set(arr(d.scoringPlays).map(p=>id(p.id)));
  for(let i=0;i<prior.length;i++){
@@ -198,7 +200,7 @@ function extract(d,league='nfl'){
   const type=String(p.type?.text||p.type?.abbreviation||'');
   const intResult=/\binterception\b|\bINT\b/i.test(result);
   const explicitInt=/interception|intercepted/i.test(type)||/\bintercepted by\b|\bpass intercepted\b/i.test(desc);
-  const fumResult=/\bfumble\b/i.test(result),downsResult=/turnover on downs|\bdowns\b/i.test(result);
+  const fumResult=/\bfumble\b/i.test(result)||(/fumble recovery\s*\(opponent\)/i.test(type)&&id(p.end?.team?.id||p.end?.possessionTeam?.id||p.possessionTeam?.id)===opponent),downsResult=/turnover on downs|\bdowns\b/i.test(result);
   const explicitDowns=/turnover on downs/i.test(desc);
   const kind=(intResult&&/intercept/i.test(desc))||explicitInt?'int':fumResult&&/fumble/i.test(desc)?'fum':(downsResult||explicitDowns)&&(Number(p.start?.down??p.down)===4||explicitDowns)?'downs':'';
   if(!kind)continue;
