@@ -1,0 +1,28 @@
+name: Audit NFL historical passing recovery
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/audit-nfl-passing-recovery.py
+      - .github/workflows/audit-nfl-passing-recovery.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            historical-data/nfl-gamebook
+      - name: Audit historical NFL passing bounds
+        run: python3 scripts/audit-nfl-passing-recovery.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nfl-passing-recovery-audit
+          path: nfl-passing-recovery-audit/
+          if-no-files-found: error
