@@ -13,6 +13,12 @@ CORRECTIONS={
 "260728019":{"year":2006,"date":"2006-07-28","sourceId":"1020600182","home":"Chicago Sky","away":"Minnesota Lynx","original":[83,65],"corrected":[79,65],"references":["https://www.basketball-reference.com/wnba/years/2006-schedule.html","https://www.statmuse.com/wnba/game/7-28-2006-min-at-chi-5604"]}}
 CORRECTIONS["270613016"]={"year":2007,"date":"2007-06-13","sourceId":"1020700052","home":"Washington Mystics","away":"Phoenix Mercury","original":[86,70],"corrected":[86,69],"references":["https://www.basketball-reference.com/wnba/years/2007_games.html","https://wnba.acrossthetimeline.com/games/1020700052/"]}
 DUPLICATE_ALIAS={"alias":"310604005","canonical":"400182104","sourceId":"1021100004","date":"2011-06-04","references":["https://www.basketball-reference.com/wnba/years/2011_games.html","https://wnba.acrossthetimeline.com/seasons/2011/games/regular/"]}
+# Independently documented source IDs for incomplete/suspended games already in ESPN.
+INCOMPLETE_ALIASES={
+"270620018":{"year":2007,"sourceId":"1020700070","date":"2007-06-20","sourceDate":"2007-06-20","home":"Connecticut Sun","away":"New York Liberty","scores":[73,76],"references":["https://wnba.acrossthetimeline.com/games/1020700070/","https://www.basketball-reference.com/wnba/years/2007_games.html"]},
+"290709009":{"year":2009,"sourceId":"1020900070","date":"2009-07-09","sourceDate":"2009-07-09","home":"New York Liberty","away":"Los Angeles Sparks","scores":[60,69],"references":["https://www.wnba.com/game/las-vs-nyl-1020900070/box-score","https://wnba.acrossthetimeline.com/games/1020900070/"]},
+"401156333":{"year":2019,"sourceId":"1021900079","date":"2019-08-05","sourceDate":"2019-07-05","home":"Las Vegas Aces","away":"Washington Mystics","scores":[70,99],"references":["https://pr.nba.com/mystics-aces-resumption/","https://www.wnba.com/news/washington-tops-vegas-in-earthquake-delayed-game-99-70"]}}
+FORFEIT={"year":2018,"date":"2018-08-03","sourceId":"1021800162","winner":"Washington Mystics","loser":"Las Vegas Aces","status":"forfeit_no_play","countsInStandings":True,"countsAsPlayedGame":False,"references":["https://pr.nba.com/las-vegas-aces-forfeit-game-vs-washington-mystics/","https://www.wnba.com/news/las-vegas-aces-forfeit-game-vs-washington-mystics"]}
 def day(v):
     s=str(v).strip()
     for fmt in ("%Y-%m-%d","%b %d, %Y","%B %d, %Y","%m/%d/%Y"):
@@ -137,6 +143,16 @@ def main():
                     g={**g,"homeScore":correction["corrected"][0],"awayScore":correction["corrected"][1]}
                     counts["documentedScoreCorrections"]+=1
                     print("WNBA_SCORE_CORRECTION",eid,json.dumps(correction,sort_keys=True),flush=True)
+                incomplete=INCOMPLETE_ALIASES.get(eid)
+                if incomplete:
+                    assert sid is None and y==incomplete["year"] and day(g["date"])==incomplete["date"]
+                    assert g["phase"]=="REG" and [g["home"],g["away"]]==[incomplete["home"],incomplete["away"]]
+                    assert [g["homeScore"],g["awayScore"]]==incomplete["scores"]
+                    sid=incomplete["sourceId"];candidate=new[sid]
+                    assert sid not in exact.values() and candidate["issues"] and candidate["phase"]=="REG"
+                    assert day(candidate["dateSource"])==incomplete["sourceDate"] and espn_valid(g)
+                    counts["documentedIncompleteAliases"]+=1
+                    print("WNBA_INCOMPLETE_ALIAS",eid,json.dumps(incomplete,sort_keys=True),flush=True)
                 s=new.get(sid)
                 if eid==DUPLICATE_ALIAS["canonical"]:
                     assert sid==DUPLICATE_ALIAS["sourceId"] and source_valid(s) and day(s["dateSource"])==DUPLICATE_ALIAS["date"] and s["phase"]==g["phase"]
@@ -151,26 +167,35 @@ def main():
                 if recovered:
                     selection="wnba_stats";counts["documentedBoxRecoveries"]+=1
                 counts["existingGames"]+=1
-                counts["exactMatches"]+=s is not None and not correction
+                counts["exactMatches"]+=s is not None and not correction and not incomplete
                 counts["sourceSelected" if selection=="wnba_stats" else "espnSelected" if selection=="espn" else "noValidatedPlayerBox"]+=1
                 if s is not None and not s["players"] and selection=="espn":counts["emptySourcePlayerBoxRecovered"]+=1
                 if s is not None and s["issues"] and selection=="espn":counts["sourceIssueFallback"]+=1
                 chosen=recovered if recovered else s["players"] if selection=="wnba_stats" else g["players"] if selection=="espn" else []
                 counts["selectedPlayerRows"]+=len(chosen)
-                rows.append({"gameId":canonical,"year":y,"date":g["date"],"phase":g["phase"],"espnGameId":eid,"espnGameAliases":[DUPLICATE_ALIAS["alias"]] if eid==DUPLICATE_ALIAS["canonical"] else [],"wnbaStatsGameId":sid,"playerProvider":selection,"playerIdNamespace":selection,"players":chosen,"espnTeams":{"homeId":g["homeId"],"awayId":g["awayId"],"home":g["home"],"away":g["away"],"homeScore":g["homeScore"],"awayScore":g["awayScore"]},"espnTeamStats":g.get("teamStats"),"wnbaStatsTeams":s["teams"] if s else None,"sourceIssues":s["issues"] if s else [],"playerRecovery":{"references":RECOVERY_REFERENCES,"sourceIssuesRetained":True,"unresolvedFields":["Merlakia Jones fga","Chasity Melvin tov"]} if recovered else None,"scoreCorrection":{**correction,"originalEspnScores":correction["original"]} if correction else None,"productionPromotionAllowed":False})
+                rows.append({"gameId":canonical,"year":y,"date":g["date"],"phase":g["phase"],"espnGameId":eid,"espnGameAliases":[DUPLICATE_ALIAS["alias"]] if eid==DUPLICATE_ALIAS["canonical"] else [],"wnbaStatsGameId":sid,"playerProvider":selection,"playerIdNamespace":selection,"players":chosen,"espnTeams":{"homeId":g["homeId"],"awayId":g["awayId"],"home":g["home"],"away":g["away"],"homeScore":g["homeScore"],"awayScore":g["awayScore"]},"espnTeamStats":g.get("teamStats"),"wnbaStatsTeams":s["teams"] if s else None,"sourceIssues":s["issues"] if s else [],"incompleteSourceAlias":incomplete,"incompleteSourceEvidence":s if incomplete else None,"playerRecovery":{"references":RECOVERY_REFERENCES,"sourceIssuesRetained":True,"unresolvedFields":["Merlakia Jones fga","Chasity Melvin tov"]} if recovered else None,"scoreCorrection":{**correction,"originalEspnScores":correction["original"]} if correction else None,"productionPromotionAllowed":False})
             for sid,s in new.items():
                 if sid in used:continue
+                if sid==FORFEIT["sourceId"]:
+                    assert y==FORFEIT["year"] and day(s["dateSource"])==FORFEIT["date"]
+                    assert not s["players"] and len(s["teams"])==2 and all(t["stats"]["pts"]==0 for t in s["teams"].values())
+                    assert {t["name"] for t in s["teams"].values()}=={FORFEIT["winner"],FORFEIT["loser"]}
+                    put(OUT/"administrative-forfeit.json",{"resolution":FORFEIT,"rawSource":s,"productionPromotionAllowed":False})
+                    counts["administrativeForfeits"]+=1
+                    print("WNBA_ADMINISTRATIVE_FORFEIT",json.dumps(FORFEIT,sort_keys=True),flush=True)
+                    continue
                 ix=index[sid]
                 counts["unmatchedSourceGames"]+=1
                 counts["unmatchedSourceStatChecksPassed"]+=source_valid(s)
                 candidates.append({"gameId":"wnba_stats:"+sid,"year":y,"identityStatus":ix["status"],"sourceGame":s,"productionPromotionAllowed":False})
-            assert len(rows)==len(old) and len(candidates)+len(used)==len(new)
+            assert len(rows)==len(old) and len(candidates)+len(used)+counts["administrativeForfeits"]==len(new)
             assert counts["sourceSelected"]+counts["espnSelected"]+counts["noValidatedPlayerBox"]==len(old)
             report={"year":y,**counts,"sourceGames":len(new),"seasonFileSha256":put(OUT/"seasons"/f"{y}.json",{"year":y,"existingSpine":rows,"unmatchedCandidates":candidates})}
             totals.update(counts);coverage.append(report)
             print("WNBA_STAGE_SEASON",json.dumps(report,sort_keys=True),flush=True)
     assert len(coverage)==30 and len(seen)==len(all_old)
     assert totals["documentedScoreCorrections"]==len(CORRECTIONS)
+    assert totals["documentedIncompleteAliases"]==len(INCOMPLETE_ALIASES) and totals["administrativeForfeits"]==1
     assert totals["duplicateEspnGamesRemoved"]==1
     report={"schema":1,"coverage":coverage,"totals":dict(totals),"sourceGames":len(all_new),"existingGames":len(all_old),"productionPromotionAllowed":False,"policy":"One selected player provider per existing game. Unmatched source games remain candidates. Provider player IDs are not interchangeable; career aggregation requires a validated crosswalk. Statistical checks do not guarantee all metrics or participants. ESPN and WNBA Stats team rows remain separate. Explicit reviewed score corrections retain original scores, corroborating references and source IDs; corrected matches counted separately."}
     put(OUT/"manifest.json",report)
