@@ -305,6 +305,19 @@ try{
  await push(fum,mockNow);await advance(realtimePages,2100);
  for(const p of realtimePages){await until(p,()=>window.ManCaveGameDayFX.getState().lastEvent==='4018731092955'&&window.ManCaveGameDayFX.getState().showing);assert.equal(await p.frameLocator('#board').locator('.tdfx-turnover').count(),1)}
  console.log('PASS actual opponent recovery schema: delayed wallclock, no next drive, all three receivers display fumble takeover');
+ await advance(realtimePages,8000);
+ const fourth=structuredClone(fum);
+ fourth.scoreboardSituation={down:4,distance:4,possession:'7',downDistanceText:'4th & 4 at LV 30',lastPlay:{id:'new-run',type:{text:'Rush'},text:'Rushing play'}};
+ fourth.scoreboardStatus={period:3,displayClock:'3:45',type:{state:'in'}};
+ fourth.situation=fourth.scoreboardSituation;
+ await push(fourth,mockNow);await advance(realtimePages,2100);
+ for(const p of realtimePages.slice(0,2))assert.equal(await p.frameLocator('#board').locator('.band').textContent(),'4TH DOWN');
+ const fg=structuredClone(fourth);fg.header.competitions[0].competitors.find(x=>x.homeAway==='home').score='9';
+ fg.scoringPlays.push({id:'4018731093089',type:{id:'59',text:'Field Goal Good',abbreviation:'FG'},text:'Andy Borregales 60 Yd Field Goal',team:{id:'7'},scoringPlay:true,scoreValue:3,period:{number:4},clock:{displayValue:'14:56'}});
+ await push(fg,mockNow);await advance(realtimePages,2100);
+ for(const p of realtimePages){await until(p,()=>window.ManCaveGameDayFX.getState().lastEvent==='4018731093089'&&window.ManCaveGameDayFX.getState().showing);assert.equal(await p.frameLocator('#board').locator('.tdfx').count(),1)}
+ console.log('PASS live fourth-down scoreboard situation and actual field-goal scoring schema on shared push feed');
+
 
 
  const initial={left:footballAssignment('left'),right:footballAssignment('right'),analytics:footballAssignment('analytics'),third:{type:'broncos-legends',view:'random'}};
