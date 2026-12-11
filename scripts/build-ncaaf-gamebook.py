@@ -4,7 +4,31 @@ import collections,concurrent.futures,csv,io,json,math,pathlib,urllib.request,ur
 ROOT=pathlib.Path("historical-data/ncaaf-gamebook")
 BASE="https://github.com/sportsdataverse/sportsdataverse-data/releases/download/"
 SOURCE="https://github.com/sportsdataverse/cfbfastR-cfb-data"
-FIELDS={"passing":["passing_yards","passing_touchdowns","interceptions"],"rushing":["rushing_attempts","rushing_yards","rushing_touchdowns"],"receiving":["receptions","receiving_yards","receiving_touchdowns"],"defensive":["total_tackles","solo_tackles","sacks","tackles_for_loss","passes_defended"],"interceptions":["interceptions","interception_yards","interception_touchdowns"]}
+# Explicit mappings verified against actual 2005, 2015 and 2025 source headers.
+# Do not sum longest plays, percentages or QBR as counting totals.
+SOURCE_FIELDS={
+ "passing":{"passing_yards":"passingYards","passing_touchdowns":"passingTouchdowns","interceptions":"interceptions","completions":("completions/passingAttempts",0),"passing_attempts":("completions/passingAttempts",1)},
+ "rushing":{"rushing_attempts":"rushingAttempts","rushing_yards":"rushingYards","rushing_touchdowns":"rushingTouchdowns"},
+ "receiving":{"receptions":"receptions","receiving_yards":"receivingYards","receiving_touchdowns":"receivingTouchdowns"},
+ "defensive":{"total_tackles":"totalTackles","solo_tackles":"soloTackles","sacks":"sacks","tackles_for_loss":"tacklesForLoss","passes_defended":"passesDefended","hurries":"hurries","defensive_touchdowns":"defensiveTouchdowns"},
+ "interceptions":{"interceptions":"interceptions","interception_yards":"interceptionYards","interception_touchdowns":"interceptionTouchdowns"},
+ "fumbles":{"fumbles":"fumbles","fumbles_lost":"fumblesLost","fumbles_recovered":"fumblesRecovered"},
+ "kickReturns":{"kick_returns":"kickReturns","kick_return_yards":"kickReturnYards","kick_return_touchdowns":"kickReturnTouchdowns"},
+ "puntReturns":{"punt_returns":"puntReturns","punt_return_yards":"puntReturnYards","punt_return_touchdowns":"puntReturnTouchdowns"},
+ "kicking":{"field_goals_made":("fieldGoalsMade/fieldGoalAttempts",0),"field_goal_attempts":("fieldGoalsMade/fieldGoalAttempts",1),"extra_points_made":("extraPointsMade/extraPointAttempts",0),"extra_point_attempts":("extraPointsMade/extraPointAttempts",1),"total_kicking_points":"totalKickingPoints"},
+ "punting":{"punts":"punts","punt_yards":"puntYards","touchbacks":"touchbacks","punts_inside_20":"puntsInside20"},
+}
+FIELDS={c:list(fields) for c,fields in SOURCE_FIELDS.items()}
+def source_value(row,field):
+    if isinstance(field,tuple):
+        raw=row.get(field[0])
+        parts=str(raw or "").split("/")
+        if len(parts)!=2:return None
+        made,attempted=map(num,parts)
+        if not isinstance(made,int) or not isinstance(attempted,int) or not 0<=made<=attempted:return None
+        return (made,attempted)[field[1]]
+    return num(row.get(field))
+
 def load(tag,stem,y):
     url=BASE+tag+"/"+stem+"_"+str(y)+".csv"
     try:
@@ -53,7 +77,7 @@ def main():
                 if gid not in games or not pid or not tid or not name or cat not in FIELDS or num(r.get("season"))!=y:skipped["unlinkedOrUnsupported"]+=1;continue
                 if tid not in (games[gid]["homeId"],games[gid]["awayId"]):skipped["wrongTeam"]+=1;continue
                 key=(gid,pid,tid,cat)
-                vals={cat+":"+k:num(r.get(k)) for k in FIELDS[cat]}
+                vals={cat+":"+k:source_value(r,field) for k,field in SOURCE_FIELDS[cat].items()}
                 if key in seen:
                     if seen[key]!=vals:bad.add(key)
                     else:skipped["duplicate"]+=1
@@ -77,6 +101,9 @@ def main():
                             local[key].append([v,gid,p["id"],p["name"],p["teamId"],y])
                 if y==2005 and g["homeScore"] in (38,41) and g["awayScore"] in (38,41) and {g["homeScore"],g["awayScore"]}=={38,41} and {g["homeId"],g["awayId"]}=={"30","251"}:
                     checks["Texas_USC_2005_title"]=[41,38]
+                    young=next(p for p in players if p["id"]=="135107")["stats"]
+                    checks["Young_2005_title"]={k:young.get(k) for k in ("rushing:rushing_yards","rushing:rushing_touchdowns","passing:passing_yards","passing:completions","passing:passing_attempts")}
+                    assert checks["Young_2005_title"]=={"rushing:rushing_yards":200,"rushing:rushing_touchdowns":3,"passing:passing_yards":267,"passing:completions":30,"passing:passing_attempts":40},checks
                 g["players"]=players
             for group,rows in groups.items():
                 rows.sort(key=lambda g:(g["date"] or "",g["id"]))
@@ -87,12 +114,13 @@ def main():
             print("NCAAF",y,coverage[-1],flush=True)
     assert sum(r["games"] for r in coverage)>10000
     assert sum(r["playerRows"] for r in coverage)>100000
+    assert "Young_2005_title" in checks,checks
     for (phase,k),rows in leaders.items():
         rank=0;prev=None;out=[]
         for i,r in enumerate(rows,1):
             if r[0]!=prev:rank=i
             prev=r[0];out.append([rank,*r])
         put(pathlib.Path("leaders")/phase/(k.replace(":","-")+".json"),{"metric":k,"eligibleRows":eligible[(phase,k)],"columns":["rank","value","gameId","playerId","name","teamId","year"],"rows":out})
-    put(pathlib.Path("manifest.json"),{"league":"NCAAF","source":SOURCE,"license":"CC BY 4.0 as recorded by existing SportsDataverse archive","requestedYears":[2003,2025],"coverage":coverage,"missing":missing,"checks":checks,"note":"Source schedule phase is retained; coverage varies by school and season, includes non-FBS opponents. Box scores cover recorded statistical participants only. Conflicting category values are null. No claim of complete historic NCAA records; no pre-2003 coverage."})
+    put(pathlib.Path("manifest.json"),{"league":"NCAAF","source":SOURCE,"license":"CC BY 4.0 as recorded by existing SportsDataverse archive","requestedYears":[2003,2025],"coverage":coverage,"missing":missing,"checks":checks,"metrics":[c+":"+k for c,ks in FIELDS.items() for k in ks],"sourceFieldMappingVersion":2,"note":"Source schedule phase is retained; coverage varies by school and season, includes non-FBS opponents. Box scores cover recorded statistical participants only. Conflicting category values are null. No claim of complete historic NCAA records; no pre-2003 coverage."})
     print("NCAAF gamebook",sum(r["games"] for r in coverage),"games",sum(r["playerRows"] for r in coverage),"player rows",checks)
 if __name__=="__main__":main()
