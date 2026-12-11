@@ -5,6 +5,7 @@ from time import monotonic
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from realtime_engine import LEAGUES, extract, now_ms
+from nba_core_shadow import NBACoreShadow
 
 SPORTS={"nfl":"football/nfl","cfb":"football/college-football","nba":"basketball/nba","cbb":"basketball/mens-college-basketball","wnba":"basketball/wnba","nhl":"hockey/nhl","mlb":"baseball/mlb"}
 
@@ -48,8 +49,10 @@ def nfl_situation(summary,board,event):
     return {**summary,"situation":sit,"scoreboardSituation":sit,"scoreboardStatus":bc.get("status",{}),"scoreboardScores":{str(x.get("team",{}).get("id")):x.get("score") for x in bc.get("competitors",[])}}
 
 
-def core_plays(fetch,event):
-    url=f"https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/{event}/competitions/{event}/plays?limit=500"
+def core_plays(fetch,event,league="nfl"):
+    sport="football" if league=="nfl" else "basketball"
+    if league not in ("nfl","nba"):raise ValueError("unsupported Core league")
+    url=f"https://sports.core.api.espn.com/v2/sports/{sport}/leagues/{league}/events/{event}/competitions/{event}/plays?limit={500 if league=='nfl' else 1000}"
     data=fetch(url)
     if data.get("pageCount",1)>1:
         data=fetch(url+"&page="+str(int(data["pageCount"])))
@@ -58,7 +61,7 @@ def core_plays(fetch,event):
         # Never follow arbitrary links from upstream.
         from concurrent.futures import ThreadPoolExecutor
         refs=[p.get("$ref","").replace("http://","https://") for p in items[-5:]]
-        prefix=f"https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/{event}/competitions/{event}/plays/"
+        prefix=f"https://sports.core.api.espn.com/v2/sports/{sport}/leagues/{league}/events/{event}/competitions/{event}/plays/"
         refs=[r for r in refs if r.startswith(prefix) and r[len(prefix):].split("?")[0].isdigit()]
         with ThreadPoolExecutor(max_workers=5) as pool:
             items=list(pool.map(fetch,refs))
@@ -142,6 +145,7 @@ class ProviderRouter:
         self.interval=interval
         self.lock=Lock()
         self.games=OrderedDict()
+        self.nba_shadow=NBACoreShadow(fetch,core_plays,clock)
     def poll(self,league,event):
         if league not in LEAGUES or not str(event).isdigit():raise ValueError("invalid game")
         event=str(event)
@@ -152,6 +156,7 @@ class ProviderRouter:
             if state is None:
                 if len(self.games)>=24:self.games.popitem(last=False)
                 state={"lastAttempt":-1e30,"source":None,"lastSuccess":None,"errors":{},"httpMs":None,"attempts":0,"snapshots":deque(maxlen=6)}
+                state["league"]=league;state["event"]=event
                 self.games[key]=state
             self.games.move_to_end(key)
             if monotonic()-state["lastAttempt"]<self.interval:return self.status(state)
@@ -187,6 +192,9 @@ class ProviderRouter:
                         state["snapshots"].append({"seq":observed,"releaseAt":observed+2000,"summary":compact})
                     state.update(source=source,lastSuccess=self.clock(),httpMs=round((monotonic()-started)*1000))
                     state["errors"].pop(source,None)
+                    if league=="nba":
+                        try:self.nba_shadow.observe(event,summary)
+                        except Exception:pass  # audit cannot interrupt production
                     return self.status(state)
                 except Exception as e:
                     state["errors"][source]=(type(e).__name__+": "+str(e))[:160]
@@ -199,6 +207,7 @@ class ProviderRouter:
     def status(self,state):
         now=self.clock()
         last=state["lastSuccess"]
-        return {"source":state["source"],"lastSuccessAt":last,"ageMs":None if last is None else max(0,now-last),
+        audit={"nbaCoreShadow":self.nba_shadow.status(state["event"])} if state.get("league")=="nba" else {}
+        return {**audit,"source":state["source"],"lastSuccessAt":last,"ageMs":None if last is None else max(0,now-last),
                 "httpMs":state["httpMs"],"errors":dict(state["errors"]),"attempts":state["attempts"],
                 "mode":"degraded" if last is None or now-last>15000 else ("fallback" if state["source"]=="espn-cdn" else "primary")}
