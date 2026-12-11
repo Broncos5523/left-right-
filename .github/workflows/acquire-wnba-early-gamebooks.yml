@@ -18,6 +18,8 @@ on:
       - scripts/build-wnba-provider-only-records.py
       - scripts/audit-wnba-career-controls.py
       - scripts/audit-wnba-full-archive.py
+      - scripts/build-wnba-controller-index.py
+      - historical-data/wnba-review/**
       - .github/workflows/acquire-wnba-early-gamebooks.yml
   workflow_dispatch:
 permissions:
@@ -33,6 +35,7 @@ jobs:
           sparse-checkout: |
             scripts
             historical-data/wnba-gamebook
+            historical-data/wnba-review
       - run: python3 scripts/acquire-wnba-early-gamebooks.py
       - run: python3 scripts/reconcile-wnba-early-gamebooks.py
       - run: python3 scripts/stage-wnba-unified-gamebooks.py
@@ -54,6 +57,7 @@ jobs:
       - run: python3 scripts/audit-wnba-season-counts.py
       - run: python3 scripts/build-wnba-game-identity-catalog.py
       - run: python3 scripts/audit-wnba-full-archive.py
+      - run: python3 scripts/build-wnba-controller-index.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -74,4 +78,5 @@ jobs:
             wnba-provider-only-records/
             wnba-career-validation/
             wnba-full-archive-audit/
+            wnba-controller-staging/
           if-no-files-found: error
