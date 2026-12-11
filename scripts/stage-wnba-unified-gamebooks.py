@@ -39,6 +39,57 @@ def espn_valid(g):
     return True
 def source_valid(g):
     return not g["issues"] and len(g["teams"])==2 and bool(g["players"])
+# Documented 2000-07-12 game recovery. Two disagreeing published fields stay null.
+# Columns: min fgm fga fg3m fg3a ftm fta oreb dreb reb ast stl blk tov pf pts.
+RECOVERY_REFERENCES=["https://wnba.acrossthetimeline.com/games/1020000154/","https://www.statmuse.com/wnba/game/7-12-2000-orl-at-cle-7117"]
+RECOVERY_ROWS={
+"1611661323":[
+("Taj McWilliams-Franklin",[42,6,12,0,0,10,12,3,4,7,0,3,0,3,3,22]),
+("Nykesha Sales",[42,8,12,0,1,4,5,2,4,6,2,4,1,3,2,20]),
+("Adrienne Johnson",[34,3,9,2,2,0,0,0,0,0,3,0,0,2,3,8]),
+("Shannon Johnson",[34,4,11,0,3,4,4,0,1,1,1,4,0,5,3,12]),
+("Cintia Dos Santos",[29,1,6,0,0,0,0,1,3,4,0,1,1,3,6,2]),
+("Elaine Powell",[25,2,3,1,1,3,4,1,4,5,5,2,0,2,2,8]),
+("Carla McGhee",[17,0,0,0,0,0,0,0,0,0,2,1,0,3,3,0]),
+("Jessie Hicks",[2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0])],
+"1611661315":[
+("Mery Andrade",[38,6,10,4,4,1,2,0,0,0,3,1,0,4,5,17]),
+("Merlakia Jones",[36,6,None,0,3,4,5,0,4,4,4,1,0,3,3,16]),
+("Chasity Melvin",[31,5,14,0,0,2,2,2,3,5,0,1,0,None,6,12]),
+("Suzie McConnell Serio",[26,3,4,3,4,0,0,0,1,1,4,0,0,2,1,9]),
+("Rushia Brown",[18,0,4,0,0,2,2,1,3,4,1,0,1,2,2,2]),
+("Vicki Hall",[22,1,2,1,2,0,0,0,3,3,0,1,0,0,3,3]),
+("Ann Wauters",[22,2,2,0,0,0,0,3,3,6,3,1,0,2,4,4]),
+("Tricia Bader Binford",[20,3,5,2,4,0,0,0,1,1,0,2,1,5,1,8]),
+("Helen Darling",[12,1,4,1,2,0,0,2,0,2,4,1,0,4,2,3])]}
+RECOVERY_ALIASES={"Taj McWilliams-Franklin":["Taj McWilliams"],"Tricia Bader Binford":["Tricia Bader","Tricia Binford","Tricia Bader-Binford"],"Cintia Dos Santos":["Cintia Santos"],"Suzie McConnell Serio":["Suzie McConnell-Serio","Suzie McConnell"]}
+def person_key(s):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKD",str(s).casefold()) if c.isalnum())
+def recover_2000(g,s,season_games):
+    assert g["id"]=="200712002" and day(g["date"])=="2000-07-12"
+    assert s["sourceGameId"]=="1020000154" and [g["homeScore"],g["awayScore"]]==[74,72]
+    assert set(s["teams"])==set(RECOVERY_ROWS)
+    metrics="min fgm fga fg3m fg3a ftm fta oreb dreb reb ast stl blk tov pf pts".split()
+    selected=[];unresolved=[]
+    for tid,rows in RECOVERY_ROWS.items():
+        for name,values in rows:
+            keys={person_key(n) for n in [name]+RECOVERY_ALIASES.get(name,[])}
+            ids={str(p["playerId"]) for game in season_games.values() for p in game["players"] if str(p["teamId"])==tid and person_key(p["name"]) in keys}
+            if len(ids)!=1:unresolved.append({"name":name,"teamId":tid,"candidateIds":sorted(ids)});continue
+            stats=dict(zip(metrics,values));stats["plus_minus"]=None
+            assert stats["pts"]==2*stats["fgm"]+stats["fg3m"]+stats["ftm"]
+            assert stats["reb"]==stats["oreb"]+stats["dreb"]
+            selected.append({"teamId":tid,"playerId":next(iter(ids)),"name":name,"stats":stats,"recoveryReferences":RECOVERY_REFERENCES,"recoveryMethod":"cross_source_documented_box_score"})
+        assert sum(v[-1] for _,v in rows)==s["teams"][tid]["stats"]["pts"]
+        assert sum(v[0] for _,v in rows)==225
+    if unresolved:
+        print("WNBA_RECOVERY_ID_REVIEW",json.dumps(unresolved,sort_keys=True),flush=True)
+        return None
+    assert len(selected)==len({p["playerId"] for p in selected})==17
+    print("WNBA_DOCUMENTED_BOX_RECOVERY",json.dumps({"gameId":g["id"],"players":len(selected),"points":[74,72],"conflictingFieldsKeptNull":["Merlakia Jones fga","Chasity Melvin tov"],"references":RECOVERY_REFERENCES}),flush=True)
+    return selected
+
 def main():
     totals=collections.Counter();coverage=[];seen=set();all_old=set();all_new=set()
     for first,last,sub in BATCHES:
@@ -78,14 +129,17 @@ def main():
                 canonical="espn:"+eid
                 assert canonical not in seen;seen.add(canonical)
                 selection="wnba_stats" if s is not None and source_valid(s) else "espn" if espn_valid(g) else None
+                recovered=recover_2000(g,s,new) if eid=="200712002" and s is not None and selection is None else None
+                if recovered:
+                    selection="wnba_stats";counts["documentedBoxRecoveries"]+=1
                 counts["existingGames"]+=1
                 counts["exactMatches"]+=s is not None and not correction
                 counts["sourceSelected" if selection=="wnba_stats" else "espnSelected" if selection=="espn" else "noValidatedPlayerBox"]+=1
                 if s is not None and not s["players"] and selection=="espn":counts["emptySourcePlayerBoxRecovered"]+=1
                 if s is not None and s["issues"] and selection=="espn":counts["sourceIssueFallback"]+=1
-                chosen=s["players"] if selection=="wnba_stats" else g["players"] if selection=="espn" else []
+                chosen=recovered if recovered else s["players"] if selection=="wnba_stats" else g["players"] if selection=="espn" else []
                 counts["selectedPlayerRows"]+=len(chosen)
-                rows.append({"gameId":canonical,"year":y,"date":g["date"],"phase":g["phase"],"espnGameId":eid,"wnbaStatsGameId":sid,"playerProvider":selection,"playerIdNamespace":selection,"players":chosen,"espnTeams":{"homeId":g["homeId"],"awayId":g["awayId"],"home":g["home"],"away":g["away"],"homeScore":g["homeScore"],"awayScore":g["awayScore"]},"espnTeamStats":g.get("teamStats"),"wnbaStatsTeams":s["teams"] if s else None,"sourceIssues":s["issues"] if s else [],"scoreCorrection":{**correction,"originalEspnScores":correction["original"]} if correction else None,"productionPromotionAllowed":False})
+                rows.append({"gameId":canonical,"year":y,"date":g["date"],"phase":g["phase"],"espnGameId":eid,"wnbaStatsGameId":sid,"playerProvider":selection,"playerIdNamespace":selection,"players":chosen,"espnTeams":{"homeId":g["homeId"],"awayId":g["awayId"],"home":g["home"],"away":g["away"],"homeScore":g["homeScore"],"awayScore":g["awayScore"]},"espnTeamStats":g.get("teamStats"),"wnbaStatsTeams":s["teams"] if s else None,"sourceIssues":s["issues"] if s else [],"playerRecovery":{"references":RECOVERY_REFERENCES,"sourceIssuesRetained":True,"unresolvedFields":["Merlakia Jones fga","Chasity Melvin tov"]} if recovered else None,"scoreCorrection":{**correction,"originalEspnScores":correction["original"]} if correction else None,"productionPromotionAllowed":False})
             for sid,s in new.items():
                 if sid in used:continue
                 ix=index[sid]
