@@ -30,7 +30,7 @@ let revision=0,lastKey='';
 async function refresh(){
   let cup=isCup(game),key=cup?'NBA_CUP_20261211':league;if(lastKey===key)return;lastKey=key;const current=++revision;
   let [bgOK,logoOK]=await Promise.all([load(key),load('logo')]);if(cup&&!bgOK){key=league;cup=false;bgOK=await load(key)}if(current!==revision)return;
-  if(bgOK){header.style.setProperty('background-image',(cup?'linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,.2) 28%,rgba(0,0,0,.42) 50%,rgba(0,0,0,.04) 74%,transparent)':'linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,.38) 50%,rgba(0,0,0,.25))')+',url("'+art[key]+'")','important');header.style.setProperty('background-size',league==='NHL'?'cover':'100% 100%','important');header.style.setProperty('background-position','center','important');header.style.setProperty('background-repeat','no-repeat','important');header.classList.add('mc-venue-art');header.classList.toggle('mc-cup-art',cup);header.dataset.cinematicHeader=cup?'nba-cup-final':'regular'}
+  if(bgOK){header.style.setProperty('background-image',(cup?'linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,.28) 23%,rgba(0,0,0,.48) 43%,rgba(0,0,0,.48) 57%,rgba(0,0,0,.18) 74%,transparent 82%)':'linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,.38) 50%,rgba(0,0,0,.25))')+',url("'+art[key]+'")','important');header.style.setProperty('background-size',league==='NHL'?'cover':'100% 100%','important');header.style.setProperty('background-position','center','important');header.style.setProperty('background-repeat','no-repeat','important');header.classList.add('mc-venue-art');header.classList.toggle('mc-cup-art',cup);header.dataset.cinematicHeader=cup?'nba-cup-final':'regular'}
   else{for(const p of ['background-image','background-size','background-position','background-repeat'])header.style.removeProperty(p);header.classList.remove('mc-venue-art','mc-cup-art')}
   if(logo&&logoOK){logo.src=art.logo;header.classList.add('mc-new-brand')}else if(logo&&original){logo.src=original;header.classList.remove('mc-new-brand')}
 }
@@ -62,10 +62,17 @@ const layout=document.createElement('style');layout.textContent=`
 #board>.mc-broadcast>#meta[hidden],#board>.mc-broadcast>.sample{display:block!important;position:absolute!important;right:82px;top:50%;bottom:auto;transform:translateY(-50%);width:230px;max-width:230px;text-align:right;font-size:16px;line-height:1.2;color:white;text-shadow:0 2px 4px #000}
 #board>.mc-broadcast>#meta small{display:block;font-size:12px}
 #board>.mc-broadcast>#wp2,#board>.mc-broadcast>.wp{position:absolute!important;left:50%!important;right:auto!important;transform:translateX(-50%);width:390px;bottom:2px!important;font-size:17px;gap:7px}
-#board>.mc-broadcast.mc-cup-art{box-shadow:inset 0 -2px 0 #d4af37;--center-width:780px}
-#board>.mc-broadcast.mc-cup-art>.match,#board>.mc-broadcast.mc-cup-art>#wp2{left:39%!important}
-#board>.mc-broadcast.mc-cup-art>.league-slot{right:28.5%!important;width:50px!important;height:50px!important;background:transparent}
-#board>.mc-broadcast.mc-cup-art>#meta[hidden]{display:none!important}
+/* Shared, symmetrical broadcast center. Keep the event graphic isolated on the right. */
+#board>.mc-broadcast>.match{left:50%!important;grid-template-columns:var(--logo-size) 65px minmax(0,1fr) 65px var(--logo-size);gap:8px;font-size:27px}
+#board>.mc-broadcast{--center-width:860px}
+#board>.mc-broadcast .mc-venue-card{box-sizing:border-box;width:100%;min-width:0;padding:4px 12px;gap:2px;background:linear-gradient(135deg,rgba(3,8,18,.88),rgba(8,15,28,.76));border:1px solid rgba(135,180,218,.20);border-radius:4px;box-shadow:0 2px 10px #0008;text-shadow:0 2px 4px #000}
+#board>.mc-broadcast[data-league="WNBA"] .mc-venue-card{padding:2px 8px;gap:0}
+#board>.mc-broadcast>.match>img:first-child,#board>.mc-broadcast>.match>img:last-child{background:radial-gradient(ellipse,rgba(5,12,24,.68),transparent 75%);border-radius:50%}
+#board>.mc-broadcast>.match>span:not(.mc-venue-card){text-shadow:0 2px 4px #000,0 0 8px #000,0 0 13px #000}
+#board>.mc-broadcast>#wp2,#board>.mc-broadcast>.wp{left:50%!important;background:linear-gradient(90deg,transparent,#050a13b8 12%,#050a13b8 88%,transparent);border-radius:3px;padding:0 6px}
+#board>.mc-broadcast.mc-cup-art{box-shadow:inset 0 -2px 0 #d4af37;--center-width:840px}
+#board>.mc-broadcast.mc-cup-art>.match,#board>.mc-broadcast.mc-cup-art>#wp2{left:50%!important}
+#board>.mc-broadcast.mc-cup-art>.league-slot,#board>.mc-broadcast.mc-cup-art>#meta[hidden]{display:none!important;visibility:hidden!important}
 `;document.head.append(layout);
 showVenue();getVenue();
 for(const id of ['games','gameDate'])document.getElementById(id)?.addEventListener('change',()=>{venueId='';venue=null;++requestRev;showVenue();getVenue()});

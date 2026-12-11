@@ -124,4 +124,4 @@ $('gameDate').onchange=()=>{if(scheduleBusy)return;scheduleDate=$('gameDate').va
 async function boot(){try{await list()}catch(e){if(!selected)showOptions()}await update();timer=setInterval(()=>{if(!selected)list().then(()=>update()).catch(()=>{});else update()},8000);setInterval(()=>list().catch(()=>{}),120000)}
 boot();
 })();
-</script><script src="./analytics-venue-header-v1.js?v=20261211-layout2" data-league="WNBA"></script></body></html>
+</script><script src="./analytics-venue-header-v1.js?v=20261211-layout3" data-league="WNBA"></script></body></html>
