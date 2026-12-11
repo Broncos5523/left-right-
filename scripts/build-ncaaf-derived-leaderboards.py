@@ -30,7 +30,12 @@ class Book:
                 rows.append([place,pid,names.get(pid,pid),v,n,self.games[pid],min(self.years[pid]),max(self.years[pid])])
             put(base/(metric.replace(":","-")+".json"),{**meta,"metric":metric,"columns":["rank","playerId","name","recordedTotal","observedGames","sourceParticipantGames","firstSeason","lastSeason"],"rows":rows})
 def main():
-    m=load(ROOT/"manifest.json");names={};career=collections.defaultdict(Book);teams=collections.defaultdict(Book);coverage=[];ids=set();checks={}
+    global METRICS
+    m=load(ROOT/"manifest.json")
+    assert m.get("sourceFieldMappingVersion")==2,"Corrected source archive required"
+    METRICS=m["metrics"]
+    assert len(METRICS)==len(set(METRICS)) and len(METRICS)>17
+    names={};career=collections.defaultdict(Book);teams=collections.defaultdict(Book);coverage=[];ids=set();checks={}
     for expected in m["coverage"]:
         y=expected["year"];seasons=collections.defaultdict(Book);c=collections.Counter();phases=collections.Counter();category_games=collections.Counter()
         for p in sorted((ROOT/"seasons"/str(y)).glob("*.json")):
