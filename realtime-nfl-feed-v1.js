@@ -1,50 +1,67 @@
-/* Parent-owned NFL pilot stream: one connection per TV, shared by stats and FX.
-   Same server sequence/release time for all consumers. No assignment writes. */
+/* One parent-owned stream per assigned game. Poll fallback stays active during bounded recovery. */
 (function(g){
 'use strict';
 const base='https://man-cave-realtime-engine.onrender.com',qs=new URLSearchParams(location.search);
 let current=null;
 const eligible=(league,event)=>['nfl','nba','cbb','wnba','cfb','mlb'].includes(league)&&qs.get('realtime')!=='0'&&/^\d{5,15}$/.test(String(event))&&typeof EventSource==='function';
-function notify(s,state,reason=''){s.state=state;s.reason=reason;for(const l of s.listeners)try{l.status(state,reason)}catch(e){console.warn(e)}}
-function close(s){clearTimeout(s.watch);s.stream?.close();s.closed=true}
-function arm(s){clearTimeout(s.watch);s.watch=setTimeout(()=>fail(s,'Realtime stream unavailable'),12000)}
-function fail(s,reason){if(s.closed||s.state==='fallback')return;clearTimeout(s.watch);s.stream?.close();notify(s,'fallback',reason)}
+function notify(s,state,reason=''){if(s.state===state&&s.reason===reason)return;s.state=state;s.reason=reason;for(const l of s.listeners)try{l.status(state,reason)}catch(e){console.warn(e)}}
+function stopAttempt(s){s.generation++;clearTimeout(s.watch);s.stream?.close();s.stream=null;s.request?.abort();s.request=null}
+function close(s){s.closed=true;clearTimeout(s.retry);stopAttempt(s)}
+function arm(s,gen){clearTimeout(s.watch);s.watch=setTimeout(()=>{if(s.generation===gen)fail(s,'Realtime stream unavailable')},12000)}
+function fail(s,reason){
+ if(s.closed)return;
+ stopAttempt(s);notify(s,'fallback',reason);s.recovering=true;
+ clearTimeout(s.retry);const delay=Math.min(60000,5000*Math.pow(2,Math.min(s.failures++,4)));
+ s.retry=setTimeout(()=>start(s),delay);
+}
 async function start(s){
- arm(s);
+ if(s.closed)return;
+ const gen=++s.generation,valid=()=>!s.closed&&s.generation===gen;
+ const controller=new AbortController();s.request=controller;arm(s,gen);
  try{
-  const t=Date.now(),r=await fetch(base+'/realtime/v1/clock',{cache:'no-store'});if(!r.ok)throw Error('Realtime clock '+r.status);
+  const t=Date.now(),r=await fetch(base+'/realtime/v1/clock',{cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('Realtime clock '+r.status);
   const d=await r.json(),end=Date.now();if(!Number.isFinite(d.serverNow))throw Error('Invalid clock');
-  if(s.closed||s.state==='fallback')return;
-  s.offset=d.serverNow-(t+end)/2;
+  if(!valid())return;s.request=null;s.offset=d.serverNow-(t+end)/2;
   const channel=['nfl','cfb'].includes(s.league)?'football':s.league==='mlb'?'baseball':'basketball';
   const route=s.league==='cfb'?'college-football':s.league==='cbb'?'college-basketball':s.league==='wnba'?'wnba':channel;
-  s.stream=new EventSource(base+'/realtime/v1/'+route+'/'+s.event);
-  s.stream.addEventListener(channel,e=>{
-   if(s.closed||s.state==='fallback')return;
+  // No old cursor on manual recovery: first usable packet is a baseline.
+  const es=new EventSource(base+'/realtime/v1/'+route+'/'+s.event);s.stream=es;
+  es.addEventListener(channel,e=>{
+   if(!valid())return;
    try{
     const p=JSON.parse(e.data);
     if(p.league!==s.league||String(p.event)!==s.event||!Array.isArray(p.snapshots))throw Error('Wrong realtime game');
     if(p.provider?.mode==='degraded'){fail(s,'Realtime provider degraded');return}
-    arm(s);notify(s,'push');
-    for(const raw of p.snapshots){
-     if(!Number.isFinite(raw.seq)||!Number.isFinite(raw.releaseAt)||raw.releaseAt<raw.seq||String(raw.summary?.header?.id)!==s.event)throw Error('Invalid snapshot');
+    const records=p.snapshots;
+    for(const raw of records)if(!Number.isFinite(raw.seq)||!Number.isFinite(raw.releaseAt)||raw.releaseAt<raw.seq||String(raw.summary?.header?.id)!==s.event)throw Error('Invalid snapshot');
+    const fresh=records.filter(raw=>raw.seq>(s.latest?.seq||0));
+    if(s.recovering||s.state==='reconnecting'){
+     // Keep fallback running until a strictly newer, current snapshot is available.
+     const raw=fresh.at(-1);
+     if(!raw||Date.now()-(raw.seq-s.offset)>15000)return;
+     s.recovering=false;s.failures=0;arm(s,gen);notify(s,'push');
+     const packet={...raw,localReleaseAt:raw.releaseAt-s.offset,localObservedAt:raw.seq-s.offset,recoveryBaseline:true};
+     s.latest=packet;for(const l of [...s.listeners])try{l.packet(packet)}catch(error){console.warn('Realtime consumer',error)}
+     return;
+    }
+    arm(s,gen);s.failures=0;notify(s,'push');
+    for(const raw of fresh){
      if(raw.seq<=(s.latest?.seq||0))continue;
      const packet={...raw,localReleaseAt:raw.releaseAt-s.offset,localObservedAt:raw.seq-s.offset};
-     s.latest=packet;
-     for(const l of [...s.listeners])try{l.packet(packet)}catch(error){console.warn('Realtime consumer',error)}
+     s.latest=packet;for(const l of [...s.listeners])try{l.packet(packet)}catch(error){console.warn('Realtime consumer',error)}
     }
    }catch(error){fail(s,String(error.message||error))}
   });
-  s.stream.onerror=()=>{if(!s.closed&&s.state!=='fallback')notify(s,'reconnecting','Realtime reconnecting')};
- }catch(error){fail(s,String(error.message||error))}
+  es.onerror=()=>{if(valid()&&s.state!=='fallback')notify(s,'reconnecting','Realtime reconnecting')};
+ }catch(error){if(valid())fail(s,String(error.message||error))}
 }
 function subscribe(league,event,packet,status=()=>{}){
  event=String(event);
  if(!eligible(league,event))return null;
  if(current&&(current.event!==event||current.league!==league)){close(current);current=null}
- if(!current){current={league,event,state:'connecting',reason:'',listeners:new Set(),latest:null,closed:false};start(current)}
+ if(!current){current={league,event,state:'connecting',reason:'',listeners:new Set(),latest:null,closed:false,generation:0,failures:0,recovering:false};start(current)}
  const s=current,l={packet,status};s.listeners.add(l);
- status(s.state,s.reason);if(s.latest&&s.state!=='fallback')packet(s.latest);
+ status(s.state,s.reason);if(s.latest&&s.state==='push')packet(s.latest);
  return ()=>{s.listeners.delete(l);if(!s.listeners.size){close(s);if(current===s)current=null}};
 }
 function health(league,event){return current?.league===league&&current.event===String(event)?current.state:'inactive'}
