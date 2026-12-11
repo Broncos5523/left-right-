@@ -584,12 +584,16 @@
     scoreboardCache={slot,day,promise};
     return promise;
   }
+  const realtimeFeed=(()=>{try{return window.parent!==window?window.parent.ManCaveRealtimeFeed:null}catch{return null}})();
+  let realtimeState='inactive',lastRealtimeSeq=0;
+  const realtimeActive=()=>['connecting','push','reconnecting'].includes(realtimeState);
   async function pollScoreboard(){
-    if(scoreBusy||!eventId)return;
+    if(realtimeActive()||scoreBusy||!eventId)return;
     scoreBusy=true;
     try{
       const board=await getScoreboard();
-      const apply=()=>{if(board)lastScoreboardEvent=board;
+      if(realtimeActive())return;
+      const apply=()=>{if(realtimeActive())return;if(board)lastScoreboardEvent=board;
       const comp=arr(board?.competitions)[0]||{};
       const competitors=arr(comp.competitors);
       if(!scoreState.teamId){
@@ -839,19 +843,25 @@
     keys.forEach((x,i)=>{const next=String(stats.labels[i]??'—');if(x.textContent!==next)x.textContent=next});
     vals.forEach((x,i)=>{const next=String(stats.values[i]??'—');if(x.textContent!==next)x.textContent=next});
   }
-  async function update(){
+  async function update(packet){
     if(!eventId){band.textContent='AWAITING GAME';note.textContent='Select a football game to see its key contributors.';return}
-    if(busy)return;busy=true;
+    const fromPush=!!packet?.summary;
+    if(!fromPush&&(realtimeActive()||busy))return;
+    if(fromPush&&packet.seq<=lastRealtimeSeq)return;
+    if(!fromPush)busy=true;
     try{
-      const data=await get(base+'summary?event='+encodeURIComponent(eventId));
+      const data=fromPush?packet.summary:await get(base+'summary?event='+encodeURIComponent(eventId));
+      if(!fromPush&&realtimeActive())return;
+      if(fromPush){if(String(data.header?.id)!==String(eventId))throw Error('Wrong realtime game');lastRealtimeSeq=packet.seq;}
       const apply=()=>{
+      if(!fromPush&&realtimeActive())return;
       const competition=data.header?.competitions?.[0]||{};
       const competitors=arr(competition.competitors);
       const match=competitors.find(x=>norm(x.team?.displayName)===norm(team)||norm(x.team?.name)===norm(team));
       if(!match)throw Error('Selected event does not contain this team');
       const state=competition.status?.type?.state||'pre';
       setHeader(match);
-      acceptVerifiedScore(match.score,'summary',state);
+      acceptVerifiedScore(match.score,fromPush?'realtime':'summary',state);
       const logo=app.querySelector('.logo');
       const src=match.team?.logo||match.team?.logos?.[0]?.href;
       if(src){if(logo.src!==src)logo.src=src;logo.hidden=false}
@@ -866,11 +876,12 @@
       const teamInfo=getTeamContext(tid);
       // The last verified scoreboard is already refreshed on its own fast
       // timer; do not hold the player rows waiting for another network call.
-      const scoreboard=lastScoreboardEvent;
-      if(!scoreboard)pollScoreboard();
+      const scoreboard=fromPush?{competitions:[{...competition,situation:data.situation||competition.situation}]}:lastScoreboardEvent;
+      if(fromPush)lastScoreboardEvent=scoreboard;
+      if(!scoreboard&&!fromPush)pollScoreboard();
       const boardComp=arr(scoreboard?.competitions)[0]||{};
       const boardTeam=arr(boardComp.competitors).find(x=>String(x.team?.id||'')===String(tid));
-      if(boardTeam)acceptVerifiedScore(boardTeam.score,'scoreboard',boardComp.status?.type?.state||state);
+      if(boardTeam&&!fromPush)acceptVerifiedScore(boardTeam.score,'scoreboard',boardComp.status?.type?.state||state);
       const side=arr(data.boxscore?.players).find(x=>String(x.team?.id)===String(tid)||norm(x.team?.displayName)===norm(team));
       const pool=candidatePool(teamInfo.depth,teamInfo.roster,teamInfo.injuries||data.injuries,side,tid,
         state==='in',data.header?.competitions?.[0]?.date||data.header?.competitions?.[0]?.startDate);
@@ -900,20 +911,22 @@
       else band.textContent=state==='post'?'KEY PLAYERS':mode?'ON FIELD':'POSSESSION PENDING';
       window.__LR_NFL_SYNC__={mode:mode||'unknown',state,teamId:String(tid),
         possessionSource:possessionSource||'unverified',players:shown.map(x=>x?.athlete?.displayName||''),
-        refreshedAt:new Date().toISOString(),lastError:null};
+        refreshedAt:new Date().toISOString(),lastError:null,transport:fromPush?'push':'poll',snapshotSeq:fromPush?packet.seq:null};
       const missing=shown.filter(x=>!x).length;
       note.textContent='Protected leaders from current-game stats; other positions change only after credited plays. '+
         (state==='post'?'Final game players held. ':'')+
         (missing?missing+' positions awaiting eligible depth-chart players. ':'')+
         (usedPbpFallback?'Some rushing/receiving figures are provisional from ESPN play descriptions. ':'')+
         'No duplicates, no timed rotation, no on-field personnel claim.';
-      };if(window.ManCaveSync?.managed)window.ManCaveSync.submit('nfl-box',apply);else apply();
+      };if(window.ManCaveSync?.managed)window.ManCaveSync.submit('nfl-box',apply,fromPush?packet.localReleaseAt:Date.now());else if(fromPush)setTimeout(apply,Math.max(0,packet.localReleaseAt-Date.now()));else apply();
     }catch(e){
       window.__LR_NFL_SYNC__={...(window.__LR_NFL_SYNC__||{}),lastError:String(e.message||e),
         attemptedAt:new Date().toISOString()};
       note.textContent='Game impact refresh unavailable: '+e.message+'. Previously displayed player names and current-game stats are retained.';
-    }finally{busy=false}
+    }finally{if(!fromPush)busy=false}
   }
+  const unsubscribe=realtimeFeed?.subscribe('nfl',eventId,packet=>update(packet),(state)=>{realtimeState=state;if(state==='fallback'){window.ManCaveSync?.clear('nfl-box');update();pollScoreboard()}});
+  window.addEventListener('pagehide',()=>unsubscribe?.(),{once:true});
   update();setInterval(update,5000);
   // Scores can arrive on ESPN's scoreboard ahead of its game-summary feed.
   // Five-second refresh never infers points from plays or guesses a touchdown.
