@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 const root='https://broncos5523.github.io/left-right-';
-const files=['game-wall-v47-home-screen.html','game-wall-v41-remote.js','left.html','right.html','analytics-tv.html','touchdown-fx-v1.js','game-day-fx-live-v1.js'];
+const files=['game-wall-v47-home-screen.html','game-wall-v41-remote.js','left.html','right.html','analytics-tv.html','touchdown-fx-v1.js','game-day-fx-live-v1.js','team-board.html','football-personnel-nfl-engine.js'];
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 let ready=false;
 for(let attempt=0;attempt<36;attempt++){
@@ -16,4 +16,4 @@ for(let attempt=0;attempt<36;attempt++){
  await new Promise(resolve=>setTimeout(resolve,10000));
 }
 assert.ok(ready,'Current Game Day FX source has not published at the existing addresses');
-console.log('PASS published Game Day FX source: controller, both wings, Analytics, touchdown detector and shared runtime match this release');
+console.log('PASS published Game Day FX source: controller, both wings, Analytics, touchdown detector, shared runtime and NFL wing banner engine match this release');
