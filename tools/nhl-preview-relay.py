@@ -109,6 +109,8 @@ SYNC_LEAD_MS=6500
 # Shadow engine is isolated from existing release timing and TV routes.
 from realtime_engine import RealtimeJournal
 REALTIME=RealtimeJournal()
+from realtime_providers import ProviderRouter
+REALTIME_ROUTER=ProviderRouter(fetch_json,REALTIME)
 STREAM_SLOTS=threading.BoundedSemaphore(12)
 def compact_summary(d,league):
     keys=("header","boxscore","scoringPlays","drives","plays") if league in ("nfl","cfb") else ("header","boxscore","scoringPlays","plays")
@@ -137,8 +139,6 @@ def shared_snapshot(league,eid,journal=False,since=0):
             history=(previous["history"] if previous else [])+[{"seq":observed,"releaseAt":observed+SYNC_LEAD_MS,"summary":compact_summary(d,league)}]
             previous={"latest":latest,"history":history[-6:],"fetched":time.monotonic()}
             SYNC_CACHE[key]=previous
-            try:REALTIME.observe(league,eid,d)
-            except ValueError as e:print("Realtime shadow observation rejected",str(e),flush=True)
         latest=previous["latest"]
         if journal:
             records=[x for x in previous["history"] if x["seq"]>since] if since else previous["history"][-1:]
@@ -169,7 +169,7 @@ class Handler(BaseHTTPRequestHandler):
             if raw is not None and not re.fullmatch(r"\d{1,16}",str(raw)):
                 return self.reply({"error":"invalid cursor"},400)
             since=int(raw) if raw is not None else None
-            shared_snapshot(league,eid)
+            REALTIME_ROUTER.poll(league,eid)
             self.send_response(200)
             self.send_header("Content-Type","text/event-stream; charset=utf-8")
             self.send_header("Cache-Control","no-cache, no-transform")
@@ -180,8 +180,9 @@ class Handler(BaseHTTPRequestHandler):
             deadline=time.monotonic()+25
             while time.monotonic()<deadline:
                 try:
-                    shared_snapshot(league,eid)
+                    health=REALTIME_ROUTER.poll(league,eid)
                     packet=REALTIME.read(league,eid,since)
+                    packet["provider"]=health
                     since=packet["cursor"]
                     data=json.dumps(packet,separators=(",",":"))
                     self.wfile.write(("id: "+str(since)+"\nevent: shadow\ndata: "+data+"\n\n").encode())
