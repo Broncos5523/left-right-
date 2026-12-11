@@ -197,6 +197,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         u=urlsplit(self.path)
         if u.path=="/health":return self.reply({"ok":True,"service":"nhl-preview-only"})
+        if u.path=="/realtime/v1/clock":return self.reply({"serverNow":int(time.time()*1000)})
         stream=re.fullmatch(r"/realtime/v1/(nhl|nfl|cfb|nba|cbb|wnba|mlb)/(\d{5,15})",u.path)
         if stream:return self.realtime_stream(stream[1],stream[2])
         sync=re.fullmatch(r"/(sync|fx)/(nhl|nfl|cfb|nba|cbb|wnba|mlb)/(\d{5,15})",u.path)
