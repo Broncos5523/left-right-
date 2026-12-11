@@ -329,6 +329,33 @@ try{
  await push(catchup,mockNow);await advance(realtimePages,2100);
  for(const p of realtimePages)assert.equal(await p.frameLocator('#board').locator('.tdfx').count(),0,'Summary catchup must not replay Core field goal');
  console.log('PASS verified Core field goal before summary and no duplicate on summary catchup');
+
+ // Actual college football wings, six-panel Analytics and Game Day FX on one shared stream.
+ const collegeEvent='401999126',collegePages=[];
+ for(const side of ['left','right','analytics']){
+  const a={...footballAssignment(side),eventId:collegeEvent,liveSync:0};
+  if(side==='analytics'){a.league='NCAAF';a.home='Arizona Wildcats';a.away='Arizona State Sun Devils';}
+  else {a.game='cfb-'+collegeEvent;a.team=side==='left'?'Arizona State Sun Devils':'Arizona Wildcats';}
+  const ctx=await context({width:1920,height:1080},{[side]:a});contexts.push(ctx);
+  await ctx.unroute('**/team-board.html?*');await ctx.unroute('**/analytics-32-inch-*.html?*');
+  await ctx.addInitScript(()=>{window.__PUSH_STREAMS__=[];window.EventSource=class{constructor(url){this.url=url;this.handlers={};window.__PUSH_STREAMS__.push(this)}addEventListener(name,fn){this.handlers[name]=fn}close(){this.closed=true}}});
+  await ctx.route('https://man-cave-realtime-engine.onrender.com/realtime/v1/clock',r=>r.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({serverNow:mockNow})}));
+  const page=await ctx.newPage();collegePages.push(page);const t=new Date(mockNow);await page.clock.install({time:t});await page.clock.pauseAt(t);
+  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?fxRelease='+release);
+  await until(page,()=>window.__PUSH_STREAMS__.some(x=>!x.closed&&x.handlers.football&&x.url.includes('/college-football/')));
+  await page.waitForFunction(()=>{const w=document.getElementById('board').contentWindow;return w?.ManCaveSync?.managed===true});
+ }
+ const collegeFixture=(score=0)=>{const d=football({event:collegeEvent,league:'cfb',abbr:'ARIZ',score,plays:score?['college-td']:[]});const comp=d.header.competitions[0];comp.date='2026-12-09T15:00:00Z';comp.status.period=2;comp.status.displayClock='03:45';
+ for(const x of comp.competitors)x.team.displayName=x.homeAway==='home'?'Arizona Wildcats':'Arizona State Sun Devils';
+ d.situation=d.scoreboardSituation={possession:'7',down:4,distance:2,downDistanceText:'4th & 2'};
+ d.scoreboardStatus=comp.status;
+ d.boxscore.teams=comp.competitors.map(x=>({team:x.team,statistics:[]}));
+ d.drives.current.team={id:'7'};return d;};
+ const pushCollege=async(d,seq)=>{for(const page of collegePages)await page.evaluate(({d,seq,event})=>{const packet={league:'cfb',event,serverNow:seq,provider:{mode:'primary'},snapshots:[{seq,releaseAt:seq+2000,summary:d}]};window.__PUSH_STREAMS__.filter(s=>!s.closed).forEach(s=>s.handlers.football?.({data:JSON.stringify(packet)}));},{d,seq,event:collegeEvent})};
+ await pushCollege(collegeFixture(),mockNow);await advance(collegePages,2100);
+ const collegeSeq=mockNow;await pushCollege(collegeFixture(6),collegeSeq);await advance(collegePages,2100);
+ for(let i=0;i<collegePages.length;i++){const page=collegePages[i];await until(page,({i,seq})=>{const w=document.getElementById('board').contentWindow;return (i===2?w.__ManCaveAnalyticsSync:w.__LR_FOOTBALL_SYNC__)?.snapshotSeq===seq},{i,seq:collegeSeq});assert.equal(await page.evaluate(()=>window.__PUSH_STREAMS__.filter(x=>!x.closed).length),1);assert.equal(await page.evaluate(()=>window.ManCaveGameDayFX.getState().transport),'push');await until(page,()=>window.ManCaveGameDayFX.getState().showing);}
+ console.log('PASS NCAA football actual three-board push snapshots and synchronized touchdown takeover');
  // NBA: actual assigned locked wing and analytics documents, identical release clock.
  const nbaEvent='401999123',nbaPages=[];
  const nbaTeam=(id,abbr,name)=>({id,abbreviation:abbr,displayName:name,name:name.split(' ').at(-1),color:'224488'});
