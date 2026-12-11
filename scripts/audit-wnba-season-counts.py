@@ -25,7 +25,7 @@ def main():
         for row in d["games"]:
             gid=row["gameId"];assert gid not in game_ids;game_ids.add(gid)
             phase=row["game"]["phase"];observed[phase]+=1
-        rec={"year":y,"expectedRegular":reg,"expectedPlayoffs":post,"observedRegular":observed["REG"],"observedPlayoffs":observed["POST"],"specialEvents":observed["SPECIAL"],"regularDelta":observed["REG"]-reg,"playoffDelta":observed["POST"]-post,"deferredCandidates":len(d["deferredCandidates"])}
+        rec={"year":y,"expectedRegular":reg,"expectedPlayoffs":post,"observedRegular":observed["REG"],"observedPlayoffs":observed["POST"],"specialEvents":observed["SPECIAL"],"cupFinals":observed["CUP"],"regularDelta":observed["REG"]-reg,"playoffDelta":observed["POST"]-post,"deferredCandidates":len(d["deferredCandidates"])}
         audit.append(rec)
         for phase,exp in (("REG",reg),("POST",post)):
             delta=observed[phase]-exp
@@ -33,6 +33,7 @@ def main():
             totals["phaseCountShortfall"]+=max(0,-delta);totals["phaseCountExcess"]+=max(0,delta)
         totals["seasonsMatchingBothCounts"]+=rec["regularDelta"]==rec["playoffDelta"]==0
         totals["specialEvents"]+=observed["SPECIAL"]
+        totals["cupFinals"]+=observed["CUP"]
         expected=schedule_length(y)
         actual={r["key"][0]:r for r in stand if r["key"][1:]==[str(y),"REG"]}
         for fid in sorted(teams_by_year[y]):
@@ -42,7 +43,7 @@ def main():
                 team_audit.append({"year":y,"franchise":fid,"expectedStandingsGames":expected,"actualStandingsGames":standings,"playedGames":played,"delta":standings-expected})
         print("WNBA_SEASON_COUNT_AUDIT",json.dumps(rec,sort_keys=True),flush=True)
     totals["teamSeasonScheduleExceptions"]=len(team_audit)
-    report={"schema":1,"sources":SOURCES,"benchmarkType":"External published game counts and scheduled lengths; no guarantee of independent underlying statistics.","totals":dict(totals),"productionPromotionAllowed":False,"policy":"Counts audit only; matching totals do not establish identity or player-stat correctness. Positive and negative deltas reported separately to avoid masking omissions with duplicates. Administrative forfeit only in standings."}
+    report={"schema":1,"sources":SOURCES,"benchmarkType":"External published game counts and scheduled lengths; no guarantee of independent underlying statistics.","totals":dict(totals),"productionPromotionAllowed":False,"policy":"Counts audit only; matching totals do not establish identity or player-stat correctness. Positive and negative deltas reported separately to avoid masking omissions with duplicates. Administrative forfeit only in regular-season standings. Cup finals counted separately from regular season and playoffs."}
     put(OUT/"manifest.json",report);put(OUT/"season-counts.json",audit);put(OUT/"team-schedule-exceptions.json",team_audit)
     print("WNBA_INDEPENDENT_COUNT_AUDIT",json.dumps(report,sort_keys=True),flush=True)
     print("WNBA_TEAM_SCHEDULE_EXCEPTIONS",json.dumps(team_audit,sort_keys=True),flush=True)
