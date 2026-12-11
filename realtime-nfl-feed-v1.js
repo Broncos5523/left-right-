@@ -4,7 +4,7 @@
 'use strict';
 const base='https://man-cave-realtime-engine.onrender.com',qs=new URLSearchParams(location.search);
 let current=null;
-const eligible=(league,event)=>league==='nfl'&&qs.get('realtime')!=='0'&&(qs.get('realtime')==='1'||String(event)==='401873109')&&typeof EventSource==='function';
+const eligible=(league,event)=>league==='nfl'&&qs.get('realtime')!=='0'&&/^\d{5,15}$/.test(String(event))&&typeof EventSource==='function';
 function notify(s,state,reason=''){s.state=state;s.reason=reason;for(const l of s.listeners)try{l.status(state,reason)}catch(e){console.warn(e)}}
 function close(s){clearTimeout(s.watch);s.stream?.close();s.closed=true}
 function arm(s){clearTimeout(s.watch);s.watch=setTimeout(()=>fail(s,'Realtime stream unavailable'),12000)}
