@@ -1,0 +1,85 @@
+"""Exercise the real HTTP/SSE endpoint with three independent simulated TVs.
+No live upstream calls and no Firebase writes. All test events are synthetic.
+"""
+import json, sys, time, threading, unittest, urllib.request
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+from importlib.util import spec_from_file_location, module_from_spec
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
+from realtime_engine import RealtimeJournal
+from realtime_providers import ProviderRouter
+spec=spec_from_file_location("relay_under_test",Path(__file__).resolve().parents[1]/"tools"/"nhl-preview-relay.py")
+relay=module_from_spec(spec)
+spec.loader.exec_module(relay)
+EVENT="401873109"
+def snapshot(plays):
+    return {"header":{"id":EVENT,"competitions":[{"status":{"type":{"state":"in"}}}]},"plays":plays}
+
+def read_packet(response):
+    packet={}
+    while True:
+        line=response.readline()
+        if not line:raise EOFError("stream closed before event")
+        line=line.decode().rstrip("\r\n")
+        if not line:
+            if "data" in packet:return json.loads(packet["data"])
+            continue
+        if ": " in line:
+            k,v=line.split(": ",1);packet[k]=v
+
+class StreamTests(unittest.TestCase):
+    def test_three_receivers_same_release_and_reconnect(self):
+        source={"plays":[]}
+        lock=threading.Lock()
+        calls=[]
+        def fake_fetch(url):
+            with lock:
+                calls.append(url)
+                return snapshot(list(source["plays"]))
+        relay.REALTIME=RealtimeJournal()
+        relay.REALTIME_ROUTER=ProviderRouter(fake_fetch,relay.REALTIME,interval=0.15)
+        server=relay.ThreadingHTTPServer(("127.0.0.1",0),relay.Handler)
+        worker=threading.Thread(target=server.serve_forever,daemon=True)
+        worker.start()
+        base="http://127.0.0.1:"+str(server.server_port)+"/realtime/v1/nfl/"+EVENT
+        def connect(cursor=None):
+            req=urllib.request.Request(base,headers={} if cursor is None else {"Last-Event-ID":str(cursor)})
+            return urllib.request.urlopen(req,timeout=6)
+        clients=[]
+        try:
+            for _ in range(3):
+                response=connect()
+                clients.append(response)
+                self.assertIn("text/event-stream",response.headers["Content-Type"])
+            baseline=[read_packet(c) for c in clients]
+            self.assertTrue(all(not b["events"] for b in baseline))
+            with lock:
+                source["plays"].append({"id":"int-1","type":{"text":"Pass Interception Return"},"text":"Pass intercepted by defender"})
+            def next_event(c):
+                for _ in range(5):
+                    p=read_packet(c)
+                    if p["events"]:return p
+                raise AssertionError("No candidate received")
+            with ThreadPoolExecutor(max_workers=3) as pool:
+                packets=list(pool.map(next_event,clients))
+            events=[p["events"][0] for p in packets]
+            self.assertEqual(len({e["id"] for e in events}),1)
+            self.assertEqual(len({e["releaseAt"] for e in events}),1)
+            self.assertEqual(len({e["observedAt"] for e in events}),1)
+            self.assertEqual(events[0]["kind"],"interception")
+            self.assertTrue(all(e["verification"]=="candidate" for e in events))
+            self.assertEqual(events[0]["releaseAt"]-events[0]["observedAt"],2000)
+            with connect(baseline[0]["cursor"]) as resumed:
+                replay=read_packet(resumed)
+                self.assertEqual([e["id"] for e in replay["events"]],[events[0]["id"]])
+            with connect(packets[0]["cursor"]) as current:
+                self.assertEqual(read_packet(current)["events"],[])
+            with connect() as newcomer:
+                self.assertEqual(read_packet(newcomer)["events"],[])
+            print("PASS actual SSE three clients: same play ID, same wall-clock release, reconnect recovery, no new-client replay",flush=True)
+        finally:
+            for c in clients:c.close()
+            server.shutdown()
+            server.server_close()
+
+if __name__=="__main__":unittest.main()
