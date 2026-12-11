@@ -175,21 +175,32 @@ const labels={int:'INTERCEPTION',fum:'FUMBLE RECOVERY',downs:'TURNOVER ON DOWNS'
 function extract(d,league='nfl'){
  const comp=d?.header?.competitions?.[0],teams=new Map(arr(comp?.competitors).map(t=>[id(t.team?.id),{...arr(d?.boxscore?.teams).find(y=>id(y.team?.id)===id(t.team?.id))?.team,...t.team}]));
  if(teams.size!==2||!Array.isArray(d?.drives?.previous))return [];
- const prior=d.drives.previous,drives=[...prior,...(d.drives.current?[d.drives.current]:[])],out=[];
+ const current=d.drives.current,prior=[...d.drives.previous];if(current?.id&&!prior.some(x=>x.id===current.id)&&/interception|\bINT\b/i.test([current.result?.text,current.result?.displayName,current.result?.abbreviation,current.result].filter(x=>typeof x==='string').join(' ')))prior.push(current);const drives=[...prior,...(current&&!prior.some(x=>x.id===current.id)?[current]:[])],out=[];
  const scoring=new Set(arr(d.scoringPlays).map(p=>id(p.id)));
  for(let i=0;i<prior.length;i++){
-  const drive=prior[i],next=drives[i+1],off=id(drive.team?.id),def=id(next?.team?.id);
-  if(!teams.has(off)||!teams.has(def)||off===def||!drive.id)continue;
-  const result=[drive.result?.text,drive.result?.displayName,drive.result,drive.description].filter(x=>typeof x==='string').join(' ');
-  const kind=/\binterception\b|\bINT\b/i.test(result)?'int':/\bfumble\b/i.test(result)?'fum':/turnover on downs|\bdowns\b/i.test(result)?'downs':'';
-  if(!kind||/touchdown|end of (?:half|game)|missed field goal|punt/i.test(result))continue;
-  const plays=arr(drive.plays).filter(p=>p.id&&!/end of (?:quarter|half|game)|timeout|two.minute warning/i.test(String(p.type?.text||'')));
+  const drive=prior[i],next=drives.slice(i+1).find(x=>x?.id!==drive.id),off=id(drive.team?.id);
+  if(!teams.has(off)||!drive.id)continue;
+  const opponent=[...teams.keys()].find(x=>x!==off),nextTeam=id(next?.team?.id);
+  const result=[drive.result?.text,drive.result?.displayName,drive.result?.shortDisplayName,drive.result?.abbreviation,drive.result,drive.description].filter(x=>typeof x==='string').join(' ');
+  if(/touchdown|missed field goal|punt/i.test(result))continue;
+  const plays=arr(drive.plays).filter(p=>p.id&&!/end of (?:quarter|half|game)|timeout|two.minute warning|end period/i.test(String(p.type?.text||'')));
   const p=plays[plays.length-1];if(!p||scoring.has(id(p.id))||p.scoringPlay===true)continue;
   const desc=[p.type?.text,p.text,p.shortText].filter(Boolean).join(' ');
-  if(/no play|overturned|nullified|reversed|touchdown|penalty accepted/i.test(desc))continue;
-  if(kind==='int'&&!/intercept/i.test(desc))continue;
-  if(kind==='fum'&&!/fumble/i.test(desc))continue;
-  if(kind==='downs'&&Number(p.start?.down??p.down)!==4&&!/turnover on downs/i.test(desc))continue;
+  if(/no play|overturned|nullified|reversed|touchdown|penalty accepted|interception overturned|incomplete.*intercept/i.test(desc))continue;
+  const type=String(p.type?.text||p.type?.abbreviation||'');
+  const intResult=/\binterception\b|\bINT\b/i.test(result);
+  const explicitInt=/interception|intercepted/i.test(type)||/\bintercepted by\b|\bpass intercepted\b/i.test(desc);
+  const fumResult=/\bfumble\b/i.test(result),downsResult=/turnover on downs|\bdowns\b/i.test(result);
+  const explicitDowns=/turnover on downs/i.test(desc);
+  const kind=(intResult&&/intercept/i.test(desc))||explicitInt?'int':fumResult&&/fumble/i.test(desc)?'fum':(downsResult||explicitDowns)&&(Number(p.start?.down??p.down)===4||explicitDowns)?'downs':'';
+  if(!kind)continue;
+  const end=id(p.end?.team?.id||p.end?.possessionTeam?.id||p.possessionTeam?.id);
+  const confirmedNext=teams.has(nextTeam)&&nextTeam!==off;
+  // The official interception result plus the play itself establishes the defense even
+  // before ESPN creates the following drive. Fumbles still require possession evidence.
+  const def=confirmedNext?nextTeam:end===opponent?end:kind==='int'&&(intResult||explicitInt)?opponent:kind==='downs'&&downsResult?opponent:'';
+  if(!teams.has(def)||def===off)continue;
+  if(kind==='int'&&/fumble/i.test(desc)&&!confirmedNext&&end!==opponent)continue;
   const t=teams.get(def),college=league==='cfb',a=college?String(t.abbreviation||'').toUpperCase():alias(t.abbreviation),ci=college?g.ManCaveTouchdownFX?.collegeIdentity(t):null;
   if(college?!ci:!g.ManCaveTouchdownFX?.teams[a])continue;
   const roster=arr(d.boxscore?.players).filter(x=>id(x.team?.id)===def).flatMap(x=>arr(x.statistics).flatMap(y=>arr(y.athletes).map(z=>z.athlete).filter(Boolean)));
