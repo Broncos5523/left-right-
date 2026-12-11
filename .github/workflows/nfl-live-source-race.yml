@@ -1,0 +1,83 @@
+name: NFL live source race (read only)
+on:
+  push:
+    paths: ['.github/workflows/nfl-live-source-race.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  race:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Race ESPN Core plays, scoreboard and summary on Patriots-Vikings
+        run: |
+          python - <<'PY'
+          import concurrent.futures as cf, datetime, json, time, urllib.request, statistics
+          E="401873109"
+          endpoints={
+            "summary":f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={E}",
+            "core-plays":f"https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/{E}/competitions/{E}/plays?limit=500",
+            "scoreboard":"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261210&limit=25"
+          }
+          def fetch(url):
+            t=time.monotonic()
+            with urllib.request.urlopen(urllib.request.Request(url,headers={"Accept":"application/json","User-Agent":"ManCave personal sports benchmark"}),timeout=6) as r:
+              data=json.loads(r.read(8_000_000)); age=r.headers.get("Age")
+            return data,round((time.monotonic()-t)*1000),age
+          def sample(source,url):
+            try:
+              d,ms,age=fetch(url)
+              if source=="summary":
+                assert str(d["header"]["id"])==E
+                comp=d["header"]["competitions"][0]
+                plays=[p for drive in d.get("drives",{}).get("previous",[])+[d.get("drives",{}).get("current") or {}] for p in drive.get("plays",[])]+d.get("scoringPlays",[])
+                sit=d.get("situation") or comp.get("situation") or {}
+              elif source=="scoreboard":
+                event=next(x for x in d["events"] if str(x["id"])==E)
+                comp=event["competitions"][0];sit=comp.get("situation") or {};plays=[sit.get("lastPlay") or {}]
+              else:
+                items=d.get("items",[]); assert items,"no core plays"
+                if d.get("pageCount",1)>1:
+                  sep="&" if "?" in url else "?"
+                  last,more,_=fetch(url+sep+"page="+str(d["pageCount"]));items=last.get("items",[]);ms+=more
+                # Core can return links instead of embedded play objects. Read the
+                # latest five only; avoid bulk per-play requests.
+                if not any(p.get("id") for p in items):
+                  refs=[p.get("$ref") for p in items[-5:] if p.get("$ref")]
+                  refs=[x.replace("http://","https://") for x in refs if "/events/"+E+"/competitions/"+E+"/plays/" in x]
+                  with cf.ThreadPoolExecutor(max_workers=5) as ex:
+                    items=[x[0] for x in ex.map(fetch,refs)]
+                plays=[p for p in items if str(p.get("id","")).startswith(E)]
+                assert plays,"no verified same-game core play IDs"
+                comp={};sit={}
+              records={str(p["id"]):{"id":str(p["id"]),"type":p.get("type",{}).get("text"),"text":p.get("text","")[:160],"wallclock":p.get("wallclock"),"homeScore":p.get("homeScore"),"awayScore":p.get("awayScore")} for p in plays if p.get("id")}
+              return {"source":source,"at":int(time.time()*1000),"httpMs":ms,"cacheAge":age,"records":records,"state":comp.get("status",{}).get("type",{}).get("state"),"down":sit.get("down"),"possession":sit.get("possession"),"count":len(records)}
+            except Exception as e:return {"source":source,"at":int(time.time()*1000),"error":str(e)}
+          baseline=set();seen={};arrivals={};times={};report=[]
+          for i in range(12):
+            with cf.ThreadPoolExecutor(max_workers=3) as pool:
+              results=list(pool.map(lambda x:sample(*x),endpoints.items()))
+            if i==0:baseline={k for r in results for k in r.get("records",{})}
+            for r in results:
+              source=r["source"];records=r.pop("records",{})
+              if "httpMs" in r:times.setdefault(source,[]).append(r["httpMs"])
+              fresh=[v for k,v in records.items() if k not in baseline and k not in seen.setdefault(source,set())]
+              seen.setdefault(source,set()).update(records)
+              for p in fresh:arrivals.setdefault(p["id"],{})[source]=r["at"]
+              r["new"]=fresh;r["round"]=i
+              print("SOURCE_SAMPLE",json.dumps(r),flush=True);report.append(r)
+            if all(r.get("state")=="post" for r in results if r["source"] in ("summary","scoreboard")):break
+            if i<11:time.sleep(3)
+          pairs=[{"id":k,"firstSeen":v,"leadMs":max(v.values())-min(v.values())} for k,v in arrivals.items() if len(v)>1]
+          result={"event":E,"medianHttpMs":{k:statistics.median(v) for k,v in times.items()},"matchedNewPlays":pairs,"samples":report,"note":"Only first observed matching new plays are compared. No broadcast latency claim."}
+          print("SOURCE_RACE_RESULT",json.dumps({k:v for k,v in result.items() if k!="samples"}),flush=True)
+          open("nfl-source-race.json","w").write(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nfl-source-race
+          path: nfl-source-race.json
