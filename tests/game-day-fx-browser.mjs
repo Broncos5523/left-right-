@@ -356,6 +356,35 @@ try{
  const collegeSeq=mockNow;await pushCollege(collegeFixture(6),collegeSeq);await advance(collegePages,2100);
  for(let i=0;i<collegePages.length;i++){const page=collegePages[i];await until(page,({i,seq})=>{const w=document.getElementById('board').contentWindow;return (i===2?w.__ManCaveAnalyticsSync:w.__LR_FOOTBALL_SYNC__)?.snapshotSeq===seq},{i,seq:collegeSeq});assert.equal(await page.evaluate(()=>window.__PUSH_STREAMS__.filter(x=>!x.closed).length),1);assert.equal(await page.evaluate(()=>window.ManCaveGameDayFX.getState().transport),'push');await until(page,()=>window.ManCaveGameDayFX.getState().showing);}
  console.log('PASS NCAA football actual three-board push snapshots and synchronized touchdown takeover');
+
+ // MLB actual wings and analytics: shared inning, count, bases and scores.
+ const mlbEvent='401999127',mlbPages=[];
+ const baseballTeams=[{id:'2',abbreviation:'BOS',displayName:'Boston Red Sox',name:'Red Sox',color:'bd3039'},{id:'10',abbreviation:'NYY',displayName:'New York Yankees',name:'Yankees',color:'132448'}];
+ function mlbFixture(score=0){
+  const competitors=baseballTeams.map((team,i)=>({team,homeAway:i?'home':'away',score:String(i?0:score),linescores:[{value:i?0:score}]}));
+  const status={period:5,type:{state:'in',shortDetail:'Top 5th'}};
+  const batter={id:'100',displayName:'Fixture Batter'},pitcher={id:'200',displayName:'Fixture Pitcher'};
+  const players=baseballTeams.map((team,i)=>({team,statistics:[{name:'batting',keys:['hits','atBats','homeRuns','runsBattedIn'],labels:['H','AB','HR','RBI'],athletes:[{athlete:{id:String(100+i),displayName:i?'Home Batter':'Fixture Batter'},stats:[String(i?0:score),'2','0','0']}]},{name:'pitching',keys:['inningsPitched','strikeouts','earnedRunAverage'],labels:['IP','K','ERA'],athletes:[{athlete:{id:String(199+i),displayName:i?'Fixture Pitcher':'Away Pitcher'},stats:['4.1','3','1.50']}]}]}));
+  return {header:{id:mlbEvent,competitions:[{id:mlbEvent,date:'2026-12-09T15:00:00Z',status,competitors}]},boxscore:{players,teams:baseballTeams.map(team=>({team,statistics:[]}))},plays:[],scoreboardSituation:{balls:score?2:0,strikes:1,outs:1,onFirst:!!score,onSecond:false,onThird:false,batter:{athlete:batter},pitcher:{athlete:pitcher}},scoreboardStatus:status};
+ }
+ for(const side of ['left','right','analytics']){
+  const a=side==='analytics'?{type:'analytics',league:'MLB',eventId:mlbEvent,away:baseballTeams[0].displayName,home:baseballTeams[1].displayName,liveSync:0}:{type:'team',game:'mlb-'+mlbEvent,eventId:mlbEvent,team:baseballTeams[side==='left'?0:1].displayName,liveSync:0,updatedAt:1};
+  const c=await context({width:1920,height:1080},{[side]:a});contexts.push(c);
+  await c.unroute('**/team-board.html?*');await c.unroute('**/analytics-32-inch-*.html?*');
+  await c.addInitScript(()=>{window.__PUSH_STREAMS__=[];window.EventSource=class{constructor(url){this.url=url;this.handlers={};window.__PUSH_STREAMS__.push(this)}addEventListener(n,f){this.handlers[n]=f}close(){this.closed=true}}});
+  await c.route('https://man-cave-realtime-engine.onrender.com/realtime/v1/clock',r=>r.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({serverNow:mockNow})}));
+  const page=await c.newPage();mlbPages.push(page);const t=new Date(mockNow);await page.clock.install({time:t});await page.clock.pauseAt(t);
+  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?fxRelease='+release);
+  await until(page,()=>window.__PUSH_STREAMS__.some(x=>!x.closed&&x.handlers.baseball&&x.url.includes('/baseball/')));
+ }
+ const pushMLB=async(d,seq)=>{for(const page of mlbPages)await page.evaluate(({d,seq,event})=>{const packet={league:'mlb',event,serverNow:seq,provider:{mode:'primary'},snapshots:[{seq,releaseAt:seq+2000,summary:d}]};window.__PUSH_STREAMS__.filter(x=>!x.closed).forEach(x=>x.handlers.baseball?.({data:JSON.stringify(packet)}));},{d,seq,event:mlbEvent})};
+ await pushMLB(mlbFixture(),mockNow);await advance(mlbPages,2400);
+ const mlbSeq=mockNow;await pushMLB(mlbFixture(1),mlbSeq);await advance(mlbPages,2400);
+ for(const page of mlbPages){await until(page,seq=>document.getElementById('board').contentWindow.__ManCaveMLBSync?.snapshotSeq===seq,mlbSeq);assert.equal(await page.evaluate(()=>window.__PUSH_STREAMS__.filter(x=>!x.closed).length),1);}
+ assert.equal(await mlbPages[0].frameLocator('#board').locator('.score').textContent(),'1');
+ assert.equal(await mlbPages[1].frameLocator('#board').locator('.score').textContent(),'0');
+ for(const page of mlbPages.slice(0,2)){const frame=page.frameLocator('#board');assert.match(await frame.locator('.mlb-count').textContent(),/B 2\s+S 1\s+O 1/);assert.equal(await frame.locator('.mlb-base[data-base="1"].on').count(),1);assert.match(await frame.locator('.mlb-inning').textContent(),/TOP 5TH/);}
+ console.log('PASS MLB actual three-board synchronized push snapshots, scores, count and occupied bases');
  // NBA: actual assigned locked wing and analytics documents, identical release clock.
  const nbaEvent='401999123',nbaPages=[];
  const nbaTeam=(id,abbr,name)=>({id,abbreviation:abbr,displayName:name,name:name.split(' ').at(-1),color:'224488'});
