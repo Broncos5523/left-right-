@@ -89,9 +89,11 @@ def core_confirmed(summary,items,state,event):
         try:return int(v)
         except (ValueError,TypeError):return None
     official={str(p.get("id")) for p in summary.get("scoringPlays",[])}
+    drives=summary.get("drives") or {}
+    known_plays={str(p.get("id")) for d in (drives.get("previous") or [])+[drives.get("current") or {}] for p in d.get("plays",[])}
     for p in items:
         pid=str(p["id"])
-        if pid in seen:continue
+        if pid in seen or pid in known_plays or pid in official:continue
         text=str(p.get("text",""))
         typ=str((p.get("type") or {}).get("text",""))
         if re.search(r"no play|overturned|nullified|reversed|penalty accepted",text,re.I):continue
@@ -110,7 +112,7 @@ def core_confirmed(summary,items,state,event):
         p=entry["play"]
         try:age=now-datetime.fromisoformat(str(p.get("wallclock","")).replace("Z","+00:00")).timestamp()
         except (ValueError,TypeError):age=1e9
-        if age>180 or age< -10 or pid in official:
+        if age>180 or age< -10 or pid in official or (entry["kind"]=="turnover" and pid in known_plays):
             candidates.pop(pid,None);continue
         if entry["kind"]=="score":
             tid=entry["team"]
