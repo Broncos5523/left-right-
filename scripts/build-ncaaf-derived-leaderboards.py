@@ -44,8 +44,13 @@ def main():
                 gid=g["id"];phase=g["phase"];assert gid not in ids and phase in ("REG","POST") and g["year"]==y,gid;ids.add(gid)
                 c["games"]+=1;c["rawRows"]+=len(g["players"]);c["gamesWithPlayerRows"]+=bool(g["players"]);phases[phase]+=1
                 seen=set();game_categories=set()
+                # A source athlete ID assigned to both opponents is ambiguous.
+                # Exclude every affected row rather than choosing a side.
+                duplicate_ids={pid for pid,n in collections.Counter(r["id"] for r in g["players"]).items() if n>1}
                 for row in g["players"]:
                     pid,tid,stats=row["id"],row["teamId"],row["stats"]
+                    if pid in duplicate_ids:
+                        c["ambiguousPlayerRowsExcluded"]+=1;continue
                     assert pid not in seen and tid in (g["homeId"],g["awayId"]),(gid,pid,tid);seen.add(pid)
                     names[pid]=row["name"];c["includedRows"]+=1
                     game_categories.update(k.split(":")[0] for k,v in stats.items() if v is not None)
