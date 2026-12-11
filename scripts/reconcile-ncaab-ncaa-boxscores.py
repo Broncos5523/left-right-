@@ -4,7 +4,7 @@ import collections,csv,datetime,gzip,hashlib,io,json,pathlib,decimal,urllib.requ
 ROOT=pathlib.Path("historical-data/ncaab-gamebook")
 OUT=pathlib.Path("ncaab-ncaa-reconciliation")
 BASE="https://github.com/sportsdataverse/sportsdataverse-data/releases/download/"
-YEARS=(2010,2011,2013,2017,2022,2025,2026)
+YEARS=tuple(range(2010,2028))
 FIELDS={"pts":"pts","oreb":"orb","dreb":"drb","ast":"ast","stl":"stl","blk":"blk","tov":"tov","pf":"pf","fgm":"fgm","fga":"fga","fg3m":"tpm","fg3a":"tpa","ftm":"ftm","fta":"fta"}
 def read(p):return json.loads(p.read_text())
 def put(p,v):
@@ -137,8 +137,11 @@ def held_out_fallback(y,games,schedule,players,teams,mapped):
         player_issues,selected=validate_players(ps,g,source_team_map=pairs);issues+=player_issues
         evidence={"espnGameId":gid,"ncaaContestId":cid,"year":y,"reason":reason,"teamNameToEspnId":pairs,"heldOutSupport":[{"sourceTeamName":name,"espnTeamId":tid,"otherFixtures":support(name,tid,cid)[1]} for name,tid in pairs.items()],"game":{k:g[k] for k in ("id","date","phase","homeId","awayId","home","away","homeScore","awayScore")},"phaseProvenance":"inherited_original_archive","productionPromotionAllowed":False}
         if issues:
-            counts["player_or_team_review"]+=1;review.append({**evidence,"issues":sorted(set(issues)),"sourcePlayerRows":len(ps)});continue
+            counts["player_or_team_review"]+=1
+            for issue in set(issues):counts["review_issue:"+issue.split(":")[0]]+=1
+            review.append({**evidence,"issues":sorted(set(issues)),"sourcePlayerRows":len(ps)});continue
         counts["held_out_recovery_candidate"]+=1;counts["candidate_player_rows"]+=len(selected)
+        counts["accepted_candidate_reason:"+reason]+=1
         candidates.append({**evidence,"players":selected,"sourceTeamRows":ts,"playerIdNamespace":"ncaa_source_not_ESPN","status":"cross_validated_review_candidate_not_independent"})
     assert len({r["espnGameId"] for r in candidates})==len(candidates)
     return dict(counts),candidates,review
@@ -186,7 +189,9 @@ def main():
             status["target_"+reason]+=1
             issues,selected=validate_players(ps,g)
             if issues:
-                status["candidate_player_review"]+=1;exceptions.append({"espnGameId":gid,"ncaaContestId":cid,"reason":reason,"issues":issues,"sourcePlayerRows":len(ps)})
+                status["candidate_player_review"]+=1
+                for issue in set(issues):status["review_issue:"+issue.split(":")[0]]+=1
+                exceptions.append({"espnGameId":gid,"ncaaContestId":cid,"reason":reason,"issues":issues,"sourcePlayerRows":len(ps)})
                 continue
             status["recovered_candidate" if reason=="missing_player_box" else "replacement_candidate"]+=1
             status["candidate_player_rows"]+=len(selected)
