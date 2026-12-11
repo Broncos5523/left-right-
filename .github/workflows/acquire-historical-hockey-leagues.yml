@@ -1,0 +1,25 @@
+name: Acquire supplemental historical hockey leagues
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/acquire-historical-hockey-leagues.py
+      - .github/workflows/acquire-historical-hockey-leagues.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - run: python3 scripts/acquire-historical-hockey-leagues.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-hockey-leagues-acquisition
+          path: historical-hockey-leagues-acquisition/
+          if-no-files-found: error
