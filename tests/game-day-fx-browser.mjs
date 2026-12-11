@@ -225,6 +225,35 @@ try{
 
 
 
+
+ // Fast-path regression: no intentional delay, exact real ESPN interception type,
+ // and one receiver briefly between documents when the celebration is due.
+ const zeroEvent='401999299',zeroBase=football({event:zeroEvent,abbr:'NE'});
+ zeroBase.drives={previous:[],current:{id:'zero-drive',team:{id:'13'},plays:[]}};
+ feeds.set(zeroEvent,zeroBase);
+ for(let j=0;j<pages.length;j++){
+  const side=['left','right','analytics'][j],assignment=footballAssignment(side);assignment.eventId=zeroEvent;assignment.liveSync=0;if(side!=='analytics')assignment.game='nfl-'+zeroEvent;await assign(pages[j],side,assignment);
+ }
+ await advance(pages,5000);
+ for(const page of pages)await until(page,()=>window.ManCaveGameDayFX.getState().status==='watching');
+ const zeroNext=structuredClone(zeroBase);
+ zeroNext.drives.current.plays=[{id:'zero-int',type:{text:'Pass Interception Return'},text:'Pass intercepted by defense',period:{number:2},clock:{displayValue:'07:09'}}];
+ const zeroCounts=await Promise.all(pages.map(p=>p.evaluate(()=>window.__FX_STARTS__.length)));
+ feeds.set(zeroEvent,zeroNext);await advance(pages,3000);
+ for(const page of pages)await until(page,()=>window.ManCaveGameDayFX.getState().queued===1);
+ const releaseAt=journal.get(zeroEvent).at(-1).releaseAt;
+ await pages[0].evaluate(()=>Object.defineProperty(document.getElementById('board'),'contentDocument',{configurable:true,get:()=>null}));
+ await advance(pages,Math.max(0,releaseAt-mockNow)+1);
+ for(const page of pages.slice(1))await until(page,()=>window.ManCaveGameDayFX.getState().showing);
+ assert.equal(await pages[0].evaluate(()=>window.ManCaveGameDayFX.getState().queued),1,'Temporarily unavailable iframe retains event');
+ await pages[0].evaluate(()=>delete document.getElementById('board').contentDocument);
+ await advance(pages,250);
+ await until(pages[0],()=>window.ManCaveGameDayFX.getState().showing);
+ for(let j=0;j<pages.length;j++)assert.equal(await pages[j].evaluate(()=>window.__FX_STARTS__.length),zeroCounts[j]+1);
+ await advance(pages,8000);
+ for(const page of pages)assert.equal(await page.frameLocator('#board').locator('.tdfx-turnover').count(),0);
+ console.log('PASS zero-delay actual ESPN interception type and receiver-ready retry within original shared window');
+
  const initial={left:footballAssignment('left'),right:footballAssignment('right'),analytics:footballAssignment('analytics'),third:{type:'broncos-legends',view:'random'}};
  const ctx=await context({width:390,height:844},initial);contexts.push(ctx);const phone=await ctx.newPage();phone.on('pageerror',e=>errors.push(String(e)));
  await phone.goto(base+'/game-wall-v47-home-screen.html?fxRelease='+release);await phone.waitForFunction(()=>window.ManCaveBridge?.wingStatus?.().connected);
