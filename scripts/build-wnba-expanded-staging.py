@@ -8,13 +8,22 @@ AUDIT=pathlib.Path("wnba-schedule-audit")
 CROSS=pathlib.Path("wnba-player-crosswalk")
 OUT=pathlib.Path("wnba-expanded-staging")
 def norm(v):return " ".join(re.sub(r"[^a-z0-9]+"," ",str(v).lower()).split())
+# Explicit observed event matchups; do not infer from generic team-name prefixes.
+EVENTS={
+2002:("east","west"),2003:("east","west"),2004:("team usa","team wnba"),
+2005:("east","west"),2006:("east","west"),2007:("east","west"),
+2009:("east","west"),2010:("team usa","team wnba"),2011:("east","west"),
+2013:("east","west"),2014:("east","west"),2015:("east","west"),2017:("east","west"),
+2018:("team delle donne","team parker"),2019:("team delle donne","team wilson"),
+2021:("team usa","team wnba"),2022:("team stewart","team wilson"),2023:("team stewart","team wilson"),
+2024:("team usa","team wnba"),2025:("team clark","team collier"),2026:("team coop","team spoon")}
 def main():
     links={str(r["espnPlayerId"]):str(r["wnbaStatsPlayerId"]) for r in rb.read(CROSS/"player-crosswalk.json") if r["status"]=="repeated_game_stat_match"}
     assert len(links)==len(set(links.values()))
     career=collections.defaultdict(rb.bucket);season=collections.defaultdict(rb.bucket)
     team_season=collections.defaultdict(rb.bucket);team_history=collections.defaultdict(rb.bucket)
     unresolved=collections.defaultdict(rb.bucket);totals=collections.Counter();coverage=[]
-    games_seen=set();source_seen=set();player_seen=set()
+    games_seen=set();source_seen=set();player_seen=set();events=[]
     def player(gid,y,phase,p,provider,c):
         raw=str(p["playerId"] if provider=="wnba_stats" else p["id"])
         pid=raw if provider=="wnba_stats" else links.get(raw)
@@ -49,6 +58,15 @@ def main():
             if sid:
                 assert sid not in source_seen;source_seen.add(sid)
             c["existingGames"]+=1
+            t=g["espnTeams"]
+            if y in EVENTS and {norm(t["home"]),norm(t["away"])}==set(EVENTS[y]):
+                assert not sid,("event unexpectedly matched league schedule",gid)
+                g={**g,"originalPhase":g["phase"],"phase":"SPECIAL","eventCategory":"non_league_special_event"}
+                events.append({"year":y,"gameId":gid,"date":g["date"],"teams":t,"originalPhase":g["originalPhase"],"phase":"SPECIAL","hasSelectedPlayerBox":bool(g["playerProvider"])})
+                c["specialEventGames"]+=1
+                c["specialEventPlayerRows"]+=len(g["players"])
+                if not g["playerProvider"]:c["specialEventsMissingPlayerBox"]+=1
+            else:c["leagueGames"]+=1
             if not g["playerProvider"]:c["gamesMissingPlayerBox"]+=1
             for p in g["players"]:player(gid,y,g["phase"],p,g["playerProvider"],c)
             for side in ("home","away"):
@@ -71,6 +89,7 @@ def main():
             assert sid not in source_seen;source_seen.add(sid)
             gid="wnba_stats:"+sid;assert gid not in games_seen;games_seen.add(gid)
             c["addedScheduleCorroboratedGames"]+=1
+            c["leagueGames"]+=1
             for p in g["players"]:player(gid,y,g["phase"],p,"wnba_stats",c)
             for tid,t in g["teams"].items():team(y,g["phase"],"wnba_stats:"+str(tid),t,"wnba_stats",c)
             rows.append({"gameId":gid,"kind":"schedule_corroborated_candidate","game":g,"scheduleEvidence":a["schedule"][0]})
@@ -85,7 +104,10 @@ def main():
     assert sum(b["games"] for b in team_season.values())==totals["teamRows"]
     for name,values in [("player-career",career),("player-season",season),("unresolved-player-season",unresolved),("team-season",team_season),("team-provider-id-history",team_history)]:
         rb.write_buckets(OUT/(name+".json"),values)
-    report={"schema":1,"expandedGames":len(games_seen),"totals":dict(totals),"coverage":coverage,"canonicalPlayerIds":len({k[0] for k in career}),"playerCareerPhaseRows":len(career),"playerSeasonPhaseRows":len(season),"teamSeasonPhaseRows":len(team_season),"productionPromotionAllowed":False,"policy":"Expanded provisional archive, not official publication. Added games are schedule-corrobated by the same upstream provider, not independently authenticated. Team links are season-specific one-to-one candidate mappings; provider ID history is not verified franchise history. One team-stat provider per team-game. Unknown metrics remain null; unresolved players remain separate."}
+    assert len(events)==totals["specialEventGames"] and totals["leagueGames"]+len(events)==len(games_seen)
+    assert len({e["year"] for e in events})==len(events)==len(EVENTS)
+    rb.put(OUT/"special-events.json",events)
+    report={"schema":2,"expandedGames":len(games_seen),"totals":dict(totals),"coverage":coverage,"canonicalPlayerIds":len({k[0] for k in career}),"playerCareerPhaseRows":len(career),"playerSeasonPhaseRows":len(season),"teamSeasonPhaseRows":len(team_season),"productionPromotionAllowed":False,"policy":"Expanded provisional archive, not official publication. Added games are schedule-corrobated by the same upstream provider, not independently authenticated. Team links are season-specific one-to-one candidate mappings; provider ID history is not verified franchise history. One team-stat provider per team-game. Unknown metrics remain null; unresolved players remain separate. SPECIAL event phase is isolated from REG and POST for player and team aggregates; raw original phase retained."}
     rb.put(OUT/"manifest.json",report)
     print("WNBA_EXPANDED_STAGE",json.dumps({k:v for k,v in report.items() if k!="coverage"},sort_keys=True),flush=True)
 if __name__=="__main__":main()
