@@ -1,0 +1,25 @@
+name: Acquire inaugural WNBA gamebooks
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/acquire-wnba-early-gamebooks.py
+      - .github/workflows/acquire-wnba-early-gamebooks.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - run: python3 scripts/acquire-wnba-early-gamebooks.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wnba-early-gamebooks
+          path: wnba-early-gamebooks/
+          if-no-files-found: error
