@@ -136,7 +136,13 @@ def recover_final7(old,new):
                 labels=block["labels"]
                 if "PTS" not in labels:continue
                 for a in block["athletes"]:
-                    if a.get("didNotPlay") or a.get("active") is False or not a.get("stats"):continue
+                    # Do not use a current roster flag to exclude historical participants.
+                    if not a.get("stats"):continue
+                    if a.get("didNotPlay"):
+                        print("WNBA_FINAL7_DNP",json.dumps({"name":a["athlete"]["displayName"],"active":a.get("active"),"stats":a["stats"]}),flush=True)
+                        continue
+                    if a.get("active") is False:
+                        print("WNBA_FINAL7_INACTIVE_PARTICIPANT",json.dumps({"name":a["athlete"]["displayName"],"stats":a["stats"]}),flush=True)
                     st={};values=a["stats"];assert len(labels)==len(values),(labels,values,a["athlete"]["displayName"])
                     for label,val in zip(labels,values):
                         v=str(val).strip()
