@@ -98,6 +98,76 @@ def recover_2000(g,s,season_games):
     print("WNBA_DOCUMENTED_BOX_RECOVERY",json.dumps({"gameId":g["id"],"players":len(selected),"points":[74,72],"conflictingFieldsKeptNull":["Merlakia Jones fga","Chasity Melvin tov"],"references":RECOVERY_REFERENCES}),flush=True)
     return selected
 
+# Recover a specific completed game missing from both original imports.
+FINAL7_REFS=["https://www.wnba.com/game/1042600307","https://www.wnba.com/game/1042600307/box-score","https://www.basketball-reference.com/wnba/boxscores/202610310GSV.html"]
+def recover_final7(old,new):
+    import urllib.request,hashlib
+    base="https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/"
+    def get(url):
+        req=urllib.request.Request(url,headers={"User-Agent":"ManCaveSportsBook historical score verification"})
+        with urllib.request.urlopen(req,timeout=30) as r:raw=r.read(8_000_001)
+        assert len(raw)<=8_000_000
+        return json.loads(raw),hashlib.sha256(raw).hexdigest()
+    try:
+        schedule_url=base+"scoreboard?dates=20261031&limit=100"
+        schedule,sh=get(schedule_url)
+        found=[]
+        for e in schedule.get("events",[]):
+            c=e["competitions"][0];teams={t["homeAway"]:t for t in c["competitors"]}
+            if set(teams)!={"home","away"}:continue
+            if [(teams[k]["team"]["displayName"],int(teams[k]["score"])) for k in ("home","away")]!=[("Golden State Valkyries",68),("Atlanta Dream",63)]:continue
+            assert c["status"]["type"]["completed"]
+            found.append((e,c,teams))
+        assert len(found)==1,"Finals Game 7 scoreboard match missing or ambiguous"
+        e,c,t=found[0];eid=str(e["id"])
+        assert not any(day(g["date"])=="2026-10-31" and {g["home"],g["away"]}=={"Golden State Valkyries","Atlanta Dream"} for g in old.values())
+        assert "1042600307" not in new and eid not in old
+        summary_url=base+"summary?event="+eid
+        detail,dh=get(summary_url)
+        h=detail["header"]["competitions"][0];assert str(h["id"])==str(c["id"]) and h["status"]["type"]["completed"]
+        assert {str(x["team"]["id"]):int(x["score"]) for x in h["competitors"]}=={str(v["team"]["id"]):int(v["score"]) for v in t.values()}
+        players=[];teamstats={}
+        singles={"PTS":"pts","REB":"reb","OREB":"oreb","DREB":"dreb","AST":"ast","STL":"stl","BLK":"blk","TO":"tov","TOV":"tov","PF":"pf","+/-":"plus_minus"}
+        pairs={"FG":("fgm","fga"),"3PT":("fg3m","fg3a"),"3P":("fg3m","fg3a"),"FT":("ftm","fta")}
+        for pteam in detail["boxscore"]["players"]:
+            tid=str(pteam["team"]["id"])
+            for block in pteam["statistics"]:
+                labels=block["labels"]
+                if "PTS" not in labels:continue
+                for a in block["athletes"]:
+                    if a.get("didNotPlay") or a.get("active") is False or not a.get("stats"):continue
+                    st={};values=a["stats"];assert len(labels)==len(values)
+                    for label,val in zip(labels,values):
+                        v=str(val).strip()
+                        if label in singles:
+                            st[singles[label]]=int(v.replace("−","-")) if re.fullmatch(r"[+−-]?\d+",v) else None
+                        elif label in pairs:
+                            m=re.fullmatch(r"(\d+)-(\d+)",v)
+                            if m:st.update(zip(pairs[label],map(int,m.groups())))
+                        elif label=="MIN":
+                            m=re.fullmatch(r"(\d+)(?::(\d+))?",v)
+                            if m:st["min"]=int(m[1])+(int(m[2] or 0)>=30)
+                    assert all(type(st.get(k)) is int for k in ("pts","fgm","fga","fg3m","fg3a","ftm","fta","reb","oreb","dreb","ast","stl","blk","tov","pf"))
+                    assert st["reb"]==st["oreb"]+st["dreb"]
+                    players.append({"id":str(a["athlete"]["id"]),"name":a["athlete"]["displayName"],"teamId":tid,"stats":st})
+        # Independent official shooting totals also checked. Do not label
+        # sums of player rebounds/turnovers as complete team statistics.
+        official={"home":[24,64,5,20,15,16,68],"away":[23,69,6,30,11,15,63]}
+        metrics="fgm fga fg3m fg3a ftm fta pts".split()
+        for side in ("home","away"):
+            tid=str(t[side]["team"]["id"]);p=[r for r in players if r["teamId"]==tid];assert p
+            assert [sum(r["stats"][k] for r in p) for k in metrics]==official[side]
+            teamstats[tid]=dict(zip(metrics,official[side]))
+        g={"id":eid,"date":"2026-10-31","phase":"POST","homeId":str(t["home"]["team"]["id"]),"awayId":str(t["away"]["team"]["id"]),"home":"Golden State Valkyries","away":"Atlanta Dream","homeScore":68,"awayScore":63,"players":players,"teamStats":teamstats,"documentedRecovery":{"officialGameId":"1042600307","references":FINAL7_REFS,"scoreboardUrl":schedule_url,"scoreboardSha256":sh,"summaryUrl":summary_url,"summarySha256":dh,"policy":"ESPN individual statistics checked against official final score and shooting totals; team totals not present remain unknown."}}
+        assert espn_valid(g)
+        put(OUT/"finals-game7-recovery.json",{"game":g,"rawScoreboard":schedule,"rawSummary":detail})
+        print("WNBA_FINALS_GAME7_RECOVERED",json.dumps({"espnId":eid,"players":len(players),"references":FINAL7_REFS},sort_keys=True),flush=True)
+        return g
+    except Exception as exc:
+        print("WNBA_FINALS_GAME7_REVIEW",type(exc).__name__,str(exc),flush=True)
+        put(OUT/"finals-game7-recovery.json",{"status":"review_required","error":str(exc),"references":FINAL7_REFS})
+        return None
+
 def main():
     totals=collections.Counter();coverage=[];seen=set();all_old=set();all_new=set()
     for first,last,sub in BATCHES:
@@ -114,6 +184,9 @@ def main():
                 if p.stem=="index":continue
                 for g in read(p)["games"]:
                     k=str(g["id"]);assert k not in old;old[k]=g
+            if y==2026:
+                final7=recover_final7(old,new)
+                if final7:old[final7["id"]]=final7
             alias=None
             if y==2011:
                 a=old[DUPLICATE_ALIAS["alias"]];b=old[DUPLICATE_ALIAS["canonical"]]
@@ -173,7 +246,7 @@ def main():
                 if s is not None and s["issues"] and selection=="espn":counts["sourceIssueFallback"]+=1
                 chosen=recovered if recovered else s["players"] if selection=="wnba_stats" else g["players"] if selection=="espn" else []
                 counts["selectedPlayerRows"]+=len(chosen)
-                rows.append({"gameId":canonical,"year":y,"date":g["date"],"phase":g["phase"],"espnGameId":eid,"espnGameAliases":[DUPLICATE_ALIAS["alias"]] if eid==DUPLICATE_ALIAS["canonical"] else [],"wnbaStatsGameId":sid,"playerProvider":selection,"playerIdNamespace":selection,"players":chosen,"espnTeams":{"homeId":g["homeId"],"awayId":g["awayId"],"home":g["home"],"away":g["away"],"homeScore":g["homeScore"],"awayScore":g["awayScore"]},"espnTeamStats":g.get("teamStats"),"wnbaStatsTeams":s["teams"] if s else None,"sourceIssues":s["issues"] if s else [],"incompleteSourceAlias":incomplete,"incompleteSourceEvidence":s if incomplete else None,"playerRecovery":{"references":RECOVERY_REFERENCES,"sourceIssuesRetained":True,"unresolvedFields":["Merlakia Jones fga","Chasity Melvin tov"]} if recovered else None,"scoreCorrection":{**correction,"originalEspnScores":correction["original"]} if correction else None,"productionPromotionAllowed":False})
+                rows.append({"gameId":canonical,"year":y,"date":g["date"],"phase":g["phase"],"espnGameId":eid,"espnGameAliases":[DUPLICATE_ALIAS["alias"]] if eid==DUPLICATE_ALIAS["canonical"] else [],"wnbaStatsGameId":sid,"playerProvider":selection,"playerIdNamespace":selection,"players":chosen,"espnTeams":{"homeId":g["homeId"],"awayId":g["awayId"],"home":g["home"],"away":g["away"],"homeScore":g["homeScore"],"awayScore":g["awayScore"]},"espnTeamStats":g.get("teamStats"),"wnbaStatsTeams":s["teams"] if s else None,"sourceIssues":s["issues"] if s else [],"documentedRecovery":g.get("documentedRecovery"),"incompleteSourceAlias":incomplete,"incompleteSourceEvidence":s if incomplete else None,"playerRecovery":{"references":RECOVERY_REFERENCES,"sourceIssuesRetained":True,"unresolvedFields":["Merlakia Jones fga","Chasity Melvin tov"]} if recovered else None,"scoreCorrection":{**correction,"originalEspnScores":correction["original"]} if correction else None,"productionPromotionAllowed":False})
             for sid,s in new.items():
                 if sid in used:continue
                 if sid==FORFEIT["sourceId"]:
