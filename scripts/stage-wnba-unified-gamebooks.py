@@ -124,6 +124,7 @@ def recover_final7(old,new):
         assert "1042600307" not in new and eid not in old
         summary_url=base+"summary?event="+eid
         detail,dh=get(summary_url)
+        put(OUT/"finals-game7-raw-evidence.json",{"scoreboard":schedule,"summary":detail,"scoreboardSha256":sh,"summarySha256":dh})
         h=detail["header"]["competitions"][0];assert str(h["id"])==str(c["id"]) and h["status"]["type"]["completed"]
         assert {str(x["team"]["id"]):int(x["score"]) for x in h["competitors"]}=={str(v["team"]["id"]):int(v["score"]) for v in t.values()}
         players=[];teamstats={}
@@ -136,7 +137,7 @@ def recover_final7(old,new):
                 if "PTS" not in labels:continue
                 for a in block["athletes"]:
                     if a.get("didNotPlay") or a.get("active") is False or not a.get("stats"):continue
-                    st={};values=a["stats"];assert len(labels)==len(values)
+                    st={};values=a["stats"];assert len(labels)==len(values),(labels,values,a["athlete"]["displayName"])
                     for label,val in zip(labels,values):
                         v=str(val).strip()
                         if label in singles:
@@ -147,8 +148,8 @@ def recover_final7(old,new):
                         elif label=="MIN":
                             m=re.fullmatch(r"(\d+)(?::(\d+))?",v)
                             if m:st["min"]=int(m[1])+(int(m[2] or 0)>=30)
-                    assert all(type(st.get(k)) is int for k in ("pts","fgm","fga","fg3m","fg3a","ftm","fta","reb","oreb","dreb","ast","stl","blk","tov","pf"))
-                    assert st["reb"]==st["oreb"]+st["dreb"]
+                    assert all(type(st.get(k)) is int for k in ("pts","fgm","fga","fg3m","fg3a","ftm","fta","reb","oreb","dreb","ast","stl","blk","tov","pf")),(a["athlete"]["displayName"],labels,values,st)
+                    assert st["reb"]==st["oreb"]+st["dreb"],(a["athlete"]["displayName"],st)
                     players.append({"id":str(a["athlete"]["id"]),"name":a["athlete"]["displayName"],"teamId":tid,"stats":st})
         # Independent official shooting totals also checked. Do not label
         # sums of player rebounds/turnovers as complete team statistics.
@@ -156,7 +157,8 @@ def recover_final7(old,new):
         metrics="fgm fga fg3m fg3a ftm fta pts".split()
         for side in ("home","away"):
             tid=str(t[side]["team"]["id"]);p=[r for r in players if r["teamId"]==tid];assert p
-            assert [sum(r["stats"][k] for r in p) for k in metrics]==official[side]
+            observed=[sum(r["stats"][k] for r in p) for k in metrics]
+            assert observed==official[side],("shooting totals conflict",side,dict(zip(metrics,observed)),dict(zip(metrics,official[side])))
             teamstats[tid]=dict(zip(metrics,official[side]))
         g={"id":eid,"date":"2026-10-31","phase":"POST","homeId":str(t["home"]["team"]["id"]),"awayId":str(t["away"]["team"]["id"]),"home":"Golden State Valkyries","away":"Atlanta Dream","homeScore":68,"awayScore":63,"players":players,"teamStats":teamstats,"documentedRecovery":{"officialGameId":"1042600307","references":FINAL7_REFS,"scoreboardUrl":schedule_url,"scoreboardSha256":sh,"summaryUrl":summary_url,"summarySha256":dh,"policy":"ESPN individual statistics checked against official final score and shooting totals; team totals not present remain unknown."}}
         assert espn_valid(g)
@@ -164,8 +166,11 @@ def recover_final7(old,new):
         print("WNBA_FINALS_GAME7_RECOVERED",json.dumps({"espnId":eid,"players":len(players),"references":FINAL7_REFS},sort_keys=True),flush=True)
         return g
     except Exception as exc:
+        import traceback
+        diagnostic=traceback.format_exc()
         print("WNBA_FINALS_GAME7_REVIEW",type(exc).__name__,str(exc),flush=True)
-        put(OUT/"finals-game7-recovery.json",{"status":"review_required","error":str(exc),"references":FINAL7_REFS})
+        print(diagnostic,flush=True)
+        put(OUT/"finals-game7-recovery.json",{"status":"review_required","error":str(exc),"traceback":diagnostic,"references":FINAL7_REFS})
         return None
 
 def main():
