@@ -1,0 +1,23 @@
+name: Verify MLB derived statistical leaderboards
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-mlb-derived-leaderboards.py
+      - .github/workflows/verify-mlb-derived-leaderboards.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compute:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Derive season rankings from verified game observations
+        run: python3 scripts/build-mlb-derived-leaderboards.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mlb-derived-leaderboards
+          path: mlb-derived-leaderboards.json
