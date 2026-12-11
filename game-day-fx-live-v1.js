@@ -36,6 +36,20 @@ function reset(){
  generation++;clearTimeout(poll);if(abort)abort.abort();abort=null;
  clearQueue();if(stop)stop();stop=null;showing=false;game=null;detector=null;cursor=0;
 }
+// Do not celebrate a play that first arrives far behind the current game clock.
+// This uses GAME time, before the user's deliberate broadcast synchronization delay.
+function eventAge(event,summary,league){
+ const status=summary?.header?.competitions?.[0]?.status||{};
+ const p=Number(event.period),nowP=Number(status.period);
+ const seconds=v=>{const m=String(v??'').match(/^(\d+):(\d{2})(?:\.\d+)?$/);return m?+m[1]*60+ +m[2]:null};
+ const c=seconds(event.clock),nowC=seconds(status.displayClock);
+ if(!Number.isInteger(p)||p<1||!Number.isInteger(nowP)||nowP<p||c===null||nowC===null)return null;
+ // Do not estimate variable overtime lengths; only compare within an OT period.
+ const reg=league==='nhl'?3:4,len=league==='nhl'?1200:900;
+ if(nowP===p)return c-nowC;
+ if(nowP>reg||p>reg)return null;
+ return c+(nowP-p-1)*len+len-nowC;
+}
 function show(record){
  if(!pending.has(record.id)||record.generation!==generation||identify()?.key!==game?.key||!settings(game.league).enabled)return;
  // Catch-up retains only the newest due celebration, rather than replaying a backlog.
@@ -97,6 +111,7 @@ async function tick(key){
    if(shared)cursor=snap.seq;
    const scores=cancelCorrections(summary);
    for(const event of detector.ingest(summary,shared?snap.seq:Date.now())){
+    const age=eventAge(event,summary,selected.league);if(age!==null&&age>90){lastEvent=event.id;continue;}
     const record={id:event.id,event,minimum:event.confirmedScore??scores.get(event.tid),at:shared?shared.localAt(snap.releaseAt):at,shared:!!shared,generation:key,timer:0};
     if(pending.has(record.id)||lastEvent===record.id)continue;
     pending.set(record.id,record);schedule(record);
