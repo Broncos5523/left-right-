@@ -138,6 +138,36 @@ try{
  assert.deepEqual(errors,[]);
  console.log('PASS runtime: network retry, no duplicate goals, no polling or delayed effects after switching to Legends/Moments');
 
+ // Full three-receiver interception regression: no next drive yet, scores unchanged.
+ const intBase=football({abbr:'NE'});
+ intBase.drives={previous:[],current:{id:'live-drive',team:{id:'13'},plays:[]}};
+ feeds.set('401999001',intBase);
+ for(let i=0;i<pages.length;i++)await assign(pages[i],['left','right','analytics'][i],footballAssignment(['left','right','analytics'][i]));
+ await advance(pages,5000);
+ for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().status==='watching');
+ const intPlay={id:'live-interception',type:{text:'Interception'},text:'Pass intercepted by J. Jones',period:{number:1},clock:{displayValue:'08:21'}};
+ const intNext=structuredClone(intBase);
+ intNext.drives={previous:[{id:'live-drive',team:{id:'13'},result:'Interception',plays:[intPlay]}]};
+ const countBefore=await Promise.all(pages.map(p=>p.evaluate(()=>window.__FX_STARTS__.length)));
+ feeds.set('401999001',intNext);
+ await advance(pages,5000);
+ for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().queued===1);
+ await advance(pages,Math.max(0,due('401999001')-mockNow)+1);
+ for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().showing);
+ const intStarts=await Promise.all(pages.map(p=>p.evaluate(()=>window.__FX_STARTS__.at(-1).at)));
+ assert.equal(new Set(intStarts).size,1,'Interception synchronized on three receivers');
+ for(let i=0;i<pages.length;i++){
+  const f=pages[i].frameLocator('#board');assert.equal(await f.locator('.tdfx-turnover').count(),1);
+  if(i===2)assert.match(await f.locator('.tdfx-turnover h2').textContent(),/INTERCEPTION/);
+  else assert.equal(await f.locator('.tdfx-turnover svg[aria-label="PICKED OFF!"]').count(),1);
+  assert.equal((await pages[i].evaluate(()=>window.__FX_STARTS__.length)),countBefore[i]+1);
+ }
+ await advance(pages,8005);
+ for(const p of pages)assert.equal(await p.frameLocator('#board').locator('.tdfx-turnover').count(),0);
+ assert.deepEqual(errors,[]);
+ console.log('PASS interception receivers: same shared start, approved wing FX, analytics detail, eight-second cleanup, no next drive required');
+
+
  const initial={left:footballAssignment('left'),right:footballAssignment('right'),analytics:footballAssignment('analytics'),third:{type:'broncos-legends',view:'random'}};
  const ctx=await context({width:390,height:844},initial);contexts.push(ctx);const phone=await ctx.newPage();phone.on('pageerror',e=>errors.push(String(e)));
  await phone.goto(base+'/game-wall-v47-home-screen.html?fxRelease='+release);await phone.waitForFunction(()=>window.ManCaveBridge?.wingStatus?.().connected);
