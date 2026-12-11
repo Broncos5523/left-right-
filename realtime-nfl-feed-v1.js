@@ -21,7 +21,7 @@ async function start(s){
  try{
   const t=Date.now(),r=await fetch(base+'/realtime/v1/clock',{cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('Realtime clock '+r.status);
   const d=await r.json(),end=Date.now();if(!Number.isFinite(d.serverNow))throw Error('Invalid clock');
-  if(!valid())return;s.request=null;s.offset=d.serverNow-(t+end)/2;
+  if(!valid())return;s.request=null;s.offset=d.serverNow-(t+end)/2;s.clockRttMs=end-t;
   const channel=['nfl','cfb'].includes(s.league)?'football':s.league==='mlb'?'baseball':'basketball';
   const route=s.league==='cfb'?'college-football':s.league==='cbb'?'college-basketball':s.league==='wnba'?'wnba':channel;
   // No old cursor on manual recovery: first usable packet is a baseline.
@@ -41,30 +41,65 @@ async function start(s){
      if(!raw||Date.now()-(raw.seq-s.offset)>15000)return;
      s.recovering=false;s.failures=0;arm(s,gen);notify(s,'push');
      const packet={...raw,localReleaseAt:raw.releaseAt-s.offset,localObservedAt:raw.seq-s.offset,recoveryBaseline:true};
-     s.latest=packet;for(const l of [...s.listeners])try{l.packet(packet)}catch(error){console.warn('Realtime consumer',error)}
+     remember(s,packet);for(const l of [...s.listeners])try{l.packet(packet)}catch(error){console.warn('Realtime consumer',error)}
      return;
     }
     arm(s,gen);s.failures=0;notify(s,'push');
     for(const raw of fresh){
      if(raw.seq<=(s.latest?.seq||0))continue;
      const packet={...raw,localReleaseAt:raw.releaseAt-s.offset,localObservedAt:raw.seq-s.offset};
-     s.latest=packet;for(const l of [...s.listeners])try{l.packet(packet)}catch(error){console.warn('Realtime consumer',error)}
+     remember(s,packet);for(const l of [...s.listeners])try{l.packet(packet)}catch(error){console.warn('Realtime consumer',error)}
     }
    }catch(error){fail(s,String(error.message||error))}
   });
   es.onerror=()=>{if(valid()&&s.state!=='fallback')notify(s,'reconnecting','Realtime reconnecting')};
  }catch(error){if(valid())fail(s,String(error.message||error))}
 }
+function remember(s,packet){
+ s.latest=packet;s.lastReceivedAt=Date.now();
+ s.timings.set(packet.seq,{seq:packet.seq,receivedAt:s.lastReceivedAt,localReleaseAt:packet.localReleaseAt,localObservedAt:packet.localObservedAt});
+ while(s.timings.size>180)s.timings.delete(s.timings.keys().next().value);
+}
 function subscribe(league,event,packet,status=()=>{}){
  event=String(event);
  if(!eligible(league,event))return null;
  if(current&&(current.event!==event||current.league!==league)){close(current);current=null}
- if(!current){current={league,event,state:'connecting',reason:'',listeners:new Set(),latest:null,closed:false,generation:0,failures:0,recovering:false};start(current)}
+ if(!current){current={league,event,state:'connecting',reason:'',listeners:new Set(),latest:null,closed:false,generation:0,failures:0,recovering:false,timings:new Map()};start(current)}
  const s=current,l={packet,status};s.listeners.add(l);
  status(s.state,s.reason);if(s.latest&&s.state==='push')packet(s.latest);
  return ()=>{s.listeners.delete(l);if(!s.listeners.size){close(s);if(current===s)current=null}};
 }
 function health(league,event){return current?.league===league&&current.event===String(event)?current.state:'inactive'}
-g.ManCaveRealtimeFeed=Object.freeze({eligible,subscribe,health});
+function diagnostics(){
+ const s=current;if(!s)return {transport:'inactive'};
+ let board=null,frame=null;
+ try{
+  frame=document.getElementById('board')?.contentWindow;
+  const marker=frame?.__ManCaveMLBSync||frame?.__ManCaveNBASync||frame?.__ManCaveAnalyticsSync||frame?.__LR_NFL_SYNC__||frame?.__LR_FOOTBALL_SYNC__;
+  const seq=marker?.snapshotSeq,record=s.timings.get(seq);
+  if(record&&marker.transport==='push'){
+   const delay=Number(frame?.ManCaveSync?.delay??g.ManCaveSync?.delay??0);
+   if(!s.applied||s.applied.seq!==seq){
+    const observedAt=Date.now(),due=record.localReleaseAt+delay*1000;
+    s.applied={seq,observedAt,due,renderObservationMs:observedAt-due,serverEquivalentAt:Math.round(observedAt+s.offset)};
+   }
+   board={...s.applied,delaySeconds:delay};
+  }
+ }catch{} // A different-origin or unassigned board exposes no timing.
+ const latest=s.latest;
+ return {league:s.league,event:s.event,transport:s.state,reason:s.reason,clockRttMs:s.clockRttMs??null,
+  clockOffsetMs:Number.isFinite(s.offset)?Math.round(s.offset):null,latestSeq:latest?.seq??null,
+  receivedAt:s.lastReceivedAt??null,receiveAfterObservationMs:latest?Math.round(s.lastReceivedAt-latest.localObservedAt):null,
+  board};
+}
+g.ManCaveRealtimeFeed=Object.freeze({eligible,subscribe,health,diagnostics});
+if(qs.get('syncdebug')==='1'){
+ const panel=document.createElement('div');panel.id='manCaveRealtimeDiagnostics';
+ panel.style.cssText='position:fixed;z-index:100002;left:8px;top:8px;max-width:94vw;padding:10px;background:#111e;color:#fff;border:1px solid #999;font:15px monospace;white-space:pre-wrap;pointer-events:none';
+ document.body.append(panel);
+ const draw=()=>{const d=diagnostics(),b=d.board,fmt=v=>v==null?'—':v+' ms';
+ panel.textContent=['REALTIME 2.0 · LOCAL TIMING',d.league?d.league.toUpperCase()+' '+d.event:'No migrated game',d.transport+(d.reason?' · '+d.reason:''),'Clock RTT: '+fmt(d.clockRttMs),'Received seq: '+(d.latestSeq??'—'),'Server observation → receipt: '+fmt(d.receiveAfterObservationMs),'Applied seq: '+(b?.seq??'—'),'Intentional delay: '+(b?.delaySeconds??'—')+' s','Render observed vs target: '+fmt(b?.renderObservationMs),'Server-equivalent observation: '+(b?.serverEquivalentAt??'—'),'100ms observation sampling · not broadcast or physical panel latency'].join('\n')};
+ draw();const timer=setInterval(draw,100);g.addEventListener('pagehide',()=>clearInterval(timer),{once:true});
+}
 g.addEventListener('pagehide',()=>{if(current){close(current);current=null}});
 })(window);
