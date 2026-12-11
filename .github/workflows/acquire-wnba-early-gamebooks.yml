@@ -17,6 +17,7 @@ on:
       - scripts/audit-wnba-unresolved-identities.py
       - scripts/build-wnba-provider-only-records.py
       - scripts/audit-wnba-career-controls.py
+      - scripts/audit-wnba-full-archive.py
       - .github/workflows/acquire-wnba-early-gamebooks.yml
   workflow_dispatch:
 permissions:
@@ -52,6 +53,7 @@ jobs:
       - run: python3 scripts/build-wnba-franchise-staging.py
       - run: python3 scripts/audit-wnba-season-counts.py
       - run: python3 scripts/build-wnba-game-identity-catalog.py
+      - run: python3 scripts/audit-wnba-full-archive.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -71,4 +73,5 @@ jobs:
             wnba-identity-review/
             wnba-provider-only-records/
             wnba-career-validation/
+            wnba-full-archive-audit/
           if-no-files-found: error
