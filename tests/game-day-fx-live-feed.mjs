@@ -47,3 +47,10 @@ for(const [source,url] of [
   console.log('PATRIOTS LIVE DIAGNOSTIC',source,'feed unavailable:',String(error.message||error));
  }
 }
+
+try{
+ const scoreboard=await json('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261210');
+ const event=scoreboard.events?.find(e=>String(e.id)===reportedEvent),comp=event?.competitions?.[0];
+ const summary=await json('https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event='+reportedEvent);
+ console.log('PATRIOTS SITUATION DIAGNOSTIC',JSON.stringify({status:comp?.status,situation:comp?.situation,summarySituation:summary.situation,lastScoring:summary.scoringPlays?.slice(-3).map(p=>({id:p.id,type:p.type,text:p.text,start:p.start,end:p.end,clock:p.clock,period:p.period}))}));
+}catch(e){console.log('PATRIOTS SITUATION DIAGNOSTIC unavailable',String(e.message||e))}
