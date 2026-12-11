@@ -6,7 +6,7 @@ const qs=new URLSearchParams(location.search),interval=5000,channel='game-day-fx
 const clamp=n=>Math.max(0,Math.min(120,Number(n)||0));
 let game=null,detector=null,generation=0,poll=0,abort=null,stop=null,showing=false,suspended=false,status='waiting',lastEvent='',cursor=0;
 const pending=new Map();
-let lastPollAt=0,lastSuccessAt=0,lastDetected='',lastFailure='',transport='poll',stream=null,watchdog=0;
+let lastPollAt=0,lastSuccessAt=0,lastDetected='',lastFailure='',transport='poll',stream=null,watchdog=0,pilotUnsubscribe=null;
 function identify(href){
  try{
   const url=new URL(href||frame.getAttribute('src')||'',location.href);
@@ -34,7 +34,7 @@ function clearQueue(){
  pending.clear();
 }
 function reset(){
- generation++;clearTimeout(poll);clearTimeout(watchdog);stream?.close();stream=null;transport='poll';if(abort)abort.abort();abort=null;
+ generation++;pilotUnsubscribe?.();pilotUnsubscribe=null;clearTimeout(poll);clearTimeout(watchdog);stream?.close();stream=null;transport='poll';if(abort)abort.abort();abort=null;
  clearQueue();if(stop)stop();stop=null;showing=false;game=null;detector=null;cursor=0;
 }
 // Do not celebrate a play that first arrives far behind the current game clock.
@@ -121,36 +121,27 @@ function processSnapshots(snapshots,selected,key,localAt,shared,wall=false){
 }
 const pilotBase='https://man-cave-realtime-engine.onrender.com';
 function wantsPilot(selected){return selected?.league==='nfl'&&qs.get('realtime')!=='0'&&(qs.get('realtime')==='1'||selected.event==='401873109')&&typeof EventSource==='function'}
-async function startPilot(key){
+function startPilot(key){
  transport='connecting';const selected={...game};
  const fallback=reason=>{
   if(key!==generation||transport==='fallback')return;
-  stream?.close();stream=null;clearTimeout(watchdog);transport='fallback';lastFailure=reason;cursor=0;detector=renderer().detector(game.league);status='feed-retrying';poll=setTimeout(()=>tick(key),0);
+  transport='fallback';lastFailure=reason;cursor=0;detector=renderer().detector(game.league);status='feed-retrying';poll=setTimeout(()=>tick(key),0);
  };
- const arm=()=>{clearTimeout(watchdog);watchdog=setTimeout(()=>fallback('Realtime stream unavailable; using polling fallback'),12000)};
- arm();
- try{
-  const start=Date.now(),r=await fetch(pilotBase+'/realtime/v1/clock',{cache:'no-store',signal:AbortSignal.timeout(7000)});
-  if(!r.ok)throw Error('Realtime clock '+r.status);
-  const d=await r.json(),end=Date.now();if(!Number.isFinite(d.serverNow))throw Error('Invalid realtime clock');
+ const feed=g.ManCaveRealtimeFeed;
+ if(!feed){fallback('Shared realtime feed unavailable');return}
+ pilotUnsubscribe=feed.subscribe(selected.league,selected.event,packet=>{
   if(key!==generation||transport==='fallback')return;
-  const offset=d.serverNow-(start+end)/2;
-  const localAt=t=>Number(t)-offset;
-  stream=new EventSource(pilotBase+'/realtime/v1/football/'+selected.event);
-  stream.addEventListener('football',e=>{
-   if(key!==generation||transport==='fallback')return;
-   try{
-    const p=JSON.parse(e.data);
-    if(p.league!==selected.league||String(p.event)!==selected.event||!Array.isArray(p.snapshots))throw Error('Invalid realtime game packet');
-    if(p.provider?.mode==='degraded'){fallback('Realtime provider degraded');return}
-    transport='push';lastPollAt=Date.now();arm();
-    if(p.snapshots.length){lastSuccessAt=Date.now();processSnapshots(p.snapshots,selected,key,localAt,true,true)}
-   }catch(error){fallback(String(error.message||error))}
-  });
-  stream.onerror=()=>{if(key===generation&&transport!=='fallback'){status='feed-retrying';lastFailure='Realtime reconnecting'}};
- }catch(error){fallback(String(error.message||error))}
+  lastPollAt=lastSuccessAt=Date.now();transport='push';
+  try{processSnapshots([packet],selected,key,t=>packet.localReleaseAt+t-packet.releaseAt,true,true)}
+  catch(error){fallback(String(error.message||error))}
+ },(state,reason)=>{
+  if(key!==generation||transport==='fallback')return;
+  if(state==='fallback'){fallback(reason);return}
+  transport=state;lastPollAt=Date.now();
+  if(state==='reconnecting'){status='feed-retrying';lastFailure=reason}
+ });
+ if(!pilotUnsubscribe)fallback('Realtime pilot not available');
 }
-
 async function tick(key){
  if(key!==generation||!game||suspended)return;
  lastPollAt=Date.now();const selected={...game},at=Math.floor(Date.now()/interval)*interval+interval;
