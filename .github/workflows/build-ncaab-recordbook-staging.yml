@@ -5,6 +5,8 @@ on:
     paths:
       - scripts/build-ncaab-recordbook-staging.py
       - scripts/build-ncaab-controller-index.py
+      - scripts/build-ncaab-game-index.py
+      - scripts/test-ncaab-encyclopedia.cjs
       - ncaab-encyclopedia-staging.html
       - scripts/audit-ncaab-statistical-integrity.py
       - .github/workflows/build-ncaab-recordbook-staging.yml
@@ -15,13 +17,15 @@ jobs:
   stage:
     if: github.ref == 'refs/heads/encyclopedia-historical-data'
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
             scripts/build-ncaab-recordbook-staging.py
             scripts/build-ncaab-controller-index.py
+            scripts/build-ncaab-game-index.py
+            scripts/test-ncaab-encyclopedia.cjs
             ncaab-encyclopedia-staging.html
             scripts/audit-ncaab-statistical-integrity.py
             historical-data/ncaab-gamebook/manifest.json
@@ -29,11 +33,19 @@ jobs:
       - run: python3 scripts/build-ncaab-recordbook-staging.py
       - name: Build searchable player and school profiles
         run: python3 scripts/build-ncaab-controller-index.py
+      - name: Build school game histories and box scores
+        run: python3 scripts/build-ncaab-game-index.py
       - name: Package and syntax-check mobile encyclopedia
         run: |
           cp ncaab-encyclopedia-staging.html ncaab-controller-staging/index.html
           python3 -c 'import pathlib; s=pathlib.Path("ncaab-encyclopedia-staging.html").read_text(); pathlib.Path("/tmp/ncaab-browser.mjs").write_text(s.split("<script type=\"module\">")[1].split("</script>")[0])'
           node --check /tmp/ncaab-browser.mjs
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Run mobile browser smoke test
+        run: node scripts/test-ncaab-encyclopedia.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -41,4 +53,5 @@ jobs:
           path: |
             ncaab-recordbook-staging/
             ncaab-controller-staging/
+            ncaab-browser-test/
           if-no-files-found: error
