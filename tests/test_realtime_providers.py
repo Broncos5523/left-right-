@@ -66,4 +66,19 @@ class ProviderTests(unittest.TestCase):
         self.router.poll("nfl",EVENT)
         self.assertEqual(self.calls,["primary"])
 
+
+    def test_scoreboard_situation_same_game(self):
+        from realtime_providers import nfl_situation
+        summary=game([])
+        sc=summary["header"]["competitions"][0]
+        sc["competitors"]=[{"team":{"id":"16"},"score":"7"},{"team":{"id":"17"},"score":"3"}]
+        sc["status"]["period"]=4
+        board={"events":[{"id":EVENT,"competitions":[{"status":{"period":4,"type":{"state":"in"}},"competitors":sc["competitors"],"situation":{"down":4,"possession":"17","downDistanceText":"4th & 3 at MIN 39"}}]}]}
+        enriched=nfl_situation(summary,board,EVENT)
+        self.assertEqual(enriched["scoreboardSituation"]["down"],4)
+        self.assertEqual(enriched["header"],summary["header"])
+        self.assertNotIn("scoreboardSituation",nfl_situation(summary,board,"999999999"))
+        board["events"][0]["competitions"][0]["status"]["period"]=3
+        self.assertNotIn("scoreboardSituation",nfl_situation(summary,board,EVENT))
+
 if __name__=="__main__":unittest.main()
