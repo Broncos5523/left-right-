@@ -30,6 +30,12 @@ jobs:
           trap 'kill "$pid" || true' EXIT
           for i in {1..10}; do curl -fsS http://127.0.0.1:8876/health && break; sleep 1; done
           curl -fsS http://127.0.0.1:8876/health | python -c 'import json,sys; assert json.load(sys.stdin)["ok"]'
+      - name: Audit new candidates against existing approved football and hockey detectors
+        run: node tools/realtime-compare-detectors.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: realtime-detector-comparison
+          path: realtime-detector-comparison.json
       - name: Compare ESPN summary and alternate play-by-play on reported Patriots game
         run: python tools/realtime_benchmark.py --league nfl --event 401873109 --rounds 3 --output realtime-benchmark.json
       - uses: actions/upload-artifact@v4
