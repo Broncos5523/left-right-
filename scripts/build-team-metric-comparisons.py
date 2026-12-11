@@ -10,7 +10,7 @@ LEAGUES=("NFL","NBA","MLB","NHL","WNBA","NCAAF","NCAAB")
 def module(name):return runpy.run_path("scripts/"+name+".py")
 NFL=module("build-nfl-derived-leaderboards")
 NBA=module("build-nba-derived-leaderboards")
-MLB=module("build-mlb-derived-leaderboards")
+MLB=module("build-mlb-expanded-leaderboards")
 NHL=module("build-nhl-derived-leaderboards")
 BB=module("build-basketball-derived-leaderboards")
 def load(p):return json.loads(p.read_text(encoding="utf-8"))
@@ -45,7 +45,7 @@ def unambiguous(rows):
 def metrics_by_league(league,m):
     if league=="NFL":return {"player-sum":NFL["METRICS"]}
     if league=="NBA":return {"player-sum":NBA["METRICS"]}
-    if league=="MLB":return {"official-team":list(MLB["METRICS"]),"player-sum":list(MLB["METRICS"])}
+    if league=="MLB":return {"official-team":list(MLB["TEAM_FIELDS"]),**{family+"-sum":list(metrics) for family,metrics in MLB["REGISTRY"].items()}}
     if league=="NHL":
         return {"skater-sum":NHL["FIELDS"]["skaters"]+["toi_seconds"],"goalie-sum":NHL["FIELDS"]["goalies"]+["toi_seconds","wins"],"official-team":["goals","shots_on_goal","pim","hits","blocked_shots","giveaways","takeaways","power_play_goals","saves","goals_against"]}
     if league in ("WNBA","NCAAB"):return {"player-sum":BB["METRICS"],"official-team":BB["METRICS"]}
@@ -59,22 +59,10 @@ def game_iter(league,root,y):
             yield g,{"player-sum":[{"id":r["id"],"team":r["team"],"stats":r["stats"]} for r in unambiguous(rows)]},g["phase"],[g["team1"],g["team2"]]
         return
     if league=="MLB":
-        spine={}
-        for p in (ROOT/"mlb-gamebook/seasons"/str(y)).glob("[0-9][0-9].json"):
-            for g in load(p)["games"]:spine[g["id"]]=g
-        for p in sorted((root/"seasons"/str(y)).glob("??????.json")):
-            o=load(p)
-            for g in o["games"]:
-                b=g["game"];gid=b["gid"]
-                if b["gametype"]!="regular" or gid not in spine or not MLB["match"](spine[gid],b) or b.get("box")!="y":continue
-                teams=[b.get("hometeam",b.get("hteam")),b.get("visteam",b.get("vteam"))]
-                batting=[dict(zip(o["columns"]["batting"],r)) for r in g["batting"]]
-                batting=[r for r in batting if r["statType"]=="value"]
-                batting=unambiguous([{"id":r["playerId"],"team":r["teamId"],"stats":{k:r.get(v) if numeric(r.get(v)) and r[v]>=0 else None for k,v in MLB["METRICS"].items()}} for r in batting])
-                official=[dict(zip(o["columns"]["teamstats"],r)) for r in g["teamstats"]]
-                official=[r for r in official if r["statType"]=="value"]
-                official=unambiguous([{"id":r["teamId"],"team":r["teamId"],"stats":{k:r.get(v) if numeric(r.get(v)) and r[v]>=0 else None for k,v in MLB["METRICS"].items()}} for r in official])
-                yield {"id":gid},{"player-sum":batting,"official-team":official},"REG",teams
+        for g,columns,phase,teams in MLB["game_iter"](y):
+            series={family+"-sum":list(MLB["player_rows"](g,columns,family)) for family in MLB["REGISTRY"]}
+            series["official-team"]=list(MLB["team_rows"](g,columns))
+            yield {"id":g["game"]["gid"]},series,phase,teams
         return
     for p in sorted((root/"seasons"/str(y)).glob("*.json")):
         if p.name=="index.json":continue
@@ -128,7 +116,7 @@ def main():
             for tid,record in book.finish().items():
                 put(pathlib.Path(league)/"history"/phase/family/(urllib.parse.quote(tid,safe="")+".json"),{"league":league,"phase":phase,"series":family,**record})
         summaries[league]={"metrics":registry,"coverage":coverage,"gamesEvaluated":len(seen),"checks":checks,"source":m.get("source",m.get("sourceUrls")),"license":m.get("license"),"attribution":m.get("attribution"),"limitations":m.get("limitations",m.get("note"))}
-    put(pathlib.Path("manifest.json"),{"schema":1,"leagues":summaries,"policy":"Team comparisons expose the same additive counting metrics as player engines. Player sums are observed values, not guaranteed official team totals. Official team observations are a separate series. A submitted-row coverage count is not evidence that all participants were recorded. No missing-to-zero conversion or averaging percentages. MLB reconciled regular-season source-box games only; no historical franchise merging. Compare matching metric, series, league and phase only."})
+    put(pathlib.Path("manifest.json"),{"schema":1,"leagues":summaries,"policy":"Team comparisons expose the same additive counting metrics as player engines. Player sums are observed values, not guaranteed official team totals. Official team observations are a separate series. A submitted-row coverage count is not evidence that all participants were recorded. No missing-to-zero conversion or averaging percentages. MLB reconciled regular-season and source-identified postseason box games; no historical franchise merging. Compare matching metric, series, league and phase only."})
 if __name__=="__main__":
     b=Book();b.add("a",["x","y"],[{"x":0},{"x":None}]);b.add("a",["x","y"],[]);v=b.finish()["a"]["metrics"]
     assert v["x"]["recordedTotal"]==0 and v["x"]["observedGames"]==1 and v["x"]["gamesWithAllSubmittedRowsObserved"]==0 and v["y"]["recordedTotal"] is None
