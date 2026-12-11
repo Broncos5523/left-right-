@@ -2,6 +2,8 @@
 from collections import OrderedDict, deque
 from threading import Lock
 from time import monotonic
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from realtime_engine import LEAGUES, extract, now_ms
 
 SPORTS={"nfl":"football/nfl","cfb":"football/college-football","nba":"basketball/nba","cbb":"basketball/mens-college-basketball","wnba":"basketball/wnba","nhl":"hockey/nhl","mlb":"baseball/mlb"}
@@ -25,6 +27,25 @@ def verified(source,raw,event):
     if not any(isinstance(raw.get(k),list) for k in ("plays","scoringPlays")) and not isinstance(raw.get("drives"),dict):
         raise ValueError("missing play data")
     return raw
+
+
+def nfl_situation(summary,board,event):
+    """Use only the matching game's authoritative scoreboard situation.
+    Preserve the summary scores and credited plays for FX and box scores."""
+    match=next((x for x in board.get("events",[]) if str(x.get("id"))==str(event)),None)
+    if not match:return summary
+    sc=(summary.get("header",{}).get("competitions") or [{}])[0]
+    bc=(match.get("competitions") or [{}])[0]
+    if {str(x.get("team",{}).get("id")) for x in sc.get("competitors",[])}!={str(x.get("team",{}).get("id")) for x in bc.get("competitors",[])}:return summary
+    if bc.get("status",{}).get("type",{}).get("state")!="in":return summary
+    if sc.get("status",{}).get("type",{}).get("state")!="in":return summary
+    sit=bc.get("situation")
+    if not isinstance(sit,dict) or not sit:return summary
+    # Avoid applying a scoreboard situation that is behind the summary's period.
+    sp=sc.get("status",{}).get("period")
+    bp=bc.get("status",{}).get("period")
+    if isinstance(sp,int) and isinstance(bp,int) and bp<sp:return summary
+    return {**summary,"situation":sit,"scoreboardSituation":sit,"scoreboardStatus":bc.get("status",{}),"scoreboardScores":{str(x.get("team",{}).get("id")):x.get("score") for x in bc.get("competitors",[])}}
 
 class ProviderRouter:
     """One request per active game per interval, alternate on error.
@@ -57,12 +78,22 @@ class ProviderRouter:
                 state["attempts"]+=1
                 try:
                     summary=verified(source,self.fetch(url),event)
+                    if league=="nfl":
+                        comp=(summary.get("header",{}).get("competitions") or [{}])[0]
+                        date=comp.get("date") or summary.get("header",{}).get("date")
+                        if date and comp.get("status",{}).get("type",{}).get("state")=="in":
+                            try:
+                                day=datetime.fromisoformat(date.replace("Z","+00:00")).astimezone(ZoneInfo("America/New_York")).strftime("%Y%m%d")
+                                board=self.fetch("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates="+day+"&limit=25")
+                                summary=nfl_situation(summary,board,event)
+                                state["errors"].pop("nfl-scoreboard",None)
+                            except Exception as e:state["errors"]["nfl-scoreboard"]=str(e)[:160]
                     switched=state["source"] is not None and state["source"]!=source
                     self.journal.observe(league,event,summary,source=source,source_changed=switched)
                     observed=self.clock()
                     if state["snapshots"]:observed=max(observed,state["snapshots"][-1]["seq"]+1)
                     if league=="nfl":
-                        compact={k:summary[k] for k in ("header","boxscore","scoringPlays","drives","plays","situation","winprobability","winProbability","injuries","leaders") if k in summary}
+                        compact={k:summary[k] for k in ("header","boxscore","scoringPlays","drives","plays","situation","winprobability","winProbability","injuries","leaders","scoreboardSituation","scoreboardStatus","scoreboardScores") if k in summary}
                         state["snapshots"].append({"seq":observed,"releaseAt":observed+2000,"summary":compact})
                     state.update(source=source,lastSuccess=self.clock(),httpMs=round((monotonic()-started)*1000))
                     state["errors"].pop(source,None)
