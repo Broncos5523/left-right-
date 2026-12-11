@@ -178,3 +178,15 @@ const mlbRallyCode=fs.readFileSync(new URL('../mlb-board.js',import.meta.url),'u
 const mlbRallyMap=JSON.parse(mlbRallyCode.split('const mlbRallies=')[1].split(';')[0]);
 assert.equal(mlbRallyMap.TEX,'GO AND TAKE IT');assert.equal(mlbRallyMap.TOR,"CANADA'S TEAM");assert.equal(mlbRallyMap.BOS,'RED SOX NATION');
 console.log('PASS restored NHL and MLB approved rally catalogues');
+
+
+const timingContext=vm.createContext({});
+vm.runInContext(runtime.slice(runtime.indexOf('function eventAge('),runtime.indexOf('function show(record)')),timingContext);
+const age=(e,period,displayClock,league='nfl')=>timingContext.eventAge(e,{header:{competitions:[{status:{period,displayClock}}]}},league);
+assert.equal(age({period:2,clock:'07:09'},2,'07:08'),1);
+assert.equal(age({period:2,clock:'07:09'},2,'04:00'),189);
+assert.equal(age({period:1,clock:'00:15'},2,'14:50'),25);
+assert.equal(age({period:1,clock:'00:15'},2,'19:50','nhl'),25);
+assert.equal(age({period:4,clock:'00:01'},5,'09:55'),null);
+assert.equal(age({},2,'07:00'),null);
+console.log('PASS late-event timing guard for football and hockey; intentional Live Sync delay excluded');
