@@ -21,12 +21,12 @@ jobs:
           from zoneinfo import ZoneInfo
           today=datetime.now(ZoneInfo("America/New_York")).date()
           sources=[
-            ("nfl","football/nfl","football",[(today-timedelta(days=7)).strftime("%Y%m%d")+"-"+today.strftime("%Y%m%d")],"&limit=50"),
-            ("cfb","football/college-football","college-football",[(today-timedelta(days=14)).strftime("%Y%m%d")+"-"+today.strftime("%Y%m%d")],"&groups=80&limit=500"),
-            ("nba","basketball/nba","basketball",[(today-timedelta(days=2)).strftime("%Y%m%d")+"-"+today.strftime("%Y%m%d")],"&limit=50"),
-            ("cbb","basketball/mens-college-basketball","college-basketball",[(today-timedelta(days=2)).strftime("%Y%m%d")+"-"+today.strftime("%Y%m%d")],"&groups=50&limit=500"),
-            ("wnba","basketball/wnba","wnba",["20260901-20261031","20260901-20260907"],"&limit=500"),
-            ("mlb","baseball/mlb","baseball",["20260901-20260907"],"&limit=200"),
+            ("nfl","football/nfl","football",[(today-timedelta(days=i)).strftime("%Y%m%d") for i in (1,2,3,4,5,6,7)],"&limit=50"),
+            ("cfb","football/college-football","college-football",[(today-timedelta(days=i)).strftime("%Y%m%d") for i in (5,6,7,1,2,3,4,8,9,10,11,12,13,14)],"&groups=80&limit=500"),
+            ("nba","basketball/nba","basketball",[(today-timedelta(days=i)).strftime("%Y%m%d") for i in (1,2,3,4,5)],"&limit=50"),
+            ("cbb","basketball/mens-college-basketball","college-basketball",[(today-timedelta(days=i)).strftime("%Y%m%d") for i in (1,2,3,4,5)],"&groups=50&limit=500"),
+            ("wnba","basketball/wnba","wnba",["20260901","20260902","20260903","20260904","20260905","20260906","20260907","20260908"],"&limit=500"),
+            ("mlb","baseball/mlb","baseball",["20260901","20260902","20260903"],"&limit=200"),
           ]
           base="https://man-cave-realtime-engine.onrender.com/realtime/v1/"
           def get(url):
@@ -34,13 +34,16 @@ jobs:
           def discover(row):
               league,sport,route,dates,extra=row
               for day in dates:
-                  d=get("https://site.api.espn.com/apis/site/v2/sports/"+sport+"/scoreboard?dates="+day+extra)
+                  try:d=get("https://site.api.espn.com/apis/site/v2/sports/"+sport+"/scoreboard?dates="+day+extra)
+                  except Exception as e:
+                      print("DISCOVERY FAILED",league,day,repr(e),flush=True);continue
                   games=[e for e in d.get("events",[]) if e.get("status",{}).get("type",{}).get("state")=="post" and str(e.get("id","")).isdigit()]
                   if games:
                       e=games[-1];return league,route,str(e["id"]),e.get("name")
               raise ValueError("No completed real game discovered for "+league)
           def probe(row):
               league,route,eid,name=discover(row)
+              print("DISCOVERED GAME",league,eid,name,flush=True)
               begin=time.monotonic()
               with urllib.request.urlopen(base+route+"/"+eid,timeout=35) as r:
                   assert "text/event-stream" in r.headers.get("Content-Type","")
