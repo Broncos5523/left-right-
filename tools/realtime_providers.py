@@ -49,6 +49,30 @@ def nfl_situation(summary,board,event):
     return {**summary,"situation":sit,"scoreboardSituation":sit,"scoreboardStatus":bc.get("status",{}),"scoreboardScores":{str(x.get("team",{}).get("id")):x.get("score") for x in bc.get("competitors",[])}}
 
 
+
+def mlb_situation(summary,board,event):
+    """Use only the same game's same-inning, same-score live situation."""
+    sc=(summary.get("header",{}).get("competitions") or [{}])[0]
+    match=next((x for x in board.get("events",[]) if str(x.get("id"))==str(event)),None)
+    if not match:return summary
+    bc=(match.get("competitions") or [{}])[0]
+    a,b=sc.get("status",{}),bc.get("status",{})
+    if any(s.get("type",{}).get("state")!="in" for s in (a,b)):return summary
+    if a.get("period") is None or a.get("period")!=b.get("period"):return summary
+    def half(s):
+        text=str(s.get("type",{}).get("shortDetail") or s.get("type",{}).get("detail") or "").lower()
+        if text.startswith("top"):return "top"
+        if text.startswith("bot"):return "bottom"
+        return ""
+    if not half(a) or half(a)!=half(b):return summary
+    def scores(c):
+        return {str(x.get("team",{}).get("id","")):str(x.get("score")) for x in c.get("competitors",[])}
+    aa,bb=scores(sc),scores(bc)
+    if len(aa)!=2 or aa!=bb or not all(k.isdigit() and v.isdigit() for k,v in aa.items()):return summary
+    sit=bc.get("situation")
+    if not isinstance(sit,dict) or not sit:return summary
+    return {**summary,"scoreboardSituation":sit,"scoreboardStatus":b}
+
 def core_plays(fetch,event,league="nfl"):
     sport="football" if league=="nfl" else "basketball"
     if league not in ("nfl","nba"):raise ValueError("unsupported Core league")
@@ -166,14 +190,14 @@ class ProviderRouter:
                 state["attempts"]+=1
                 try:
                     summary=verified(source,self.fetch(url),event)
-                    if league in ("nfl","cfb"):
+                    if league in ("nfl","cfb","mlb"):
                         comp=(summary.get("header",{}).get("competitions") or [{}])[0]
                         date=comp.get("date") or summary.get("header",{}).get("date")
                         if date and comp.get("status",{}).get("type",{}).get("state")=="in":
                             try:
                                 day=datetime.fromisoformat(date.replace("Z","+00:00")).astimezone(ZoneInfo("America/New_York")).strftime("%Y%m%d")
-                                board=self.fetch("https://site.api.espn.com/apis/site/v2/sports/"+SPORTS[league]+"/scoreboard?dates="+day+("&limit=25" if league=="nfl" else "&limit=500&groups=80"))
-                                summary=nfl_situation(summary,board,event)
+                                board=self.fetch("https://site.api.espn.com/apis/site/v2/sports/"+SPORTS[league]+"/scoreboard?dates="+day+("&limit=25" if league=="nfl" else "&limit=500&groups=80" if league=="cfb" else "&limit=100"))
+                                summary=mlb_situation(summary,board,event) if league=='mlb' else nfl_situation(summary,board,event)
                                 state["errors"].pop("nfl-scoreboard",None)
                             except Exception as e:state["errors"]["nfl-scoreboard"]=str(e)[:160]
                     if league=="nfl" and (summary.get("header",{}).get("competitions") or [{}])[0].get("status",{}).get("type",{}).get("state")=="in":
@@ -186,9 +210,9 @@ class ProviderRouter:
                     self.journal.observe(league,event,summary,source=source,source_changed=switched)
                     observed=self.clock()
                     if state["snapshots"]:observed=max(observed,state["snapshots"][-1]["seq"]+1)
-                    if league in ("nfl","nba","cbb","wnba","cfb"):
+                    if league in ("nfl","nba","cbb","wnba","cfb","mlb"):
                         compact={k:summary[k] for k in ("header","boxscore","scoringPlays","drives","plays","situation","winprobability","winProbability","injuries","leaders","scoreboardSituation","scoreboardStatus","scoreboardScores","coreConfirmedEvents") if k in summary}
-                        if league in ("nba","cbb","wnba"):compact=summary  # preserve all approved analytics inputs
+                        if league in ("nba","cbb","wnba","mlb"):compact=summary  # preserve all approved analytics inputs
                         state["snapshots"].append({"seq":observed,"releaseAt":observed+2000,"summary":compact})
                     state.update(source=source,lastSuccess=self.clock(),httpMs=round((monotonic()-started)*1000))
                     state["errors"].pop(source,None)
