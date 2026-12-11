@@ -190,3 +190,13 @@ assert.equal(age({period:1,clock:'00:15'},2,'19:50','nhl'),25);
 assert.equal(age({period:4,clock:'00:01'},5,'09:55'),null);
 assert.equal(age({},2,'07:00'),null);
 console.log('PASS late-event timing guard for football and hockey; intentional Live Sync delay excluded');
+
+
+const basketballTiming=fs.readFileSync(new URL('../team-board-basketball-fx-v1-test.html',import.meta.url),'utf8');
+assert.equal((basketballTiming.match(/const fullDuration=isThree\?8000:6000/g)||[]).length,2);
+assert.equal((basketballTiming.match(/c\.releaseAt\+delay\+220\+fullDuration-Date\.now\(\)/g)||[]).length,2);
+assert.ok(basketballTiming.includes('queue=queue.filter(item=>Date.now()-item.at<=8000)'));
+assert.ok(basketballTiming.includes('shotQueue=[{cb,at:Date.now()}]'));
+assert.ok(basketballTiming.includes('queue.push({type:\'foulout\',player:p,at:alertAt})'));
+assert.ok(basketballTiming.includes('},5000);'));
+console.log('PASS basketball source timing contract: six/eight-second shots, five-second personnel alerts, bounded queue, no double broadcast delay');
