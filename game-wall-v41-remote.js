@@ -58,10 +58,12 @@ const syncClamp=n=>Math.max(0,Math.min(120,Math.round(Number(n)||0)));
 let syncSeconds=0,syncSaved=0,syncHas=false,syncBusy=false,syncStatus='';
 try{const raw=localStorage.getItem(liveSyncKey);if(raw!==null){syncSeconds=syncSaved=syncClamp(raw);syncHas=true}}catch(e){}
 const syncTargets=v=>v?.type==='team'||v?.type==='analytics';
+const syncReadback=()=>['left','right','analytics'].filter(side=>syncTargets(state[side])).map(side=>({side,seconds:syncClamp(state[side]?.liveSync)}));
 function syncRender(){
  const node=document.getElementById('masterLiveSync');if(!node)return;
  const disabled=(!state.user||state.user.isAnonymous||syncBusy)?' disabled':'';
  node.innerHTML='<div class="settingsHeading"><strong>LIVE SYNC</strong><span>Wing TVs + Analytics</span></div><div style="text-align:center;font-size:34px;font-weight:900;color:#ff9854;margin:4px 0">'+syncSeconds+'s</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">'+[-1,1,-5,5].map(n=>'<button type="button" class="btn subtle" data-sync-step="'+n+'"'+disabled+'>'+ (n>0?'+':'−')+Math.abs(n)+' second'+(Math.abs(n)===1?'':'s')+'</button>').join('')+'</div><div style="display:flex;justify-content:space-between;font-size:11px;color:#b4c9dc;padding:7px 0"><span>Boards behind? Subtract.</span><span>Boards ahead? Add.</span></div><button type="button" class="btn primary" style="width:100%" data-sync-step="reset"'+disabled+'>Reset / Catch up</button><p style="font-size:11px;color:#b4c9dc;margin:7px 0 0" role="status">'+safe(syncStatus||(!state.user?'Connect Firebase to adjust timing.':'One delay for active game boards and celebrations. Shared-clock effects include a 6.5-second delivery buffer; subtract delay if the boards trail your broadcast.'))+'</p>';
+ const actual=syncReadback();if(actual.length){const p=document.createElement('p');p.style.cssText='font-size:12px;color:#b4c9dc;margin:6px 0';p.textContent='Assigned delay: '+actual.map(x=>({left:'Left',right:'Right',analytics:'32″'}[x.side])+': '+x.seconds+'s').join(' · ');node.appendChild(p);}
  node.querySelectorAll('[data-sync-step]').forEach(b=>b.onclick=()=>syncSave(b.dataset.syncStep==='reset'?0:syncSeconds+Number(b.dataset.syncStep)));
 }
 async function syncSave(value){
@@ -71,7 +73,7 @@ async function syncSave(value){
  try{if(Object.keys(patch).length)await update(ref(db,'screens'),patch);syncHas=true;syncSaved=next;try{localStorage.setItem(liveSyncKey,String(next))}catch(e){}syncStatus=Object.keys(patch).length?'Saved · '+Object.keys(patch).length+' assignments updated':'Saved · applies when you send a game';}
  catch(e){syncSeconds=syncSaved;syncStatus='Not saved: '+(e.code||e.message)}finally{syncBusy=false;syncRender()}
 }
-function syncFor(v){return syncTargets(v)&&syncHas?{...v,liveSync:syncSaved}:v}
+function syncFor(v){return syncTargets(v)?{...v,liveSync:syncHas?syncSaved:0}:v}
 
 const el=()=>document.getElementById('liveBridge');
 const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
