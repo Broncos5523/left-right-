@@ -74,9 +74,25 @@ def main():
     assert sum(b["games"] for b in careers.values())==totals["mappedTeamRows"]
     assert sum(b["games"] for b in pc.values())==totals["mappedPlayerFranchiseRows"]
     for n,b in [("franchise-career",careers),("franchise-season",seasons),("player-franchise-career",pc),("player-franchise-season",ps)]:rb.write_buckets(OUT/(n+".json"),b)
-    rb.put(OUT/"standings.json",[{"key":list(k),**v} for k,v in sorted(standings.items())])
+    # Standings results and played-game stats are separate: the 2018 forfeit
+    # counts as one win and one loss but supplies no player or scoring stats.
+    forfeit=rb.read(pathlib.Path("wnba-unified-staging")/"administrative-forfeit.json")["resolution"]
+    assert forfeit["countsInStandings"] and not forfeit["countsAsPlayedGame"]
+    y=forfeit["year"];assert y==2018
+    for name,result in ((forfeit["winner"],"wins"),(forfeit["loser"],"losses")):
+        fid=lookup[(y,norm(name))]
+        for k in ((fid,str(y),"REG"),(fid,"career","REG")):
+            standings[k]["administrativeResults"]+=1
+            standings[k]["administrativeWins" if result=="wins" else "administrativeLosses"]+=1
+    output=[]
+    for k,v in sorted(standings.items()):
+        output.append({"key":list(k),**v,"playedGames":v["games"],"standingsGames":v["games"]+v["administrativeResults"],"standingsWins":v["wins"]+v["administrativeWins"],"standingsLosses":v["losses"]+v["administrativeLosses"]})
+    assert sum(v["administrativeResults"] for k,v in standings.items() if k[1]!="career")==2
+    rb.put(OUT/"standings.json",output)
+    rb.put(OUT/"administrative-results.json",[forfeit])
+    totals["administrativeForfeitsApplied"]=1
     rb.put(OUT/"unresolved-teams.json",[{"year":y,"name":n,"rows":c} for (y,n),c in sorted(unknown.items())])
-    report={"schema":1,"totals":dict(totals),"franchiseKeys":len({k[0] for k in careers}),"playerFranchiseCareerPhaseRows":len(pc),"playerFranchiseSeasonPhaseRows":len(ps),"eras":[{"id":i,"name":n,"first":a,"last":b} for i,n,a,b in ERAS],"sources":SOURCES,"productionPromotionAllowed":False,"policy":"Provisional observed game totals. Explicit name-and-season mappings, no fuzzy aliases. Portland original and 2026 expansion kept as separate franchise entities, with shared brand history possible. Provider IDs never establish relocation history by themselves. Special events excluded from franchise standings and player-franchise aggregates. Records remain incomplete pending independent game and player validation."}
+    report={"schema":1,"totals":dict(totals),"franchiseKeys":len({k[0] for k in careers}),"playerFranchiseCareerPhaseRows":len(pc),"playerFranchiseSeasonPhaseRows":len(ps),"eras":[{"id":i,"name":n,"first":a,"last":b} for i,n,a,b in ERAS],"sources":SOURCES,"productionPromotionAllowed":False,"policy":"Provisional observed game totals. Explicit name-and-season mappings, no fuzzy aliases. Portland original and 2026 expansion kept as separate franchise entities, with shared brand history possible. Provider IDs never establish relocation history by themselves. Special events excluded from franchise standings and player-franchise aggregates. Standings wins/losses include the documented 2018 forfeit separately from played games and scoring totals. Records remain incomplete pending independent game and player validation."}
     rb.put(OUT/"manifest.json",report)
     print("WNBA_FRANCHISE_STAGE",__import__("json").dumps({k:v for k,v in report.items() if k not in ("eras","sources")},sort_keys=True),flush=True)
     print("WNBA_FRANCHISE_UNMAPPED",__import__("json").dumps([{"year":y,"name":n,"rows":c} for (y,n),c in sorted(unknown.items())]),flush=True)
