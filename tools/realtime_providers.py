@@ -1,0 +1,73 @@
+"""Shadow-only ESPN provider failover. Never chooses a provider based on RTT alone."""
+from collections import OrderedDict
+from threading import Lock
+from time import monotonic
+from realtime_engine import LEAGUES, extract, now_ms
+
+SPORTS={"nfl":"football/nfl","cfb":"football/college-football","nba":"basketball/nba","cbb":"basketball/mens-college-basketball","wnba":"basketball/wnba","nhl":"hockey/nhl","mlb":"baseball/mlb"}
+
+def urls(league,event):
+    sport=SPORTS[league]
+    return {
+      "espn-summary":"https://site.api.espn.com/apis/site/v2/sports/"+sport+"/summary?event="+event,
+      "espn-cdn":"https://cdn.espn.com/core/"+sport.split("/")[-1]+"/playbyplay?gameId="+event+"&xhr=1"
+    }
+
+def verified(source,raw,event):
+    if not isinstance(raw,dict):raise ValueError("not an object")
+    if source=="espn-cdn":
+        raw=raw.get("gamepackageJSON") or raw.get("gamePackage") or raw
+    header=raw.get("header") or {}
+    if str(header.get("id"))!=str(event):raise ValueError("wrong or missing game identity")
+    comps=header.get("competitions") or []
+    state=(((comps[0].get("status") or {}).get("type") or {}).get("state") if comps else None)
+    if state not in ("pre","in","post"):raise ValueError("missing game status")
+    if not any(isinstance(raw.get(k),list) for k in ("plays","scoringPlays")) and not isinstance(raw.get("drives"),dict):
+        raise ValueError("missing play data")
+    return raw
+
+class ProviderRouter:
+    """One request per active game per interval, alternate on error.
+    Source changes seed un-timestamped unknown plays instead of replaying history.
+    Explicit fresh wallclock events are eligible. No cross-provider-ID guessing.
+    """
+    def __init__(self,fetch,journal,clock=now_ms,interval=4.0):
+        self.fetch=fetch
+        self.journal=journal
+        self.clock=clock
+        self.interval=interval
+        self.lock=Lock()
+        self.games=OrderedDict()
+    def poll(self,league,event):
+        if league not in LEAGUES or not str(event).isdigit():raise ValueError("invalid game")
+        event=str(event)
+        key=(league,event)
+        # Shadow only; serialize one shared fetch per game, not per receiver.
+        with self.lock:
+            state=self.games.get(key)
+            if state is None:
+                if len(self.games)>=24:self.games.popitem(last=False)
+                state={"lastAttempt":-1e30,"source":None,"lastSuccess":None,"errors":{},"httpMs":None,"attempts":0}
+                self.games[key]=state
+            self.games.move_to_end(key)
+            if monotonic()-state["lastAttempt"]<self.interval:return self.status(state)
+            state["lastAttempt"]=monotonic()
+            for source,url in urls(league,event).items():
+                started=monotonic()
+                state["attempts"]+=1
+                try:
+                    summary=verified(source,self.fetch(url),event)
+                    switched=state["source"] is not None and state["source"]!=source
+                    self.journal.observe(league,event,summary,source=source,source_changed=switched)
+                    state.update(source=source,lastSuccess=self.clock(),httpMs=round((monotonic()-started)*1000))
+                    state["errors"].pop(source,None)
+                    return self.status(state)
+                except Exception as e:
+                    state["errors"][source]=(type(e).__name__+": "+str(e))[:160]
+            return self.status(state)
+    def status(self,state):
+        now=self.clock()
+        last=state["lastSuccess"]
+        return {"source":state["source"],"lastSuccessAt":last,"ageMs":None if last is None else max(0,now-last),
+                "httpMs":state["httpMs"],"errors":dict(state["errors"]),"attempts":state["attempts"],
+                "mode":"degraded" if last is None or now-last>15000 else ("fallback" if state["source"]=="espn-cdn" else "primary")}
