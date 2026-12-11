@@ -137,4 +137,47 @@ class ProviderTests(unittest.TestCase):
         bc["status"]["period"]=5
         self.assertNotIn("scoreboardSituation",mlb_situation(s,board,"999999999"))
 
+
+    def test_slow_game_does_not_block_other_game(self):
+        from threading import Event
+        from concurrent.futures import ThreadPoolExecutor
+        slow,fast="401999201","401999202"
+        started,release=Event(),Event()
+        def fetch(url):
+            if slow in url:
+                started.set()
+                if not release.wait(5):raise RuntimeError("test timeout")
+                return game([],slow)
+            if fast in url:return game([],fast)
+            raise AssertionError(url)
+        router=ProviderRouter(fetch,RealtimeJournal(),interval=10)
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            first=pool.submit(router.poll,"nba",slow)
+            try:
+                self.assertTrue(started.wait(1))
+                second=pool.submit(router.poll,"mlb",fast)
+                self.assertEqual(second.result(timeout=2)["mode"],"primary")
+                self.assertFalse(first.done())
+                self.assertEqual(router.snapshots("mlb",fast)[0]["summary"]["header"]["id"],fast)
+            finally:release.set()
+            self.assertEqual(first.result(timeout=2)["mode"],"primary")
+
+    def test_concurrent_same_game_shares_fetch(self):
+        from threading import Event
+        from concurrent.futures import ThreadPoolExecutor
+        started,release=Event(),Event()
+        calls=[]
+        def fetch(url):
+            calls.append(url)
+            started.set()
+            if not release.wait(5):raise RuntimeError("test timeout")
+            return game([],EVENT)
+        router=ProviderRouter(fetch,RealtimeJournal(),interval=10)
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            jobs=[pool.submit(router.poll,"cbb",EVENT) for _ in range(3)]
+            try:self.assertTrue(started.wait(1))
+            finally:release.set()
+            self.assertTrue(all(j.result(timeout=2)["mode"]=="primary" for j in jobs))
+        self.assertEqual(len(calls),1)
+
 if __name__=="__main__":unittest.main()
