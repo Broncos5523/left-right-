@@ -1,6 +1,6 @@
 
 import {db,auth,ref,set,update,onValue,signInWithEmailAndPassword,onAuthStateChanged,signOut} from './firebase.js';
-onValue(ref(db,'.info/serverTimeOffset'),s=>window.ManCaveTakeoverTest?.setClockOffset(s.val()),()=>{});
+try{onValue(ref(db,'.info/serverTimeOffset'),s=>window.ManCaveTakeoverTest?.setClockOffset(s.val()),()=>{})}catch(e){console.warn('FX clock unavailable',e)}
 const state={user:null,busy:false,message:'Checking Firebase session...',left:null,right:null,third:null,analytics:null,thirdMode:'keep',
  leftMode:'keep',rightMode:'keep',games:[],gameId:'',swap:false,gamesStatus:'Use Refresh to load actual ESPN games.'};
 
@@ -42,7 +42,7 @@ function fxTestRender(){
  const eligible=['left','right','analytics'].filter(side=>(matches(side)||(fxTestLeague==='nhl'&&api.canPreview(state[side])))&&api.supports(fxTestLeague,fxTestEffect,side==='analytics'?'analytics':'wing'));
  const targets=eligible.filter(side=>fxTestTarget==='all'||side===fxTestTarget);
  const blocked=fxTestBusy||!state.user||state.user.isAnonymous||!targets.length;
- node.innerHTML='<div class="settingsHeading"><strong>TAKEOVER TEST LAB</strong><span>Test-only · actual TVs</span></div>'+
+ node.innerHTML='<div class="settingsHeading"><strong>TAKEOVER TEST LAB</strong><span>Revision 5 · actual TVs</span></div>'+
  '<p style="color:#b4c9dc;font-size:12px;line-height:1.5">NHL tests can run over any supported assigned board; other leagues require a matching game (a final works too). Send an approved sample effect without changing the score or assignment. Football uses sample Denver/Arizona branding; hockey uses Boston. Basketball tests run on the wings. MLB has a delivery check, not a full-screen takeover.</p>'+
  '<div style="display:grid;gap:8px"><label>League<select id="fxTestLeague">'+Object.entries(leagues).map(([id,n])=>'<option value="'+id+'"'+(id===fxTestLeague?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
  '<label>Effect<select id="fxTestEffect">'+api.catalog[fxTestLeague].map(([id,n])=>'<option value="'+id+'"'+(id===fxTestEffect?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
