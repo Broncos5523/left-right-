@@ -159,7 +159,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         try:self.wfile.write(raw)
         except (BrokenPipeError,ConnectionResetError):pass
-    def realtime_stream(self,league,eid):
+    def realtime_stream(self,league,eid,pilot=False):
         # Bounded SSE connections. Existing shared fetch lock/cache deduplicates
         # upstream reads; active readers receive the same centralized event IDs.
         if not STREAM_SLOTS.acquire(blocking=False):
@@ -182,11 +182,16 @@ class Handler(BaseHTTPRequestHandler):
             while time.monotonic()<deadline:
                 try:
                     health=REALTIME_ROUTER.poll(league,eid)
-                    packet=REALTIME.read(league,eid,since)
-                    packet["provider"]=health
-                    since=packet["cursor"]
+                    if pilot:
+                        records=REALTIME_ROUTER.snapshots(league,eid,since)
+                        if records:since=records[-1]["seq"]
+                        packet={"league":league,"event":eid,"serverNow":int(time.time()*1000),"snapshots":records,"provider":health}
+                    else:
+                        packet=REALTIME.read(league,eid,since)
+                        packet["provider"]=health
+                        since=packet["cursor"]
                     data=json.dumps(packet,separators=(",",":"))
-                    self.wfile.write(("id: "+str(since)+"\nevent: shadow\ndata: "+data+"\n\n").encode())
+                    self.wfile.write(("id: "+str(since or 0)+"\nevent: "+("football" if pilot else "shadow")+"\ndata: "+data+"\n\n").encode())
                     self.wfile.flush()
                 except (BrokenPipeError,ConnectionResetError,TimeoutError):
                     break
@@ -211,6 +216,8 @@ class Handler(BaseHTTPRequestHandler):
             except (BrokenPipeError,ConnectionResetError):pass
             return
         if u.path=="/realtime/v1/clock":return self.reply({"serverNow":int(time.time()*1000)})
+        pilot=re.fullmatch(r"/realtime/v1/football/(\d{5,15})",u.path)
+        if pilot:return self.realtime_stream("nfl",pilot[1],True)
         stream=re.fullmatch(r"/realtime/v1/(nhl|nfl|cfb|nba|cbb|wnba|mlb)/(\d{5,15})",u.path)
         if stream:return self.realtime_stream(stream[1],stream[2])
         sync=re.fullmatch(r"/(sync|fx)/(nhl|nfl|cfb|nba|cbb|wnba|mlb)/(\d{5,15})",u.path)
