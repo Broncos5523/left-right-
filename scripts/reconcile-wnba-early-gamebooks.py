@@ -20,17 +20,17 @@ def signature(g):
     return (g["year"],g["date"],g["phase"],tuple(sorted((normal(t["name"]),t["points"]) for t in g["teams"])))
 def pair(g):
     return (g["year"],g["date"],tuple(sorted(normal(t["name"]) for t in g["teams"])))
-def main():
-    original=read(SRC/"manifest.json")
+def reconcile(first,last,source,out):
+    original=read(source/"manifest.json")
     archive=read(ESPN/"manifest.json")
-    expected=sum(r["games"] for r in archive["coverage"] if r["year"]<=2001)
+    expected=sum(r["games"] for r in archive["coverage"] if first<=r["year"]<=last)
     old=[];new=[];raws={};counts=collections.Counter()
-    for y in range(1997,2002):
+    for y in range(first,last+1):
         for p in sorted((ESPN/"seasons"/str(y)).glob("*.json")):
             if p.stem=="index":continue
             for r in read(p)["games"]:
                 old.append({"id":r["id"],"year":y,"date":day(r["date"]),"phase":r["phase"],"teams":[{"id":r["homeId"],"name":r["home"],"points":r["homeScore"],"side":"home"},{"id":r["awayId"],"name":r["away"],"points":r["awayScore"],"side":"away"}]})
-        for r in read(SRC/"seasons"/f"{y}.json")["games"]:
+        for r in read(source/"seasons"/f"{y}.json")["games"]:
             teams=[]
             for tid,t in r["teams"].items():
                 matchup=t["matchup"]
@@ -38,14 +38,19 @@ def main():
                 teams.append({"id":tid,"name":t["name"],"points":t["stats"]["pts"],"side":side})
             g={"id":r["sourceGameId"],"year":y,"date":day(r["dateSource"]),"phase":r["phase"],"teams":teams,"issues":r["issues"]}
             new.append(g);raws[g["id"]]=r
-    assert len(old)==expected==53 and len(new)==original["games"]==1022
+    assert len(old)==expected and len(new)==original["games"]
+    assert len({g["id"] for g in old})==len(old)
+    if (first,last)==(1997,2001):assert expected==53 and len(new)==1022
     assert len(raws)==len(new)
     bysig=collections.defaultdict(list);bypair=collections.defaultdict(list)
-    for g in new:bysig[signature(g)].append(g);bypair[pair(g)].append(g)
+    for g in new:
+        if len(g["teams"])==2 and all(t["points"] is not None and t["name"] for t in g["teams"]):
+            bysig[signature(g)].append(g);bypair[pair(g)].append(g)
+    oldsig=collections.Counter(signature(g) for g in old)
     mappings=[];linked=set();review=set();teamlinks=collections.defaultdict(set)
     for g in old:
         exact=bysig[signature(g)];near=bypair[pair(g)]
-        if len(exact)==1 and exact[0]["id"] not in linked:
+        if len(exact)==1 and oldsig[signature(g)]==1 and exact[0]["id"] not in linked:
             n=exact[0];linked.add(n["id"])
             side_conflict=any(t["side"]!=next(x["side"] for x in g["teams"] if normal(x["name"])==normal(t["name"])) for t in n["teams"])
             status="exact_date_names_phase_score_match" if not side_conflict else "home_away_review"
@@ -57,7 +62,7 @@ def main():
             mappings.append({"espnGameId":g["id"],"wnbaStatsGameId":n["id"],"status":status,"existing":g,"source":n})
         else:
             review.update(n["id"] for n in near)
-            status="ambiguous_match" if len(exact)>1 else "same_date_team_pair_review" if near else "no_exact_match"
+            status="ambiguous_match" if len(exact)>1 or oldsig[signature(g)]>1 else "same_date_team_pair_review" if near else "no_exact_match"
             mappings.append({"espnGameId":g["id"],"status":status,"existing":g,"candidateIds":[n["id"] for n in near]})
         counts[status]+=1
     aliases=[]
@@ -66,13 +71,18 @@ def main():
     unmatched=[];source_index=[]
     for g in new:
         ident=g["id"]
-        status="existing_match_candidate" if ident in linked else "identity_review" if ident in review else "outside_matched_spine_candidate"
+        status="identity_review" if ident in review or len(g["teams"])!=2 else "existing_match_candidate" if ident in linked else "outside_matched_spine_candidate"
         if ident not in linked:unmatched.append(ident)
         source_index.append({"sourceGameId":ident,"season":g["year"],"date":g["date"],"phase":g["phase"],"teams":g["teams"],"status":status,"detectedStatisticalIssues":len(g["issues"]),"officialPromotionAllowed":False})
     report={"schema":1,"sourceGames":len(new),"existingGames":len(old),"candidateMatchCounts":dict(counts),"linkedSourceGameIds":len(linked),"unmatchedSourceGameIds":len(unmatched),"teamSeasonMappingCandidates":len(aliases),"conflictingTeamSeasonCandidates":sum(len(x["espnTeamIds"])!=1 for x in aliases),"newPublishedGameResults":0,"productionPromotionAllowed":False,"policy":"Exact names/date/phase/score are cross-provider match candidates, not independent official authentication. Unmatched source IDs are not automatically distinct historical games. Maintain source IDs and quarantine any ambiguous identities. No source modification."}
-    put(OUT/"manifest.json",report)
-    put(OUT/"game-matches.json",mappings)
-    put(OUT/"team-season-mapping-candidates.json",aliases)
-    put(OUT/"game-index.json",source_index)
+    report["requestedYears"]=[first,last]
+    report["seasonCoverage"]=[{"year":y,"existingGames":sum(g["year"]==y for g in old),"sourceGames":sum(g["year"]==y for g in new),"exactMatches":sum(m["existing"]["year"]==y and m["status"]=="exact_date_names_phase_score_match" for m in mappings),"sourceGamesWithIssues":sum(g["year"]==y and bool(g["issues"]) for g in new),"identityReview":sum(i["season"]==y and i["status"]=="identity_review" for i in source_index)} for y in range(first,last+1)]
+    put(out/"manifest.json",report)
+    put(out/"game-matches.json",mappings)
+    put(out/"team-season-mapping-candidates.json",aliases)
+    put(out/"game-index.json",source_index)
     print("WNBA_RECONCILE",json.dumps(report,sort_keys=True),flush=True)
+def main():
+    reconcile(1997,2001,SRC,OUT)
+    reconcile(2002,2008,SRC/"supplemental-2002-2008",OUT/"supplemental-2002-2008")
 if __name__=="__main__":main()
