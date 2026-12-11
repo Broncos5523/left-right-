@@ -309,6 +309,6 @@ const scoring=g.ManCaveTouchdownFX,turnovers=g.ManCaveFootballTurnoverFX;
 if(!scoring||!turnovers)return;
 g.ManCaveTouchdownFX={...scoring,detector(league='nfl'){
  const a=scoring.detector(league),b=turnovers.detector(league);
- return {ingest(d,now){const scores=a.ingest(d,now),changes=b.ingest(d,now);return scores.length?scores:changes;}};
+ return {ingest(d,now){const scores=a.ingest(d,now),changes=b.ingest(d,now);return [...changes.filter(e=>!scores.some(s=>s.id===e.id)),...scores];}};
 },mount(host,kind,e,duration=8000,options={}){return e.turnover?turnovers.mount(host,kind,e,duration,options):scoring.mount(host,kind,e,duration,options);}};
 })(typeof window==='undefined'?globalThis:window);
