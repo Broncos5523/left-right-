@@ -1,0 +1,25 @@
+name: Acquire college football documentary research
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/acquire-cfb-documentary-research.py
+      - .github/workflows/acquire-cfb-documentary-research.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - run: python3 scripts/acquire-cfb-documentary-research.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cfb-documentary-acquisition
+          path: cfb-documentary-acquisition/
+          if-no-files-found: error
