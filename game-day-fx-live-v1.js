@@ -52,6 +52,7 @@ function eventAge(event,summary,league){
  if(nowP>reg||p>reg)return null;
  return c+(nowP-p-1)*len+len-nowC;
 }
+function diag(stage,r,extra={}){try{const e=r.event||{};g.ManCaveEventDiagnostics?.record({stage,league:game?.league,game:game?.event,event:r.id,kind:e.kind||e.special||'goal',team:e.abbr,source:e.source||transport,providerAt:r.providerAt,observedAt:r.observedAt,sequence:r.sequence,...extra})}catch{}}
 function show(record){
  if(!pending.has(record.id)||record.generation!==generation||identify()?.key!==game?.key||!settings(game.league).enabled)return;
  const fullDuration=game.league==='nhl'?(record.event.special==='hat'?10000:record.event.special==='pp'?5000:8000):8000;
@@ -59,7 +60,7 @@ function show(record){
  const start=record.at+delay*1000;
  const duration=Math.min(fullDuration,Math.max(0,start+fullDuration-Date.now()));
  if(Date.now()<start){record.timer=setTimeout(()=>show(record),start-Date.now());return}
- if(duration<=0){pending.delete(record.id);lastFailure='Takeover expired before display: '+record.id;status='expired';return}
+ if(duration<=0){pending.delete(record.id);lastFailure='Takeover expired before display: '+record.id;status='expired';diag('expired',record,{detail:lastFailure});return}
  // Preserve the pending event if the iframe is between documents. Retry within the
  // original shared window; never restart a full animation or replay a stale event.
  try{
@@ -70,8 +71,9 @@ function show(record){
   const remove=renderer().mount(doc.body,kind,record.event,duration,{fixed:true,elapsedMs:Math.max(0,Date.now()-start)});
   const overlay=doc.body.lastElementChild;
   if(overlay?.classList.contains(game.league==='nhl'?'nhlgfx':'tdfx')){overlay.style.position='fixed';const late=Math.max(0,Date.now()-start);if(late>0)try{for(const a of overlay.getAnimations?.({subtree:true})||[])a.currentTime=late}catch{}}
-  for(const [key,item] of pending)if(item.at<=record.at){clearTimeout(item.timer);pending.delete(key)}
+  for(const [key,item] of pending)if(item.at<=record.at){if(key!==record.id)diag('superseded',item,{detail:'Newer effect took precedence'});clearTimeout(item.timer);pending.delete(key)}
   showing=true;lastEvent=record.id;lastFailure='';status='celebrating';
+  if(overlay?.classList.contains(game.league==='nhl'?'nhlgfx':'tdfx')){const delta=Math.max(0,Date.now()-start);diag('mounted',record,{dueAt:(g.ManCaveTakeoverTest?.serverNow?.()??Date.now())-delta,lateMs:delta});}
   let ended=false;
   const timer=setTimeout(()=>{if(!ended){ended=true;remove();showing=false;status='watching'}},duration);
   stop=()=>{if(ended)return;ended=true;clearTimeout(timer);remove();showing=false};
@@ -89,7 +91,7 @@ function cancelCorrections(summary){
  for(const [key,record] of pending){
   const summaryScore=scores.get(record.event.tid),boardScore=Number(summary.scoreboardScores?.[record.event.tid]);
   const score=record.event.source==='espn-core'&&Number.isFinite(boardScore)?Math.max(summaryScore,boardScore):summaryScore;
-  if((record.event.turnover&&turnoverIds&&!turnoverIds.has(record.id))||(!record.event.turnover&&Number.isFinite(score)&&Number.isFinite(record.minimum)&&score<record.minimum)){clearTimeout(record.timer);pending.delete(key);changed=true}
+  if((record.event.turnover&&turnoverIds&&!turnoverIds.has(record.id))||(!record.event.turnover&&Number.isFinite(score)&&Number.isFinite(record.minimum)&&score<record.minimum)){diag('corrected',record,{detail:'Provider correction before display'});clearTimeout(record.timer);pending.delete(key);changed=true}
  }
  if(changed){g.ManCaveSync?.clear(channel);for(const record of [...pending.values()].sort((a,b)=>a.at-b.at))schedule(record)}
  return scores;
@@ -148,7 +150,8 @@ function processSnapshots(snapshots,selected,key,localAt,shared,wall=false){
    if(wall&&age!==null&&age>30000)console.info('Late confirmed realtime play',event.id,age+' ms');
    const record={id:event.id,event,minimum:event.confirmedScore??scores.get(event.tid),at:shared?localAt(snap.releaseAt):localAt(),shared:!!shared,generation:key,timer:0};
    if(pending.has(record.id)||lastEvent===record.id||accepted.has(record.id))continue;
-   accepted.add(record.id);pending.set(record.id,record);schedule(record);
+   record.sequence=shared?snap.seq:null;record.observedAt=shared?snap.seq:(g.ManCaveTakeoverTest?.serverNow?.()??Date.now());record.providerAt=wall&&age!==null?snap.seq-age:null;
+   accepted.add(record.id);pending.set(record.id,record);diag('detected',record);schedule(record);
   }
  }
  if(!showing&&status!=='overlay-unavailable'&&status!=='expired')status='watching';
