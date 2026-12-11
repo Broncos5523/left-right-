@@ -1,0 +1,35 @@
+name: Reconcile alternate NCAA basketball box scores
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/reconcile-ncaab-ncaa-boxscores.py
+      - .github/workflows/reconcile-ncaab-ncaa-boxscores.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/reconcile-ncaab-ncaa-boxscores.py
+            historical-data/ncaab-gamebook/manifest.json
+            historical-data/ncaab-gamebook/seasons/2010
+            historical-data/ncaab-gamebook/seasons/2011
+            historical-data/ncaab-gamebook/seasons/2013
+            historical-data/ncaab-gamebook/seasons/2017
+            historical-data/ncaab-gamebook/seasons/2022
+            historical-data/ncaab-gamebook/seasons/2025
+            historical-data/ncaab-gamebook/seasons/2026
+      - run: python3 scripts/reconcile-ncaab-ncaa-boxscores.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ncaab-ncaa-reconciliation
+          path: ncaab-ncaa-reconciliation/
+          if-no-files-found: error
