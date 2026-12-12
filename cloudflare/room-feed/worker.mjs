@@ -1,4 +1,6 @@
 /* Public sports data only. No Firebase, Xfinity, microphone or account tokens. */
+import {bundleForEspn, readJson} from '../specialist-preview/nhl-bundle.mjs';
+const officialRoute = url => /^\/nhl-official\/(\d{5,15})$/.exec(url.pathname);
 export const SPORTS = Object.freeze({
   nfl: 'football/nfl', cfb: 'football/college-football',
   nba: 'basketball/nba', cbb: 'basketball/mens-college-basketball',
@@ -97,6 +99,7 @@ export class GameFeed {
     this.failures = 0;
     this.source = null;
     this.inflight = null;
+    this.official = {event: null, until: 0, packet: null, inflight: null};
     this.ready = ctx.blockConcurrencyWhile(async () => {
       this.saved = await ctx.storage.get('journal') || null;
       // A restored journal must be revalidated before it can be called current.
@@ -146,8 +149,34 @@ export class GameFeed {
     this.failures++;
   }
 
+  // Separate object namespace and cache; never modifies the coordinated journal.
+  async officialNhl(event) {
+    await this.ready;
+    const cache = this.official;
+    if (cache.event && cache.event !== event) return json({ok:false,error:'object_identity'},503);
+    cache.event = event;
+    if (!cache.inflight && Date.now() >= cache.until) {
+      cache.inflight = (async () => {
+        try {
+          const bundle = await bundleForEspn(event, readJson);
+          const observedAt = Date.now();
+          cache.packet = {...bundle,observedAt};
+          cache.until = observedAt + (['OFF','FINAL'].includes(bundle.play.gameState) ? 60000 : 15000);
+        } catch {
+          cache.packet = null;
+          cache.until = Date.now() + 30000;
+        }
+      })().finally(() => {cache.inflight = null;});
+    }
+    if (cache.inflight) await cache.inflight;
+    return cache.packet ? json(cache.packet) : json({ok:false,error:'official_nhl_unavailable'},503);
+  }
+
   async fetch(request) {
-    const route = parseRoute(new URL(request.url));
+    const url = new URL(request.url);
+    const official = officialRoute(url);
+    if (official && request.method === 'GET') return this.officialNhl(official[1]);
+    const route = parseRoute(url);
     if (!route || request.method !== 'GET') return json({ok: false, error: 'invalid_request'}, 400);
     try {
       await this.refresh(route.league, route.event);
@@ -186,6 +215,11 @@ export default {
       service: 'man-cave-room-feed', runtime: 'cloudflare-workers',
       configured: !!env.GAME_FEEDS, transport: 'shared-json', leagues: Object.keys(SPORTS),
       releaseLeadMs: RELEASE_LEAD, fastEvents: false});
+    const official = officialRoute(url);
+    if (official && request.method === 'GET') {
+      if (!env.GAME_FEEDS) return json({ok:false,error:'feed_not_configured'},503);
+      return env.GAME_FEEDS.get(env.GAME_FEEDS.idFromName('official-nhl:' + official[1])).fetch(request);
+    }
     const route = parseRoute(url);
     if (!route) return json({ok: false, error: 'not_found'}, 404);
     if (request.method === 'OPTIONS') return new Response(null, {status: 204, headers: {
