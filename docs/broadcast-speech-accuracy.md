@@ -35,8 +35,25 @@ Raw transcripts, segment confidence diagnostics, metrics and the inference commi
 | Small / guarded | 12/14 | 2 | 0 | 0.0927 | 0.2321 |
 | Small / vocabulary | 13/14 | 0 | 0 | 0.0596 | 0.2364 |
 
-The Small vocabulary profile is the leading candidate in this development dataset. Its remaining miss was a short substitution clip transcribed as `SmithCax in.` No fuzzy name or verb correction is used to invent the missing event. These results are not a percentage estimate for real broadcasts.
+In this first comparison, Small vocabulary produced the cleanest transcripts and no false event hints. Its remaining miss was a short substitution clip transcribed as `SmithCax in.` No fuzzy name or verb correction is used to invent the missing event. These results are not a percentage estimate for real broadcasts.
 
 Observed output also exposed `touch down`, `call back`, `waves it off`, and tentative `looks like a home run` phrases. Text rules now handle these conservatively. These are post-observation regression fixes on the same dataset, so their subsequent score is not independent validation. Repeated decoding is used to verify the final pipeline; the first result remains intact.
 
 The silent local runner now uses the same decoder configuration as the comparison. Example: `python tools/broadcast_audio_lab.py commentary.wav --model-dir model-small.en --league nfl --profile roster --roster roster.json --output report.json`. Roster JSON is an optional local list of `{"id":"...","name":"..."}` entries; vocabulary does not verify identity. The default profile is vocabulary (`roster`); no model or live stream is downloaded by this runner. The streaming WhisperLive client remains a separately tested callback adapter; these results do not benchmark its actual server runtime.
+
+## Final pipeline verification, run 48928253954
+
+Actual decoding was rerun at commit `7a127cf6adf27f00c1e5d97445f6619851308c91`. Full results are retained in `broadcast-speech-results/run-48928253954.json`.
+
+| Model with vocabulary | Positive cases detected | False hints / 18 negative cases | Non-speech transcripts / 7 cases | Speech WER | Offline CPU RTF |
+| --- | --- | --- | --- | --- | --- |
+| Base | 14/14 | 0 | 0 | 0.1093 | 0.0949 |
+| Small | 13/14 | 0 | 0 | 0.0563 | 0.3229 |
+
+Base is now the faster event-hint candidate on these fixtures; Small produces a lower word error rate. Neither is selected for production or verified player recognition. The same examples were used to develop the text rules, so perfect event-kind recall here is regression coverage rather than evidence of perfect broadcast accuracy. The independent local-runner smoke check using the Small model passed in run 48928253862, and all 44 broadcast unit/regression tests passed in run 48928253886. The earlier paced Tiny experiment passed its buffering/decoder checks with zero dropped windows but produced zero usable event hints; its timing does not establish live sync.
+
+## Live input check
+
+The official Devils page linked `https://radio.njdevils.red/`; the official Ducks page embedded `https://tunein.com/embed/player/s320793`. Both player pages loaded, but pressing Play returned `Unable to play media.` in the cloud browser. No usable audio input or live game identity was verified. This observation does not identify the failure cause or establish that either service is unavailable to the user. No IP changes or alternate authenticated routes were attempted.
+
+Next required evidence is a playable live audio input and a short labeled test against the selected TV broadcast. Radio and television can have different delays, and actual WhisperLive chunking/reconnect behavior still needs measurement. Current recognition remains read-only and cannot send celebrations to production TVs.
