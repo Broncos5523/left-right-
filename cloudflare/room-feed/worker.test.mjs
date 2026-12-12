@@ -193,3 +193,39 @@ test('fingerprints are canonical and journal memory is bounded by bytes as well 
   assert.equal(bounded.at(-1).seq, 5); assert.ok(bounded.length < 6);
   assert.ok(Buffer.byteLength(JSON.stringify(bounded)) <= 6000000);
 });
+
+test('official NHL route uses a separate object namespace without changing seven-sport routes',async()=>{
+ const calls=[];
+ const env={GAME_FEEDS:{idFromName:x=>x,get:id=>({fetch:async()=>{calls.push(id);return json({id})}})}};
+ const route='/nhl-official/401892893';
+ assert.equal((await worker.fetch(request(route),env)).status,200);
+ assert.equal((await worker.fetch(request('/feed/nhl/401892893'),env)).status,200);
+ assert.deepEqual(calls,['official-nhl:401892893','nhl:401892893']);
+ assert.equal((await worker.fetch(request(route,{method:'POST'}),env)).status,405);
+ assert.equal((await worker.fetch(request('/nhl-official/invalid'),env)).status,404);
+ assert.equal((await worker.fetch(request(route),{})).status,503);
+});
+test('official NHL object coalesces callers and keeps sports journal untouched',async t=>{
+ const game='401892893',official=2026020498,start='2026-12-10T02:30:00Z';
+ const teams={awayTeam:{abbrev:'SJS'},homeTeam:{abbrev:'LAK'}};
+ const raw={header:{id:game,competitions:[{date:start,competitors:[{homeAway:'away',team:{abbreviation:'SJ'}},{homeAway:'home',team:{abbreviation:'LA'}}]}]}};
+ const nhl={id:official,startTimeUTC:start,...teams};
+ const h=harness(t);let requests=0,offline=false;
+ h.source(async url=>{
+  requests++;if(offline)throw Error('offline');
+  if(url.includes('summary?event='))return json(raw);
+  if(url.endsWith('schedule/2026-12-09'))return json({gameWeek:[{games:[nhl]}]});
+  if(url.endsWith('/play-by-play'))return json({...nhl,plays:[],gameState:'LIVE'});
+  if(url.endsWith('/boxscore'))return json({...nhl,playerByGameStats:{}});
+  if(url.endsWith('/right-rail'))return json({teamGameStats:[]});
+  throw Error('unexpected URL');
+ });
+ const obj=new GameFeed(h.context()),read=()=>obj.fetch(request('/nhl-official/'+game));
+ const results=await Promise.all([read(),read(),read()]);
+ assert.equal(requests,5);assert.ok(results.every(r=>r.status===200));
+ assert.equal((await results[0].json()).nhlId,String(official));assert.equal(h.disk.size,0);
+ await read();assert.equal(requests,5);
+ h.tick(15000);offline=true;assert.equal((await read()).status,503);
+ const count=requests;assert.equal((await read()).status,503);assert.equal(requests,count);
+ h.tick(30000);offline=false;assert.equal((await read()).status,200);assert.equal(h.disk.size,0);
+});
