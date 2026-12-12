@@ -19,33 +19,22 @@ def main():
         robots.allow_all=True
     series=[];gaps=[]
     for key,award,path,first,latest,school,scope,bench in CONFIG:
-        url="https://www.nolanrichardsonaward.com/" if key=="nolan-richardson" else ROOT+path
+        url=ROOT+path
         try:
-            policy=robots
             if key=="nolan-richardson":
-                policy=u.urllib.robotparser.RobotFileParser()
-                try:policy.parse(u.get("https://www.nolanrichardsonaward.com/robots.txt",500000).decode("utf-8").splitlines())
-                except HTTPError as e:
-                    if e.code not in (404,410):raise
-                    policy.allow_all=True
-            if not policy.can_fetch(u.UA,url):raise RuntimeError("Robots policy denies source")
-            raw=u.get(url,4000000);p=u.Text();p.feed(raw.decode("utf-8"));body=" ".join("".join(p.parts).split())
-            if key=="nolan-richardson":
-                # Some page variants omit the previous-winners heading. Verify each
-                # historical winner and school together with the year in either
-                # the release summary or the linked chronological recipient list.
-                assert re.search(re.escape(latest)+r" is the recipient of (?:the )?2026",body,re.I)
-                assert re.search(re.escape(school)+r"[’']s "+re.escape(latest),body,re.I)
-                expected=[(2024,"Jamal Shead","Houston",r"Jamal Shead"),(2025,"Henry Coleman III","Texas A&M",r"Henry Coleman,?\s+III")]
-                rows=[]
-                for year,name,team,pattern in expected:
-                    pair=pattern+r"\s*,\s*"+re.escape(team)
-                    assert re.search(pair+r"\s*\("+str(year)+r"\)",body,re.I) or re.search(str(year)+r":\s*"+pair,body,re.I),(year,name)
-                    rows.append({"year":year,"recipient":name,"school":team})
-                rows.append({"year":2026,"recipient":latest,"school":school})
-                assert {r["year"] for r in rows}==set(range(first,2027)) and len(rows)==3
-                series.append({"id":key,"award":award,"scope":scope,"source":url,"sourceSha256":hashlib.sha256(raw).hexdigest(),"firstYear":first,"lastYear":2026,"rows":rows,"sourceNotes":"Verify the chronological archive or dated winner summary, including punctuation variation in Henry Coleman III."})
+                # The award site currently returns HTTP 500. Use individually
+                # reviewed university announcements, not another scraping retry.
+                rows=[
+                    {"year":2024,"recipient":"Jamal Shead","school":"Houston","source":"https://uhcougars.com/news/2024/4/3/mens-basketball-jamal-shead-receives-nolan-richardson-award"},
+                    {"year":2025,"recipient":"Henry Coleman III","school":"Texas A&M","source":"https://12thman.com/news/2025/04/3/coleman-receives-2025-nolan-richardson-player-of-the-year-award"},
+                    {"year":2026,"recipient":"Bryce Harris","school":"Howard","source":"https://hubison.com/news/2026/4/2/mens-basketball-harris-wins-nolan-richardson-award.aspx"}
+                ]
+                assert len(rows)==3 and {r["year"] for r in rows}==set(range(first,2027))
+                assert all(r["source"].startswith("https://") for r in rows)
+                series.append({"id":key,"award":award,"scope":scope,"source":"Official university athletics announcements; per-row citations","firstYear":first,"lastYear":2026,"rows":rows,"verificationMethod":"Manually reviewed dated university announcements; automated structural validation only","sourceNotes":"Award website returned HTTP 500; no automated fetch or bypass attempted here."})
                 continue
+            if not robots.can_fetch(u.UA,url):raise RuntimeError("Robots policy denies source")
+            raw=u.get(url,4000000);p=u.Text();p.feed(raw.decode("utf-8"));body=" ".join("".join(p.parts).split())
             before,after=body.split("PREVIOUS AWARD WINNERS",1)
             assert re.search(re.escape(latest)+r" is the recipient of (?:the )?2026",before,re.I)
             assert re.search(re.escape(school)+r"[’']s "+re.escape(latest),before,re.I)
