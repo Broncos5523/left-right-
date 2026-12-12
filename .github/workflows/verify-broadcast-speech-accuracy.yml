@@ -1,0 +1,47 @@
+name: Broadcast speech accuracy comparison
+on:
+  push:
+    branches: [broadcast-intelligence-lab]
+    paths:
+      - tools/broadcast_model_benchmark.py
+      - tests/fixtures/broadcast-speech-manifest.json
+      - .github/workflows/verify-broadcast-speech-accuracy.yml
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            tests/fixtures
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          if ! command -v espeak-ng >/dev/null && ! command -v espeak >/dev/null; then
+            sudo apt-get update -qq -o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-
+            sudo apt-get install -y espeak-ng
+          fi
+          pip install faster-whisper
+      - name: Generate original seven-league fixtures
+        run: |
+          python - <<'PY'
+          import json,subprocess,shutil,pathlib
+          p=pathlib.Path('tests/fixtures/broadcast-speech-manifest.json')
+          for f in json.loads(p.read_text()):
+              subprocess.run([shutil.which('espeak-ng') or shutil.which('espeak'),'-s','145','-w',str(p.parent/f['file']),f['text']],check=True)
+          PY
+      - name: Compare tiny and base English models
+        run: |
+          for model in tiny.en base.en; do
+            python -c "from huggingface_hub import snapshot_download; snapshot_download('Systran/faster-whisper-$model',local_dir='model-$model')"
+            python tools/broadcast_model_benchmark.py tests/fixtures/broadcast-speech-manifest.json --model-dir "model-$model" --output "accuracy-$model.json"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: broadcast-model-accuracy
+          path: accuracy-*.json

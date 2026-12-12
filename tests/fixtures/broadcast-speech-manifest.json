@@ -1,0 +1,93 @@
+[
+  {
+    "id": 1,
+    "league": "nba",
+    "text": "Brown hits a three pointer.",
+    "kinds": [
+      "basket"
+    ],
+    "file": "clip-1.wav"
+  },
+  {
+    "id": 2,
+    "league": "wnba",
+    "text": "Clark makes a layup.",
+    "kinds": [
+      "basket"
+    ],
+    "file": "clip-2.wav"
+  },
+  {
+    "id": 3,
+    "league": "cbb",
+    "text": "Smith checks in.",
+    "kinds": [
+      "substitution"
+    ],
+    "file": "clip-3.wav"
+  },
+  {
+    "id": 4,
+    "league": "nfl",
+    "text": "Touchdown Denver.",
+    "kinds": [
+      "touchdown"
+    ],
+    "file": "clip-4.wav"
+  },
+  {
+    "id": 5,
+    "league": "cfb",
+    "text": "The field goal is good.",
+    "kinds": [
+      "field_goal"
+    ],
+    "file": "clip-5.wav"
+  },
+  {
+    "id": 6,
+    "league": "nhl",
+    "text": "He scores.",
+    "kinds": [
+      "goal"
+    ],
+    "file": "clip-6.wav"
+  },
+  {
+    "id": 7,
+    "league": "mlb",
+    "text": "He strikes out.",
+    "kinds": [
+      "strikeout"
+    ],
+    "file": "clip-7.wav"
+  },
+  {
+    "id": 8,
+    "league": "nba",
+    "text": "Earlier Brown hits a three pointer.",
+    "kinds": [],
+    "file": "clip-8.wav"
+  },
+  {
+    "id": 9,
+    "league": "nfl",
+    "text": "No touchdown.",
+    "kinds": [],
+    "file": "clip-9.wav"
+  },
+  {
+    "id": 10,
+    "league": "nhl",
+    "text": "No goal.",
+    "kinds": [],
+    "file": "clip-10.wav"
+  },
+  {
+    "id": 11,
+    "league": "mlb",
+    "text": "He almost hit a home run.",
+    "kinds": [],
+    "file": "clip-11.wav"
+  }
+]
