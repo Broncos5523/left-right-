@@ -7,6 +7,8 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 from realtime_engine import LEAGUES, extract, now_ms
 from nba_core_shadow import NBACoreShadow
+import hashlib
+import json
 
 SPORTS={"nfl":"football/nfl","cfb":"football/college-football","nba":"basketball/nba","cbb":"basketball/mens-college-basketball","wnba":"basketball/wnba","nhl":"hockey/nhl","mlb":"baseball/mlb"}
 
@@ -227,11 +229,17 @@ class ProviderRouter:
                     switched=state["source"] is not None and state["source"]!=source
                     self.journal.observe(league,event,summary,source=source,source_changed=switched)
                     observed=self.clock()
-                    if state["snapshots"]:observed=max(observed,state["snapshots"][-1]["seq"]+1)
                     if league in ("nfl","nba","cbb","wnba","cfb","mlb"):
                         compact={k:summary[k] for k in ("header","boxscore","scoringPlays","drives","plays","situation","winprobability","winProbability","injuries","leaders","scoreboardSituation","scoreboardStatus","scoreboardScores","coreConfirmedEvents") if k in summary}
                         if league in ("nba","cbb","wnba","mlb"):compact=summary  # preserve all approved analytics inputs
-                        state["snapshots"].append({"seq":observed,"releaseAt":observed+2000,"summary":compact})
+                        encoded=json.dumps(compact,sort_keys=True,separators=(",",":"),allow_nan=False)
+                        digest=hashlib.sha256(encoded.encode()).hexdigest()
+                        if switched or digest!=state.get("snapshotDigest"):
+                            if state["snapshots"]:observed=max(observed,state["snapshots"][-1]["seq"]+1)
+                            # Freeze the published value; later source mutations cannot
+                            # silently change an already scheduled snapshot.
+                            state["snapshots"].append({"seq":observed,"releaseAt":observed+2000,"summary":json.loads(encoded)})
+                            state["snapshotDigest"]=digest
                     state.update(source=source,lastSuccess=self.clock(),httpMs=round((monotonic()-started)*1000))
                     state["errors"].pop(source,None)
                     if league=="nba":
