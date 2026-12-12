@@ -1,5 +1,7 @@
 /* Public sports data only. No Firebase, Xfinity, microphone or account tokens. */
 import {bundleForEspn, readJson} from '../specialist-preview/nhl-bundle.mjs';
+import {CoreRoomShadow} from '../specialist-preview/core-room-shadow.mjs';
+const shadowRoute = url => /^\/core-shadow\/(nba|nfl)\/(\d{5,15})$/.exec(url.pathname);
 const officialRoute = url => /^\/nhl-official\/(\d{5,15})$/.exec(url.pathname);
 export const SPORTS = Object.freeze({
   nfl: 'football/nfl', cfb: 'football/college-football',
@@ -100,6 +102,7 @@ export class GameFeed {
     this.source = null;
     this.inflight = null;
     this.official = {event: null, until: 0, packet: null, inflight: null};
+    this.shadow = new CoreRoomShadow({read:readJson});
     this.ready = ctx.blockConcurrencyWhile(async () => {
       this.saved = await ctx.storage.get('journal') || null;
       // A restored journal must be revalidated before it can be called current.
@@ -177,6 +180,11 @@ export class GameFeed {
     const url = new URL(request.url);
     const official = officialRoute(url);
     if (official && request.method === 'GET') return this.officialNhl(official[1]);
+    const shadow=shadowRoute(url);
+    if(shadow && request.method==='GET'){
+      try{return json(await this.shadow.get(shadow[1],shadow[2]));}
+      catch{return json({ok:false,error:'core_shadow_unavailable',fastEvents:false},503);}
+    }
     const route = parseRoute(url);
     if (!route || request.method !== 'GET') return json({ok: false, error: 'invalid_request'}, 400);
     try {
@@ -220,6 +228,11 @@ export default {
     if (official && request.method === 'GET') {
       if (!env.GAME_FEEDS) return json({ok:false,error:'feed_not_configured'},503);
       return env.GAME_FEEDS.get(env.GAME_FEEDS.idFromName('official-nhl:' + official[1])).fetch(request);
+    }
+    const shadow=shadowRoute(url);
+    if(shadow && request.method==='GET'){
+      if(!env.GAME_FEEDS)return json({ok:false,error:'feed_not_configured'},503);
+      return env.GAME_FEEDS.get(env.GAME_FEEDS.idFromName('core-shadow:'+shadow[1]+':'+shadow[2])).fetch(request);
     }
     const route = parseRoute(url);
     if (!route) return json({ok: false, error: 'not_found'}, 404);
