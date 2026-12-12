@@ -7,7 +7,7 @@ const eligible=(league,event)=>['nfl','nba','cbb','wnba','cfb','mlb'].includes(l
 function notify(s,state,reason=''){if(s.state===state&&s.reason===reason)return;s.state=state;s.reason=reason;for(const l of s.listeners)try{l.status(state,reason)}catch(e){console.warn(e)}}
 function stopAttempt(s){s.generation++;clearTimeout(s.watch);s.stream?.close();s.stream=null;s.request?.abort();s.request=null}
 function close(s){s.closed=true;clearTimeout(s.retry);stopAttempt(s)}
-function arm(s,gen){clearTimeout(s.watch);s.watch=setTimeout(()=>{if(s.generation===gen)fail(s,'Realtime stream unavailable')},12000)}
+function arm(s,gen){clearTimeout(s.watch);s.watch=setTimeout(()=>{if(s.generation===gen)fail(s,'Realtime stream unavailable')},20000)}
 function fail(s,reason){
  if(s.closed)return;
  stopAttempt(s);notify(s,'fallback',reason);s.recovering=true;
@@ -36,9 +36,14 @@ async function start(s){
     for(const raw of records)if(!Number.isFinite(raw.seq)||!Number.isFinite(raw.releaseAt)||raw.releaseAt<raw.seq||String(raw.summary?.header?.id)!==s.event)throw Error('Invalid snapshot');
     const fresh=records.filter(raw=>raw.seq>(s.latest?.seq||0));
     if(s.recovering||s.state==='reconnecting'){
-     // Keep fallback running until a strictly newer, current snapshot is available.
-     const raw=fresh.at(-1);
-     if(!raw||Date.now()-(raw.seq-s.offset)>15000)return;
+     // A deduplicated snapshot may be unchanged for hours after a final. A
+     // fresh upstream revalidation can restore it as a baseline, never an event.
+     const checked=p.snapshotValidatedAt,now=Date.now()+s.offset;
+     const revalidated=p.baseline===true&&Number.isFinite(checked)&&
+       checked<=now+5000&&now-checked<=15000;
+     const raw=revalidated?records.at(-1):fresh.at(-1);
+     if(!raw||raw.seq<(s.latest?.seq||0)||raw.seq>now+5000||
+        (revalidated?checked+1000<raw.seq:now-raw.seq>15000))return;
      s.recovering=false;s.failures=0;arm(s,gen);notify(s,'push');
      const packet={...raw,localReleaseAt:raw.releaseAt-s.offset,localObservedAt:raw.seq-s.offset,recoveryBaseline:true};
      remember(s,packet);for(const l of [...s.listeners])try{l.packet(packet)}catch(error){console.warn('Realtime consumer',error)}
