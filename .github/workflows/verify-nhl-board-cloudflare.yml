@@ -35,8 +35,19 @@ jobs:
             const requests=[],errors=[];
             page.on('request',r=>requests.push(r.url()));
             page.on('pageerror',e=>errors.push(String(e)));
-            await page.goto(base+'?event=401892893&nhlFeed=cloudflare&tv=1',{waitUntil:'domcontentloaded'});
-            await page.waitForFunction(()=>document.getElementById('status')?.textContent.includes('FINAL · NHL ·'),null,{timeout:45000});
+            page.on('console',m=>{if(m.type()==='error'||m.type()==='warning')console.log('BROWSER',m.type(),m.text().slice(0,300))});
+            page.on('requestfailed',r=>console.log('REQUEST_FAILED',r.url(),r.failure()?.errorText));
+            page.on('response',r=>{if(r.url().includes('/nhl-official/'))console.log('OFFICIAL_HTTP',r.status(),r.url())});
+            const expected='nhl-cloudflare-preview-delay-20261212';
+            let published=false;
+            for(let i=0;i<12;i++){
+              const r=await fetch(base+'?release='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(10000)});
+              if(r.ok&&(await r.text()).includes(expected)){published=true;break}
+              await new Promise(r=>setTimeout(r,5000));
+            }
+            assert.ok(published,'Expected updated GitHub Pages release is not yet published');
+            await page.goto(base+'?event=401892893&nhlFeed=cloudflare&tv=1&release='+Date.now(),{waitUntil:'domcontentloaded'});
+            try{await page.waitForFunction(()=>document.getElementById('status')?.textContent.includes('FINAL · NHL ·'),null,{timeout:45000})}catch(e){console.log('BOARD_DIAGNOSTICS',JSON.stringify({status:await page.locator('#status').textContent(),errors,requests}));await page.screenshot({path:'nhl-cloudflare-verified.png'});throw e}
             for(const id of ['shoot','pos','special','momentum','goalie','faceoff']){
               const panel=page.locator('#'+id);
               assert.equal(await panel.count(),1);
@@ -50,6 +61,7 @@ jobs:
           }finally{await browser.close()}
           JS
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: nhl-cloudflare-verified
           path: nhl-cloudflare-verified.png
