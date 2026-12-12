@@ -162,7 +162,8 @@ export class GameFeed {
           const observedAt = Date.now();
           cache.packet = {...bundle,observedAt};
           cache.until = observedAt + (['OFF','FINAL'].includes(bundle.play.gameState) ? 60000 : 15000);
-        } catch {
+        } catch (error) {
+          console.warn('Official NHL upstream failed:', String(error?.message || error).slice(0,200));
           cache.packet = null;
           cache.until = Date.now() + 30000;
         }
