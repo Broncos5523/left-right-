@@ -1,0 +1,42 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {candidate} from './core-shadow.mjs';
+import {summaryIndex,compareCandidate,ConfirmationLedger} from './core-confirm.mjs';
+const event='401909456',league='nba';
+const shot=(n,extra={})=>({id:event+n,scoringPlay:true,scoreValue:3,text:'Made three point shot',period:{number:4},homeScore:99,awayScore:100,clock:{displayValue:'1:25'},...extra});
+const summary=plays=>({header:{id:event},plays});
+const sample=plays=>({league,event,candidates:plays.map(p=>candidate(league,event,p)).filter(Boolean)});
+test('exact score and period match without approving a display effect',()=>{
+ const p=shot('1'),c=candidate(league,event,p);
+ const r=compareCandidate(league,event,c,summaryIndex(summary([p]),event));
+ assert.equal(r.status,'matched');assert.equal(r.verifiedForDisplay,false);
+ for(const changed of [{homeScore:98},{period:{number:3}},{awayScore:null},{scoringPlay:false}]){
+  assert.equal(compareCandidate(league,event,c,summaryIndex(summary([{...p,...changed}]),event)).status,'conflict');
+ }
+ assert.throws(()=>summaryIndex({header:{id:'401999999'}},event),/mismatch/);
+});
+test('pending Core play measures observed lead once when summary catches up',()=>{
+ const l=new ConfirmationLedger(),a=shot('1'),b=shot('2');
+ assert.equal(l.observe(sample([a]),summary([a]),1000).baseline,true);
+ assert.deepEqual(l.observe(sample([a,b]),summary([a]),2000).matched,[]);
+ const r=l.observe(sample([b]),summary([a,b]),6000);
+ assert.equal(r.matched.length,1);assert.equal(r.matched[0].observedLeadMs,4000);
+ assert.deepEqual(l.observe(sample([b]),summary([b]),7000).matched,[]);
+});
+test('outage and expired candidates never replay',()=>{
+ const l=new ConfirmationLedger({ttl:5000}),a=shot('1'),b=shot('2'),c=shot('3');
+ l.observe(sample([a]),summary([a]),1000);
+ l.observe(sample([b]),summary([]),2000);
+ assert.deepEqual(l.observe(sample([b]),summary([]),9000).matched,[]);
+ assert.deepEqual(l.observe(sample([b]),summary([b]),10000).matched,[]);
+ l.outage();assert.equal(l.observe(sample([c]),summary([c]),11000).baseline,true);
+ assert.deepEqual(l.observe(sample([c]),summary([c]),12000).matched,[]);
+});
+test('substitution needs matching text period and clock; turnovers stay unapproved',()=>{
+ const p=shot('1',{text:'A enters the game for B',scoringPlay:false}),c=candidate(league,event,p);
+ assert.equal(compareCandidate(league,event,c,summaryIndex(summary([p]),event)).status,'matched');
+ assert.equal(compareCandidate(league,event,c,summaryIndex(summary([{...p,clock:{displayValue:'1:24'}}]),event)).status,'conflict');
+ const t={id:event+'2',type:{text:'Pass Interception Return'}};
+ const tc=candidate('nfl',event,t);
+ assert.equal(compareCandidate('nfl',event,tc,summaryIndex(summary([t]),event)).status,'needs-possession-confirmation');
+});
