@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-12T04:40:04Z",
+  "asOf": "2026-12-12T12:59:33Z",
   "productionPromotionAllowed": false,
   "coveragePolicy": "All numbers are source-scoped; game counts are not league lifetime totals and cannot be summed as a deduplicated game archive. Game facts count numeric fields, not unique games or independent verified facts. Derived metrics and overlapping supplements not added. Workflow artifact names locate staging outputs; retention is finite and does not establish permanent storage.",
   "normalizedGameStatFacts": 284560007,
-  "recentRawSourceRows": 30242269,
+  "recentRawSourceRows": 30259482,
   "crossSourceStatMatches": 2270368,
   "leagues": [
     {
@@ -97,7 +97,8 @@
         48930306684,
         48930493039,
         48930822776,
-        48930988110
+        48930988110,
+        48932083888
       ],
       "gameFacts": 14069577,
       "sourceRange": "1994–2026 normalized ESPN box statistics; older aggregate source starts 1947",
@@ -142,6 +143,10 @@
         {
           "run": 48930988110,
           "name": "nba-reconciled-career-staging"
+        },
+        {
+          "run": 48932083888,
+          "name": "nba-shooting-input-audit"
         }
       ],
       "priorityRecovery": {
@@ -163,30 +168,84 @@
         "rateRows": 265546,
         "leaderRows": 203853,
         "invalidShootingPairScopeOccurrences": 190728
+      },
+      "shootingAudit": {
+        "invalidOriginalPairs": 47682,
+        "affectedPlayerGames": 47294,
+        "affectedGames": 3253,
+        "fieldGoalPairs": 46788,
+        "freeThrowPairs": 453,
+        "threePointPairs": 441,
+        "affectedEndingYears": [
+          1947,
+          1986
+        ]
       }
     },
     {
       "league": "NHL",
       "sourceRuns": [
         48924407384,
-        48926056907
+        48926056907,
+        48931937927,
+        48932239556,
+        48976329533,
+        48976400782,
+        48976825680
       ],
       "gameFacts": 11017939,
       "sourceRange": "2009–10 through 2025–26",
       "games": 21908,
       "coverage": "partial",
       "gaps": [
-        "1917–2009 historical game-level player statistics",
-        "Historical official record reconciliation",
+        "1917–1927 four unresolved scoring games and source era availability review",
+        "1927–2009 historical game-level player statistics (next five seasons acquiring)",
+        "Historical official record reconciliation and data reuse review",
         "Special-teams denominator gaps"
       ],
       "artifacts": [
         {
           "run": 48926056907,
           "name": "nhl-reconciled-career-staging"
+        },
+        {
+          "run": 48931937927,
+          "name": "nhl-early-game-api-pilot"
+        },
+        {
+          "run": 48932239556,
+          "name": "nhl-inaugural-game-staging"
+        },
+        {
+          "run": 48976329533,
+          "name": "nhl-1922-1926-game-staging"
+        },
+        {
+          "run": 48976400782,
+          "name": "nhl-inaugural-career-staging"
+        },
+        {
+          "run": 48976825680,
+          "name": "nhl-first-decade-career-staging"
         }
       ],
-      "pendingPilotRun": 48931937927
+      "earlyGameCoverage": {
+        "seasonStarts": [
+          1917,
+          1926
+        ],
+        "sourceRows": 17213,
+        "sourceGames": 772,
+        "pairedTeamScoreGames": 770,
+        "scoringReconciledGames": 768,
+        "normalizedFactsStagedSeparately": 107646,
+        "aggregateRows": 17772,
+        "playerIds": 259,
+        "teamIds": 14,
+        "missingTeamScoreGames": 2,
+        "playerGoalDiscrepancyGames": 2,
+        "pendingNextAcquisitionRun": 48976843481
+      }
     },
     {
       "league": "MLB",
@@ -370,6 +429,6 @@
     "Controller integration and full historical coverage",
     "NBA 645 unresolved supplement rows and shooting discrepancies",
     "NFL historical league affiliation and individual box scores",
-    "NHL historical game-level source pilot"
+    "NHL early-era acquisition, four-game discrepancy review and era field availability"
   ]
 }
