@@ -172,5 +172,258 @@
     "processingPermission": "unverified",
     "directMediaUrl": null,
     "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "nhl-bruins",
+    "leagues": [
+      "nhl"
+    ],
+    "scope": "team",
+    "teams": [
+      "BOS"
+    ],
+    "url": "https://www.nhl.com/bruins/team/broadcast-info",
+    "region": "check",
+    "cost": "check",
+    "coverage": "affiliate-info",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "nhl-capitals",
+    "leagues": [
+      "nhl"
+    ],
+    "scope": "team",
+    "teams": [
+      "WSH",
+      "WAS"
+    ],
+    "url": "https://www.nhl.com/capitals/multimedia/caps-radio",
+    "region": "check",
+    "cost": "free-listening-candidate",
+    "coverage": "official-audio-channel",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "nhl-devils",
+    "leagues": [
+      "nhl"
+    ],
+    "scope": "team",
+    "teams": [
+      "NJ",
+      "NJD"
+    ],
+    "url": "https://www.nhl.com/devils/team/devils-hockey-network",
+    "region": "check",
+    "cost": "free-listening-candidate",
+    "coverage": "official-listen-live",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "nhl-sharks",
+    "leagues": [
+      "nhl"
+    ],
+    "scope": "team",
+    "teams": [
+      "SJ",
+      "SJS"
+    ],
+    "url": "https://www.nhl.com/sharks/team/broadcast",
+    "region": "check",
+    "cost": "free-listening-candidate",
+    "coverage": "team-audio-network",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "nhl-rangers",
+    "leagues": [
+      "nhl"
+    ],
+    "scope": "team",
+    "teams": [
+      "NYR"
+    ],
+    "url": "https://www.nhl.com/rangers/team/broadcast",
+    "region": "check",
+    "cost": "check",
+    "coverage": "affiliate-schedule",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "nhl-stars",
+    "leagues": [
+      "nhl"
+    ],
+    "scope": "team",
+    "teams": [
+      "DAL"
+    ],
+    "url": "https://www.nhl.com/stars/multimedia/radio",
+    "region": "check",
+    "cost": "check",
+    "coverage": "affiliate-info",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "nhl-ducks",
+    "leagues": [
+      "nhl"
+    ],
+    "scope": "team",
+    "teams": [
+      "ANA"
+    ],
+    "url": "https://www.nhl.com/ducks/multimedia/ducks-stream-faqs",
+    "region": "check",
+    "cost": "free",
+    "coverage": "team-audio-network",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "nhl-canadiens",
+    "leagues": [
+      "nhl"
+    ],
+    "scope": "team",
+    "teams": [
+      "MTL",
+      "MON"
+    ],
+    "url": "https://www.nhl.com/canadiens/fans/broadcast",
+    "region": "worldwide-advertised",
+    "cost": "free-listening-candidate",
+    "coverage": "affiliate-info",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "nhl-hurricanes",
+    "leagues": [
+      "nhl"
+    ],
+    "scope": "team",
+    "teams": [
+      "CAR"
+    ],
+    "url": "https://www.nhl.com/hurricanes/team/broadcast-info/",
+    "region": "check",
+    "cost": "free-listening-candidate",
+    "coverage": "affiliate-info",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "nhl-jets",
+    "leagues": [
+      "nhl"
+    ],
+    "scope": "team",
+    "teams": [
+      "WPG"
+    ],
+    "url": "https://www.nhl.com/jets/multimedia/broadcast-information",
+    "region": "check",
+    "cost": "free-listening-candidate",
+    "coverage": "affiliate-info",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "nhl-sabres",
+    "leagues": [
+      "nhl"
+    ],
+    "scope": "team",
+    "teams": [
+      "BUF"
+    ],
+    "url": "https://www.nhl.com/sabres/fans/sabres-radio-network",
+    "region": "check",
+    "cost": "check",
+    "coverage": "affiliate-info",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "nhl-penguins",
+    "leagues": [
+      "nhl"
+    ],
+    "scope": "team",
+    "teams": [
+      "PIT"
+    ],
+    "url": "https://www.nhl.com/penguins/news/penguins-to-appear-on-national-tv-20-times-in-2026-27",
+    "region": "check",
+    "cost": "check",
+    "coverage": "affiliate-info",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "nhl-panthers",
+    "leagues": [
+      "nhl"
+    ],
+    "scope": "team",
+    "teams": [
+      "FLA"
+    ],
+    "url": "https://www.nhl.com/panthers/news/florida-panthers-announce-2025-26-radio-network-presented-by-baptist-health",
+    "region": "check",
+    "cost": "check",
+    "coverage": "prior-season-affiliate-info",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "wnba-team-directory",
+    "leagues": [
+      "wnba"
+    ],
+    "scope": "directory",
+    "cost": "check",
+    "region": "check",
+    "coverage": "team-research-only",
+    "url": "https://www.wnba.com/teams",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "nba-broadcast-directory",
+    "leagues": [
+      "nba"
+    ],
+    "scope": "directory",
+    "cost": "check",
+    "region": "check",
+    "coverage": "schedule-research-only",
+    "url": "https://www.nba.com/schedule/broadcaster",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
   }
 ]

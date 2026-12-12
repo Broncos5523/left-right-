@@ -11,9 +11,11 @@ def discover(league,away,home,*,in_denver_region=False,existing_entitlements=())
     away,home=away.strip().upper(),home.strip().upper()
     if not away or not home or away==home:raise ValueError("two distinct team abbreviations required")
     entries=json.loads(CATALOG.read_text())
-    candidates=[];excluded=[]
+    candidates=[];excluded=[];directories=[]
     for e in entries:
         if league not in e["leagues"]:continue
+        if e["scope"]=="directory":
+            directories.append({**e,"autoConnect":False});continue
         sides=[side for side,team in (("away",away),("home",home)) if team in e.get("teams",[])]
         if e["scope"]=="team" and not sides:continue
         if e["scope"]=="both":sides=["away","home"]
@@ -26,7 +28,8 @@ def discover(league,away,home,*,in_denver_region=False,existing_entitlements=())
         candidates.append(row)
     order={"free":0,"free-options":1,"free-listening-candidate":2,"check":3,"subscription":4}
     candidates.sort(key=lambda e:(order.get(e["cost"],5),e["region"]=="check",e["id"]))
-    return {"league":league,"away":away,"home":home,"candidates":candidates,"excluded":excluded,
+    return {"league":league,"away":away,"home":home,"candidates":candidates,"excluded":excluded,"researchDirectories":directories,
+            "discoveryStatus":"listening-candidates-found" if candidates else "no-listening-candidate-in-registry",
             "automaticProcessingReady":False,"takeoverAuthorized":False,
             "note":"Official listening-page discovery only; verify match coverage, region, rights and media input separately. No IP masking, purchases or credential collection."}
 if __name__=="__main__":
