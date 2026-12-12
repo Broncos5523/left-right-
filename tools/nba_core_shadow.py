@@ -33,7 +33,7 @@ class NBACoreShadow:
         with self.guard:
             if event not in self.games:
                 if len(self.games)>=8:self.games.popitem(last=False)
-                self.games[event]={"summary":{},"core":{},"baseline":set(known),"ready":False,"matched":{},"candidates":{},"lastAttempt":-1e30,"samples":0,"error":None}
+                self.games[event]={"summary":{},"core":{},"baseline":set(known),"ready":False,"matched":{},"candidates":{},"candidateEvents":OrderedDict(),"lastAttempt":-1e30,"samples":0,"error":None}
             s=self.games[event];self.games.move_to_end(event)
             for k in known:s["summary"].setdefault(k,now)
             self._match(s)
@@ -63,7 +63,16 @@ class NBACoreShadow:
                     s["ready"]=True
                 for k in known:s["core"].setdefault(k,at)
                 candidates=early_baskets(summary,board,items,s["baseline"],self.clock())
-                for c in candidates:s["candidates"].setdefault(c["id"],at)
+                for c in candidates:
+                    cid=c["id"]
+                    if cid not in s["candidates"]:
+                        s["candidates"][cid]=at
+                        # Independent, bounded early-event channel. Snapshot/boxscore
+                        # remains authoritative and is never modified here.
+                        s["candidateEvents"][cid]={**c,"observedAt":at,"releaseAt":at+2000,"expiresAt":at+10000}
+                for cid,record in list(s["candidateEvents"].items()):
+                    if record["expiresAt"]<=self.clock():s["candidateEvents"].pop(cid,None)
+                while len(s["candidateEvents"])>12:s["candidateEvents"].popitem(last=False)
                 self._match(s);s["samples"]+=1;s["error"]=None
         except Exception as e:
             with self.guard:s["error"]=(type(e).__name__+": "+str(e))[:160]
@@ -74,4 +83,4 @@ class NBACoreShadow:
             s=self.games.get(event)
             if not s:return {"mode":"inactive"}
             matched=list(s["matched"].values())
-            return {"mode":"shadow","samples":s["samples"],"matchedPlays":len(matched),"coreEarlier":sum(x>0 for x in matched),"summaryEarlier":sum(x<0 for x in matched),"maxCoreLeadMs":max([0]+matched),"scoreboardConfirmedCandidates":len(s["candidates"]),"error":s["error"]}
+            return {"mode":"shadow","samples":s["samples"],"matchedPlays":len(matched),"coreEarlier":sum(x>0 for x in matched),"summaryEarlier":sum(x<0 for x in matched),"maxCoreLeadMs":max([0]+matched),"scoreboardConfirmedCandidates":len(s["candidates"]),"earlyBasketEvents":[e for e in s["candidateEvents"].values() if e["expiresAt"]>self.clock()],"error":s["error"]}

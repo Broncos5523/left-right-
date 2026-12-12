@@ -1,0 +1,14 @@
+name: Verify NBA early trigger pilot
+on:
+  push:
+    branches: [nba-core-fast-trigger-pilot]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify existing and new read-only realtime behavior
+        run: python -m unittest discover -s tests -p 'test_*realtime*.py' && python -m unittest discover -s tests -p 'test_nba_core*.py'
