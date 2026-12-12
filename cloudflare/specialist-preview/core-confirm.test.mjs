@@ -61,3 +61,11 @@ test('same poll records actual response completion times rather than assumed equ
  const result=ledger.observe(sample([b]),summary([a,b]),3000,{coreAt:2200,summaryAt:2800});
  assert.equal(result.matched[0].observedLeadMs,600);
 });
+
+test('football drive records are indexed without approving turnover candidates',()=>{
+ const p={id:event+'99',type:{text:'Pass Interception Return'}};
+ const c=candidate('nfl',event,p);
+ const index=summaryIndex({header:{id:event},drives:{previous:[{plays:[p]}]}},event);
+ assert.equal(index.get(p.id).id,p.id);
+ assert.equal(compareCandidate('nfl',event,c,index).status,'needs-possession-confirmation');
+});
