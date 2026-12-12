@@ -15,7 +15,7 @@ def input_args(source,authorized_remote=False):
     u=urlsplit(source)
     if u.scheme!="https" or not u.hostname or u.username or u.password or u.fragment:
         raise ValueError("Only authorized direct HTTPS media URLs without embedded credentials")
-    return ["-protocol_whitelist","https,tls,tcp","-rw_timeout","5000000","-i",source]
+    return ["-protocol_whitelist","https,tls,tcp","-tls_verify","1","-rw_timeout","5000000","-i",source]
 def measure(raw):
     a=array.array("h");a.frombytes(raw[:len(raw)//2*2])
     if sys.byteorder!="little":a.byteswap()

@@ -19,5 +19,14 @@ jobs:
             tools
             tests
       - run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq -o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-
+            sudo apt-get install -y ffmpeg
+          fi
           command -v ffmpeg
           python -m unittest discover -s tests -p 'test_broadcast_media_probe.py' -v
+      - name: Verify direct HTTPS ingest of repository-owned test tone
+        run: |
+          python tools/broadcast_media_probe.py "https://raw.githubusercontent.com/Broncos5523/left-right-/${GITHUB_SHA}/tests/fixtures/broadcast-original-tone.wav" --seconds 1 --authorized-remote > remote-probe.json
+          cat remote-probe.json
+          python -c "import json; r=json.load(open('remote-probe.json')); assert r['status']=='audio-present' and r['decodedSeconds']==1 and not r['takeoverAuthorized'],r"
