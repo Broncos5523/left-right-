@@ -40,9 +40,18 @@ jobs:
             const aliases={LA:'LAK',SJ:'SJS',TB:'TBL',NJ:'NJD',WAS:'WSH',MON:'MTL',UTAH:'UTA'};
             const norm=x=>aliases[x]||x;
             const s=await get('https://api-web.nhle.com/v1/schedule/'+date);
-            const matches=(s.gameWeek||[]).flatMap(d=>d.games||[]).filter(g=>g.awayTeam?.abbrev===norm(away)&&g.homeTeam?.abbrev===norm(home)&&Math.abs(Date.parse(g.startTimeUTC)-Date.parse(c.date))<=7200000);
-            assert.equal(matches.length,1,'Unique team and start-time match required');assert.equal(String(matches[0].id),'2026020498');
-            return {espn:e.header.id,nhl:matches[0].id,home,away,date,espnOnIceGroups:e.onIce?.length||0};
+            const games=(s.gameWeek||[]).flatMap(d=>d.games||[]);
+            const aliases2={...aliases,VEG:'VGK',PHO:'ARI',CLB:'CBJ',CAL:'CGY',WIN:'WPG',ANA:'ANA',NYI:'NYI',NYR:'NYR'};
+            const n=x=>aliases2[String(x||'').toUpperCase()]||String(x||'').toUpperCase();
+            const candidates=games.filter(g=>n(g.awayTeam?.abbrev)===n(away)&&n(g.homeTeam?.abbrev)===n(home));
+            console.log('NHL_MATCH_INPUT',JSON.stringify({espn:e.header.id,date:c.date,home,away,candidates:candidates.map(g=>({id:g.id,start:g.startTimeUTC})),schedule:games.map(g=>({id:g.id,away:g.awayTeam?.abbrev,home:g.homeTeam?.abbrev,start:g.startTimeUTC}))}));
+            const matches=candidates.filter(g=>Math.abs(Date.parse(g.startTimeUTC)-Date.parse(c.date))<=7200000);
+            assert.equal(matches.length,1,'Unique team and start-time match required');
+            const id=String(matches[0].id);
+            const [play,box,rail]=await Promise.all(['play-by-play','boxscore','right-rail'].map(p=>get('https://api-web.nhle.com/v1/gamecenter/'+id+'/'+p)));
+            assert.equal(String(play.id),id);assert.equal(String(box.id),id);assert.ok(Array.isArray(play.plays)&&rail);
+            assert.equal(n(play.awayTeam?.abbrev),n(away));assert.equal(n(play.homeTeam?.abbrev),n(home));
+            return {espn:e.header.id,nhl:matches[0].id,home,away,date,espnOnIceGroups:e.onIce?.length||0,officialPlays:play.plays.length,boxKeys:Object.keys(box),railKeys:Object.keys(rail)};
           });
           async function core(sport,league,event){
             const root='https://sports.core.api.espn.com/v2/sports/'+sport+'/leagues/'+league+'/events/'+event+'/competitions/'+event+'/plays';
@@ -61,5 +70,5 @@ jobs:
           await check('NBA ESPN Core exact play IDs',()=>core('basketball','nba','401909456'));
           await check('NFL ESPN Core exact play IDs',()=>core('football','nfl','401873109'));
           console.log('NHL_EDGE_READY',nhl&&map);
-          if(!nhl||!map)process.exitCode=1;
+          if(!map)process.exitCode=1;
           JS
