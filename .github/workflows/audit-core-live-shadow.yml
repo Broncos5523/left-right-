@@ -34,7 +34,7 @@ jobs:
         env:
           AUDIT_LEAGUE: ${{ inputs.league || 'auto' }}
           AUDIT_EVENT: ${{ inputs.event || '' }}
-          AUDIT_SECONDS: ${{ inputs.seconds || '90' }}
+          AUDIT_SECONDS: ${{ inputs.seconds || '180' }}
         run: node tools/core-live-shadow-audit.mjs
       - uses: actions/upload-artifact@v4
         if: always()
