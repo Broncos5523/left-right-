@@ -1,5 +1,6 @@
 // Compare exact play IDs across ESPN Core and Summary without changing display state.
 import {candidate} from './core-shadow.mjs';
+import {confirmPossession} from './core-possession.mjs';
 const id=x=>String(x??'');
 const int=x=>x===null||x===undefined||x===''?null:Number.isSafeInteger(Number(x))&&Number(x)>=0?Number(x):null;
 const normalized=x=>String(x??'').trim().toLowerCase().replace(/\s+/g,' ');
@@ -18,7 +19,7 @@ export function summaryIndex(summary,event){
  for(const p of summary.scoringPlays||[])if(/^\d+$/.test(id(p.id))&&id(p.id).startsWith(event))map.set(id(p.id),{...map.get(id(p.id)),...p,scoringPlay:true});
  return map;
 }
-export function compareCandidate(league,event,c,index){
+export function compareCandidate(league,event,c,index,summary=null){
  if(!c||id(c.id)!==id(c.play?.id))return {status:'invalid'};
  const source=candidate(league,event,c.play);
  if(!source||source.kind!==c.kind)return {status:'invalid'};
@@ -32,8 +33,10 @@ export function compareCandidate(league,event,c,index){
  }else if(c.kind==='substitution'){
   if(!normalized(c.play.text)||normalized(c.play.text)!==normalized(other.text)||int(c.play.period?.number)===null||int(c.play.period?.number)!==int(other.period?.number)||!c.play.clock?.displayValue||c.play.clock.displayValue!==other.clock?.displayValue)return {status:'conflict'};
  }else{
-  // A fumble/interception description alone is not proof of possession change.
-  return {status:'needs-possession-confirmation'};
+  // The exact Core play must agree with the official Summary drive and possession.
+  const possession=summary&&confirmPossession(summary,event,c.id);
+  if(!possession)return {status:'needs-possession-confirmation'};
+  return {status:'matched',kind:c.kind,id:c.id,possession,verifiedForDisplay:false};
  }
  return {status:'matched',kind:c.kind,id:c.id,verifiedForDisplay:false};
 }
@@ -53,7 +56,7 @@ export class ConfirmationLedger{
   const matched=[],conflicts=[];
   for(const [key,p] of this.pending){
    if(now-p.at>this.ttl){this.pending.delete(key);this.done.add(key);this.summarySeen.delete(key);continue;}
-   const result=compareCandidate(league,event,p.c,index);
+   const result=compareCandidate(league,event,p.c,index,summary);
    if(result.status==='matched'){
     const at=this.summarySeen.get(key);
     if(Number.isFinite(at))matched.push({...result,coreObservedAt:p.at,summaryObservedAt:at,observedLeadMs:at-p.at});
