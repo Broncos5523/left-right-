@@ -44,20 +44,21 @@ export function corroborateBasket(event,play,before,after){
 // scoreboard arrived first. Never use a historical play to explain a new delta.
 export class BasketShadowLedger{
  constructor({ttl=15000}={}){this.ttl=ttl;this.event='';this.previous=null;this.transition=null;this.pending=new Map();this.seen=new Set();this.ready=false;}
- observe(event,plays,board,now=Date.now()){
+ observe(event,plays,board,now=Date.now(),{coreAt=now,scoreboardAt=now}={}){
+  if(!Number.isFinite(coreAt)||!Number.isFinite(scoreboardAt)||coreAt>now||scoreboardAt>now)throw Error('Invalid observation times');
   if(this.event!==event){this.event=event;this.reset();this.seen.clear();}
   const state=scoreboardState(board,event);
   if(!state){this.reset();return [];}
   if(!this.ready){this.previous=state;for(const p of plays)this.seen.add(id(p.id));this.ready=true;return [];}
   for(const p of plays){
    const key=id(p.id);
-   if(!this.seen.has(key)&&candidate('nba',event,p)?.kind==='basket')this.pending.set(key,{p,at:now});
+   if(!this.seen.has(key)&&candidate('nba',event,p)?.kind==='basket')this.pending.set(key,{p,at:coreAt});
    else if(this.pending.has(key))this.pending.get(key).p=p;
    this.seen.add(key);
   }
   if(this.previous.home.id!==state.home.id||this.previous.away.id!==state.away.id){this.reset();return [];}
   if(this.previous.home.score!==state.home.score||this.previous.away.score!==state.away.score){
-   this.transition={before:this.previous,after:state,at:now};
+   this.transition={before:this.previous,after:state,at:scoreboardAt};
   }
   this.previous=state;
   for(const [key,v] of this.pending)if(now-v.at>this.ttl)this.pending.delete(key);
