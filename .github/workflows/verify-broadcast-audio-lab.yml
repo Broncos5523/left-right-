@@ -1,0 +1,39 @@
+name: Broadcast silent audio lab
+on:
+  push:
+    branches: [broadcast-intelligence-lab]
+    paths:
+      - tools/broadcast_audio_lab.py
+      - tests/test_broadcast_audio_lab.py
+      - .github/workflows/verify-broadcast-audio-lab.yml
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m unittest discover -s tests -p 'test_broadcast_*.py'
+  synthetic-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y espeak-ng
+          pip install faster-whisper
+      - name: Generate original synthetic commentary and download public tiny model
+        run: |
+          espeak-ng -s 140 -w fixture.wav "Brown hits a three pointer. A substitution. Smith checks in. Earlier Brown makes a jumper."
+          python -c "from huggingface_hub import snapshot_download; snapshot_download('Systran/faster-whisper-tiny.en',local_dir='model')"
+      - name: Benchmark local CPU transcription without audio playback
+        run: python tools/broadcast_audio_lab.py fixture.wav --model-dir model --league nba --threads 2 --output broadcast-audio-benchmark.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-audio-benchmark
+          path: broadcast-audio-benchmark.json
