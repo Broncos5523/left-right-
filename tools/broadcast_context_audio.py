@@ -162,18 +162,22 @@ class HintLedger:
         return item["hypothesisId"], True
 
 
-def benchmark(media, model_dir, league, *, step=3, context=12, seconds=24, threads=2, beam=3):
+def benchmark(media, model_dir, league, *, step=3, context=12, seconds=24, threads=2, beam=3, profile="guarded", roster=None):
     if not Path(media).is_file() or not Path(model_dir).is_dir() or league not in PATTERNS:
         raise ValueError("local media, model and supported league required")
     if any(type(x) is not int for x in (step, context, seconds, threads, beam)) or not 1 <= step <= 5 or not step <= context <= 24 or not 3 <= seconds <= 60 or not 1 <= threads <= 8 or beam not in (1, 3, 5):
         raise ValueError("bounded replay parameters required")
+    if profile not in ("guarded", "roster"):
+        raise ValueError("guarded or roster profile required")
+    from broadcast_whisperlive_adapter import roster_context
+    vocabulary = roster_context(league, [] if roster is None else roster)
     from broadcast_speech_config import prepare_local_inference, decode_options
     prepare_local_inference()
     import numpy as np
     from faster_whisper import WhisperModel
     model = WhisperModel(str(model_dir), device="cpu", compute_type="int8", cpu_threads=threads,
                          num_workers=1, local_files_only=True)
-    options = decode_options("guarded", league, [])
+    options = decode_options(profile, league, [] if roster is None else roster)
     options["word_timestamps"] = True
     options["beam_size"] = beam
     buffer = RollingPCM(context)
@@ -254,7 +258,8 @@ def benchmark(media, model_dir, league, *, step=3, context=12, seconds=24, threa
         thread.join(timeout=2)
         decoder.stdout.close()
     return {"source": "paced local recording replay", "league": league, "stepSeconds": step,
-            "contextSeconds": context, "beamSize": beam, "decoderProfile": "guarded with word timestamps, no vocabulary prompt",
+            "contextSeconds": context, "beamSize": beam, "decoderProfile": profile + " with word timestamps",
+            "rosterPlayerCount": len(vocabulary["players"]) if profile == "roster" else 0,
             "windows": rows, "hypotheses": ledger.items,
             "uniqueEligibleHints": sum(h["qualityPassed"] for h in ledger.items),
             "uniqueDiagnosticHypotheses": len(ledger.items), "decoderExit": decoder.returncode, **stats,
@@ -272,9 +277,17 @@ if __name__ == "__main__":
     parser.add_argument("--context", type=int, default=12)
     parser.add_argument("--seconds", type=int, default=24)
     parser.add_argument("--beam", type=int, choices=(1, 3, 5), default=3)
+    parser.add_argument("--profile", choices=("guarded", "roster"), default="guarded")
+    parser.add_argument("--roster")
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
-    result = benchmark(args.media, args.model_dir, args.league, step=args.step, context=args.context, seconds=args.seconds, beam=args.beam)
+    roster = None
+    if args.roster:
+        roster_path = Path(args.roster)
+        if not roster_path.is_file() or roster_path.stat().st_size > 100_000:
+            raise ValueError("local roster JSON up to 100 KB required")
+        roster = json.loads(roster_path.read_text())
+    result = benchmark(args.media, args.model_dir, args.league, step=args.step, context=args.context, seconds=args.seconds, beam=args.beam, profile=args.profile, roster=roster)
     Path(args.output).write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps({k: v for k, v in result.items() if k != "windows"}, indent=2))
     if not result["windows"] or result["readerError"] or result["decoderExit"] != 0:

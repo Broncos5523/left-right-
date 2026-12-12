@@ -6,6 +6,7 @@ on:
       - tools/broadcast_paced_audio.py
       - tools/broadcast_context_audio.py
       - tools/broadcast_audio_score_match.py
+      - tools/broadcast_recorded_provider.py
       - tools/broadcast_speech_config.py
       - tools/requirements-broadcast-speech.txt
       - .github/workflows/verify-broadcast-paced-audio.yml
