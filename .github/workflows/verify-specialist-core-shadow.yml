@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --test cloudflare/specialist-preview/core-shadow.test.mjs
+      - run: node --test cloudflare/specialist-preview/*.test.mjs
       - name: Verify archived public game samples without writing to production
         run: |
           node --input-type=module <<'JS'
@@ -29,4 +29,13 @@ jobs:
             assert.equal(ledger.observe(data).fresh.length,0);
             console.log('PASS',league,event,JSON.stringify({plays:data.plays.length,candidates:data.candidates.map(c=>({id:c.id,kind:c.kind,providerAt:c.providerAt}))}));
           }
+          JS
+      - name: Verify isolated NHL Worker adapter against public archived game
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {bundleForEspn,readJson} from './cloudflare/specialist-preview/nhl-bundle.mjs';
+          const b=await bundleForEspn('401892893',readJson);
+          assert.equal(b.nhlId,'2026020498');assert.ok(b.play.plays.length>0);
+          console.log('PASS official NHL bundle',b.espnId,b.nhlId,b.play.plays.length);
           JS
