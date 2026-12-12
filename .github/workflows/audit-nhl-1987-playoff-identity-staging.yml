@@ -1,0 +1,49 @@
+name: Audit quarantined 1987–88 NHL playoff identities offline
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths: [".github/workflows/audit-nhl-1987-playoff-identity-staging.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1985-1989-index-goalie-playoffs-game-staging
+          run-id: 49035903706
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: source
+      - name: Inspect raw identity discrepancy without external requests
+        run: |
+          python3 - <<'PY'
+          import collections,hashlib,json,pathlib
+          p=pathlib.Path("source");m=json.loads((p/"manifest.json").read_text())
+          assert m["issues"]=={"invalid_identity":36} and not m["halted"]
+          invalid=[];good=set();flags=collections.Counter()
+          for a in m["assets"]:
+              if (a["season"],a["gameType"],a["role"])!=(1987,3,"skater"):continue
+              b=(p/a["file"]).read_bytes();assert hashlib.sha256(b).hexdigest()==a["sha256"]
+              for r in json.loads(b)["data"]:
+                  g,pid,side=r.get("gameId"),r.get("playerId"),r.get("homeRoad")
+                  if not g or not pid or side not in ("H","R"):
+                      reason=[k for k,v in (("missing_game",not g),("missing_player",not pid),("invalid_home_road",side not in ("H","R"))) if v]
+                      flags.update(reason);invalid.append({"sourceFile":a["file"],"reason":reason,"record":r})
+                  else:good.add((g,pid))
+          assert len(invalid)==36 and len(good)==2985
+          out=pathlib.Path("identity-audit");out.mkdir(exist_ok=True)
+          (out/"quarantined-records.json").write_text(json.dumps(invalid,indent=2))
+          report={"invalidRows":len(invalid),"validUniqueRows":len(good),"reasons":dict(flags),"productionPromotionAllowed":False,"externalRequests":0,"sourceRun":49035903706}
+          (out/"manifest.json").write_text(json.dumps(report,indent=2))
+          print("NHL_1987_IDENTITY_AUDIT",json.dumps(report))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-1987-playoff-identity-quarantine
+          path: identity-audit/
+          if-no-files-found: error
