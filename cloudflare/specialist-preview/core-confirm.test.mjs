@@ -40,3 +40,24 @@ test('substitution needs matching text period and clock; turnovers stay unapprov
  const tc=candidate('nfl',event,t);
  assert.equal(compareCandidate('nfl',event,tc,summaryIndex(summary([t]),event)).status,'needs-possession-confirmation');
 });
+
+test('summary-first arrival reports negative Core lead rather than a false advantage',()=>{
+ const ledger=new ConfirmationLedger(),a=shot('1'),b=shot('2');
+ ledger.observe(sample([a]),summary([a]),1000);
+ ledger.observe(sample([a]),summary([a,b]),3000,{coreAt:2900,summaryAt:2500});
+ const result=ledger.observe(sample([a,b]),summary([a,b]),6000,{coreAt:5700,summaryAt:5900});
+ assert.equal(result.matched.length,1);
+ assert.equal(result.matched[0].observedLeadMs,-3200);
+ assert.equal(result.matched[0].summaryObservedAt,2500);
+});
+test('first sample excludes plays already present in either source',()=>{
+ const ledger=new ConfirmationLedger(),a=shot('1'),b=shot('2');
+ ledger.observe(sample([a]),summary([a,b]),1000);
+ assert.deepEqual(ledger.observe(sample([a,b]),summary([a,b]),2000).matched,[]);
+});
+test('same poll records actual response completion times rather than assumed equality',()=>{
+ const ledger=new ConfirmationLedger(),a=shot('1'),b=shot('2');
+ ledger.observe(sample([a]),summary([a]),1000);
+ const result=ledger.observe(sample([b]),summary([a,b]),3000,{coreAt:2200,summaryAt:2800});
+ assert.equal(result.matched[0].observedLeadMs,600);
+});
