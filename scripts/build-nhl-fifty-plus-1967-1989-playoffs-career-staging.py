@@ -41,6 +41,7 @@ def main():
                 games[key[:3]][role].append(r)
         assert len(seen)-before=={"nhl-1968-index-playoffs-game-staging":1201,"nhl-1969-index-playoffs-game-staging":1268,"nhl-1970-1974-index-goalie-playoffs-game-staging":7618,"nhl-1975-1979-index-goalie-playoffs-game-staging":9353,"nhl-1980-1984-index-goalie-playoffs-game-staging":13684,"nhl-1985-1989-index-goalie-playoffs-game-staging":16409}.get(folder,expected)
     assert not sum(excluded.values()) and sum(excluded_summary.values())==36
+    print("NHL_PLAYOFF_SOURCE_COUNTS",json.dumps({"rows":len(seen),"games":len(games),"newGames":sum(1985<=k[0]<=1989 for k in games),"orphanKeys":[{"key":k,"roles":{r:len(v) for r,v in roles.items()}} for k,roles in games.items() if len(roles["team"])!=2 and k[0]>=1985]}),flush=True)
     assert len(seen)==346934 and len(games)==10623
     # Explicit historical corrections, not a general score-based side-swap rule.
     forfeits={"1917020035","1917020036"}
