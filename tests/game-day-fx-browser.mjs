@@ -496,7 +496,7 @@ try{
  await advance(nbaPages,2000);
  assert.equal(await nbaPages[0].frameLocator('#board').locator('#nbaFlash.active .f-pts').textContent(),'10PTS');
  console.log('PASS NBA grouped scoring plays and explicit substitution despite incomplete active flags');
- await advance(nbaPages,9000);
+ await advance(nbaPages,5000);
  const earlyNBA=cumulativeNBA(12).plays.at(-1);
  const earlyAt=mockNow;
  for(const page of nbaPages)await page.evaluate(({event,play,at})=>{
