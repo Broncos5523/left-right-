@@ -1,0 +1,176 @@
+[
+  {
+    "id": "nhl-tunein",
+    "leagues": [
+      "nhl"
+    ],
+    "scope": "both",
+    "cost": "free",
+    "region": "us",
+    "coverage": "all-games-advertised",
+    "url": "https://tunein.com/radio/NHL-Radio--Stream-Hockey-Radio-c393481/",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "varsity",
+    "leagues": [
+      "cfb",
+      "cbb"
+    ],
+    "scope": "both",
+    "cost": "free",
+    "region": "check",
+    "coverage": "participating-schools",
+    "url": "https://thevarsitynetwork.com/",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "westwood",
+    "leagues": [
+      "nfl",
+      "cfb",
+      "cbb"
+    ],
+    "scope": "national",
+    "cost": "free-listening-candidate",
+    "region": "check",
+    "coverage": "selected-games",
+    "url": "https://www.westwoodonesports.com/player/",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "kings",
+    "leagues": [
+      "nba"
+    ],
+    "scope": "team",
+    "teams": [
+      "SAC"
+    ],
+    "cost": "free",
+    "region": "check",
+    "coverage": "team-games",
+    "url": "https://www.nba.com/kings/news/sacramento-kings-expand-access-to-game-broadcasts-with-new-kings-radio-experience",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "sixers",
+    "leagues": [
+      "nba"
+    ],
+    "scope": "team",
+    "teams": [
+      "PHI"
+    ],
+    "cost": "check",
+    "region": "check",
+    "coverage": "team-games",
+    "url": "https://www.nba.com/sixers/76ers-radio-network",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "broncos-koa",
+    "leagues": [
+      "nfl"
+    ],
+    "scope": "team",
+    "teams": [
+      "DEN"
+    ],
+    "cost": "free",
+    "region": "denver-100mi",
+    "coverage": "team-games",
+    "url": "https://koacolorado.iheart.com/featured/koa-denver-broncos/about/",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "arizona",
+    "leagues": [
+      "cfb",
+      "cbb"
+    ],
+    "scope": "team",
+    "teams": [
+      "ARIZ"
+    ],
+    "cost": "free-options",
+    "region": "out-of-market-advertised",
+    "coverage": "team-games",
+    "url": "https://arizonawildcats.com/coverage",
+    "evidence": "https://arizonawildcats.com/sports/2015/8/26/210295090",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "fever",
+    "leagues": [
+      "wnba"
+    ],
+    "scope": "team",
+    "teams": [
+      "IND"
+    ],
+    "cost": "free-listening-candidate",
+    "region": "check",
+    "coverage": "team-games",
+    "url": "https://1075thefan.com/563334/how-to-listen-indiana-fever-games/",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "nba-audio",
+    "leagues": [
+      "nba"
+    ],
+    "scope": "both",
+    "cost": "subscription",
+    "region": "us",
+    "coverage": "all-games-advertised",
+    "url": "https://support.watch.nba.com/hc/en-us/articles/44106506235031-NBA-League-Pass-Audio",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "mlb-directory",
+    "leagues": [
+      "mlb"
+    ],
+    "scope": "both",
+    "cost": "check",
+    "region": "check",
+    "coverage": "team-affiliate-directory",
+    "url": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  },
+  {
+    "id": "mlb-plus",
+    "leagues": [
+      "mlb"
+    ],
+    "scope": "both",
+    "cost": "subscription",
+    "region": "audio-no-blackouts-advertised",
+    "coverage": "all-games-advertised",
+    "url": "https://www.mlb.com/live-stream-games/subscribe/allpackages",
+    "processingPermission": "unverified",
+    "directMediaUrl": null,
+    "verifiedDate": "2026-12-11"
+  }
+]
