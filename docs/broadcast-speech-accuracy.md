@@ -21,3 +21,22 @@ The audio/caption/WhisperLive adapters share conservative event text rules, incl
 Run unit checks with `python -m unittest discover -s tests -p 'test_broadcast_*.py'`. To reproduce the actual comparison, generate clips with `python tools/broadcast_speech_fixtures.py tests/fixtures/broadcast-speech-manifest.json`, then run `tools/broadcast_model_benchmark.py` with a local model directory and `--profiles baseline guarded roster`. The workflow pins faster-whisper 1.2.1. Models execute in GitHub Actions; the selected development workspace has no speech model installed.
 
 This is an isolated experiment. No commercial stream access, private recordings, production event writes or TV triggers are enabled. A playable live source and a measured test against the TV remain necessary before any deployment.
+
+## Actual model comparison, run 48927577664
+
+Raw transcripts, segment confidence diagnostics, metrics and the inference commit are retained in `broadcast-speech-results/run-48927577664.json`.
+
+| Model / profile | Positive cases detected | False hints / 18 negative cases | Non-speech transcripts / 7 cases | Speech WER | Offline CPU RTF |
+| --- | --- | --- | --- | --- | --- |
+| Base / baseline | 9/14 | 1 | 7 | 0.1325 | 0.1121 |
+| Base / guarded | 12/14 | 1 | 0 | 0.1457 | 0.0925 |
+| Base / vocabulary | 13/14 | 1 | 0 | 0.1093 | 0.0930 |
+| Small / baseline | 12/14 | 2 | 6 | 0.0828 | 0.2905 |
+| Small / guarded | 12/14 | 2 | 0 | 0.0927 | 0.2321 |
+| Small / vocabulary | 13/14 | 0 | 0 | 0.0596 | 0.2364 |
+
+The Small vocabulary profile is the leading candidate in this development dataset. Its remaining miss was a short substitution clip transcribed as `SmithCax in.` No fuzzy name or verb correction is used to invent the missing event. These results are not a percentage estimate for real broadcasts.
+
+Observed output also exposed `touch down`, `call back`, `waves it off`, and tentative `looks like a home run` phrases. Text rules now handle these conservatively. These are post-observation regression fixes on the same dataset, so their subsequent score is not independent validation. Repeated decoding is used to verify the final pipeline; the first result remains intact.
+
+The silent local runner now uses the same decoder configuration as the comparison. Example: `python tools/broadcast_audio_lab.py commentary.wav --model-dir model-small.en --league nfl --profile roster --roster roster.json --output report.json`. Roster JSON is an optional local list of `{"id":"...","name":"..."}` entries; vocabulary does not verify identity. The default profile is vocabulary (`roster`); no model or live stream is downloaded by this runner. The streaming WhisperLive client remains a separately tested callback adapter; these results do not benchmark its actual server runtime.

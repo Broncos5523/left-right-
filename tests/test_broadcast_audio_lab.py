@@ -34,4 +34,10 @@ class AudioHints(unittest.TestCase):
             s=seg("Touchdown Denver");s[field]=value
             self.assertEqual(hints("nfl",[s]),[])
         self.assertEqual(hints("nfl",[None,{},dict(start=0,end=2,text=None)]),[])
+    def test_observed_asr_error_regressions(self):
+        self.assertEqual(event_kinds("nfl","Touch down Denver"),["touchdown"])
+        self.assertEqual(event_kinds("nfl","No touch down"),[])
+        self.assertEqual(event_kinds("nfl","Touchdown Denver but the players call back for holding"),[])
+        self.assertEqual(event_kinds("mlb","It looks like a home run but the ball is foul"),[])
+        self.assertEqual(event_kinds("nhl","He scores but the referee waves it off"),[])
 if __name__=="__main__":unittest.main()

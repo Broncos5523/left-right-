@@ -4,6 +4,8 @@ on:
     branches: [broadcast-intelligence-lab]
     paths:
       - tools/broadcast_audio_lab.py
+      - tools/broadcast_speech_config.py
+      - tools/broadcast_whisperlive_adapter.py
       - tests/test_broadcast_audio_lab.py
       - .github/workflows/verify-broadcast-audio-lab.yml
 permissions:
@@ -28,11 +30,11 @@ jobs:
             sudo apt-get update -qq -o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-
             sudo apt-get install -y espeak-ng
           fi
-          pip install faster-whisper
-      - name: Generate original synthetic commentary and download public tiny model
+          pip install faster-whisper==1.2.1
+      - name: Generate original synthetic commentary and download public small English model
         run: |
           $(command -v espeak-ng || command -v espeak) -s 140 -w fixture.wav "Brown hits a three pointer. A substitution. Smith checks in. Earlier Brown makes a jumper."
-          python -c "from huggingface_hub import snapshot_download; snapshot_download('Systran/faster-whisper-tiny.en',local_dir='model')"
+          python -c "from huggingface_hub import snapshot_download; snapshot_download('Systran/faster-whisper-small.en',local_dir='model')"
       - name: Benchmark local CPU transcription without audio playback
         run: python tools/broadcast_audio_lab.py fixture.wav --model-dir model --league nba --threads 2 --output broadcast-audio-benchmark.json
       - uses: actions/upload-artifact@v4

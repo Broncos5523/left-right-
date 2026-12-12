@@ -11,8 +11,7 @@ from pathlib import Path
 
 from broadcast_audio_lab import hints, event_kinds
 from broadcast_whisperlive_adapter import roster_context, norm
-
-PROFILES = ("baseline", "guarded", "roster")
+from broadcast_speech_config import PROFILES, decode_options
 
 
 def tokens(s):
@@ -68,22 +67,6 @@ def summarize(rows):
         "nonSpeechTranscriptCaseCount": sum(bool(r["actual"].strip()) for r in non_speech),
         "unexpectedRosterNameCaseCount": sum(bool(r["unexpectedRosterNames"]) for r in rows),
     }
-
-
-def decode_options(profile, league, roster):
-    if profile not in PROFILES:
-        raise ValueError("unsupported decoder profile")
-    options = dict(language="en", beam_size=3, vad_filter=False,
-                   condition_on_previous_text=False, temperature=0)
-    if profile != "baseline":
-        options.update(vad_filter=True, vad_parameters=dict(min_silence_duration_ms=250, speech_pad_ms=200),
-                       no_speech_threshold=.35, log_prob_threshold=-.7,
-                       compression_ratio_threshold=2.4, max_new_tokens=128,
-                       repetition_penalty=1.1, no_repeat_ngram_size=3)
-    if profile == "roster":
-        context = roster_context(league, roster)
-        options.update(initial_prompt=context["initial_prompt"], hotwords=context["hotwords"])
-    return options
 
 
 def benchmark(fixtures, model_dir, threads=2, profiles=("baseline",)):

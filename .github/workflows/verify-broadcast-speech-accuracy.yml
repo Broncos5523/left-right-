@@ -6,6 +6,7 @@ on:
       - tools/broadcast_model_benchmark.py
       - tools/broadcast_audio_lab.py
       - tools/broadcast_speech_fixtures.py
+      - tools/broadcast_speech_config.py
       - tools/broadcast_whisperlive_adapter.py
       - tests/fixtures/broadcast-speech-manifest.json
       - .github/workflows/verify-broadcast-speech-accuracy.yml

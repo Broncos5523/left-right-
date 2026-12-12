@@ -15,6 +15,8 @@ def event_kinds(league,text):
     if league not in PATTERNS:raise ValueError("unsupported league")
     if not isinstance(text,str) or not text.strip() or len(text)>4000:return []
     text=" ".join(text.replace("’","'").split())
+    text=re.sub(r"\btouch[ -]+down\b","touchdown",text,flags=re.I)
+    if re.search(r"\b(?:looks like|ball is foul|call back|points come off|wav(?:e[sd]?|ing) (?:it )?off)\b",text,re.I):return []
     if EXCLUDE.search(text) or re.search(r"\b(?:no|not|isn't|wasn't)\s+(?:(?:a|an|the)\s+)?(?:touchdown|basket|goal|home run|score|strikeout|substitution)\b",text,re.I):return []
     return [kind for kind,pattern in PATTERNS[league].items() if re.search(pattern,text,re.I)]
 def hints(league,segments):
@@ -36,18 +38,25 @@ def hints(league,segments):
             if any(x["kind"]==kind and abs(x["start"]-start)<3 and x["text"].casefold()==text.casefold() for x in result):continue
             result.append({"kind":kind,"start":start,"end":end,"text":text,"requiresEventVerification":True,"source":"audio-commentary-hint"})
     return result
-def transcribe(media,model_dir,league,threads):
+def transcribe(media,model_dir,league,threads,roster=None,profile="roster"):
     from faster_whisper import WhisperModel
+    from broadcast_speech_config import decode_options
     if not Path(media).is_file() or not Path(model_dir).is_dir():raise ValueError("Provide local media and local model directory")
     start=time.monotonic()
     model=WhisperModel(str(model_dir),device="cpu",compute_type="int8",cpu_threads=threads,num_workers=1,local_files_only=True)
     loaded=time.monotonic()
-    segments,info=model.transcribe(str(media),language="en",beam_size=1,vad_filter=True,condition_on_previous_text=False,temperature=0)
+    segments,info=model.transcribe(str(media),**decode_options(profile,league,roster or []))
     rows=[{"start":s.start,"end":s.end,"text":s.text.strip(),"avg_logprob":s.avg_logprob,"no_speech_prob":s.no_speech_prob,"compression_ratio":s.compression_ratio} for s in segments]
     elapsed=time.monotonic()-loaded
-    return {"league":league,"durationSeconds":info.duration,"modelLoadSeconds":round(loaded-start,3),"inferenceSeconds":round(elapsed,3),"offlineRealtimeFactor":round(elapsed/max(.001,info.duration),4),"segments":rows,"candidates":hints(league,rows),"caveat":"Offline timestamped hints only. Runtime excludes live ingestion and network delays; no player identity, score, or event confirmed."}
+    return {"league":league,"profile":profile,"durationSeconds":info.duration,"modelLoadSeconds":round(loaded-start,3),"inferenceSeconds":round(elapsed,3),"offlineRealtimeFactor":round(elapsed/max(.001,info.duration),4),"segments":rows,"candidates":hints(league,rows),"takeoverAuthorized":False,"caveat":"Offline timestamped hints only. Runtime excludes live ingestion and network delays; no player identity, score, or event confirmed."}
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("media");p.add_argument("--model-dir",required=True);p.add_argument("--league",choices=PATTERNS,required=True);p.add_argument("--threads",type=int,choices=range(1,9),default=2);p.add_argument("--output",required=True);a=p.parse_args()
-    report=transcribe(a.media,a.model_dir,a.league,a.threads)
+    from broadcast_speech_config import PROFILES
+    p=argparse.ArgumentParser();p.add_argument("media");p.add_argument("--model-dir",required=True);p.add_argument("--league",choices=PATTERNS,required=True);p.add_argument("--threads",type=int,choices=range(1,9),default=2);p.add_argument("--output",required=True);p.add_argument("--profile",choices=PROFILES,default="roster");p.add_argument("--roster");a=p.parse_args()
+    roster=[]
+    if a.roster:
+        roster_file=Path(a.roster)
+        if not roster_file.is_file() or roster_file.stat().st_size>100_000:raise ValueError("Local roster JSON up to 100 KB required")
+        roster=json.loads(roster_file.read_text())
+    report=transcribe(a.media,a.model_dir,a.league,a.threads,roster=roster,profile=a.profile)
     Path(a.output).write_text(json.dumps(report,indent=2))
     print(json.dumps({k:v for k,v in report.items() if k!="segments"},indent=2))
