@@ -21,6 +21,10 @@ function sample(){
   const r=g.ManCaveRealtimeFeed?.diagnostics?.()||{},fx=g.ManCaveGameDayFX?.getState?.()||{};
   const game=r.event?str(r.league)+':'+str(r.event):str(fx.game),transport=r.transport&&r.transport!=='inactive'?str(r.transport):game?str(fx.transport):'inactive';
   feed={game,transport,sourceTransport:transport==='inactive'?'':str(r.sourceTransport||''),status:str(fx.game===game?fx.status:''),reason:str(r.reason||(fx.game===game?fx.lastFailure:'')),clockRttMs:num(r.clockRttMs),clockOffsetMs:num(r.clockOffsetMs),receiveLagMs:num(r.receiveAfterObservationMs),sequence:num(r.latestSeq),appliedSequence:num(r.board?.seq),renderObservationMs:num(r.board?.renderObservationMs),delaySeconds:num(r.board?.delaySeconds),lastSuccessAt:num(fx.lastSuccessAt)};
+  const shadow=r.coreShadow;
+  if(shadow&&['inactive','disabled','not-loaded','connecting','ready','unavailable'].includes(shadow.state)){
+   feed.coreShadow={state:str(shadow.state),league:str(shadow.league),event:str(shadow.event),matched:num(shadow.matched),corroborated:num(shadow.corroborated),lastLeadMs:num(shadow.lastLeadMs),observedAt:num(shadow.observedAt),error:str(shadow.error)};
+  }
   const sig=game+'|'+transport+'|'+feed.sourceTransport;if(sig!==signature){const prev=signature;signature=sig;if(game||prev)record({stage:'feed',game,league:game.split(':')[0],kind:transport,detail:feed.reason})}
  }catch{}
 }
