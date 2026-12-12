@@ -1,0 +1,38 @@
+name: Validate NCAA All-America 1957–1983
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - historical-staging/ncaab-allamerica-1957-1983.json
+      - .github/workflows/validate-ncaab-allamerica-1957-1983.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: historical-staging/ncaab-allamerica-1957-1983.json
+          sparse-checkout-cone-mode: false
+      - run: |
+          python3 - <<'PY'
+          import json,collections,pathlib
+          d=json.loads(pathlib.Path("historical-staging/ncaab-allamerica-1957-1983.json").read_text())
+          rows=d["rows"]
+          expected=dict(zip(range(1957,1984),[11,11,10,10,10,11,10,10,10,11,12,10,10,10,10,12,13,10,10,10,13,10,12,10,11,10,14]))
+          assert d["productionPromotionAllowed"] is False
+          assert collections.Counter(r["year"] for r in rows)==expected
+          assert len(rows)==291 and len({(r["year"],r["recipient"],r["school"]) for r in rows})==291
+          assert all(r["recipient"] and r["school"] and r["teamTier"] in (1,2) and r["sourcePage"] in (5,6) for r in rows)
+          assert all({r["teamTier"] for r in rows if r["year"]==y}=={1,2} for y in expected)
+          print("ALLAMERICA_1957_1983",json.dumps({"rows":len(rows),"seasons":len(expected),"validation":"structural only","productionPromotionAllowed":False}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ncaab-allamerica-1957-1983
+          path: historical-staging/ncaab-allamerica-1957-1983.json
+          if-no-files-found: error
