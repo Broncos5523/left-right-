@@ -25,6 +25,29 @@ class ShadowTests(unittest.TestCase):
             self.assertEqual(h["coreEarlier"],1)
             self.assertEqual(h["maxCoreLeadMs"],3000)
         finally:audit.pool.shutdown()
+    def test_early_channel_stable_release_no_replay_and_expiry(self):
+        from unittest.mock import patch
+        now=[1000]
+        core=[{"id":EVENT+"1"}]
+        audit=NBACoreShadow(lambda u:{"events":[]},lambda f,e,l:list(core),clock=lambda:now[0],interval=0)
+        candidate={"id":EVENT+"2","source":"espn-core","play":{"id":EVENT+"2"},"scoreboard":{"home":3,"away":0},"boxscoreStatus":"not-yet-reconciled"}
+        try:
+            audit.observe(EVENT,summary(["1"]));audit.pool.submit(lambda:None).result(timeout=3)
+            self.assertEqual(audit.status(EVENT)["earlyBasketEvents"],[])
+            now[0]=2000;core.append({"id":EVENT+"2"})
+            with patch("nba_core_shadow.early_baskets",return_value=[candidate]):
+                audit.observe(EVENT,summary(["1"]));audit.pool.submit(lambda:None).result(timeout=3)
+                events=audit.status(EVENT)["earlyBasketEvents"]
+                self.assertEqual(len(events),1)
+                self.assertEqual(events[0]["releaseAt"],4000)
+                now[0]=3000
+                audit.observe(EVENT,summary(["1"]));audit.pool.submit(lambda:None).result(timeout=3)
+                self.assertEqual(audit.status(EVENT)["earlyBasketEvents"],events)
+                now[0]=12000
+                audit.observe(EVENT,summary(["1","2"]));audit.pool.submit(lambda:None).result(timeout=3)
+                self.assertEqual(audit.status(EVENT)["earlyBasketEvents"],[])
+                self.assertEqual(audit.status(EVENT)["scoreboardConfirmedCandidates"],1)
+        finally:audit.pool.shutdown()
     def test_slow_core_does_not_block_production(self):
         started=threading.Event();release=threading.Event()
         s=summary(["1"])
