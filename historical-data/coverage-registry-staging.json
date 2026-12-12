@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-12T18:08:14Z",
+  "asOf": "2026-12-12T20:16:21Z",
   "productionPromotionAllowed": false,
   "coveragePolicy": "All numbers are source-scoped; game counts are not league lifetime totals and cannot be summed as a deduplicated game archive. Game facts count numeric fields, not unique games or independent verified facts. Derived metrics and overlapping supplements not added. Workflow artifact names locate staging outputs; retention is finite and does not establish permanent storage.",
   "normalizedGameStatFacts": 284560007,
-  "recentRawSourceRows": 30539097,
+  "recentRawSourceRows": 30575772,
   "crossSourceStatMatches": 2270368,
   "leagues": [
     {
@@ -225,18 +225,24 @@
         49002296668,
         49002301425,
         49006318290,
-        49007335134
+        49007335134,
+        49008112265,
+        49008314477,
+        49007097882,
+        49008982939,
+        49008993377,
+        49013934084,
+        49014014741
       ],
       "gameFacts": 11017939,
       "sourceRange": "2009–10 through 2025–26",
       "games": 21908,
       "coverage": "partial",
       "gaps": [
-        "1967–2009 historical game-level player statistics (1967 regular-season individual boxscore acquisition running)",
-        "1967 season playoff acquisition workflow committed; validation pending",
-        "Historical source field availability and official record reconciliation",
-        "534 missing tie fields confined to postseason; regular-season recorded ties agree with scores; no imputation",
-        "Incomplete and conflicting shot fields isolated from rate calculations",
+        "1969–2009 historical game-level player statistics; next game index workflow committed",
+        "1968 goalie participation and playoff scoring reconciliation pending",
+        "Expansion-era normalized database integration and historical metric availability review",
+        "534 missing tie fields confined to postseason; no imputation",
         "Source rights and permanent database/controller integration"
       ],
       "artifacts": [
@@ -383,6 +389,34 @@
         {
           "run": 49007335134,
           "name": "nhl-first-fifty-team-ties-staging"
+        },
+        {
+          "run": 49008112265,
+          "name": "nhl-1967-playoff-game-staging"
+        },
+        {
+          "run": 49008314477,
+          "name": "nhl-fifty-plus-1967-playoffs-career-staging"
+        },
+        {
+          "run": 49007097882,
+          "name": "nhl-1967-regular-boxscore-staging"
+        },
+        {
+          "run": 49008982939,
+          "name": "nhl-1967-regular-goalie-game-staging"
+        },
+        {
+          "run": 49008993377,
+          "name": "nhl-1968-index-playoffs-game-staging"
+        },
+        {
+          "run": 49013934084,
+          "name": "nhl-1968-regular-boxscore-staging"
+        },
+        {
+          "run": 49014014741,
+          "name": "nhl-1967-regular-normalization-staging"
         }
       ],
       "earlyGameCoverage": {
@@ -443,11 +477,37 @@
         "regularSeasonTeamRows": 888,
         "regularSeasonTeamGames": 444,
         "teamReportRun": 49002296668,
-        "skaterReportStatus": "capped_total_no_rows_accepted",
         "boxscorePilotRun": 49006318290,
-        "pilotGamesScoreReconciled": 5,
-        "pendingRegularBoxscoreRun": 49007097882,
-        "postseasonCoverage": "bounded postseason report acquisition workflow committed; validation pending"
+        "regularBoxscoreRun": 49007097882,
+        "regularScoringReconciledGames": 444,
+        "playoffRun": 49008112265,
+        "playoffGames": 40,
+        "playoffReconciliationRun": 49008314477,
+        "goalieReportRun": 49008982939,
+        "regularNormalizationRun": 49014014741,
+        "regularStagedFacts": 64971,
+        "regularAggregateRows": 2942,
+        "confirmedGoalieAppearances": 967,
+        "unconfirmedGoalieListings": 789
+      },
+      "expansionAcquisition": {
+        "seasonStarts": [
+          1967,
+          1968
+        ],
+        "sourceGameRecords": 973,
+        "regularBoxscores": 900,
+        "playoffGameReports": 73,
+        "regularScoringChecksPassed": 900,
+        "playoffScoringChecksPassed": 40,
+        "playoffScoringChecksPending": 33,
+        "combinedPreExpansionAnd1967PlayoffFacts": 1840276,
+        "regular1967CandidateFacts": 64971,
+        "regular1968BoxscoreRun": 49013934084,
+        "regular1968SkaterRosterRows": 14515,
+        "regular1968GoalieRosterRows": 1796,
+        "regular1968SourcePlayerIds": 327,
+        "productionDeployed": false
       }
     },
     {
