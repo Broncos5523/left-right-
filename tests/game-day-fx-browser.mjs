@@ -505,13 +505,15 @@ try{
  },{event:nbaEvent,play:earlyNBA,at:earlyAt});
  await advance(nbaPages,2400);
  assert.equal(await nbaPages[0].frameLocator('#board').locator('#nbaFlash.active').count(),1,'Core event animates before Summary');
- assert.equal(await nbaPages[0].frameLocator('#board').locator('.score').textContent(),'10','Pilot must not mutate persistent scoreboard');
+ assert.equal(await nbaPages[0].frameLocator('#board').locator('.score').textContent(),'12','Corroborated early team score');
+ assert.equal(await nbaPages[1].frameLocator('#board').locator('.score').textContent(),'0');
+ assert.match(await nbaPages[2].frameLocator('#board').locator('#flowNote').textContent(),/VERIFIED EARLY SHOT/);
  assert.equal(await nbaPages[1].frameLocator('#board').locator('#nbaFlash.active').count(),0);
  await advance(nbaPages,8500);
  await pushNBA(cumulativeNBA(12),mockNow);await advance(nbaPages,2400);
  assert.equal(await nbaPages[0].frameLocator('#board').locator('.score').textContent(),'12');
  assert.equal(await nbaPages[0].frameLocator('#board').locator('#nbaFlash.active').count(),0,'Summary catch-up must not replay Core event');
- console.log('PASS opt-in Core basket event, untouched persistent scoreboard, correct wing and deduplication');
+ console.log('PASS opt-in Core basket event, synchronized confirmed score and shot chart, correct wing and deduplication');
  const subAt=mockNow,subId=nbaEvent+'100';
  // Refresh the reserve roster via a normal snapshot before testing the early channel.
  const rosterNBA=cumulativeNBA(12);rosterNBA.boxscore.players[0].statistics[0].athletes.push({active:false,didNotPlay:true,athlete:{id:'198',displayName:'New Fixture Reserve'},stats:['0','0','0']});

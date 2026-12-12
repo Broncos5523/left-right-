@@ -413,6 +413,7 @@ if(['nba','wnba','cbb'].includes(sport)){
  // Both approved NBA and CBB flashes consume it rather than polling independently.
  if(['nba','cbb','wnba'].includes(sport))window.ManCaveBasketballSharedFeed=true;
  let nextFetchSeq=0,lastAppliedSeq=0,pushSeq=0,pushState='inactive',pushOff=null;
+ let authoritative=null,fastScore=null,fastExpiry=0,fastTimers=new Map();
  const realtime=(()=>{try{return ['nba','cbb','wnba'].includes(sport)&&window.parent!==window?window.parent.ManCaveRealtimeFeed:null}catch{return null}})();
  const pushActive=()=>['connecting','push','reconnecting'].includes(pushState);
  band.textContent=isCupFinalBanner()?'BATTLE FOR THE CUP':'ON COURT';band.classList.toggle('nba-cup-final',isCupFinalBanner());app.classList.toggle('nba-cup-final-theme',isCupFinalBanner());
@@ -442,7 +443,9 @@ if(['nba','wnba','cbb'].includes(sport)){
     if(logo.src!==basketballLogoCandidates[0])logo.src=basketballLogoCandidates[0];
     if(logo.complete&&logo.naturalWidth>0)logo.hidden=false;
    }
-   setScore(match.score??'—');
+   authoritative=data;
+   if(fastScore){const scores=Object.fromEntries(competitors.map(x=>[x.homeAway,Number(x.score)]));if(data.__recoveryBaseline||data.header?.competitions?.[0]?.status?.type?.state!=='in'||(data.plays||[]).some(x=>String(x.id)===fastScore.id)||scores.home!==fastScore.base.home||scores.away!==fastScore.base.away||Date.now()>=fastScore.until){fastScore=null;clearTimeout(fastExpiry);}}
+   setScore(fastScore?fastScore.target[match.homeAway]:match.score??'—');
    const record=match.record?.find?.(x=>x.type==='total')?.summary||match.record?.[0]?.summary||match.records?.[0]?.summary||'';
    app.querySelector('.team-record').textContent=record;
    if(sport==='cbb')setRank(match.curatedRank?.current??match.team?.rank??match.rank);
@@ -461,7 +464,7 @@ if(['nba','wnba','cbb'].includes(sport)){
    setGamePhaseHeading(data);
    setBasketballBand(data,match);
    window.WingFX?.snapshot(data,ranked,players,active);
-   meta.textContent='ESPN · VERIFIED CURRENT-GAME STATS';
+   meta.textContent=fastScore?'ESPN CORE · SCORE CONFIRMED · STATS UPDATING':'ESPN · VERIFIED CURRENT-GAME STATS';
    app.querySelector('.note').textContent='Players shown are current-game box-score participants, not confirmed five players presently on court. Live stats may be delayed.';
    // Score and five-player stats are already committed to the portrait screen.
    // A short paint gap ensures the shot alert appears AFTER the score change.
@@ -491,13 +494,35 @@ if(['nba','wnba','cbb'].includes(sport)){
    }
   }catch(e){meta.textContent='BASKETBALL FEED UNAVAILABLE · RETRYING';app.querySelector('.note').textContent='Unable to refresh current-game box score: '+e.message}finally{sharedBusy=false}
  }
+ // Opt-in: score presentation follows the same corroborated event clock as the flash.
+ if(sport==='nba'&&window.parent!==window){
+  const onFastScore=e=>{
+   const r=e.detail||{},p=r.play,key=String(r.id||'');
+   if(String(r.event)!==String(id)||r.source!=='espn-core'||r.boxscoreStatus!=='not-yet-reconciled'||!key.startsWith(String(id))||fastTimers.has(key)||fastScore?.id===key||!Number.isFinite(r.localReleaseAt)||!Number.isFinite(r.localExpiresAt))return;
+   const delay=window.ManCaveSync?.managed?window.ManCaveSync.delay*1000:broadcastDelayMs;
+   const run=()=>{
+    fastTimers.delete(key);if(!authoritative||Date.now()>=r.localExpiresAt+delay||realtime?.health('nba',id)!=='push')return;
+    const c=authoritative.header?.competitions?.[0];if(c?.status?.type?.state!=='in'||(authoritative.plays||[]).some(x=>String(x.id)===key))return;
+    const teams=c.competitors||[],scores=Object.fromEntries(teams.map(x=>[x.homeAway,Number(x.score)])),target=r.scoreboard||{},side=teams.find(x=>String(x.team?.id)===String(p?.team?.id))?.homeAway;
+    if(!['home','away'].includes(side)||!Number.isFinite(scores.home)||!Number.isFinite(scores.away)||!Number.isFinite(target.home)||!Number.isFinite(target.away)||![2,3].includes(Number(p?.scoreValue))||p.scoringPlay!==true)return;
+    const other=side==='home'?'away':'home';if(target[side]-scores[side]!==Number(p.scoreValue)||target[other]!==scores[other]||Number(p.homeScore)!==target.home||Number(p.awayScore)!==target.away)return;
+    const match=teams.find(x=>norm(x.team?.displayName)===norm(team)||norm(x.team?.name)===norm(team));if(!match)return;
+    fastScore={id:key,base:scores,target,until:r.localReleaseAt+delay+35000};
+    clearTimeout(fastExpiry);setScore(target[match.homeAway]);meta.textContent='ESPN CORE · SCORE CONFIRMED · STATS UPDATING';
+    fastExpiry=setTimeout(()=>{if(fastScore?.id!==key)return;fastScore=null;const m=authoritative?.header?.competitions?.[0]?.competitors?.find(x=>norm(x.team?.displayName)===norm(team)||norm(x.team?.name)===norm(team));if(m)setScore(m.score??'—');meta.textContent='ESPN · VERIFIED CURRENT-GAME STATS';},Math.max(0,fastScore.until-Date.now()));
+   };
+   fastTimers.set(key,setTimeout(run,Math.max(0,r.localReleaseAt+delay-Date.now())));
+  };
+  window.parent.addEventListener('mancave-nba-early-basket',onFastScore);
+  window.addEventListener('pagehide',()=>{window.parent.removeEventListener('mancave-nba-early-basket',onFastScore);clearTimeout(fastExpiry);for(const t of fastTimers.values())clearTimeout(t)},{once:true});
+ }
  if(realtime?.eligible(sport,id)){
   pushOff=realtime.subscribe(sport,id,packet=>{
    if(packet.seq<=pushSeq)return;pushSeq=packet.seq;const seq=++nextFetchSeq;
    const data={...packet.summary,__sharedReleaseAt:packet.localReleaseAt,__recoveryBaseline:packet.recoveryBaseline===true};
    const commit=()=>{if(seq<=lastAppliedSeq)return;lastAppliedSeq=seq;apply(data);window.__ManCaveNBASync={transport:'push',snapshotSeq:packet.seq,releaseAt:packet.localReleaseAt}};
    if(window.ManCaveSync?.managed)window.ManCaveSync.submit('basketball',commit,packet.localReleaseAt);else setTimeout(commit,Math.max(0,packet.localReleaseAt+broadcastDelayMs-Date.now()));
-  },state=>{pushState=state;if(state==='fallback'){window.__ManCaveNBASync={transport:'fallback',snapshotSeq:pushSeq};update()}});
+  },state=>{pushState=state;if(state==='fallback'){fastScore=null;clearTimeout(fastExpiry);for(const t of fastTimers.values())clearTimeout(t);fastTimers.clear();if(authoritative){const m=authoritative.header?.competitions?.[0]?.competitors?.find(x=>norm(x.team?.displayName)===norm(team)||norm(x.team?.name)===norm(team));if(m)setScore(m.score??'—');}window.__ManCaveNBASync={transport:'fallback',snapshotSeq:pushSeq};update()}});
   window.addEventListener('pagehide',()=>pushOff?.(),{once:true});
  }
  update();setInterval(update,shared?1500:5000);
