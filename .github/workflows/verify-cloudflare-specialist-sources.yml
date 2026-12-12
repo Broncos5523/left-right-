@@ -1,0 +1,65 @@
+name: Verify specialist sports sources without Render
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-cloudflare-specialist-sources.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check existing edge relay and public specialist schemas (read only)
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const get=async(url,requireCors=false)=>{
+            const start=Date.now();
+            const r=await fetch(url,{signal:AbortSignal.timeout(12000),headers:{Origin:'https://broncos5523.github.io',Accept:'application/json'}});
+            const cors=r.headers.get('access-control-allow-origin');
+            console.log('HTTP',r.status,Date.now()-start+'ms',cors,url);
+            assert.ok(r.ok,'HTTP '+r.status);
+            if(requireCors)assert.ok(cors==='*'||cors==='https://broncos5523.github.io','Browser CORS not allowed');
+            return r.json();
+          };
+          const check=async(name,fn)=>{try{console.log('PASS',name,JSON.stringify(await fn()));return true}catch(e){console.log('UNAVAILABLE',name,String(e));return false}};
+          const nhl=await check('Existing Cloudflare official NHL bundle',async()=>{
+            const b=await get('https://man-cave-nhl-preview.broncos5523.workers.dev/game/2026020498',true);
+            assert.equal(String(b.play?.id),'2026020498');assert.ok(b.box&&b.rail&&Array.isArray(b.play.plays));
+            return {game:b.play.id,plays:b.play.plays.length,boxKeys:Object.keys(b.box),railKeys:Object.keys(b.rail),teams:[b.play.awayTeam?.abbrev,b.play.homeTeam?.abbrev]};
+          });
+          const map=await check('ESPN to official NHL identity',async()=>{
+            const e=await get('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892893');
+            const c=e.header.competitions[0],date=new Date(c.date).toISOString().slice(0,10);
+            const away=c.competitors.find(t=>t.homeAway==='away').team.abbreviation,home=c.competitors.find(t=>t.homeAway==='home').team.abbreviation;
+            const aliases={LA:'LAK',SJ:'SJS',TB:'TBL',NJ:'NJD',WAS:'WSH',MON:'MTL',UTAH:'UTA'};
+            const norm=x=>aliases[x]||x;
+            const s=await get('https://api-web.nhle.com/v1/schedule/'+date);
+            const matches=(s.gameWeek||[]).flatMap(d=>d.games||[]).filter(g=>g.awayTeam?.abbrev===norm(away)&&g.homeTeam?.abbrev===norm(home)&&Math.abs(Date.parse(g.startTimeUTC)-Date.parse(c.date))<=7200000);
+            assert.equal(matches.length,1,'Unique team and start-time match required');assert.equal(String(matches[0].id),'2026020498');
+            return {espn:e.header.id,nhl:matches[0].id,home,away,date,espnOnIceGroups:e.onIce?.length||0};
+          });
+          async function core(sport,league,event){
+            const root='https://sports.core.api.espn.com/v2/sports/'+sport+'/leagues/'+league+'/events/'+event+'/competitions/'+event+'/plays';
+            const d=await get(root+'?limit=1000');
+            let items=d.items||[];
+            if(Number(d.pageCount)>1){const last=await get(root+'?limit=1000&page='+Number(d.pageCount));items=last.items||[];}
+            const sample=await Promise.all(items.slice(-6).map(async p=>{
+              if(!p.$ref)return p;
+              const u=new URL(p.$ref.replace(/^http:/,'https:'));
+              assert.equal(u.origin,'https://sports.core.api.espn.com');assert.ok(u.pathname.startsWith(new URL(root).pathname+'/'));
+              return get(u.href);
+            }));
+            assert.ok(sample.length);assert.ok(sample.every(p=>String(p.id||'').startsWith(event)));
+            return {event,plays:sample.map(p=>({id:p.id,type:p.type?.text,scoreValue:p.scoreValue,team:p.team?.id,participantCount:p.participants?.length||0,wallclock:p.wallclock||null}))};
+          }
+          await check('NBA ESPN Core exact play IDs',()=>core('basketball','nba','401909456'));
+          await check('NFL ESPN Core exact play IDs',()=>core('football','nfl','401873109'));
+          console.log('NHL_EDGE_READY',nhl&&map);
+          if(!nhl||!map)process.exitCode=1;
+          JS
