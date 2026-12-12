@@ -75,5 +75,5 @@ function validate(s,event){if(!Number.isFinite(s?.seq)||!Number.isFinite(s?.rele
 async function journal(league,event,since=0,signal){const d=edgeEnabled?await packet(league,event,since,signal):await read('fx',league,event,since,signal);if(!Array.isArray(d.snapshots))throw Error('Missing journal');return d.snapshots.map(s=>d.reset?{...validate(s,event),recoveryBaseline:true}:validate(s,event)).sort((a,b)=>a.seq-b.seq)}
 async function snapshot(league,event,signal){if(edgeEnabled){const d=await packet(league,event,0,signal);return {...d,...d.snapshots.at(-1)}}return validate(await read('sync',league,event,0,signal),event)}
 function remaining(releaseLocal,delay,duration,now=Date.now()){const start=releaseLocal+delay*1000;return Math.min(duration,Math.max(0,start+duration-now))}
-g.ManCaveSharedSports=Object.freeze({journal,snapshot,packet,edgeEnabled,localAt,remaining,clockOffset:()=>offset});
+g.ManCaveSharedSports=Object.freeze({journal,snapshot,packet,edgeEnabled,localAt,remaining,clockOffset:()=>offset,clockRttMs:()=>Number.isFinite(bestRtt)?bestRtt:null});
 })(window);
