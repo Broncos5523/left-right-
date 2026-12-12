@@ -20,6 +20,11 @@ def main():
         y=int(y)
         if not 1924<=y<=2025:continue
         seen.add(y)
+        # Some modern seasons have a header-only row containing season and selectors.
+        # Skip only when all three player-specific fields are genuinely blank.
+        if not any(clean(v) for v in (player,position,team)):
+            assert clean(selectors),(y,"empty separator without selector list")
+            continue
         if clean(player).casefold()=="none":
             none.append(y);continue
         assert clean(player) and clean(team) and clean(position) and clean(selectors),(y,player)
