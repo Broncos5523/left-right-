@@ -1,0 +1,195 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import worker, {GameFeed, SPORTS, __test} from './worker.mjs';
+
+const event = '401999128', epoch = 1800000000000;
+const body = (state = 'in') => ({header: {id: event, competitions: [{
+  status: {type: {state}, period: 1, displayClock: '10:00'},
+  competitors: [{team: {id: '1'}, score: '2'}, {team: {id: '2'}, score: '0'}]
+}]}, plays: [], boxscore: {players: [{sentinel: 'preserve approved analytics'}]},
+  winprobability: [{homeWinPercentage: 0.55}], proprietaryUnknownField: {keep: true}});
+const json = value => Response.json(value);
+const request = (path, options) => new Request('https://room-feed.test' + path, options);
+
+function harness(t, initial = body()) {
+  let now = epoch, current = initial, calls = 0;
+  const disk = new Map();
+  t.mock.method(Date, 'now', () => now);
+  let upstream = async () => json(current);
+  t.mock.method(globalThis, 'fetch', (...args) => {calls++; return upstream(...args);});
+  const context = () => ({
+    storage: {get: async key => structuredClone(disk.get(key)),
+      put: async (key, value) => {disk.set(key, structuredClone(value));}},
+    blockConcurrencyWhile: callback => callback()
+  });
+  let feed = new GameFeed(context());
+  const read = (kind = 'feed', since = 0, league = 'nba') =>
+    feed.fetch(request('/' + kind + '/' + league + '/' + event + '?since=' + since));
+  return {disk, context, read,
+    tick: ms => {now += ms;}, set: value => {current = value;},
+    source: callback => {upstream = callback;}, count: () => calls,
+    restart: () => {feed = new GameFeed(context());}};
+}
+
+test('three concurrent screens share one fetch, sequence and release time', async t => {
+  const h = harness(t);
+  const packets = await Promise.all([h.read('feed'), h.read('sync'), h.read('fx')]);
+  const [a, b, c] = await Promise.all(packets.map(r => r.json()));
+  assert.equal(h.count(), 1);
+  assert.equal(a.latestSeq, b.seq); assert.equal(c.latestSeq, b.seq);
+  assert.equal(a.snapshots[0].releaseAt, b.releaseAt);
+  assert.equal(b.releaseAt - b.seq, 6500);
+  assert.deepEqual(a.snapshots[0].summary, body());
+});
+
+test('unchanged revalidation sends no repeated body or new display time', async t => {
+  const h = harness(t), first = await (await h.read()).json();
+  h.tick(4000);
+  const second = await (await h.read('feed', first.latestSeq)).json();
+  assert.equal(h.count(), 2); assert.deepEqual(second.snapshots, []);
+  assert.equal(second.latestSeq, first.latestSeq);
+  assert.equal(second.snapshotValidatedAt, epoch + 4000);
+  assert.equal(h.disk.get('journal').history.length, 1);
+});
+
+test('object key order does not manufacture a changed snapshot', async t => {
+  const h = harness(t), first = await (await h.read()).json();
+  h.set(Object.fromEntries(Object.entries(body()).reverse())); h.tick(4000);
+  const second = await (await h.read()).json();
+  assert.equal(second.latestSeq, first.latestSeq);
+});
+
+test('an actual play change publishes once and survives object restart', async t => {
+  const h = harness(t); const first = await (await h.read()).json();
+  const changed = body(); changed.plays.push({id: event + '100', text: 'Verified source play'});
+  h.set(changed); h.tick(4000);
+  const next = await (await h.read('feed', first.latestSeq)).json();
+  assert.equal(next.snapshots.length, 1); assert.ok(next.latestSeq > first.latestSeq);
+  h.restart();
+  const restored = await (await h.read()).json();
+  assert.equal(restored.latestSeq, next.latestSeq);
+  assert.equal(restored.snapshots[0].releaseAt, next.snapshots[0].releaseAt);
+  assert.deepEqual(restored.snapshots[0].summary.plays, changed.plays);
+});
+
+test('all seven league routes preserve the source summary without inventing stats', async t => {
+  for (const league of Object.keys(SPORTS)) {
+    const h = harness(t);
+    const response = await h.read('sync', 0, league);
+    assert.equal(response.status, 200, league);
+    const packet = await response.json();
+    assert.equal(packet.league, league); assert.deepEqual(packet.summary, body());
+    t.mock.restoreAll();
+  }
+});
+
+test('wrong game, missing team, duplicate team and invalid status fail closed', async t => {
+  for (const change of [
+    x => {x.header.id = '401999999';},
+    x => {x.header.competitions[0].competitors.pop();},
+    x => {x.header.competitions[0].competitors[1].team.id = '1';},
+    x => {x.header.competitions[0].status.type.state = 'unknown';}
+  ]) {
+    const raw = body(); change(raw); const h = harness(t, raw);
+    assert.equal((await h.read()).status, 503);
+    assert.equal(h.disk.size, 0);
+    t.mock.restoreAll();
+  }
+});
+
+test('a failed primary uses only the hardcoded ESPN CDN fallback', async t => {
+  const h = harness(t), visited = [];
+  h.source(async url => {
+    visited.push(url);
+    if (url.startsWith('https://site.api.espn.com/')) return new Response('unavailable', {status: 503});
+    return json({gamepackageJSON: body(), $ref: 'https://untrusted.invalid/never-follow'});
+  });
+  const packet = await (await h.read()).json();
+  assert.equal(packet.provider.mode, 'fallback'); assert.equal(visited.length, 2);
+  assert.ok(visited[1].startsWith('https://cdn.espn.com/core/nba/playbyplay?'));
+});
+
+test('a source failure withholds an old journal and successful recovery keeps its sequence', async t => {
+  const h = harness(t), first = await (await h.read()).json();
+  h.source(async () => {throw Error('offline');}); h.tick(4000);
+  assert.equal((await h.read()).status, 503);
+  const calls = h.count(); await h.read(); assert.equal(h.count(), calls);
+  h.source(async () => json(body())); h.tick(4000);
+  const recovered = await (await h.read()).json();
+  assert.equal(recovered.latestSeq, first.latestSeq);
+  assert.equal(recovered.baseline, true); assert.equal(recovered.snapshotValidatedAt, epoch + 8000);
+});
+
+test('restoring persisted data while offline never labels it current', async t => {
+  const h = harness(t); await h.read(); h.restart();
+  h.source(async () => {throw Error('offline');});
+  assert.equal((await h.read()).status, 503);
+});
+
+test('final and upcoming games revalidate every minute instead of every four seconds', async t => {
+  for (const state of ['pre', 'post']) {
+    const h = harness(t, body(state)); await h.read();
+    h.tick(4000); await h.read(); assert.equal(h.count(), 1, state);
+    h.tick(56000); await h.read(); assert.equal(h.count(), 2, state);
+    t.mock.restoreAll();
+  }
+});
+
+test('bounded history marks a missed or future cursor as a recovery baseline', async t => {
+  const h = harness(t), first = await (await h.read()).json();
+  for (let i = 1; i <= 9; i++) {
+    const next = body(); next.plays = [{id: event + String(i)}];
+    h.set(next); h.tick(4000); await h.read();
+  }
+  assert.equal(h.disk.get('journal').history.length, 6);
+  for (const cursor of [first.latestSeq, epoch + 999999]) {
+    const packet = await (await h.read('feed', cursor)).json();
+    assert.equal(packet.reset, true); assert.equal(packet.baseline, true);
+    assert.equal(packet.snapshots.length, 1);
+  }
+});
+
+test('source limits, malformed JSON and unexpected redirects cannot enter the journal', async t => {
+  for (const response of [
+    () => new Response('broken', {headers: {'Content-Type': 'application/json'}}),
+    () => new Response('{}', {headers: {'Content-Type': 'application/json', 'Content-Length': '9999999'}}),
+    () => new Response('x'.repeat(1500001), {headers: {'Content-Type': 'application/json'}}),
+    () => new Response('redirect', {status: 302, headers: {location: 'https://untrusted.invalid/'}})
+  ]) {
+    const h = harness(t); h.source(async () => response());
+    assert.equal((await h.read()).status, 503); assert.equal(h.disk.size, 0);
+    t.mock.restoreAll();
+  }
+});
+
+test('failed persistence cannot publish an uncommitted sequence', async t => {
+  const h = harness(t), ctx = h.context();
+  ctx.storage.put = async () => {throw Error('storage quota');};
+  const feed = new GameFeed(ctx);
+  const response = await feed.fetch(request('/feed/nba/' + event));
+  assert.equal(response.status, 503); assert.equal(h.disk.size, 0);
+});
+
+test('public router rejects writes, arbitrary upstreams, credentials and unrelated origins', async () => {
+  let routed = 0;
+  const env = {GAME_FEEDS: {idFromName: x => x, get: id => ({fetch: async () => {
+    routed++; return json({id});
+  }})}};
+  assert.equal((await worker.fetch(request('/feed/nba/' + event, {method: 'POST'}), env)).status, 405);
+  assert.equal((await worker.fetch(request('/proxy?url=https://untrusted.invalid'), env)).status, 404);
+  assert.equal((await worker.fetch(request('/feed/nba/' + event, {headers: {Origin: 'https://untrusted.invalid'}}), env)).status, 403);
+  assert.equal((await worker.fetch(request('/feed/nba/' + event + '?since=NaN'), env)).status, 404);
+  assert.equal(routed, 0);
+  const response = await worker.fetch(request('/feed/nba/' + event), env);
+  assert.equal(response.status, 200); assert.equal((await response.json()).id, 'nba:' + event);
+  const health = await (await worker.fetch(request('/health'), env)).json();
+  assert.equal(health.configured, true); assert.equal(health.fastEvents, false);
+});
+
+test('fingerprints are canonical and journal memory is bounded by bytes as well as count', async () => {
+  assert.equal(await __test.fingerprint({a: 1, b: [2]}), await __test.fingerprint({b: [2], a: 1}));
+  const records = Array.from({length: 6}, (_, seq) => ({seq, summary: {text: 'x'.repeat(1499000)}}));
+  const bounded = __test.journalBound(records);
+  assert.equal(bounded.at(-1).seq, 5); assert.ok(bounded.length < 6);
+  assert.ok(Buffer.byteLength(JSON.stringify(bounded)) <= 6000000);
+});

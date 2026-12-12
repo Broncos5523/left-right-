@@ -2,12 +2,13 @@
 (function(g){
 'use strict';
 const base='https://man-cave-realtime-engine.onrender.com',qs=new URLSearchParams(location.search);
+const edge=qs.get('feed')==='cloudflare';
 let current=null;
-const eligible=(league,event)=>['nfl','nba','cbb','wnba','cfb','mlb'].includes(league)&&qs.get('realtime')!=='0'&&/^\d{5,15}$/.test(String(event))&&typeof EventSource==='function';
+const eligible=(league,event)=>(edge?['nfl','nba','cbb','wnba','cfb','mlb','nhl']:['nfl','nba','cbb','wnba','cfb','mlb']).includes(league)&&qs.get('realtime')!=='0'&&/^\d{5,15}$/.test(String(event))&&(edge||typeof EventSource==='function');
 function notify(s,state,reason=''){if(s.state===state&&s.reason===reason)return;s.state=state;s.reason=reason;for(const l of s.listeners)try{l.status(state,reason)}catch(e){console.warn(e)}}
-function stopAttempt(s){s.generation++;clearTimeout(s.watch);s.stream?.close();s.stream=null;s.request?.abort();s.request=null}
+function stopAttempt(s){s.generation++;clearTimeout(s.watch);clearTimeout(s.edgeTimer);s.stream?.close();s.stream=null;s.request?.abort();s.request=null}
 function close(s){s.closed=true;clearTimeout(s.retry);stopAttempt(s)}
-function arm(s,gen){clearTimeout(s.watch);s.watch=setTimeout(()=>{if(s.generation===gen)fail(s,'Realtime stream unavailable')},12000)}
+function arm(s,gen){clearTimeout(s.watch);s.watch=setTimeout(()=>{if(s.generation===gen)fail(s,'Realtime stream unavailable')},20000)}
 function fail(s,reason){
  if(s.closed)return;
  stopAttempt(s);notify(s,'fallback',reason);s.recovering=true;
@@ -17,6 +18,7 @@ function fail(s,reason){
 async function start(s){
  if(s.closed)return;
  const gen=++s.generation,valid=()=>!s.closed&&s.generation===gen;
+ if(edge){await edgePoll(s,gen);return}
  const controller=new AbortController();s.request=controller;arm(s,gen);
  try{
   const t=Date.now(),r=await fetch(base+'/realtime/v1/clock',{cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('Realtime clock '+r.status);
@@ -36,9 +38,12 @@ async function start(s){
     for(const raw of records)if(!Number.isFinite(raw.seq)||!Number.isFinite(raw.releaseAt)||raw.releaseAt<raw.seq||String(raw.summary?.header?.id)!==s.event)throw Error('Invalid snapshot');
     const fresh=records.filter(raw=>raw.seq>(s.latest?.seq||0));
     if(s.recovering||s.state==='reconnecting'){
-     // Keep fallback running until a strictly newer, current snapshot is available.
-     const raw=fresh.at(-1);
-     if(!raw||Date.now()-(raw.seq-s.offset)>15000)return;
+     // A fresh upstream revalidation restores unchanged data as a baseline.
+     const checked=p.snapshotValidatedAt,now=Date.now()+s.offset;
+     const revalidated=p.baseline===true&&Number.isFinite(checked)&&checked<=now+5000&&now-checked<=15000;
+     const raw=revalidated?records.at(-1):fresh.at(-1);
+     if(!raw||raw.seq<(s.latest?.seq||0)||raw.seq>now+5000||
+        (revalidated?checked+1000<raw.seq:now-raw.seq>15000))return;
      s.recovering=false;s.failures=0;arm(s,gen);notify(s,'push');
      const packet={...raw,localReleaseAt:raw.releaseAt-s.offset,localObservedAt:raw.seq-s.offset,recoveryBaseline:true};
      remember(s,packet);for(const l of [...s.listeners])try{l.packet(packet)}catch(error){console.warn('Realtime consumer',error)}
@@ -66,6 +71,32 @@ async function start(s){
    }catch(error){fail(s,String(error.message||error))}
   });
   es.onerror=()=>{if(valid()&&s.state!=='fallback')notify(s,'reconnecting','Realtime reconnecting')};
+ }catch(error){if(valid())fail(s,String(error.message||error))}
+}
+async function edgePoll(s,gen){
+ const valid=()=>!s.closed&&s.generation===gen;
+ if(!valid())return;
+ const controller=new AbortController();s.request=controller;arm(s,gen);
+ try{
+  const shared=g.ManCaveSharedSports;
+  if(!shared?.edgeEnabled)throw Error('Shared Cloudflare receiver unavailable');
+  const p=await shared.packet(s.league,s.event,s.recovering?0:s.latest?.seq||0,controller.signal);
+  if(!valid())return;
+  if(p.league!==s.league||String(p.event)!==s.event||!Array.isArray(p.snapshots)||p.provider?.mode==='degraded')throw Error('Invalid shared feed');
+  s.offset=shared.clockOffset();s.sourceTransport='cloudflare-shared-json';
+  const baseline=s.recovering||!s.latest||p.baseline||p.reset;
+  for(const raw of p.snapshots){
+   if(!Number.isFinite(raw.seq)||!Number.isFinite(raw.releaseAt)||raw.releaseAt<raw.seq||String(raw.summary?.header?.id)!==s.event)throw Error('Invalid snapshot');
+  }
+  const records=baseline?p.snapshots.slice(-1):p.snapshots.filter(raw=>raw.seq>(s.latest?.seq||0));
+  if(baseline&&(!records.length||records[0].seq<(s.latest?.seq||0)))throw Error('Invalid recovery baseline');
+  s.recovering=false;s.failures=0;notify(s,'push');
+  for(const raw of records){
+   const packet={...raw,localReleaseAt:raw.releaseAt-s.offset,localObservedAt:raw.seq-s.offset,...(baseline?{recoveryBaseline:true}:{})};
+   remember(s,packet);for(const l of [...s.listeners])try{l.packet(packet)}catch(error){console.warn('Realtime consumer',error)}
+  }
+  s.request=null;clearTimeout(s.watch);
+  s.edgeTimer=setTimeout(()=>edgePoll(s,gen),Math.max(4000,Math.min(60000,Number(p.pollAfterMs)||4000)));
  }catch(error){if(valid())fail(s,String(error.message||error))}
 }
 function remember(s,packet){
@@ -100,7 +131,7 @@ function diagnostics(){
   }
  }catch{} // A different-origin or unassigned board exposes no timing.
  const latest=s.latest;
- return {league:s.league,event:s.event,transport:s.state,reason:s.reason,clockRttMs:s.clockRttMs??null,
+ return {league:s.league,event:s.event,transport:s.state,sourceTransport:s.sourceTransport||'render-sse',reason:s.reason,clockRttMs:s.clockRttMs??null,
   clockOffsetMs:Number.isFinite(s.offset)?Math.round(s.offset):null,latestSeq:latest?.seq??null,
   receivedAt:s.lastReceivedAt??null,receiveAfterObservationMs:latest?Math.round(s.lastReceivedAt-latest.localObservedAt):null,
   board};

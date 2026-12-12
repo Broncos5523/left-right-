@@ -1,0 +1,11 @@
+{
+  "name": "man-cave-room-feed",
+  "main": "./worker.mjs",
+  "compatibility_date": "2026-12-12",
+  "workers_dev": true,
+  "durable_objects": {
+    "bindings": [{"name": "GAME_FEEDS", "class_name": "GameFeed"}]
+  },
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["GameFeed"]}],
+  "observability": {"enabled": false}
+}

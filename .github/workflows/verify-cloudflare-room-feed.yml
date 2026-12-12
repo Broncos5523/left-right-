@@ -1,0 +1,36 @@
+name: Verify coordinated Cloudflare room feed (no deployment)
+on:
+  push:
+    branches: [main, realtime-bandwidth-receivers]
+    paths:
+      - cloudflare/room-feed/**
+      - shared-sports-sync-v1.js
+      - realtime-nfl-feed-v1.js
+      - game-day-fx-live-v1.js
+      - tests/cloudflare-room-receivers.mjs
+      - .github/workflows/verify-cloudflare-room-feed.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  WRANGLER_SEND_METRICS: 'false'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check shared state, clock skew, recovery and legacy compatibility
+        run: |
+          node --test cloudflare/room-feed/worker.test.mjs tests/cloudflare-room-receivers.mjs tests/realtime-bandwidth-recovery.mjs
+          node --check game-day-fx-live-v1.js
+      - name: Install the pinned local Cloudflare simulator
+        run: npm install --prefix "$RUNNER_TEMP/room-feed-runtime" --no-save --package-lock=false miniflare@5.20261208.1
+      - name: Verify actual workerd and SQLite object behavior offline
+        run: MINIFLARE_MODULE="$RUNNER_TEMP/room-feed-runtime/node_modules/miniflare/dist/src/index.js" node --test cloudflare/room-feed/runtime.test.mjs
+      - name: Bundle the independent Worker without deploying
+        working-directory: cloudflare/room-feed
+        run: npx --yes wrangler@4.173.1 deploy --dry-run --outdir "$RUNNER_TEMP/room-feed-bundle"
