@@ -93,5 +93,21 @@ async function get(url,valid){for(const v of edgePreview?[url]:url.startsWith(de
 let busy=false,last=false,officialLast=false,relayPending=null;
 function validBundle(d){if(edgePreview&&(String(d?.espnId)!==espn||String(d?.nhlId)!==String(d?.play?.id)||String(d?.box?.id)!==String(d?.play?.id)||d?.source!=='nhl-official'||!Number.isFinite(d?.observedAt)||Date.now()-d.observedAt>90000||d.observedAt-Date.now()>15000))return false;return (dynamic?String(d?.espnId)===espn&&/^20\d{8}$/.test(String(d?.play?.id)):String(d?.play?.id)===game)&&Array.isArray(d.play.plays)&&!!d.box?.playerByGameStats&&Array.isArray(d.rail?.teamGameStats)}
 function relayFetch(){if(!relayPending){relayPending=Promise.any((edgePreview?[fetchJ(officialEdge+espn,15000)]:dynamic?[fetchJ(renderRelay.replace('/game/','/espn/')+espn,75000)]:[fetchJ(renderRelay+game,75000),fetchJ(dedicated+game,6500)]).map(p=>p.then(d=>{if(!validBundle(d))throw Error('Invalid NHL bundle');return d}))).catch(()=>null).finally(()=>{relayPending=null})}return relayPending}
-async function update(){if(busy)return;busy=true;try{if(!xgModel){try{const m=await fetchJ('./nhl-preview-xg-model.json');if(m.version===1&&m.testShots>=60000&&m.logLoss<m.baselineLogLoss&&Math.abs(m.testExpected-m.testGoals)/m.testGoals<=.12)xgModel=m}catch(e){}}const pending=relayFetch();let officialRendered=false;const consume=pending.then(bundle=>{if(bundle&&!officialRendered){render(official(bundle.play,bundle.box,bundle.rail));officialRendered=true;officialLast=true;last=true}return bundle});const fast=await Promise.race([consume,new Promise(r=>setTimeout(()=>r(null),2500))]);if(fast)return;const e=await get('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event='+espn,d=>String(d.header?.id)===espn&&!!d.header?.competitions?.length);if(officialRendered)return;if(e&&!officialLast){render(esp(e));last=true;$('status').textContent+=' · NHL RELAY CONNECTING'}else if(last){$('status').textContent='NHL RELAY CONNECTING · LAST DATA'}else{$('status').textContent='NHL RELAY CONNECTING · RETRYING'}await consume;if(!officialRendered&&officialLast)$('status').textContent='NHL FEED INTERRUPTED · LAST OFFICIAL DATA'}catch(e){$('status').textContent='FEED ERROR · RETRYING';console.error(e)}finally{busy=false}}
+// A managed receiver holds specialist snapshots by the configured broadcast
+// delay plus the shared room-feed release lead. This is a per-snapshot gate,
+// not a claim that independent NHL and ESPN providers observe events together.
+function presentSnapshot(make,observedAt){
+ const sync=typeof window!=='undefined'?window.ManCaveSync:null;
+ if(!edgePreview||!sync?.managed){render(make());return}
+ let localAt=Date.now();
+ try{
+  const shared=window.parent?.ManCaveSharedSports;
+  if(Number.isFinite(observedAt)&&Number.isFinite(shared?.clockRttMs?.())){
+   const mapped=shared.localAt(observedAt);
+   if(Number.isFinite(mapped))localAt=Math.min(Date.now(),mapped);
+  }
+ }catch{}
+ sync.submit('nhl-specialist',()=>render(make()),localAt+6500);
+}
+async function update(){if(busy)return;busy=true;try{if(!xgModel){try{const m=await fetchJ('./nhl-preview-xg-model.json');if(m.version===1&&m.testShots>=60000&&m.logLoss<m.baselineLogLoss&&Math.abs(m.testExpected-m.testGoals)/m.testGoals<=.12)xgModel=m}catch(e){}}const pending=relayFetch();let officialRendered=false;const consume=pending.then(bundle=>{if(bundle&&!officialRendered){presentSnapshot(()=>official(bundle.play,bundle.box,bundle.rail),bundle.observedAt);officialRendered=true;officialLast=true;last=true}return bundle});const fast=await Promise.race([consume,new Promise(r=>setTimeout(()=>r(null),2500))]);if(fast)return;const e=await get('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event='+espn,d=>String(d.header?.id)===espn&&!!d.header?.competitions?.length);if(officialRendered)return;if(e&&!officialLast){presentSnapshot(()=>esp(e));last=true;$('status').textContent+=' · NHL RELAY CONNECTING'}else if(last){$('status').textContent='NHL RELAY CONNECTING · LAST DATA'}else{$('status').textContent='NHL RELAY CONNECTING · RETRYING'}await consume;if(!officialRendered&&officialLast)$('status').textContent='NHL FEED INTERRUPTED · LAST OFFICIAL DATA'}catch(e){$('status').textContent='FEED ERROR · RETRYING';console.error(e)}finally{busy=false}}
 $('refresh').onclick=update;render(state());$('status').textContent='CONNECTING · REVIEW';update();setInterval(update,edgePreview?15000:8000);
