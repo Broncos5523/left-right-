@@ -136,6 +136,11 @@ function processSnapshots(snapshots,selected,key,localAt,shared,wall=false){
   const summary=snap.summary;
   if(summary?.header?.id&&String(summary.header.id)!==selected.event)throw Error('Summary belongs to another game');
   if(shared)cursor=snap.seq;
+  if(snap.recoveryBaseline){
+   cancelCorrections(summary);
+   for(const event of detector.ingest(summary,snap.seq))accepted.add(event.id);
+   coreBaselined=false;coreEvents(summary,selected);continue;
+  }
   if(wall&&Date.now()-localAt(snap.seq)>30000){detector.ingest(summary,snap.seq);continue}
   const scores=cancelCorrections(summary);
   const normal=detector.ingest(summary,shared?snap.seq:Date.now());

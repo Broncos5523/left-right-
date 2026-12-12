@@ -1,7 +1,7 @@
 /* Remote receiver maintenance. No assignment writes, no arbitrary navigation. */
 (function(g){
 'use strict';
-const revision='R7',validId=x=>typeof x==='string'&&/^refresh-[a-z0-9-]{8,80}$/i.test(x);
+const revision='R8',validId=x=>typeof x==='string'&&/^refresh-[a-z0-9-]{8,80}$/i.test(x);
 const now=()=>g.ManCaveTakeoverTest?.serverNow?.()??Date.now();
 let side='',reporter=null,last='',timer=0,reportError='',connected=false,diagnosticTimer=0;
 function report(){
