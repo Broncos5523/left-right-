@@ -9,6 +9,7 @@ PATTERNS={
  "mlb":{"home_run":r"\b(?:home run|gone for a home run|grand slam)\b","strikeout":r"\b(?:strikes out|struck him out|strike three)\b","pitching_change":r"\b(?:pitching change|new pitcher)\b"}
 }
 PATTERNS["wnba"]=PATTERNS["nba"];PATTERNS["cbb"]=PATTERNS["nba"];PATTERNS["cfb"]=PATTERNS["nfl"]
+PATTERNS["nba"]["basket"] += r"|\b(?:shot|three(?:[ -]pointer)?|3(?:[ -]pointer)?|jumper|lay[ -]?up|dunk|free throw)\b.{0,70}\b(?:makes it(?= from\b|[.!?,]|$)|knocks it down\b|puts it in\b)"
 EXCLUDE=re.compile(r"\b(?:replay|earlier|last game|last night|last season|almost|nearly|would have|could have|no goal|no touchdown|no basket|no score|not a touchdown|not a goal|not a home run|foul ball|misses|missed|overturned|called back|waved off|wide left|wide right|no good|if he|if she|if they)\b|\b(?:did not|does not|didn't|doesn't|has not|hasn't)\b.{0,45}\b(?:score|make|hit|enter|check|strike|touchdown|home run)\b",re.I)
 def event_kinds(league,text):
     """Conservative text hints shared by audio, streaming callbacks and captions."""
@@ -39,8 +40,9 @@ def hints(league,segments):
             result.append({"kind":kind,"start":start,"end":end,"text":text,"requiresEventVerification":True,"source":"audio-commentary-hint"})
     return result
 def transcribe(media,model_dir,league,threads,roster=None,profile="roster"):
+    from broadcast_speech_config import decode_options,prepare_local_inference
+    prepare_local_inference()
     from faster_whisper import WhisperModel
-    from broadcast_speech_config import decode_options
     if not Path(media).is_file() or not Path(model_dir).is_dir():raise ValueError("Provide local media and local model directory")
     start=time.monotonic()
     model=WhisperModel(str(model_dir),device="cpu",compute_type="int8",cpu_threads=threads,num_workers=1,local_files_only=True)

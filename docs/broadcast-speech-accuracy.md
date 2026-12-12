@@ -57,3 +57,13 @@ Base is now the faster event-hint candidate on these fixtures; Small produces a 
 The official Devils page linked `https://radio.njdevils.red/`; the official Ducks page embedded `https://tunein.com/embed/player/s320793`. Both player pages loaded, but pressing Play returned `Unable to play media.` in the cloud browser. No usable audio input or live game identity was verified. This observation does not identify the failure cause or establish that either service is unavailable to the user. No IP changes or alternate authenticated routes were attempted.
 
 Next required evidence is a playable live audio input and a short labeled test against the selected TV broadcast. Radio and television can have different delays, and actual WhisperLive chunking/reconnect behavior still needs measurement. Current recognition remains read-only and cannot send celebrations to production TVs.
+
+## Local media runtime
+
+Install `pip install -r tools/requirements-broadcast-speech.txt`. PyAV is pinned to 18.1.1 because faster-whisper 1.2.1 passes the `metadata_errors` parameter removed by PyAV 19. All inference entry points now set `ORT_DISABLE_TELEMETRY=1` and `HF_HUB_OFFLINE=1` before importing inference libraries, then call ONNX Runtime's telemetry opt-out. These controls are separate from OS network isolation; they do not by themselves prove all network traffic is blocked.
+
+For private Linux clip tests, download public model weights beforehand, then run inference inside an isolated network namespace, for example `ORT_DISABLE_TELEMETRY=1 HF_HUB_OFFLINE=1 unshare --user --map-root-user --net python tools/broadcast_audio_lab.py sample.mp4 --model-dir model-small.en --league nba --output private-report.json`. Verify that only loopback remains, no external routes exist, and IPv4/IPv6 test connections fail before reading private media. If isolation cannot be verified, stop private processing. Private recordings, transcripts and per-recording reports do not belong in this public repository or its workflow artifacts.
+
+The shared basketball text detector now also accepts explicit shot confirmation following a shot description, such as `a jumper ... knocks it down` and `a shot ... makes it from the corner`. Replay, negation and existing audio confidence gates still apply. A text match is an unverified event hint; it does not identify the scorer or authorize a television trigger.
+
+Runtime privacy reference: https://github.com/microsoft/onnxruntime/blob/main/docs/Privacy.md and https://onnxruntime.ai/docs/api/python/api_summary.html .

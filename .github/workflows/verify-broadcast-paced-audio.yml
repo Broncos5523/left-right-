@@ -4,6 +4,8 @@ on:
     branches: [broadcast-intelligence-lab]
     paths:
       - tools/broadcast_paced_audio.py
+      - tools/broadcast_speech_config.py
+      - tools/requirements-broadcast-speech.txt
       - .github/workflows/verify-broadcast-paced-audio.yml
 permissions:
   contents: read
@@ -21,7 +23,7 @@ jobs:
       - run: |
           sudo apt-get update -qq -o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-
           sudo apt-get install -y ffmpeg espeak-ng
-          pip install faster-whisper
+          pip install -r tools/requirements-broadcast-speech.txt
       - run: |
           espeak-ng -s 135 -w fixture.wav "Boston makes a three pointer. The clock keeps running. Smith checks in. The ball is passed across the court. Denver calls timeout."
           python -c "from huggingface_hub import snapshot_download; snapshot_download('Systran/faster-whisper-tiny.en',local_dir='model')"

@@ -6,6 +6,8 @@ from pathlib import Path
 from broadcast_audio_lab import hints
 RATE=16000
 def benchmark(media,model_dir,league,window=3,seconds=15,threads=2):
+    from broadcast_speech_config import prepare_local_inference
+    prepare_local_inference()
     import numpy as np
     from faster_whisper import WhisperModel
     if not Path(media).is_file() or not Path(model_dir).is_dir():raise ValueError("Local fixture and model required")

@@ -2,6 +2,15 @@
 PROFILES = ("baseline", "guarded", "roster")
 
 
+def prepare_local_inference():
+    """Opt out before loading inference libraries. OS network isolation is separate."""
+    import os
+    os.environ["ORT_DISABLE_TELEMETRY"] = "1"
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    import onnxruntime
+    onnxruntime.disable_telemetry_events()
+
+
 def decode_options(profile, league, roster):
     if profile not in PROFILES:
         raise ValueError("unsupported decoder profile")

@@ -70,6 +70,8 @@ def summarize(rows):
 
 
 def benchmark(fixtures, model_dir, threads=2, profiles=("baseline",)):
+    from broadcast_speech_config import prepare_local_inference
+    prepare_local_inference()
     from faster_whisper import WhisperModel
 
     p = Path(fixtures).resolve()

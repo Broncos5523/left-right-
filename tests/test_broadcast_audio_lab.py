@@ -40,4 +40,16 @@ class AudioHints(unittest.TestCase):
         self.assertEqual(event_kinds("nfl","Touchdown Denver but the players call back for holding"),[])
         self.assertEqual(event_kinds("mlb","It looks like a home run but the ball is foul"),[])
         self.assertEqual(event_kinds("nhl","He scores but the referee waves it off"),[])
+    def test_confirmation_can_follow_shot_description(self):
+        for league in ("nba","wnba","cbb"):
+            self.assertEqual(event_kinds(league,"They leave the shot open and she makes it from the corner."),["basket"])
+            self.assertEqual(event_kinds(league,"He takes a jumper and knocks it down."),["basket"])
+            self.assertEqual(event_kinds(league,"The shot clock makes it to zero."),[])
+            self.assertEqual(event_kinds(league,"If he takes that shot and makes it from the corner."),[])
+            self.assertEqual(event_kinds(league,"On the replay, he takes a jumper and knocks it down."),[])
+            self.assertEqual(event_kinds(league,"She takes a shot and makes it, but no basket."),[])
+    def test_new_wording_does_not_relax_audio_confidence(self):
+        text="He takes a shot and makes it from the corner."
+        self.assertEqual(len(hints("nba",[seg(text)])),1)
+        self.assertEqual(hints("nba",[seg(text,no=.37)]),[])
 if __name__=="__main__":unittest.main()
