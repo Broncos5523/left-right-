@@ -19,9 +19,16 @@ def main():
         robots.allow_all=True
     series=[];gaps=[]
     for key,award,path,first,latest,school,scope,bench in CONFIG:
-        url=ROOT+path
+        url="https://www.nolanrichardsonaward.com/" if key=="nolan-richardson" else ROOT+path
         try:
-            if not robots.can_fetch(u.UA,url):raise RuntimeError("Robots policy denies source")
+            policy=robots
+            if key=="nolan-richardson":
+                policy=u.urllib.robotparser.RobotFileParser()
+                try:policy.parse(u.get("https://www.nolanrichardsonaward.com/robots.txt",500000).decode("utf-8").splitlines())
+                except HTTPError as e:
+                    if e.code not in (404,410):raise
+                    policy.allow_all=True
+            if not policy.can_fetch(u.UA,url):raise RuntimeError("Robots policy denies source")
             raw=u.get(url,4000000);p=u.Text();p.feed(raw.decode("utf-8"));body=" ".join("".join(p.parts).split())
             if key=="nolan-richardson":
                 # Some page variants omit the previous-winners heading. Verify each
