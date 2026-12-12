@@ -17,6 +17,10 @@ on:
       - analytics-venue-header-v1.js
       - assets/analytics-header/**
       - game-wall-v41-remote.js
+      - command-center-2-controls.html
+      - core-shadow-receiver-v1.js
+      - receiver-diagnostics-v1.js
+      - shared-sports-sync-v1.js
       - game-wall-v47-home-screen.html
       - tests/game-day-fx-*.mjs
       - .github/workflows/verify-game-day-fx.yml
@@ -36,6 +40,10 @@ on:
       - analytics-venue-header-v1.js
       - assets/analytics-header/**
       - game-wall-v41-remote.js
+      - command-center-2-controls.html
+      - core-shadow-receiver-v1.js
+      - receiver-diagnostics-v1.js
+      - shared-sports-sync-v1.js
       - game-wall-v47-home-screen.html
       - tests/game-day-fx-*.mjs
   workflow_dispatch:
@@ -54,6 +62,7 @@ jobs:
         run: |
           node --check touchdown-fx-v1.js
           node --check game-day-fx-live-v1.js
+          node --test tests/core-shadow-receiver.test.mjs
           node --input-type=module --check < game-wall-v41-remote.js
           node tests/game-day-fx-unit.mjs
       - name: Verify recent official NFL and NHL summary shapes (read-only)
