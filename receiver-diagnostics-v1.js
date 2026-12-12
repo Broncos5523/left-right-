@@ -20,8 +20,8 @@ function sample(){
  try{
   const r=g.ManCaveRealtimeFeed?.diagnostics?.()||{},fx=g.ManCaveGameDayFX?.getState?.()||{};
   const game=r.event?str(r.league)+':'+str(r.event):str(fx.game),transport=r.transport&&r.transport!=='inactive'?str(r.transport):game?str(fx.transport):'inactive';
-  feed={game,transport,status:str(fx.game===game?fx.status:''),reason:str(r.reason||(fx.game===game?fx.lastFailure:'')),clockRttMs:num(r.clockRttMs),receiveLagMs:num(r.receiveAfterObservationMs),sequence:num(r.latestSeq),lastSuccessAt:num(fx.lastSuccessAt)};
-  const sig=game+'|'+transport;if(sig!==signature){const prev=signature;signature=sig;if(game||prev)record({stage:'feed',game,league:game.split(':')[0],kind:transport,detail:feed.reason})}
+  feed={game,transport,sourceTransport:transport==='inactive'?'':str(r.sourceTransport||''),status:str(fx.game===game?fx.status:''),reason:str(r.reason||(fx.game===game?fx.lastFailure:'')),clockRttMs:num(r.clockRttMs),clockOffsetMs:num(r.clockOffsetMs),receiveLagMs:num(r.receiveAfterObservationMs),sequence:num(r.latestSeq),appliedSequence:num(r.board?.seq),renderObservationMs:num(r.board?.renderObservationMs),delaySeconds:num(r.board?.delaySeconds),lastSuccessAt:num(fx.lastSuccessAt)};
+  const sig=game+'|'+transport+'|'+feed.sourceTransport;if(sig!==signature){const prev=signature;signature=sig;if(game||prev)record({stage:'feed',game,league:game.split(':')[0],kind:transport,detail:feed.reason})}
  }catch{}
 }
 function snapshot(){try{sample();return {schema:1,feed:{...feed},events:rows.filter(x=>now()-x.at<86400000).slice(0,limit)}}catch{return {schema:1,feed:{},events:[]}}}
