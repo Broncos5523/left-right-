@@ -41,11 +41,11 @@ def main():
                 games[key[:3]][role].append(r)
         assert len(seen)-before=={"nhl-1968-index-playoffs-game-staging":1201,"nhl-1969-index-playoffs-game-staging":1268,"nhl-1970-1974-index-goalie-playoffs-game-staging":7618,"nhl-1975-1979-index-goalie-playoffs-game-staging":9353,"nhl-1980-1984-index-goalie-playoffs-game-staging":13684,"nhl-1985-1989-index-goalie-playoffs-game-staging":16409}.get(folder,expected)
     assert not sum(excluded.values()) and sum(excluded_summary.values())==36
-    print("NHL_PLAYOFF_SOURCE_COUNTS",json.dumps({"rows":len(seen),"games":len(games),"newGames":sum(1985<=k[0]<=1989 for k in games),"orphanKeys":[{"key":k,"roles":{r:len(v) for r,v in roles.items()}} for k,roles in games.items() if len(roles["team"])!=2 and k[0]>=1985]}),flush=True)
+    print("NHL_PLAYOFF_SOURCE_COUNTS",json.dumps({"rows":len(seen),"games":len(games),"newGames":sum(1985<=k[0]<=1989 for k in games),"orphanKeys":[{"key":k,"roles":{r:len(v) for r,v in roles.items()}} for k,roles in games.items() if len(roles.get("team",[]))!=2 and k[0]>=1985]}),flush=True)
     assert len(seen)==346934 and len(games)==10624
     orphan_key=(1987,3,"1987030999")
     orphan=games.pop(orphan_key)
-    assert set(orphan)=={"goalie"} and len(orphan["goalie"])==2
+    assert {role for role,records in orphan.items() if records}=={"goalie"} and len(orphan["goalie"])==2
     assert all(str(r["gameId"])==orphan_key[2] and r.get("homeRoad") in ("H","R") for r in orphan["goalie"])
     assert len(games)==10623
     (OUT/"unpaired-game-observations.json").write_text(json.dumps({"seasonStart":1987,"gameType":3,"gameId":orphan_key[2],"status":"unpaired_goalie_observations_excluded_pending_historical_verification","sourceRun":49035903706,"records":orphan["goalie"]},indent=2)+"\n")
