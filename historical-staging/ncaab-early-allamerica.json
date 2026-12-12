@@ -108,7 +108,7 @@
     },
     {
       "year": 1906,
-      "recipient": "George Greenstein",
+      "recipient": "George Grebenstein",
       "school": "Dartmouth",
       "teamTier": null,
       "sourcePage": 2
@@ -1687,6 +1687,15 @@
       "school": "Montana St.",
       "teamTier": null,
       "sourcePage": 3
+    }
+  ],
+  "corrections": [
+    {
+      "year": 1906,
+      "previousValue": "George Greenstein",
+      "correctedValue": "George Grebenstein",
+      "sourcePage": 2,
+      "reason": "Rechecked NCAA record book spelling"
     }
   ]
 }
