@@ -26,10 +26,21 @@ const errors=[];
 async function context(viewport={width:1920,height:1080},initial={}){
  const ctx=await browser.newContext({viewport});
  await ctx.addInitScript(initial=>{window.__MOCK_WRITES__=[];window.__MOCK_ASSIGN__={};window.__INITIAL_ASSIGNMENTS__=initial;window.__FX_STARTS__=[];},initial);
- await ctx.route('**/*',route=>{
+ // Keep the clock probe symmetric while Playwright jumps virtual time in steps.
+ // Real network completion must not turn a one-second test jump into server skew.
+ await ctx.addInitScript(()=>{
+  const native=window.fetch.bind(window);
+  window.fetch=(input,init)=>{const url=typeof input==='string'?input:input?.url||'';
+   if(url==='https://man-cave-room-feed.broncos5523.workers.dev/clock')window.__CLOCK_PROBE_AT__=Date.now();
+   return native(input,init);
+  };
+ });
+ await ctx.route('**/*',async route=>{
   const url=new URL(route.request().url());
   if(url.hostname==='man-cave-room-feed.broncos5523.workers.dev'&&url.pathname==='/clock'){
-   return route.fulfill({status:failed?503:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({serverNow:mockNow})});
+   const timing=await route.request().frame().evaluate(()=>({start:window.__CLOCK_PROBE_AT__,end:Date.now()}));
+   assert.ok(Number.isFinite(timing.start),'Fixture captures the clock request start');
+   return route.fulfill({status:failed?503:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({serverNow:(timing.start+timing.end)/2})});
   }
   const shared=url.pathname.match(/^\/(feed|fx|sync)\/(\w+)\/(\d+)$/);
   if(['man-cave-nhl-preview-relay.onrender.com','man-cave-room-feed.broncos5523.workers.dev'].includes(url.hostname)&&shared){
