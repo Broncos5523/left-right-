@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-12T12:59:33Z",
+  "asOf": "2026-12-12T14:55:24Z",
   "productionPromotionAllowed": false,
   "coveragePolicy": "All numbers are source-scoped; game counts are not league lifetime totals and cannot be summed as a deduplicated game archive. Game facts count numeric fields, not unique games or independent verified facts. Derived metrics and overlapping supplements not added. Workflow artifact names locate staging outputs; retention is finite and does not establish permanent storage.",
   "normalizedGameStatFacts": 284560007,
-  "recentRawSourceRows": 30259482,
+  "recentRawSourceRows": 30290256,
   "crossSourceStatMatches": 2270368,
   "leagues": [
     {
@@ -191,16 +191,21 @@
         48932239556,
         48976329533,
         48976400782,
-        48976825680
+        48976825680,
+        48977162756,
+        48977362278,
+        48977566106,
+        48976843481,
+        48987978164
       ],
       "gameFacts": 11017939,
       "sourceRange": "2009–10 through 2025–26",
       "games": 21908,
       "coverage": "partial",
       "gaps": [
-        "1917–1927 four unresolved scoring games and source era availability review",
-        "1927–2009 historical game-level player statistics (next five seasons acquiring)",
-        "Historical official record reconciliation and data reuse review",
+        "1932–2009 historical game-level player statistics (next five seasons acquiring)",
+        "Era-specific unavailable metrics and historical official record reconciliation",
+        "Source rights and permanent database/controller integration",
         "Special-teams denominator gaps"
       ],
       "artifacts": [
@@ -227,24 +232,55 @@
         {
           "run": 48976825680,
           "name": "nhl-first-decade-career-staging"
+        },
+        {
+          "run": 48977162756,
+          "name": "nhl-first-decade-gap-audit"
+        },
+        {
+          "run": 48977362278,
+          "name": "nhl-first-decade-corrected-staging"
+        },
+        {
+          "run": 48977566106,
+          "name": "nhl-first-decade-query-staging"
+        },
+        {
+          "run": 48976843481,
+          "name": "nhl-1927-1931-game-staging"
+        },
+        {
+          "run": 48987978164,
+          "name": "nhl-first-fifteen-career-staging"
         }
       ],
       "earlyGameCoverage": {
         "seasonStarts": [
           1917,
+          1931
+        ],
+        "sourceRows": 47987,
+        "sourceGames": 1909,
+        "playedGamesScoringReconciled": 1907,
+        "documentedUnplayedForfeits": 2,
+        "normalizedFactsStagedSeparately": 299432,
+        "aggregateRows": 38725,
+        "playerIds": 425,
+        "teamIds": 17,
+        "unresolvedScoringGames": 0,
+        "pendingNextAcquisitionRun": 48987982506
+      },
+      "queryDatabase": {
+        "sourceRun": 48977566106,
+        "seasonStarts": [
+          1917,
           1926
         ],
-        "sourceRows": 17213,
-        "sourceGames": 772,
-        "pairedTeamScoreGames": 770,
-        "scoringReconciledGames": 768,
-        "normalizedFactsStagedSeparately": 107646,
-        "aggregateRows": 17772,
-        "playerIds": 259,
-        "teamIds": 14,
-        "missingTeamScoreGames": 2,
-        "playerGoalDiscrepancyGames": 2,
-        "pendingNextAcquisitionRun": 48976843481
+        "databaseBytes": 28483584,
+        "integrityCheck": "ok",
+        "foreignKeyCheck": "ok",
+        "scoringChecks": 770,
+        "productionDeployed": false
       }
     },
     {
