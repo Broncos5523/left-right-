@@ -21,6 +21,7 @@ METRICS={
  "totalPlays":("totalPlays","total_plays"),
 }
 PAIRS={
+ "completionAttempts":("passCompletions","passAttempts"),
  "completionsAttempts":("passCompletions","passAttempts"),
  "completions_attempts":("passCompletions","passAttempts"),
  "thirdDownEff":("thirdDownConversions","thirdDownAttempts"),
@@ -30,7 +31,7 @@ PAIRS={
  "totalPenaltiesYards":("penalties","penaltyYards"),
  "total_penalties_yards":("penalties","penaltyYards"),
 }
-RATES={"completionPct":("passCompletions","passAttempts",100),"thirdDownPct":("thirdDownConversions","thirdDownAttempts",100),"fourthDownPct":("fourthDownConversions","fourthDownAttempts",100),"yardsPerPlay":("totalYards","totalPlays",1),"rushYardsPerAttempt":("rushingYards","rushingAttempts",1),"passYardsPerAttempt":("passingYards","passAttempts",1)}
+RATES={"completionPct":("passCompletions","passAttempts",100),"thirdDownPct":("thirdDownConversions","thirdDownAttempts",100),"fourthDownPct":("fourthDownConversions","fourthDownAttempts",100),"yardsPerPlay":("totalYards","totalPlays",1),"rushYardsPerAttempt":("rushingYards","rushingAttempts",1),"netPassYardsPerAttempt":("passingYards","passAttempts",1)}
 STATUS="observed-source-coverage-not-certified"
 def id_(v):
     if v is None:return ""
@@ -61,7 +62,7 @@ def main():
         present={k:sorted(set(v)&cols) for k,v in METRICS.items()}
         pairs={k:v for k,v in PAIRS.items() if k in cols}
         audit[str(y)]={"columns":sorted(cols),"scalarAliases":present,"pairAliases":pairs}
-        read=core|{v for vs in present.values() for v in vs}|set(pairs)
+        read=core|{v for vs in present.values() for v in vs}|set(pairs)|({"possessionTime"}&cols)
         for batch in pf.iter_batches(columns=sorted(read)):
             for r in batch.to_pylist():
                 assert int(r["season"])==y
@@ -73,6 +74,13 @@ def main():
                     for alias in aliases:
                         if r[alias] is not None and str(r[alias]).strip() not in ("","--","-"):
                             seen[k].add(integer(r[alias]))
+                if r.get("possessionTime") is not None and str(r["possessionTime"]).strip() not in ("","--","-"):
+                    clock=re.fullmatch(r"\s*(\d+):([0-5]\d)\s*",str(r["possessionTime"]))
+                    if clock and int(clock[1])<=120:
+                        seen["possessionSeconds"].add(60*int(clock[1])+int(clock[2]))
+                    else:
+                        seen["possessionSeconds"].add(None)
+                        issues["unrecognized_possession_time"]+=1
                 for alias,(k1,k2) in pairs.items():
                     if r[alias] is None or str(r[alias]).strip() in ("","--","-"):continue
                     mat=re.fullmatch(r"\s*(\d+)\s*[-/]\s*(\d+)\s*",str(r[alias]))
@@ -96,9 +104,9 @@ def main():
                         facts[key]=v
     for key in conflicts:facts.pop(key,None)
     assert facts and len({k[0] for k in facts})==22
-    expected=set(METRICS)|{m for pair in PAIRS.values() for m in pair}
+    expected=set(METRICS)|{m for pair in PAIRS.values() for m in pair}|{"possessionSeconds"}
     observed={k[-1] for k in facts}
-    assert {"totalYards","firstDowns","rushingYards"}<=observed,sorted(observed)
+    assert {"totalYards","firstDowns","rushingYards","passCompletions","passAttempts","possessionSeconds"}<=observed,sorted(observed)
     # Opponent facts are derived only from games with exactly two source team IDs.
     bygame=collections.defaultdict(dict)
     for (y,g,t,k),v in facts.items():bygame[(y,g,t)][k]=v
@@ -126,7 +134,7 @@ def main():
     write("team-season-efficiency.csv",["season","teamId","side","metric","value","gamesWithAllInputs","denominator","coverageStatus"],((*k,(D(v[0])*RATES[k[-1]][2]/v[1]).quantize(D(".01"),rounding=ROUND_HALF_UP),v[2],v[1],STATUS) for k,v in sorted(rates.items()) if v[1]>0))
     write("conflicting-team-facts.csv",["season","gameId","teamId","metric"],sorted(conflicts))
     (OUT/"schema-audit.json").write_text(json.dumps(audit,indent=2)+"\n")
-    report={"league":"NCAAF","sourceRun":48918272574,"sourceArtifact":16592128889,"gameFacts":len(facts),"sourceGames":len({(k[0],k[1]) for k in facts}),"twoTeamGames":pair_game_count,"sourceTeams":len({k[2] for k in facts}),"seasonMetricTotals":len(season),"efficiencyRows":sum(v[1]>0 for v in rates.values()),"observedMetrics":sorted(observed),"missingTargetedMetrics":sorted(expected-observed),"conflictKeys":len(conflicts),"issues":dict(issues),"sourceColumns":sorted({c for v in audit.values() for c in v["columns"]}),"productionPromotionAllowed":False,"policy":"Observed team and opponent box stats only; not certified full-season totals. No synthetic zeros, no summing player and team facts together, no inference of win/loss from incomplete stats. Rates use matched input games. Derived output not additional acquired records."}
+    report={"league":"NCAAF","sourceRun":48918272574,"sourceArtifact":16592128889,"gameFacts":len(facts),"sourceGames":len({(k[0],k[1]) for k in facts}),"twoTeamGames":pair_game_count,"sourceTeams":len({k[2] for k in facts}),"seasonMetricTotals":len(season),"efficiencyRows":sum(v[1]>0 for v in rates.values()),"observedMetrics":sorted(observed),"missingTargetedMetrics":sorted(expected-observed),"conflictKeys":len(conflicts),"issues":dict(issues),"sourceColumns":sorted({c for v in audit.values() for c in v["columns"]}),"productionPromotionAllowed":False,"policy":"Observed team and opponent box stats only; not certified full-season totals. No synthetic zeros, no summing player and team facts together, no inference of win/loss from incomplete stats. Rates use matched input games. Passing yardage is net source yardage, not gross individual passing yardage. Possession time stored as seconds. Total plays and first-down types are not inferred from incomplete fields. Derived output not additional acquired records."}
     (OUT/"manifest.json").write_text(json.dumps(report,indent=2)+"\n")
     print("NCAAF_TEAM_SEASON_OBSERVED",json.dumps(report),flush=True)
 if __name__=="__main__":main()
