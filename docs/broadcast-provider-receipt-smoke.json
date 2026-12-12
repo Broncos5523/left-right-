@@ -1,0 +1,114 @@
+{
+  "checkedDate": "2026-12-12",
+  "evidenceScope": "Actual public ESPN response receipts; no broadcast, recording or private transcript data",
+  "finalGamePoll": {
+    "source": "bounded public ESPN NBA receipt poll",
+    "eventId": "401909456",
+    "pollIntervalSeconds": 4,
+    "observations": [
+      {
+        "status": "non-live-game",
+        "eventId": "401909456",
+        "session": "provider-1084253891292",
+        "clockId": "local-monotonic",
+        "plays": [],
+        "liveProviderState": false,
+        "takeoverAuthorized": false,
+        "productionWrite": false,
+        "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909456",
+        "providerState": "post",
+        "observedAtMonotonicSeconds": 1089.391600921,
+        "requestSeconds": 5.138,
+        "cacheAgeSeconds": null,
+        "headers": {
+          "Age": null,
+          "Date": "Sat, 12 Dec 2026 16:25:21 GMT",
+          "Cache-Control": "max-age=2"
+        }
+      },
+      {
+        "status": "non-live-game",
+        "eventId": "401909456",
+        "session": "provider-1084253891292",
+        "clockId": "local-monotonic",
+        "plays": [],
+        "liveProviderState": false,
+        "takeoverAuthorized": false,
+        "productionWrite": false,
+        "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909456",
+        "providerState": "post",
+        "observedAtMonotonicSeconds": 1092.970326738,
+        "requestSeconds": 3.579,
+        "cacheAgeSeconds": null,
+        "headers": {
+          "Age": null,
+          "Date": "Sat, 12 Dec 2026 16:25:24 GMT",
+          "Cache-Control": "max-age=9"
+        }
+      },
+      {
+        "status": "non-live-game",
+        "eventId": "401909456",
+        "session": "provider-1084253891292",
+        "clockId": "local-monotonic",
+        "plays": [],
+        "liveProviderState": false,
+        "takeoverAuthorized": false,
+        "productionWrite": false,
+        "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909456",
+        "providerState": "post",
+        "observedAtMonotonicSeconds": 1097.733552568,
+        "requestSeconds": 4.337,
+        "cacheAgeSeconds": null,
+        "headers": {
+          "Age": null,
+          "Date": "Sat, 12 Dec 2026 16:25:29 GMT",
+          "Cache-Control": "max-age=4"
+        }
+      }
+    ],
+    "newVerifiedProviderPlays": 0,
+    "takeoverAuthorized": false,
+    "broadcastAudioConnected": false,
+    "independentLiveScoreConnected": false,
+    "limitations": "Provider response receipts only. Poll interval, request duration and cache affect detection. No TV latency or live speech accuracy measured."
+  },
+  "scheduledGameCheck": {
+    "source": "real public ESPN NBA scheduled summary",
+    "teams": {
+      "home": {
+        "id": "29",
+        "abbreviation": "MEM"
+      },
+      "away": {
+        "id": "15",
+        "abbreviation": "MIL"
+      }
+    },
+    "headers": {
+      "Age": null,
+      "Date": "Sat, 12 Dec 2026 16:25:21 GMT",
+      "Cache-Control": "max-age=1"
+    },
+    "result": {
+      "status": "non-live-game",
+      "eventId": "401910090",
+      "session": "scheduled-connection-check",
+      "clockId": "local-monotonic",
+      "plays": [],
+      "liveProviderState": false,
+      "takeoverAuthorized": false,
+      "productionWrite": false,
+      "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910090",
+      "providerState": "pre",
+      "observedAtMonotonicSeconds": 1089.290320193,
+      "requestSeconds": 5.021,
+      "cacheAgeSeconds": null
+    }
+  },
+  "newlyObservedLiveScoringPlayCount": 0,
+  "liveScoringArrivalValidated": false,
+  "televisionLatencyMeasured": false,
+  "syntheticUnitTestCount": 97,
+  "productionWrites": false
+}

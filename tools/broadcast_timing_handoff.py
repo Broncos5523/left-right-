@@ -65,6 +65,16 @@ class TimingHandoff:
         return {"status": status, "wouldEmit": False, "shadowOnly": True,
                 "takeoverAuthorized": False, "productionWrite": False, **extra}
 
+    def invalidate_provider_plays(self, play_ids, *, event_id, session, clock_id):
+        """Apply explicit provider correction notices before considering actions."""
+        if (self.session is None or event_id != self.event_id or session != self.session or clock_id != self.clock_id
+                or not isinstance(play_ids, list) or len(play_ids) > 1000
+                or any(not _identity(pid) for pid in play_ids)):
+            raise ValueError("bounded current-game/session provider correction IDs required")
+        if len(self.conflicted_plays | set(play_ids)) > 1000:
+            raise ValueError("provider conflict ledger limit")
+        self.conflicted_plays.update(play_ids)
+
     def consider(self, audio, score, plays, *, session, clock_id, audio_available_s,
                  now_s, common_clock=False):
         """Evaluate current evidence without queueing or authorizing a TV event.

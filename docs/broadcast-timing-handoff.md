@@ -20,4 +20,4 @@ Run the existing suite:
 python -m unittest discover -s tests -p 'test_broadcast_*.py'
 ```
 
-The timing tests use synthetic normalized evidence and measure logic only. They establish neither live recognition accuracy nor TV delay. Actual live capture, automatic score reading, a provider receipt adapter, measurement against the user's TV and a production transport remain outstanding. No private recordings or results belong in public repository fixtures or CI artifacts.
+The [NBA receipt adapter](broadcast-provider-receipt.md) supplies locally observed provider scoring records for this interface. Its correction IDs must be applied with `invalidate_provider_plays` before another handoff check. The timing tests use synthetic normalized evidence and measure logic only. They establish neither live recognition accuracy nor TV delay. Actual live audio capture, automatic score reading, measurement against the user's TV and a production transport remain outstanding. No private recordings or results belong in public repository fixtures or CI artifacts.
