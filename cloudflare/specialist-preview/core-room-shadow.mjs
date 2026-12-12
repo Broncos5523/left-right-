@@ -1,11 +1,12 @@
 // On-demand, isolated per-game shadow service. No writes to room feed or TV state.
 import {sampleCore,CorePlayCache} from './core-shadow.mjs';
 import {ConfirmationLedger} from './core-confirm.mjs';
+import {BasketShadowLedger} from './core-score-gate.mjs';
 const SPORTS={nba:'basketball',nfl:'football'};
 export class CoreRoomShadow {
  constructor({read,clock=()=>Date.now()}){
   this.read=read;this.clock=clock;this.game='';this.until=0;this.inflight=null;this.packet=null;
-  this.cache=new CorePlayCache({clock});this.ledger=new ConfirmationLedger();
+  this.cache=new CorePlayCache({clock});this.ledger=new ConfirmationLedger();this.baskets=new BasketShadowLedger();
  }
  async get(league,event){
   if(!Object.hasOwn(SPORTS,league)||!/^\d{5,15}$/.test(event))throw Error('Invalid shadow game');
@@ -21,16 +22,23 @@ export class CoreRoomShadow {
   try{
    const timed=async fn=>{const data=await fn();return {data,at:this.clock()};};
    const url='https://site.api.espn.com/apis/site/v2/sports/'+SPORTS[league]+'/'+league+'/summary?event='+event;
-   const [core,summary]=await Promise.all([timed(()=>sampleCore(league,event,this.read,{limit:8,cache:this.cache})),timed(()=>this.read(url))]);
+   const scoreboardUrl='https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard';
+   const [core,summary,board]=await Promise.all([timed(()=>sampleCore(league,event,this.read,{limit:8,cache:this.cache})),timed(()=>this.read(url)),league==='nba'?timed(()=>this.read(scoreboardUrl)).catch(()=>null):null]);
    const comp=summary.data?.header?.competitions?.[0],state=comp?.status?.type?.state;
    if(String(summary.data?.header?.id)!==event||!['pre','in','post'].includes(state)||comp?.competitors?.length!==2)throw Error('Invalid shadow summary');
    const now=this.clock();
    const result=this.ledger.observe(core.data,summary.data,now,{coreAt:core.at,summaryAt:summary.at});
+   let scoreboardCorroborated=[];
+   if(league==='nba'&&board&&state==='in'){
+    try{scoreboardCorroborated=this.baskets.observe(event,core.data.plays,board.data,now,{coreAt:core.at,scoreboardAt:board.at});}
+    catch{this.baskets.reset();}
+   }else this.baskets.reset();
    this.packet={ok:true,league,event,state,observedAt:now,baseline:result.baseline,
+    scoreboardCorroborated,
     candidates:core.data.candidates.map(c=>({id:c.id,kind:c.kind,providerAt:c.providerAt,verifiedForDisplay:false})),
     matched:result.matched,conflicts:result.conflicts,fastEvents:false};
    this.until=now+(state==='in'?4000:60000);
    return this.packet;
-  }catch(error){this.packet=null;this.cache.clear();this.ledger.outage();this.until=this.clock()+30000;throw error;}
+  }catch(error){this.packet=null;this.cache.clear();this.ledger.outage();this.baskets.reset();this.until=this.clock()+30000;throw error;}
  }
 }
