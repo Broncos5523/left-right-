@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Audit first-thirty-five-season NHL game scoring and stage coverage-qualified early career statistics."""
+import collections,csv,gzip,hashlib,json,pathlib
+SOURCES=[("nhl-inaugural-game-staging",4392,216),("nhl-1922-1926-game-staging",12821,554),("nhl-1927-1931-game-staging",30774,1137),("nhl-1932-1936-game-staging",34506,1106),("nhl-1937-1941-game-staging",30334,959),("nhl-1942-1946-game-staging",26405,859),("nhl-1947-1951-game-staging",36722,1072)]
+OUT=pathlib.Path("nhl-first-thirty-five-career-staging")
+FIELDS={"skater":("gamesPlayed","goals","assists","points","penaltyMinutes","gameWinningGoals"),"goalie":("gamesPlayed","gamesStarted","wins","losses","ties","goalsAgainst","shutouts","timeOnIce"),"team":("gamesPlayed","goalsFor","goalsAgainst","wins","losses","ties","points")}
+def write(name,header,rows):
+    with gzip.open(OUT/name,"wt",encoding="utf-8",newline="") as f:
+        w=csv.writer(f);w.writerow(header);w.writerows(rows)
+def main():
+    OUT.mkdir(exist_ok=True)
+    games=collections.defaultdict(lambda:collections.defaultdict(list));seen=set();issues=collections.Counter()
+    for folder,expected,paired in SOURCES:
+        src=pathlib.Path(folder);m=json.loads((src/"manifest.json").read_text())
+        assert m["sourceRows"]==expected and m["reciprocalScoreGames"]==paired and not m["halted"]
+        assert all(r["status"]=="complete_report" for r in m["reportCoverage"])
+        before=len(seen)
+        for a in m["assets"]:
+            p=src/a["file"];b=p.read_bytes();assert hashlib.sha256(b).hexdigest()==a["sha256"]
+            rows=json.loads(b)["data"];assert len(rows)==a["rows"]
+            for r in rows:
+                role=a["role"];g=str(r["gameId"]);pid=str(r["teamId" if role=="team" else "playerId"])
+                key=(a["season"],a["gameType"],g,role,pid);assert key not in seen;seen.add(key)
+                games[key[:3]][role].append(r)
+        assert len(seen)-before==expected
+    assert len(seen)==175954 and len(games)==5905
+    # Explicit historical corrections, not a general score-based side-swap rule.
+    forfeits={"1917020035","1917020036"}
+    corrected={"1922030111":{"home":"8","away":"36","homeScore":0,"awayScore":2,"date":"1923-03-07"},"1922030112":{"home":"36","away":"8","homeScore":1,"awayScore":2,"date":"1923-03-09"}}
+    evidence=[]
+    for key,roles in games.items():
+        g=key[2]
+        if g in forfeits:
+            assert len(roles["team"])==2 and not roles["skater"] and not roles["goalie"]
+            assert all(r.get("goalsFor") is None and r.get("goalsAgainst") is None for r in roles["team"])
+            evidence.append({"gameId":g,"classification":"forfeit_not_played","reference":"https://www.foxsports.com/stories/nhl/the-most-famous-fire-in-hockey-history-the-day-the-montreal-arena-burned-down","originalTeamRows":roles["team"]})
+        if g in corrected:
+            c=corrected[g];original=[dict(r) for r in roles["team"]]
+            assert len(original)==2 and {str(r["teamId"]) for r in original}=={c["home"],c["away"]}
+            for r in roles["team"]:
+                assert r["gameDate"]==c["date"]
+                ishome=str(r["teamId"])==c["home"]
+                assert r["goalsFor"]==(c["homeScore"] if ishome else c["awayScore"])
+                assert r["goalsAgainst"]==(c["awayScore"] if ishome else c["homeScore"])
+                expected="H" if ishome else "R"
+                assert r["homeRoad"]!=expected
+                r["homeRoad"]=expected
+            evidence.append({"gameId":g,"classification":"team_report_home_road_corrected","originalTeamRows":original,"correctedTeamRows":roles["team"],"references":["https://www.hockey-reference.com/boxscores/192303070MTL.html","https://www.hockey-reference.com/playoffs/NHL_1923.html","https://en.wikipedia.org/wiki/1922%E2%80%9323_Ottawa_Senators_season","https://www.quanthockey.com/nhl/team-game-by-game/old-ottawa-senators-players-1922-23-game-by-game-playoff-stats.html"]})
+    assert len(evidence)==4
+    (OUT/"historical-corrections.json").write_text(json.dumps(evidence,indent=2)+"\n")
+    eligible=set();audit=[];sideids={};counts=collections.Counter()
+    for key,roles in sorted(games.items()):
+        teams={r["homeRoad"]:r for r in roles["team"]}
+        ok=len(roles["team"])==2 and set(teams)=={"H","R"} and all(isinstance(r.get(k),int) for r in teams.values() for k in ("goalsFor","goalsAgainst"))
+        if ok:ok=teams["H"]["goalsFor"]==teams["R"]["goalsAgainst"] and teams["R"]["goalsFor"]==teams["H"]["goalsAgainst"]
+        goals={};points_ok=True;allplayers=True
+        for side in ("H","R"):
+            sk=[r for r in roles["skater"] if r["homeRoad"]==side]
+            go=[r for r in roles["goalie"] if r["homeRoad"]==side]
+            valid=bool(sk) and bool(go) and all(isinstance(r.get("goals"),int) for r in sk+go)
+            if valid:goals[side]=sum(r["goals"] for r in sk+go)
+            else:allplayers=False
+            for r in sk:
+                if not all(isinstance(r.get(k),int) for k in ("goals","assists","points")) or r["goals"]+r["assists"]!=r["points"]:points_ok=False
+        status="forfeit_not_played" if key[2] in forfeits else "missing_or_conflicting_team_score" if not ok else "missing_player_inputs" if not allplayers else "player_points_identity_discrepancy" if not points_ok else "player_goal_total_discrepancy" if any(goals.get(side)!=teams[side]["goalsFor"] for side in ("H","R")) else "reconciled_scoring"
+        if status=="reconciled_scoring":
+            eligible.add(key);sideids[key]={s:str(r["teamId"]) for s,r in teams.items()}
+        counts[status]+=1
+        audit.append((*key,teams.get("H",{}).get("goalsFor"),teams.get("R",{}).get("goalsFor"),goals.get("H"),goals.get("R"),status))
+    assert sum(1 for k in eligible if k[0]<=1946)==4831 and counts["forfeit_not_played"]==2,dict(counts)
+    assert sum(counts.values())==5905
+    write("scoring-audit.csv.gz",["seasonStart","gameType","gameId","homeScore","awayScore","homePlayerGoals","awayPlayerGoals","coverageStatus"],audit)
+    totals=collections.defaultdict(lambda:[0,0]);facts=collections.Counter();people=set();teams=set()
+    def factrows():
+        for key in sorted(eligible):
+            y,typ,g=key
+            for role,rs in sorted(games[key].items()):
+                for r in rs:
+                    t=sideids[key][r["homeRoad"]];p=str(r["teamId" if role=="team" else "playerId"])
+                    teams.add(t)
+                    if role!="team":people.add(p)
+                    for metric in FIELDS[role]:
+                        v=r.get(metric)
+                        if not isinstance(v,(int,float)) or isinstance(v,bool):continue
+                        if metric!="timeOnIce" and (v<0 or int(v)!=v):
+                            issues["invalid_numeric_field"]+=1;continue
+                        facts[role]+=1
+                        scopes=[("season",y,""),("observed-period",0,"")] if role=="team" else [("season",y,""),("observed-period",0,""),("team-season",y,t),("team-observed-period",0,t)]
+                        for scope,sy,team in scopes:
+                            z=totals[(typ,role,scope,sy,team,p,metric)];z[0]+=v;z[1]+=1
+                        yield(y,typ,g,role,t,p,metric,v,"source-observed-scoring-reconciled")
+    special_coverage=collections.Counter()
+    def special_rows():
+        for key in sorted(eligible):
+            y,typ,g=key
+            for r in games[key]["skater"]:
+                t=sideids[key][r["homeRoad"]];p=str(r["playerId"])
+                for metric in ("ppGoals","shGoals"):
+                    v=r.get(metric)
+                    status="missing_or_unrecorded"
+                    if isinstance(v,int) and not isinstance(v,bool) and 0<=v<=r["goals"]:
+                        status="source_reported_era_review_pending"
+                        yield (y,typ,g,t,p,metric,v,status)
+                    elif v is not None:
+                        status="invalid_source_value"
+                    special_coverage[(y,typ,metric,status)]+=1
+    write("special-teams-observations.csv.gz",["seasonStart","gameType","gameId","sourceTeamId","sourceEntityId","metric","value","coverageStatus"],special_rows())
+    write("special-teams-coverage.csv.gz",["seasonStart","gameType","metric","coverageStatus","playerGameRows"],((*k,v) for k,v in sorted(special_coverage.items())))
+    write("game-facts.csv.gz",["seasonStart","gameType","gameId","role","sourceTeamId","sourceEntityId","metric","value","coverageStatus"],factrows())
+    write("observed-totals.csv.gz",["gameType","role","scope","seasonStart","sourceTeamId","sourceEntityId","metric","observedTotal","sourceGamesWithMetric","coverageStatus"],((*k,*v,"1917-1952-partial-source-period") for k,v in sorted(totals.items())))
+    report={"sourceRuns":[48932239556,48976329533,48976843481,48987982506,48995701758,48996614447,48997621472],"gapAuditRun":48977162756,"documentedForfeits":2,"documentedTeamSideCorrections":2,"sourceGames":len(games),"scoringStatusCounts":dict(counts),"reconciledGames":len(eligible),"playerIds":len(people),"teamIds":len(teams),"gameFacts":sum(facts.values()),"factsByRole":dict(facts),"aggregateRows":len(totals),"issues":dict(issues),"specialTeamsCoverage":{"|".join(map(str,k)):v for k,v in sorted(special_coverage.items())},"specialTeamsObservedFields":sum(v for k,v in special_coverage.items() if k[-1]=="source_reported_era_review_pending"),"productionPromotionAllowed":False,"policy":"Two documented unplayed forfeits excluded from player calculations; two 1923 team report side labels corrected against historical venues, dates, team IDs and scores, original data preserved. Only games with paired reciprocal scores, skater goal/assist/point identity and total skater+goalie goals matching each team. Source game and player IDs, season type preserved. No unavailable shots, save rates, plus/minus or special-teams data inferred. Totals for observed period, not complete careers; source numeric values not independently era-certified. No production or global count addition until reviewed."}
+    (OUT/"manifest.json").write_text(json.dumps(report,indent=2)+"\n")
+    print("NHL_FIRST_THIRTY_FIVE_CAREER",json.dumps(report),flush=True)
+if __name__=="__main__":main()
