@@ -69,3 +69,14 @@ test('football drive records are indexed without approving turnover candidates',
  assert.equal(index.get(p.id).id,p.id);
  assert.equal(compareCandidate('nfl',event,c,index).status,'needs-possession-confirmation');
 });
+
+test('NFL timing ledger measures only turnovers with verified possession change',()=>{
+ const league='nfl',p={id:event+'501',type:{text:'Pass Interception Return'},text:'Pass intercepted',end:{team:{id:'2'}}};
+ const c=candidate(league,event,p),ledger=new ConfirmationLedger();
+ const make=(plays=[],result='INT',next='2')=>({header:{id:event,competitions:[{competitors:[{team:{id:'1'}},{team:{id:'2'}}]}]},drives:{previous:[{id:'drive1',team:{id:'1'},result,plays}],current:{id:'drive2',team:{id:next},plays:[]}}});
+ ledger.observe({league,event,candidates:[]},make(),1000);
+ assert.deepEqual(ledger.observe({league,event,candidates:[c]},make([p],'INT','1'),2000).matched,[]);
+ const r=ledger.observe({league,event,candidates:[c]},make([p]),6000);
+ assert.equal(r.matched.length,1);assert.equal(r.matched[0].possession.defense,'2');assert.equal(r.matched[0].verifiedForDisplay,false);
+ assert.deepEqual(ledger.observe({league,event,candidates:[c]},make([p]),7000).matched,[]);
+});
