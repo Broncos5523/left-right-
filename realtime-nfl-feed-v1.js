@@ -7,7 +7,7 @@ let current=null;
 const eligible=(league,event)=>(edge?['nfl','nba','cbb','wnba','cfb','mlb','nhl']:['nfl','nba','cbb','wnba','cfb','mlb']).includes(league)&&qs.get('realtime')!=='0'&&/^\d{5,15}$/.test(String(event))&&(edge||typeof EventSource==='function');
 function notify(s,state,reason=''){if(s.state===state&&s.reason===reason)return;s.state=state;s.reason=reason;for(const l of s.listeners)try{l.status(state,reason)}catch(e){console.warn(e)}}
 function stopAttempt(s){s.generation++;clearTimeout(s.watch);clearTimeout(s.edgeTimer);s.stream?.close();s.stream=null;s.request?.abort();s.request=null}
-function close(s){s.closed=true;clearTimeout(s.retry);stopAttempt(s)}
+function close(s){s.closed=true;clearTimeout(s.retry);stopAttempt(s);if(current===s)g.ManCaveCoreShadowReceiver?.stop()}
 function arm(s,gen){clearTimeout(s.watch);s.watch=setTimeout(()=>{if(s.generation===gen)fail(s,'Realtime stream unavailable')},20000)}
 function fail(s,reason){
  if(s.closed)return;
@@ -91,6 +91,7 @@ async function edgePoll(s,gen){
   const records=baseline?p.snapshots.slice(-1):p.snapshots.filter(raw=>raw.seq>(s.latest?.seq||0));
   if(baseline&&(!records.length||records[0].seq<(s.latest?.seq||0)))throw Error('Invalid recovery baseline');
   s.recovering=false;s.failures=0;notify(s,'push');
+  if(qs.get('coreShadow')==='1'&&shared.clockRttMs?.()!=null)g.ManCaveCoreShadowReceiver?.select(s.league,s.event);
   for(const raw of records){
    const packet={...raw,localReleaseAt:raw.releaseAt-s.offset,localObservedAt:raw.seq-s.offset,...(baseline?{recoveryBaseline:true}:{})};
    remember(s,packet);for(const l of [...s.listeners])try{l.packet(packet)}catch(error){console.warn('Realtime consumer',error)}
@@ -134,7 +135,7 @@ function diagnostics(){
  return {league:s.league,event:s.event,transport:s.state,sourceTransport:s.sourceTransport||'render-sse',reason:s.reason,clockRttMs:s.clockRttMs??null,
   clockOffsetMs:Number.isFinite(s.offset)?Math.round(s.offset):null,latestSeq:latest?.seq??null,
   receivedAt:s.lastReceivedAt??null,receiveAfterObservationMs:latest?Math.round(s.lastReceivedAt-latest.localObservedAt):null,
-  board};
+  board,...(qs.get('coreShadow')==='1'?{coreShadow:g.ManCaveCoreShadowReceiver?.diagnostics()??{state:'not-loaded'}}:{})};
 }
 g.ManCaveRealtimeFeed=Object.freeze({eligible,subscribe,health,diagnostics});
 if(qs.get('syncdebug')==='1'){
