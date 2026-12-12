@@ -1,0 +1,44 @@
+name: Verify deployed read-only Core specialist routes
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-core-shadow-deployment.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify isolated live Cloudflare endpoints with archived games
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const base='https://man-cave-room-feed.broncos5523.workers.dev';
+          const read=async path=>{const r=await fetch(base+path,{signal:AbortSignal.timeout(15000),headers:{Origin:'https://broncos5523.github.io',Accept:'application/json'}});console.log(path,'HTTP',r.status);assert.equal(r.status,200,path);assert.equal(r.headers.get('access-control-allow-origin'),'https://broncos5523.github.io');return r.json()};
+          let verified=false;
+          for(let i=0;i<10;i++){
+            try{
+              const h=await read('/health');assert.equal(h.fastEvents,false);assert.equal(h.leagues.length,7);
+              for(const [league,event] of [['nba','401909456'],['nfl','401873109']]){
+                const route='/core-shadow/'+league+'/'+event;
+                const [a,b,c]=await Promise.all([read(route),read(route),read(route)]);
+                for(const p of [a,b,c]){
+                  assert.equal(p.event,event);assert.equal(p.league,league);assert.equal(p.fastEvents,false);
+                  assert.ok(Array.isArray(p.candidates));assert.ok(p.candidates.every(x=>x.verifiedForDisplay===false));assert.ok(p.matched.every(x=>x.verifiedForDisplay===false));
+                  assert.equal(p.observedAt,a.observedAt);
+                }
+                const feed=await read('/sync/'+league+'/'+event);
+                assert.equal(feed.summary.header.id,event);assert.equal(feed.provider.fastEvents,false);
+                console.log('PASS isolated Core',league,event,a.candidates.length);
+              }
+              const nhl=await read('/nhl-official/401892893');assert.equal(nhl.nhlId,'2026020498');
+              verified=true;break;
+            }catch(e){console.log('NOT VERIFIED',String(e));if(i<9)await new Promise(r=>setTimeout(r,10000))}
+          }
+          assert.ok(verified,'Core routes are not verified on deployed Cloudflare');
+          JS
