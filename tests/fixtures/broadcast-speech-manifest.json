@@ -89,5 +89,320 @@
     "text": "He almost hit a home run.",
     "kinds": [],
     "file": "clip-11.wav"
+  },
+  {
+    "id": 12,
+    "league": "nba",
+    "text": "Jaylen Brown brings the ball up the floor. Brown hits a three pointer from the corner, and the crowd cheers.",
+    "kinds": [
+      "basket"
+    ],
+    "file": "clip-12.wav",
+    "type": "speech",
+    "roster": [
+      {
+        "id": "fixture-player",
+        "name": "Jaylen Brown"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "league": "wnba",
+    "text": "Caitlin Clark drives into the lane. Clark makes a lay up off the glass and runs back on defense.",
+    "kinds": [
+      "basket"
+    ],
+    "file": "clip-13.wav",
+    "type": "speech",
+    "roster": [
+      {
+        "id": "fixture-player",
+        "name": "Caitlin Clark"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "league": "cbb",
+    "text": "The whistle stops the game. Caleb Love checks in for the home team and takes his place on the floor.",
+    "kinds": [
+      "substitution"
+    ],
+    "file": "clip-14.wav",
+    "type": "speech",
+    "roster": [
+      {
+        "id": "fixture-player",
+        "name": "Caleb Love"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "league": "nfl",
+    "text": "The quarterback takes the snap and throws into the end zone. Touchdown Denver, and the crowd is on its feet.",
+    "kinds": [
+      "touchdown"
+    ],
+    "file": "clip-15.wav",
+    "type": "speech",
+    "roster": [
+      {
+        "id": "fixture-player",
+        "name": "Bo Nix"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "league": "cfb",
+    "text": "The snap and the hold are clean. The field goal is good, right down the middle of the uprights.",
+    "kinds": [
+      "field_goal"
+    ],
+    "file": "clip-16.wav",
+    "type": "speech",
+    "roster": [
+      {
+        "id": "fixture-player",
+        "name": "Noah Fifita"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "league": "nhl",
+    "text": "David Pastrnak carries the puck across the blue line. He scores, and the arena erupts with the home team ahead.",
+    "kinds": [
+      "goal"
+    ],
+    "file": "clip-17.wav",
+    "type": "speech",
+    "roster": [
+      {
+        "id": "fixture-player",
+        "name": "David Pastrnak"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "league": "mlb",
+    "text": "The pitcher comes set and delivers the next pitch. He strikes out, and that retires the side.",
+    "kinds": [
+      "strikeout"
+    ],
+    "file": "clip-18.wav",
+    "type": "speech",
+    "roster": [
+      {
+        "id": "fixture-player",
+        "name": "Aaron Judge"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "league": "nba",
+    "text": "Brown hits a three pointer on the replay from last night. We are still waiting for play to resume.",
+    "kinds": [],
+    "file": "clip-19.wav",
+    "type": "speech",
+    "roster": [
+      {
+        "id": "fixture-player",
+        "name": "Jaylen Brown"
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "league": "wnba",
+    "text": "Clark did not make the lay up on that possession. The ball goes out of bounds and play stops.",
+    "kinds": [],
+    "file": "clip-20.wav",
+    "type": "speech",
+    "roster": [
+      {
+        "id": "fixture-player",
+        "name": "Caitlin Clark"
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "league": "cbb",
+    "text": "Caleb Love does not check in at this stoppage. He stays on the bench as the game continues.",
+    "kinds": [],
+    "file": "clip-21.wav",
+    "type": "speech",
+    "roster": [
+      {
+        "id": "fixture-player",
+        "name": "Caleb Love"
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "league": "nfl",
+    "text": "Touchdown Denver, but the play is called back for holding. The points come off the scoreboard.",
+    "kinds": [],
+    "file": "clip-22.wav",
+    "type": "speech",
+    "roster": [
+      {
+        "id": "fixture-player",
+        "name": "Bo Nix"
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "league": "cfb",
+    "text": "If he makes this field goal, the game will be tied. The field goal is no good, wide right.",
+    "kinds": [],
+    "file": "clip-23.wav",
+    "type": "speech",
+    "roster": [
+      {
+        "id": "fixture-player",
+        "name": "Noah Fifita"
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "league": "nhl",
+    "text": "He scores, but the referee waves it off. No goal because the play was offside.",
+    "kinds": [],
+    "file": "clip-24.wav",
+    "type": "speech",
+    "roster": [
+      {
+        "id": "fixture-player",
+        "name": "David Pastrnak"
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "league": "mlb",
+    "text": "It looks like a home run, but the ball is foul. The umpire signals foul ball and the at bat continues.",
+    "kinds": [],
+    "file": "clip-25.wav",
+    "type": "speech",
+    "roster": [
+      {
+        "id": "fixture-player",
+        "name": "Aaron Judge"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "league": "nba",
+    "text": "",
+    "kinds": [],
+    "file": "clip-26.wav",
+    "type": "silence",
+    "durationSeconds": 3,
+    "roster": [
+      {
+        "id": "fixture-player",
+        "name": "Jordan Williams"
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "league": "wnba",
+    "text": "",
+    "kinds": [],
+    "file": "clip-27.wav",
+    "type": "noise",
+    "durationSeconds": 3,
+    "roster": [
+      {
+        "id": "fixture-player",
+        "name": "Jordan Williams"
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "league": "cbb",
+    "text": "",
+    "kinds": [],
+    "file": "clip-28.wav",
+    "type": "silence",
+    "durationSeconds": 3,
+    "roster": [
+      {
+        "id": "fixture-player",
+        "name": "Jordan Williams"
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "league": "nfl",
+    "text": "",
+    "kinds": [],
+    "file": "clip-29.wav",
+    "type": "noise",
+    "durationSeconds": 3,
+    "roster": [
+      {
+        "id": "fixture-player",
+        "name": "Jordan Williams"
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "league": "cfb",
+    "text": "",
+    "kinds": [],
+    "file": "clip-30.wav",
+    "type": "silence",
+    "durationSeconds": 3,
+    "roster": [
+      {
+        "id": "fixture-player",
+        "name": "Jordan Williams"
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "league": "nhl",
+    "text": "",
+    "kinds": [],
+    "file": "clip-31.wav",
+    "type": "noise",
+    "durationSeconds": 3,
+    "roster": [
+      {
+        "id": "fixture-player",
+        "name": "Jordan Williams"
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "league": "mlb",
+    "text": "",
+    "kinds": [],
+    "file": "clip-32.wav",
+    "type": "silence",
+    "durationSeconds": 3,
+    "roster": [
+      {
+        "id": "fixture-player",
+        "name": "Jordan Williams"
+      }
+    ]
   }
 ]

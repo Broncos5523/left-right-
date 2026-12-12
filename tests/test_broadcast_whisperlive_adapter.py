@@ -38,4 +38,9 @@ class WhisperLiveAdapterTests(unittest.TestCase):
             a=TranscriptAdapter(league,"g",ROSTER)
             a.ingest([],session="s",observed_at=1,live_verified=True)
             self.assertEqual(len(a.ingest([seg(phrase)],session="s",observed_at=2,live_verified=True)),1)
+    def test_live_callbacks_share_negation_and_spelling_rules(self):
+        self.ingest([])
+        self.assertEqual(self.ingest([seg("Jaylen Brown hits a three but no basket")]),[])
+        r=self.ingest([seg("Jaylen Brown makes a lay up",3,4)])
+        self.assertEqual(r[0]["kind"],"basket")
 if __name__=="__main__":unittest.main()

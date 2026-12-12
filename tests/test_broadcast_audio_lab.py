@@ -1,7 +1,7 @@
 import sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
-from broadcast_audio_lab import hints
+from broadcast_audio_lab import hints,event_kinds
 def seg(text,t=0,prob=-.2,no=.05):
     return {"start":t,"end":t+2,"text":text,"avg_logprob":prob,"no_speech_prob":no}
 class AudioHints(unittest.TestCase):
@@ -15,4 +15,23 @@ class AudioHints(unittest.TestCase):
         self.assertEqual(hints("nba",[seg("Earlier Brown hits a three"),seg("Brown hits a three",3,prob=-1),seg("Brown hits a three",6,no=.9)]),[])
         self.assertEqual(len(hints("nba",[seg("Brown hits a three"),seg("Brown hits a three",1)])),1)
         self.assertEqual(hints("nfl",[seg("No touchdown"),seg("Touchdown called back")]),[])
+    def test_transcription_spelling_variants(self):
+        for text in ("Clark makes a lay up", "Clark makes a lay-up", "Brown hits a 3-pointer", "White makes a free throw"):
+            self.assertEqual(event_kinds("nba",text),["basket"])
+    def test_negated_and_reversed_calls(self):
+        for league,text in [("nba","Brown hits a three, but no basket"),
+                            ("nba","Brown hits a three, but it is not a basket"),
+                            ("nfl","Touchdown Denver, but it wasn't a touchdown"),
+                            ("nfl","He did not score a touchdown"),
+                            ("nhl","He scores, but it is not a goal"),
+                            ("mlb","A home run, but the umpire signals foul ball"),
+                            ("cbb","Smith does not check in")]:
+            with self.subTest(league=league,text=text):
+                self.assertEqual(event_kinds(league,text),[])
+    def test_invalid_confidence_and_repetitive_output(self):
+        for field,value in [("avg_logprob",float('nan')),("no_speech_prob",float('nan')),
+                            ("no_speech_prob",-1),("avg_logprob","bad"),("compression_ratio",5.2)]:
+            s=seg("Touchdown Denver");s[field]=value
+            self.assertEqual(hints("nfl",[s]),[])
+        self.assertEqual(hints("nfl",[None,{},dict(start=0,end=2,text=None)]),[])
 if __name__=="__main__":unittest.main()

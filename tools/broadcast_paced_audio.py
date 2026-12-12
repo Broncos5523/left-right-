@@ -33,7 +33,7 @@ def benchmark(media,model_dir,league,window=3,seconds=15,threads=2):
             samples=np.frombuffer(b,dtype="<i2").astype(np.float32)/32768
             ts=time.monotonic()
             segments,_=model.transcribe(samples,language="en",beam_size=1,vad_filter=False,condition_on_previous_text=False,temperature=0)
-            seg=[{"start":offset+s.start,"end":offset+s.end,"text":s.text.strip(),"avg_logprob":s.avg_logprob,"no_speech_prob":s.no_speech_prob} for s in segments]
+            seg=[{"start":offset+s.start,"end":offset+s.end,"text":s.text.strip(),"avg_logprob":s.avg_logprob,"no_speech_prob":s.no_speech_prob,"compression_ratio":s.compression_ratio} for s in segments]
             finish=time.monotonic()-start
             rows.append({"offset":offset,"duration":len(samples)/RATE,"receivedSeconds":round(received,3),"completedSeconds":round(finish,3),"inferenceSeconds":round(time.monotonic()-ts,3),"lagAfterWindowSeconds":round(finish-offset-len(samples)/RATE,3),"segments":seg,"candidates":hints(league,seg)})
     finally:

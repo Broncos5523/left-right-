@@ -3,24 +3,36 @@ import argparse,json,re,time,math
 from pathlib import Path
 
 PATTERNS={
- "nba":{"basket":r"\b(?:makes|hits|drains|knocks down)\b.{0,45}\b(?:three(?:-pointer| pointer)?|two(?:-pointer| pointer)?|jumper|layup|basket|shot)\b","substitution":r"\b(?:checks in|enters the game|comes in for|substitution)\b"},
+ "nba":{"basket":r"\b(?:makes|hits|drains|knocks down)\b.{0,45}\b(?:three(?:[ -]pointer)?|3(?:[ -]pointer)?|two(?:[ -]pointer)?|jumper|lay[ -]?up|dunk|free throw|basket|shot)\b","substitution":r"\b(?:checks in|enters the game|comes in for|substitution)\b"},
  "nfl":{"touchdown":r"\btouchdown\b","field_goal":r"\bfield goal\b.{0,25}\b(?:is good|good|through)\b","turnover":r"\b(?:intercepted|interception|fumble recovered)\b"},
  "nhl":{"goal":r"\b(?:he scores|she scores|they score|scores a goal|goal for)\b","penalty":r"\b(?:penalty called|two minutes for|five minutes for)\b"},
  "mlb":{"home_run":r"\b(?:home run|gone for a home run|grand slam)\b","strikeout":r"\b(?:strikes out|struck him out|strike three)\b","pitching_change":r"\b(?:pitching change|new pitcher)\b"}
 }
 PATTERNS["wnba"]=PATTERNS["nba"];PATTERNS["cbb"]=PATTERNS["nba"];PATTERNS["cfb"]=PATTERNS["nfl"]
-EXCLUDE=re.compile(r"\b(?:replay|earlier|last game|last night|last season|almost|nearly|would have|could have|no goal|no touchdown|not a touchdown|misses|missed|overturned|called back|waved off|wide left|wide right|no good|if he|if she)\b",re.I)
+EXCLUDE=re.compile(r"\b(?:replay|earlier|last game|last night|last season|almost|nearly|would have|could have|no goal|no touchdown|no basket|no score|not a touchdown|not a goal|not a home run|foul ball|misses|missed|overturned|called back|waved off|wide left|wide right|no good|if he|if she|if they)\b|\b(?:did not|does not|didn't|doesn't|has not|hasn't)\b.{0,45}\b(?:score|make|hit|enter|check|strike|touchdown|home run)\b",re.I)
+def event_kinds(league,text):
+    """Conservative text hints shared by audio, streaming callbacks and captions."""
+    if league not in PATTERNS:raise ValueError("unsupported league")
+    if not isinstance(text,str) or not text.strip() or len(text)>4000:return []
+    text=" ".join(text.replace("’","'").split())
+    if EXCLUDE.search(text) or re.search(r"\b(?:no|not|isn't|wasn't)\s+(?:(?:a|an|the)\s+)?(?:touchdown|basket|goal|home run|score|strikeout|substitution)\b",text,re.I):return []
+    return [kind for kind,pattern in PATTERNS[league].items() if re.search(pattern,text,re.I)]
 def hints(league,segments):
     if league not in PATTERNS:raise ValueError("unsupported league")
     result=[]
     for s in segments:
-        start,end=float(s["start"]),float(s["end"])
-        if not all(map(math.isfinite,(start,end))) or start<0 or end<=start:continue
-        text=str(s["text"]).strip()
-        if float(s.get("avg_logprob",-99))<-.7 or float(s.get("no_speech_prob",1))>.35:continue
-        if EXCLUDE.search(text):continue
-        for kind,pattern in PATTERNS[league].items():
-            if not re.search(pattern,text,re.I):continue
+        if not isinstance(s,dict):continue
+        try:
+            start,end=float(s["start"]),float(s["end"])
+            logprob=float(s.get("avg_logprob",-99));no_speech=float(s.get("no_speech_prob",1))
+            compression=float(s.get("compression_ratio",0))
+        except (KeyError,TypeError,ValueError):continue
+        if not all(map(math.isfinite,(start,end,logprob,no_speech,compression))) or start<0 or end<=start:continue
+        text=s.get("text")
+        if not isinstance(text,str):continue
+        text=text.strip()
+        if logprob<-.7 or not 0<=no_speech<=.35 or not 0<=compression<=2.4:continue
+        for kind in event_kinds(league,text):
             if any(x["kind"]==kind and abs(x["start"]-start)<3 and x["text"].casefold()==text.casefold() for x in result):continue
             result.append({"kind":kind,"start":start,"end":end,"text":text,"requiresEventVerification":True,"source":"audio-commentary-hint"})
     return result
@@ -31,7 +43,7 @@ def transcribe(media,model_dir,league,threads):
     model=WhisperModel(str(model_dir),device="cpu",compute_type="int8",cpu_threads=threads,num_workers=1,local_files_only=True)
     loaded=time.monotonic()
     segments,info=model.transcribe(str(media),language="en",beam_size=1,vad_filter=True,condition_on_previous_text=False,temperature=0)
-    rows=[{"start":s.start,"end":s.end,"text":s.text.strip(),"avg_logprob":s.avg_logprob,"no_speech_prob":s.no_speech_prob} for s in segments]
+    rows=[{"start":s.start,"end":s.end,"text":s.text.strip(),"avg_logprob":s.avg_logprob,"no_speech_prob":s.no_speech_prob,"compression_ratio":s.compression_ratio} for s in segments]
     elapsed=time.monotonic()-loaded
     return {"league":league,"durationSeconds":info.duration,"modelLoadSeconds":round(loaded-start,3),"inferenceSeconds":round(elapsed,3),"offlineRealtimeFactor":round(elapsed/max(.001,info.duration),4),"segments":rows,"candidates":hints(league,rows),"caveat":"Offline timestamped hints only. Runtime excludes live ingestion and network delays; no player identity, score, or event confirmed."}
 if __name__=="__main__":

@@ -4,7 +4,7 @@ owned/authorized commentary. Call reset on a new source, game or reconnect.
 """
 import math,re,unicodedata
 from collections import deque
-from broadcast_audio_lab import PATTERNS,EXCLUDE
+from broadcast_audio_lab import event_kinds
 TERMS={
 "nba":"three-pointer, layup, dunk, free throw, substitution, timeout, rebound",
 "wnba":"three-pointer, layup, dunk, free throw, substitution, timeout, rebound",
@@ -67,11 +67,9 @@ class TranscriptAdapter:
             key=(a,b,norm(t))
             if key in self.seen or b<=self.last_end or a<self.last_end-.1:continue
             self.seen.append(key);self.last_end=b
-            if EXCLUDE.search(t):continue
             n=" "+norm(t)+" "
             matches=[pid for pid,name in self.context["players"].items() if " "+norm(name)+" " in n]
-            for kind,pattern in PATTERNS[self.league].items():
-                if not re.search(pattern,t,re.I):continue
+            for kind in event_kinds(self.league,t):
                 result.append({"kind":kind,"eventId":self.event_id,"league":self.league,
                     "source":"whisperlive-completed-segment","sourceSession":session,
                     "mediaStartSeconds":a,"mediaEndSeconds":b,"observedAt":observed_at,

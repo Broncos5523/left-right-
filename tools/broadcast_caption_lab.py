@@ -3,7 +3,7 @@ No protected media access, network fetch, or live timing inference. Cues are hin
 """
 import argparse,html,json,re
 from pathlib import Path
-from broadcast_audio_lab import PATTERNS,EXCLUDE
+from broadcast_audio_lab import PATTERNS,event_kinds
 TIME=r"(?:(\d{2,}):)?([0-5]\d):([0-5]\d)[,.](\d{3})"
 LINE=re.compile(r"^("+TIME+r")\s+-->\s+("+TIME+r")(?:\s+.*)?$")
 def timestamp(s):
@@ -27,10 +27,7 @@ def caption_hints(raw,league):
     result=[];seen={}
     for c in cues(raw):
         s=c["start"];e=c["end"];t=c["text"]
-        if EXCLUDE.search(t) or re.search(r"\b(?:no basket|not a goal|not a home run|foul ball|on the replay)\b",t,re.I):continue
-        for kind,p in PATTERNS[league].items():
-            match=re.search(p,t,re.I)
-            if not match:continue
+        for kind in event_kinds(league,t):
             # Rolling captions often repeat the same phrase. Conservative suppression
             # may miss a genuinely repeated event; only produce unverified hints.
             fingerprint=re.sub(r"[^\w ]","",t.casefold())

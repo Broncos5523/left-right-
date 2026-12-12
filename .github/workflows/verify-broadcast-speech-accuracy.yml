@@ -4,6 +4,9 @@ on:
     branches: [broadcast-intelligence-lab]
     paths:
       - tools/broadcast_model_benchmark.py
+      - tools/broadcast_audio_lab.py
+      - tools/broadcast_speech_fixtures.py
+      - tools/broadcast_whisperlive_adapter.py
       - tests/fixtures/broadcast-speech-manifest.json
       - .github/workflows/verify-broadcast-speech-accuracy.yml
 permissions:
@@ -11,7 +14,11 @@ permissions:
 jobs:
   compare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [base.en, small.en]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,22 +33,19 @@ jobs:
             sudo apt-get update -qq -o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-
             sudo apt-get install -y espeak-ng
           fi
-          pip install faster-whisper
+          pip install faster-whisper==1.2.1
       - name: Generate original seven-league fixtures
         run: |
-          python - <<'PY'
-          import json,subprocess,shutil,pathlib
-          p=pathlib.Path('tests/fixtures/broadcast-speech-manifest.json')
-          for f in json.loads(p.read_text()):
-              subprocess.run([shutil.which('espeak-ng') or shutil.which('espeak'),'-s','145','-w',str(p.parent/f['file']),f['text']],check=True)
-          PY
-      - name: Compare tiny and base English models
+          python tools/broadcast_speech_fixtures.py tests/fixtures/broadcast-speech-manifest.json
+      - name: Compare baseline, guarded and roster decoding
+        env:
+          SPEECH_MODEL: ${{ matrix.model }}
+          HF_HUB_DISABLE_XET: '1'
         run: |
-          for model in tiny.en base.en; do
-            python -c "from huggingface_hub import snapshot_download; snapshot_download('Systran/faster-whisper-$model',local_dir='model-$model')"
-            python tools/broadcast_model_benchmark.py tests/fixtures/broadcast-speech-manifest.json --model-dir "model-$model" --output "accuracy-$model.json"
-          done
+          python -c "import os; from huggingface_hub import snapshot_download; m=os.environ['SPEECH_MODEL']; snapshot_download('Systran/faster-whisper-'+m,local_dir='model-'+m)"
+          python tools/broadcast_model_benchmark.py tests/fixtures/broadcast-speech-manifest.json --model-dir "model-$SPEECH_MODEL" --profiles baseline guarded roster --output "accuracy-$SPEECH_MODEL.json"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: broadcast-model-accuracy
+          name: broadcast-model-accuracy-${{ matrix.model }}
           path: accuracy-*.json
