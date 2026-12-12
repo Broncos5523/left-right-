@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-12T16:10:11Z",
+  "asOf": "2026-12-12T16:17:59Z",
   "productionPromotionAllowed": false,
   "coveragePolicy": "All numbers are source-scoped; game counts are not league lifetime totals and cannot be summed as a deduplicated game archive. Game facts count numeric fields, not unique games or independent verified facts. Derived metrics and overlapping supplements not added. Workflow artifact names locate staging outputs; retention is finite and does not establish permanent storage.",
   "normalizedGameStatFacts": 284560007,
-  "recentRawSourceRows": 30324762,
+  "recentRawSourceRows": 30355096,
   "crossSourceStatMatches": 2270368,
   "leagues": [
     {
@@ -199,14 +199,19 @@
         48987978164,
         48988342505,
         48987982506,
-        48995697956
+        48995697956,
+        48995960818,
+        48996143914,
+        48996342399,
+        48995701758,
+        48996610394
       ],
       "gameFacts": 11017939,
       "sourceRange": "2009–10 through 2025–26",
       "games": 21908,
       "coverage": "partial",
       "gaps": [
-        "1937–2009 historical game-level player statistics (next five seasons acquiring)",
+        "1942–2009 historical game-level player statistics (first Original Six batch acquiring)",
         "Era-specific unavailable metrics and historical official record reconciliation",
         "Source rights and permanent database/controller integration",
         "Special-teams denominator gaps"
@@ -267,35 +272,49 @@
         {
           "run": 48995697956,
           "name": "nhl-first-twenty-career-staging"
+        },
+        {
+          "run": 48995960818,
+          "name": "nhl-first-twenty-query-staging"
+        },
+        {
+          "run": 48995701758,
+          "name": "nhl-1937-1941-game-staging"
+        },
+        {
+          "run": 48996610394,
+          "name": "nhl-first-twenty-five-career-staging"
         }
       ],
       "earlyGameCoverage": {
         "seasonStarts": [
           1917,
-          1936
+          1941
         ],
-        "sourceRows": 82493,
-        "sourceGames": 3015,
-        "playedGamesScoringReconciled": 3013,
+        "sourceRows": 112827,
+        "sourceGames": 3974,
+        "playedGamesScoringReconciled": 3972,
         "documentedUnplayedForfeits": 2,
-        "normalizedFactsStagedSeparately": 513130,
-        "aggregateRows": 61057,
-        "playerIds": 569,
-        "teamIds": 19,
+        "normalizedFactsStagedSeparately": 700898,
+        "aggregateRows": 81806,
+        "playerIds": 724,
+        "teamIds": 20,
         "unresolvedScoringGames": 0,
-        "specialTeamsFieldsPendingEraReview": 47842,
-        "pendingNextAcquisitionRun": 48995701758
+        "specialTeamsFieldsPendingEraReview": 100828,
+        "pendingNextAcquisitionRun": 48996614447
       },
       "queryDatabase": {
-        "sourceRun": 48988342505,
+        "sourceRun": 48995960818,
         "seasonStarts": [
           1917,
-          1931
+          1936
         ],
-        "databaseBytes": 76423168,
+        "databaseBytes": 139018240,
         "integrityCheck": "ok",
         "foreignKeyCheck": "ok",
-        "scoringChecks": 1907,
+        "scoringChecks": 3013,
+        "queryContractRun": 48996143914,
+        "httpTestRun": 48996342399,
         "productionDeployed": false
       }
     },
