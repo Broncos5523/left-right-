@@ -2,7 +2,7 @@ import sys,unittest,copy
 from pathlib import Path
 from datetime import datetime,timezone
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
-from nba_core_candidates import early_baskets,ref_id
+from nba_core_candidates import early_baskets,early_substitutions,ref_id
 EVENT="401937117"
 NOW=int(datetime.now(timezone.utc).timestamp()*1000)
 def comp(home):
@@ -33,6 +33,18 @@ class TestNBACore(unittest.TestCase):
         s,b,p=fixture()
         p["participants"][0]["athlete"]["$ref"]=p["participants"][0]["athlete"]["$ref"].replace("3448","9999")
         self.assertEqual(early_baskets(s,b,[p],set(),NOW),[])
+    def test_explicit_substitution_and_ambiguous_roster(self):
+        s,b,p=fixture()
+        roster=s["boxscore"]["players"][0]["statistics"][0]["athletes"]
+        roster[0]["athlete"]["displayName"]="Brook Lopez"
+        roster.append({"athlete":{"id":"1234","displayName":"Fixture Reserve"},"didNotPlay":True})
+        p.update({"type":{"text":"Substitution"},"text":"Fixture Reserve enters the game for Brook Lopez"})
+        result=early_substitutions(s,[p],set(),NOW)
+        self.assertEqual([(r["inId"],r["outId"]) for r in result],[("1234","3448")])
+        self.assertEqual(early_substitutions(s,[p],{p["id"]},NOW),[])
+        self.assertEqual(early_substitutions(s,[p],set(),NOW+36000),[])
+        roster.append({"athlete":{"id":"5555","displayName":"Fixture Reserve"}})
+        self.assertEqual(early_substitutions(s,[p],set(),NOW),[])
     def test_refs(self):
         self.assertEqual(ref_id({"$ref":"https://wrong.example/sports/basketball/leagues/nba/athletes/3448"},"athletes"),"")
 if __name__=="__main__":unittest.main()
