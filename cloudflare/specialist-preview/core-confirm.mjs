@@ -7,7 +7,14 @@ const score=p=>[int(p?.period?.number),int(p?.homeScore),int(p?.awayScore),int(p
 export function summaryIndex(summary,event){
  if(id(summary?.header?.id)!==id(event))throw Error('Summary game mismatch');
  const map=new Map();
- for(const p of summary.plays||[])if(/^\d+$/.test(id(p.id))&&id(p.id).startsWith(event))map.set(id(p.id),p);
+ const put=p=>{
+  const key=id(p?.id);
+  if(/^\d+$/.test(key)&&key.startsWith(event))map.set(key,{...map.get(key),...p});
+ };
+ // Football summaries often store plays inside drives rather than a top-level list.
+ for(const drive of [...(summary.drives?.previous||[]),...(summary.drives?.current?[summary.drives.current]:[])])
+  for(const p of drive?.plays||[])put(p);
+ for(const p of summary.plays||[])put(p);
  for(const p of summary.scoringPlays||[])if(/^\d+$/.test(id(p.id))&&id(p.id).startsWith(event))map.set(id(p.id),{...map.get(id(p.id)),...p,scoringPlay:true});
  return map;
 }
