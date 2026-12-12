@@ -85,6 +85,52 @@ def timed(fn,url):
         d,headers=get(url);return {"data":d,"at":round(time.time()*1000),"rttMs":round((time.monotonic()-start)*1000),"headers":headers}
     except Exception as e:return {"error":str(e)[:200]}
 
+def core_sample(event):
+    url=f"https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/{event}/competitions/{event}/plays?limit=1000"
+    d,h=get(url)
+    if d.get("pageCount",1)>1:d,h=get(url+"&page="+str(int(d["pageCount"])))
+    items=d.get("items",[])
+    if items and not any(p.get("id") for p in items):
+        prefix=f"https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/{event}/competitions/{event}/plays/"
+        refs=[p.get("$ref","").replace("http://","https://") for p in items[-12:]]
+        refs=[r for r in refs if r.startswith(prefix) and r[len(prefix):].split("?")[0].isdigit()]
+        with ThreadPoolExecutor(max_workers=4) as pool:items=[v[0] for v in pool.map(get,refs)]
+    valid=[p for p in items if str(p.get("id","")).isdigit() and str(p["id"]).startswith(event)]
+    if not valid:raise ValueError("No verified Core plays")
+    return {"header":{"id":event},"plays":valid},h
+
+def core_compare(event,seconds,report):
+    state={n:{"seen":None,"new":{},"subs":{},"rtt":[],"errors":[],"latest":[]} for n in ("core","summary")}
+    def sample(n):
+        started=time.monotonic()
+        try:
+            d,h=core_sample(event) if n=="core" else get(ESPN+event)
+            at=round(time.time()*1000);scores,subs=espn_events(d,event)
+            return at,round((time.monotonic()-started)*1000),scores,subs,d.get("plays",[])
+        except Exception as e:return str(e)[:200]
+    end=time.monotonic()+seconds
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        while time.monotonic()<end:
+            tick=time.monotonic();fs={n:pool.submit(sample,n) for n in state}
+            for n,f in fs.items():
+                r=f.result();s=state[n]
+                if isinstance(r,str):s["errors"].append(r);continue
+                at,rtt,scores,subs,plays=r;s["rtt"].append(rtt)
+                records={**{k:("basket",v) for k,v in scores.items()},**{k:("substitution",v) for k,v in subs.items()}}
+                s["latest"]=[{"id":p.get("id"),"text":p.get("text"),"type":p.get("type"),"clock":p.get("clock"),"wallclock":p.get("wallclock"),"scoreValue":p.get("scoreValue"),"participants":p.get("participants")} for p in plays[-3:]]
+                if s["seen"] is None:s["seen"]=set(records);continue
+                for k,(kind,v) in records.items():
+                    if k not in s["seen"]:s["new"][k]={"kind":kind,"observed":at,**v}
+                s["seen"].update(records)
+            time.sleep(max(0,4-(time.monotonic()-tick)))
+    matches=[]
+    a,b=state["core"]["new"],state["summary"]["new"]
+    for k in a.keys()&b.keys():
+        x,y=a[k],b[k]
+        if x["kind"]!=y["kind"] or x.get("key")!=y.get("key"):continue
+        matches.append({"id":k,"kind":x["kind"],"coreLeadMs":y["observed"]-x["observed"],"description":y.get("desc")})
+    return {"event":event,"accessProbes":report,"comparison":"ESPN Core vs Summary","sources":{n:{"successfulSamples":len(s["rtt"]),"medianRttMs":statistics.median(s["rtt"]) if s["rtt"] else None,"errors":s["errors"],"newEvents":s["new"],"latestPlaySamples":s["latest"]} for n,s in state.items()},"matchedEvents":matches,"medianCoreLeadMs":statistics.median([m["coreLeadMs"] for m in matches]) if matches else None,"caveat":"Matching exact ESPN play IDs; first sample excluded; 4-second sampling uncertainty; no matches means no measured lead. Runner observation is not TV latency."}
+
 def audit(event,seconds):
     # Probe independently: a forbidden NBA request must not erase ESPN results.
     probes={"espn-summary":ESPN+event,"nba-scoreboard":NBA+"scoreboard/todaysScoreboard_00.json","espn-core":f"https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/{event}/competitions/{event}/plays?limit=1000"}
@@ -96,6 +142,7 @@ def audit(event,seconds):
         if "data" in r:report[n]["responseKeys"]=list(r["data"])[:12]
     print("INDEPENDENT ACCESS PROBES",json.dumps(report),flush=True)
     if "data" not in results["espn-summary"] or "data" not in results["nba-scoreboard"]:
+        if "data" in results["espn-summary"] and "data" in results["espn-core"]:return core_compare(event,seconds,report)
         return {"event":event,"accessProbes":report,"caveat":"Mapping prerequisites unavailable; no cross-feed latency conclusion."}
     initial=results["espn-summary"]["data"];board=results["nba-scoreboard"]["data"]
     gid,teams=map_game(initial,board,event)
