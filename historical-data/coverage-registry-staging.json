@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-12T18:00:16Z",
+  "asOf": "2026-12-12T18:08:14Z",
   "productionPromotionAllowed": false,
   "coveragePolicy": "All numbers are source-scoped; game counts are not league lifetime totals and cannot be summed as a deduplicated game archive. Game facts count numeric fields, not unique games or independent verified facts. Derived metrics and overlapping supplements not added. Workflow artifact names locate staging outputs; retention is finite and does not establish permanent storage.",
   "normalizedGameStatFacts": 284560007,
@@ -224,7 +224,8 @@
         49006271308,
         49002296668,
         49002301425,
-        49006318290
+        49006318290,
+        49007335134
       ],
       "gameFacts": 11017939,
       "sourceRange": "2009–10 through 2025–26",
@@ -232,9 +233,9 @@
       "coverage": "partial",
       "gaps": [
         "1967–2009 historical game-level player statistics (1967 regular-season individual boxscore acquisition running)",
-        "1967 season playoffs not acquired",
+        "1967 season playoff acquisition workflow committed; validation pending",
         "Historical source field availability and official record reconciliation",
-        "534 missing team-tie fields in 1947–1966 batches; separate score-derived audit pending",
+        "534 missing tie fields confined to postseason; regular-season recorded ties agree with scores; no imputation",
         "Incomplete and conflicting shot fields isolated from rate calculations",
         "Source rights and permanent database/controller integration"
       ],
@@ -378,6 +379,10 @@
         {
           "run": 49006318290,
           "name": "nhl-1967-boxscore-pilot"
+        },
+        {
+          "run": 49007335134,
+          "name": "nhl-first-fifty-team-ties-staging"
         }
       ],
       "earlyGameCoverage": {
@@ -407,6 +412,15 @@
           "shots|missing_or_unrecorded": 200963,
           "shots|source_goals_shots_conflict": 36,
           "shots|source_reported_era_review_pending": 57502
+        },
+        "teamTieAudit": {
+          "sourceRun": 49007335134,
+          "teamGameRowsAudited": 18610,
+          "sourceAgrees": 18076,
+          "sourceConflicts": 0,
+          "postseasonMissingNoImputation": 534,
+          "regularDerivedCandidates": 0,
+          "seasonTeamScopes": 327
         }
       },
       "queryDatabase": {
@@ -433,7 +447,7 @@
         "boxscorePilotRun": 49006318290,
         "pilotGamesScoreReconciled": 5,
         "pendingRegularBoxscoreRun": 49007097882,
-        "postseasonCoverage": "outstanding"
+        "postseasonCoverage": "bounded postseason report acquisition workflow committed; validation pending"
       }
     },
     {
