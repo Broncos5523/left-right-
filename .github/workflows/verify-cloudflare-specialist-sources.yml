@@ -39,7 +39,8 @@ jobs:
             const away=c.competitors.find(t=>t.homeAway==='away').team.abbreviation,home=c.competitors.find(t=>t.homeAway==='home').team.abbreviation;
             const aliases={LA:'LAK',SJ:'SJS',TB:'TBL',NJ:'NJD',WAS:'WSH',MON:'MTL',UTAH:'UTA'};
             const norm=x=>aliases[x]||x;
-            const s=await get('https://api-web.nhle.com/v1/schedule/'+date);
+            const localScheduleDate=new Date(Date.parse(c.date)-86400000).toISOString().slice(0,10);
+            const s=await get('https://api-web.nhle.com/v1/schedule/'+localScheduleDate);
             const games=(s.gameWeek||[]).flatMap(d=>d.games||[]);
             const aliases2={...aliases,VEG:'VGK',PHO:'ARI',CLB:'CBJ',CAL:'CGY',WIN:'WPG',ANA:'ANA',NYI:'NYI',NYR:'NYR'};
             const n=x=>aliases2[String(x||'').toUpperCase()]||String(x||'').toUpperCase();
