@@ -28,10 +28,13 @@ async function context(viewport={width:1920,height:1080},initial={}){
  await ctx.addInitScript(initial=>{window.__MOCK_WRITES__=[];window.__MOCK_ASSIGN__={};window.__INITIAL_ASSIGNMENTS__=initial;window.__FX_STARTS__=[];},initial);
  await ctx.route('**/*',route=>{
   const url=new URL(route.request().url());
-  const shared=url.pathname.match(/^\/(fx|sync)\/(\w+)\/(\d+)$/);
-  if(url.hostname==='man-cave-nhl-preview-relay.onrender.com'&&shared){
-   requests++;const [,kind,league,event]=shared,h=packet(event),since=Number(url.searchParams.get('since')||0),data=kind==='fx'?{snapshots:since?h.filter(x=>x.seq>since):h.slice(-1)}:h.at(-1);
-   return route.fulfill({status:failed?503:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({league,event,serverNow:mockNow,...data})});
+  if(url.hostname==='man-cave-room-feed.broncos5523.workers.dev'&&url.pathname==='/clock'){
+   return route.fulfill({status:failed?503:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({serverNow:mockNow})});
+  }
+  const shared=url.pathname.match(/^\/(feed|fx|sync)\/(\w+)\/(\d+)$/);
+  if(['man-cave-nhl-preview-relay.onrender.com','man-cave-room-feed.broncos5523.workers.dev'].includes(url.hostname)&&shared){
+   requests++;const [,kind,league,event]=shared,h=packet(event),since=Number(url.searchParams.get('since')||0),data=kind==='sync'?h.at(-1):{snapshots:since?h.filter(x=>x.seq>since):h.slice(-1)};
+   return route.fulfill({status:failed?503:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({ok:true,league,event,serverNow:mockNow,snapshotValidatedAt:mockNow,latestSeq:h.at(-1).seq,pollAfterMs:4000,baseline:!since,provider:{mode:'primary',fastEvents:false},...data})});
   }
   if(url.hostname==='site.api.espn.com'&&url.pathname.endsWith('/summary')){
    requests++;return route.fulfill({status:failed?503:200,contentType:'application/json',body:JSON.stringify(feeds.get(url.searchParams.get('event'))||{})});
@@ -59,7 +62,7 @@ try{
  for(const side of ['left','right','analytics']){
   const ctx=await context();contexts.push(ctx);const page=await ctx.newPage();pages.push(page);page.on('pageerror',e=>errors.push(String(e)));
   const time=new Date('2026-12-09T15:00:00Z');await page.clock.install({time});await page.clock.pauseAt(new Date(time.getTime()+1000));
-  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?realtime=0&fxRelease='+release);
+  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?feed=cloudflare&fxRelease='+release);
   await until(page,side=>!!window.__MOCK_ASSIGN__['screens/'+side],side);
   await page.evaluate(()=>{
    for(const name of ['ManCaveTouchdownFX','ManCaveNHLGoalFX']){
@@ -94,7 +97,7 @@ try{
  for(const p of pages){assert.equal(await p.frameLocator('#board').locator('.tdfx').count(),0);assert.equal((await p.evaluate(()=>window.__MOCK_WRITES__)).length,0);}
  console.log('PASS touchdown receivers: matched UTC start across both wings and Analytics, master delay, scoring receiver headshot fallback, eight-second cleanup, original boards and zero real Firebase writes');
 
- feeds.set('401999001',football({score:12,plays:['td-1','td-2']}));await advance(pages,2000);
+ feeds.set('401999001',football({score:12,plays:['td-1','td-2']}));await advance(pages,5000);
  for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().queued===1);
  for(let i=0;i<pages.length;i++)await assign(pages[i],['left','right','analytics'][i],{...footballAssignment(['left','right','analytics'][i]),touchdownFX:{enabled:false}});
  await advance(pages,20000);
@@ -240,7 +243,7 @@ try{
  const zeroNext=structuredClone(zeroBase);
  zeroNext.drives.current.plays=[{id:'zero-int',type:{text:'Pass Interception Return'},text:'Pass intercepted by defense',period:{number:2},clock:{displayValue:'07:09'}}];
  const zeroCounts=await Promise.all(pages.map(p=>p.evaluate(()=>window.__FX_STARTS__.length)));
- feeds.set(zeroEvent,zeroNext);await advance(pages,3000);
+ feeds.set(zeroEvent,zeroNext);await advance(pages,5000);
  for(const page of pages)await until(page,()=>window.ManCaveGameDayFX.getState().queued===1);
  const releaseAt=journal.get(zeroEvent).at(-1).releaseAt;
  await pages[0].evaluate(()=>Object.defineProperty(document.getElementById('board'),'contentDocument',{configurable:true,get:()=>null}));
@@ -271,7 +274,7 @@ try{
   });
   await ctx.route('https://man-cave-realtime-engine.onrender.com/realtime/v1/clock',r=>r.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({serverNow:mockNow})}));
   const page=await ctx.newPage();realtimePages.push(page);const t=new Date(mockNow);await page.clock.install({time:t});await page.clock.pauseAt(t);
-  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?fxRelease='+release);
+  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?feed=render&fxRelease='+release);
   await until(page,()=>window.__PUSH_STREAMS__.some(x=>!x.closed&&x.handlers.football));
   await page.frameLocator('#board').locator('body').waitFor({state:'attached'});
   await page.waitForFunction(()=>{const w=document.getElementById('board').contentWindow;return w?.ManCaveSync?.managed===true});
@@ -366,7 +369,7 @@ try{
   await ctx.addInitScript(()=>{window.__PUSH_STREAMS__=[];window.EventSource=class{constructor(url){this.url=url;this.handlers={};window.__PUSH_STREAMS__.push(this)}addEventListener(name,fn){this.handlers[name]=fn}close(){this.closed=true}}});
   await ctx.route('https://man-cave-realtime-engine.onrender.com/realtime/v1/clock',r=>r.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({serverNow:mockNow})}));
   const page=await ctx.newPage();collegePages.push(page);const t=new Date(mockNow);await page.clock.install({time:t});await page.clock.pauseAt(t);
-  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?fxRelease='+release);
+  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?feed=render&fxRelease='+release);
   await until(page,()=>window.__PUSH_STREAMS__.some(x=>!x.closed&&x.handlers.football&&x.url.includes('/college-football/')));
   await page.waitForFunction(()=>{const w=document.getElementById('board').contentWindow;return w?.ManCaveSync?.managed===true});
  }
@@ -399,7 +402,7 @@ try{
   await c.addInitScript(()=>{window.__PUSH_STREAMS__=[];window.EventSource=class{constructor(url){this.url=url;this.handlers={};window.__PUSH_STREAMS__.push(this)}addEventListener(n,f){this.handlers[n]=f}close(){this.closed=true}}});
   await c.route('https://man-cave-realtime-engine.onrender.com/realtime/v1/clock',r=>r.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({serverNow:mockNow})}));
   const page=await c.newPage();mlbPages.push(page);const t=new Date(mockNow);await page.clock.install({time:t});await page.clock.pauseAt(t);
-  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?fxRelease='+release);
+  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?feed=render&fxRelease='+release);
   await until(page,()=>window.__PUSH_STREAMS__.some(x=>!x.closed&&x.handlers.baseball&&x.url.includes('/baseball/')));
  }
  const pushMLB=async(d,seq)=>{for(const page of mlbPages)await page.evaluate(({d,seq,event})=>{const packet={league:'mlb',event,serverNow:seq,provider:{mode:'primary'},snapshots:[{seq,releaseAt:seq+2000,summary:d}]};window.__PUSH_STREAMS__.filter(x=>!x.closed).forEach(x=>x.handlers.baseball?.({data:JSON.stringify(packet)}));},{d,seq,event:mlbEvent})};
@@ -428,7 +431,7 @@ try{
   await c.addInitScript(()=>{window.__PUSH_STREAMS__=[];window.EventSource=class{constructor(url){this.url=url;this.handlers={};window.__PUSH_STREAMS__.push(this)}addEventListener(n,f){this.handlers[n]=f}close(){this.closed=true}}});
   await c.route('https://man-cave-realtime-engine.onrender.com/realtime/v1/clock',r=>r.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({serverNow:mockNow})}));
   const page=await c.newPage();nbaPages.push(page);const t=new Date(mockNow);await page.clock.install({time:t});await page.clock.pauseAt(t);
-  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?syncdebug=1&fxRelease='+release);
+  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?feed=render&syncdebug=1&fxRelease='+release);
   await until(page,()=>window.__PUSH_STREAMS__.some(x=>!x.closed&&x.handlers.basketball));
  }
  const pushNBA=async(d,seq)=>{for(const page of nbaPages)await page.evaluate(({d,seq,event})=>{const packet={league:'nba',event,serverNow:seq,provider:{mode:'primary'},snapshots:[{seq,releaseAt:seq+2000,summary:d}]};window.__PUSH_STREAMS__.filter(x=>!x.closed).forEach(x=>x.handlers.basketball?.({data:JSON.stringify(packet)}));},{d,seq,event:nbaEvent})};
@@ -552,7 +555,7 @@ try{
   await c.addInitScript(()=>{window.__PUSH_STREAMS__=[];window.EventSource=class{constructor(url){this.url=url;this.handlers={};window.__PUSH_STREAMS__.push(this)}addEventListener(n,f){this.handlers[n]=f}close(){this.closed=true}}});
   await c.route('https://man-cave-realtime-engine.onrender.com/realtime/v1/clock',r=>r.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({serverNow:mockNow})}));
   const page=await c.newPage();wnbaPages.push(page);const t=new Date(mockNow);await page.clock.install({time:t});await page.clock.pauseAt(t);
-  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?fxRelease='+release);
+  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?feed=render&fxRelease='+release);
   await until(page,()=>window.__PUSH_STREAMS__.some(x=>!x.closed&&x.handlers.basketball));
  }
  const pushWNBA=async(d,seq)=>{for(const page of wnbaPages)await page.evaluate(({d,seq,event})=>{const packet={league:'wnba',event,serverNow:seq,provider:{mode:'primary'},snapshots:[{seq,releaseAt:seq+2000,summary:d}]};window.__PUSH_STREAMS__.filter(x=>!x.closed).forEach(x=>x.handlers.basketball?.({data:JSON.stringify(packet)}));},{d,seq,event:wnbaEvent})};
@@ -582,7 +585,7 @@ try{
   await c.addInitScript(()=>{window.__PUSH_STREAMS__=[];window.EventSource=class{constructor(url){this.url=url;this.handlers={};window.__PUSH_STREAMS__.push(this)}addEventListener(n,f){this.handlers[n]=f}close(){this.closed=true}}});
   await c.route('https://man-cave-realtime-engine.onrender.com/realtime/v1/clock',r=>r.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({serverNow:mockNow})}));
   const page=await c.newPage();cbbPages.push(page);const t=new Date(mockNow);await page.clock.install({time:t});await page.clock.pauseAt(t);
-  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?fxRelease='+release);
+  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?feed=render&fxRelease='+release);
   await until(page,()=>window.__PUSH_STREAMS__.some(x=>!x.closed&&x.handlers.basketball));
  }
  const pushCBB=async(d,seq)=>{for(const page of cbbPages)await page.evaluate(({d,seq,event})=>{const packet={league:'cbb',event,serverNow:seq,provider:{mode:'primary'},snapshots:[{seq,releaseAt:seq+2000,summary:d}]};window.__PUSH_STREAMS__.filter(x=>!x.closed).forEach(x=>x.handlers.basketball?.({data:JSON.stringify(packet)}));},{d,seq,event:cbbEvent})};
@@ -713,7 +716,7 @@ try{
  await rp.evaluate(()=>window.__MOCK_ASSIGN__['.info/connected'](true));
  await until(rp,()=>window.__MOCK_WRITES__.some(x=>x.path==='receiverStatus/left'));
  const report=await rp.evaluate(()=>window.__MOCK_WRITES__.find(x=>x.path==='receiverStatus/left').value);
- assert.equal(report.revision,'R7');assert.equal(report.refreshId,valid.id);assert.equal(report.diagnostics.schema,1);
+ assert.equal(report.revision,'R8');assert.equal(report.refreshId,valid.id);assert.equal(report.diagnostics.schema,1);
  await phone.evaluate(report=>window.__MOCK_ASSIGN__['receiverStatus']({left:report}),report);
  assert.match(await phone.locator('#receiverManagement').textContent(),/Refresh confirmed/);
  await phone.evaluate(report=>window.__MOCK_ASSIGN__['receiverStatus']({left:{...report,diagnostics:{schema:1,feed:{game:'nfl:401999001',transport:'push'},events:[{at:Date.now(),stage:'mounted',league:'nfl',kind:'touchdown',event:'fixture-diag',lateMs:15}]}}}),report);
