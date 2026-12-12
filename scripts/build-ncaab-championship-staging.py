@@ -59,8 +59,20 @@ def parse(raw):
 def main():
     raw=acquire();rows=parse(raw);status=collections.Counter(r["status"] for r in rows)
     assert status=={"recognized":86,"vacated":1,"canceled":1}
+    schools=collections.defaultdict(lambda:{"recognizedTitles":[],"runnerUpYears":[],"vacatedWins":[]})
+    for r in rows:
+        if r["status"]=="canceled":continue
+        winner=r["onCourtWinner"];runner=r["runnerUp"]
+        schools[winner]["recognizedTitles" if r["status"]=="recognized" else "vacatedWins"].append(r["year"])
+        schools[runner]["runnerUpYears"].append(r["year"])
+    school_records=[{"sourceSchoolName":name,**v,"recognizedTitleCount":len(v["recognizedTitles"])} for name,v in schools.items()]
+    school_records.sort(key=lambda v:(-v["recognizedTitleCount"],v["sourceSchoolName"]))
+    assert sum(r["recognizedTitleCount"] for r in school_records)==86
+    assert sum(len(r["runnerUpYears"]) for r in school_records)==87
+    assert sum(len(r["vacatedWins"]) for r in school_records)==1
+    # Source names are deliberately not merged into ESPN IDs by guessed aliases.
     # Factual fields only; no copied articles, videos or source HTML retained.
-    report={"league":"NCAAB","scope":"NCAA Division I men's tournament championship game","firstYear":1939,"lastYear":2026,"counts":dict(status),"source":URL,"sourceSha256":hashlib.sha256(raw).hexdigest(),"productionPromotionAllowed":False,"policy":"Preserve on-court result and official title status separately; vacated title not awarded to runner-up. 2020 canceled. No pre-NCAA, NIT, conference or other championships claimed. Awards not included. Source use and publication review required.","rows":rows}
+    report={"league":"NCAAB","scope":"NCAA Division I men's tournament championship game","firstYear":1939,"lastYear":2026,"counts":dict(status),"source":URL,"sourceSha256":hashlib.sha256(raw).hexdigest(),"productionPromotionAllowed":False,"policy":"Preserve on-court result and official title status separately; vacated title not awarded to runner-up. 2020 canceled. No pre-NCAA, NIT, conference or other championships claimed. Awards not included. Source use and publication review required.","rows":rows,"schoolRecords":school_records,"schoolIdentityPolicy":"Exact NCAA source labels; historical aliases not automatically merged."}
     OUT.mkdir(parents=True,exist_ok=True);(OUT/"championships.json").write_text(json.dumps(report,ensure_ascii=False,separators=(",",":"))+"\n")
-    print("NCAAB_CHAMPIONSHIP_STAGING",json.dumps({k:v for k,v in report.items() if k!="rows"},sort_keys=True),flush=True)
+    print("NCAAB_CHAMPIONSHIP_STAGING",json.dumps({k:v for k,v in report.items() if k not in ("rows","schoolRecords")},sort_keys=True),flush=True)
 if __name__=="__main__":main()
