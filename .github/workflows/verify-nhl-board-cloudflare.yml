@@ -16,7 +16,9 @@ jobs:
         with:
           node-version: '24'
       - run: npm install --prefix "$RUNNER_TEMP/nhl-preview" --no-save --package-lock=false playwright
-      - run: "$RUNNER_TEMP/nhl-preview/node_modules/.bin/playwright" install chromium
+      - name: Install Chromium
+        run: |
+          "$RUNNER_TEMP/nhl-preview/node_modules/.bin/playwright" install chromium
       - name: Verify actual published board against archived official game
         env:
           PLAYWRIGHT_ROOT: ${{ runner.temp }}/nhl-preview/node_modules/playwright
