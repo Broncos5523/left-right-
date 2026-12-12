@@ -22,7 +22,9 @@ def query(c,op,**p):
     gt=int(p.get("gameType",2))
     if gt not in (2,3):raise ValueError("Choose regular season (2) or playoffs (3)")
     y=int(p.get("seasonStart",0))
-    if y and not 1917<=y<=1936:raise ValueError("Season outside staged coverage")
+    first,last=c.execute("SELECT MIN(season_start),MAX(season_start) FROM games").fetchone()
+    if first is None or last is None:raise ValueError("No staged historical coverage")
+    if y and not first<=y<=last:raise ValueError("Season outside staged coverage")
     if op=="search":
         kind=p.get("kind","player")
         if kind not in ("player","team"):raise ValueError("Invalid entity type")
@@ -53,7 +55,7 @@ def query(c,op,**p):
         scope=("team-season" if y else "team-observed-period") if tid else ("season" if y else "observed-period")
         out=rows(c,"""SELECT entity_id,metric,value,games_with_metric,coverage_status FROM observed_totals WHERE role=? AND scope=? AND game_type=? AND season_start=? AND team_id=? AND metric=? ORDER BY value DESC,entity_id LIMIT ? OFFSET ?""",(role,scope,gt,y,tid,metric,limit,offset))
     else:raise ValueError("Unknown operation")
-    return {"operation":op,"coverage":"observed source reports, 1917–18 through 1936–37; not complete careers","productionDeployed":False,"limit":limit,"offset":offset,"data":out}
+    return {"operation":op,"coverage":f"observed source reports, {first}–{last+1}; not complete careers","firstSeasonStart":first,"lastSeasonStart":last,"productionDeployed":False,"limit":limit,"offset":offset,"data":out}
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--db",type=pathlib.Path,default=DEFAULT);ap.add_argument("--self-test",action="store_true");ap.add_argument("--request",default='{"operation":"search","q":"Frank"}');a=ap.parse_args()
     with connect(a.db) as c:
@@ -73,5 +75,5 @@ def main():
         for bad in [{"id":"1;DROP TABLE games"},{"id":"1","gameType":99},{"id":"1","seasonStart":1900}]:
             try:query(c,"player",**bad);raise AssertionError("bad request accepted")
             except ValueError:pass
-        print("NHL_STAGING_QUERY_CONTRACT",json.dumps({"sourceDatabaseRun":48995960818,"operations":["search","player","team","game","leaders"],"testsPassed":["player search and totals","team search and history","box score retrieval","unplayed forfeit has no facts","leader ordering","literal search escaping","pagination cap","read-only database","invalid input rejection"],"productionDeployed":False}),flush=True)
+        print("NHL_STAGING_QUERY_CONTRACT",json.dumps({"sourceDatabaseRun":json.loads(c.execute("SELECT value FROM metadata WHERE key='sourceRun'").fetchone()[0]),"operations":["search","player","team","game","leaders"],"testsPassed":["player search and totals","team search and history","box score retrieval","unplayed forfeit has no facts","leader ordering","literal search escaping","pagination cap","read-only database","invalid input rejection"],"productionDeployed":False}),flush=True)
 if __name__=="__main__":main()
