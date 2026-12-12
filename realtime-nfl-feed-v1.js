@@ -83,7 +83,7 @@ async function edgePoll(s,gen){
   const p=await shared.packet(s.league,s.event,s.recovering?0:s.latest?.seq||0,controller.signal);
   if(!valid())return;
   if(p.league!==s.league||String(p.event)!==s.event||!Array.isArray(p.snapshots)||p.provider?.mode==='degraded')throw Error('Invalid shared feed');
-  s.offset=shared.clockOffset();s.sourceTransport='cloudflare-shared-json';
+  s.offset=shared.clockOffset();s.clockRttMs=shared.clockRttMs?.()??null;s.sourceTransport='cloudflare-shared-json';
   const baseline=s.recovering||!s.latest||p.baseline||p.reset;
   for(const raw of p.snapshots){
    if(!Number.isFinite(raw.seq)||!Number.isFinite(raw.releaseAt)||raw.releaseAt<raw.seq||String(raw.summary?.header?.id)!==s.event)throw Error('Invalid snapshot');
