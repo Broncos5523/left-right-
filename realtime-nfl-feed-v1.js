@@ -44,11 +44,20 @@ async function start(s){
      remember(s,packet);for(const l of [...s.listeners])try{l.packet(packet)}catch(error){console.warn('Realtime consumer',error)}
      return;
     }
+    const canEarly=s.state==='push'&&!!s.latest;
     arm(s,gen);s.failures=0;notify(s,'push');
     for(const raw of fresh){
      if(raw.seq<=(s.latest?.seq||0))continue;
      const packet={...raw,localReleaseAt:raw.releaseAt-s.offset,localObservedAt:raw.seq-s.offset};
      remember(s,packet);for(const l of [...s.listeners])try{l.packet(packet)}catch(error){console.warn('Realtime consumer',error)}
+    }
+    if(canEarly&&s.league==='nba'&&qs.get('nbaFast')==='1'){
+     const now=Date.now()+s.offset;
+     const early=p.provider?.nbaCoreShadow?.earlyBasketEvents;
+     if(Array.isArray(early))for(const r of early.slice(-12)){
+      if(r?.source!=='espn-core'||!String(r.id||'').startsWith(s.event)||String(r.play?.id)!==String(r.id)||!Number.isFinite(r.observedAt)||!Number.isFinite(r.releaseAt)||!Number.isFinite(r.expiresAt)||r.releaseAt<r.observedAt||r.expiresAt<=now||r.observedAt>now+5000)continue;
+      try{g.dispatchEvent(new CustomEvent('mancave-nba-early-basket',{detail:{...r,event:s.event,localReleaseAt:r.releaseAt-s.offset,localExpiresAt:r.expiresAt-s.offset}}))}catch{}
+     }
     }
    }catch(error){fail(s,String(error.message||error))}
   });

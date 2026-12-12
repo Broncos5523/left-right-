@@ -1,0 +1,21 @@
+name: Verify NBA Core wing pilot
+on:
+  push:
+    branches: [nba-core-wing-pilot]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: npm install --no-save --no-package-lock playwright && npx playwright install --with-deps chromium
+      - name: Run all receiver browser fixtures
+        run: |
+          python -m http.server 8878 > /tmp/nba-pilot-http.log 2>&1 &
+          node tests/game-day-fx-browser.mjs

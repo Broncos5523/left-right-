@@ -428,7 +428,7 @@ try{
   await c.addInitScript(()=>{window.__PUSH_STREAMS__=[];window.EventSource=class{constructor(url){this.url=url;this.handlers={};window.__PUSH_STREAMS__.push(this)}addEventListener(n,f){this.handlers[n]=f}close(){this.closed=true}}});
   await c.route('https://man-cave-realtime-engine.onrender.com/realtime/v1/clock',r=>r.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({serverNow:mockNow})}));
   const page=await c.newPage();nbaPages.push(page);const t=new Date(mockNow);await page.clock.install({time:t});await page.clock.pauseAt(t);
-  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?syncdebug=1&fxRelease='+release);
+  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?syncdebug=1&nbaFast=1&fxRelease='+release);
   await until(page,()=>window.__PUSH_STREAMS__.some(x=>!x.closed&&x.handlers.basketball));
  }
  const pushNBA=async(d,seq)=>{for(const page of nbaPages)await page.evaluate(({d,seq,event})=>{const packet={league:'nba',event,serverNow:seq,provider:{mode:'primary'},snapshots:[{seq,releaseAt:seq+2000,summary:d}]};window.__PUSH_STREAMS__.filter(x=>!x.closed).forEach(x=>x.handlers.basketball?.({data:JSON.stringify(packet)}));},{d,seq,event:nbaEvent})};
@@ -496,6 +496,23 @@ try{
  await advance(nbaPages,2000);
  assert.equal(await nbaPages[0].frameLocator('#board').locator('#nbaFlash.active .f-pts').textContent(),'10PTS');
  console.log('PASS NBA grouped scoring plays and explicit substitution despite incomplete active flags');
+ await advance(nbaPages,9000);
+ const earlyNBA=cumulativeNBA(12).plays.at(-1);
+ const earlyAt=mockNow;
+ for(const page of nbaPages)await page.evaluate(({event,play,at})=>{
+  const record={id:play.id,source:'espn-core',play,scoreboard:{away:12,home:0},boxscoreStatus:'not-yet-reconciled',observedAt:at,releaseAt:at+2000,expiresAt:at+10000};
+  window.__PUSH_STREAMS__.filter(x=>!x.closed).forEach(x=>x.handlers.basketball?.({data:JSON.stringify({league:'nba',event,serverNow:at,provider:{mode:'primary',nbaCoreShadow:{earlyBasketEvents:[record]}},snapshots:[]})}));
+ },{event:nbaEvent,play:earlyNBA,at:earlyAt});
+ await advance(nbaPages,2400);
+ assert.equal(await nbaPages[0].frameLocator('#board').locator('#nbaFlash.active').count(),1,'Core event animates before Summary');
+ assert.equal(await nbaPages[0].frameLocator('#board').locator('.score').textContent(),'10','Pilot must not mutate persistent scoreboard');
+ assert.equal(await nbaPages[1].frameLocator('#board').locator('#nbaFlash.active').count(),0);
+ await advance(nbaPages,8500);
+ await pushNBA(cumulativeNBA(12),mockNow);await advance(nbaPages,2400);
+ assert.equal(await nbaPages[0].frameLocator('#board').locator('.score').textContent(),'12');
+ assert.equal(await nbaPages[0].frameLocator('#board').locator('#nbaFlash.active').count(),0,'Summary catch-up must not replay Core event');
+ console.log('PASS opt-in Core basket event, untouched persistent scoreboard, correct wing and deduplication');
+
 
 
  // WNBA: actual assigned locked wing and analytics documents, identical release clock.
