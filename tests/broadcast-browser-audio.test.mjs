@@ -6,7 +6,7 @@ import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const {chromium}=require('playwright');
 const html=readFileSync(new URL('../tools/browser-audio-check.html',import.meta.url),'utf8');
-let server,browser,base;
+let server,browser,tabContext,base;
 const fixture='<!doctype html><title>Man Cave Original Tone</title><button id="play">Play original tone</button><script>document.querySelector("button").onclick=async()=>{window.toneContext=new AudioContext();await toneContext.resume();const o=toneContext.createOscillator(),g=toneContext.createGain();g.gain.value=.15;o.frequency.value=440;o.connect(g);g.connect(toneContext.destination);o.start();};</script>';
 before(async()=>{
  server=createServer((req,res)=>{
@@ -15,13 +15,15 @@ before(async()=>{
  });
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  base=`http://127.0.0.1:${server.address().port}`;
- browser=await chromium.launch({headless:true,ignoreDefaultArgs:['--mute-audio'],...(process.env.BROADCAST_CHROMIUM_PATH?{executablePath:process.env.BROADCAST_CHROMIUM_PATH}:{}),
+ browser=await chromium.launch({headless:false,ignoreDefaultArgs:['--mute-audio'],...(process.env.BROADCAST_CHROMIUM_PATH?{executablePath:process.env.BROADCAST_CHROMIUM_PATH}:{}),
   args:['--no-sandbox','--enable-usermedia-screen-capturing','--auto-select-tab-capture-source-by-title=Man Cave Original Tone',
         '--autoplay-policy=no-user-gesture-required']});
+ tabContext=await browser.newContext();
 });
 after(async()=>{await browser?.close();await new Promise(resolve=>server?.close(resolve))});
 async function pageWith(script){
- const page=await browser.newPage();if(script)await page.addInitScript(script);await page.goto(base);return page;
+ const page=await tabContext.newPage();if(script)await page.addInitScript(script);
+ await page.goto(new URL('../tools/browser-audio-check.html',import.meta.url).href);return page;
 }
 const fakeStream=({surface='browser',audio=true,suppressed=true}={})=>`(()=>{
  const canvas=document.createElement('canvas');const video=canvas.captureStream(10).getVideoTracks()[0];
@@ -32,12 +34,17 @@ const fakeStream=({surface='browser',audio=true,suppressed=true}={})=>`(()=>{
 })()`;
 
 test('owned tone passes actual Chromium tab-audio capture without recording or network upload',async()=>{
- const source=await browser.newPage();await source.goto(base+'/fixture');await source.click('#play');
- const page=await pageWith();const requests=[];
+ const source=await tabContext.newPage();await source.goto(base+'/fixture');await source.click('#play');
+ const page=await pageWith(()=>{
+  const original=navigator.mediaDevices.getDisplayMedia.bind(navigator.mediaDevices);
+  navigator.mediaDevices.getDisplayMedia=async options=>{
+   try{return await original(options)}catch(error){window.captureTestError={name:error.name,message:error.message};throw error}
+  };
+ });const requests=[];
  page.on('request',req=>requests.push(req.url()));
  await page.click('#start');
  await page.waitForFunction(()=>['Audio received','No sound detected','Audio check could not start','Quiet playback was not confirmed','Choose a browser tab'].includes(document.querySelector('#status').textContent),undefined,{timeout:20000});
- assert.equal(await page.textContent('#status'),'Audio received');
+ assert.equal(await page.textContent('#status'),'Audio received',JSON.stringify(await page.evaluate(()=>window.captureTestError||null)));
  const result=JSON.parse(await page.inputValue('#report'));
  assert.equal(result.signalDetected,true);assert.equal(result.localPlaybackSuppressed,true);
  assert.equal(result.audioSaved,false);assert.equal(result.audioSent,false);
