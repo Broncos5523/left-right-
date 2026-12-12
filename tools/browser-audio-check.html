@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Man Cave — Silent Audio Check</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080b12;color:#edf4ff;font:16px/1.55 system-ui,-apple-system,Arial,sans-serif;min-height:100vh;padding:36px 18px}main{max-width:760px;margin:auto}.brand{font-size:12px;letter-spacing:.16em;color:#9baecb;font-weight:800}.tag{display:inline-block;font-size:12px;color:#57e6c4;background:#113c36;border:1px solid #205c50;padding:4px 10px;border-radius:99px;margin-top:22px}h1{font-size:clamp(30px,6vw,48px);line-height:1.1;margin:18px 0 12px;letter-spacing:-.035em}p{color:#aebed5}.card{padding:24px;background:#111927;border:1px solid #25344b;border-radius:20px;margin:26px 0;box-shadow:0 16px 60px #0004}.steps{display:grid;gap:12px;padding-left:24px;color:#d4deed}.steps li{padding-left:4px}.status{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}.dot{width:10px;height:10px;border-radius:100%;background:#7b8ca8;flex:none}.dot[data-state=checking]{background:#f7c968}.dot[data-state=passed]{background:#53e5b5}.dot[data-state=blocked]{background:#ff957d}.meter{height:32px;border-radius:8px;background:#060c16;margin:22px 0 10px;overflow:hidden;border:1px solid #26354c}.fill{height:100%;width:0;background:linear-gradient(90deg,#2585fa,#53e5b5);transition:width .1s}.row{display:flex;justify-content:space-between;gap:12px;color:#93a8c6;font-size:13px}.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:13px 20px;cursor:pointer;min-height:50px}button:focus-visible{outline:3px solid #fff;outline-offset:4px}button.primary{background:#60dfc0;color:#061813}button.secondary{color:#e8effb;background:#243248}button:disabled{opacity:.4;cursor:default}#message{min-height:48px;margin-bottom:0}.foot{font-size:13px}.boundary{border-top:1px solid #29374b;margin-top:22px;padding-top:18px;display:grid;gap:6px;color:#95a9c7;font-size:13px}.boundary strong{color:#d6e2f2}textarea{display:block;width:100%;min-height:165px;margin-top:14px;background:#080f1a;color:#d7e7ff;border:1px solid #425777;border-radius:9px;padding:12px;font:12px/1.5 monospace}[hidden]{display:none!important}@media(max-width:480px){body{padding-top:22px}.card{padding:19px}.buttons button{flex:1}}
+</style>
+<main>
+ <div class="brand">MAN CAVE SPORTS BOOK</div>
+ <span class="tag">LAPTOP AUDIO CHECK</span>
+ <h1>Hear the game.<br>Keep the laptop quiet.</h1>
+ <p>A short check that the selected browser tab supplies sound while its local playback is suppressed.</p>
+ <ol class="steps">
+  <li>Use <strong>desktop Chrome</strong>. Mute the laptop’s speakers, leave the source player’s sound on, and play it in another tab.</li>
+  <li>Select <strong>Start audio check</strong>, choose that tab, and enable <strong>Share tab audio</strong>.</li>
+  <li>Keep this page open for the 12-second check. Copy the result when it finishes.</li>
+ </ol>
+ <section class="card" aria-label="Audio check">
+  <div class="status"><span class="dot" id="dot"></span><span id="status" role="status" aria-live="polite">Ready to check</span></div>
+  <div class="meter" role="meter" aria-label="Incoming audio level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter"><div class="fill" id="fill"></div></div>
+  <div class="row"><span id="signal">Waiting for a shared tab</span><span id="remaining">12-second check</span></div>
+  <p id="message">Your browser will ask which tab to share. Only the selected tab is checked.</p>
+  <div class="buttons"><button class="primary" id="start" type="button">Start audio check</button><button class="secondary" id="stop" type="button" disabled>Stop</button><button class="secondary" id="copy" type="button" hidden>Copy result</button></div>
+  <textarea id="report" readonly hidden aria-label="Audio check result"></textarea>
+  <div class="boundary"><span><strong>Speech recognition:</strong> not connected in this check</span><span><strong>TV effects:</strong> off</span></div>
+ </section>
+ <p class="foot">Sound is checked on this device. No sound or video is saved or sent. A passing result confirms signal availability, not live recognition accuracy or TV timing.</p>
+</main>
+<script>
+(()=>{
+'use strict';
+const DURATION_MS=12000, RMS_LIMIT=.003;
+const el=id=>document.getElementById(id);
+let generation=0, stream=null, context=null, source=null, analyser=null, sink=null;
+let interval=null, deadline=null, busy=false, result=null, began=0, windows=0, active=0, peakRms=0;
+const stopTracks=s=>{for(const track of s?.getTracks?.()||[])try{track.stop()}catch{}};
+function release(){
+ clearInterval(interval);clearTimeout(deadline);interval=deadline=null;
+ stopTracks(stream);stream=null;
+ for(const node of [source,analyser,sink])try{node?.disconnect()}catch{}
+ source=analyser=sink=null;
+ const old=context;context=null;
+ if(old&&old.state!=='closed')old.close().catch(()=>{});
+}
+function state(title,message,kind='idle'){
+ el('status').textContent=title;el('message').textContent=message;el('dot').dataset.state=kind;
+}
+function controls(){el('start').disabled=busy;el('stop').disabled=!busy;el('copy').hidden=!result}
+function stop(message='The audio check was stopped.'){
+ generation++;busy=false;release();
+ el('fill').style.width='0%';el('meter').setAttribute('aria-valuenow','0');
+ if(!result){state('Stopped',message);el('signal').textContent='No capture running';el('remaining').textContent='12-second check'}
+ controls();
+}
+function blocked(title,message){
+ generation++;busy=false;release();state(title,message,'blocked');
+ el('signal').textContent='No capture running';controls();
+}
+function finish(){
+ if(!busy)return;
+ const elapsed=(performance.now()-began)/1000;
+ result={check:'selected-browser-tab-audio',signalDetected:active>=3,localPlaybackSuppressed:true,
+         tabCaptureVerified:true,measurementWindows:windows,nonSilentWindows:active,
+         peakRms:Number(peakRms.toFixed(6)),elapsedSeconds:Number(elapsed.toFixed(3)),
+         audioSaved:false,audioSent:false,speechRecognitionConnected:false,takeoverAuthorized:false};
+ generation++;busy=false;release();
+ state(result.signalDetected?'Audio received':'No sound detected',result.signalDetected?
+       'The selected tab supplied sound and the browser confirmed local playback suppression. Copy this result for the next step.':
+       'The browser shared a silent audio track. Check that your source is playing and that Share tab audio is enabled, then try again.',
+       result.signalDetected?'passed':'blocked');
+ el('signal').textContent=result.signalDetected?'Sound detected':'Silent audio track';
+ el('remaining').textContent='Check complete';el('report').value=JSON.stringify(result,null,2);controls();
+}
+async function start(){
+ if(busy)return;
+ if(!window.isSecureContext||!navigator.mediaDevices?.getDisplayMedia||!window.AudioContext){
+  state('Use desktop Chrome','Open this file in Chrome on your laptop. This browser cannot run the selected-tab audio check.','blocked');return;
+ }
+ const token=++generation;
+ busy=true;result=null;el('report').hidden=true;el('copy').textContent='Copy result';el('fill').style.width='0%';
+ el('signal').textContent='Choose a browser tab';el('remaining').textContent='Waiting for your selection';controls();
+ state('Choose your audio tab','In Chrome’s picker, choose a browser tab and enable Share tab audio.','checking');
+ let incoming=null;
+ try{
+  const options={video:{displaySurface:'browser'},audio:{suppressLocalAudioPlayback:true},
+                 selfBrowserSurface:'exclude',systemAudio:'exclude',surfaceSwitching:'exclude',monitorTypeSurfaces:'exclude'};
+  const controller=window.CaptureController?new CaptureController():null;
+  if(controller)options.controller=controller;
+  incoming=await navigator.mediaDevices.getDisplayMedia(options);
+  if(token!==generation){stopTracks(incoming);return}
+  stream=incoming;
+  const video=stream.getVideoTracks(),audio=stream.getAudioTracks();
+  if(video.length!==1||video[0].getSettings().displaySurface!=='browser'){
+   blocked('Choose a browser tab','This check accepts a single browser tab. Start again and choose the tab playing your audio.');return;
+  }
+  if(audio.length!==1){blocked('Tab audio was not shared','Start again, select the audio tab and enable Share tab audio.');return}
+  if(audio[0].getSettings().suppressLocalAudioPlayback!==true){
+   blocked('Quiet playback was not confirmed','The browser did not confirm local playback suppression. Capture has stopped. Try the current desktop version of Chrome.');return;
+  }
+  if(controller)try{controller.setFocusBehavior('no-focus-change')}catch{}
+  context=new AudioContext();
+  await context.resume();
+  if(token!==generation)return;
+  if(context.state!=='running'){blocked('Audio processing is paused','Return to this page and start the check again.');return}
+  source=context.createMediaStreamSource(new MediaStream([audio[0]]));
+  analyser=context.createAnalyser();analyser.fftSize=2048;
+  sink=context.createGain();sink.gain.value=0;
+  source.connect(analyser);analyser.connect(sink);sink.connect(context.destination);
+  // The graph outputs zeros; it never plays captured audio to the speakers.
+  const samples=new Float32Array(analyser.fftSize);
+  for(const track of stream.getTracks())track.addEventListener('ended',()=>{
+   if(token===generation&&busy)blocked('Sharing ended','The selected tab stopped sharing. Start again when the source is available.');
+  },{once:true});
+  began=performance.now();windows=active=0;peakRms=0;
+  state('Checking tab audio','The browser confirmed quiet playback. Checking for incoming sound…','checking');
+  interval=setInterval(()=>{
+   if(token!==generation||!analyser)return;
+   analyser.getFloatTimeDomainData(samples);
+   const rms=Math.sqrt(samples.reduce((sum,x)=>sum+x*x,0)/samples.length);
+   windows++;if(rms>=RMS_LIMIT)active++;peakRms=Math.max(peakRms,rms);
+   const level=Math.round(Math.min(100,rms*500));
+   el('fill').style.width=level+'%';el('meter').setAttribute('aria-valuenow',String(level));
+   el('signal').textContent=rms>=RMS_LIMIT?'Sound detected':'Waiting for sound';
+   el('remaining').textContent=Math.max(0,Math.ceil((DURATION_MS-(performance.now()-began))/1000))+'s remaining';
+  },100);
+  deadline=setTimeout(finish,DURATION_MS);
+ }catch(error){
+  if(token!==generation){stopTracks(incoming);return}
+  const denied=error?.name==='NotAllowedError';
+  blocked(denied?'Sharing was cancelled':'Audio check could not start',denied?
+          'Nothing is being captured. Select Start audio check when you are ready to choose a tab.':
+          'Chrome could not supply the selected tab’s audio. Confirm the source is playing, then try again.');
+ }
+}
+el('start').addEventListener('click',start);el('stop').addEventListener('click',()=>stop());
+el('copy').addEventListener('click',async()=>{
+ if(!result)return;
+ try{await navigator.clipboard.writeText(JSON.stringify(result,null,2));el('copy').textContent='Result copied'}
+ catch{el('report').hidden=false;el('report').focus();el('report').select();el('copy').textContent='Select and copy result'}
+});
+window.addEventListener('pagehide',()=>stop());
+if(!window.isSecureContext||!navigator.mediaDevices?.getDisplayMedia||!window.AudioContext){
+ el('start').disabled=true;state('Use desktop Chrome','Open this file in Chrome on your laptop. Your phone or tablet can remain your controller.','blocked');
+}
+})();
+</script>
+</html>

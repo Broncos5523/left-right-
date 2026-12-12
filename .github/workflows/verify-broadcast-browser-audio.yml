@@ -1,0 +1,22 @@
+name: Broadcast laptop audio check
+on:
+  push:
+    branches: [broadcast-intelligence-lab]
+    paths:
+      - tools/browser-audio-check.html
+      - tests/broadcast-browser-audio.test.mjs
+      - .github/workflows/verify-broadcast-browser-audio.yml
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --ignore-scripts playwright@1.62.1
+      - run: npx playwright install --with-deps chromium --only-shell
+      - run: node --test tests/broadcast-browser-audio.test.mjs
