@@ -23,6 +23,22 @@ def main():
         try:
             if not robots.can_fetch(u.UA,url):raise RuntimeError("Robots policy denies source")
             raw=u.get(url,4000000);p=u.Text();p.feed(raw.decode("utf-8"));body=" ".join("".join(p.parts).split())
+            if key=="nolan-richardson":
+                # Some page variants omit the previous-winners heading. Verify each
+                # historical winner and school together with the year in either
+                # the release summary or the linked chronological recipient list.
+                assert re.search(re.escape(latest)+r" is the recipient of (?:the )?2026",body,re.I)
+                assert re.search(re.escape(school)+r"[’']s "+re.escape(latest),body,re.I)
+                expected=[(2024,"Jamal Shead","Houston",r"Jamal Shead"),(2025,"Henry Coleman III","Texas A&M",r"Henry Coleman,?\s+III")]
+                rows=[]
+                for year,name,team,pattern in expected:
+                    pair=pattern+r"\s*,\s*"+re.escape(team)
+                    assert re.search(pair+r"\s*\("+str(year)+r"\)",body,re.I) or re.search(str(year)+r":\s*"+pair,body,re.I),(year,name)
+                    rows.append({"year":year,"recipient":name,"school":team})
+                rows.append({"year":2026,"recipient":latest,"school":school})
+                assert {r["year"] for r in rows}==set(range(first,2027)) and len(rows)==3
+                series.append({"id":key,"award":award,"scope":scope,"source":url,"sourceSha256":hashlib.sha256(raw).hexdigest(),"firstYear":first,"lastYear":2026,"rows":rows,"sourceNotes":"Verify the chronological archive or dated winner summary, including punctuation variation in Henry Coleman III."})
+                continue
             before,after=body.split("PREVIOUS AWARD WINNERS",1)
             assert re.search(re.escape(latest)+r" is the recipient of (?:the )?2026",before,re.I)
             assert re.search(re.escape(school)+r"[’']s "+re.escape(latest),before,re.I)
