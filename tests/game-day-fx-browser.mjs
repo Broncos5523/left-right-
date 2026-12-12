@@ -481,6 +481,22 @@ try{
  for(const page of nbaPages){const d=await page.evaluate(()=>window.ManCaveRealtimeFeed.diagnostics());assert.equal(d.transport,'push');assert.equal(d.latestSeq,d.board.seq);assert.ok(Number.isFinite(d.receiveAfterObservationMs));assert.ok(Number.isFinite(d.clockRttMs));assert.ok(Number.isFinite(d.board.renderObservationMs));assert.match(await page.locator('#manCaveRealtimeDiagnostics').textContent(),/LOCAL TIMING/);}
  console.log('PASS opt-in receiver timing diagnostics: actual shared sequence, receipt, clock RTT and render observation');
  console.log('PASS NBA three-receiver fallback and automatic recovery: no historical flash, next basket animates');
+ // Explicit roster-resolved substitution despite a temporarily incomplete active five.
+ const subNBA=cumulativeNBA(6),roster=subNBA.boxscore.players[0].statistics[0].athletes;
+ roster[0].active=false;roster.push({active:false,athlete:{id:'199',displayName:'Fixture Reserve'},stats:['0','0','0']});
+ subNBA.plays.push({id:nbaEvent+'99',sequenceNumber:'99',team:{id:'2'},type:{text:'Substitution'},text:'Fixture Reserve enters the game for Fixture Player 0',period:{number:1},clock:{displayValue:'11:40'}});
+ await pushNBA(subNBA,mockNow);await advance(nbaPages,5000);
+ assert.equal(await nbaPages[0].frameLocator('#board').locator('#wingFxTakeover').count(),1);
+ assert.match(await nbaPages[0].frameLocator('#board').locator('#wingFxTakeover').textContent(),/SUBSTITUTION.*Fixture Player 0.*Fixture Reserve/);
+ assert.equal(await nbaPages[1].frameLocator('#board').locator('#wingFxTakeover').count(),0);
+ await advance(nbaPages,6000);
+ const batchNBA=cumulativeNBA(10);
+ await pushNBA(batchNBA,mockNow);await advance(nbaPages,2400);
+ assert.equal(await nbaPages[0].frameLocator('#board').locator('#nbaFlash.active .f-pts').textContent(),'8PTS');
+ await advance(nbaPages,2000);
+ assert.equal(await nbaPages[0].frameLocator('#board').locator('#nbaFlash.active .f-pts').textContent(),'10PTS');
+ console.log('PASS NBA grouped scoring plays and explicit substitution despite incomplete active flags');
+
 
  // WNBA: actual assigned locked wing and analytics documents, identical release clock.
  const wnbaEvent='401999125',wnbaPages=[];

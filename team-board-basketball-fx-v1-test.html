@@ -304,6 +304,7 @@ const qs=new URLSearchParams(location.search),sport=qs.get('sport');if(!['nba','
 const gameClock=window.ManCaveBasketballClock?.create({league:sport==='nba'?'NBA':sport==='wnba'?'WNBA':'NCAAB'});window.ManCaveInternalGameClock=gameClock;
 const max=sport==='cbb'?5:6,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let streaks={current:new Map(),at:new Map()},priorFive=null,priorFouls=new Map(),priorPlayers=new Map(),initialized=false,queue=[],shown=false,shotQueue=[],timer=null,lastLive=false,alertHoldUntil=0;
+let seenSubs=new Set(),recentPairs=new Map(),personnelStarted=0;
 const flashActive=()=>document.getElementById('nbaFlash')?.classList.contains('active');
 function stat(item,keys,labels){const idx=item.keys.findIndex(k=>keys.includes(k)),j=idx<0?item.labels.findIndex(k=>labels.includes(k)):idx;return j<0?'—':item.a.stats?.[j]??'—'}
 function person(item){const a=item.a.athlete||{},get=(keys,labels)=>stat(item,keys,labels),pf=get(['fouls','personalfouls'],['pf','fouls']);return{id:String(a.id||''),name:a.displayName||a.fullName||'PLAYER',photo:/^https:\/\//.test(a.headshot?.href||'')?a.headshot.href:'',fouls:pf==='—'||pf===''?null:Number.isFinite(Number(pf))?Number(pf):null,stats:[get(['points'],['pts']),get(['rebounds','totalrebounds'],['reb']),get(['assists'],['ast']),get(['steals'],['stl']),get(['blocks'],['blk']),get(['minutes','minutesplayed'],['min'])]}}
@@ -312,8 +313,9 @@ const group=items=>'<div class="fx-group" style="--count:'+Math.min(5,Math.max(1
 function pump(){
  // Keep personnel alerts tied to the released snapshot, not a long queue behind shot flashes.
  queue=queue.filter(item=>Date.now()-item.at<=8000);
- if(shown||flashActive()||Date.now()<alertHoldUntil)return;
+ if(shown||Date.now()<alertHoldUntil)return;
  if(shotQueue.length){const item=shotQueue.shift();if(Date.now()-item.at<=8000){item.cb();return}}
+ if(flashActive()&&!(sport==='nba'&&queue.length&&Date.now()-queue[0].at>=2500))return;
  if(!queue.length||!lastLive)return;
  renderPersonnel(queue.shift());
 }
@@ -321,7 +323,7 @@ function renderPersonnel(item){
  const el=document.createElement('div');el.id='wingFxTakeover';el.className=item.type==='foulout'?'fx-foulout':'';
  if(item.type==='foulout'){const p=item.player;el.innerHTML='<h1>FOULED OUT</h1><div class="fx-single">'+photo(p)+'</div><h2>'+esc(p.name)+'</h2><div class="fx-final">'+p.stats.map((v,i)=>'<div>'+esc(v)+'<small>'+['PTS','REB','AST','STL','BLK','MIN'][i]+'</small></div>').join('')+'</div>'}
  else el.innerHTML='<h1>SUBSTITUTION</h1><h2 class="fx-out">OUT</h2>'+group(item.out)+'<h2 class="fx-in">IN</h2>'+group(item.in);
- document.body.appendChild(el);if(!item.diagnosticTest)try{window.parent.ManCaveEventDiagnostics?.record({stage:'personnel',league:sport,game:qs.get('eventId'),kind:item.type,detail:'Confirmed lineup/foul change displayed'})}catch{}shown=true;timer=setTimeout(()=>{el.remove();shown=false;timer=null;pump()},5000);
+ document.body.appendChild(el);if(!item.diagnosticTest)try{window.parent.ManCaveEventDiagnostics?.record({stage:'personnel',league:sport,game:qs.get('eventId'),kind:item.type,detail:'Confirmed lineup/foul change displayed'})}catch{}shown=true;personnelStarted=Date.now();timer=setTimeout(()=>{el.remove();shown=false;timer=null;pump()},5000);
 }
 function snapshot(data,ranked,players,active){
  const comp=data?.header?.competitions?.[0]||{},status=comp.status||{},live=status.type?.state==='in';
@@ -333,20 +335,44 @@ function snapshot(data,ranked,players,active){
   if(p.fouls!==null){const span=document.createElement('span');span.className='wing-foul'+(p.fouls>=max-1?' danger':p.fouls>=max-2?' warn':'');span.textContent='FOULS '+p.fouls;name.appendChild(span)}
   if(live&&(state?.hot||state?.cold)){const span=document.createElement('span');span.className='wing-state';span.textContent=state.hot?'HOT STREAK':'COLD STREAK';name.appendChild(span)}
  });
- const five=active.length===5?active.map(item=>person(item)).filter(p=>p.id):[];const confirmed=five.length===5&&new Set(five.map(p=>p.id)).size===5;
+ const uniqueActive=[...new Map(active.map(item=>{const p=person(item);return[p.id,p]}).filter(([id])=>id)).values()];const five=uniqueActive.length===5?uniqueActive:[];const confirmed=five.length===5;
  if(!live){queue=[];shotQueue=[];if(timer){clearTimeout(timer);timer=null;shown=false;document.getElementById('wingFxTakeover')?.remove()}initialized=false;priorFive=null;priorFouls=new Map();return}
- if(data.__recoveryBaseline){initialized=false;priorFive=null;queue=[];shotQueue=[];}
+ if(data.__recoveryBaseline){initialized=false;priorFive=null;queue=[];shotQueue=[];recentPairs.clear();}
  const fouled=new Set(),alertAt=Date.now();
  if(initialized)for(const [id,p] of people){const before=priorFouls.get(id);if(before!==null&&before!==undefined&&p.fouls!==null&&before<max&&p.fouls>=max){fouled.add(id);queue.push({type:'foulout',player:p,at:alertAt})}}
+
+ // NBA: use explicit provider substitution text only when BOTH names resolve
+ // uniquely to this team's roster. Do not guess from unlabelled participants.
+ if(sport==='nba'){
+  for(const [id,p] of people)priorPlayers.set(id,p);
+  const normName=v=>String(v||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const resolve=name=>{const matches=[...priorPlayers.values()].filter(p=>normName(p.name)===normName(name));return matches.length===1?matches[0]:null};
+  const pairs=[];
+  for(const p of data.plays||[]){
+   const m=String(p.text||'').match(/^(.+?) enters the game for (.+?)[.]?$/i),key=String(p.id||p.sequenceNumber||'');
+   if(!m||!key||seenSubs.has(key))continue;
+   const incoming=resolve(m[1]),outgoing=resolve(m[2]);if(!incoming||!outgoing||incoming.id===outgoing.id)continue;
+   seenSubs.add(key);
+   if(!initialized||fouled.has(outgoing.id))continue;
+   const pair=outgoing.id+'>'+incoming.id;
+   if(recentPairs.has(pair)&&alertAt-recentPairs.get(pair)<45000)continue;
+   // Do not replay an old substitution first supplied well after the game moved on.
+   const per=Number(p.period?.number),nowPer=Number(status.period),secs=x=>{const m=String(x||'').match(/^(\d+):(\d+(?:\.\d+)?)$/);return m?Number(m[1])*60+Number(m[2]):null},a=secs(p.clock?.displayValue),b=secs(status.displayClock);
+   if(per&&nowPer&&(per<nowPer||per===nowPer&&a!==null&&b!==null&&a-b>35))continue;
+   recentPairs.set(pair,alertAt);pairs.push({out:outgoing,in:incoming});
+  }
+  if(pairs.length){const out=[...new Map(pairs.map(p=>[p.out.id,p.out])).values()],ins=[...new Map(pairs.map(p=>[p.in.id,p.in])).values()];if(out.length===ins.length&&out.length<=5)queue.push({type:'sub',out,in:ins,at:alertAt});}
+  for(const [key,at] of recentPairs)if(alertAt-at>=45000)recentPairs.delete(key);
+ }
  if(initialized&&confirmed&&priorFive){
   const nextIds=new Set(five.map(p=>p.id)),prevIds=new Set(priorFive.map(p=>p.id));let outs=priorFive.filter(p=>!nextIds.has(p.id)),ins=five.filter(p=>!prevIds.has(p.id));
-  if(outs.length&&outs.length===ins.length){const removed=outs.filter(p=>fouled.has(p.id)).length; if(removed===outs.length){}else if(removed===0)queue.push({type:'sub',out:outs.map(p=>people.get(p.id)||p),in:ins,at:alertAt});else{/* Pairing of mixed foul-out and normal changes is not known; suppress rather than misidentify replacements. */}}
+  if(outs.length&&outs.length===ins.length){const removed=outs.filter(p=>fouled.has(p.id)).length; if(removed===outs.length){}else if(removed===0){if(sport==='nba'){const seenOut=outs.filter(o=>ins.some(i=>recentPairs.has(o.id+'>'+i.id))),seenIn=ins.filter(i=>outs.some(o=>recentPairs.has(o.id+'>'+i.id)));outs=outs.filter(o=>!seenOut.includes(o));ins=ins.filter(i=>!seenIn.includes(i));}if(outs.length&&outs.length===ins.length){queue.push({type:'sub',out:outs.map(p=>people.get(p.id)||p),in:ins,at:alertAt});if(sport==='nba')for(const o of outs)for(const i of ins)recentPairs.set(o.id+'>'+i.id,alertAt);}}else{/* Mixed foul-out and ordinary substitutions cannot be paired reliably. */}}
  }
- if(confirmed)priorFive=five;else priorFive=null;
+ if(confirmed)priorFive=five;else if(sport!=='nba')priorFive=null;
  for(const [id,p] of people)if(p.fouls!==null)priorFouls.set(id,p.fouls);
  initialized=true;setTimeout(pump,350);
 }
-window.WingFX={demo:type=>{if(shown||flashActive()||!['sub','foulout'].includes(type))return false;const p={name:'TEST PLAYER',photo:'',stats:['24','6','4','1','1','28']};renderPersonnel(type==='foulout'?{type,player:p,diagnosticTest:true}:{type,diagnosticTest:true,out:[{...p,name:'TEST PLAYER OUT'}],in:[{...p,name:'TEST PLAYER IN'}]});return true;},snapshot,shotDetails,shotState:key=>streaks.at.get(String(key)),deferShot:cb=>{if(!shown)return false;shotQueue=[{cb,at:Date.now()}];return true}};
+window.WingFX={demo:type=>{if(shown||flashActive()||!['sub','foulout'].includes(type))return false;const p={name:'TEST PLAYER',photo:'',stats:['24','6','4','1','1','28']};renderPersonnel(type==='foulout'?{type,player:p,diagnosticTest:true}:{type,diagnosticTest:true,out:[{...p,name:'TEST PLAYER OUT'}],in:[{...p,name:'TEST PLAYER IN'}]});return true;},snapshot,shotDetails,shotState:key=>streaks.at.get(String(key)),deferShot:cb=>{if(!shown)return false;shotQueue=[{cb,at:Date.now()}];if(sport==='nba'){clearTimeout(timer);timer=setTimeout(()=>{document.getElementById('wingFxTakeover')?.remove();shown=false;timer=null;pump()},Math.max(0,personnelStarted+2200-Date.now()));}return true}};
 setInterval(pump,150);
 })();
 </script><script>
@@ -518,7 +544,8 @@ function build(data){
    }
   }
  }
- const all=(Array.isArray(data.plays)?data.plays:[]).map((p,i)=>({p,i,key:code(p)||'i'+i,order:ord(p,i)})).sort((a,b)=>a.order-b.order);
+ const raw=Array.isArray(data.plays)?data.plays:[];const merged=new Map(raw.map((p,i)=>[code(p)||'i'+i,p]));if(proLeague==='nba')for(const p of data.scoringPlays||[]){const k=code(p);if(k)merged.set(k,{...merged.get(k),...p,scoringPlay:true});}
+ const all=[...merged.values()].map((p,i)=>({p,i,key:code(p)||'i'+i,order:ord(p,i)})).sort((a,b)=>a.order-b.order);
  const shooter=e=>findPlayer({players},e.p);
  const shots=all.filter(e=>attempt(e.p)&&String(teamId(e.p)||shooter(e)?.teamId||'')===selectedId);
  return {selectedId,players,all,shots,shooter,shotMakes:shots.filter(e=>make(e.p)&&shooter(e))};
@@ -582,7 +609,7 @@ function display(entry,c,sample=false){
  const pts=sample?player.points:(ptsScored.length?ptsScored.reduce((sum,x)=>sum+(val(x.p.scoreValue)||0),0):player.points);
  const isThree=Number(p.scoreValue)===3;
  const fullDuration=isThree?8000:6000,delay=window.ManCaveSync?.managed?window.ManCaveSync.delay*1000:broadcastDelayMs;
- const remaining=!sample&&Number.isFinite(c.releaseAt)?Math.min(fullDuration,c.releaseAt+delay+220+fullDuration-Date.now()):fullDuration;if(remaining<=0)return;
+ let remaining=!sample&&Number.isFinite(c.releaseAt)?Math.min(fullDuration,c.releaseAt+delay+220+fullDuration-Date.now()):fullDuration;if(!sample&&proLeague==='nba'&&pending.length)remaining=Math.min(remaining,1800);if(remaining<=0){if(pending.length){const next=pending.shift();display(next.entry,next.c);}return;}
  const photo=/^https:\/\//.test(player.headshot)?player.headshot:/^\d+$/.test(player.id)?'https://a.espncdn.com/i/headshots/'+proLeague+'/players/full/'+player.id+'.png':'';
  overlay.style.setProperty('--flash-accent',getComputedStyle(document.getElementById('app')||document.body).getPropertyValue('--accent').trim()||'#54cee5');
  const quarter=p.period?.displayValue||('Q'+(p.period?.number||'')),clock=p.clock?.displayValue||'';
@@ -628,6 +655,12 @@ function process(data){
  if(phase!=='in'||!fresh.length)return;
  for(const entry of fresh)liveDiag('detected',entry,c);
  if(shared){
+  if(proLeague==='nba'){
+   const batch=fresh.slice(-3);for(const entry of fresh.slice(0,-3))liveDiag('superseded',entry,c,{detail:'Bounded live batch'});
+   pending.length=0;for(const entry of batch.slice(1))pending.push({entry,c});
+   if(timer){clearTimeout(timer);timer=null;}overlay.classList.remove('active');document.body.classList.remove('wing-hot-flash-active','wing-fire-basket-active');
+   display(batch[0],c);return;
+  }
   for(const entry of fresh.slice(0,-1))liveDiag('superseded',entry,c,{detail:'Latest made basket prioritized'});
   // In LIVE wing mode, new scoreboard snapshots take priority over a backlog of
   // earlier 6/8-second animations. Otherwise several makes can lag by 45+ seconds.
