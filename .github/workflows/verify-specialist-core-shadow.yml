@@ -2,7 +2,7 @@ name: Verify isolated Core candidate adapter
 on:
   push:
     branches: [main]
-    paths: ['cloudflare/specialist-preview/**','nhl-six-panel-live-review-v1.js','tests/nhl-cloudflare-preview.mjs','.github/workflows/verify-specialist-core-shadow.yml']
+    paths: ['cloudflare/specialist-preview/**','nhl-six-panel-live-review-v1.js','tests/nhl-cloudflare-preview.mjs','tests/core-shadow-receiver.test.mjs','core-shadow-receiver-v1.js','.github/workflows/verify-specialist-core-shadow.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --test cloudflare/specialist-preview/*.test.mjs tests/nhl-cloudflare-preview.mjs
+      - run: node --test cloudflare/specialist-preview/*.test.mjs tests/nhl-cloudflare-preview.mjs tests/core-shadow-receiver.test.mjs
       - name: Verify archived public game samples without writing to production
         run: |
           node --input-type=module <<'JS'
