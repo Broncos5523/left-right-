@@ -1,0 +1,43 @@
+name: Normalize NHL 1975 regular-season boxscores
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-nhl-1975-regular-normalization-staging.py
+      - .github/workflows/build-nhl-1975-regular-normalization-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-nhl-1975-regular-normalization-staging.py
+          sparse-checkout-cone-mode: false
+      - name: Require successful 1975–76 acquisition
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: timeout 310m gh run watch 49036651570 --repo "$GITHUB_REPOSITORY" --exit-status --interval 30
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1975-regular-boxscore-staging
+          run-id: 49036651570
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1975-regular-boxscore-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1975-1979-index-goalie-playoffs-game-staging
+          run-id: 49026402949
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1975-1979-index-goalie-playoffs-game-staging
+      - run: python3 scripts/build-nhl-1975-regular-normalization-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-1975-regular-normalization-staging
+          path: nhl-1975-regular-normalization-staging/
+          if-no-files-found: error
