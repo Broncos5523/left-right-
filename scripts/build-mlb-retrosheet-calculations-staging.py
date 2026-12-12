@@ -59,6 +59,18 @@ def main():
         if {"p_k","p_ipouts"}<=s.keys():rate(keys,"strikeoutsPer9",27*s["p_k"],s["p_ipouts"])
         if {"p_w","p_ipouts"}<=s.keys():rate(keys,"walksPer9",27*s["p_w"],s["p_ipouts"])
         if {"d_po","d_a","d_e"}<=s.keys():rate(keys,"fieldingPct",s["d_po"]+s["d_a"],s["d_po"]+s["d_a"]+s["d_e"])
+    # Two-pass primary-key audit: exclude every occurrence of ambiguous duplicate keys.
+    # Preserve raw files and duplicate-key report for later stint-level reconciliation.
+    def primary_key(r):
+        return (r["gid"],r["team"],r.get("id","") if d!="teamstats" else "",r.get("d_pos","") if d=="fielding" else "",r.get("d_seq","") if d=="fielding" else "")
+    repeated=collections.Counter()
+    for r in rows(d,m):
+        if r.get("stattype")!="value":continue
+        k=primary_key(r)
+        if k in seen:repeated[k]+=1
+        else:seen.add(k)
+    seen.clear()
+    write(out,"duplicate-primary-keys.csv.gz",["gameId","teamId","playerId","position","positionSequence","sourceRows"],((*k,v+1) for k,v in sorted(repeated.items())))
     def factrows():
         for r in rows(d,m):
             counts["rawRows"]+=1
@@ -75,9 +87,9 @@ def main():
             if d=="fielding" and not pos:issues["missing_fielding_position"]+=1;continue
             # Key by player/game/position stint. Do not sum repeated source keys silently.
             key=(g,t,p,pos,seq)
-            if key in seen:
-                raise ValueError("duplicate primary row: "+repr(key))
-            seen.add(key)
+            if key in repeated:
+                issues["ambiguous_duplicate_primary_rows"]+=1;continue
+            assert key==primary_key(r)
             s={k:n for k in CONFIG[d] if (n:=integer(r.get(k))) is not None}
             if not s:issues["no_numeric_fields"]+=1;continue
             games.add(g)
@@ -99,7 +111,7 @@ def main():
             counts["rateRows"]+=1
             yield (*k,(Decimal(n)/den).quantize(Decimal(".0001"),rounding=ROUND_HALF_UP),c,n,den,STATUS)
     write(out,"observed-rates.csv.gz",header+["value","matchedSourceRows","numerator","denominator","coverageStatus"],rate_rows())
-    report={"dataset":d,"sourceRun":48923912823,"sourceArtifact":16595305021,"counts":dict(counts),"sourceStatTypes":dict(kinds),"gameFacts":sum(metrics.values()),"metricCounts":dict(metrics),"games":len(games),"playerIds":len(players),"totalRows":len(totals),"issues":dict(issues),"productionPromotionAllowed":False,"attribution":NOTICE,"policy":"Primary value rows only; official/upper/lower records preserved in original archives, never summed together. Keep raw game type and team code separate; no cross-league career or canonical franchise rollup yet. Fielding stays position-specific and counts source stints, not unique appearances. Deduced values not official certification. Rates use matched inputs; no OPS from mismatched denominators. Missing fields remain missing."}
+    report={"dataset":d,"sourceRun":48923912823,"sourceArtifact":16595305021,"counts":dict(counts),"sourceStatTypes":dict(kinds),"gameFacts":sum(metrics.values()),"metricCounts":dict(metrics),"games":len(games),"playerIds":len(players),"totalRows":len(totals),"issues":dict(issues),"duplicatePrimaryKeys":len(repeated),"productionPromotionAllowed":False,"attribution":NOTICE,"policy":"Primary value rows only; every occurrence of a repeated primary key is excluded pending stint-level reconciliation; official/upper/lower records preserved in original archives, never summed together. Keep raw game type and team code separate; no cross-league career or canonical franchise rollup yet. Fielding stays position-specific and counts source stints, not unique appearances. Deduced values not official certification. Rates use matched inputs; no OPS from mismatched denominators. Missing fields remain missing."}
     (out/"manifest.json").write_text(json.dumps(report,indent=2)+"\n")
     print("RETROSHEET_CALCULATED",json.dumps(report),flush=True)
 if __name__=="__main__":main()
