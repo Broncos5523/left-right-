@@ -5,7 +5,10 @@ Render feeds are unavailable. It serves the same source game summary to the wing
 and analytics receivers, with one persistent sequence and release time per game.
 It does not require a computer or microphone in the room.
 
-Status: locally tested, not deployed. The receiver selects this host only when
+Status: automated Node/workerd/SQLite checks passed. The Cloudflare build
+integration is configured for `realtime-bandwidth-receivers` and this folder;
+endpoint availability and receiver cutover still need live verification.
+The receiver selects this host only when
 its own URL has `feed=cloudflare`. Existing production URLs retain their current
 transport until the new host is verified. No approved artwork or pairing data
 is modified.
@@ -18,6 +21,7 @@ is modified.
 - Root: `cloudflare/room-feed`
 - Build command: none
 - Deploy command: `npx --yes wrangler@4.173.1 deploy`
+- Production branch in Settings → Builds: `realtime-bandwidth-receivers`
 - Secrets: none
 - Binding: `GAME_FEEDS`, SQLite-backed `GameFeed`, created by the v1 migration
 
