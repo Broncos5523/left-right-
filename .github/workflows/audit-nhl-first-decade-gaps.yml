@@ -1,0 +1,45 @@
+name: Audit first-decade NHL scoring gaps
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/audit-nhl-first-decade-gaps.py
+      - .github/workflows/audit-nhl-first-decade-gaps.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/audit-nhl-first-decade-gaps.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-first-decade-career-staging
+          run-id: 48976825680
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-first-decade-career-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-inaugural-game-staging
+          run-id: 48932239556
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-inaugural-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1922-1926-game-staging
+          run-id: 48976329533
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1922-1926-game-staging
+      - run: python3 scripts/audit-nhl-first-decade-gaps.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-first-decade-gap-audit
+          path: nhl-first-decade-gap-audit/
+          if-no-files-found: error
