@@ -3,6 +3,7 @@
 import hashlib,json,pathlib,re,importlib.util
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
+from urllib.error import HTTPError
 root=pathlib.Path(__file__).parent
 def load(name,file):
     spec=importlib.util.spec_from_file_location(name,root/file)
@@ -14,7 +15,15 @@ TABLE="https://coachwooden.com/wooden_award"
 OUT=pathlib.Path("ncaab-wooden-awards-staging")
 def fetch(url):
     p=urlsplit(url);robots=u.urllib.robotparser.RobotFileParser()
-    robots.parse(u.get(f"{p.scheme}://{p.netloc}/robots.txt",500000).decode("utf-8").splitlines())
+    robots_url=f"{p.scheme}://{p.netloc}/robots.txt"
+    try:
+        robots.parse(u.get(robots_url,500000).decode("utf-8").splitlines())
+    except HTTPError as exc:
+        if exc.code not in (404,410):raise
+        # RFC 9309: missing robots resource is not an explicit disallow.
+        # Fail closed on authentication, rate limits and server errors.
+        robots.allow_all=True
+        print("WOODEN_ROBOTS_MISSING",robots_url,exc.code,flush=True)
     if not robots.can_fetch(u.UA,url):raise RuntimeError("Robots policy denies source")
     return u.get(url,24000000)
 class Anchors(HTMLParser):
