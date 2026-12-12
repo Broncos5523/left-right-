@@ -3,13 +3,13 @@ import argparse,json,re,time,math
 from pathlib import Path
 
 PATTERNS={
- "nba":{"basket":r"\b(?:makes|hits|drains|knocks down)\b.{0,45}\b(?:three(?:[ -]pointer)?|3(?:[ -]pointer)?|two(?:[ -]pointer)?|jumper|lay[ -]?up|dunk|free throw|basket|shot)\b","substitution":r"\b(?:checks in|enters the game|comes in for|substitution)\b"},
+ "nba":{"basket":r"\b(?:makes|hits|drains|knocks down)\b.{0,45}?\b(?:three(?:[ -]pointer)?|3(?:[ -]pointer)?|two(?:[ -]pointer)?|jumper|lay[ -]?up|dunk|free throw|basket|shot)\b","substitution":r"\b(?:checks in|enters the game|comes in for|substitution)\b"},
  "nfl":{"touchdown":r"\btouchdown\b","field_goal":r"\bfield goal\b.{0,25}\b(?:is good|good|through)\b","turnover":r"\b(?:intercepted|interception|fumble recovered)\b"},
  "nhl":{"goal":r"\b(?:he scores|she scores|they score|scores a goal|goal for)\b","penalty":r"\b(?:penalty called|two minutes for|five minutes for)\b"},
  "mlb":{"home_run":r"\b(?:home run|gone for a home run|grand slam)\b","strikeout":r"\b(?:strikes out|struck him out|strike three)\b","pitching_change":r"\b(?:pitching change|new pitcher)\b"}
 }
 PATTERNS["wnba"]=PATTERNS["nba"];PATTERNS["cbb"]=PATTERNS["nba"];PATTERNS["cfb"]=PATTERNS["nfl"]
-PATTERNS["nba"]["basket"] += r"|\b(?:shot|three(?:[ -]pointer)?|3(?:[ -]pointer)?|jumper|lay[ -]?up|dunk|free throw)\b.{0,70}\b(?:makes it(?= from\b|[.!?,]|$)|knocks it down\b|puts it in\b)"
+PATTERNS["nba"]["basket"] += r"|\b(?:shot|three(?:[ -]pointer)?|3(?:[ -]pointer)?|jumper|lay[ -]?up|dunk|free throw)\b.{0,70}?\b(?:makes it(?= from\b|[.!?,]|$)|knocks it down\b|puts it in\b)"
 EXCLUDE=re.compile(r"\b(?:replay|earlier|last game|last night|last season|almost|nearly|would have|could have|no goal|no touchdown|no basket|no score|not a touchdown|not a goal|not a home run|foul ball|misses|missed|overturned|called back|waved off|wide left|wide right|no good|if he|if she|if they)\b|\b(?:did not|does not|didn't|doesn't|has not|hasn't)\b.{0,45}\b(?:score|make|hit|enter|check|strike|touchdown|home run)\b",re.I)
 def event_kinds(league,text):
     """Conservative text hints shared by audio, streaming callbacks and captions."""

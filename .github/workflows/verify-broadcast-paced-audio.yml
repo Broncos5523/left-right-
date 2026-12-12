@@ -4,6 +4,8 @@ on:
     branches: [broadcast-intelligence-lab]
     paths:
       - tools/broadcast_paced_audio.py
+      - tools/broadcast_context_audio.py
+      - tools/broadcast_audio_score_match.py
       - tools/broadcast_speech_config.py
       - tools/requirements-broadcast-speech.txt
       - .github/workflows/verify-broadcast-paced-audio.yml
@@ -32,3 +34,24 @@ jobs:
         with:
           name: paced-audio-report
           path: paced-report.json
+      - name: Compare short and overlapping context on original boundary fixture
+        env:
+          HF_HUB_DISABLE_XET: '1'
+        run: |
+          espeak-ng -s 140 -w boundary-voice.wav "Brown takes the open shot. He makes it from the corner. The ball goes back to the other team."
+          ffmpeg -nostdin -v error -i boundary-voice.wav -af 'adelay=2000:all=1' -y boundary.wav
+          python -c "from huggingface_hub import snapshot_download; snapshot_download('Systran/faster-whisper-small.en',local_dir='model-small')"
+          python tools/broadcast_context_audio.py boundary.wav --model-dir model-small --context 3 --seconds 18 --output context-3.json
+          python tools/broadcast_context_audio.py boundary.wav --model-dir model-small --context 12 --seconds 18 --output context-12.json
+          python - <<'PY'
+          import json
+          for n in (3,12):
+              r=json.load(open(f'context-{n}.json'))
+              print(json.dumps({k:r[k] for k in ('contextSeconds','uniqueEligibleHints','uniqueDiagnosticHypotheses','supersededWindows','maxProcessingAfterReceiptSeconds')}))
+              assert r['windows'] and not r['readerError'] and r['decoderExit']==0
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: overlapping-audio-context
+          path: context-*.json

@@ -67,3 +67,5 @@ For private Linux clip tests, download public model weights beforehand, then run
 The shared basketball text detector now also accepts explicit shot confirmation following a shot description, such as `a jumper ... knocks it down` and `a shot ... makes it from the corner`. Replay, negation and existing audio confidence gates still apply. A text match is an unverified event hint; it does not identify the scorer or authorize a television trigger.
 
 Runtime privacy reference: https://github.com/microsoft/onnxruntime/blob/main/docs/Privacy.md and https://onnxruntime.ai/docs/api/python/api_summary.html .
+
+Rolling-context replay and independent score corroboration are now implemented as separate read-only lab modules. See `broadcast-context-audio.md` for timing, confidence, overlap and provider-verification semantics. Private-media observations and transcripts are retained separately from this public project.
