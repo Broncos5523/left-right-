@@ -29,7 +29,23 @@ export function candidate(league,event,play){
  if(!kind)return null;
  return {id,kind,play,providerAt:Number.isFinite(Date.parse(play.wallclock))?Date.parse(play.wallclock):null};
 }
-export async function sampleCore(league,event,read,{limit=8}={}){
+// Optional per-game reference cache for bounded shadow polling. The newest two
+// records always revalidate; older records expire quickly so corrections are visible.
+export class CorePlayCache {
+ constructor({ttl=8000,limit=32,clock=()=>Date.now()}={}){this.ttl=ttl;this.limit=limit;this.clock=clock;this.game='';this.items=new Map();}
+ select(game){if(this.game!==game){this.game=game;this.items.clear();}}
+ async read(ref,load,{fresh=false}={}){
+  const now=this.clock(),item=this.items.get(ref);
+  if(!fresh&&item&&now-item.at<this.ttl)return item.play;
+  const play=await load(ref);
+  if(String(play?.id)!==new URL(ref).pathname.split('/').at(-1))throw Error('Core reference identity mismatch');
+  this.items.delete(ref);this.items.set(ref,{play,at:this.clock()});
+  while(this.items.size>this.limit)this.items.delete(this.items.keys().next().value);
+  return play;
+ }
+ clear(){this.items.clear();}
+}
+export async function sampleCore(league,event,read,{limit=8,cache=null}={}){
  event=idOf(event);const root=corePath(league,event);
  const cap=Math.max(1,Math.min(12,Math.trunc(Number(limit)||8)));
  let list=await read(root+'?limit=1000');
@@ -37,11 +53,12 @@ export async function sampleCore(league,event,read,{limit=8}={}){
  if(Number.isSafeInteger(pages)&&pages>1&&pages<=100)list=await read(root+'?limit=1000&page='+pages);
  if(!Array.isArray(list?.items))throw Error('Invalid Core list');
  const tail=list.items.slice(-cap);
- const resolved=await Promise.all(tail.map(async item=>{
+ cache?.select(league+':'+event);
+ const resolved=await Promise.all(tail.map(async (item,i)=>{
   if(item?.id)return item;
   const ref=playRef(item?.$ref,root,event);
   if(!ref)return null;
-  const p=await read(ref);
+  const p=cache?await cache.read(ref,read,{fresh:i>=tail.length-2}):await read(ref);
   if(idOf(p?.id)!==new URL(ref).pathname.split('/').at(-1))throw Error('Core reference identity mismatch');
   return p;
  }));
