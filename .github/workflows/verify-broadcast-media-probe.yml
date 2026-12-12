@@ -1,0 +1,23 @@
+name: Broadcast media input probe
+on:
+  push:
+    branches: [broadcast-intelligence-lab]
+    paths:
+      - tools/broadcast_media_probe.py
+      - tests/test_broadcast_media_probe.py
+      - .github/workflows/verify-broadcast-media-probe.yml
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            tests
+      - run: |
+          command -v ffmpeg
+          python -m unittest discover -s tests -p 'test_broadcast_media_probe.py' -v
