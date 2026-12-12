@@ -39,6 +39,7 @@ export class ConfirmationLedger{
   for(const c of sample.candidates)if(!this.done.has(c.id)&&!this.pending.has(c.id))this.pending.set(c.id,{c,at:now});
   const matched=[],conflicts=[];
   for(const [key,p] of this.pending){
+   if(now-p.at>this.ttl){this.pending.delete(key);this.done.add(key);continue;}
    const result=compareCandidate(league,event,p.c,index);
    if(result.status==='matched'){matched.push({...result,coreObservedAt:p.at,summaryObservedAt:now,observedLeadMs:now-p.at});}
    else if(result.status==='conflict'||result.status==='invalid')conflicts.push({id:key,status:result.status});
@@ -49,5 +50,5 @@ export class ConfirmationLedger{
   // Per-game identities stay suppressed; no repeat after an outage.
   return {baseline:false,matched,conflicts};
  }
- outage(){this.pending.clear();this.ready=false;}
+ outage(){for(const key of this.pending.keys())this.done.add(key);this.pending.clear();this.ready=false;}
 }
