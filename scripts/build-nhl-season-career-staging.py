@@ -120,7 +120,8 @@ def main():
                         add([(st,"opponent-season",y,t,"team",0)],ts[o])
                 audit.append({"season":y,"dataset":dataset,"finalScheduleGames":len(finals),"normalizedRows":len(data),"sourceColumns":sorted(cols),"observedMetrics":sorted(observed),"clockColumns":sorted(clocks)})
     write("game-facts.csv.gz",["season","seasonType","gameId","teamId","playerId","role","metric","value"],games())
-    assert counts["skater_game_rows"]>0 and counts["goalie_game_rows"]>0 and counts["team_game_rows"]>0
+    print("NHL_SCHEMA_DIAGNOSTIC",json.dumps({"counts":dict(counts),"issues":dict(issues),"sampleAudits":audit[:4],"sourcePositions":{str(a["season"]):a.get("positions") for a in m["assets"] if a["dataset"]=="player_box"},"playerSchemas":{str(a["season"]):a["columns"] for a in m["assets"] if a["dataset"]=="player_box" and a["season"] in (2010,2026)}}),flush=True)
+    assert counts["skater_game_rows"]>0 and counts["goalie_game_rows"]>0 and counts["team_game_rows"]>0,dict(counts)
     fields=["seasonType","scope","season","teamId","role","playerId","metric"]
     write("observed-totals.csv.gz",fields+["total","gamesWithMetric","coverageStatus"],((*k,v[0],v[1],STATUS) for k,v in sorted(totals.items())))
     def rate_rows():
