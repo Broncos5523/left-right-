@@ -120,8 +120,15 @@ test('unsubscribing or leaving the page cancels future polling',async()=>{
  }
 });
 
-test('existing production URLs retain the Render SSE transport until explicitly selected',async()=>{
+test('existing production URLs select the verified Cloudflare feed without changing assignments',async()=>{
  const h=receiver({query:''});h.subscribe();await settle();
+ assert.equal(h.shared.edgeEnabled,true);assert.equal(h.sockets.length,0);
+ assert.equal(h.api.diagnostics().sourceTransport,'cloudflare-shared-json');
+ assert.equal(h.packets.length,1);assert.equal(h.packets[0].recoveryBaseline,true);
+});
+
+test('the explicit Render rollback retains its legacy SSE transport',async()=>{
+ const h=receiver({query:'?feed=render'});h.subscribe();await settle();
  assert.equal(h.shared.edgeEnabled,false);assert.equal(h.sockets.length,1);
  assert.ok(h.sockets[0].url.startsWith('https://man-cave-realtime-engine.onrender.com/'));
  assert.equal(h.api.eligible('nhl',event),false);

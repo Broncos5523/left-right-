@@ -2,7 +2,7 @@
 (function(g){
 'use strict';
 const base='https://man-cave-realtime-engine.onrender.com',qs=new URLSearchParams(location.search);
-const edge=qs.get('feed')==='cloudflare';
+const edge=qs.get('feed')!=='render';
 let current=null;
 const eligible=(league,event)=>(edge?['nfl','nba','cbb','wnba','cfb','mlb','nhl']:['nfl','nba','cbb','wnba','cfb','mlb']).includes(league)&&qs.get('realtime')!=='0'&&/^\d{5,15}$/.test(String(event))&&(edge||typeof EventSource==='function');
 function notify(s,state,reason=''){if(s.state===state&&s.reason===reason)return;s.state=state;s.reason=reason;for(const l of s.listeners)try{l.status(state,reason)}catch(e){console.warn(e)}}

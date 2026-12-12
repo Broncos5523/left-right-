@@ -2,7 +2,7 @@
 (function(g){
 'use strict';
 const relay='https://man-cave-nhl-preview-relay.onrender.com';
-const edgeEnabled=typeof location!=='undefined'&&new URLSearchParams(location.search).get('feed')==='cloudflare';
+const edgeEnabled=typeof location!=='undefined'&&new URLSearchParams(location.search).get('feed')!=='render';
 const edgeRelay='https://man-cave-room-feed.broncos5523.workers.dev',edgeCache=new Map();
 const leagues=new Set(['nhl','nfl','cfb','nba','cbb','wnba','mlb']);
 let offset=0,bestRtt=Infinity,lastSample=0;

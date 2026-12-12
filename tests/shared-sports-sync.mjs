@@ -19,7 +19,7 @@ for(const league of leagues){
  console.log('SHARED_TIMELINE_PASS',league,'three clocks with network latency and clock skew');
 }
 const get=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(45000)});assert.equal(r.status,200,u);return r.json()};
-const relay='https://man-cave-nhl-preview-relay.onrender.com';
+const relay='https://man-cave-room-feed.broncos5523.workers.dev';
 const cases=[['nfl','football/nfl','20261206'],['cfb','football/college-football','20261205'],['nhl','hockey/nhl','20261209'],['nba','basketball/nba','20261209'],['cbb','basketball/mens-college-basketball','20261209'],['wnba','basketball/wnba','20260712'],['mlb','baseball/mlb','20260712']];
 for(const [league,sport,date] of cases){
  let event;

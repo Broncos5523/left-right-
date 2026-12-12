@@ -5,13 +5,11 @@ Render feeds are unavailable. It serves the same source game summary to the wing
 and analytics receivers, with one persistent sequence and release time per game.
 It does not require a computer or microphone in the room.
 
-Status: automated Node/workerd/SQLite checks passed. The Cloudflare build
-integration is configured for `realtime-bandwidth-receivers` and this folder;
-endpoint availability and receiver cutover still need live verification.
-The receiver selects this host only when
-its own URL has `feed=cloudflare`. Existing production URLs retain their current
-transport until the new host is verified. No approved artwork or pairing data
-is modified.
+Status: backend deployed and verified against real game summaries in all seven
+leagues. The receiver release uses Cloudflare by default on the original URLs;
+`feed=render` selects the previous Render transport for rollback. Receiver
+refresh receipts and physical display timing remain separate verification steps.
+No approved artwork or pairing data is modified.
 
 ## Deployable unit
 
@@ -30,9 +28,12 @@ deploying. Do not upgrade a plan, add a payment method, or enable a paid product
 The deployment creates a separate Worker and sports-only object namespace; it
 does not replace the Xfinity bridge or the 28-board Worker.
 
-The expected address after deployment is
-`https://man-cave-room-feed.broncos5523.workers.dev`.
-This address is a target, not evidence that deployment has happened.
+The deployed address is `https://man-cave-room-feed.broncos5523.workers.dev`.
+Verified backend version: `e52a2ef5-2d65-44af-97c6-833dd5fb5bd4`.
+Public `/health`, `/clock` and the three same-game feed routes passed live HTTP
+checks using archived fixtures for all seven leagues. These checks verify
+routing, game identity, common deadlines and unchanged-data deduplication; they
+do not measure broadcast or physical TV latency.
 
 ## Contract
 
@@ -90,7 +91,7 @@ clock without reviewing actual usage. Provider latency and the number of active
 games also affect object duration. Free-tier exhaustion can still stop service;
 moving hosts does not remove resource limits.
 
-## Scope before production cutover
+## Coverage and receiver rollout
 
 This is a coordinated summary-feed recovery path. It preserves the full source
 summary, including player box scores and analytics inputs, without reconstructing
@@ -100,23 +101,25 @@ official on-ice relay, or model-specific tracking endpoints. `fastEvents: false`
 advertises that limit. Existing Render early-event code remains intact for URLs
 using that transport.
 
-Deployment gates:
+Receiver rollout:
 
-1. Verify `/health` and same-game `/feed`, `/sync`, `/fx`, and `/clock` in the
-   actual Cloudflare account on the free plan.
-2. Load isolated wing/analytics receiver previews with `feed=cloudflare`; verify
-   fresh data, recovery, and common deadlines before changing room assignments.
-3. Port or explicitly account for the listed specialist feed dependencies.
-4. Keep approved URLs, Firebase assignments and TV pairings until cutover is
-   verified. The optional receiver parameter is the rollback boundary.
+1. Backend health and same-game feed, sync, effects and clock routes are verified
+   on the existing free-plan account for seven archived league fixtures.
+2. The left, right and analytics pages use fresh R8 script versions and the
+   Cloudflare feed by default. Existing paths, assignments and pairings remain.
+3. Refresh the receiver pages through the existing bounded refresh command and
+   inspect R8 receipts. Establish a baseline on reconnect instead of replaying
+   old celebrations.
+4. The specialist dependencies listed above remain separate work. Do not infer
+   that a generic summary restores official on-ice tracking or early Core plays.
 
 ## Validation
 
 `node --test cloudflare/room-feed/worker.test.mjs tests/cloudflare-room-receivers.mjs tests/realtime-bandwidth-recovery.mjs`
 
-The 27 checks cover shared fetches, stable unchanged snapshots, source identity,
+The 28 checks cover shared fetches, stable unchanged snapshots, source identity,
 bounded journals, unavailable sources, recovery baselines, three clock offsets,
-slow-provider clock isolation, consumer coalescing and the original SSE channel.
+slow-provider clock isolation, consumer coalescing and the explicit Render rollback channel.
 
 The separate `runtime.test.mjs` exercises actual workerd and SQLite storage with
 three receivers and a Worker reload. It can also read a public ESPN NBA summary

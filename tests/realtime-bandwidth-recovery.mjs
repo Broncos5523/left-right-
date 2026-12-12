@@ -9,7 +9,7 @@ async function harness(){
  class Source{constructor(){this.listeners={};sockets.push(this)}addEventListener(name,fn){this.listeners[name]=fn}close(){}}
  class Clock extends Date{static now(){return now}}
  const window={dispatchEvent:e=>events.push(e),addEventListener(){}};
- vm.runInNewContext(code,{window,location:{search:''},URLSearchParams,EventSource:Source,AbortController,Date:Clock,
+ vm.runInNewContext(code,{window,location:{search:'?feed=render'},URLSearchParams,EventSource:Source,AbortController,Date:Clock,
   fetch:async()=>({ok:true,json:async()=>({serverNow:now})}),
   setTimeout:(fn,ms)=>{timers.set(++timerId,{fn,ms});return timerId},clearTimeout:id=>timers.delete(id),
   CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail}},console});
