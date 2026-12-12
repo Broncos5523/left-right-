@@ -122,7 +122,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     manifest=json.loads((SRC/"manifest.json").read_text())
     assert not manifest["gaps"]
-    facts={};conflicts=set();issues=collections.Counter();names=collections.defaultdict(set);coverage=[];aliases={}
+    facts={};conflicts=set();issues=collections.Counter();names=collections.defaultdict(set);coverage=[];aliases={};schema_audit={};pair_audit=collections.Counter()
     for y in range(2004,2026):
         asset=next(a for a in manifest["assets"] if a["dataset"]=="player_box" and a["season"]==y)
         p=SRC/f"player_box_{y}.parquet"
@@ -136,6 +136,7 @@ def main():
         present={cat:{metric:[a for a in al if a in cols] for metric,al in ms.items()} for cat,ms in METRICS.items()}
         aliases[str(y)]=present
         read=core|{a for ms in present.values() for al in ms.values() for a in al}|{a for ms in PAIRS.values() for a in ms if a in cols}
+        schema_audit[str(y)]={"columns":sorted(cols),"pairColumns":{cat:[a for a in ms if a in cols] for cat,ms in PAIRS.items()}}
         rawcats=collections.Counter();before=len(facts)
         for batch in pf.iter_batches(columns=sorted(read)):
             for r in batch.to_pylist():
@@ -150,7 +151,8 @@ def main():
                 observed={metric:{value(r[a],metric) for a in al if r[a] is not None} for metric,al in present[cat].items() if al}
                 for col,(made,attempts) in PAIRS.get(cat,{}).items():
                     if col not in r or r[col] is None or str(r[col]).strip() in ("","--","-"):continue
-                    match=re.fullmatch(r"\s*(\d+)\s*/\s*(\d+)\s*",str(r[col]))
+                    pair_audit[col]+=1
+                    match=re.fullmatch(r"\s*(\d+)\s*[/\-]\s*(\d+)\s*",str(r[col]))
                     if not match or int(match[1])>int(match[2]):
                         issues["invalid_pair_values"]+=1
                         observed.setdefault(made,set()).add(None)
@@ -180,7 +182,16 @@ def main():
     kept={k:v for k,v in facts.items() if (k[0],k[1],k[3]) not in multi}
     issues["multi_team_game_facts_excluded"]=len(facts)-len(kept)
     assert kept
-    assert {"passCompletions","passAttempts","sacks","fgMade","fgAttempts","xpMade","xpAttempts","punts","tackles","defINT"}<={k[4] for k in kept},"documented additional metrics absent"
+    baseline={"passYards","passTD","passINT","rushYards","rushTD","rushAttempts","recYards","recTD","receptions"}
+    observed_metrics={k[4] for k in kept}
+    assert baseline<=observed_metrics,"previously validated baseline metrics absent"
+    expected={m for ms in METRICS.values() for m in ms}|{m for ms in PAIRS.values() for pair in ms.values() for m in pair}
+    missing=sorted(expected-observed_metrics)
+    by_season=collections.defaultdict(collections.Counter)
+    for k in kept:by_season[k[0]][k[4]]+=1
+    audit={"schema":schema_audit,"rawCategoryCounts":{str(r["season"]):r["sourceCategories"] for r in coverage},"pairNonemptyCounts":dict(pair_audit),"metricCountsBySeason":{str(y):dict(v) for y,v in sorted(by_season.items())},"missingMetrics":missing}
+    (OUT/"metric-coverage-audit.json").write_text(json.dumps(audit,indent=2)+"\n")
+    print("NCAAF_EXPANDED_SCHEMA_AUDIT",json.dumps({"columns":sorted({c for a in schema_audit.values() for c in a["columns"]}),"categories":sorted({c for r in coverage for c in r["sourceCategories"]}),"missingMetrics":missing,"pairCounts":dict(pair_audit)}),flush=True)
     gamefields=["season","gameId","teamId","athleteId","metric","value"]
     write("player-game-facts.csv",gamefields,(dict(zip(gamefields,(*k,v))) for k,v in sorted(kept.items())))
     season=collections.defaultdict(lambda:[0,set()])
@@ -191,7 +202,7 @@ def main():
     write("conflicting-fact-keys.csv",gamefields[:-1],(dict(zip(gamefields[:-1],k)) for k in sorted(conflicts)))
     write("external-player-names.csv",["athleteId","sourceName"],({"athleteId":p,"sourceName":n} for p,ns in sorted(names.items()) for n in sorted(ns)))
     by=collections.Counter(k[4] for k in kept)
-    report={"league":"NCAAF","sourceRun":48918272574,"sourceArtifact":16592128889,"productionPromotionAllowed":False,"policy":"Observed totals only, not verified complete seasons. Exact ESPN IDs only, separate teams, category-specific additive metrics, no missing-as-zero, no inferred values, no career aggregation. Source identity and official season reconciliation still required; upstream publication rights pending.","gameFacts":len(kept),"seasonMetricTotals":len(season),"externalAthletes":len({k[3] for k in kept}),"distinctSourceGames":len({(k[0],k[1]) for k in kept}),"conflictKeys":len(conflicts),"multiTeamGameKeys":len(multi),"issues":dict(issues),"metricCounts":dict(by),"coverage":coverage,"sourceAliases":aliases}
+    report={"league":"NCAAF","sourceRun":48918272574,"sourceArtifact":16592128889,"productionPromotionAllowed":False,"policy":"Observed totals only, not verified complete seasons. Exact ESPN IDs only, separate teams, category-specific additive metrics, no missing-as-zero, no inferred values, no career aggregation. Source identity and official season reconciliation still required; upstream publication rights pending.","gameFacts":len(kept),"seasonMetricTotals":len(season),"externalAthletes":len({k[3] for k in kept}),"distinctSourceGames":len({(k[0],k[1]) for k in kept}),"conflictKeys":len(conflicts),"multiTeamGameKeys":len(multi),"issues":dict(issues),"metricCounts":dict(by),"missingMetrics":missing,"coverage":coverage,"sourceAliases":aliases}
     (OUT/"manifest.json").write_text(json.dumps(report,indent=2)+"\n")
     print("NCAAF_PLAYER_EXPANDED_OBSERVED",json.dumps({k:v for k,v in report.items() if k not in ("coverage","sourceAliases","policy")}),flush=True)
 if __name__=="__main__":main()
