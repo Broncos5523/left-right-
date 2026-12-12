@@ -86,7 +86,18 @@ def timed(fn,url):
     except Exception as e:return {"error":str(e)[:200]}
 
 def audit(event,seconds):
-    initial,_=get(ESPN+event);board,_=get(NBA+"scoreboard/todaysScoreboard_00.json")
+    # Probe independently: a forbidden NBA request must not erase ESPN results.
+    probes={"espn-summary":ESPN+event,"nba-scoreboard":NBA+"scoreboard/todaysScoreboard_00.json","espn-core":f"https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/{event}/competitions/{event}/plays?limit=1000"}
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        pending={n:pool.submit(timed,None,url) for n,url in probes.items()}
+        results={n:f.result() for n,f in pending.items()}
+    report={n:{k:v for k,v in r.items() if k!="data"} for n,r in results.items()}
+    for n,r in results.items():
+        if "data" in r:report[n]["responseKeys"]=list(r["data"])[:12]
+    print("INDEPENDENT ACCESS PROBES",json.dumps(report),flush=True)
+    if "data" not in results["espn-summary"] or "data" not in results["nba-scoreboard"]:
+        return {"event":event,"accessProbes":report,"caveat":"Mapping prerequisites unavailable; no cross-feed latency conclusion."}
+    initial=results["espn-summary"]["data"];board=results["nba-scoreboard"]["data"]
     gid,teams=map_game(initial,board,event)
     print("VERIFIED GAME",event,gid,teams,flush=True)
     sources={"nba":(NBA+"playbyplay/playbyplay_"+gid+".json",nba_events,gid),"espn":(ESPN+event,espn_events,event)}
@@ -115,7 +126,7 @@ def audit(event,seconds):
         candidates=[b for b in states["espn"]["new"] if b["key"]==a["key"] and a["clock"] is not None and b["clock"] is not None and abs(b["clock"]-a["clock"])<=2000]
         if len(candidates)==1 and sum(x["key"]==a["key"] for x in states["nba"]["new"])==1:
             b=candidates[0];matched.append({"score":a["key"],"nbaAction":a["id"],"espnPlay":b["id"],"nbaLeadMs":b["observed"]-a["observed"],"nbaDescription":a["desc"],"espnDescription":b["desc"]})
-    result={"event":event,"nbaGameId":gid,"teams":teams,"sources":{n:{"successfulSamples":len(s["rtt"]),"medianRttMs":statistics.median(s["rtt"]) if s["rtt"] else None,"cacheAge":s["ages"],"errors":s["errors"],"newBaskets":s["new"],"newSubstitutions":s["newSubs"]} for n,s in states.items()},"matchedBaskets":matched,"medianNbaLeadMs":statistics.median([m["nbaLeadMs"] for m in matched]) if matched else None,"caveat":"Observed arrival difference on GitHub runner; 4-second sampling uncertainty; not broadcast or Render timing. Baselines excluded."}
+    result={"event":event,"nbaGameId":gid,"teams":teams,"accessProbes":report,"sources":{n:{"successfulSamples":len(s["rtt"]),"medianRttMs":statistics.median(s["rtt"]) if s["rtt"] else None,"cacheAge":s["ages"],"errors":s["errors"],"newBaskets":s["new"],"newSubstitutions":s["newSubs"]} for n,s in states.items()},"matchedBaskets":matched,"medianNbaLeadMs":statistics.median([m["nbaLeadMs"] for m in matched]) if matched else None,"caveat":"Observed arrival difference on GitHub runner; 4-second sampling uncertainty; not broadcast or Render timing. Baselines excluded."}
     return result
 
 if __name__=="__main__":
