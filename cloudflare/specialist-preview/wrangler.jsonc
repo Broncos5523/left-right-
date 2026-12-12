@@ -1,0 +1,7 @@
+{
+  "name": "man-cave-nhl-specialist-preview",
+  "main": "./nhl-bundle.mjs",
+  "compatibility_date": "2026-12-12",
+  "workers_dev": true,
+  "observability": { "enabled": false }
+}
