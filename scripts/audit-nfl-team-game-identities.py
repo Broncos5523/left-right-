@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Audit rejected NFL game keys against the source's explicit schedule IDs."""
-import collections,csv,hashlib,json,pathlib,urllib.request,urllib.robotparser
+import collections,csv,hashlib,json,pathlib,urllib.request,urllib.robotparser,urllib.error
 import pyarrow.parquet as pq
 SRC=pathlib.Path("nfl-team-game-staging")
 OUT=pathlib.Path("nfl-team-identity-audit")
@@ -10,7 +10,12 @@ def main():
     OUT.mkdir(exist_ok=True)
     m=json.loads((SRC/"manifest.json").read_text());assert not m["gaps"]
     robot=urllib.robotparser.RobotFileParser()
-    with urllib.request.urlopen(urllib.request.Request("https://raw.githubusercontent.com/robots.txt",headers={"User-Agent":UA}),timeout=30) as r:robot.parse(r.read().decode().splitlines())
+    try:
+        with urllib.request.urlopen(urllib.request.Request("https://raw.githubusercontent.com/robots.txt",headers={"User-Agent":UA}),timeout=30) as r:robot.parse(r.read().decode().splitlines())
+    except urllib.error.HTTPError as e:
+        if e.code!=404:raise
+        # No robots file published (404); ordinary public file retrieval only.
+        robot.parse([])
     assert robot.can_fetch(UA,URL)
     with urllib.request.urlopen(urllib.request.Request(URL,headers={"User-Agent":UA}),timeout=90) as r:b=r.read(30_000_001)
     assert len(b)<=30_000_000
