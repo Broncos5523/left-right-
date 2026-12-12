@@ -428,7 +428,7 @@ try{
   await c.addInitScript(()=>{window.__PUSH_STREAMS__=[];window.EventSource=class{constructor(url){this.url=url;this.handlers={};window.__PUSH_STREAMS__.push(this)}addEventListener(n,f){this.handlers[n]=f}close(){this.closed=true}}});
   await c.route('https://man-cave-realtime-engine.onrender.com/realtime/v1/clock',r=>r.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({serverNow:mockNow})}));
   const page=await c.newPage();nbaPages.push(page);const t=new Date(mockNow);await page.clock.install({time:t});await page.clock.pauseAt(t);
-  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?syncdebug=1&nbaFast=1&fxRelease='+release);
+  await page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?syncdebug=1&fxRelease='+release);
   await until(page,()=>window.__PUSH_STREAMS__.some(x=>!x.closed&&x.handlers.basketball));
  }
  const pushNBA=async(d,seq)=>{for(const page of nbaPages)await page.evaluate(({d,seq,event})=>{const packet={league:'nba',event,serverNow:seq,provider:{mode:'primary'},snapshots:[{seq,releaseAt:seq+2000,summary:d}]};window.__PUSH_STREAMS__.filter(x=>!x.closed).forEach(x=>x.handlers.basketball?.({data:JSON.stringify(packet)}));},{d,seq,event:nbaEvent})};
