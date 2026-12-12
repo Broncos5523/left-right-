@@ -82,10 +82,14 @@ try{
     await until(page,side=>!!window.__MOCK_ASSIGN__['screens/'+side],side);
     await page.evaluate(()=>{const fx=window.ManCaveTouchdownFX,original=fx.mount;fx.mount=(...args)=>{window.__FX_STARTS__.push({at:Date.now(),event:args[2].id});return original(...args);};});
     const assignment=footballAssignment(side);assignment.eventId=edgeEvent;if(side!=='analytics')assignment.game='nfl-'+edgeEvent;
+    // Do not advance the mocked server clock while the initial clock request is in flight.
+    await page.clock.setSystemTime(new Date(mockNow));
     await assign(page,side,assignment);
+    await until(page,()=>window.ManCaveGameDayFX.getState().status==='watching'&&window.ManCaveRealtimeFeed.diagnostics().sourceTransport==='cloudflare-shared-json');
+    assert.equal(await page.evaluate(()=>window.ManCaveRealtimeFeed.diagnostics().clockOffsetMs),0,'Frozen browser/server clock baseline');
+    assert.equal(await page.evaluate(()=>window.ManCaveSync.delay),10,'Preserve the configured broadcast delay');
    }
    await advance(edgePages,5000);
-   for(const p of edgePages)await until(p,()=>window.ManCaveGameDayFX.getState().status==='watching'&&window.ManCaveRealtimeFeed.diagnostics().sourceTransport==='cloudflare-shared-json');
    feeds.set(edgeEvent,football({event:edgeEvent,score:6,plays:['edge-td']}));
    await advance(edgePages,5000);
    for(const p of edgePages)await until(p,()=>window.ManCaveGameDayFX.getState().queued===1);
