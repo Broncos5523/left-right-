@@ -21,7 +21,7 @@ test('real workerd runtime and SQLite object coordinate three receivers and surv
     modules: [
       {type: 'ESModule', path: fileURLToPath(new URL('./worker.mjs', import.meta.url)), contents: fs.readFileSync(new URL('./worker.mjs', import.meta.url),'utf8')},
       {type: 'ESModule', path: fileURLToPath(new URL('../specialist-preview/nhl-bundle.mjs', import.meta.url)), contents: fs.readFileSync(new URL('../specialist-preview/nhl-bundle.mjs', import.meta.url),'utf8')},
-      ...['core-room-shadow.mjs','core-shadow.mjs','core-confirm.mjs','core-possession.mjs'].map(name=>({type:'ESModule',path:fileURLToPath(new URL('../specialist-preview/'+name,import.meta.url)),contents:fs.readFileSync(new URL('../specialist-preview/'+name,import.meta.url),'utf8')}))
+      ...['core-room-shadow.mjs','core-shadow.mjs','core-confirm.mjs','core-possession.mjs','core-score-gate.mjs'].map(name=>({type:'ESModule',path:fileURLToPath(new URL('../specialist-preview/'+name,import.meta.url)),contents:fs.readFileSync(new URL('../specialist-preview/'+name,import.meta.url),'utf8')}))
     ],
     compatibilityDate: '2026-12-12',
     outboundService: async request => {
@@ -35,6 +35,7 @@ test('real workerd runtime and SQLite object coordinate three receivers and surv
       if(fixture){hockeyCalls++;return new RuntimeResponse(JSON.stringify(fixture),{headers:{'Content-Type':'application/json'}});}
       if(u==='https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event='+shadowEvent)fixture={header:{id:shadowEvent,competitions:[{status:{type:{state:'in'}},competitors:[{team:{id:'1'}},{team:{id:'2'}}]}]},plays:[shadowPlay]};
       else if(u==='https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/'+shadowEvent+'/competitions/'+shadowEvent+'/plays?limit=1000')fixture={items:[shadowPlay]};
+      else if(u==='https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard')fixture={events:[{id:shadowEvent,competitions:[{id:shadowEvent,status:{type:{state:'in'},period:4},competitors:[{homeAway:'home',team:{id:'1'},score:'99'},{homeAway:'away',team:{id:'2'},score:'100'}]}]}]};
       if(fixture){shadowCalls++;return new RuntimeResponse(JSON.stringify(fixture),{headers:{'Content-Type':'application/json'}});}
       assert.equal(request.url, 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=' + event);
       sourceCalls++; return new RuntimeResponse(JSON.stringify(raw), {headers: {'Content-Type': 'application/json'}});
@@ -63,8 +64,8 @@ test('real workerd runtime and SQLite object coordinate three receivers and surv
     assert.equal(hockeyCalls,5);
     assert.equal(sourceCalls,1,'NHL official data does not alter NBA journal');
     const shadows=await Promise.all(Array.from({length:3},()=>read('/core-shadow/nba/'+shadowEvent)));
-    assert.equal(shadowCalls,2);
-    assert.ok(shadows.every(p=>p.event===shadowEvent&&p.fastEvents===false&&p.baseline&&p.matched.length===0&&p.candidates[0].verifiedForDisplay===false));
+    assert.equal(shadowCalls,3);
+    assert.ok(shadows.every(p=>p.event===shadowEvent&&p.fastEvents===false&&p.baseline&&p.matched.length===0&&p.scoreboardCorroborated.length===0&&p.candidates[0].verifiedForDisplay===false));
     assert.ok(shadows.every(p=>p.observedAt===shadows[0].observedAt));
     assert.equal(sourceCalls,1,'Shadow does not change coordinated journal');
     const unchanged = await read('/feed/nba/' + event + '?since=' + sync.seq);
