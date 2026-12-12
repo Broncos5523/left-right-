@@ -1,0 +1,117 @@
+name: Build NHL consolidated query index through 1984 playoffs
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-nhl-consolidated-1984-query-staging.py
+      - .github/workflows/build-nhl-consolidated-1984-query-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-nhl-consolidated-1984-query-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-consolidated-through-1971-regular-1984-playoffs-staging
+          run-id: 49035678257
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-consolidated-through-1971-regular-1984-playoffs-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-first-fifty-query-staging
+          run-id: 49006271308
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-first-fifty-query-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-fifty-plus-1967-1984-playoffs-career-staging
+          run-id: 49035415798
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-fifty-plus-1967-1984-playoffs-career-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1967-game-staging
+          run-id: 49002296668
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1967-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1967-playoff-game-staging
+          run-id: 49008112265
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1967-playoff-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1968-index-playoffs-game-staging
+          run-id: 49008993377
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1968-index-playoffs-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1969-index-playoffs-game-staging
+          run-id: 49021295125
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1969-index-playoffs-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1970-1974-index-goalie-playoffs-game-staging
+          run-id: 49022356604
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1970-1974-index-goalie-playoffs-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1975-1979-index-goalie-playoffs-game-staging
+          run-id: 49026402949
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1975-1979-index-goalie-playoffs-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1967-regular-boxscore-staging
+          run-id: 49007097882
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1967-regular-boxscore-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1968-regular-boxscore-staging
+          run-id: 49013934084
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1968-regular-boxscore-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1969-regular-boxscore-staging
+          run-id: 49021478755
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1969-regular-boxscore-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1970-regular-boxscore-staging
+          run-id: 49025535629
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1970-regular-boxscore-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1971-regular-boxscore-staging
+          run-id: 49027913837
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1971-regular-boxscore-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1980-1984-index-goalie-playoffs-game-staging
+          run-id: 49034598664
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1980-1984-index-goalie-playoffs-game-staging
+      - run: python3 scripts/build-nhl-consolidated-1984-query-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-consolidated-1984-query-staging
+          path: nhl-consolidated-1984-query-staging/
+          if-no-files-found: error
