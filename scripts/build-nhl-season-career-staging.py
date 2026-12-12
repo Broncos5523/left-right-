@@ -7,7 +7,7 @@ SRC=pathlib.Path("nhl-box-history-staging")
 OUT=pathlib.Path("nhl-season-career-staging")
 STATUS="observed-source-coverage-not-certified"
 SKATER=("goals","assists","points","plus_minus","pim","hits","power_play_goals","power_play_points","short_handed_goals","short_handed_points","shots_on_goal","blocked_shots","shifts","giveaways","takeaways","faceoff_wins","faceoff_losses")
-GOALIE=("goals_against","shots_against","saves","even_strength_saves","power_play_saves","short_handed_saves")
+GOALIE=("goals_against","shots_against","saves","even_strength_goals_against","even_strength_shots_against","power_play_goals_against","power_play_shots_against","shorthanded_goals_against","shorthanded_shots_against")
 TEAM=("goals","shots_on_goal","pim","hits","blocked_shots","giveaways","takeaways","power_play_goals","power_play_opportunities","saves","goals_against","faceoff_wins","faceoff_losses")
 CLOCKS=("toi","time_on_ice","time_on_ice_seconds","toi_seconds")
 def integer(v):
@@ -72,7 +72,10 @@ def main():
                         g=str(integer(r["game_id"]) or "");t=integer(r["team_id"]);p=integer(r.get("player_id"))
                         if g not in finals:issues[dataset+":not_matched_final"]+=1;continue
                         if not t or (dataset=="player_box" and not p):issues[dataset+":unresolved_identity"]+=1;continue
-                        role="team" if dataset=="team_box" else "goalie" if str(r["position"]).upper()=="G" else "skater" if str(r["position"]).upper() in ("C","L","R","LW","RW","D","F") else ""
+                        pos=str(r.get("position") or "").strip().upper()
+                        goalie_evidence=all(integer(r.get(k)) is not None for k in ("saves","shots_against","goals_against"))
+                        role="team" if dataset=="team_box" else "goalie" if pos=="G" or (not pos and goalie_evidence) else "skater" if pos in ("C","L","R","LW","RW","D","F") else ""
+                        if role=="goalie" and not pos:issues["blank_position_with_goalie_fields"]+=1
                         if not role:issues["unrecognized_position"]+=1;continue
                         fields=TEAM if role=="team" else GOALIE if role=="goalie" else SKATER
                         stats={k:v for k in observed&set(fields) if (v:=integer(r[k])) is not None and (v>=0 or k=="plus_minus")}
@@ -141,7 +144,7 @@ def main():
                 if rank>25:break
                 counts["leaderboard_rows"]+=1;yield (*key,rank,p,v,g,STATUS)
     write("team-leaders.csv.gz",["seasonType","scope","season","teamId","role","metric","rank","playerId","total","gamesWithMetric","coverageStatus"],leaders())
-    report={"league":"NHL","sourceRun":48924407384,"sourceArtifact":16593749799,"counts":dict(counts),"gameFacts":sum(metrics.values()),"playerIds":len(players),"teamIds":len(teams),"totalRows":len(totals),"leaderboardGroups":len(groups),"metricCounts":{role:{k:n for (r,k),n in metrics.items() if r==role} for role in ("skater","goalie","team")},"issues":dict(issues),"coverage":audit,"productionPromotionAllowed":False,"policy":"Final schedule match required; regular season and playoffs separate. Player appearance requires positive time on ice or nonzero role-specific stat; zero or unknown unused goalie rows excluded. Numeric missing stays missing. No game-score assumptions or franchise merges. Save percentage is percent, calculated on matched saves/shots/goals against; GAA per 60 observed minutes. Source-period totals not certified all-time."}
+    report={"league":"NHL","sourceRun":48924407384,"sourceArtifact":16593749799,"counts":dict(counts),"gameFacts":sum(metrics.values()),"playerIds":len(players),"teamIds":len(teams),"totalRows":len(totals),"leaderboardGroups":len(groups),"metricCounts":{role:{k:n for (r,k),n in metrics.items() if r==role} for role in ("skater","goalie","team")},"issues":dict(issues),"coverage":audit,"productionPromotionAllowed":False,"policy":"Final schedule match required; regular season and playoffs separate. Blank position is classified as goalie only when saves, shots against and goals against are all present as numeric source fields. Player appearance requires positive time on ice or nonzero role-specific stat; zero or unknown unused goalie rows excluded. Numeric missing stays missing. No game-score assumptions or franchise merges. Save percentage is percent, calculated on matched saves/shots/goals against; GAA per 60 observed minutes. Source-period totals not certified all-time."}
     (OUT/"manifest.json").write_text(json.dumps(report,indent=2)+"\n")
     print("NHL_SEASON_CAREER_STATS",json.dumps({k:v for k,v in report.items() if k not in ("coverage","policy")}),flush=True)
 if __name__=="__main__":main()
