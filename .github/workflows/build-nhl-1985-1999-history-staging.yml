@@ -1,0 +1,230 @@
+name: Acquire NHL 1985–1989 regular seasons and 1990–1999 historical reports
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nhl-1985-1999-history-staging
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require preceding acquisition and source reports to be successful
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for id in 49037261258 49035903706; do
+            test "$(gh run view "$id" --repo "$GITHUB_REPOSITORY" --json conclusion --jq .conclusion)" = success || exit 1
+          done
+  season_1985:
+    needs: gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/build-nhl-1985-1989-regular-boxscore-staging.py
+            scripts/build-nhl-1985-1989-regular-normalization-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1985-1989-index-goalie-playoffs-game-staging
+          run-id: 49035903706
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1985-1989-index-goalie-playoffs-game-staging
+      - run: python3 scripts/build-nhl-1985-1989-regular-boxscore-staging.py 1985
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhl-1985-regular-boxscore-staging
+          path: nhl-1985-regular-boxscore-staging/
+          if-no-files-found: error
+      - name: Require complete source acquisition
+        run: python3 -c 'import json; m=json.load(open("nhl-1985-regular-boxscore-staging/manifest.json")); assert not m["halted"] and m["acquiredGames"]==m["expectedRegularSeasonGames"] and m["counts"]["score_reconciled_boxscore_candidate"]==m["expectedRegularSeasonGames"]'
+      - run: python3 scripts/build-nhl-1985-1989-regular-normalization-staging.py 1985
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-1985-regular-normalization-staging
+          path: nhl-1985-regular-normalization-staging/
+          if-no-files-found: error
+  season_1986:
+    needs: season_1985
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/build-nhl-1985-1989-regular-boxscore-staging.py
+            scripts/build-nhl-1985-1989-regular-normalization-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1985-1989-index-goalie-playoffs-game-staging
+          run-id: 49035903706
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1985-1989-index-goalie-playoffs-game-staging
+      - run: python3 scripts/build-nhl-1985-1989-regular-boxscore-staging.py 1986
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhl-1986-regular-boxscore-staging
+          path: nhl-1986-regular-boxscore-staging/
+          if-no-files-found: error
+      - name: Require complete source acquisition
+        run: python3 -c 'import json; m=json.load(open("nhl-1986-regular-boxscore-staging/manifest.json")); assert not m["halted"] and m["acquiredGames"]==m["expectedRegularSeasonGames"] and m["counts"]["score_reconciled_boxscore_candidate"]==m["expectedRegularSeasonGames"]'
+      - run: python3 scripts/build-nhl-1985-1989-regular-normalization-staging.py 1986
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-1986-regular-normalization-staging
+          path: nhl-1986-regular-normalization-staging/
+          if-no-files-found: error
+  season_1987:
+    needs: season_1986
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/build-nhl-1985-1989-regular-boxscore-staging.py
+            scripts/build-nhl-1985-1989-regular-normalization-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1985-1989-index-goalie-playoffs-game-staging
+          run-id: 49035903706
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1985-1989-index-goalie-playoffs-game-staging
+      - run: python3 scripts/build-nhl-1985-1989-regular-boxscore-staging.py 1987
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhl-1987-regular-boxscore-staging
+          path: nhl-1987-regular-boxscore-staging/
+          if-no-files-found: error
+      - name: Require complete source acquisition
+        run: python3 -c 'import json; m=json.load(open("nhl-1987-regular-boxscore-staging/manifest.json")); assert not m["halted"] and m["acquiredGames"]==m["expectedRegularSeasonGames"] and m["counts"]["score_reconciled_boxscore_candidate"]==m["expectedRegularSeasonGames"]'
+      - run: python3 scripts/build-nhl-1985-1989-regular-normalization-staging.py 1987
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-1987-regular-normalization-staging
+          path: nhl-1987-regular-normalization-staging/
+          if-no-files-found: error
+  season_1988:
+    needs: season_1987
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/build-nhl-1985-1989-regular-boxscore-staging.py
+            scripts/build-nhl-1985-1989-regular-normalization-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1985-1989-index-goalie-playoffs-game-staging
+          run-id: 49035903706
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1985-1989-index-goalie-playoffs-game-staging
+      - run: python3 scripts/build-nhl-1985-1989-regular-boxscore-staging.py 1988
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhl-1988-regular-boxscore-staging
+          path: nhl-1988-regular-boxscore-staging/
+          if-no-files-found: error
+      - name: Require complete source acquisition
+        run: python3 -c 'import json; m=json.load(open("nhl-1988-regular-boxscore-staging/manifest.json")); assert not m["halted"] and m["acquiredGames"]==m["expectedRegularSeasonGames"] and m["counts"]["score_reconciled_boxscore_candidate"]==m["expectedRegularSeasonGames"]'
+      - run: python3 scripts/build-nhl-1985-1989-regular-normalization-staging.py 1988
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-1988-regular-normalization-staging
+          path: nhl-1988-regular-normalization-staging/
+          if-no-files-found: error
+  season_1989:
+    needs: season_1988
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/build-nhl-1985-1989-regular-boxscore-staging.py
+            scripts/build-nhl-1985-1989-regular-normalization-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1985-1989-index-goalie-playoffs-game-staging
+          run-id: 49035903706
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1985-1989-index-goalie-playoffs-game-staging
+      - run: python3 scripts/build-nhl-1985-1989-regular-boxscore-staging.py 1989
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhl-1989-regular-boxscore-staging
+          path: nhl-1989-regular-boxscore-staging/
+          if-no-files-found: error
+      - name: Require complete source acquisition
+        run: python3 -c 'import json; m=json.load(open("nhl-1989-regular-boxscore-staging/manifest.json")); assert not m["halted"] and m["acquiredGames"]==m["expectedRegularSeasonGames"] and m["counts"]["score_reconciled_boxscore_candidate"]==m["expectedRegularSeasonGames"]'
+      - run: python3 scripts/build-nhl-1985-1989-regular-normalization-staging.py 1989
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-1989-regular-normalization-staging
+          path: nhl-1989-regular-normalization-staging/
+          if-no-files-found: error
+  reports_1990:
+    needs: season_1989
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-nhl-1990-1994-index-goalie-playoffs-game-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-early-game-api-pilot
+          run-id: 48931937927
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-early-game-api-pilot
+      - run: python3 scripts/build-nhl-1990-1994-index-goalie-playoffs-game-staging.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhl-1990-1994-index-goalie-playoffs-game-staging
+          path: nhl-1990-1994-index-goalie-playoffs-game-staging/
+          if-no-files-found: error
+      - name: Verify source reports before proceeding
+        run: python3 -c 'import json; m=json.load(open("nhl-1990-1994-index-goalie-playoffs-game-staging/manifest.json")); assert not m["halted"] and not m["issues"] and len(m["reportCoverage"])==25 and all(x["status"]=="complete_report" and x["reportedRows"]==x["acquiredUniqueRows"] for x in m["reportCoverage"]) and m["teamSourceGames"]==m["reciprocalScoreGames"]'
+  reports_1995:
+    needs: reports_1990
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-nhl-1995-1999-index-goalie-playoffs-game-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-early-game-api-pilot
+          run-id: 48931937927
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-early-game-api-pilot
+      - run: python3 scripts/build-nhl-1995-1999-index-goalie-playoffs-game-staging.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhl-1995-1999-index-goalie-playoffs-game-staging
+          path: nhl-1995-1999-index-goalie-playoffs-game-staging/
+          if-no-files-found: error
+      - name: Verify source reports before proceeding
+        run: python3 -c 'import json; m=json.load(open("nhl-1995-1999-index-goalie-playoffs-game-staging/manifest.json")); assert not m["halted"] and not m["issues"] and len(m["reportCoverage"])==25 and all(x["status"]=="complete_report" and x["reportedRows"]==x["acquiredUniqueRows"] for x in m["reportCoverage"]) and m["teamSourceGames"]==m["reciprocalScoreGames"]'
