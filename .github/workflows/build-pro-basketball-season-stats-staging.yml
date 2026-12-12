@@ -1,5 +1,10 @@
 name: Calculate professional basketball historical season statistics
 on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-pro-basketball-season-stats-staging.py
+      - .github/workflows/build-pro-basketball-season-stats-staging.yml
   workflow_dispatch:
 permissions:
   contents: read
