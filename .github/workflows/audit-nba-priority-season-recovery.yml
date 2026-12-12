@@ -1,0 +1,40 @@
+name: Audit NBA priority historical season recovery
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/audit-nba-priority-season-recovery.py
+      - .github/workflows/audit-nba-priority-season-recovery.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/audit-nba-priority-season-recovery.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-game-crosswalk-staging
+          run-id: 48928392920
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-game-crosswalk-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-missing-player-games-staging
+          run-id: 48928732210
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-missing-player-games-staging
+      - run: python3 scripts/audit-nba-priority-season-recovery.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-priority-season-audit
+          path: nba-priority-season-audit/
+          compression-level: 0
+          if-no-files-found: error
