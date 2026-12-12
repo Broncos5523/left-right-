@@ -31,24 +31,33 @@ export function compareCandidate(league,event,c,index){
  return {status:'matched',kind:c.kind,id:c.id,verifiedForDisplay:false};
 }
 export class ConfirmationLedger{
- constructor({ttl=90000,limit=256}={}){this.ttl=ttl;this.limit=limit;this.game='';this.pending=new Map();this.done=new Set();this.ready=false;}
- observe(sample,summary,now=Date.now()){
+ constructor({ttl=90000,limit=256}={}){this.ttl=ttl;this.limit=limit;this.game='';this.pending=new Map();this.done=new Set();this.summarySeen=new Map();this.ready=false;}
+ observe(sample,summary,now=Date.now(),{coreAt=now,summaryAt=now}={}){
   const {league,event}=sample,game=league+':'+event,index=summaryIndex(summary,event);
-  if(game!==this.game){this.game=game;this.pending.clear();this.done.clear();this.ready=false;}
-  if(!this.ready){for(const c of sample.candidates)this.done.add(c.id);this.ready=true;return {baseline:true,matched:[],conflicts:[]};}
-  for(const c of sample.candidates)if(!this.done.has(c.id)&&!this.pending.has(c.id))this.pending.set(c.id,{c,at:now});
+  if(!Number.isFinite(coreAt)||!Number.isFinite(summaryAt)||coreAt>now||summaryAt>now)throw Error('Invalid observation times');
+  if(game!==this.game){this.game=game;this.pending.clear();this.done.clear();this.summarySeen.clear();this.ready=false;}
+  if(!this.ready){
+   for(const c of sample.candidates)this.done.add(c.id);
+   for(const key of index.keys())this.done.add(key);
+   this.ready=true;return {baseline:true,matched:[],conflicts:[]};
+  }
+  for(const key of index.keys())if(!this.done.has(key)&&!this.summarySeen.has(key))this.summarySeen.set(key,summaryAt);
+  for(const c of sample.candidates)if(!this.done.has(c.id)&&!this.pending.has(c.id))this.pending.set(c.id,{c,at:coreAt});
   const matched=[],conflicts=[];
   for(const [key,p] of this.pending){
-   if(now-p.at>this.ttl){this.pending.delete(key);this.done.add(key);continue;}
+   if(now-p.at>this.ttl){this.pending.delete(key);this.done.add(key);this.summarySeen.delete(key);continue;}
    const result=compareCandidate(league,event,p.c,index);
-   if(result.status==='matched'){matched.push({...result,coreObservedAt:p.at,summaryObservedAt:now,observedLeadMs:now-p.at});}
-   else if(result.status==='conflict'||result.status==='invalid')conflicts.push({id:key,status:result.status});
-   else if(now-p.at<=this.ttl)continue;
-   this.pending.delete(key);this.done.add(key);
+   if(result.status==='matched'){
+    const at=this.summarySeen.get(key);
+    if(Number.isFinite(at))matched.push({...result,coreObservedAt:p.at,summaryObservedAt:at,observedLeadMs:at-p.at});
+   }else if(result.status==='conflict'||result.status==='invalid')conflicts.push({id:key,status:result.status});
+   else continue;
+   this.pending.delete(key);this.done.add(key);this.summarySeen.delete(key);
   }
-  while(this.pending.size>this.limit){const key=this.pending.keys().next().value;this.pending.delete(key);this.done.add(key);}
-  // Per-game identities stay suppressed; no repeat after an outage.
+  while(this.pending.size>this.limit){const key=this.pending.keys().next().value;this.pending.delete(key);this.done.add(key);this.summarySeen.delete(key);}
+  for(const [key,at] of this.summarySeen)if(now-at>this.ttl){this.summarySeen.delete(key);this.done.add(key);this.pending.delete(key);}
+  while(this.summarySeen.size>this.limit){const key=this.summarySeen.keys().next().value;this.summarySeen.delete(key);this.done.add(key);this.pending.delete(key);}
   return {baseline:false,matched,conflicts};
  }
- outage(){for(const key of this.pending.keys())this.done.add(key);this.pending.clear();this.ready=false;}
+ outage(){for(const key of this.pending.keys())this.done.add(key);for(const key of this.summarySeen.keys())this.done.add(key);this.pending.clear();this.summarySeen.clear();this.ready=false;}
 }
