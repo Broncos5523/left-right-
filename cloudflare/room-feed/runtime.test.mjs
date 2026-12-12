@@ -11,11 +11,26 @@ test('real workerd runtime and SQLite object coordinate three receivers and surv
   }]}, plays: [{id: syntheticEvent + '101', text: 'Public synthetic fixture'}], boxscore: {players: []}};
   const event=String(raw.header.id);
   let sourceCalls = 0;const visited=[];
-  const options = convertV4MiniflareOptions({cf: false, telemetry: {enabled: false}, workers: [{name: 'room-feed', modules: true,
-    scriptPath: fileURLToPath(new URL('./worker.mjs', import.meta.url)),
+  const hockeyEvent='401892893',hockeyId=2026020498,hockeyStart='2026-12-10T02:30:00Z';
+  const hockeyTeams={awayTeam:{abbrev:'SJS'},homeTeam:{abbrev:'LAK'}};
+  const hockey={id:hockeyId,startTimeUTC:hockeyStart,...hockeyTeams};
+  let hockeyCalls=0;
+  const options = convertV4MiniflareOptions({cf: false, telemetry: {enabled: false}, workers: [{name: 'room-feed',
+    modulesRoot: fileURLToPath(new URL('../', import.meta.url)),
+    modules: [
+      {type: 'ESModule', path: fileURLToPath(new URL('./worker.mjs', import.meta.url)), contents: fs.readFileSync(new URL('./worker.mjs', import.meta.url),'utf8')},
+      {type: 'ESModule', path: fileURLToPath(new URL('../specialist-preview/nhl-bundle.mjs', import.meta.url)), contents: fs.readFileSync(new URL('../specialist-preview/nhl-bundle.mjs', import.meta.url),'utf8')}
+    ],
     compatibilityDate: '2026-12-12',
     outboundService: async request => {
       visited.push(request.url);
+      const u=request.url;let fixture;
+      if(u==='https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event='+hockeyEvent)fixture={header:{id:hockeyEvent,competitions:[{date:hockeyStart,competitors:[{homeAway:'away',team:{abbreviation:'SJ'}},{homeAway:'home',team:{abbreviation:'LA'}}]}]}};
+      else if(u==='https://api-web.nhle.com/v1/schedule/2026-12-09')fixture={gameWeek:[{games:[hockey]}]};
+      else if(u==='https://api-web.nhle.com/v1/gamecenter/'+hockeyId+'/play-by-play')fixture={...hockey,plays:[],gameState:'LIVE'};
+      else if(u==='https://api-web.nhle.com/v1/gamecenter/'+hockeyId+'/boxscore')fixture={...hockey,playerByGameStats:{}};
+      else if(u==='https://api-web.nhle.com/v1/gamecenter/'+hockeyId+'/right-rail')fixture={teamGameStats:[]};
+      if(fixture){hockeyCalls++;return new RuntimeResponse(JSON.stringify(fixture),{headers:{'Content-Type':'application/json'}});}
       assert.equal(request.url, 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=' + event);
       sourceCalls++; return new RuntimeResponse(JSON.stringify(raw), {headers: {'Content-Type': 'application/json'}});
     },
@@ -35,6 +50,13 @@ test('real workerd runtime and SQLite object coordinate three receivers and surv
     assert.equal(sourceCalls, 1);
     assert.equal(sync.releaseAt - sync.seq, 6500);
     assert.deepEqual(sync.summary, raw);
+    const official=await Promise.all(Array.from({length:3},()=>read('/nhl-official/'+hockeyEvent)));
+    assert.ok(official.every(x=>x.nhlId===String(hockeyId)&&x.espnId===hockeyEvent));
+    assert.equal(hockeyCalls,5,'Three concurrent hockey receivers coalesce five official upstream requests');
+    const cached=await read('/nhl-official/'+hockeyEvent);
+    assert.equal(cached.observedAt,official[0].observedAt);
+    assert.equal(hockeyCalls,5);
+    assert.equal(sourceCalls,1,'NHL official data does not alter NBA journal');
     const unchanged = await read('/feed/nba/' + event + '?since=' + sync.seq);
     assert.deepEqual(unchanged.snapshots, []);
     await mf.setOptions(options);
