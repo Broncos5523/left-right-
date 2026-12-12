@@ -11,6 +11,14 @@ def connect(path):
     return c
 def rows(c,sql,params=()):
     return [dict(x) for x in c.execute(sql,params)]
+def observation_rows(c,table,game_id,team_id=None,player_id=None,limit=100,offset=0):
+    if table not in ("goalie_shot_observations","skater_extra_observations"):raise ValueError("Unknown observation type")
+    if not c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(table,)).fetchone():return {"available":False,"rows":[]}
+    filters=["game_id=?"];params=[game_id]
+    if team_id is not None:filters.append("team_id=?");params.append(team_id)
+    if player_id is not None:filters.append("player_id=?");params.append(player_id)
+    result=rows(c,"SELECT team_id,player_id,metric,value,coverage_status FROM "+table+" WHERE "+" AND ".join(filters)+" ORDER BY team_id,player_id,metric LIMIT ? OFFSET ?",(*params,limit,offset))
+    return {"available":True,"rows":result}
 def ident(x):
     x=str(x)
     if not x.isascii() or not x.isdigit() or len(x)>20:raise ValueError("Invalid source identifier")
@@ -55,11 +63,15 @@ def query(c,op,**p):
         for item in out:
             item["facts"]=rows(c,"SELECT metric,value,coverage_status FROM game_facts WHERE game_id=? AND role=? AND team_id=? AND entity_id=? ORDER BY metric",(item["game_id"],item["role"],item["team_id"],pid))
             item["specialTeams"]=rows(c,"SELECT metric,value,coverage_status FROM special_teams_observations WHERE game_id=? AND team_id=? AND player_id=? ORDER BY metric",(item["game_id"],item["team_id"],pid)) if item["role"]=="skater" else []
+            item["goalieShots"]=observation_rows(c,"goalie_shot_observations",item["game_id"],item["team_id"],pid) if item["role"]=="goalie" else {"available":False,"rows":[]}
+            item["skaterExtras"]=observation_rows(c,"skater_extra_observations",item["game_id"],item["team_id"],pid) if item["role"]=="skater" else {"available":False,"rows":[]}
     elif op=="game":
         gid=ident(p["id"])
         games=rows(c,"SELECT * FROM games WHERE game_id=?",(gid,))
         if not games:return {"operation":op,"coverage":"not-found","data":[]}
         out={"game":games[0],"facts":rows(c,"SELECT role,team_id,entity_id,metric,value,coverage_status FROM game_facts WHERE game_id=? ORDER BY team_id,role,entity_id,metric LIMIT ? OFFSET ?",(gid,limit,offset)),"specialTeams":rows(c,"SELECT team_id,player_id,metric,value,coverage_status FROM special_teams_observations WHERE game_id=? ORDER BY team_id,player_id,metric LIMIT ? OFFSET ?",(gid,limit,offset))}
+        out["goalieShots"]=observation_rows(c,"goalie_shot_observations",gid,limit=limit,offset=offset)
+        out["skaterExtras"]=observation_rows(c,"skater_extra_observations",gid,limit=limit,offset=offset)
     elif op=="leaders":
         metric=str(p.get("metric","goals"))
         role=p.get("role","skater")
@@ -97,5 +109,19 @@ def main():
         for bad in [{"id":"1;DROP TABLE games"},{"id":"1","gameType":99},{"id":"1","seasonStart":1900}]:
             try:query(c,"player",**bad);raise AssertionError("bad request accepted")
             except ValueError:pass
+        for table,key,role in (("goalie_shot_observations","goalieShots","goalie"),("skater_extra_observations","skaterExtras","skater")):
+            exists=c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(table,)).fetchone()
+            if not exists:
+                assert box[key]=={"available":False,"rows":[]}
+                continue
+            sample=c.execute("SELECT game_id,team_id,player_id,metric,value,coverage_status FROM "+table+" ORDER BY game_id,team_id,player_id,metric LIMIT 1").fetchone()
+            assert sample
+            result=query(c,"game",id=sample["game_id"],limit=100)["data"][key]
+            assert result["available"] and any(r["player_id"]==sample["player_id"] and r["metric"]==sample["metric"] and r["value"]==sample["value"] and r["coverage_status"]==sample["coverage_status"] for r in result["rows"])
+            season=c.execute("SELECT season_start,game_type FROM games WHERE game_id=?",(sample["game_id"],)).fetchone()
+            logs=query(c,"player-games",id=sample["player_id"],teamId=sample["team_id"],seasonStart=season[0],gameType=season[1],limit=100)["data"]
+            match=next(x for x in logs if x["game_id"]==sample["game_id"] and x["role"]==role)
+            assert match[key]["available"] and any(r["metric"]==sample["metric"] and r["coverage_status"]==sample["coverage_status"] for r in match[key]["rows"])
+        print("NHL_OPTIONAL_OBSERVATION_QUERIES_OK",flush=True)
         print("NHL_STAGING_QUERY_CONTRACT",json.dumps({"sourceDatabaseRun":json.loads(c.execute("SELECT value FROM metadata WHERE key='sourceRun'").fetchone()[0]),"operations":["search","player","team","game","leaders","team-stats","player-games"],"testsPassed":["player search and totals","team search and history","box score retrieval","unplayed forfeit has no facts","leader ordering","literal search escaping","pagination cap","read-only database","invalid input rejection","team statistical coverage","player game log pagination and team filter"],"productionDeployed":False}),flush=True)
 if __name__=="__main__":main()
