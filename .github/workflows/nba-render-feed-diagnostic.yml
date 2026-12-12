@@ -1,0 +1,30 @@
+name: NBA Render shadow diagnostic (read only)
+on:
+  push:
+    paths:
+      - tools/nba-render-feed-diagnostic.py
+      - .github/workflows/nba-render-feed-diagnostic.yml
+  workflow_dispatch:
+    inputs:
+      event:
+        description: ESPN event ID
+        default: '401909456'
+        required: true
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read production shadow counters without changing configuration
+        env:
+          EVENT: ${{ inputs.event || '401909456' }}
+        run: |
+          python -m py_compile tools/nba-render-feed-diagnostic.py
+          python tools/nba-render-feed-diagnostic.py --event "$EVENT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-render-diagnostic
+          path: nba-render-diagnostic.json
