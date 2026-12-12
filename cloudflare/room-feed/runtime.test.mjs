@@ -11,8 +11,12 @@ test('real workerd runtime and SQLite object coordinate three receivers and surv
   }]}, plays: [{id: syntheticEvent + '101', text: 'Public synthetic fixture'}], boxscore: {players: []}};
   const event=String(raw.header.id);
   let sourceCalls = 0;const visited=[];
-  const options = convertV4MiniflareOptions({cf: false, telemetry: {enabled: false}, workers: [{name: 'room-feed', modules: true,
-    scriptPath: fileURLToPath(new URL('./worker.mjs', import.meta.url)),
+  const options = convertV4MiniflareOptions({cf: false, telemetry: {enabled: false}, workers: [{name: 'room-feed',
+    modulesRoot: fileURLToPath(new URL('../', import.meta.url)),
+    modules: [
+      {type: 'ESModule', path: fileURLToPath(new URL('./worker.mjs', import.meta.url)), contents: fs.readFileSync(new URL('./worker.mjs', import.meta.url),'utf8')},
+      {type: 'ESModule', path: fileURLToPath(new URL('../specialist-preview/nhl-bundle.mjs', import.meta.url)), contents: fs.readFileSync(new URL('../specialist-preview/nhl-bundle.mjs', import.meta.url),'utf8')}
+    ],
     compatibilityDate: '2026-12-12',
     outboundService: async request => {
       visited.push(request.url);
