@@ -44,4 +44,6 @@ The matched play must be unique. Scorer identity requires an athlete ID present 
 
 This archived adapter is currently NBA-only. It does not create a live provider connection, automate the recording's manually checked score labels, calibrate broadcast delay or authorize a TV event.
 
+The next live timing layer is documented in [broadcast-timing-handoff.md](broadcast-timing-handoff.md). It rehearses one expiring action per independently verified live provider play, retains duplicate history across capture reconnects and rejects recordings. It has no production transport.
+
 Run `python -m unittest discover -s tests -p 'test_broadcast_*.py'`. Tests cover context bounds and gaps, decoder padding, cross-segment confirmations and negations, overlap deduplication, separate scoring calls, source/clock/session mismatches, recorded versus authoritative evidence, provider conflicts and confidence withholding.
