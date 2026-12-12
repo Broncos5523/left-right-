@@ -23,7 +23,8 @@ def main():
                 evidence[g][role].append({"sourceRun":run,"sourceFile":a["file"],"sourceSHA256":a["sha256"],"record":r})
     summaries=[]
     for g,a in sorted(missing.items()):
-        roles=evidence[g];assert all(roles[k] for k in ("team","skater","goalie"))
+        roles=evidence[g];assert roles["team"],g
+        absent=[k for k in ("team","skater","goalie") if not roles[k]]
         sides={}
         for side in ("H","R"):
             tm=[z["record"] for z in roles["team"] if z["record"]["homeRoad"]==side]
@@ -31,9 +32,9 @@ def main():
             sk=[z["record"] for z in roles["skater"] if z["record"]["homeRoad"]==side]
             go=[z["record"] for z in roles["goalie"] if z["record"]["homeRoad"]==side]
             t=tm[0];gvals=[r.get("goals") for r in sk+go]
-            total=sum(gvals) if all(isinstance(v,int) for v in gvals) else None
+            total=sum(gvals) if sk and go and all(isinstance(v,int) for v in gvals) else None
             sides[side]={"teamId":t["teamId"],"teamName":t.get("teamFullName"),"goalsFor":t.get("goalsFor"),"goalsAgainst":t.get("goalsAgainst"),"skaterRows":len(sk),"goalieRows":len(go),"playerGoalSum":total,"scoreDifference":t["goalsFor"]-total if total is not None and isinstance(t.get("goalsFor"),int) else None,"goalScorers":[{"playerId":r["playerId"],"name":r.get("skaterFullName") or r.get("goalieFullName"),"goals":r.get("goals")} for r in sk+go if r.get("goals")]}
-        summaries.append({"gameId":g,"gameDate":roles["team"][0]["record"].get("gameDate"),"seasonStart":a["seasonStart"],"gameType":a["gameType"],"status":a["coverageStatus"],"sides":sides,"referenceBoxscore":f"https://api-web.nhle.com/v1/gamecenter/{g}/boxscore"})
+        summaries.append({"gameId":g,"gameDate":roles["team"][0]["record"].get("gameDate"),"seasonStart":a["seasonStart"],"gameType":a["gameType"],"status":a["coverageStatus"],"absentReports":absent,"sides":sides,"referenceBoxscore":f"https://api-web.nhle.com/v1/gamecenter/{g}/boxscore"})
         (OUT/f"{g}-source-evidence.json").write_text(json.dumps(roles,indent=2)+"\n")
     report={"sourceCareerRun":48976825680,"sourceGames":772,"unresolvedGames":4,"games":summaries,"productionPromotionAllowed":False,"policy":"Original source records preserved. Candidate reference URLs are not asserted available. No scoring corrections inferred from discrepancies; official boxscore or independent historical records required."}
     (OUT/"manifest.json").write_text(json.dumps(report,indent=2)+"\n")
