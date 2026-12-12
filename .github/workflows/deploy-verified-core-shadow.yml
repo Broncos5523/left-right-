@@ -1,8 +1,5 @@
 name: Deploy verified read-only Core shadow Worker
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/deploy-verified-core-shadow.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,12 +22,13 @@ jobs:
             echo "Existing Cloudflare deployment credentials available."
           else
             echo "available=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Cloudflare deployment authorization is not configured in repository secrets. No deployment attempted."
+            echo "::error::Cloudflare deployment authorization is not configured in repository secrets. No deployment attempted."
+            exit 1
           fi
       - uses: actions/checkout@v4
         if: steps.credentials.outputs.available == 'true'
         with:
-          ref: ea1d6fed50907241f6c5ea24c8403d754b75a62e
+          ref: 8749840dc5277cd7a2f5b6fd64b1c6553eba4fac
           persist-credentials: false
       - uses: actions/setup-node@v4
         if: steps.credentials.outputs.available == 'true'
@@ -57,6 +55,7 @@ jobs:
             const r=await fetch(root+path,{signal:AbortSignal.timeout(20000)});
             assert.equal(r.status,200,path);
             const p=await r.json();assert.equal(p.provider?.fastEvents??p.fastEvents,false);
+            if(path.startsWith('/core-shadow/nba/'))assert.ok(Array.isArray(p.scoreboardCorroborated),'Expected three-source shadow revision');
             console.log('PASS',path);
           }
           JS
