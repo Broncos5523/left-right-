@@ -5,7 +5,7 @@ on:
     paths:
       - scripts/query-nhl-history-staging.py
       - scripts/serve-nhl-history-staging.py
-      - .github/workflows/test-nhl-history-expanded-http-staging.yml
+      - .github/workflows/test-nhl-history-observation-queries-staging.yml
   workflow_dispatch:
 permissions:
   contents: read
