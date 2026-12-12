@@ -88,6 +88,7 @@ try{
     await until(page,()=>window.ManCaveGameDayFX.getState().status==='watching'&&window.ManCaveRealtimeFeed.diagnostics().sourceTransport==='cloudflare-shared-json');
     assert.equal(await page.evaluate(()=>window.ManCaveRealtimeFeed.diagnostics().clockOffsetMs),0,'Frozen browser/server clock baseline');
     assert.equal(await page.evaluate(()=>window.ManCaveSync.delay),10,'Preserve the configured broadcast delay');
+    assert.equal(await page.evaluate(()=>window.ManCaveEventDiagnostics.snapshot().feed.sourceTransport),'cloudflare-shared-json','Receiver reports actual Cloudflare source');
    }
    await advance(edgePages,5000);
    feeds.set(edgeEvent,football({event:edgeEvent,score:6,plays:['edge-td']}));
@@ -764,7 +765,7 @@ try{
  await rp.evaluate(()=>window.__MOCK_ASSIGN__['.info/connected'](true));
  await until(rp,()=>window.__MOCK_WRITES__.some(x=>x.path==='receiverStatus/left'));
  const report=await rp.evaluate(()=>window.__MOCK_WRITES__.find(x=>x.path==='receiverStatus/left').value);
- assert.equal(report.revision,'R7');assert.equal(report.refreshId,valid.id);assert.equal(report.diagnostics.schema,1);
+ assert.equal(report.revision,'R8');assert.equal(report.refreshId,valid.id);assert.equal(report.diagnostics.schema,1);
  await phone.evaluate(report=>window.__MOCK_ASSIGN__['receiverStatus']({left:report}),report);
  assert.match(await phone.locator('#receiverManagement').textContent(),/Refresh confirmed/);
  await phone.evaluate(report=>window.__MOCK_ASSIGN__['receiverStatus']({left:{...report,diagnostics:{schema:1,feed:{game:'nfl:401999001',transport:'push'},events:[{at:Date.now(),stage:'mounted',league:'nfl',kind:'touchdown',event:'fixture-diag',lateMs:15}]}}}),report);
