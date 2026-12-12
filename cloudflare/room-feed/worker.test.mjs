@@ -229,3 +229,13 @@ test('official NHL object coalesces callers and keeps sports journal untouched',
  const count=requests;assert.equal((await read()).status,503);assert.equal(requests,count);
  h.tick(30000);offline=false;assert.equal((await read()).status,200);assert.equal(h.disk.size,0);
 });
+
+test('Core shadow routes are isolated, read-only and restricted to NBA/NFL',async()=>{
+ const calls=[],env={GAME_FEEDS:{idFromName:x=>x,get:id=>({fetch:async()=>{calls.push(id);return json({id})}})}};
+ for(const path of ['/core-shadow/nba/'+event,'/core-shadow/nfl/'+event,'/feed/nba/'+event])assert.equal((await worker.fetch(request(path),env)).status,200);
+ assert.deepEqual(calls,['core-shadow:nba:'+event,'core-shadow:nfl:'+event,'nba:'+event]);
+ for(const path of ['/core-shadow/nhl/'+event,'/core-shadow/nba/bad','/core-shadow/nba/'+event+'/extra'])assert.equal((await worker.fetch(request(path),env)).status,404);
+ assert.equal((await worker.fetch(request('/core-shadow/nba/'+event,{method:'POST'}),env)).status,405);
+ assert.equal((await worker.fetch(request('/core-shadow/nba/'+event,{headers:{Origin:'https://untrusted.invalid'}}),env)).status,403);
+ assert.equal((await worker.fetch(request('/core-shadow/nba/'+event),{})).status,503);
+});
