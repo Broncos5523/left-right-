@@ -1,0 +1,44 @@
+name: Calculate reconciled NHL historical statistics
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-nhl-reconciled-career-staging.py
+      - .github/workflows/build-nhl-reconciled-career-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-nhl-reconciled-career-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-box-history-staging
+          run-id: 48924407384
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-box-history-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-2020-schedule-audit
+          run-id: 48925931768
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-2020-schedule-audit
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyarrow==19.0.1
+      - run: python scripts/build-nhl-reconciled-career-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-reconciled-career-staging
+          path: nhl-reconciled-career-staging/
+          compression-level: 0
+          if-no-files-found: error
