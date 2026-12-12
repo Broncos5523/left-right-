@@ -1,0 +1,96 @@
+name: Acquire inaugural WNBA gamebooks
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/acquire-wnba-early-gamebooks.py
+      - scripts/reconcile-wnba-early-gamebooks.py
+      - scripts/stage-wnba-unified-gamebooks.py
+      - scripts/build-wnba-player-crosswalk.py
+      - scripts/build-wnba-recordbook-staging.py
+      - scripts/audit-wnba-schedule-candidates.py
+      - scripts/build-wnba-expanded-staging.py
+      - scripts/build-wnba-exception-review.py
+      - scripts/build-wnba-franchise-staging.py
+      - scripts/audit-wnba-season-counts.py
+      - scripts/build-wnba-game-identity-catalog.py
+      - scripts/audit-wnba-unresolved-identities.py
+      - scripts/build-wnba-provider-only-records.py
+      - scripts/audit-wnba-career-controls.py
+      - scripts/audit-wnba-full-archive.py
+      - scripts/build-wnba-controller-index.py
+      - wnba-encyclopedia-staging.html
+      - scripts/test-wnba-controller-preview.cjs
+      - historical-data/wnba-review/**
+      - .github/workflows/acquire-wnba-early-gamebooks.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            wnba-encyclopedia-staging.html
+            scripts
+            historical-data/wnba-gamebook
+            historical-data/wnba-review
+      - run: python3 scripts/acquire-wnba-early-gamebooks.py
+      - run: python3 scripts/reconcile-wnba-early-gamebooks.py
+      - run: python3 scripts/stage-wnba-unified-gamebooks.py
+      - run: python3 scripts/build-wnba-player-crosswalk.py
+      - run: python3 scripts/audit-wnba-unresolved-identities.py
+      - run: python3 scripts/build-wnba-recordbook-staging.py
+      - name: Ensure RDS reader available
+        run: |
+          if ! command -v Rscript >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends r-base-core
+          fi
+      - run: python3 scripts/audit-wnba-schedule-candidates.py
+      - run: python3 scripts/build-wnba-expanded-staging.py
+      - run: python3 scripts/build-wnba-provider-only-records.py
+      - run: python3 scripts/audit-wnba-career-controls.py
+      - run: python3 scripts/build-wnba-exception-review.py
+      - run: python3 scripts/build-wnba-franchise-staging.py
+      - run: python3 scripts/audit-wnba-season-counts.py
+      - run: python3 scripts/build-wnba-game-identity-catalog.py
+      - run: python3 scripts/audit-wnba-full-archive.py
+      - run: python3 scripts/build-wnba-controller-index.py
+      - name: Package and syntax-check isolated encyclopedia preview
+        run: |
+          cp wnba-encyclopedia-staging.html wnba-controller-staging/index.html
+          python3 -c 'from pathlib import Path; s=Path("wnba-controller-staging/index.html").read_text(); Path("/tmp/wnba-preview.mjs").write_text(s.split("<script type=\"module\">",1)[1].split("</script>",1)[0])'
+          node --check /tmp/wnba-preview.mjs
+      - name: Run local mobile browser smoke tests
+        run: |
+          npm install --prefix "$RUNNER_TEMP/wnba-preview-test" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/wnba-preview-test/node_modules/.bin/playwright" install --with-deps chromium
+          NODE_PATH="$RUNNER_TEMP/wnba-preview-test/node_modules" node scripts/test-wnba-controller-preview.cjs wnba-controller-staging
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wnba-early-gamebooks
+          path: |
+            wnba-early-gamebooks/
+            wnba-early-reconciliation/
+            wnba-unified-staging/
+            wnba-player-crosswalk/
+            wnba-recordbook-staging/
+            wnba-schedule-audit/
+            wnba-expanded-staging/
+            wnba-exception-review/
+            wnba-franchise-staging/
+            wnba-independent-validation/
+            wnba-game-identity-catalog/
+            wnba-identity-review/
+            wnba-provider-only-records/
+            wnba-career-validation/
+            wnba-full-archive-audit/
+            wnba-controller-staging/
+            wnba-browser-test/
+          if-no-files-found: error

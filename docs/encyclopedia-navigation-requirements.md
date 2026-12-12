@@ -1,0 +1,10 @@
+# Sports Encyclopedia — locked navigation requirements (2026-12-10)
+Seven leagues: NFL, NBA, NHL, MLB, WNBA, NCAA football and NCAA men's basketball. No changes to production controller, TV connections or locked boards during archive work.
+
+League logo → League Stats or Teams. League Stats → All-Time Leaders (Record Book), Championship History, Past Seasons (era → year → standings, results, playoffs, leaders, awards). Teams → team logo, grouped by division or conference as applicable → Current Season, Past Seasons, Franchise Leaders, Player Directory, Franchise History. College conferences use conference logos. All navigation uses large buttons, not dropdowns. Universal search provides shortcuts. Awards, honors, coaches, draft history and head-to-head histories are nested under existing categories.
+
+Record Book → sport-specific categories → Team Leaders or Player Leaders → career/franchise, season, single game, regular/postseason, Top 10/25/50/All when supported. Compare feature on both team/player leader paths: career, season, career stage, head-to-head, raw totals and per-game; era-adjusted where validated. Headshots, team logos and team colors. Historical results open individual box scores where available. Preserve missing values and show actual coverage; never label a partial leaderboard all-time.
+
+NFL eras: pre-merger 1920–1969 (including relevant AFL records), Steel and Stars 1970–1979, Montana era, intervening era, Brady–Manning 2000–2017, Mahomes 2018–2023, Current 2024–present. Confirm exact names and intermediate boundaries from prior design before implementation; other sports' era names remain to be designed.
+
+Data work: expand counting records from the existing licensed archives first, then acquire missing historical games, box scores, player and team seasons, franchise mapping, awards, coaches and draft information. Verify career totals against authoritative references and disclose any discrepancies or missing historical statistics. No production merge until consolidated design and data review.

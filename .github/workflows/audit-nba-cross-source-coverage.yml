@@ -1,0 +1,46 @@
+name: Audit NBA historical cross-source coverage
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/audit-nba-cross-source-coverage.py
+      - .github/workflows/audit-nba-cross-source-coverage.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/audit-nba-cross-source-coverage.py
+            historical-data/nba-all/manifest.json
+            historical-data/nba-all/players/
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-espn-box-history-staging
+          run-id: 48923059872
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-espn-box-history-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-season-stats-staging
+          run-id: 48923217393
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-season-stats-staging
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyarrow==19.0.1
+      - run: python scripts/audit-nba-cross-source-coverage.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-cross-source-coverage-audit
+          path: nba-cross-source-coverage-audit/
+          if-no-files-found: error

@@ -1,0 +1,40 @@
+name: Stage missing NBA historical player games
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-nba-missing-player-games-staging.py
+      - .github/workflows/build-nba-missing-player-games-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-nba-missing-player-games-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-game-crosswalk-staging
+          run-id: 48928392920
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-game-crosswalk-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-season-stats-staging
+          run-id: 48923217393
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-season-stats-staging
+      - run: python3 scripts/build-nba-missing-player-games-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-missing-player-games-staging
+          path: nba-missing-player-games-staging/
+          compression-level: 0
+          if-no-files-found: error

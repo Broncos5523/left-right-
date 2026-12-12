@@ -1,0 +1,33 @@
+name: Pilot expansion NHL individual box scores
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/pilot-nhl-1967-single-game-boxscores.py
+      - .github/workflows/pilot-nhl-1967-single-game-boxscores.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pilot:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/pilot-nhl-1967-single-game-boxscores.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1967-game-staging
+          run-id: 49002296668
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1967-game-staging
+      - run: python3 scripts/pilot-nhl-1967-single-game-boxscores.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-1967-boxscore-pilot
+          path: nhl-1967-boxscore-pilot/
+          if-no-files-found: error

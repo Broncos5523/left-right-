@@ -1,0 +1,19 @@
+name: Verify encyclopedia comparison core
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - encyclopedia-compare.mjs
+      - scripts/test-encyclopedia-compare.mjs
+      - .github/workflows/verify-encyclopedia-compare.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test-encyclopedia-compare.mjs

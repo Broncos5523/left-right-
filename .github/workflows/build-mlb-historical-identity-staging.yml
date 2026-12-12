@@ -1,0 +1,33 @@
+name: Reconcile historical baseball league and franchise identities
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-mlb-historical-identity-staging.py
+      - .github/workflows/build-mlb-historical-identity-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-mlb-historical-identity-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: mlb-game-decisions-staging
+          run-id: 48926369112
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: mlb-game-decisions-staging
+      - run: python3 scripts/build-mlb-historical-identity-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mlb-historical-identity-staging
+          path: mlb-historical-identity-staging/
+          if-no-files-found: error

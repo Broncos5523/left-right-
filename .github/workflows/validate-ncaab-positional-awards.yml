@@ -1,0 +1,50 @@
+name: Validate NCAA men's positional awards
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - historical-staging/ncaab-positional-awards.json
+      - .github/workflows/validate-ncaab-positional-awards.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: historical-staging/ncaab-positional-awards.json
+          sparse-checkout-cone-mode: false
+      - name: Verify coverage and source provenance
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("historical-staging/ncaab-positional-awards.json")
+          d=json.loads(p.read_text())
+          assert d["productionPromotionAllowed"] is False
+          expected={"bob-cousy":(2004,23),"jerry-west":(2015,12),"julius-erving":(2015,12),"karl-malone":(2015,12),"kareem-abdul-jabbar":(2015,12)}
+          assert len(d["series"])==5 and {s["id"] for s in d["series"]}==set(expected)
+          corrections={"jerry-west":"Buddy Hield","julius-erving":"Denzel Valentine","karl-malone":"Georges Niang"}
+          count=0
+          for s in d["series"]:
+              first,n=expected[s["id"]]
+              assert s["firstYear"]==first and s["lastYear"]==2026
+              assert len(s["rows"])==n and {r["year"] for r in s["rows"]}==set(range(first,2027))
+              assert all(r["recipient"] and r["school"] and r["source"].startswith("https://") for r in s["rows"])
+              fixed=[r for r in s["rows"] if "sourceDiscrepancy" in r]
+              if s["id"] in corrections:
+                  assert len(fixed)==1 and fixed[0]["year"]==2016 and fixed[0]["recipient"]==corrections[s["id"]] and "espnevents.com" in fixed[0]["source"]
+              else: assert not fixed
+              count+=n
+          assert count==71
+          print("POSITIONAL_AWARDS_STAGING",json.dumps({"rows":count,"series":len(expected),"corrections":len(corrections),"productionPromotionAllowed":False}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ncaab-positional-awards-staging
+          path: historical-staging/ncaab-positional-awards.json
+          if-no-files-found: error

@@ -1,0 +1,27 @@
+name: Audit alternate NCAA-origin basketball data
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/audit-ncaab-official-source.py
+      - .github/workflows/audit-ncaab-official-source.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/audit-ncaab-official-source.py
+      - run: python3 scripts/audit-ncaab-official-source.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ncaab-official-source-audit
+          path: ncaab-official-source-audit/
+          if-no-files-found: error

@@ -1,0 +1,637 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-12T18:08:14Z",
+  "productionPromotionAllowed": false,
+  "coveragePolicy": "All numbers are source-scoped; game counts are not league lifetime totals and cannot be summed as a deduplicated game archive. Game facts count numeric fields, not unique games or independent verified facts. Derived metrics and overlapping supplements not added. Workflow artifact names locate staging outputs; retention is finite and does not establish permanent storage.",
+  "normalizedGameStatFacts": 284560007,
+  "recentRawSourceRows": 30539097,
+  "crossSourceStatMatches": 2270368,
+  "leagues": [
+    {
+      "league": "NFL",
+      "sourceRuns": [
+        48924072213,
+        48924330527,
+        48924604393,
+        48925787894,
+        48931134674,
+        48931303653,
+        48931481357,
+        48931616634,
+        48931780497
+      ],
+      "gameFacts": 16693546,
+      "sourceRange": "1999–2025 normalized weekly player/team data",
+      "games": 7273,
+      "coverage": "partial",
+      "gaps": [
+        "1920–1998 individual game statistics",
+        "AFL 1960–1969",
+        "AAFC 1946–1949",
+        "53 originally invalid target rows remain unresolved; 81,817 era rows have uncertain target coverage"
+      ],
+      "artifacts": [
+        {
+          "run": 48924604393,
+          "name": "nfl-team-reconciled-staging"
+        },
+        {
+          "run": 48925787894,
+          "name": "nfl-player-game-staging"
+        },
+        {
+          "run": 48931134674,
+          "name": "nfl-receiving-rate-audit"
+        },
+        {
+          "run": 48931303653,
+          "name": "nfl-pbp-target-recovery-staging"
+        },
+        {
+          "run": 48931481357,
+          "name": "nfl-early-rosters-staging"
+        },
+        {
+          "run": 48931616634,
+          "name": "nfl-reconciled-receiving-staging"
+        },
+        {
+          "run": 48931780497,
+          "name": "nfl-early-player-identity-staging"
+        }
+      ],
+      "earlyRosters": {
+        "years": [
+          1920,
+          1998
+        ],
+        "rows": 73205,
+        "teamSeasons": 1555,
+        "masterRegistryRows": 26513,
+        "publishedIdMatches": 20125,
+        "nameBirthdateCandidates": 26220,
+        "localProvisionalCohortRows": 26703,
+        "localProvisionalCohorts": 8113,
+        "missingOrConflictingRows": 157
+      },
+      "receivingRecovery": {
+        "invalidOriginalGameRows": 21583,
+        "candidateOverlayRows": 21530,
+        "unresolvedInvalidGameRows": 53,
+        "sourceObservedRateScopes": 34392,
+        "reconstructedRateScopes": 3647,
+        "partialOrConflictingRateScopes": 5913,
+        "unknownEraTargetRows": 81817
+      }
+    },
+    {
+      "league": "NBA",
+      "sourceRuns": [
+        48923059872,
+        48923217393,
+        48923513454,
+        48923682888,
+        48927832430,
+        48928392920,
+        48929952003,
+        48930306684,
+        48930493039,
+        48930822776,
+        48930988110,
+        48932083888
+      ],
+      "gameFacts": 14069577,
+      "sourceRange": "1994–2026 normalized ESPN box statistics; older aggregate source starts 1947",
+      "games": 41596,
+      "coverage": "partial",
+      "gaps": [
+        "Early BAA/NBA and defunct franchises",
+        "60 unresolved supplemental source player IDs; 645 player-game rows",
+        "666 source games without included player rows",
+        "Historical shooting input discrepancies; 190,728 repeated scope-level exclusions",
+        "Permanent career integration; staged rebuild validated"
+      ],
+      "artifacts": [
+        {
+          "run": 48923217393,
+          "name": "nba-season-stats-staging"
+        },
+        {
+          "run": 48923513454,
+          "name": "nba-career-leaders-staging"
+        },
+        {
+          "run": 48923682888,
+          "name": "nba-advanced-stats-staging"
+        },
+        {
+          "run": 48929952003,
+          "name": "nba-priority-recovery-staging"
+        },
+        {
+          "run": 48930306684,
+          "name": "nba-priority-missing-team-recovery-staging"
+        },
+        {
+          "run": 48930493039,
+          "name": "nba-priority-player-identity-staging"
+        },
+        {
+          "run": 48930822776,
+          "name": "nba-unresolved-player-identity-staging"
+        },
+        {
+          "run": 48930988110,
+          "name": "nba-reconciled-career-staging"
+        },
+        {
+          "run": 48932083888,
+          "name": "nba-shooting-input-audit"
+        }
+      ],
+      "priorityRecovery": {
+        "recoveredGames": 1913,
+        "playerRows": 40052,
+        "metricFacts": 600780,
+        "corroboratedIdentityRows": 39407,
+        "corroboratedMetricFacts": 591105,
+        "unresolvedIdentityRows": 645,
+        "unresolvedSourcePlayerIds": 60,
+        "corroboratedCandidateIdentities": 2754
+      },
+      "reconciledCareer": {
+        "sourceGames": 71651,
+        "gamesWithIncludedPlayerRows": 70985,
+        "sourcePersonIds": 4924,
+        "sourceTeamIds": 30,
+        "aggregateRows": 1557275,
+        "rateRows": 265546,
+        "leaderRows": 203853,
+        "invalidShootingPairScopeOccurrences": 190728
+      },
+      "shootingAudit": {
+        "invalidOriginalPairs": 47682,
+        "affectedPlayerGames": 47294,
+        "affectedGames": 3253,
+        "fieldGoalPairs": 46788,
+        "freeThrowPairs": 453,
+        "threePointPairs": 441,
+        "affectedEndingYears": [
+          1947,
+          1986
+        ]
+      }
+    },
+    {
+      "league": "NHL",
+      "sourceRuns": [
+        48924407384,
+        48926056907,
+        48931937927,
+        48932239556,
+        48976329533,
+        48976400782,
+        48976825680,
+        48977162756,
+        48977362278,
+        48977566106,
+        48976843481,
+        48987978164,
+        48988342505,
+        48987982506,
+        48995697956,
+        48995960818,
+        48996143914,
+        48996342399,
+        48995701758,
+        48996610394,
+        48996775248,
+        48996614447,
+        48997616359,
+        48997783723,
+        48997621472,
+        48998549852,
+        48999090516,
+        48999335234,
+        48998554927,
+        48999875578,
+        49000130110,
+        48999880000,
+        49001032306,
+        49001199367,
+        49001036863,
+        49002291271,
+        49006271308,
+        49002296668,
+        49002301425,
+        49006318290,
+        49007335134
+      ],
+      "gameFacts": 11017939,
+      "sourceRange": "2009–10 through 2025–26",
+      "games": 21908,
+      "coverage": "partial",
+      "gaps": [
+        "1967–2009 historical game-level player statistics (1967 regular-season individual boxscore acquisition running)",
+        "1967 season playoff acquisition workflow committed; validation pending",
+        "Historical source field availability and official record reconciliation",
+        "534 missing tie fields confined to postseason; regular-season recorded ties agree with scores; no imputation",
+        "Incomplete and conflicting shot fields isolated from rate calculations",
+        "Source rights and permanent database/controller integration"
+      ],
+      "artifacts": [
+        {
+          "run": 48926056907,
+          "name": "nhl-reconciled-career-staging"
+        },
+        {
+          "run": 48931937927,
+          "name": "nhl-early-game-api-pilot"
+        },
+        {
+          "run": 48932239556,
+          "name": "nhl-inaugural-game-staging"
+        },
+        {
+          "run": 48976329533,
+          "name": "nhl-1922-1926-game-staging"
+        },
+        {
+          "run": 48976400782,
+          "name": "nhl-inaugural-career-staging"
+        },
+        {
+          "run": 48976825680,
+          "name": "nhl-first-decade-career-staging"
+        },
+        {
+          "run": 48977162756,
+          "name": "nhl-first-decade-gap-audit"
+        },
+        {
+          "run": 48977362278,
+          "name": "nhl-first-decade-corrected-staging"
+        },
+        {
+          "run": 48977566106,
+          "name": "nhl-first-decade-query-staging"
+        },
+        {
+          "run": 48976843481,
+          "name": "nhl-1927-1931-game-staging"
+        },
+        {
+          "run": 48987978164,
+          "name": "nhl-first-fifteen-career-staging"
+        },
+        {
+          "run": 48988342505,
+          "name": "nhl-first-fifteen-query-staging"
+        },
+        {
+          "run": 48987982506,
+          "name": "nhl-1932-1936-game-staging"
+        },
+        {
+          "run": 48995697956,
+          "name": "nhl-first-twenty-career-staging"
+        },
+        {
+          "run": 48995960818,
+          "name": "nhl-first-twenty-query-staging"
+        },
+        {
+          "run": 48995701758,
+          "name": "nhl-1937-1941-game-staging"
+        },
+        {
+          "run": 48996610394,
+          "name": "nhl-first-twenty-five-career-staging"
+        },
+        {
+          "run": 48996775248,
+          "name": "nhl-first-twenty-five-query-staging"
+        },
+        {
+          "run": 48996614447,
+          "name": "nhl-1942-1946-game-staging"
+        },
+        {
+          "run": 48997616359,
+          "name": "nhl-first-thirty-career-staging"
+        },
+        {
+          "run": 48997783723,
+          "name": "nhl-first-thirty-query-staging"
+        },
+        {
+          "run": 48997621472,
+          "name": "nhl-1947-1951-game-staging"
+        },
+        {
+          "run": 48998549852,
+          "name": "nhl-first-thirty-five-career-staging"
+        },
+        {
+          "run": 48999090516,
+          "name": "nhl-first-thirty-five-query-staging"
+        },
+        {
+          "run": 48998554927,
+          "name": "nhl-1952-1956-game-staging"
+        },
+        {
+          "run": 48999875578,
+          "name": "nhl-first-forty-career-staging"
+        },
+        {
+          "run": 49000130110,
+          "name": "nhl-first-forty-query-staging"
+        },
+        {
+          "run": 48999880000,
+          "name": "nhl-1957-1961-game-staging"
+        },
+        {
+          "run": 49001032306,
+          "name": "nhl-first-forty-five-career-staging"
+        },
+        {
+          "run": 49001199367,
+          "name": "nhl-first-forty-five-query-staging"
+        },
+        {
+          "run": 49001036863,
+          "name": "nhl-1962-1966-game-staging"
+        },
+        {
+          "run": 49002291271,
+          "name": "nhl-first-fifty-career-staging"
+        },
+        {
+          "run": 49006271308,
+          "name": "nhl-first-fifty-query-staging"
+        },
+        {
+          "run": 49002296668,
+          "name": "nhl-1967-game-staging"
+        },
+        {
+          "run": 49006318290,
+          "name": "nhl-1967-boxscore-pilot"
+        },
+        {
+          "run": 49007335134,
+          "name": "nhl-first-fifty-team-ties-staging"
+        }
+      ],
+      "earlyGameCoverage": {
+        "seasonStarts": [
+          1917,
+          1966
+        ],
+        "sourceRows": 295940,
+        "sourceGames": 9307,
+        "playedGamesScoringReconciled": 9305,
+        "documentedUnplayedForfeits": 2,
+        "normalizedFactsStagedSeparately": 1831342,
+        "aggregateRows": 173980,
+        "playerIds": 1553,
+        "teamIds": 20,
+        "unresolvedScoringGames": 0,
+        "specialTeamsFieldsPendingEraReview": 424088,
+        "goalieShotObservationStatus": {
+          "missing_or_unrecorded": 25627,
+          "source_pair_agrees_era_review_pending": 11142,
+          "source_pair_conflict": 6,
+          "source_reported_unpaired_era_review_pending": 875
+        },
+        "skaterExtraObservationStatus": {
+          "plusMinus|missing_or_unrecorded": 200963,
+          "plusMinus|source_reported_era_review_pending": 57538,
+          "shots|missing_or_unrecorded": 200963,
+          "shots|source_goals_shots_conflict": 36,
+          "shots|source_reported_era_review_pending": 57502
+        },
+        "teamTieAudit": {
+          "sourceRun": 49007335134,
+          "teamGameRowsAudited": 18610,
+          "sourceAgrees": 18076,
+          "sourceConflicts": 0,
+          "postseasonMissingNoImputation": 534,
+          "regularDerivedCandidates": 0,
+          "seasonTeamScopes": 327
+        }
+      },
+      "queryDatabase": {
+        "sourceRun": 49006271308,
+        "seasonStarts": [
+          1917,
+          1966
+        ],
+        "databaseBytes": 553099264,
+        "integrityCheck": "ok",
+        "foreignKeyCheck": "ok",
+        "scoringChecks": 9305,
+        "dynamicCoverageValidated": true,
+        "queryContractRun": 49006271308,
+        "httpTestRun": 49002301425,
+        "productionDeployed": false
+      },
+      "expansionPilot": {
+        "seasonStart": 1967,
+        "regularSeasonTeamRows": 888,
+        "regularSeasonTeamGames": 444,
+        "teamReportRun": 49002296668,
+        "skaterReportStatus": "capped_total_no_rows_accepted",
+        "boxscorePilotRun": 49006318290,
+        "pilotGamesScoreReconciled": 5,
+        "pendingRegularBoxscoreRun": 49007097882,
+        "postseasonCoverage": "bounded postseason report acquisition workflow committed; validation pending"
+      }
+    },
+    {
+      "league": "MLB",
+      "sourceRuns": [
+        48923912823,
+        48925582657,
+        48926369112,
+        48926581014,
+        48927033000,
+        48927278496,
+        48927615025
+      ],
+      "gameFacts": 195656152,
+      "sourceRange": "1895–2026 Retrosheet game-level source",
+      "games": 230280,
+      "coverage": "partial",
+      "gaps": [
+        "Pre-1895 game-level stats",
+        "Unresolved historical league and 2026 franchise identities",
+        "80,234 cross-source batting/pitching discrepancies",
+        "Official Negro League scope and career reconciliation"
+      ],
+      "artifacts": [
+        {
+          "run": 48925582657,
+          "name": "mlb-batting-calculated-staging"
+        },
+        {
+          "run": 48925582657,
+          "name": "mlb-pitching-calculated-staging"
+        },
+        {
+          "run": 48925582657,
+          "name": "mlb-fielding-calculated-staging"
+        },
+        {
+          "run": 48925582657,
+          "name": "mlb-teamstats-calculated-staging"
+        },
+        {
+          "run": 48927033000,
+          "name": "mlb-batting-franchise-career-staging"
+        },
+        {
+          "run": 48927033000,
+          "name": "mlb-pitching-franchise-career-staging"
+        },
+        {
+          "run": 48927033000,
+          "name": "mlb-fielding-franchise-career-staging"
+        },
+        {
+          "run": 48927033000,
+          "name": "mlb-teamstats-franchise-career-staging"
+        },
+        {
+          "run": 48926369112,
+          "name": "mlb-game-decisions-staging"
+        },
+        {
+          "run": 48926581014,
+          "name": "mlb-historical-identity-staging"
+        },
+        {
+          "run": 48927278496,
+          "name": "mlb-pitching-reference-audit"
+        },
+        {
+          "run": 48927615025,
+          "name": "mlb-batting-reference-audit"
+        }
+      ]
+    },
+    {
+      "league": "WNBA",
+      "sourceRuns": [
+        48923059872,
+        48923217393,
+        48923513454,
+        48923682888
+      ],
+      "gameFacts": 1884172,
+      "sourceRange": "2002–2026 player; 2003–2026 team",
+      "games": 5922,
+      "coverage": "partial",
+      "gaps": [
+        "1997–2001 player boxes",
+        "1997–2002 team boxes",
+        "Team turnover source-field reconciliation"
+      ],
+      "artifacts": [
+        {
+          "run": 48923217393,
+          "name": "wnba-season-stats-staging"
+        },
+        {
+          "run": 48923513454,
+          "name": "wnba-career-leaders-staging"
+        },
+        {
+          "run": 48923682888,
+          "name": "wnba-advanced-stats-staging"
+        }
+      ]
+    },
+    {
+      "league": "NCAAF",
+      "sourceRuns": [
+        48917996618,
+        48918272574,
+        48918451095,
+        48919314984,
+        48919537956,
+        48920330630
+      ],
+      "gameFacts": 3852016,
+      "sourceRange": "2004–2025 ESPN game statistics; 2013–2025 NCAA supplemental source",
+      "games": 18382,
+      "coverage": "partial",
+      "gaps": [
+        "Pre-2004 player and team boxes",
+        "5,414 NCAA schedule games without player numeric coverage",
+        "Divisional and school identity reconciliation",
+        "Postseason scope"
+      ],
+      "artifacts": [
+        {
+          "run": 48919314984,
+          "name": "ncaaf-espn-player-expanded-staging"
+        },
+        {
+          "run": 48919537956,
+          "name": "ncaaf-player-career-leaders-staging"
+        },
+        {
+          "run": 48920330630,
+          "name": "ncaaf-team-season-staging"
+        },
+        {
+          "run": 48918451095,
+          "name": "ncaaf-game-crosswalk-staging"
+        }
+      ]
+    },
+    {
+      "league": "NCAAB",
+      "sourceRuns": [
+        48920899242,
+        48921835552,
+        48921967994,
+        48922916350
+      ],
+      "gameFacts": 41386605,
+      "sourceRange": "2003–2026 men's basketball; sparse 2003–2004",
+      "games": 125453,
+      "coverage": "partial",
+      "gaps": [
+        "Pre-2003 box scores",
+        "Early-season incomplete coverage",
+        "Postseason classification and canonical school identities"
+      ],
+      "artifacts": [
+        {
+          "run": 48921835552,
+          "name": "ncaab-season-stats-staging"
+        },
+        {
+          "run": 48921967994,
+          "name": "ncaab-career-leaders-staging"
+        },
+        {
+          "run": 48922916350,
+          "name": "ncaab-advanced-stats-staging"
+        }
+      ]
+    }
+  ],
+  "sourceAgreementPolicy": "Cross-source equal values are not necessarily independent verification.",
+  "pending": [
+    "Permanent database storage and source-rights review",
+    "Controller integration and full historical coverage",
+    "NBA 645 unresolved supplement rows and shooting discrepancies",
+    "NFL historical league affiliation and individual box scores",
+    "NHL early-era acquisition, four-game discrepancy review and era field availability"
+  ]
+}

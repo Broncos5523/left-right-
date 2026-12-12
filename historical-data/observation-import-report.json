@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "league": "NA",
+  "counts": {
+    "games": 537,
+    "participations": 9710,
+    "sourceRows": 21168,
+    "metadataFields": 41176,
+    "observations": 256876,
+    "nonNullObservations": 218183,
+    "selectedObservations": 211178,
+    "unavailableObservations": 38693,
+    "teamSourceRows": 1074,
+    "teamObservations": 4296,
+    "nonNullTeamObservations": 4240,
+    "unavailableTeamObservations": 56,
+    "players": 220,
+    "teams": 17,
+    "metrics": 45,
+    "selectedTeamObservations": 4240,
+    "aiEstimatedObservations": 0,
+    "sourceRowsStoredOnce": 22242,
+    "recordedPlayerSeasonMetricTotals": 8762,
+    "recordedPlayerCareerMetricTotals": 5164
+  },
+  "source": "https://github.com/chadwickbureau/retrosheet/tree/118094bb3fc2ca292c25fccf54e7541762887bf6",
+  "attribution": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at www.retrosheet.org.",
+  "sourceReviewEvidence": "https://www.retrosheet.org/notice.txt",
+  "reviewer": "Codex",
+  "officialCountingEnabled": false,
+  "productionIntegrated": false,
+  "databaseSha256": "075386f280fbc978f640d898a693c1d59937b0edbf4198861d6cd3221c63e2c2",
+  "limitations": [
+    "Namespaced source identities; no cross-provider or franchise continuity merges",
+    "Partial source box scores; imported observations are not a complete historical denominator",
+    "Team box statistics use only explicit source team rows",
+    "Repeated category rows remain separate source stints; no unproved aggregation",
+    "NA records remain separate from MLB official major-league records"
+  ],
+  "classificationCounts": {
+    "unavailable": 38749,
+    "verified": 222423
+  },
+  "databaseIntegrity": "passed",
+  "foreignKeyCheck": "passed",
+  "databaseBytes": 347930624,
+  "compressedBytes": 38318755,
+  "compressedSha256": "26576ee469179187ae0fd484f75ddc66f0a32eaabd81a0613401add8a1688eb4",
+  "reproducibleCommand": "python scripts/import-historical-observations.py --input national-association-normalized --output historical-na.sqlite --report historical-na-import-report.json --reviewer Codex --source-review-evidence https://www.retrosheet.org/notice.txt"
+}

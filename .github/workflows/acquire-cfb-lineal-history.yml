@@ -1,0 +1,25 @@
+name: Acquire college football lineal history
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/acquire-cfb-lineal-history.py
+      - .github/workflows/acquire-cfb-lineal-history.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - run: python3 scripts/acquire-cfb-lineal-history.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cfb-lineal-history
+          path: cfb-lineal-history/
+          if-no-files-found: error

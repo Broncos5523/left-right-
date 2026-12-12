@@ -1,0 +1,38 @@
+name: Calculate professional basketball advanced statistics
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-pro-basketball-advanced-stats-staging.py
+      - .github/workflows/build-pro-basketball-advanced-stats-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        league: [nba, wnba]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-pro-basketball-advanced-stats-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.league }}-season-stats-staging
+          run-id: 48923217393
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ matrix.league }}-season-stats-staging
+      - run: python3 scripts/build-pro-basketball-advanced-stats-staging.py ${{ matrix.league }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.league }}-advanced-stats-staging
+          path: ${{ matrix.league }}-advanced-stats-staging/
+          compression-level: 0
+          if-no-files-found: error

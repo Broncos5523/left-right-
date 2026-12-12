@@ -1,0 +1,27 @@
+name: Stage NCAA men's championship history
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-ncaab-championship-staging.py
+      - .github/workflows/build-ncaab-championship-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/build-ncaab-championship-staging.py
+      - run: python3 -m py_compile scripts/build-ncaab-championship-staging.py
+      - run: python3 scripts/build-ncaab-championship-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ncaab-championship-staging
+          path: ncaab-championship-staging/
+          if-no-files-found: error

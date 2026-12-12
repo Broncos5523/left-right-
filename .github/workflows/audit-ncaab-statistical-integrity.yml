@@ -1,0 +1,29 @@
+name: Audit original NCAA basketball statistical integrity
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/audit-ncaab-statistical-integrity.py
+      - .github/workflows/audit-ncaab-statistical-integrity.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/audit-ncaab-statistical-integrity.py
+            historical-data/ncaab-gamebook/manifest.json
+            historical-data/ncaab-gamebook/seasons
+      - run: python3 scripts/audit-ncaab-statistical-integrity.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ncaab-integrity-audit
+          path: ncaab-integrity-audit/
+          if-no-files-found: error

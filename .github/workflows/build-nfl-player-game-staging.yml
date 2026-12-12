@@ -1,0 +1,33 @@
+name: Calculate historical NFL player game statistics
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-nfl-player-game-staging.py
+      - .github/workflows/build-nfl-player-game-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-nfl-player-game-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nfl-team-identity-audit
+          run-id: 48924330527
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nfl-team-identity-audit
+      - run: python3 scripts/build-nfl-player-game-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nfl-player-game-staging
+          path: nfl-player-game-staging/
+          if-no-files-found: error

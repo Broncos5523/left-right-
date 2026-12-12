@@ -1,0 +1,31 @@
+name: Test historical NHL HTTP interface
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/serve-nhl-history-staging.py
+      - scripts/query-nhl-history-staging.py
+      - .github/workflows/test-nhl-history-http-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/serve-nhl-history-staging.py
+            scripts/query-nhl-history-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-first-twenty-query-staging
+          run-id: 48995960818
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-first-twenty-query-staging
+      - run: python3 scripts/serve-nhl-history-staging.py --self-test

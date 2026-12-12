@@ -1,0 +1,4135 @@
+{
+  "schema": 1,
+  "fixtureClass": "historical_source_observed",
+  "selection": "SHA256 identifier order; first 20 eligible rows per bounded shard; availability filtering only; no arithmetic outcome filtering.",
+  "policy": "This is an offline mathematical recovery benchmark, not independent historical-source certification and not a new game acquisition. No fixture values enter the live encyclopedia.",
+  "sources": [
+    {
+      "id": "source:NBA:0",
+      "repositoryCommit": "aca7d5b5ae5b6ecc2206dedd3a3c7154ac3d6858",
+      "repositoryPath": "historical-data/nba-gamebook/seasons/1947/11.json",
+      "repositoryBlob": "4ca2590bba8dc5d84759a3a48abbb377cc21feb1",
+      "sha256": "780216ec79dbae798a359274f50a2fa18377be60b845c1d56bcfaf99366a1d2a",
+      "sourceUrl": "https://github.com/Broncos5523/left-right-/blob/aca7d5b5ae5b6ecc2206dedd3a3c7154ac3d6858/historical-data/nba-gamebook/seasons/1947/11.json",
+      "upstreamUrl": "https://www.kaggle.com/datasets/eoinamoore/historical-nba-data-and-player-box-scores",
+      "attribution": "CC0 1.0",
+      "validationEvidence": "Existing source-observed archive; arithmetic holdouts do not independently authenticate original documents or completeness."
+    },
+    {
+      "id": "source:NBA:1",
+      "repositoryCommit": "aca7d5b5ae5b6ecc2206dedd3a3c7154ac3d6858",
+      "repositoryPath": "historical-data/nba-gamebook/seasons/1980/11.json",
+      "repositoryBlob": "8c3181c8d0642f63c0f0bc1ea8fc69249e25c617",
+      "sha256": "fca25b0bbff3fb7ed04261ff1227604fdebd3bd59fef83073703d0c4d7c2cbaa",
+      "sourceUrl": "https://github.com/Broncos5523/left-right-/blob/aca7d5b5ae5b6ecc2206dedd3a3c7154ac3d6858/historical-data/nba-gamebook/seasons/1980/11.json",
+      "upstreamUrl": "https://www.kaggle.com/datasets/eoinamoore/historical-nba-data-and-player-box-scores",
+      "attribution": "CC0 1.0",
+      "validationEvidence": "Existing source-observed archive; arithmetic holdouts do not independently authenticate original documents or completeness."
+    },
+    {
+      "id": "source:WNBA:2",
+      "repositoryCommit": "aca7d5b5ae5b6ecc2206dedd3a3c7154ac3d6858",
+      "repositoryPath": "historical-data/wnba-gamebook/seasons/2005/2005-05.json",
+      "repositoryBlob": "562fb43226f75a2d4cfb9bf756cbe3f3e59992e2",
+      "sha256": "350fb9cfff1588ad073b6b12be255ae509e77bc000c0cb2515eb627b22a0bedc",
+      "sourceUrl": "https://github.com/Broncos5523/left-right-/blob/aca7d5b5ae5b6ecc2206dedd3a3c7154ac3d6858/historical-data/wnba-gamebook/seasons/2005/2005-05.json",
+      "upstreamUrl": "https://github.com/sportsdataverse/sportsdataverse-data",
+      "attribution": "CC BY 4.0; SportsDataverse / ESPN upstream",
+      "validationEvidence": "Existing source-observed archive; arithmetic holdouts do not independently authenticate original documents or completeness."
+    },
+    {
+      "id": "source:NCAAB:3",
+      "repositoryCommit": "aca7d5b5ae5b6ecc2206dedd3a3c7154ac3d6858",
+      "repositoryPath": "historical-data/ncaab-gamebook/seasons/2015/2014-11.json",
+      "repositoryBlob": "f1cdb4d691226d7b4b1d5ed985c4b8ba106050df",
+      "sha256": "4e4bd4a459cd437a5cf2cc4a01ca70a117cfc6232e5e50caa97e6c20179fa7a2",
+      "sourceUrl": "https://github.com/Broncos5523/left-right-/blob/aca7d5b5ae5b6ecc2206dedd3a3c7154ac3d6858/historical-data/ncaab-gamebook/seasons/2015/2014-11.json",
+      "upstreamUrl": "https://github.com/sportsdataverse/sportsdataverse-data",
+      "attribution": "CC BY 4.0; SportsDataverse / ESPN upstream",
+      "validationEvidence": "Existing source-observed archive; arithmetic holdouts do not independently authenticate original documents or completeness."
+    },
+    {
+      "id": "source:NHL:4",
+      "repositoryCommit": "aca7d5b5ae5b6ecc2206dedd3a3c7154ac3d6858",
+      "repositoryPath": "historical-data/nhl-gamebook/seasons/2010/2009-10.json",
+      "repositoryBlob": "90e765edf58b18dba4964687837f7c396d6fc5fd",
+      "sha256": "feff3fb44ba1a1a38aef61617f15b27ed6054030dc307059034392d251b9b813",
+      "sourceUrl": "https://github.com/Broncos5523/left-right-/blob/aca7d5b5ae5b6ecc2206dedd3a3c7154ac3d6858/historical-data/nhl-gamebook/seasons/2010/2009-10.json",
+      "upstreamUrl": "https://github.com/sportsdataverse/fastRhockey-nhl-data",
+      "attribution": "CC BY 4.0; SportsDataverse / NHL upstream",
+      "validationEvidence": "Existing source-observed archive; arithmetic holdouts do not independently authenticate original documents or completeness."
+    },
+    {
+      "id": "source:NCAAF:5",
+      "repositoryCommit": "aca7d5b5ae5b6ecc2206dedd3a3c7154ac3d6858",
+      "repositoryPath": "historical-data/ncaaf-gamebook/seasons/2004/REG-1.json",
+      "repositoryBlob": "fce5ed886665c2cc462f38ffc8ef4b147117345e",
+      "sha256": "ad268ea2798cd67075aa2b6f8ff9727ea1651b74670cda809e7090f8dd58181e",
+      "sourceUrl": "https://github.com/Broncos5523/left-right-/blob/aca7d5b5ae5b6ecc2206dedd3a3c7154ac3d6858/historical-data/ncaaf-gamebook/seasons/2004/REG-1.json",
+      "upstreamUrl": "https://github.com/sportsdataverse/cfbfastR-cfb-data",
+      "attribution": "CC BY 4.0; SportsDataverse / ESPN upstream",
+      "validationEvidence": "Existing source-observed archive; arithmetic holdouts do not independently authenticate original documents or completeness."
+    },
+    {
+      "id": "source:MLB:6",
+      "repositoryCommit": "aca7d5b5ae5b6ecc2206dedd3a3c7154ac3d6858",
+      "repositoryPath": "historical-data/mlb-player-gamebook/seasons/1897/189704.json",
+      "repositoryBlob": "8e5c027d07b63f7a84e73c34010e2fcd5d8ff222",
+      "sha256": "16c652e49eea4367f97e18e0f09987b3f24cee40f8ae3730f9fecedc8e8a4d39",
+      "sourceUrl": "https://github.com/Broncos5523/left-right-/blob/aca7d5b5ae5b6ecc2206dedd3a3c7154ac3d6858/historical-data/mlb-player-gamebook/seasons/1897/189704.json",
+      "upstreamUrl": "https://www.retrosheet.org/downloads/1897/1897csvs.zip",
+      "attribution": "Retrosheet attribution required",
+      "validationEvidence": "Existing source-observed archive; arithmetic holdouts do not independently authenticate original documents or completeness."
+    }
+  ],
+  "records": [
+    {
+      "id": "NBA:1947:24600052:1610612738:77031",
+      "ecosystem": "NBA",
+      "source": "source:NBA:0",
+      "scope": {
+        "id": "NBA:1947:24600052:1610612738:77031",
+        "league": "BAA",
+        "season": "1947",
+        "phase": "regular",
+        "game": "24600052",
+        "team": "1610612738",
+        "entity": "77031",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 2,
+        "field_goals_made": 1,
+        "free_throws_made": 0
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": false,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": null,
+          "evidence": [
+            "https://official.nba.com/rule-no-5-scoring-and-timing/",
+            "https://jr.nba.com/3-point-shot/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "NBA:1947:24600063:1610612744:76498",
+      "ecosystem": "NBA",
+      "source": "source:NBA:0",
+      "scope": {
+        "id": "NBA:1947:24600063:1610612744:76498",
+        "league": "BAA",
+        "season": "1947",
+        "phase": "regular",
+        "game": "24600063",
+        "team": "1610612744",
+        "entity": "76498",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 5,
+        "field_goals_made": 2,
+        "free_throws_made": 1
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": false,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": null,
+          "evidence": [
+            "https://official.nba.com/rule-no-5-scoring-and-timing/",
+            "https://jr.nba.com/3-point-shot/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "NBA:1947:24600063:1610612752:76836",
+      "ecosystem": "NBA",
+      "source": "source:NBA:0",
+      "scope": {
+        "id": "NBA:1947:24600063:1610612752:76836",
+        "league": "BAA",
+        "season": "1947",
+        "phase": "regular",
+        "game": "24600063",
+        "team": "1610612752",
+        "entity": "76836",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 2,
+        "field_goals_made": 1,
+        "free_throws_made": 0
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": false,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": null,
+          "evidence": [
+            "https://official.nba.com/rule-no-5-scoring-and-timing/",
+            "https://jr.nba.com/3-point-shot/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "NBA:1947:24600052:1610612738:77304",
+      "ecosystem": "NBA",
+      "source": "source:NBA:0",
+      "scope": {
+        "id": "NBA:1947:24600052:1610612738:77304",
+        "league": "BAA",
+        "season": "1947",
+        "phase": "regular",
+        "game": "24600052",
+        "team": "1610612738",
+        "entity": "77304",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 4,
+        "field_goals_made": 1,
+        "free_throws_made": 2
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": false,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": null,
+          "evidence": [
+            "https://official.nba.com/rule-no-5-scoring-and-timing/",
+            "https://jr.nba.com/3-point-shot/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "NBA:1947:24600052:1610612744:76909",
+      "ecosystem": "NBA",
+      "source": "source:NBA:0",
+      "scope": {
+        "id": "NBA:1947:24600052:1610612744:76909",
+        "league": "BAA",
+        "season": "1947",
+        "phase": "regular",
+        "game": "24600052",
+        "team": "1610612744",
+        "entity": "76909",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 8,
+        "field_goals_made": 2,
+        "free_throws_made": 4
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": false,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": null,
+          "evidence": [
+            "https://official.nba.com/rule-no-5-scoring-and-timing/",
+            "https://jr.nba.com/3-point-shot/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "NBA:1947:24600063:1610612744:77677",
+      "ecosystem": "NBA",
+      "source": "source:NBA:0",
+      "scope": {
+        "id": "NBA:1947:24600063:1610612744:77677",
+        "league": "BAA",
+        "season": "1947",
+        "phase": "regular",
+        "game": "24600063",
+        "team": "1610612744",
+        "entity": "77677",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 4,
+        "field_goals_made": 2,
+        "free_throws_made": 0
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": false,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": null,
+          "evidence": [
+            "https://official.nba.com/rule-no-5-scoring-and-timing/",
+            "https://jr.nba.com/3-point-shot/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "NBA:1947:24600063:1610612752:76408",
+      "ecosystem": "NBA",
+      "source": "source:NBA:0",
+      "scope": {
+        "id": "NBA:1947:24600063:1610612752:76408",
+        "league": "BAA",
+        "season": "1947",
+        "phase": "regular",
+        "game": "24600063",
+        "team": "1610612752",
+        "entity": "76408",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 3,
+        "field_goals_made": 1,
+        "free_throws_made": 1
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": false,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": null,
+          "evidence": [
+            "https://official.nba.com/rule-no-5-scoring-and-timing/",
+            "https://jr.nba.com/3-point-shot/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "NBA:1947:24600052:1610612738:76432",
+      "ecosystem": "NBA",
+      "source": "source:NBA:0",
+      "scope": {
+        "id": "NBA:1947:24600052:1610612738:76432",
+        "league": "BAA",
+        "season": "1947",
+        "phase": "regular",
+        "game": "24600052",
+        "team": "1610612738",
+        "entity": "76432",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 1,
+        "field_goals_made": 0,
+        "free_throws_made": 1
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": false,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": null,
+          "evidence": [
+            "https://official.nba.com/rule-no-5-scoring-and-timing/",
+            "https://jr.nba.com/3-point-shot/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "NBA:1947:24600063:1610612744:78115",
+      "ecosystem": "NBA",
+      "source": "source:NBA:0",
+      "scope": {
+        "id": "NBA:1947:24600063:1610612744:78115",
+        "league": "BAA",
+        "season": "1947",
+        "phase": "regular",
+        "game": "24600063",
+        "team": "1610612744",
+        "entity": "78115",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 3,
+        "field_goals_made": 1,
+        "free_throws_made": 1
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": false,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": null,
+          "evidence": [
+            "https://official.nba.com/rule-no-5-scoring-and-timing/",
+            "https://jr.nba.com/3-point-shot/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "NBA:1947:24600052:1610612738:78154",
+      "ecosystem": "NBA",
+      "source": "source:NBA:0",
+      "scope": {
+        "id": "NBA:1947:24600052:1610612738:78154",
+        "league": "BAA",
+        "season": "1947",
+        "phase": "regular",
+        "game": "24600052",
+        "team": "1610612738",
+        "entity": "78154",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 14,
+        "field_goals_made": 6,
+        "free_throws_made": 2
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": false,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": null,
+          "evidence": [
+            "https://official.nba.com/rule-no-5-scoring-and-timing/",
+            "https://jr.nba.com/3-point-shot/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "NBA:1947:24600052:1610612744:76721",
+      "ecosystem": "NBA",
+      "source": "source:NBA:0",
+      "scope": {
+        "id": "NBA:1947:24600052:1610612744:76721",
+        "league": "BAA",
+        "season": "1947",
+        "phase": "regular",
+        "game": "24600052",
+        "team": "1610612744",
+        "entity": "76721",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 6,
+        "field_goals_made": 3,
+        "free_throws_made": 0
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": false,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": null,
+          "evidence": [
+            "https://official.nba.com/rule-no-5-scoring-and-timing/",
+            "https://jr.nba.com/3-point-shot/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "NBA:1947:24600052:1610612738:77222",
+      "ecosystem": "NBA",
+      "source": "source:NBA:0",
+      "scope": {
+        "id": "NBA:1947:24600052:1610612738:77222",
+        "league": "BAA",
+        "season": "1947",
+        "phase": "regular",
+        "game": "24600052",
+        "team": "1610612738",
+        "entity": "77222",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 10,
+        "field_goals_made": 5,
+        "free_throws_made": 0
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": false,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": null,
+          "evidence": [
+            "https://official.nba.com/rule-no-5-scoring-and-timing/",
+            "https://jr.nba.com/3-point-shot/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "NBA:1947:24600063:1610612752:77221",
+      "ecosystem": "NBA",
+      "source": "source:NBA:0",
+      "scope": {
+        "id": "NBA:1947:24600063:1610612752:77221",
+        "league": "BAA",
+        "season": "1947",
+        "phase": "regular",
+        "game": "24600063",
+        "team": "1610612752",
+        "entity": "77221",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 10,
+        "field_goals_made": 4,
+        "free_throws_made": 2
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": false,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": null,
+          "evidence": [
+            "https://official.nba.com/rule-no-5-scoring-and-timing/",
+            "https://jr.nba.com/3-point-shot/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "NBA:1947:24600052:1610612744:77027",
+      "ecosystem": "NBA",
+      "source": "source:NBA:0",
+      "scope": {
+        "id": "NBA:1947:24600052:1610612744:77027",
+        "league": "BAA",
+        "season": "1947",
+        "phase": "regular",
+        "game": "24600052",
+        "team": "1610612744",
+        "entity": "77027",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 2,
+        "field_goals_made": 0,
+        "free_throws_made": 2
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": false,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": null,
+          "evidence": [
+            "https://official.nba.com/rule-no-5-scoring-and-timing/",
+            "https://jr.nba.com/3-point-shot/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "NBA:1947:24600052:1610612744:76498",
+      "ecosystem": "NBA",
+      "source": "source:NBA:0",
+      "scope": {
+        "id": "NBA:1947:24600052:1610612744:76498",
+        "league": "BAA",
+        "season": "1947",
+        "phase": "regular",
+        "game": "24600052",
+        "team": "1610612744",
+        "entity": "76498",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 13,
+        "field_goals_made": 5,
+        "free_throws_made": 3
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": false,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": null,
+          "evidence": [
+            "https://official.nba.com/rule-no-5-scoring-and-timing/",
+            "https://jr.nba.com/3-point-shot/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "NBA:1947:24600063:1610612744:78131",
+      "ecosystem": "NBA",
+      "source": "source:NBA:0",
+      "scope": {
+        "id": "NBA:1947:24600063:1610612744:78131",
+        "league": "BAA",
+        "season": "1947",
+        "phase": "regular",
+        "game": "24600063",
+        "team": "1610612744",
+        "entity": "78131",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 4,
+        "field_goals_made": 2,
+        "free_throws_made": 0
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": false,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": null,
+          "evidence": [
+            "https://official.nba.com/rule-no-5-scoring-and-timing/",
+            "https://jr.nba.com/3-point-shot/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "NBA:1947:24600052:1610612744:77671",
+      "ecosystem": "NBA",
+      "source": "source:NBA:0",
+      "scope": {
+        "id": "NBA:1947:24600052:1610612744:77671",
+        "league": "BAA",
+        "season": "1947",
+        "phase": "regular",
+        "game": "24600052",
+        "team": "1610612744",
+        "entity": "77671",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 4,
+        "field_goals_made": 2,
+        "free_throws_made": 0
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": false,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": null,
+          "evidence": [
+            "https://official.nba.com/rule-no-5-scoring-and-timing/",
+            "https://jr.nba.com/3-point-shot/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "NBA:1947:24600052:1610612738:76863",
+      "ecosystem": "NBA",
+      "source": "source:NBA:0",
+      "scope": {
+        "id": "NBA:1947:24600052:1610612738:76863",
+        "league": "BAA",
+        "season": "1947",
+        "phase": "regular",
+        "game": "24600052",
+        "team": "1610612738",
+        "entity": "76863",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 0,
+        "field_goals_made": 0,
+        "free_throws_made": 0
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": false,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": null,
+          "evidence": [
+            "https://official.nba.com/rule-no-5-scoring-and-timing/",
+            "https://jr.nba.com/3-point-shot/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "NBA:1947:24600052:1610612738:78443",
+      "ecosystem": "NBA",
+      "source": "source:NBA:0",
+      "scope": {
+        "id": "NBA:1947:24600052:1610612738:78443",
+        "league": "BAA",
+        "season": "1947",
+        "phase": "regular",
+        "game": "24600052",
+        "team": "1610612738",
+        "entity": "78443",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 1,
+        "field_goals_made": 0,
+        "free_throws_made": 1
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": false,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": null,
+          "evidence": [
+            "https://official.nba.com/rule-no-5-scoring-and-timing/",
+            "https://jr.nba.com/3-point-shot/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "NBA:1947:24600063:1610612752:78078",
+      "ecosystem": "NBA",
+      "source": "source:NBA:0",
+      "scope": {
+        "id": "NBA:1947:24600063:1610612752:78078",
+        "league": "BAA",
+        "season": "1947",
+        "phase": "regular",
+        "game": "24600063",
+        "team": "1610612752",
+        "entity": "78078",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 13,
+        "field_goals_made": 6,
+        "free_throws_made": 1
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": false,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": null,
+          "evidence": [
+            "https://official.nba.com/rule-no-5-scoring-and-timing/",
+            "https://jr.nba.com/3-point-shot/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "NBA:1980:27900228:1610612759:76771",
+      "ecosystem": "NBA",
+      "source": "source:NBA:1",
+      "scope": {
+        "id": "NBA:1980:27900228:1610612759:76771",
+        "league": "NBA",
+        "season": "1980",
+        "phase": "regular",
+        "game": "27900228",
+        "team": "1610612759",
+        "entity": "76771",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 12,
+        "field_goals_made": 5,
+        "three_pointers_made": 0,
+        "free_throws_made": 2,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 0,
+        "rebounds": 2
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://official.nba.com/rule-no-5-scoring-and-timing/"
+        }
+      }
+    },
+    {
+      "id": "NBA:1980:27900257:1610612737:77829",
+      "ecosystem": "NBA",
+      "source": "source:NBA:1",
+      "scope": {
+        "id": "NBA:1980:27900257:1610612737:77829",
+        "league": "NBA",
+        "season": "1980",
+        "phase": "regular",
+        "game": "27900257",
+        "team": "1610612737",
+        "entity": "77829",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 4,
+        "field_goals_made": 2,
+        "three_pointers_made": 0,
+        "free_throws_made": 0,
+        "offensive_rebounds": 2,
+        "defensive_rebounds": 1,
+        "rebounds": 3
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://official.nba.com/rule-no-5-scoring-and-timing/"
+        }
+      }
+    },
+    {
+      "id": "NBA:1980:27900160:1610612757:78467",
+      "ecosystem": "NBA",
+      "source": "source:NBA:1",
+      "scope": {
+        "id": "NBA:1980:27900160:1610612757:78467",
+        "league": "NBA",
+        "season": "1980",
+        "phase": "regular",
+        "game": "27900160",
+        "team": "1610612757",
+        "entity": "78467",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 4,
+        "field_goals_made": 2,
+        "three_pointers_made": 0,
+        "free_throws_made": 0,
+        "offensive_rebounds": 1,
+        "defensive_rebounds": 3,
+        "rebounds": 4
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://official.nba.com/rule-no-5-scoring-and-timing/"
+        }
+      }
+    },
+    {
+      "id": "NBA:1980:27900170:1610612745:76996",
+      "ecosystem": "NBA",
+      "source": "source:NBA:1",
+      "scope": {
+        "id": "NBA:1980:27900170:1610612745:76996",
+        "league": "NBA",
+        "season": "1980",
+        "phase": "regular",
+        "game": "27900170",
+        "team": "1610612745",
+        "entity": "76996",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 15,
+        "field_goals_made": 7,
+        "three_pointers_made": 0,
+        "free_throws_made": 1,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 0,
+        "rebounds": 1
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://official.nba.com/rule-no-5-scoring-and-timing/"
+        }
+      }
+    },
+    {
+      "id": "NBA:1980:27900211:1610612758:77273",
+      "ecosystem": "NBA",
+      "source": "source:NBA:1",
+      "scope": {
+        "id": "NBA:1980:27900211:1610612758:77273",
+        "league": "NBA",
+        "season": "1980",
+        "phase": "regular",
+        "game": "27900211",
+        "team": "1610612758",
+        "entity": "77273",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 8,
+        "field_goals_made": 4,
+        "three_pointers_made": 0,
+        "free_throws_made": 0,
+        "offensive_rebounds": 6,
+        "defensive_rebounds": 7,
+        "rebounds": 13
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://official.nba.com/rule-no-5-scoring-and-timing/"
+        }
+      }
+    },
+    {
+      "id": "NBA:1980:27900134:1610612747:78532",
+      "ecosystem": "NBA",
+      "source": "source:NBA:1",
+      "scope": {
+        "id": "NBA:1980:27900134:1610612747:78532",
+        "league": "NBA",
+        "season": "1980",
+        "phase": "regular",
+        "game": "27900134",
+        "team": "1610612747",
+        "entity": "78532",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 21,
+        "field_goals_made": 10,
+        "three_pointers_made": 0,
+        "free_throws_made": 1,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 3,
+        "rebounds": 3
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://official.nba.com/rule-no-5-scoring-and-timing/"
+        }
+      }
+    },
+    {
+      "id": "NBA:1980:27900193:1610612755:76539",
+      "ecosystem": "NBA",
+      "source": "source:NBA:1",
+      "scope": {
+        "id": "NBA:1980:27900193:1610612755:76539",
+        "league": "NBA",
+        "season": "1980",
+        "phase": "regular",
+        "game": "27900193",
+        "team": "1610612755",
+        "entity": "76539",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 14,
+        "field_goals_made": 7,
+        "three_pointers_made": 0,
+        "free_throws_made": 0,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 0,
+        "rebounds": 8
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://official.nba.com/rule-no-5-scoring-and-timing/"
+        }
+      }
+    },
+    {
+      "id": "NBA:1980:27900119:1610612749:76483",
+      "ecosystem": "NBA",
+      "source": "source:NBA:1",
+      "scope": {
+        "id": "NBA:1980:27900119:1610612749:76483",
+        "league": "NBA",
+        "season": "1980",
+        "phase": "regular",
+        "game": "27900119",
+        "team": "1610612749",
+        "entity": "76483",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 0,
+        "field_goals_made": 0,
+        "three_pointers_made": 0,
+        "free_throws_made": 0,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 0,
+        "rebounds": 0
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://official.nba.com/rule-no-5-scoring-and-timing/"
+        }
+      }
+    },
+    {
+      "id": "NBA:1980:27900268:1610612745:76229",
+      "ecosystem": "NBA",
+      "source": "source:NBA:1",
+      "scope": {
+        "id": "NBA:1980:27900268:1610612745:76229",
+        "league": "NBA",
+        "season": "1980",
+        "phase": "regular",
+        "game": "27900268",
+        "team": "1610612745",
+        "entity": "76229",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 2,
+        "field_goals_made": 1,
+        "three_pointers_made": 0,
+        "free_throws_made": 0,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 0,
+        "rebounds": 0
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://official.nba.com/rule-no-5-scoring-and-timing/"
+        }
+      }
+    },
+    {
+      "id": "NBA:1980:27900186:1610612738:76054",
+      "ecosystem": "NBA",
+      "source": "source:NBA:1",
+      "scope": {
+        "id": "NBA:1980:27900186:1610612738:76054",
+        "league": "NBA",
+        "season": "1980",
+        "phase": "regular",
+        "game": "27900186",
+        "team": "1610612738",
+        "entity": "76054",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 15,
+        "field_goals_made": 6,
+        "three_pointers_made": 0,
+        "free_throws_made": 3,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 3,
+        "rebounds": 3
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://official.nba.com/rule-no-5-scoring-and-timing/"
+        }
+      }
+    },
+    {
+      "id": "NBA:1980:27900135:1610612751:78575",
+      "ecosystem": "NBA",
+      "source": "source:NBA:1",
+      "scope": {
+        "id": "NBA:1980:27900135:1610612751:78575",
+        "league": "NBA",
+        "season": "1980",
+        "phase": "regular",
+        "game": "27900135",
+        "team": "1610612751",
+        "entity": "78575",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 13,
+        "field_goals_made": 6,
+        "three_pointers_made": 1,
+        "free_throws_made": 0,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 0,
+        "rebounds": 1
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://official.nba.com/rule-no-5-scoring-and-timing/"
+        }
+      }
+    },
+    {
+      "id": "NBA:1980:27900141:1610612756:78500",
+      "ecosystem": "NBA",
+      "source": "source:NBA:1",
+      "scope": {
+        "id": "NBA:1980:27900141:1610612756:78500",
+        "league": "NBA",
+        "season": "1980",
+        "phase": "regular",
+        "game": "27900141",
+        "team": "1610612756",
+        "entity": "78500",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 11,
+        "field_goals_made": 5,
+        "three_pointers_made": 0,
+        "free_throws_made": 1,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 0,
+        "rebounds": 4
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://official.nba.com/rule-no-5-scoring-and-timing/"
+        }
+      }
+    },
+    {
+      "id": "NBA:1980:27900156:1610612754:76231",
+      "ecosystem": "NBA",
+      "source": "source:NBA:1",
+      "scope": {
+        "id": "NBA:1980:27900156:1610612754:76231",
+        "league": "NBA",
+        "season": "1980",
+        "phase": "regular",
+        "game": "27900156",
+        "team": "1610612754",
+        "entity": "76231",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 2,
+        "field_goals_made": 1,
+        "three_pointers_made": 0,
+        "free_throws_made": 0,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 2,
+        "rebounds": 2
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://official.nba.com/rule-no-5-scoring-and-timing/"
+        }
+      }
+    },
+    {
+      "id": "NBA:1980:27900214:1610612752:76822",
+      "ecosystem": "NBA",
+      "source": "source:NBA:1",
+      "scope": {
+        "id": "NBA:1980:27900214:1610612752:76822",
+        "league": "NBA",
+        "season": "1980",
+        "phase": "regular",
+        "game": "27900214",
+        "team": "1610612752",
+        "entity": "76822",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 16,
+        "field_goals_made": 6,
+        "three_pointers_made": 0,
+        "free_throws_made": 4,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 0,
+        "rebounds": 1
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://official.nba.com/rule-no-5-scoring-and-timing/"
+        }
+      }
+    },
+    {
+      "id": "NBA:1980:27900110:1610612739:78577",
+      "ecosystem": "NBA",
+      "source": "source:NBA:1",
+      "scope": {
+        "id": "NBA:1980:27900110:1610612739:78577",
+        "league": "NBA",
+        "season": "1980",
+        "phase": "regular",
+        "game": "27900110",
+        "team": "1610612739",
+        "entity": "78577",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 1,
+        "field_goals_made": 0,
+        "three_pointers_made": 0,
+        "free_throws_made": 1,
+        "offensive_rebounds": 1,
+        "defensive_rebounds": 1,
+        "rebounds": 2
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://official.nba.com/rule-no-5-scoring-and-timing/"
+        }
+      }
+    },
+    {
+      "id": "NBA:1980:27900152:1610612739:78577",
+      "ecosystem": "NBA",
+      "source": "source:NBA:1",
+      "scope": {
+        "id": "NBA:1980:27900152:1610612739:78577",
+        "league": "NBA",
+        "season": "1980",
+        "phase": "regular",
+        "game": "27900152",
+        "team": "1610612739",
+        "entity": "78577",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 2,
+        "field_goals_made": 1,
+        "three_pointers_made": 0,
+        "free_throws_made": 0,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 1,
+        "rebounds": 1
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://official.nba.com/rule-no-5-scoring-and-timing/"
+        }
+      }
+    },
+    {
+      "id": "NBA:1980:27900193:1610612741:76159",
+      "ecosystem": "NBA",
+      "source": "source:NBA:1",
+      "scope": {
+        "id": "NBA:1980:27900193:1610612741:76159",
+        "league": "NBA",
+        "season": "1980",
+        "phase": "regular",
+        "game": "27900193",
+        "team": "1610612741",
+        "entity": "76159",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 2,
+        "field_goals_made": 0,
+        "three_pointers_made": 0,
+        "free_throws_made": 2,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 0,
+        "rebounds": 1
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://official.nba.com/rule-no-5-scoring-and-timing/"
+        }
+      }
+    },
+    {
+      "id": "NBA:1980:27900209:1610612743:78531",
+      "ecosystem": "NBA",
+      "source": "source:NBA:1",
+      "scope": {
+        "id": "NBA:1980:27900209:1610612743:78531",
+        "league": "NBA",
+        "season": "1980",
+        "phase": "regular",
+        "game": "27900209",
+        "team": "1610612743",
+        "entity": "78531",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 20,
+        "field_goals_made": 8,
+        "three_pointers_made": 0,
+        "free_throws_made": 4,
+        "offensive_rebounds": 1,
+        "defensive_rebounds": 5,
+        "rebounds": 6
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://official.nba.com/rule-no-5-scoring-and-timing/"
+        }
+      }
+    },
+    {
+      "id": "NBA:1980:27900212:1610612762:76541",
+      "ecosystem": "NBA",
+      "source": "source:NBA:1",
+      "scope": {
+        "id": "NBA:1980:27900212:1610612762:76541",
+        "league": "NBA",
+        "season": "1980",
+        "phase": "regular",
+        "game": "27900212",
+        "team": "1610612762",
+        "entity": "76541",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 4,
+        "field_goals_made": 2,
+        "three_pointers_made": 0,
+        "free_throws_made": 0,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 0,
+        "rebounds": 1
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://official.nba.com/rule-no-5-scoring-and-timing/"
+        }
+      }
+    },
+    {
+      "id": "NBA:1980:27900219:1610612739:78436",
+      "ecosystem": "NBA",
+      "source": "source:NBA:1",
+      "scope": {
+        "id": "NBA:1980:27900219:1610612739:78436",
+        "league": "NBA",
+        "season": "1980",
+        "phase": "regular",
+        "game": "27900219",
+        "team": "1610612739",
+        "entity": "78436",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 20,
+        "field_goals_made": 8,
+        "three_pointers_made": 0,
+        "free_throws_made": 4,
+        "offensive_rebounds": 1,
+        "defensive_rebounds": 4,
+        "rebounds": 5
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://official.nba.com/rule-no-5-scoring-and-timing/"
+        }
+      }
+    },
+    {
+      "id": "WNBA:2005:250527017:17:17",
+      "ecosystem": "WNBA",
+      "source": "source:WNBA:2",
+      "scope": {
+        "id": "WNBA:2005:250527017:17:17",
+        "league": "WNBA",
+        "season": "2005",
+        "phase": "regular",
+        "game": "250527017",
+        "team": "17",
+        "entity": "17",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 10,
+        "field_goals_made": 3,
+        "three_pointers_made": 0,
+        "free_throws_made": 4,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 5,
+        "rebounds": 5
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://www.wnba.com/wnba-rule-book"
+        }
+      }
+    },
+    {
+      "id": "WNBA:2005:250527017:17:463",
+      "ecosystem": "WNBA",
+      "source": "source:WNBA:2",
+      "scope": {
+        "id": "WNBA:2005:250527017:17:463",
+        "league": "WNBA",
+        "season": "2005",
+        "phase": "regular",
+        "game": "250527017",
+        "team": "17",
+        "entity": "463",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 3,
+        "field_goals_made": 1,
+        "three_pointers_made": 0,
+        "free_throws_made": 1,
+        "offensive_rebounds": 1,
+        "defensive_rebounds": 1,
+        "rebounds": 2
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://www.wnba.com/wnba-rule-book"
+        }
+      }
+    },
+    {
+      "id": "WNBA:2005:250521014:14:37",
+      "ecosystem": "WNBA",
+      "source": "source:WNBA:2",
+      "scope": {
+        "id": "WNBA:2005:250521014:14:37",
+        "league": "WNBA",
+        "season": "2005",
+        "phase": "regular",
+        "game": "250521014",
+        "team": "14",
+        "entity": "37",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 14,
+        "field_goals_made": 5,
+        "three_pointers_made": 2,
+        "free_throws_made": 2,
+        "offensive_rebounds": 4,
+        "defensive_rebounds": 3,
+        "rebounds": 7
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://www.wnba.com/wnba-rule-book"
+        }
+      }
+    },
+    {
+      "id": "WNBA:2005:250529004:4:121",
+      "ecosystem": "WNBA",
+      "source": "source:WNBA:2",
+      "scope": {
+        "id": "WNBA:2005:250529004:4:121",
+        "league": "WNBA",
+        "season": "2005",
+        "phase": "regular",
+        "game": "250529004",
+        "team": "4",
+        "entity": "121",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 15,
+        "field_goals_made": 5,
+        "three_pointers_made": 0,
+        "free_throws_made": 5,
+        "offensive_rebounds": 2,
+        "defensive_rebounds": 5,
+        "rebounds": 7
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://www.wnba.com/wnba-rule-book"
+        }
+      }
+    },
+    {
+      "id": "WNBA:2005:250521014:14:618",
+      "ecosystem": "WNBA",
+      "source": "source:WNBA:2",
+      "scope": {
+        "id": "WNBA:2005:250521014:14:618",
+        "league": "WNBA",
+        "season": "2005",
+        "phase": "regular",
+        "game": "250521014",
+        "team": "14",
+        "entity": "618",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 0,
+        "field_goals_made": 0,
+        "three_pointers_made": 0,
+        "free_throws_made": 0,
+        "offensive_rebounds": 2,
+        "defensive_rebounds": 0,
+        "rebounds": 2
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://www.wnba.com/wnba-rule-book"
+        }
+      }
+    },
+    {
+      "id": "WNBA:2005:250522004:4:121",
+      "ecosystem": "WNBA",
+      "source": "source:WNBA:2",
+      "scope": {
+        "id": "WNBA:2005:250522004:4:121",
+        "league": "WNBA",
+        "season": "2005",
+        "phase": "regular",
+        "game": "250522004",
+        "team": "4",
+        "entity": "121",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 11,
+        "field_goals_made": 5,
+        "three_pointers_made": 0,
+        "free_throws_made": 1,
+        "offensive_rebounds": 2,
+        "defensive_rebounds": 2,
+        "rebounds": 4
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://www.wnba.com/wnba-rule-book"
+        }
+      }
+    },
+    {
+      "id": "WNBA:2005:250521001:16:610",
+      "ecosystem": "WNBA",
+      "source": "source:WNBA:2",
+      "scope": {
+        "id": "WNBA:2005:250521001:16:610",
+        "league": "WNBA",
+        "season": "2005",
+        "phase": "regular",
+        "game": "250521001",
+        "team": "16",
+        "entity": "610",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 8,
+        "field_goals_made": 3,
+        "three_pointers_made": 2,
+        "free_throws_made": 0,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 0,
+        "rebounds": 0
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://www.wnba.com/wnba-rule-book"
+        }
+      }
+    },
+    {
+      "id": "WNBA:2005:250526016:6:558",
+      "ecosystem": "WNBA",
+      "source": "source:WNBA:2",
+      "scope": {
+        "id": "WNBA:2005:250526016:6:558",
+        "league": "WNBA",
+        "season": "2005",
+        "phase": "regular",
+        "game": "250526016",
+        "team": "6",
+        "entity": "558",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 4,
+        "field_goals_made": 0,
+        "three_pointers_made": 0,
+        "free_throws_made": 4,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 2,
+        "rebounds": 2
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://www.wnba.com/wnba-rule-book"
+        }
+      }
+    },
+    {
+      "id": "WNBA:2005:250526016:6:3",
+      "ecosystem": "WNBA",
+      "source": "source:WNBA:2",
+      "scope": {
+        "id": "WNBA:2005:250526016:6:3",
+        "league": "WNBA",
+        "season": "2005",
+        "phase": "regular",
+        "game": "250526016",
+        "team": "6",
+        "entity": "3",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 4,
+        "field_goals_made": 2,
+        "three_pointers_made": 0,
+        "free_throws_made": 0,
+        "offensive_rebounds": 1,
+        "defensive_rebounds": 0,
+        "rebounds": 1
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://www.wnba.com/wnba-rule-book"
+        }
+      }
+    },
+    {
+      "id": "WNBA:2005:250529014:17:599",
+      "ecosystem": "WNBA",
+      "source": "source:WNBA:2",
+      "scope": {
+        "id": "WNBA:2005:250529014:17:599",
+        "league": "WNBA",
+        "season": "2005",
+        "phase": "regular",
+        "game": "250529014",
+        "team": "17",
+        "entity": "599",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 9,
+        "field_goals_made": 4,
+        "three_pointers_made": 1,
+        "free_throws_made": 0,
+        "offensive_rebounds": 1,
+        "defensive_rebounds": 3,
+        "rebounds": 4
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://www.wnba.com/wnba-rule-book"
+        }
+      }
+    },
+    {
+      "id": "WNBA:2005:250522005:5:125",
+      "ecosystem": "WNBA",
+      "source": "source:WNBA:2",
+      "scope": {
+        "id": "WNBA:2005:250522005:5:125",
+        "league": "WNBA",
+        "season": "2005",
+        "phase": "regular",
+        "game": "250522005",
+        "team": "5",
+        "entity": "125",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 9,
+        "field_goals_made": 3,
+        "three_pointers_made": 1,
+        "free_throws_made": 2,
+        "offensive_rebounds": 2,
+        "defensive_rebounds": 2,
+        "rebounds": 4
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://www.wnba.com/wnba-rule-book"
+        }
+      }
+    },
+    {
+      "id": "WNBA:2005:250525008:6:558",
+      "ecosystem": "WNBA",
+      "source": "source:WNBA:2",
+      "scope": {
+        "id": "WNBA:2005:250525008:6:558",
+        "league": "WNBA",
+        "season": "2005",
+        "phase": "regular",
+        "game": "250525008",
+        "team": "6",
+        "entity": "558",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 11,
+        "field_goals_made": 4,
+        "three_pointers_made": 0,
+        "free_throws_made": 3,
+        "offensive_rebounds": 3,
+        "defensive_rebounds": 3,
+        "rebounds": 6
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://www.wnba.com/wnba-rule-book"
+        }
+      }
+    },
+    {
+      "id": "WNBA:2005:250527014:4:121",
+      "ecosystem": "WNBA",
+      "source": "source:WNBA:2",
+      "scope": {
+        "id": "WNBA:2005:250527014:4:121",
+        "league": "WNBA",
+        "season": "2005",
+        "phase": "regular",
+        "game": "250527014",
+        "team": "4",
+        "entity": "121",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 8,
+        "field_goals_made": 4,
+        "three_pointers_made": 0,
+        "free_throws_made": 0,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 1,
+        "rebounds": 1
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://www.wnba.com/wnba-rule-book"
+        }
+      }
+    },
+    {
+      "id": "WNBA:2005:250529014:14:159",
+      "ecosystem": "WNBA",
+      "source": "source:WNBA:2",
+      "scope": {
+        "id": "WNBA:2005:250529014:14:159",
+        "league": "WNBA",
+        "season": "2005",
+        "phase": "regular",
+        "game": "250529014",
+        "team": "14",
+        "entity": "159",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 2,
+        "field_goals_made": 1,
+        "three_pointers_made": 0,
+        "free_throws_made": 0,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 1,
+        "rebounds": 1
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://www.wnba.com/wnba-rule-book"
+        }
+      }
+    },
+    {
+      "id": "WNBA:2005:250521014:6:21",
+      "ecosystem": "WNBA",
+      "source": "source:WNBA:2",
+      "scope": {
+        "id": "WNBA:2005:250521014:6:21",
+        "league": "WNBA",
+        "season": "2005",
+        "phase": "regular",
+        "game": "250521014",
+        "team": "6",
+        "entity": "21",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 4,
+        "field_goals_made": 2,
+        "three_pointers_made": 0,
+        "free_throws_made": 0,
+        "offensive_rebounds": 3,
+        "defensive_rebounds": 4,
+        "rebounds": 7
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://www.wnba.com/wnba-rule-book"
+        }
+      }
+    },
+    {
+      "id": "WNBA:2005:250521011:13:416",
+      "ecosystem": "WNBA",
+      "source": "source:WNBA:2",
+      "scope": {
+        "id": "WNBA:2005:250521011:13:416",
+        "league": "WNBA",
+        "season": "2005",
+        "phase": "regular",
+        "game": "250521011",
+        "team": "13",
+        "entity": "416",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 13,
+        "field_goals_made": 5,
+        "three_pointers_made": 0,
+        "free_throws_made": 3,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 5,
+        "rebounds": 5
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://www.wnba.com/wnba-rule-book"
+        }
+      }
+    },
+    {
+      "id": "WNBA:2005:250522004:4:61",
+      "ecosystem": "WNBA",
+      "source": "source:WNBA:2",
+      "scope": {
+        "id": "WNBA:2005:250522004:4:61",
+        "league": "WNBA",
+        "season": "2005",
+        "phase": "regular",
+        "game": "250522004",
+        "team": "4",
+        "entity": "61",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 9,
+        "field_goals_made": 2,
+        "three_pointers_made": 1,
+        "free_throws_made": 4,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 2,
+        "rebounds": 2
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://www.wnba.com/wnba-rule-book"
+        }
+      }
+    },
+    {
+      "id": "WNBA:2005:250529014:17:463",
+      "ecosystem": "WNBA",
+      "source": "source:WNBA:2",
+      "scope": {
+        "id": "WNBA:2005:250529014:17:463",
+        "league": "WNBA",
+        "season": "2005",
+        "phase": "regular",
+        "game": "250529014",
+        "team": "17",
+        "entity": "463",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 6,
+        "field_goals_made": 3,
+        "three_pointers_made": 0,
+        "free_throws_made": 0,
+        "offensive_rebounds": 1,
+        "defensive_rebounds": 2,
+        "rebounds": 3
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://www.wnba.com/wnba-rule-book"
+        }
+      }
+    },
+    {
+      "id": "WNBA:2005:250521003:18:541",
+      "ecosystem": "WNBA",
+      "source": "source:WNBA:2",
+      "scope": {
+        "id": "WNBA:2005:250521003:18:541",
+        "league": "WNBA",
+        "season": "2005",
+        "phase": "regular",
+        "game": "250521003",
+        "team": "18",
+        "entity": "541",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 0,
+        "field_goals_made": 0,
+        "three_pointers_made": 0,
+        "free_throws_made": 0,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 0,
+        "rebounds": 0
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://www.wnba.com/wnba-rule-book"
+        }
+      }
+    },
+    {
+      "id": "WNBA:2005:250531006:6:6",
+      "ecosystem": "WNBA",
+      "source": "source:WNBA:2",
+      "scope": {
+        "id": "WNBA:2005:250531006:6:6",
+        "league": "WNBA",
+        "season": "2005",
+        "phase": "regular",
+        "game": "250531006",
+        "team": "6",
+        "entity": "6",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 22,
+        "field_goals_made": 9,
+        "three_pointers_made": 0,
+        "free_throws_made": 4,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 7,
+        "rebounds": 7
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://www.wnba.com/wnba-rule-book"
+        }
+      }
+    },
+    {
+      "id": "NCAAB:2015:400585672:2641:3155481",
+      "ecosystem": "NCAAB",
+      "source": "source:NCAAB:3",
+      "scope": {
+        "id": "NCAAB:2015:400585672:2641:3155481",
+        "league": "NCAAB",
+        "season": "2015",
+        "phase": "regular",
+        "game": "400585672",
+        "team": "2641",
+        "entity": "3155481",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 1,
+        "field_goals_made": 0,
+        "three_pointers_made": 0,
+        "free_throws_made": 1,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 4,
+        "rebounds": 4
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/Stats_Manuals/Basketball.pdf"
+        }
+      }
+    },
+    {
+      "id": "NCAAB:2015:400588334:236:3137151",
+      "ecosystem": "NCAAB",
+      "source": "source:NCAAB:3",
+      "scope": {
+        "id": "NCAAB:2015:400588334:236:3137151",
+        "league": "NCAAB",
+        "season": "2015",
+        "phase": "regular",
+        "game": "400588334",
+        "team": "236",
+        "entity": "3137151",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 2,
+        "field_goals_made": 1,
+        "three_pointers_made": 0,
+        "free_throws_made": 0,
+        "offensive_rebounds": 1,
+        "defensive_rebounds": 2,
+        "rebounds": 3
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/Stats_Manuals/Basketball.pdf"
+        }
+      }
+    },
+    {
+      "id": "NCAAB:2015:400608870:275:66200",
+      "ecosystem": "NCAAB",
+      "source": "source:NCAAB:3",
+      "scope": {
+        "id": "NCAAB:2015:400608870:275:66200",
+        "league": "NCAAB",
+        "season": "2015",
+        "phase": "regular",
+        "game": "400608870",
+        "team": "275",
+        "entity": "66200",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 14,
+        "field_goals_made": 6,
+        "three_pointers_made": 2,
+        "free_throws_made": 0,
+        "offensive_rebounds": 1,
+        "defensive_rebounds": 0,
+        "rebounds": 1
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/Stats_Manuals/Basketball.pdf"
+        }
+      }
+    },
+    {
+      "id": "NCAAB:2015:400585906:2464:56213",
+      "ecosystem": "NCAAB",
+      "source": "source:NCAAB:3",
+      "scope": {
+        "id": "NCAAB:2015:400585906:2464:56213",
+        "league": "NCAAB",
+        "season": "2015",
+        "phase": "regular",
+        "game": "400585906",
+        "team": "2464",
+        "entity": "56213",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 19,
+        "field_goals_made": 7,
+        "three_pointers_made": 5,
+        "free_throws_made": 0,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 2,
+        "rebounds": 2
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/Stats_Manuals/Basketball.pdf"
+        }
+      }
+    },
+    {
+      "id": "NCAAB:2015:400586880:233:61506",
+      "ecosystem": "NCAAB",
+      "source": "source:NCAAB:3",
+      "scope": {
+        "id": "NCAAB:2015:400586880:233:61506",
+        "league": "NCAAB",
+        "season": "2015",
+        "phase": "regular",
+        "game": "400586880",
+        "team": "233",
+        "entity": "61506",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 2,
+        "field_goals_made": 1,
+        "three_pointers_made": 0,
+        "free_throws_made": 0,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 1,
+        "rebounds": 1
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/Stats_Manuals/Basketball.pdf"
+        }
+      }
+    },
+    {
+      "id": "NCAAB:2015:400607613:108942:3159397",
+      "ecosystem": "NCAAB",
+      "source": "source:NCAAB:3",
+      "scope": {
+        "id": "NCAAB:2015:400607613:108942:3159397",
+        "league": "NCAAB",
+        "season": "2015",
+        "phase": "regular",
+        "game": "400607613",
+        "team": "108942",
+        "entity": "3159397",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 3,
+        "field_goals_made": 1,
+        "three_pointers_made": 1,
+        "free_throws_made": 0,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 2,
+        "rebounds": 2
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/Stats_Manuals/Basketball.pdf"
+        }
+      }
+    },
+    {
+      "id": "NCAAB:2015:400595912:2539:3136524",
+      "ecosystem": "NCAAB",
+      "source": "source:NCAAB:3",
+      "scope": {
+        "id": "NCAAB:2015:400595912:2539:3136524",
+        "league": "NCAAB",
+        "season": "2015",
+        "phase": "regular",
+        "game": "400595912",
+        "team": "2539",
+        "entity": "3136524",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 4,
+        "field_goals_made": 1,
+        "three_pointers_made": 0,
+        "free_throws_made": 2,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 2,
+        "rebounds": 2
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/Stats_Manuals/Basketball.pdf"
+        }
+      }
+    },
+    {
+      "id": "NCAAB:2015:400591061:2261:3158857",
+      "ecosystem": "NCAAB",
+      "source": "source:NCAAB:3",
+      "scope": {
+        "id": "NCAAB:2015:400591061:2261:3158857",
+        "league": "NCAAB",
+        "season": "2015",
+        "phase": "regular",
+        "game": "400591061",
+        "team": "2261",
+        "entity": "3158857",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 2,
+        "field_goals_made": 1,
+        "three_pointers_made": 0,
+        "free_throws_made": 0,
+        "offensive_rebounds": 2,
+        "defensive_rebounds": 0,
+        "rebounds": 2
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/Stats_Manuals/Basketball.pdf"
+        }
+      }
+    },
+    {
+      "id": "NCAAB:2015:400596309:2565:59920",
+      "ecosystem": "NCAAB",
+      "source": "source:NCAAB:3",
+      "scope": {
+        "id": "NCAAB:2015:400596309:2565:59920",
+        "league": "NCAAB",
+        "season": "2015",
+        "phase": "regular",
+        "game": "400596309",
+        "team": "2565",
+        "entity": "59920",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 8,
+        "field_goals_made": 3,
+        "three_pointers_made": 2,
+        "free_throws_made": 0,
+        "offensive_rebounds": 1,
+        "defensive_rebounds": 4,
+        "rebounds": 5
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/Stats_Manuals/Basketball.pdf"
+        }
+      }
+    },
+    {
+      "id": "NCAAB:2015:400588630:2757:3156426",
+      "ecosystem": "NCAAB",
+      "source": "source:NCAAB:3",
+      "scope": {
+        "id": "NCAAB:2015:400588630:2757:3156426",
+        "league": "NCAAB",
+        "season": "2015",
+        "phase": "regular",
+        "game": "400588630",
+        "team": "2757",
+        "entity": "3156426",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 0,
+        "field_goals_made": 0,
+        "three_pointers_made": 0,
+        "free_throws_made": 0,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 0,
+        "rebounds": 0
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/Stats_Manuals/Basketball.pdf"
+        }
+      }
+    },
+    {
+      "id": "NCAAB:2015:400589067:236:3137156",
+      "ecosystem": "NCAAB",
+      "source": "source:NCAAB:3",
+      "scope": {
+        "id": "NCAAB:2015:400589067:236:3137156",
+        "league": "NCAAB",
+        "season": "2015",
+        "phase": "regular",
+        "game": "400589067",
+        "team": "236",
+        "entity": "3137156",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 11,
+        "field_goals_made": 4,
+        "three_pointers_made": 1,
+        "free_throws_made": 2,
+        "offensive_rebounds": 1,
+        "defensive_rebounds": 3,
+        "rebounds": 4
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/Stats_Manuals/Basketball.pdf"
+        }
+      }
+    },
+    {
+      "id": "NCAAB:2015:400593194:38:61899",
+      "ecosystem": "NCAAB",
+      "source": "source:NCAAB:3",
+      "scope": {
+        "id": "NCAAB:2015:400593194:38:61899",
+        "league": "NCAAB",
+        "season": "2015",
+        "phase": "regular",
+        "game": "400593194",
+        "team": "38",
+        "entity": "61899",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 2,
+        "field_goals_made": 1,
+        "three_pointers_made": 0,
+        "free_throws_made": 0,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 0,
+        "rebounds": 0
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/Stats_Manuals/Basketball.pdf"
+        }
+      }
+    },
+    {
+      "id": "NCAAB:2015:400596322:2396:3082013",
+      "ecosystem": "NCAAB",
+      "source": "source:NCAAB:3",
+      "scope": {
+        "id": "NCAAB:2015:400596322:2396:3082013",
+        "league": "NCAAB",
+        "season": "2015",
+        "phase": "regular",
+        "game": "400596322",
+        "team": "2396",
+        "entity": "3082013",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 19,
+        "field_goals_made": 5,
+        "three_pointers_made": 2,
+        "free_throws_made": 7,
+        "offensive_rebounds": 1,
+        "defensive_rebounds": 3,
+        "rebounds": 4
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/Stats_Manuals/Basketball.pdf"
+        }
+      }
+    },
+    {
+      "id": "NCAAB:2015:400591356:2572:61342",
+      "ecosystem": "NCAAB",
+      "source": "source:NCAAB:3",
+      "scope": {
+        "id": "NCAAB:2015:400591356:2572:61342",
+        "league": "NCAAB",
+        "season": "2015",
+        "phase": "regular",
+        "game": "400591356",
+        "team": "2572",
+        "entity": "61342",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 9,
+        "field_goals_made": 2,
+        "three_pointers_made": 1,
+        "free_throws_made": 4,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 2,
+        "rebounds": 2
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/Stats_Manuals/Basketball.pdf"
+        }
+      }
+    },
+    {
+      "id": "NCAAB:2015:400608453:2649:56392",
+      "ecosystem": "NCAAB",
+      "source": "source:NCAAB:3",
+      "scope": {
+        "id": "NCAAB:2015:400608453:2649:56392",
+        "league": "NCAAB",
+        "season": "2015",
+        "phase": "regular",
+        "game": "400608453",
+        "team": "2649",
+        "entity": "56392",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 11,
+        "field_goals_made": 5,
+        "three_pointers_made": 1,
+        "free_throws_made": 0,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 2,
+        "rebounds": 2
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/Stats_Manuals/Basketball.pdf"
+        }
+      }
+    },
+    {
+      "id": "NCAAB:2015:400587040:225:56891",
+      "ecosystem": "NCAAB",
+      "source": "source:NCAAB:3",
+      "scope": {
+        "id": "NCAAB:2015:400587040:225:56891",
+        "league": "NCAAB",
+        "season": "2015",
+        "phase": "regular",
+        "game": "400587040",
+        "team": "225",
+        "entity": "56891",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 2,
+        "field_goals_made": 1,
+        "three_pointers_made": 0,
+        "free_throws_made": 0,
+        "offensive_rebounds": 2,
+        "defensive_rebounds": 4,
+        "rebounds": 6
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/Stats_Manuals/Basketball.pdf"
+        }
+      }
+    },
+    {
+      "id": "NCAAB:2015:400608450:278:61488",
+      "ecosystem": "NCAAB",
+      "source": "source:NCAAB:3",
+      "scope": {
+        "id": "NCAAB:2015:400608450:278:61488",
+        "league": "NCAAB",
+        "season": "2015",
+        "phase": "regular",
+        "game": "400608450",
+        "team": "278",
+        "entity": "61488",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 12,
+        "field_goals_made": 4,
+        "three_pointers_made": 2,
+        "free_throws_made": 2,
+        "offensive_rebounds": 1,
+        "defensive_rebounds": 7,
+        "rebounds": 8
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/Stats_Manuals/Basketball.pdf"
+        }
+      }
+    },
+    {
+      "id": "NCAAB:2015:400589259:2427:61259",
+      "ecosystem": "NCAAB",
+      "source": "source:NCAAB:3",
+      "scope": {
+        "id": "NCAAB:2015:400589259:2427:61259",
+        "league": "NCAAB",
+        "season": "2015",
+        "phase": "regular",
+        "game": "400589259",
+        "team": "2427",
+        "entity": "61259",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 5,
+        "field_goals_made": 2,
+        "three_pointers_made": 0,
+        "free_throws_made": 1,
+        "offensive_rebounds": 2,
+        "defensive_rebounds": 2,
+        "rebounds": 4
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/Stats_Manuals/Basketball.pdf"
+        }
+      }
+    },
+    {
+      "id": "NCAAB:2015:400587027:349:63095",
+      "ecosystem": "NCAAB",
+      "source": "source:NCAAB:3",
+      "scope": {
+        "id": "NCAAB:2015:400587027:349:63095",
+        "league": "NCAAB",
+        "season": "2015",
+        "phase": "regular",
+        "game": "400587027",
+        "team": "349",
+        "entity": "63095",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 22,
+        "field_goals_made": 8,
+        "three_pointers_made": 6,
+        "free_throws_made": 0,
+        "offensive_rebounds": 1,
+        "defensive_rebounds": 2,
+        "rebounds": 3
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/Stats_Manuals/Basketball.pdf"
+        }
+      }
+    },
+    {
+      "id": "NCAAB:2015:400585711:251:61710",
+      "ecosystem": "NCAAB",
+      "source": "source:NCAAB:3",
+      "scope": {
+        "id": "NCAAB:2015:400585711:251:61710",
+        "league": "NCAAB",
+        "season": "2015",
+        "phase": "regular",
+        "game": "400585711",
+        "team": "251",
+        "entity": "61710",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 1,
+        "field_goals_made": 0,
+        "three_pointers_made": 0,
+        "free_throws_made": 1,
+        "offensive_rebounds": 0,
+        "defensive_rebounds": 1,
+        "rebounds": 1
+      },
+      "rules": {
+        "three_point_scoring": {
+          "value": true,
+          "fieldGoalPoints": 2,
+          "freeThrowPoints": 1,
+          "threePointPoints": 3,
+          "evidence": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/Stats_Manuals/Basketball.pdf"
+        }
+      }
+    },
+    {
+      "id": "NHL:2010:2009020092:30:8469647",
+      "ecosystem": "NHL",
+      "source": "source:NHL:4",
+      "scope": {
+        "id": "NHL:2010:2009020092:30:8469647",
+        "league": "NHL",
+        "season": "2010",
+        "phase": "regular",
+        "game": "2009020092",
+        "team": "30",
+        "entity": "8469647",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 0,
+        "goals": 0,
+        "assists": 0
+      },
+      "rules": {}
+    },
+    {
+      "id": "NHL:2010:2009020051:9:8459450",
+      "ecosystem": "NHL",
+      "source": "source:NHL:4",
+      "scope": {
+        "id": "NHL:2010:2009020051:9:8459450",
+        "league": "NHL",
+        "season": "2010",
+        "phase": "regular",
+        "game": "2009020051",
+        "team": "9",
+        "entity": "8459450",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 1,
+        "goals": 0,
+        "assists": 1
+      },
+      "rules": {}
+    },
+    {
+      "id": "NHL:2010:2009020009:21:8469670",
+      "ecosystem": "NHL",
+      "source": "source:NHL:4",
+      "scope": {
+        "id": "NHL:2010:2009020009:21:8469670",
+        "league": "NHL",
+        "season": "2010",
+        "phase": "regular",
+        "game": "2009020009",
+        "team": "21",
+        "entity": "8469670",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 0,
+        "goals": 0,
+        "assists": 0
+      },
+      "rules": {}
+    },
+    {
+      "id": "NHL:2010:2009020122:9:8473422",
+      "ecosystem": "NHL",
+      "source": "source:NHL:4",
+      "scope": {
+        "id": "NHL:2010:2009020122:9:8473422",
+        "league": "NHL",
+        "season": "2010",
+        "phase": "regular",
+        "game": "2009020122",
+        "team": "9",
+        "entity": "8473422",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 1,
+        "goals": 1,
+        "assists": 0
+      },
+      "rules": {}
+    },
+    {
+      "id": "NHL:2010:2009020085:16:8471216",
+      "ecosystem": "NHL",
+      "source": "source:NHL:4",
+      "scope": {
+        "id": "NHL:2010:2009020085:16:8471216",
+        "league": "NHL",
+        "season": "2010",
+        "phase": "regular",
+        "game": "2009020085",
+        "team": "16",
+        "entity": "8471216",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 0,
+        "goals": 0,
+        "assists": 0
+      },
+      "rules": {}
+    },
+    {
+      "id": "NHL:2010:2009020144:29:8473544",
+      "ecosystem": "NHL",
+      "source": "source:NHL:4",
+      "scope": {
+        "id": "NHL:2010:2009020144:29:8473544",
+        "league": "NHL",
+        "season": "2010",
+        "phase": "regular",
+        "game": "2009020144",
+        "team": "29",
+        "entity": "8473544",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 0,
+        "goals": 0,
+        "assists": 0
+      },
+      "rules": {}
+    },
+    {
+      "id": "NHL:2010:2009020189:27:8462038",
+      "ecosystem": "NHL",
+      "source": "source:NHL:4",
+      "scope": {
+        "id": "NHL:2010:2009020189:27:8462038",
+        "league": "NHL",
+        "season": "2010",
+        "phase": "regular",
+        "game": "2009020189",
+        "team": "27",
+        "entity": "8462038",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 0,
+        "goals": 0,
+        "assists": 0
+      },
+      "rules": {}
+    },
+    {
+      "id": "NHL:2010:2009020045:26:8468526",
+      "ecosystem": "NHL",
+      "source": "source:NHL:4",
+      "scope": {
+        "id": "NHL:2010:2009020045:26:8468526",
+        "league": "NHL",
+        "season": "2010",
+        "phase": "regular",
+        "game": "2009020045",
+        "team": "26",
+        "entity": "8468526",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 1,
+        "goals": 0,
+        "assists": 1
+      },
+      "rules": {}
+    },
+    {
+      "id": "NHL:2010:2009020087:11:8460720",
+      "ecosystem": "NHL",
+      "source": "source:NHL:4",
+      "scope": {
+        "id": "NHL:2010:2009020087:11:8460720",
+        "league": "NHL",
+        "season": "2010",
+        "phase": "regular",
+        "game": "2009020087",
+        "team": "11",
+        "entity": "8460720",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 0,
+        "goals": 0,
+        "assists": 0
+      },
+      "rules": {}
+    },
+    {
+      "id": "NHL:2010:2009020025:29:8469685",
+      "ecosystem": "NHL",
+      "source": "source:NHL:4",
+      "scope": {
+        "id": "NHL:2010:2009020025:29:8469685",
+        "league": "NHL",
+        "season": "2010",
+        "phase": "regular",
+        "game": "2009020025",
+        "team": "29",
+        "entity": "8469685",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 0,
+        "goals": 0,
+        "assists": 0
+      },
+      "rules": {}
+    },
+    {
+      "id": "NHL:2010:2009020135:10:8473537",
+      "ecosystem": "NHL",
+      "source": "source:NHL:4",
+      "scope": {
+        "id": "NHL:2010:2009020135:10:8473537",
+        "league": "NHL",
+        "season": "2010",
+        "phase": "regular",
+        "game": "2009020135",
+        "team": "10",
+        "entity": "8473537",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 0,
+        "goals": 0,
+        "assists": 0
+      },
+      "rules": {}
+    },
+    {
+      "id": "NHL:2010:2009020089:4:8470640",
+      "ecosystem": "NHL",
+      "source": "source:NHL:4",
+      "scope": {
+        "id": "NHL:2010:2009020089:4:8470640",
+        "league": "NHL",
+        "season": "2010",
+        "phase": "regular",
+        "game": "2009020089",
+        "team": "4",
+        "entity": "8470640",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 0,
+        "goals": 0,
+        "assists": 0
+      },
+      "rules": {}
+    },
+    {
+      "id": "NHL:2010:2009020148:27:8467881",
+      "ecosystem": "NHL",
+      "source": "source:NHL:4",
+      "scope": {
+        "id": "NHL:2010:2009020148:27:8467881",
+        "league": "NHL",
+        "season": "2010",
+        "phase": "regular",
+        "game": "2009020148",
+        "team": "27",
+        "entity": "8467881",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 0,
+        "goals": 0,
+        "assists": 0
+      },
+      "rules": {}
+    },
+    {
+      "id": "NHL:2010:2009020067:15:8458590",
+      "ecosystem": "NHL",
+      "source": "source:NHL:4",
+      "scope": {
+        "id": "NHL:2010:2009020067:15:8458590",
+        "league": "NHL",
+        "season": "2010",
+        "phase": "regular",
+        "game": "2009020067",
+        "team": "15",
+        "entity": "8458590",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 2,
+        "goals": 1,
+        "assists": 1
+      },
+      "rules": {}
+    },
+    {
+      "id": "NHL:2010:2009020034:8:8470654",
+      "ecosystem": "NHL",
+      "source": "source:NHL:4",
+      "scope": {
+        "id": "NHL:2010:2009020034:8:8470654",
+        "league": "NHL",
+        "season": "2010",
+        "phase": "regular",
+        "game": "2009020034",
+        "team": "8",
+        "entity": "8470654",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 0,
+        "goals": 0,
+        "assists": 0
+      },
+      "rules": {}
+    },
+    {
+      "id": "NHL:2010:2009020001:15:8469483",
+      "ecosystem": "NHL",
+      "source": "source:NHL:4",
+      "scope": {
+        "id": "NHL:2010:2009020001:15:8469483",
+        "league": "NHL",
+        "season": "2010",
+        "phase": "regular",
+        "game": "2009020001",
+        "team": "15",
+        "entity": "8469483",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 0,
+        "goals": 0,
+        "assists": 0
+      },
+      "rules": {}
+    },
+    {
+      "id": "NHL:2010:2009020164:26:8471685",
+      "ecosystem": "NHL",
+      "source": "source:NHL:4",
+      "scope": {
+        "id": "NHL:2010:2009020164:26:8471685",
+        "league": "NHL",
+        "season": "2010",
+        "phase": "regular",
+        "game": "2009020164",
+        "team": "26",
+        "entity": "8471685",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 0,
+        "goals": 0,
+        "assists": 0
+      },
+      "rules": {}
+    },
+    {
+      "id": "NHL:2010:2009020136:5:8471311",
+      "ecosystem": "NHL",
+      "source": "source:NHL:4",
+      "scope": {
+        "id": "NHL:2010:2009020136:5:8471311",
+        "league": "NHL",
+        "season": "2010",
+        "phase": "regular",
+        "game": "2009020136",
+        "team": "5",
+        "entity": "8471311",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 0,
+        "goals": 0,
+        "assists": 0
+      },
+      "rules": {}
+    },
+    {
+      "id": "NHL:2010:2009020013:5:8466393",
+      "ecosystem": "NHL",
+      "source": "source:NHL:4",
+      "scope": {
+        "id": "NHL:2010:2009020013:5:8466393",
+        "league": "NHL",
+        "season": "2010",
+        "phase": "regular",
+        "game": "2009020013",
+        "team": "5",
+        "entity": "8466393",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 0,
+        "goals": 0,
+        "assists": 0
+      },
+      "rules": {}
+    },
+    {
+      "id": "NHL:2010:2009020059:27:8474571",
+      "ecosystem": "NHL",
+      "source": "source:NHL:4",
+      "scope": {
+        "id": "NHL:2010:2009020059:27:8474571",
+        "league": "NHL",
+        "season": "2010",
+        "phase": "regular",
+        "game": "2009020059",
+        "team": "27",
+        "entity": "8474571",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "points": 0,
+        "goals": 0,
+        "assists": 0
+      },
+      "rules": {}
+    },
+    {
+      "id": "NCAAF:2004:242410193:193:133299",
+      "ecosystem": "NCAAF",
+      "source": "source:NCAAF:5",
+      "scope": {
+        "id": "NCAAF:2004:242410193:193:133299",
+        "league": "NCAAF",
+        "season": "2004",
+        "phase": "regular",
+        "game": "242410193",
+        "team": "193",
+        "entity": "133299",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "field_goals_made": 0,
+        "extra_points_made": 3,
+        "total_kicking_points": 3
+      },
+      "rules": {
+        "kicking_scoring_values": {
+          "value": {
+            "field_goals_made": 3,
+            "extra_points_made": 1
+          },
+          "categoriesComplete": true,
+          "evidence": "https://www.spelregels.eu/wp-content/uploads/2021/01/spelregels-american-football.pdf#page=101 (NCAA-authored 2004 rulebook)"
+        }
+      }
+    },
+    {
+      "id": "NCAAF:2004:242410193:193:116427",
+      "ecosystem": "NCAAF",
+      "source": "source:NCAAF:5",
+      "scope": {
+        "id": "NCAAF:2004:242410193:193:116427",
+        "league": "NCAAF",
+        "season": "2004",
+        "phase": "regular",
+        "game": "242410193",
+        "team": "193",
+        "entity": "116427",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "field_goals_made": 0,
+        "extra_points_made": 4,
+        "total_kicking_points": 4
+      },
+      "rules": {
+        "kicking_scoring_values": {
+          "value": {
+            "field_goals_made": 3,
+            "extra_points_made": 1
+          },
+          "categoriesComplete": true,
+          "evidence": "https://www.spelregels.eu/wp-content/uploads/2021/01/spelregels-american-football.pdf#page=101 (NCAA-authored 2004 rulebook)"
+        }
+      }
+    },
+    {
+      "id": "NCAAF:2004:242410259:259:146409",
+      "ecosystem": "NCAAF",
+      "source": "source:NCAAF:5",
+      "scope": {
+        "id": "NCAAF:2004:242410259:259:146409",
+        "league": "NCAAF",
+        "season": "2004",
+        "phase": "regular",
+        "game": "242410259",
+        "team": "259",
+        "entity": "146409",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "field_goals_made": 2,
+        "extra_points_made": 1,
+        "total_kicking_points": 7
+      },
+      "rules": {
+        "kicking_scoring_values": {
+          "value": {
+            "field_goals_made": 3,
+            "extra_points_made": 1
+          },
+          "categoriesComplete": true,
+          "evidence": "https://www.spelregels.eu/wp-content/uploads/2021/01/spelregels-american-football.pdf#page=101 (NCAA-authored 2004 rulebook)"
+        }
+      }
+    },
+    {
+      "id": "NCAAF:2004:242410259:30:137235",
+      "ecosystem": "NCAAF",
+      "source": "source:NCAAF:5",
+      "scope": {
+        "id": "NCAAF:2004:242410259:30:137235",
+        "league": "NCAAF",
+        "season": "2004",
+        "phase": "regular",
+        "game": "242410259",
+        "team": "30",
+        "entity": "137235",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "field_goals_made": 1,
+        "extra_points_made": 3,
+        "total_kicking_points": 6
+      },
+      "rules": {
+        "kicking_scoring_values": {
+          "value": {
+            "field_goals_made": 3,
+            "extra_points_made": 1
+          },
+          "categoriesComplete": true,
+          "evidence": "https://www.spelregels.eu/wp-content/uploads/2021/01/spelregels-american-football.pdf#page=101 (NCAA-authored 2004 rulebook)"
+        }
+      }
+    },
+    {
+      "id": "MLB:1897:NY1189704270:NY1:stafg101",
+      "ecosystem": "MLB",
+      "source": "source:MLB:6",
+      "scope": {
+        "id": "MLB:1897:NY1189704270:NY1:stafg101",
+        "league": "MLB",
+        "season": "1897",
+        "phase": "regular",
+        "game": "NY1189704270",
+        "team": "NY1",
+        "entity": "stafg101",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "plate_appearances": 2,
+        "at_bats": 2,
+        "walks": 0,
+        "hit_by_pitch": 0,
+        "sacrifice_hits": 0,
+        "sacrifice_flies": 0,
+        "interference": 0
+      },
+      "rules": {
+        "plate_appearance_identity": {
+          "value": true,
+          "categoriesComplete": true,
+          "evidence": "https://www.retrosheet.org/downloads/csvcontents.html#batting.csv; SH excludes SF; BB includes IBB; XI is catcher interference"
+        }
+      }
+    },
+    {
+      "id": "MLB:1897:PHI189704230:NY1:gettc101",
+      "ecosystem": "MLB",
+      "source": "source:MLB:6",
+      "scope": {
+        "id": "MLB:1897:PHI189704230:NY1:gettc101",
+        "league": "MLB",
+        "season": "1897",
+        "phase": "regular",
+        "game": "PHI189704230",
+        "team": "NY1",
+        "entity": "gettc101",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "plate_appearances": 4,
+        "at_bats": 4,
+        "walks": 0,
+        "hit_by_pitch": 0,
+        "sacrifice_hits": 0,
+        "sacrifice_flies": 0,
+        "interference": 0
+      },
+      "rules": {
+        "plate_appearance_identity": {
+          "value": true,
+          "categoriesComplete": true,
+          "evidence": "https://www.retrosheet.org/downloads/csvcontents.html#batting.csv; SH excludes SF; BB includes IBB; XI is catcher interference"
+        }
+      }
+    },
+    {
+      "id": "MLB:1897:NY1189704260:NY1:vanhg101",
+      "ecosystem": "MLB",
+      "source": "source:MLB:6",
+      "scope": {
+        "id": "MLB:1897:NY1189704260:NY1:vanhg101",
+        "league": "MLB",
+        "season": "1897",
+        "phase": "regular",
+        "game": "NY1189704260",
+        "team": "NY1",
+        "entity": "vanhg101",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "plate_appearances": 5,
+        "at_bats": 5,
+        "walks": 0,
+        "hit_by_pitch": 0,
+        "sacrifice_hits": 0,
+        "sacrifice_flies": 0,
+        "interference": 0
+      },
+      "rules": {
+        "plate_appearance_identity": {
+          "value": true,
+          "categoriesComplete": true,
+          "evidence": "https://www.retrosheet.org/downloads/csvcontents.html#batting.csv; SH excludes SF; BB includes IBB; XI is catcher interference"
+        }
+      }
+    },
+    {
+      "id": "MLB:1897:CIN189704280:CL4:mcalj102",
+      "ecosystem": "MLB",
+      "source": "source:MLB:6",
+      "scope": {
+        "id": "MLB:1897:CIN189704280:CL4:mcalj102",
+        "league": "MLB",
+        "season": "1897",
+        "phase": "regular",
+        "game": "CIN189704280",
+        "team": "CL4",
+        "entity": "mcalj102",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "plate_appearances": 4,
+        "at_bats": 4,
+        "walks": 0,
+        "hit_by_pitch": 0,
+        "sacrifice_hits": 0,
+        "sacrifice_flies": 0,
+        "interference": 0
+      },
+      "rules": {
+        "plate_appearance_identity": {
+          "value": true,
+          "categoriesComplete": true,
+          "evidence": "https://www.retrosheet.org/downloads/csvcontents.html#batting.csv; SH excludes SF; BB includes IBB; XI is catcher interference"
+        }
+      }
+    },
+    {
+      "id": "MLB:1897:SLN189704220:SLN:connr102",
+      "ecosystem": "MLB",
+      "source": "source:MLB:6",
+      "scope": {
+        "id": "MLB:1897:SLN189704220:SLN:connr102",
+        "league": "MLB",
+        "season": "1897",
+        "phase": "regular",
+        "game": "SLN189704220",
+        "team": "SLN",
+        "entity": "connr102",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "plate_appearances": 4,
+        "at_bats": 4,
+        "walks": 0,
+        "hit_by_pitch": 0,
+        "sacrifice_hits": 0,
+        "sacrifice_flies": 0,
+        "interference": 0
+      },
+      "rules": {
+        "plate_appearance_identity": {
+          "value": true,
+          "categoriesComplete": true,
+          "evidence": "https://www.retrosheet.org/downloads/csvcontents.html#batting.csv; SH excludes SF; BB includes IBB; XI is catcher interference"
+        }
+      }
+    },
+    {
+      "id": "MLB:1897:LS3189704280:LS3:werdp101",
+      "ecosystem": "MLB",
+      "source": "source:MLB:6",
+      "scope": {
+        "id": "MLB:1897:LS3189704280:LS3:werdp101",
+        "league": "MLB",
+        "season": "1897",
+        "phase": "regular",
+        "game": "LS3189704280",
+        "team": "LS3",
+        "entity": "werdp101",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "plate_appearances": 4,
+        "at_bats": 3,
+        "walks": 1,
+        "hit_by_pitch": 0,
+        "sacrifice_hits": 0,
+        "sacrifice_flies": 0,
+        "interference": 0
+      },
+      "rules": {
+        "plate_appearance_identity": {
+          "value": true,
+          "categoriesComplete": true,
+          "evidence": "https://www.retrosheet.org/downloads/csvcontents.html#batting.csv; SH excludes SF; BB includes IBB; XI is catcher interference"
+        }
+      }
+    },
+    {
+      "id": "MLB:1897:SLN189704300:SLN:connr102",
+      "ecosystem": "MLB",
+      "source": "source:MLB:6",
+      "scope": {
+        "id": "MLB:1897:SLN189704300:SLN:connr102",
+        "league": "MLB",
+        "season": "1897",
+        "phase": "regular",
+        "game": "SLN189704300",
+        "team": "SLN",
+        "entity": "connr102",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "plate_appearances": 4,
+        "at_bats": 4,
+        "walks": 0,
+        "hit_by_pitch": 0,
+        "sacrifice_hits": 0,
+        "sacrifice_flies": 0,
+        "interference": 0
+      },
+      "rules": {
+        "plate_appearance_identity": {
+          "value": true,
+          "categoriesComplete": true,
+          "evidence": "https://www.retrosheet.org/downloads/csvcontents.html#batting.csv; SH excludes SF; BB includes IBB; XI is catcher interference"
+        }
+      }
+    },
+    {
+      "id": "MLB:1897:PHI189704290:BRO:daubd101",
+      "ecosystem": "MLB",
+      "source": "source:MLB:6",
+      "scope": {
+        "id": "MLB:1897:PHI189704290:BRO:daubd101",
+        "league": "MLB",
+        "season": "1897",
+        "phase": "regular",
+        "game": "PHI189704290",
+        "team": "BRO",
+        "entity": "daubd101",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "plate_appearances": 3,
+        "at_bats": 3,
+        "walks": 0,
+        "hit_by_pitch": 0,
+        "sacrifice_hits": 0,
+        "sacrifice_flies": 0,
+        "interference": 0
+      },
+      "rules": {
+        "plate_appearance_identity": {
+          "value": true,
+          "categoriesComplete": true,
+          "evidence": "https://www.retrosheet.org/downloads/csvcontents.html#batting.csv; SH excludes SF; BB includes IBB; XI is catcher interference"
+        }
+      }
+    },
+    {
+      "id": "MLB:1897:LS3189704240:CL4:cuppn101",
+      "ecosystem": "MLB",
+      "source": "source:MLB:6",
+      "scope": {
+        "id": "MLB:1897:LS3189704240:CL4:cuppn101",
+        "league": "MLB",
+        "season": "1897",
+        "phase": "regular",
+        "game": "LS3189704240",
+        "team": "CL4",
+        "entity": "cuppn101",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "plate_appearances": 4,
+        "at_bats": 4,
+        "walks": 0,
+        "hit_by_pitch": 0,
+        "sacrifice_hits": 0,
+        "sacrifice_flies": 0,
+        "interference": 0
+      },
+      "rules": {
+        "plate_appearance_identity": {
+          "value": true,
+          "categoriesComplete": true,
+          "evidence": "https://www.retrosheet.org/downloads/csvcontents.html#batting.csv; SH excludes SF; BB includes IBB; XI is catcher interference"
+        }
+      }
+    },
+    {
+      "id": "MLB:1897:SLN189704270:SLN:dougk101",
+      "ecosystem": "MLB",
+      "source": "source:MLB:6",
+      "scope": {
+        "id": "MLB:1897:SLN189704270:SLN:dougk101",
+        "league": "MLB",
+        "season": "1897",
+        "phase": "regular",
+        "game": "SLN189704270",
+        "team": "SLN",
+        "entity": "dougk101",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "plate_appearances": 5,
+        "at_bats": 1,
+        "walks": 2,
+        "hit_by_pitch": 1,
+        "sacrifice_hits": 1,
+        "sacrifice_flies": 0,
+        "interference": 0
+      },
+      "rules": {
+        "plate_appearance_identity": {
+          "value": true,
+          "categoriesComplete": true,
+          "evidence": "https://www.retrosheet.org/downloads/csvcontents.html#batting.csv; SH excludes SF; BB includes IBB; XI is catcher interference"
+        }
+      }
+    },
+    {
+      "id": "MLB:1897:PHI189704260:PHI:gills101",
+      "ecosystem": "MLB",
+      "source": "source:MLB:6",
+      "scope": {
+        "id": "MLB:1897:PHI189704260:PHI:gills101",
+        "league": "MLB",
+        "season": "1897",
+        "phase": "regular",
+        "game": "PHI189704260",
+        "team": "PHI",
+        "entity": "gills101",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "plate_appearances": 5,
+        "at_bats": 4,
+        "walks": 1,
+        "hit_by_pitch": 0,
+        "sacrifice_hits": 0,
+        "sacrifice_flies": 0,
+        "interference": 0
+      },
+      "rules": {
+        "plate_appearance_identity": {
+          "value": true,
+          "categoriesComplete": true,
+          "evidence": "https://www.retrosheet.org/downloads/csvcontents.html#batting.csv; SH excludes SF; BB includes IBB; XI is catcher interference"
+        }
+      }
+    },
+    {
+      "id": "MLB:1897:CIN189704290:CIN:peith101",
+      "ecosystem": "MLB",
+      "source": "source:MLB:6",
+      "scope": {
+        "id": "MLB:1897:CIN189704290:CIN:peith101",
+        "league": "MLB",
+        "season": "1897",
+        "phase": "regular",
+        "game": "CIN189704290",
+        "team": "CIN",
+        "entity": "peith101",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "plate_appearances": 5,
+        "at_bats": 5,
+        "walks": 0,
+        "hit_by_pitch": 0,
+        "sacrifice_hits": 0,
+        "sacrifice_flies": 0,
+        "interference": 0
+      },
+      "rules": {
+        "plate_appearance_identity": {
+          "value": true,
+          "categoriesComplete": true,
+          "evidence": "https://www.retrosheet.org/downloads/csvcontents.html#batting.csv; SH excludes SF; BB includes IBB; XI is catcher interference"
+        }
+      }
+    },
+    {
+      "id": "MLB:1897:WSN189704290:BSN:tennf102",
+      "ecosystem": "MLB",
+      "source": "source:MLB:6",
+      "scope": {
+        "id": "MLB:1897:WSN189704290:BSN:tennf102",
+        "league": "MLB",
+        "season": "1897",
+        "phase": "regular",
+        "game": "WSN189704290",
+        "team": "BSN",
+        "entity": "tennf102",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "plate_appearances": 5,
+        "at_bats": 5,
+        "walks": 0,
+        "hit_by_pitch": 0,
+        "sacrifice_hits": 0,
+        "sacrifice_flies": 0,
+        "interference": 0
+      },
+      "rules": {
+        "plate_appearance_identity": {
+          "value": true,
+          "categoriesComplete": true,
+          "evidence": "https://www.retrosheet.org/downloads/csvcontents.html#batting.csv; SH excludes SF; BB includes IBB; XI is catcher interference"
+        }
+      }
+    },
+    {
+      "id": "MLB:1897:SLN189704240:SLN:hartb106",
+      "ecosystem": "MLB",
+      "source": "source:MLB:6",
+      "scope": {
+        "id": "MLB:1897:SLN189704240:SLN:hartb106",
+        "league": "MLB",
+        "season": "1897",
+        "phase": "regular",
+        "game": "SLN189704240",
+        "team": "SLN",
+        "entity": "hartb106",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "plate_appearances": 3,
+        "at_bats": 3,
+        "walks": 0,
+        "hit_by_pitch": 0,
+        "sacrifice_hits": 0,
+        "sacrifice_flies": 0,
+        "interference": 0
+      },
+      "rules": {
+        "plate_appearance_identity": {
+          "value": true,
+          "categoriesComplete": true,
+          "evidence": "https://www.retrosheet.org/downloads/csvcontents.html#batting.csv; SH excludes SF; BB includes IBB; XI is catcher interference"
+        }
+      }
+    },
+    {
+      "id": "MLB:1897:NY1189704260:NY1:davig102",
+      "ecosystem": "MLB",
+      "source": "source:MLB:6",
+      "scope": {
+        "id": "MLB:1897:NY1189704260:NY1:davig102",
+        "league": "MLB",
+        "season": "1897",
+        "phase": "regular",
+        "game": "NY1189704260",
+        "team": "NY1",
+        "entity": "davig102",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "plate_appearances": 4,
+        "at_bats": 4,
+        "walks": 0,
+        "hit_by_pitch": 0,
+        "sacrifice_hits": 0,
+        "sacrifice_flies": 0,
+        "interference": 0
+      },
+      "rules": {
+        "plate_appearance_identity": {
+          "value": true,
+          "categoriesComplete": true,
+          "evidence": "https://www.retrosheet.org/downloads/csvcontents.html#batting.csv; SH excludes SF; BB includes IBB; XI is catcher interference"
+        }
+      }
+    },
+    {
+      "id": "MLB:1897:SLN189704260:CHN:langb102",
+      "ecosystem": "MLB",
+      "source": "source:MLB:6",
+      "scope": {
+        "id": "MLB:1897:SLN189704260:CHN:langb102",
+        "league": "MLB",
+        "season": "1897",
+        "phase": "regular",
+        "game": "SLN189704260",
+        "team": "CHN",
+        "entity": "langb102",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "plate_appearances": 6,
+        "at_bats": 6,
+        "walks": 0,
+        "hit_by_pitch": 0,
+        "sacrifice_hits": 0,
+        "sacrifice_flies": 0,
+        "interference": 0
+      },
+      "rules": {
+        "plate_appearance_identity": {
+          "value": true,
+          "categoriesComplete": true,
+          "evidence": "https://www.retrosheet.org/downloads/csvcontents.html#batting.csv; SH excludes SF; BB includes IBB; XI is catcher interference"
+        }
+      }
+    },
+    {
+      "id": "MLB:1897:CIN189704260:CL4:burkj101",
+      "ecosystem": "MLB",
+      "source": "source:MLB:6",
+      "scope": {
+        "id": "MLB:1897:CIN189704260:CL4:burkj101",
+        "league": "MLB",
+        "season": "1897",
+        "phase": "regular",
+        "game": "CIN189704260",
+        "team": "CL4",
+        "entity": "burkj101",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "plate_appearances": 4,
+        "at_bats": 4,
+        "walks": 0,
+        "hit_by_pitch": 0,
+        "sacrifice_hits": 0,
+        "sacrifice_flies": 0,
+        "interference": 0
+      },
+      "rules": {
+        "plate_appearance_identity": {
+          "value": true,
+          "categoriesComplete": true,
+          "evidence": "https://www.retrosheet.org/downloads/csvcontents.html#batting.csv; SH excludes SF; BB includes IBB; XI is catcher interference"
+        }
+      }
+    },
+    {
+      "id": "MLB:1897:SLN189704290:SLN:mcfae101",
+      "ecosystem": "MLB",
+      "source": "source:MLB:6",
+      "scope": {
+        "id": "MLB:1897:SLN189704290:SLN:mcfae101",
+        "league": "MLB",
+        "season": "1897",
+        "phase": "regular",
+        "game": "SLN189704290",
+        "team": "SLN",
+        "entity": "mcfae101",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "plate_appearances": 5,
+        "at_bats": 5,
+        "walks": 0,
+        "hit_by_pitch": 0,
+        "sacrifice_hits": 0,
+        "sacrifice_flies": 0,
+        "interference": 0
+      },
+      "rules": {
+        "plate_appearance_identity": {
+          "value": true,
+          "categoriesComplete": true,
+          "evidence": "https://www.retrosheet.org/downloads/csvcontents.html#batting.csv; SH excludes SF; BB includes IBB; XI is catcher interference"
+        }
+      }
+    },
+    {
+      "id": "MLB:1897:LS3189704260:PIT:tannj101",
+      "ecosystem": "MLB",
+      "source": "source:MLB:6",
+      "scope": {
+        "id": "MLB:1897:LS3189704260:PIT:tannj101",
+        "league": "MLB",
+        "season": "1897",
+        "phase": "regular",
+        "game": "LS3189704260",
+        "team": "PIT",
+        "entity": "tannj101",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "plate_appearances": 5,
+        "at_bats": 3,
+        "walks": 2,
+        "hit_by_pitch": 0,
+        "sacrifice_hits": 0,
+        "sacrifice_flies": 0,
+        "interference": 0
+      },
+      "rules": {
+        "plate_appearance_identity": {
+          "value": true,
+          "categoriesComplete": true,
+          "evidence": "https://www.retrosheet.org/downloads/csvcontents.html#batting.csv; SH excludes SF; BB includes IBB; XI is catcher interference"
+        }
+      }
+    },
+    {
+      "id": "MLB:1897:LS3189704290:LS3:clarf101",
+      "ecosystem": "MLB",
+      "source": "source:MLB:6",
+      "scope": {
+        "id": "MLB:1897:LS3189704290:LS3:clarf101",
+        "league": "MLB",
+        "season": "1897",
+        "phase": "regular",
+        "game": "LS3189704290",
+        "team": "LS3",
+        "entity": "clarf101",
+        "entity_type": "player",
+        "segment": "game",
+        "identityVerified": true
+      },
+      "observations": {
+        "plate_appearances": 5,
+        "at_bats": 5,
+        "walks": 0,
+        "hit_by_pitch": 0,
+        "sacrifice_hits": 0,
+        "sacrifice_flies": 0,
+        "interference": 0
+      },
+      "rules": {
+        "plate_appearance_identity": {
+          "value": true,
+          "categoriesComplete": true,
+          "evidence": "https://www.retrosheet.org/downloads/csvcontents.html#batting.csv; SH excludes SF; BB includes IBB; XI is catcher interference"
+        }
+      }
+    }
+  ],
+  "coverageChallenges": [
+    {
+      "ecosystem": "NFL",
+      "status": "no_eligible_identity",
+      "evidence": "historical-data/nfl-gamebook/boxscores/1999/1999_01_MIA_DEN.json",
+      "reason": "Stored player fields do not provide an independent additive total or complete team scoring participation. Do not manufacture incompletions from withheld attempts or assume complete receiving participation."
+    },
+    {
+      "ecosystem": "WNBA",
+      "status": "early_sample_missing",
+      "evidence": "historical-data/wnba-gamebook/seasons/1997",
+      "reason": "No 1997 gamebook shard exists at pinned commit; 1998-06 sample has one result and zero player rows. Real holdouts use 2005; inaugural-season validation remains open."
+    },
+    {
+      "ecosystem": "NCAAB",
+      "status": "early_sample_missing",
+      "evidence": "historical-data/ncaab-gamebook/seasons/2003/2002-11.json",
+      "reason": "Bounded early sample has zero player rows; real holdouts use 2015. Pre-2003 historical validation remains open."
+    }
+  ]
+}

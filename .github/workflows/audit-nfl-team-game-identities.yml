@@ -1,0 +1,37 @@
+name: Audit NFL historical team game identities
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/audit-nfl-team-game-identities.py
+      - .github/workflows/audit-nfl-team-game-identities.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/audit-nfl-team-game-identities.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nfl-team-game-staging
+          run-id: 48924072213
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nfl-team-game-staging
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyarrow==19.0.1
+      - run: python scripts/audit-nfl-team-game-identities.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nfl-team-identity-audit
+          path: nfl-team-identity-audit/
+          if-no-files-found: error

@@ -1,0 +1,37 @@
+name: Build SportsDataverse NHL gamebook
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-nhl-gamebook.py
+      - .github/workflows/build-nhl-gamebook.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: encyclopedia-nhl-gamebook
+  cancel-in-progress: true
+jobs:
+  build:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Import and validate source gamebooks
+        run: python3 scripts/build-nhl-gamebook.py
+      - name: Publish to encyclopedia branch only
+        run: |
+          git config user.name "MCSB Historical Data"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add historical-data/nhl-gamebook
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish source-bounded NHL gamebook"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin encyclopedia-historical-data
+            if git push origin HEAD:encyclopedia-historical-data; then exit 0; fi
+            sleep 10
+          done
+          exit 1
