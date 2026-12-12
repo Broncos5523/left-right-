@@ -2,7 +2,7 @@ name: Audit live Core and Summary arrival timing
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/audit-core-live-shadow.yml']
+    paths: ['.github/workflows/audit-core-live-shadow.yml','tools/core-live-shadow-audit.mjs']
   workflow_dispatch:
     inputs:
       league:
@@ -29,8 +29,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --test cloudflare/specialist-preview/core-confirm.test.mjs cloudflare/specialist-preview/core-shadow.test.mjs
-      - name: Read-only live timing comparison
+      - run: node --test cloudflare/specialist-preview/core-confirm.test.mjs cloudflare/specialist-preview/core-shadow.test.mjs cloudflare/specialist-preview/core-score-gate.test.mjs
+      - name: Read-only Core, scoreboard and Summary timing comparison
         env:
           AUDIT_LEAGUE: ${{ inputs.league || 'auto' }}
           AUDIT_EVENT: ${{ inputs.event || '' }}
