@@ -23,7 +23,7 @@ async function poll(s){
   const r=await fetch(base+'/core-shadow/'+s.league+'/'+s.event,{cache:'no-store',signal:controller.signal});
   if(!r.ok)throw Error('Core shadow HTTP '+r.status);
   const p=await r.json();if(s.closed||current!==s)return;
-  if(p.ok!==true||p.fastEvents!==false||p.league!==s.league||String(p.event)!==s.event||!Number.isFinite(p.observedAt)||!Array.isArray(p.matched)||!Array.isArray(p.scoreboardCorroborated))throw Error('Invalid shadow revision');
+  if(!['pre','in','post'].includes(p.state)||p.ok!==true||p.fastEvents!==false||p.league!==s.league||String(p.event)!==s.event||!Number.isFinite(p.observedAt)||!Array.isArray(p.matched)||!Array.isArray(p.scoreboardCorroborated))throw Error('Invalid shadow revision');
   const now=Date.now()+(g.ManCaveSharedSports?.clockOffset?.()||0);
   const live=p.state==='in';
   if(p.observedAt>now+5000||now-p.observedAt>(live?20000:90000))throw Error('Stale shadow observation');
@@ -37,6 +37,7 @@ async function poll(s){
     }
    }
   }else for(const [kind,events] of [['matched',p.matched],['corroborated',p.scoreboardCorroborated]])for(const e of events)s.seen.add(kind+':'+e.id);
+  while(s.seen.size>4096)s.seen.delete(s.seen.values().next().value);
   s.report.state='ready';s.report.observedAt=p.observedAt;s.report.error=null;
   next=live?4000:60000;
  }catch(e){if(s.closed||current!==s)return;s.report.state='unavailable';s.report.error=String(e.message||e);next=60000;}
