@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-12T04:24:00Z",
+  "productionPromotionAllowed": false,
+  "coveragePolicy": "All numbers are source-scoped; game counts are not league lifetime totals and cannot be summed as a deduplicated game archive. Game facts count numeric fields, not unique games or independent verified facts. Derived metrics and overlapping supplements not added. Workflow artifact names locate staging outputs; retention is finite and does not establish permanent storage.",
+  "normalizedGameStatFacts": 284560007,
+  "recentRawSourceRows": 30169064,
+  "crossSourceStatMatches": 2270368,
+  "leagues": [
+    {
+      "league": "NFL",
+      "sourceRuns": [
+        48924072213,
+        48924330527,
+        48924604393,
+        48925787894
+      ],
+      "gameFacts": 16693546,
+      "sourceRange": "1999–2025 normalized weekly player/team data",
+      "games": 7273,
+      "coverage": "partial",
+      "gaps": [
+        "1920–1998 individual game statistics",
+        "AFL 1960–1969",
+        "AAFC 1946–1949",
+        "catch-rate discrepancies"
+      ],
+      "artifacts": [
+        {
+          "run": 48924604393,
+          "name": "nfl-team-reconciled-staging"
+        },
+        {
+          "run": 48925787894,
+          "name": "nfl-player-game-staging"
+        }
+      ]
+    },
+    {
+      "league": "NBA",
+      "sourceRuns": [
+        48923059872,
+        48923217393,
+        48923513454,
+        48923682888,
+        48927832430,
+        48928392920,
+        48929952003,
+        48930306684
+      ],
+      "gameFacts": 14069577,
+      "sourceRange": "1994–2026 normalized ESPN box statistics; older aggregate source starts 1947",
+      "games": 41596,
+      "coverage": "partial",
+      "gaps": [
+        "Early BAA/NBA and defunct franchises",
+        "Provider player identity reconciliation",
+        "Career integration of 1,913 recovered games"
+      ],
+      "artifacts": [
+        {
+          "run": 48923217393,
+          "name": "nba-season-stats-staging"
+        },
+        {
+          "run": 48923513454,
+          "name": "nba-career-leaders-staging"
+        },
+        {
+          "run": 48923682888,
+          "name": "nba-advanced-stats-staging"
+        },
+        {
+          "run": 48929952003,
+          "name": "nba-priority-recovery-staging"
+        },
+        {
+          "run": 48930306684,
+          "name": "nba-priority-missing-team-recovery-staging"
+        }
+      ]
+    },
+    {
+      "league": "NHL",
+      "sourceRuns": [
+        48924407384,
+        48926056907
+      ],
+      "gameFacts": 11017939,
+      "sourceRange": "2009–10 through 2025–26",
+      "games": 21908,
+      "coverage": "partial",
+      "gaps": [
+        "1917–2009 historical game-level player statistics",
+        "Historical official record reconciliation",
+        "Special-teams denominator gaps"
+      ],
+      "artifacts": [
+        {
+          "run": 48926056907,
+          "name": "nhl-reconciled-career-staging"
+        }
+      ]
+    },
+    {
+      "league": "MLB",
+      "sourceRuns": [
+        48923912823,
+        48925582657,
+        48926369112,
+        48926581014,
+        48927033000,
+        48927278496,
+        48927615025
+      ],
+      "gameFacts": 195656152,
+      "sourceRange": "1895–2026 Retrosheet game-level source",
+      "games": 230280,
+      "coverage": "partial",
+      "gaps": [
+        "Pre-1895 game-level stats",
+        "Unresolved historical league and 2026 franchise identities",
+        "80,234 cross-source batting/pitching discrepancies",
+        "Official Negro League scope and career reconciliation"
+      ],
+      "artifacts": [
+        {
+          "run": 48925582657,
+          "name": "mlb-batting-calculated-staging"
+        },
+        {
+          "run": 48925582657,
+          "name": "mlb-pitching-calculated-staging"
+        },
+        {
+          "run": 48925582657,
+          "name": "mlb-fielding-calculated-staging"
+        },
+        {
+          "run": 48925582657,
+          "name": "mlb-teamstats-calculated-staging"
+        },
+        {
+          "run": 48927033000,
+          "name": "mlb-batting-franchise-career-staging"
+        },
+        {
+          "run": 48927033000,
+          "name": "mlb-pitching-franchise-career-staging"
+        },
+        {
+          "run": 48927033000,
+          "name": "mlb-fielding-franchise-career-staging"
+        },
+        {
+          "run": 48927033000,
+          "name": "mlb-teamstats-franchise-career-staging"
+        },
+        {
+          "run": 48926369112,
+          "name": "mlb-game-decisions-staging"
+        },
+        {
+          "run": 48926581014,
+          "name": "mlb-historical-identity-staging"
+        },
+        {
+          "run": 48927278496,
+          "name": "mlb-pitching-reference-audit"
+        },
+        {
+          "run": 48927615025,
+          "name": "mlb-batting-reference-audit"
+        }
+      ]
+    },
+    {
+      "league": "WNBA",
+      "sourceRuns": [
+        48923059872,
+        48923217393,
+        48923513454,
+        48923682888
+      ],
+      "gameFacts": 1884172,
+      "sourceRange": "2002–2026 player; 2003–2026 team",
+      "games": 5922,
+      "coverage": "partial",
+      "gaps": [
+        "1997–2001 player boxes",
+        "1997–2002 team boxes",
+        "Team turnover source-field reconciliation"
+      ],
+      "artifacts": [
+        {
+          "run": 48923217393,
+          "name": "wnba-season-stats-staging"
+        },
+        {
+          "run": 48923513454,
+          "name": "wnba-career-leaders-staging"
+        },
+        {
+          "run": 48923682888,
+          "name": "wnba-advanced-stats-staging"
+        }
+      ]
+    },
+    {
+      "league": "NCAAF",
+      "sourceRuns": [
+        48917996618,
+        48918272574,
+        48918451095,
+        48919314984,
+        48919537956,
+        48920330630
+      ],
+      "gameFacts": 3852016,
+      "sourceRange": "2004–2025 ESPN game statistics; 2013–2025 NCAA supplemental source",
+      "games": 18382,
+      "coverage": "partial",
+      "gaps": [
+        "Pre-2004 player and team boxes",
+        "5,414 NCAA schedule games without player numeric coverage",
+        "Divisional and school identity reconciliation",
+        "Postseason scope"
+      ],
+      "artifacts": [
+        {
+          "run": 48919314984,
+          "name": "ncaaf-espn-player-expanded-staging"
+        },
+        {
+          "run": 48919537956,
+          "name": "ncaaf-player-career-leaders-staging"
+        },
+        {
+          "run": 48920330630,
+          "name": "ncaaf-team-season-staging"
+        },
+        {
+          "run": 48918451095,
+          "name": "ncaaf-game-crosswalk-staging"
+        }
+      ]
+    },
+    {
+      "league": "NCAAB",
+      "sourceRuns": [
+        48920899242,
+        48921835552,
+        48921967994,
+        48922916350
+      ],
+      "gameFacts": 41386605,
+      "sourceRange": "2003–2026 men's basketball; sparse 2003–2004",
+      "games": 125453,
+      "coverage": "partial",
+      "gaps": [
+        "Pre-2003 box scores",
+        "Early-season incomplete coverage",
+        "Postseason classification and canonical school identities"
+      ],
+      "artifacts": [
+        {
+          "run": 48921835552,
+          "name": "ncaab-season-stats-staging"
+        },
+        {
+          "run": 48921967994,
+          "name": "ncaab-career-leaders-staging"
+        },
+        {
+          "run": 48922916350,
+          "name": "ncaab-advanced-stats-staging"
+        }
+      ]
+    }
+  ],
+  "sourceAgreementPolicy": "Cross-source equal values are not necessarily independent verification.",
+  "pending": [
+    "NBA recovered player identity audit run 48930493039",
+    "Permanent database storage and source-rights review",
+    "Controller integration and full historical coverage"
+  ]
+}
