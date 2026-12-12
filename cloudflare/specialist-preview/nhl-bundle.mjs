@@ -44,7 +44,7 @@ export async function bundleForEspn(event,read){
 export async function readJson(url){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
  try{
-  const r=await fetch(url,{signal:controller.signal,redirect:'error',headers:{Accept:'application/json'}});
+  const r=await fetch(url,{signal:controller.signal,redirect:'manual',headers:{Accept:'application/json'}});
   if(!r.ok||!r.headers.get('content-type')?.includes('json'))throw Error('Upstream unavailable');
   const limit=2500000;
   if(Number(r.headers.get('content-length'))>limit)throw Error('Source too large');
