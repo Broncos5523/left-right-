@@ -267,10 +267,39 @@ function connectNBA(){
   nbaPushSeq=packet.seq;
   const d=packet.summary;
   pollStatus=d.header?.competitions?.[0]?.status||null;pollEvent=id;pollFailures=0;
-  const apply=()=>{if(selected!==id||nbaPushId!==id)return;try{sourceName='ESPN · REALTIME';render(d);last=d;lastId=id;window.__ManCaveNBASync={transport:'push',snapshotSeq:packet.seq,releaseAt:packet.localReleaseAt}}catch(e){pollFailures++;console.warn('NBA realtime render',e)}};
+  const apply=()=>{if(selected!==id||nbaPushId!==id)return;try{sourceName='ESPN · REALTIME';render(d);last=d;lastId=id;if(packet.recoveryBaseline){clearTimeout(nbaFastChartTimer);nbaFastChart=null;for(const t of nbaFastTimers.values())clearTimeout(t);nbaFastTimers.clear();}else paintFastChart(d);window.__ManCaveNBASync={transport:'push',snapshotSeq:packet.seq,releaseAt:packet.localReleaseAt}}catch(e){pollFailures++;console.warn('NBA realtime render',e)}};
   if(window.ManCaveSync?.managed)window.ManCaveSync.submit('analytics',apply,packet.localReleaseAt);else setTimeout(apply,Math.max(0,packet.localReleaseAt-Date.now()));
- },state=>{if(nbaPushId!==id)return;const was=nbaPushState;nbaPushState=state;if(state==='push'&&was!=='push'){token++;busy=false;window.ManCaveSync?.clear('analytics');window.ManCaveSync?.clear('analytics-clock')}if(state==='fallback'){window.__ManCaveNBASync={transport:'fallback',snapshotSeq:nbaPushSeq};update(true)}});
+ },state=>{if(nbaPushId!==id)return;const was=nbaPushState;nbaPushState=state;if(state==='push'&&was!=='push'){token++;busy=false;window.ManCaveSync?.clear('analytics');window.ManCaveSync?.clear('analytics-clock')}if(state==='fallback'){restoreFastChart();for(const t of nbaFastTimers.values())clearTimeout(t);nbaFastTimers.clear();window.__ManCaveNBASync={transport:'fallback',snapshotSeq:nbaPushSeq};update(true)}});
  return nbaPushActive();
+}
+// Early Core shot-chart projection only: keep possession, lineup and boxscore analytics authoritative.
+let nbaFastChart=null,nbaFastChartTimer=0;const nbaFastTimers=new Map();
+function restoreFastChart(){clearTimeout(nbaFastChartTimer);nbaFastChart=null;if(last&&lastId===selected){const t=teams(last);flow(last,t,color(t.a,'#ff8b43'),color(t.h,'#f06579'));}}
+if(window.parent!==window){
+ const onFast=e=>{
+  const r=e.detail||{},p=r.play,key=String(r.id||'');
+  if(String(r.event)!==selected||r.source!=='espn-core'||r.boxscoreStatus!=='not-yet-reconciled'||!key.startsWith(selected)||nbaFastTimers.has(key)||nbaFastChart?.id===key||!Number.isFinite(r.localReleaseAt)||!Number.isFinite(r.localExpiresAt))return;
+  const delay=window.ManCaveSync?.managed?window.ManCaveSync.delay*1000:0;
+  const run=()=>{
+   nbaFastTimers.delete(key);if(selected!==String(r.event)||lastId!==selected||!last||nbaPushState!=='push'||Date.now()>=r.localExpiresAt+delay||(last.plays||[]).some(x=>String(x.id)===key))return;
+   const t=teams(last),c=t.competition;if(c.status?.type?.state!=='in')return;
+   const scores=Object.fromEntries(c.competitors.map(x=>[x.homeAway,Number(x.score)])),target=r.scoreboard||{},side=c.competitors.find(x=>String(x.team?.id)===String(p?.team?.id))?.homeAway;
+   if(!['home','away'].includes(side)||!Number.isFinite(scores.home)||!Number.isFinite(scores.away)||!Number.isFinite(target.home)||!Number.isFinite(target.away)||![2,3].includes(Number(p?.scoreValue))||p.scoringPlay!==true)return;
+   const other=side==='home'?'away':'home';if(target[side]-scores[side]!==Number(p.scoreValue)||target[other]!==scores[other]||Number(p.homeScore)!==target.home||Number(p.awayScore)!==target.away)return;
+   nbaFastChart={id:key,base:scores,play:p,event:selected,until:r.localReleaseAt+delay+35000};
+   paintFastChart(last);clearTimeout(nbaFastChartTimer);nbaFastChartTimer=setTimeout(restoreFastChart,Math.max(0,nbaFastChart.until-Date.now()));
+  };
+  nbaFastTimers.set(key,setTimeout(run,Math.max(0,r.localReleaseAt+delay-Date.now())));
+ };
+ window.parent.addEventListener('mancave-nba-early-basket',onFast);
+ window.addEventListener('pagehide',()=>{window.parent.removeEventListener('mancave-nba-early-basket',onFast);clearTimeout(nbaFastChartTimer);for(const t of nbaFastTimers.values())clearTimeout(t)},{once:true});
+}
+function paintFastChart(d){
+ const r=nbaFastChart;if(!r)return;
+ const t=teams(d),scores=Object.fromEntries(t.competition.competitors.map(x=>[x.homeAway,Number(x.score)]));
+ if(r.event!==selected||Date.now()>=r.until||t.competition.status?.type?.state!=='in'||scores.home!==r.base.home||scores.away!==r.base.away||(d.plays||[]).some(x=>String(x.id)===r.id)){clearTimeout(nbaFastChartTimer);nbaFastChart=null;return;}
+ flow({...d,plays:[...(d.plays||[]),r.play]},t,color(t.a,'#ff8b43'),color(t.h,'#f06579'));
+ $('flowNote').textContent='CORE · VERIFIED EARLY SHOT · STATS UPDATING';
 }
 window.addEventListener('pagehide',()=>nbaPushOff?.(),{once:true});
 
