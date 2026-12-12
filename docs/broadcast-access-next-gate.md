@@ -1,0 +1,7 @@
+# Next gate: actual broadcast permission and availability
+Verified 2026-12-12 UTC: finite direct HTTPS audio decoding of original repository-owned fixture passed (run 48924205069). Silent tiny-model offline synthetic transcription passed (48923797637); player and scoring recognition remained inaccurate. These are not live sports tests.
+Prime Video terms: https://www.primevideo.com/help?nodeId=202095490 — private viewing license, content protection restrictions; no documented supported programmatic audio/video interface identified.
+Learfield audio policy: https://www.learfield.com/audio-highlights-usage-policy/ — highlights usage permission policy; private transient analysis not specifically addressed. Ask about an authorized endpoint and private event-only processing, not redistribution.
+NHL support: https://www.nhl.com/info/contact-us — route inquiry to broadcast rights or audio licensing.
+An alternative candidate is an independent live commentator who owns their original commentary and explicitly grants automated processing permission; timing relative to the user's TV must still be measured.
+No actual live broadcast endpoint has been authorized or verified. Do not enable provider capture or production triggers. Paced original fixture test measures chunk buffering and CPU processing, not network or television delay. No credentials, user recordings, or broadcast content committed.

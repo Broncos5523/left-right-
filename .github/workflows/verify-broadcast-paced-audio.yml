@@ -1,0 +1,32 @@
+name: Broadcast paced audio experiment
+on:
+  push:
+    branches: [broadcast-intelligence-lab]
+    paths:
+      - tools/broadcast_paced_audio.py
+      - .github/workflows/verify-broadcast-paced-audio.yml
+permissions:
+  contents: read
+jobs:
+  paced:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq -o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-
+          sudo apt-get install -y ffmpeg espeak-ng
+          pip install faster-whisper
+      - run: |
+          espeak-ng -s 135 -w fixture.wav "Boston makes a three pointer. The clock keeps running. Smith checks in. The ball is passed across the court. Denver calls timeout."
+          python -c "from huggingface_hub import snapshot_download; snapshot_download('Systran/faster-whisper-tiny.en',local_dir='model')"
+          python tools/broadcast_paced_audio.py fixture.wav --model-dir model --output paced-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paced-audio-report
+          path: paced-report.json
