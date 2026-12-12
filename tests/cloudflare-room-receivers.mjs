@@ -54,6 +54,7 @@ test('three differently clocked screens receive one shared release deadline',asy
   assert.equal(h.packets.length,2);assert.equal(h.packets[0].recoveryBaseline,true);
   deadlines.push(h.packets[0].localReleaseAt-skew);
   assert.equal(h.api.diagnostics().sourceTransport,'cloudflare-shared-json');
+  assert.equal(h.api.diagnostics().clockRttMs,rtt);
   assert.equal(h.api.health('nba',event),'push');
  }
  assert.equal(new Set(deadlines).size,1);assert.equal(deadlines[0],epoch+6500);
@@ -83,6 +84,7 @@ test('a slow sports provider cannot skew the separate display clock',async()=>{
   const h=receiver({skew:1200,sourceDelay});h.subscribe();await settle();
   assert.equal(h.packets[0].localReleaseAt-1200,epoch+6500);
   assert.equal(h.shared.clockOffset(),-1200);
+  assert.equal(h.shared.clockRttMs(),40,'Sports response delay must not inflate clock RTT');
  }
 });
 
