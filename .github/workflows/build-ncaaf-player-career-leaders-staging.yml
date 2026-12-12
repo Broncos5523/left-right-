@@ -1,0 +1,33 @@
+name: Calculate historical football career totals and school leaders
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-ncaaf-player-career-leaders-staging.py
+      - .github/workflows/build-ncaaf-player-career-leaders-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-ncaaf-player-career-leaders-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ncaaf-espn-player-expanded-staging
+          run-id: 48919314984
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ncaaf-espn-player-expanded-staging
+      - run: python3 scripts/build-ncaaf-player-career-leaders-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ncaaf-player-career-leaders-staging
+          path: ncaaf-player-career-leaders-staging/
+          if-no-files-found: error
