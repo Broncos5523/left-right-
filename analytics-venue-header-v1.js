@@ -13,6 +13,7 @@ const art=Object.fromEntries(Object.entries(names).map(([k,v])=>[k,base+v]));
 let game=window.ManCaveAnalyticsHeaderGame||null;
 const board=header.parentElement,match=header.querySelector('.match'),params=new URLSearchParams(location.search);
 header.classList.add('mc-broadcast');header.dataset.league=league;
+header.classList.toggle('mc-has-win-probability',!!header.querySelector('#wp2,.wp'));
 let venue=null,venueId='',requestRev=0,failedAt=0;
 const sports={NFL:'football/nfl',NCAAF:'football/college-football',NBA:'basketball/nba',NCAAB:'basketball/mens-college-basketball',WNBA:'basketball/wnba',NHL:'hockey/nhl',MLB:'baseball/mlb'};
 function selectedId(){const s=document.getElementById('games')?.value;return /^\d{5,15}$/.test(s||'')?s:(params.get('event')|| (league==='NHL'?'401892893':''))}
@@ -74,6 +75,12 @@ const layout=document.createElement('style');layout.textContent=`
 #board>.mc-broadcast.mc-cup-art{box-shadow:inset 0 -2px 0 #d4af37;--center-width:840px}
 #board>.mc-broadcast.mc-cup-art>.match,#board>.mc-broadcast.mc-cup-art>#wp2{left:50%!important}
 #board>.mc-broadcast.mc-cup-art>.league-slot,#board>.mc-broadcast.mc-cup-art>#meta[hidden]{display:none!important;visibility:hidden!important}
+
+/* One continuous venue shadow box including existing win probability. */
+#board>.mc-broadcast.mc-has-win-probability::before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:3px;bottom:3px;width:calc(var(--center-width) - var(--logo-size) - var(--logo-size) - 162px);box-sizing:border-box;background:linear-gradient(135deg,rgba(3,8,18,.88),rgba(8,15,28,.76));border:1px solid rgba(135,180,218,.20);border-radius:4px;box-shadow:0 2px 10px #0008;pointer-events:none;z-index:0}
+#board>.mc-broadcast.mc-has-win-probability>.match{z-index:1}
+#board>.mc-broadcast.mc-has-win-probability .mc-venue-card{background:none;border:0;box-shadow:none;padding:0 12px;gap:1px}
+#board>.mc-broadcast.mc-has-win-probability>#wp2,#board>.mc-broadcast.mc-has-win-probability>.wp{z-index:2;background:none;bottom:5px!important;line-height:1.1;text-shadow:0 2px 4px #000,0 0 7px #000}
 `;document.head.append(layout);
 showVenue();getVenue();
 for(const id of ['games','gameDate'])document.getElementById(id)?.addEventListener('change',()=>{venueId='';venue=null;++requestRev;showVenue();getVenue()});
