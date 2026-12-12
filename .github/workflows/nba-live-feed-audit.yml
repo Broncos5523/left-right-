@@ -1,0 +1,35 @@
+name: NBA official live feed comparison (read only)
+on:
+  push:
+    paths:
+      - tools/nba-live-feed-audit.py
+      - .github/workflows/nba-live-feed-audit.yml
+  workflow_dispatch:
+    inputs:
+      event:
+        description: ESPN game ID
+        default: '401909456'
+        required: true
+      seconds:
+        description: Sample duration (20–180 seconds)
+        default: '75'
+        required: true
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate parser syntax
+        run: python -m py_compile tools/nba-live-feed-audit.py
+      - name: Compare two independent public feeds
+        env:
+          EVENT: ${{ inputs.event || '401909456' }}
+          SECONDS_TO_SAMPLE: ${{ inputs.seconds || '75' }}
+        run: python tools/nba-live-feed-audit.py --event "$EVENT" --seconds "$SECONDS_TO_SAMPLE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-feed-audit
+          path: nba-feed-audit.json
