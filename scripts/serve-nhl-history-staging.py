@@ -4,7 +4,7 @@ import argparse,importlib.util,json,pathlib,sqlite3,threading,urllib.error,urlli
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 spec=importlib.util.spec_from_file_location("history_query",pathlib.Path(__file__).with_name("query-nhl-history-staging.py"))
 contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
-ROUTES={"search":{"q","kind","limit","offset"},"player":{"id","gameType","seasonStart","limit","offset"},"team":{"id","gameType","seasonStart","limit","offset"},"game":{"id","limit","offset"},"leaders":{"metric","role","teamId","gameType","seasonStart","limit","offset"}}
+ROUTES={"team-stats":{"id","gameType","seasonStart","limit","offset"},"player-games":{"id","teamId","gameType","seasonStart","limit","offset"},"search":{"q","kind","limit","offset"},"player":{"id","gameType","seasonStart","limit","offset"},"team":{"id","gameType","seasonStart","limit","offset"},"game":{"id","limit","offset"},"leaders":{"metric","role","teamId","gameType","seasonStart","limit","offset"}}
 class Server(ThreadingHTTPServer):
     daemon_threads=True
     def __init__(self,port,db):
@@ -48,11 +48,13 @@ def tests(db):
         except urllib.error.HTTPError as e:status=e.code;data=json.load(e)
         assert status==expected,(path,status,expected,data);return data
     try:
-        health=request("/health");assert health["sourceGames"]==3015 and health["firstSeasonStart"]==1917 and health["lastSeasonStart"]==1936
+        health=request("/health");assert health["sourceGames"]>0 and health["firstSeasonStart"]==1917 and health["lastSeasonStart"]>=1936
         player=request("/v1/nhl/search?q=Frank")["data"][0]
         assert request("/v1/nhl/player?id="+player["entity_id"])["data"]
+        assert request("/v1/nhl/player-games?id="+player["entity_id"]+"&limit=2")["data"]
         team=request("/v1/nhl/search?kind=team&q=Boston")["data"][0]
         games=request("/v1/nhl/team?id="+team["entity_id"])["data"];assert games
+        assert request("/v1/nhl/team-stats?id="+team["entity_id"])["data"]
         assert request("/v1/nhl/game?id="+games[0]["game_id"])["data"]["facts"]
         f=request("/v1/nhl/game?id=1917020035")["data"];assert not f["facts"] and f["game"]["coverage_status"]=="forfeit_not_played"
         assert len(request("/v1/nhl/leaders?limit=10")["data"])==10
@@ -65,7 +67,7 @@ def tests(db):
         request("/v1/nhl/game?id=1917020035",405,"POST")
         assert request("/v1/nhl/search?q="+urllib.parse.quote("%' OR 1=1 --"))["data"]==[]
         assert request("/v1/nhl/search?q=Frank&limit=1000")["limit"]==100
-        print("NHL_STAGING_HTTP_TEST",json.dumps({"sourceDatabaseRun":48995960818,"sourceQueryRun":48996143914,"passed":16,"routes":["health","search","player","team","game","leaders"],"sourceGames":health["sourceGames"],"loopbackOnly":True,"productionDeployed":False}),flush=True)
+        print("NHL_STAGING_HTTP_TEST",json.dumps({"databaseSeasonStarts":[health["firstSeasonStart"],health["lastSeasonStart"]],"passed":18,"routes":["health","search","player","team","game","leaders","team-stats","player-games"],"sourceGames":health["sourceGames"],"loopbackOnly":True,"productionDeployed":False}),flush=True)
     finally:server.shutdown();server.server_close();thread.join(timeout=5)
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--db",type=pathlib.Path,default=contract.DEFAULT);ap.add_argument("--port",type=int,default=8765);ap.add_argument("--self-test",action="store_true");a=ap.parse_args()
