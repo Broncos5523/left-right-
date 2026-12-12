@@ -512,6 +512,23 @@ try{
  assert.equal(await nbaPages[0].frameLocator('#board').locator('.score').textContent(),'12');
  assert.equal(await nbaPages[0].frameLocator('#board').locator('#nbaFlash.active').count(),0,'Summary catch-up must not replay Core event');
  console.log('PASS opt-in Core basket event, untouched persistent scoreboard, correct wing and deduplication');
+ const subAt=mockNow,subId=nbaEvent+'100';
+ // Refresh the reserve roster via a normal snapshot before testing the early channel.
+ const rosterNBA=cumulativeNBA(12);rosterNBA.boxscore.players[0].statistics[0].athletes.push({active:false,didNotPlay:true,athlete:{id:'198',displayName:'New Fixture Reserve'},stats:['0','0','0']});
+ await pushNBA(rosterNBA,mockNow);await advance(nbaPages,2400);
+ for(const page of nbaPages)await page.evaluate(({event,id,at})=>{
+  const r={id,source:'espn-core',kind:'substitution',teamId:'2',outId:'101',inId:'198',play:{id,text:'New Fixture Reserve enters the game for Fixture Player 1'},observedAt:at,releaseAt:at+2000,expiresAt:at+10000};
+  window.__PUSH_STREAMS__.filter(x=>!x.closed).forEach(x=>x.handlers.basketball?.({data:JSON.stringify({league:'nba',event,serverNow:at,provider:{mode:'primary',nbaCoreShadow:{earlySubstitutionEvents:[r]}},snapshots:[]})}));
+ },{event:nbaEvent,id:subId,at:mockNow});
+ await advance(nbaPages,2700);
+ assert.match(await nbaPages[0].frameLocator('#board').locator('#wingFxTakeover').textContent(),/SUBSTITUTION.*Fixture Player 1.*New Fixture Reserve/);
+ assert.equal(await nbaPages[1].frameLocator('#board').locator('#wingFxTakeover').count(),0);
+ await advance(nbaPages,5200);
+ rosterNBA.plays.push({id:subId,sequenceNumber:'100',team:{id:'2'},type:{text:'Substitution'},text:'New Fixture Reserve enters the game for Fixture Player 1',period:{number:1},clock:{displayValue:'11:40'}});
+ await pushNBA(rosterNBA,mockNow);await advance(nbaPages,2700);
+ assert.equal(await nbaPages[0].frameLocator('#board').locator('#wingFxTakeover').count(),0,'Summary catch-up cannot replay early substitution');
+ console.log('PASS opt-in Core substitution, reserve identity, correct wing and summary deduplication');
+
 
 
 

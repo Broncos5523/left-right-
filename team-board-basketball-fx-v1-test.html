@@ -304,7 +304,7 @@ const qs=new URLSearchParams(location.search),sport=qs.get('sport');if(!['nba','
 const gameClock=window.ManCaveBasketballClock?.create({league:sport==='nba'?'NBA':sport==='wnba'?'WNBA':'NCAAB'});window.ManCaveInternalGameClock=gameClock;
 const max=sport==='cbb'?5:6,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let streaks={current:new Map(),at:new Map()},priorFive=null,priorFouls=new Map(),priorPlayers=new Map(),initialized=false,queue=[],shown=false,shotQueue=[],timer=null,lastLive=false,alertHoldUntil=0;
-let seenSubs=new Set(),recentPairs=new Map(),personnelStarted=0;
+let seenSubs=new Set(),recentPairs=new Map(),personnelStarted=0,selectedTeamId='';const earlySubTimers=new Map();
 const flashActive=()=>document.getElementById('nbaFlash')?.classList.contains('active');
 function stat(item,keys,labels){const idx=item.keys.findIndex(k=>keys.includes(k)),j=idx<0?item.labels.findIndex(k=>labels.includes(k)):idx;return j<0?'—':item.a.stats?.[j]??'—'}
 function person(item){const a=item.a.athlete||{},get=(keys,labels)=>stat(item,keys,labels),pf=get(['fouls','personalfouls'],['pf','fouls']);return{id:String(a.id||''),name:a.displayName||a.fullName||'PLAYER',photo:/^https:\/\//.test(a.headshot?.href||'')?a.headshot.href:'',fouls:pf==='—'||pf===''?null:Number.isFinite(Number(pf))?Number(pf):null,stats:[get(['points'],['pts']),get(['rebounds','totalrebounds'],['reb']),get(['assists'],['ast']),get(['steals'],['stl']),get(['blocks'],['blk']),get(['minutes','minutesplayed'],['min'])]}}
@@ -336,14 +336,18 @@ function snapshot(data,ranked,players,active){
   if(live&&(state?.hot||state?.cold)){const span=document.createElement('span');span.className='wing-state';span.textContent=state.hot?'HOT STREAK':'COLD STREAK';name.appendChild(span)}
  });
  const uniqueActive=[...new Map(active.map(item=>{const p=person(item);return[p.id,p]}).filter(([id])=>id)).values()];const five=uniqueActive.length===5?uniqueActive:[];const confirmed=five.length===5;
- if(!live){queue=[];shotQueue=[];if(timer){clearTimeout(timer);timer=null;shown=false;document.getElementById('wingFxTakeover')?.remove()}initialized=false;priorFive=null;priorFouls=new Map();return}
- if(data.__recoveryBaseline){initialized=false;priorFive=null;queue=[];shotQueue=[];recentPairs.clear();}
+ if(!live){for(const t of earlySubTimers.values())clearTimeout(t);earlySubTimers.clear();queue=[];shotQueue=[];if(timer){clearTimeout(timer);timer=null;shown=false;document.getElementById('wingFxTakeover')?.remove()}initialized=false;priorFive=null;priorFouls=new Map();return}
+ if(data.__recoveryBaseline){for(const t of earlySubTimers.values())clearTimeout(t);earlySubTimers.clear();initialized=false;priorFive=null;queue=[];shotQueue=[];recentPairs.clear();}
  const fouled=new Set(),alertAt=Date.now();
  if(initialized)for(const [id,p] of people){const before=priorFouls.get(id);if(before!==null&&before!==undefined&&p.fouls!==null&&before<max&&p.fouls>=max){fouled.add(id);queue.push({type:'foulout',player:p,at:alertAt})}}
 
  // NBA: use explicit provider substitution text only when BOTH names resolve
  // uniquely to this team's roster. Do not guess from unlabelled participants.
  if(sport==='nba'){
+  const match=(comp.competitors||[]).find(x=>[x.team?.displayName,x.team?.name].some(n=>String(n||'').toLowerCase().replace(/[^a-z0-9]/g,'')===String(qs.get('team')||'').toLowerCase().replace(/[^a-z0-9]/g,'')));
+  selectedTeamId=String(match?.team?.id||'');
+  const roster=data.boxscore?.players?.find(x=>String(x.team?.id)===selectedTeamId);
+  for(const g of roster?.statistics||[])for(const a of g.athletes||[]){const p=person({a,keys:(g.keys||[]).map(x=>String(x).toLowerCase()),labels:(g.labels||[]).map(x=>String(x).toLowerCase())});if(p.id)priorPlayers.set(p.id,p);}
   for(const [id,p] of people)priorPlayers.set(id,p);
   const normName=v=>String(v||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
   const resolve=name=>{const matches=[...priorPlayers.values()].filter(p=>normName(p.name)===normName(name));return matches.length===1?matches[0]:null};
@@ -373,6 +377,31 @@ function snapshot(data,ranked,players,active){
  initialized=true;setTimeout(pump,350);
 }
 window.WingFX={demo:type=>{if(shown||flashActive()||!['sub','foulout'].includes(type))return false;const p={name:'TEST PLAYER',photo:'',stats:['24','6','4','1','1','28']};renderPersonnel(type==='foulout'?{type,player:p,diagnosticTest:true}:{type,diagnosticTest:true,out:[{...p,name:'TEST PLAYER OUT'}],in:[{...p,name:'TEST PLAYER IN'}]});return true;},snapshot,shotDetails,shotState:key=>streaks.at.get(String(key)),deferShot:cb=>{if(!shown)return false;shotQueue=[{cb,at:Date.now()}];if(sport==='nba'){clearTimeout(timer);timer=setTimeout(()=>{document.getElementById('wingFxTakeover')?.remove();shown=false;timer=null;pump()},Math.max(0,personnelStarted+2200-Date.now()));}return true}};
+if(sport==='nba'&&window.parent!==window){
+ const onEarlySub=e=>{
+  const r=e.detail||{},key=String(r.id||''),event=qs.get('eventId');
+  if(!initialized||!lastLive||String(r.event)!==event||r.source!=='espn-core'||r.kind!=='substitution'||!key.startsWith(event)||r.teamId!==selectedTeamId||seenSubs.has(key)||earlySubTimers.has(key)||!Number.isFinite(r.localReleaseAt)||!Number.isFinite(r.localExpiresAt))return;
+  const delay=window.ManCaveSync?.managed?window.ManCaveSync.delay*1000:Math.min(120,Math.max(0,Number(qs.get('broadcastDelay')||0)))*1000;
+  if(Date.now()>=r.localExpiresAt+delay)return;
+  const run=()=>{
+   earlySubTimers.delete(key);
+   if(!initialized||!lastLive||seenSubs.has(key)||Date.now()>=r.localExpiresAt+delay||window.parent.ManCaveRealtimeFeed?.health('nba',event)!=='push')return;
+   const out=priorPlayers.get(String(r.outId)),incoming=priorPlayers.get(String(r.inId));
+   if(!out||!incoming||out.id===incoming.id||out.fouls!==null&&out.fouls>=max)return;
+   const pair=out.id+'>'+incoming.id,at=Date.now();
+   seenSubs.add(key);
+   if(recentPairs.has(pair)&&at-recentPairs.get(pair)<45000)return;
+   recentPairs.set(pair,at);
+   const group=queue.find(x=>x.type==='sub'&&x.coreRelease===r.localReleaseAt&&x.out.length<5&&!x.out.some(p=>p.id===out.id)&&!x.in.some(p=>p.id===incoming.id));
+   if(group){group.out.push(out);group.in.push(incoming);}else queue.push({type:'sub',out:[out],in:[incoming],at,coreRelease:r.localReleaseAt});
+   // A short coalescing interval lets same-stoppage changes share one takeover.
+   setTimeout(pump,150);
+  };
+  earlySubTimers.set(key,setTimeout(run,Math.max(0,r.localReleaseAt+delay-Date.now())));
+ };
+ window.parent.addEventListener('mancave-nba-early-substitution',onEarlySub);
+ window.addEventListener('pagehide',()=>{window.parent.removeEventListener('mancave-nba-early-substitution',onEarlySub);for(const t of earlySubTimers.values())clearTimeout(t);earlySubTimers.clear()},{once:true});
+}
 setInterval(pump,150);
 })();
 </script><script>
