@@ -7,10 +7,10 @@ const source=fs.readFileSync('nhl-six-panel-live-review-v1.js','utf8')
  .replace(/^\$\('refresh'\)\.onclick=update;[^\n]*$/m,'');
 const event='401892893',id='2026020498';
 const valid={espnId:event,nhlId:id,source:'nhl-official',observedAt:Date.now(),play:{id,plays:[]},box:{id,playerByGameStats:{}},rail:{teamGameStats:[]}};
-function harness(query,packet=valid){
+function harness(query,packet=valid,window=undefined){
  const calls=[];
- const api=vm.runInNewContext(source+'\n;({relayFetch,validBundle,get,edgePreview})',{
-  location:{search:query}, URLSearchParams, AbortController, setTimeout, clearTimeout,
+ const api=vm.runInNewContext(source+'\n;({relayFetch,validBundle,get,edgePreview,presentSnapshot})',{
+  location:{search:query}, window, URLSearchParams, AbortController, setTimeout, clearTimeout,
   document:{getElementById:()=>({})},console,
   fetch:async url=>{calls.push(url);return {ok:true,json:async()=>packet}}
  });
@@ -37,4 +37,23 @@ test('normal board still uses its existing relay path without opt-in',async()=>{
  const h=harness('?event='+event);
  assert.equal(h.api.edgePreview,false);await h.api.relayFetch();
  assert.deepEqual(h.calls,['https://man-cave-nhl-preview-relay.onrender.com/espn/'+event]);
+});
+
+test('managed NHL preview queues official snapshots with clock conversion and shared release lead',()=>{
+ const calls=[],observedAt=Date.now()-10000;
+ const window={ManCaveSync:{managed:true,submit:(channel,fn,at)=>calls.push({channel,fn,at})},
+  parent:{ManCaveSharedSports:{clockRttMs:()=>40,localAt:at=>at-1000}}};
+ const h=harness('?event='+event+'&nhlFeed=cloudflare',valid,window);
+ h.api.presentSnapshot(()=>{throw Error('must not render before managed release')},observedAt);
+ assert.equal(calls.length,1);
+ assert.equal(calls[0].channel,'nhl-specialist');
+ assert.equal(calls[0].at,observedAt-1000+6500);
+ assert.equal(typeof calls[0].fn,'function');
+});
+test('unmeasured provider timestamp conservatively uses receipt time',()=>{
+ const calls=[],window={ManCaveSync:{managed:true,submit:(channel,fn,at)=>calls.push(at)},
+ parent:{ManCaveSharedSports:{clockRttMs:()=>null,localAt:()=>0}}};
+ const h=harness('?event='+event+'&nhlFeed=cloudflare',valid,window);
+ const before=Date.now();h.api.presentSnapshot(()=>{},before-10000);
+ assert.ok(calls[0]>=before+6500&&calls[0]<=Date.now()+6500);
 });
