@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-12T17:01:01Z",
+  "asOf": "2026-12-12T18:00:16Z",
   "productionPromotionAllowed": false,
   "coveragePolicy": "All numbers are source-scoped; game counts are not league lifetime totals and cannot be summed as a deduplicated game archive. Game facts count numeric fields, not unique games or independent verified facts. Derived metrics and overlapping supplements not added. Workflow artifact names locate staging outputs; retention is finite and does not establish permanent storage.",
   "normalizedGameStatFacts": 284560007,
-  "recentRawSourceRows": 30497542,
+  "recentRawSourceRows": 30539097,
   "crossSourceStatMatches": 2270368,
   "leagues": [
     {
@@ -217,19 +217,26 @@
         48999875578,
         49000130110,
         48999880000,
-        49001032306
+        49001032306,
+        49001199367,
+        49001036863,
+        49002291271,
+        49006271308,
+        49002296668,
+        49002301425,
+        49006318290
       ],
       "gameFacts": 11017939,
       "sourceRange": "2009–10 through 2025–26",
       "games": 21908,
       "coverage": "partial",
       "gaps": [
-        "1962–2009 historical game-level player statistics (last Original Six batch acquiring)",
-        "Era-specific unavailable metrics and historical official record reconciliation",
-        "356 missing team-tie source fields in 1947–1961 batches; no imputation",
-        "Incomplete and conflicting goalie and skater shot fields isolated from rate calculations",
-        "Source rights and permanent database/controller integration",
-        "Special-teams denominator gaps"
+        "1967–2009 historical game-level player statistics (1967 regular-season individual boxscore acquisition running)",
+        "1967 season playoffs not acquired",
+        "Historical source field availability and official record reconciliation",
+        "534 missing team-tie fields in 1947–1966 batches; separate score-derived audit pending",
+        "Incomplete and conflicting shot fields isolated from rate calculations",
+        "Source rights and permanent database/controller integration"
       ],
       "artifacts": [
         {
@@ -347,52 +354,86 @@
         {
           "run": 49001032306,
           "name": "nhl-first-forty-five-career-staging"
+        },
+        {
+          "run": 49001199367,
+          "name": "nhl-first-forty-five-query-staging"
+        },
+        {
+          "run": 49001036863,
+          "name": "nhl-1962-1966-game-staging"
+        },
+        {
+          "run": 49002291271,
+          "name": "nhl-first-fifty-career-staging"
+        },
+        {
+          "run": 49006271308,
+          "name": "nhl-first-fifty-query-staging"
+        },
+        {
+          "run": 49002296668,
+          "name": "nhl-1967-game-staging"
+        },
+        {
+          "run": 49006318290,
+          "name": "nhl-1967-boxscore-pilot"
         }
       ],
       "earlyGameCoverage": {
         "seasonStarts": [
           1917,
-          1961
+          1966
         ],
-        "sourceRows": 255273,
-        "sourceGames": 8168,
-        "playedGamesScoringReconciled": 8166,
+        "sourceRows": 295940,
+        "sourceGames": 9307,
+        "playedGamesScoringReconciled": 9305,
         "documentedUnplayedForfeits": 2,
-        "normalizedFactsStagedSeparately": 1580460,
-        "aggregateRows": 154654,
-        "playerIds": 1412,
+        "normalizedFactsStagedSeparately": 1831342,
+        "aggregateRows": 173980,
+        "playerIds": 1553,
         "teamIds": 20,
         "unresolvedScoringGames": 0,
-        "specialTeamsFieldsPendingEraReview": 352090,
+        "specialTeamsFieldsPendingEraReview": 424088,
         "goalieShotObservationStatus": {
           "missing_or_unrecorded": 25627,
-          "source_pair_agrees_era_review_pending": 6362,
+          "source_pair_agrees_era_review_pending": 11142,
           "source_pair_conflict": 6,
           "source_reported_unpaired_era_review_pending": 875
         },
         "skaterExtraObservationStatus": {
           "plusMinus|missing_or_unrecorded": 200963,
-          "plusMinus|source_reported_era_review_pending": 21539,
+          "plusMinus|source_reported_era_review_pending": 57538,
           "shots|missing_or_unrecorded": 200963,
           "shots|source_goals_shots_conflict": 36,
-          "shots|source_reported_era_review_pending": 21503
-        },
-        "pendingNextAcquisitionRun": 49001036863
+          "shots|source_reported_era_review_pending": 57502
+        }
       },
       "queryDatabase": {
-        "sourceRun": 49000130110,
+        "sourceRun": 49006271308,
         "seasonStarts": [
           1917,
-          1956
+          1966
         ],
-        "databaseBytes": 385699840,
+        "databaseBytes": 553099264,
         "integrityCheck": "ok",
         "foreignKeyCheck": "ok",
-        "scoringChecks": 7033,
+        "scoringChecks": 9305,
         "dynamicCoverageValidated": true,
-        "queryContractRun": 49000130110,
-        "httpTestRun": 48999335234,
+        "queryContractRun": 49006271308,
+        "httpTestRun": 49002301425,
         "productionDeployed": false
+      },
+      "expansionPilot": {
+        "seasonStart": 1967,
+        "regularSeasonTeamRows": 888,
+        "regularSeasonTeamGames": 444,
+        "teamReportRun": 49002296668,
+        "skaterReportStatus": "capped_total_no_rows_accepted",
+        "boxscorePilotRun": 49006318290,
+        "pilotGamesScoreReconciled": 5,
+        "pendingRegularBoxscoreRun": 49007097882,
+        "postseasonCoverage": "outstanding"
       }
     },
     {
