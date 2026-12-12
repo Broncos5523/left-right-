@@ -105,6 +105,13 @@ try{
    await advance(edgePages,8005);
    for(const p of edgePages){assert.equal(await p.frameLocator('#board').locator('.tdfx').count(),0);assert.equal(await p.evaluate(()=>window.__FX_STARTS__.length),1);}
    console.log('PASS default Cloudflare receiver: three-screen touchdown release, original boards retained, no early start or duplicates');
+   const analytics=edgePages[2];
+   await assign(analytics,'analytics',hockeyAssignment('analytics'));
+   await until(analytics,()=>document.getElementById('board').getAttribute('src')?.includes('nhl-six-panel-live-review-v1.html'));
+   const nhlSrc=await analytics.locator('#board').getAttribute('src');
+   assert.equal(new URL(nhlSrc,base+'/').searchParams.get('nhlFeed'),'cloudflare');
+   assert.equal(await analytics.evaluate(()=>window.ManCaveSync.delay),10);
+   console.log('PASS normal Analytics assignment activates official NHL Cloudflare route with Live Sync');
   }finally{for(const ctx of edgeContexts){await ctx.close();contexts.splice(contexts.indexOf(ctx),1);}feeds.delete(edgeEvent);journal.delete(edgeEvent);mockNow=savedNow;}
  }
  // Historical SSE and polling fixtures intentionally select the rollback transport.
@@ -154,6 +161,8 @@ try{
  console.log('PASS disable: pending football effects cancel immediately and do not replay');
 
  for(let i=0;i<pages.length;i++)await assign(pages[i],['left','right','analytics'][i],hockeyAssignment(['left','right','analytics'][i]));
+ await until(pages[2],()=>document.getElementById('board').getAttribute('src')?.includes('nhl-six-panel-live-review-v1.html'));
+ assert.equal(new URL(await pages[2].locator('#board').getAttribute('src'),base+'/').searchParams.has('nhlFeed'),false,'Explicit Render rollback retains legacy NHL route');
  await advance(pages,5000);
  for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().status==='watching');
  feeds.set('401999002',hockey({score:1,plays:['reversed-goal']}));await advance(pages,5000);
