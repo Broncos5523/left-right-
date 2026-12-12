@@ -9,4 +9,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python -m unittest discover -s tests -p 'test_broadcast_score_gate.py'
+      - run: python -m unittest discover -s tests -p 'test_broadcast_*.py'
