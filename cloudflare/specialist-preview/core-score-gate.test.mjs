@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {scoreboardState,corroborateBasket} from './core-score-gate.mjs';
+import {scoreboardState,corroborateBasket,BasketShadowLedger} from './core-score-gate.mjs';
 const event='401910090',before={event,period:4,home:{id:'1',score:99},away:{id:'2',score:100}},after={...before,home:{id:'1',score:102}};
 const play={id:event+'123',text:'Makes three point shot',scoringPlay:true,scoreValue:3,period:{number:4},homeScore:102,awayScore:100,team:{id:'1'}};
 test('exact scoreboard delta corroborates one basket but never authorizes display',()=>{
@@ -18,4 +18,28 @@ test('scoreboard state requires a unique exact live game and two valid team scor
  assert.deepEqual(scoreboardState({events:[{id:event,competitions:[c]}]},event),after);
  assert.equal(scoreboardState({events:[{id:event,competitions:[{...c,status:{type:{state:'post'},period:4}}]}]},event),null);
  assert.equal(scoreboardState({events:[]},event),null);
+});
+
+const board=s=>({events:[{id:event,competitions:[{id:event,status:{type:{state:'in'},period:s.period},competitors:['home','away'].map(homeAway=>({homeAway,team:{id:s[homeAway].id},score:String(s[homeAway].score)}))}]}]});
+test('shadow ledger confirms Core-first and scoreboard-first without replay',()=>{
+ for(const coreFirst of [true,false]){
+  const l=new BasketShadowLedger();
+  assert.deepEqual(l.observe(event,[],board(before),1000),[]);
+  assert.deepEqual(l.observe(event,coreFirst?[play]:[],board(coreFirst?before:after),2000),[]);
+  const r=l.observe(event,[play],board(after),6000);
+  assert.equal(r.length,1);assert.equal(r[0].verifiedForDisplay,false);
+  assert.equal(r[0].coreObservedAt,coreFirst?2000:6000);
+  assert.deepEqual(l.observe(event,[play],board(after),7000),[]);
+ }
+});
+test('initial baseline and outage do not replay old baskets',()=>{
+ const l=new BasketShadowLedger();
+ assert.deepEqual(l.observe(event,[play],board(before),1000),[]);
+ assert.deepEqual(l.observe(event,[play],board(after),2000),[]);
+ l.reset();assert.deepEqual(l.observe(event,[play],board(after),3000),[]);
+});
+test('ambiguous matching Core plays cannot corroborate a single transition',()=>{
+ const l=new BasketShadowLedger();
+ l.observe(event,[],board(before),1000);
+ assert.deepEqual(l.observe(event,[play,{...play,id:event+'124'}],board(after),2000),[]);
 });
