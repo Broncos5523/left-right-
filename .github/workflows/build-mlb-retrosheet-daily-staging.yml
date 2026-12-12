@@ -1,0 +1,28 @@
+name: Stage historical baseball daily logs
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-mlb-retrosheet-daily-staging.py
+      - .github/workflows/build-mlb-retrosheet-daily-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-mlb-retrosheet-daily-staging.py
+          sparse-checkout-cone-mode: false
+      - run: python3 scripts/build-mlb-retrosheet-daily-staging.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mlb-retrosheet-daily-staging
+          path: mlb-retrosheet-daily-staging/
+          compression-level: 0
+          if-no-files-found: error
