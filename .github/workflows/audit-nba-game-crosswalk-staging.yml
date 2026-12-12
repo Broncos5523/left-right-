@@ -1,0 +1,39 @@
+name: Audit exact NBA historical game crosswalk
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/audit-nba-game-crosswalk-staging.py
+      - .github/workflows/audit-nba-game-crosswalk-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/audit-nba-game-crosswalk-staging.py
+            historical-data/nba-all/manifest.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-espn-box-history-staging
+          run-id: 48923059872
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-espn-box-history-staging
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyarrow==19.0.1
+      - run: python scripts/audit-nba-game-crosswalk-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-game-crosswalk-staging
+          path: nba-game-crosswalk-staging/
+          if-no-files-found: error
