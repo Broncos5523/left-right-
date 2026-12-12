@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-12T20:16:21Z",
+  "asOf": "2026-12-12T22:32:49Z",
   "productionPromotionAllowed": false,
   "coveragePolicy": "All numbers are source-scoped; game counts are not league lifetime totals and cannot be summed as a deduplicated game archive. Game facts count numeric fields, not unique games or independent verified facts. Derived metrics and overlapping supplements not added. Workflow artifact names locate staging outputs; retention is finite and does not establish permanent storage.",
   "normalizedGameStatFacts": 284560007,
-  "recentRawSourceRows": 30575772,
+  "recentRawSourceRows": 30682467,
   "crossSourceStatMatches": 2270368,
   "leagues": [
     {
@@ -232,17 +232,33 @@
         49008982939,
         49008993377,
         49013934084,
-        49014014741
+        49014014741,
+        49021286405,
+        49021295125,
+        49021478755,
+        49021487318,
+        49021670427,
+        49021680213,
+        49022356604,
+        49025508620,
+        49025535629,
+        49026373387,
+        49026402949,
+        49027889621,
+        49027913837,
+        49034438299,
+        49034580501
       ],
       "gameFacts": 11017939,
       "sourceRange": "2009–10 through 2025–26",
       "games": 21908,
       "coverage": "partial",
       "gaps": [
-        "1969–2009 historical game-level player statistics; next game index workflow committed",
-        "1968 goalie participation and playoff scoring reconciliation pending",
-        "Expansion-era normalized database integration and historical metric availability review",
-        "534 missing tie fields confined to postseason; no imputation",
+        "1972–73 through 2008–09 regular-season game-level skater statistics; 1972 acquisition running",
+        "1980–81 through 2008–09 playoff and team report gaps; 1980–1984 batch running",
+        "Expansion-era consolidated calculation validation and searchable database integration pending",
+        "Historical metric availability review including skater appearances, GWG, TOI, and special-teams fields",
+        "Historical tie audit covers first fifty seasons only; postseason missing values not imputed",
         "Source rights and permanent database/controller integration"
       ],
       "artifacts": [
@@ -417,6 +433,66 @@
         {
           "run": 49014014741,
           "name": "nhl-1967-regular-normalization-staging"
+        },
+        {
+          "run": 49021286405,
+          "name": "nhl-1968-regular-goalie-game-staging"
+        },
+        {
+          "run": 49021295125,
+          "name": "nhl-1969-index-playoffs-game-staging"
+        },
+        {
+          "run": 49021478755,
+          "name": "nhl-1969-regular-boxscore-staging"
+        },
+        {
+          "run": 49021487318,
+          "name": "nhl-1968-regular-normalization-staging"
+        },
+        {
+          "run": 49021670427,
+          "name": "nhl-fifty-plus-1967-1968-playoffs-career-staging"
+        },
+        {
+          "run": 49021680213,
+          "name": "nhl-1969-regular-goalie-game-staging"
+        },
+        {
+          "run": 49022356604,
+          "name": "nhl-1970-1974-index-goalie-playoffs-game-staging"
+        },
+        {
+          "run": 49025508620,
+          "name": "nhl-1969-regular-normalization-staging"
+        },
+        {
+          "run": 49025535629,
+          "name": "nhl-1970-regular-boxscore-staging"
+        },
+        {
+          "run": 49026373387,
+          "name": "nhl-fifty-plus-1967-1974-playoffs-career-staging"
+        },
+        {
+          "run": 49026402949,
+          "name": "nhl-1975-1979-index-goalie-playoffs-game-staging"
+        },
+        {
+          "run": 49027889621,
+          "name": "nhl-1970-regular-normalization-staging"
+        },
+        {
+          "run": 49027913837,
+          "name": "nhl-1971-regular-boxscore-staging"
+        },
+        {
+          "run": 49034438299,
+          "name": "nhl-1971-regular-normalization-staging"
+        },
+        {
+          "run": 49034580501,
+          "name": "nhl-fifty-plus-1967-1979-playoffs-career-staging"
         }
       ],
       "earlyGameCoverage": {
@@ -491,22 +567,39 @@
         "unconfirmedGoalieListings": 789
       },
       "expansionAcquisition": {
-        "seasonStarts": [
+        "regularSeasonStarts": [
           1967,
-          1968
+          1971
         ],
-        "sourceGameRecords": 973,
-        "regularBoxscores": 900,
-        "playoffGameReports": 73,
-        "regularScoringChecksPassed": 900,
-        "playoffScoringChecksPassed": 40,
-        "playoffScoringChecksPending": 33,
-        "combinedPreExpansionAnd1967PlayoffFacts": 1840276,
-        "regular1967CandidateFacts": 64971,
-        "regular1968BoxscoreRun": 49013934084,
-        "regular1968SkaterRosterRows": 14515,
-        "regular1968GoalieRosterRows": 1796,
-        "regular1968SourcePlayerIds": 327,
+        "regularBoxscores": 2448,
+        "regularScoringChecksPassed": 2448,
+        "regularNormalizationRuns": [
+          49014014741,
+          49021487318,
+          49025508620,
+          49027889621,
+          49034438299
+        ],
+        "regularCandidateFacts": 368306,
+        "confirmedGoalieAppearances": 5262,
+        "unconfirmedGoalieListings": 4398,
+        "playoffSeasonStarts": [
+          1967,
+          1979
+        ],
+        "playoffGameReports": 562,
+        "playoffScoringChecksPassed": 562,
+        "combinedPreExpansionAndPlayoffsRun": 49034580501,
+        "combinedPreExpansionAndPlayoffFacts": 1959120,
+        "combinedPreExpansionAndPlayoffPlayedGames": 9867,
+        "additionalPartialIndexSeasonStarts": [
+          1972,
+          1979
+        ],
+        "consolidationRun": {
+          "id": 49034891970,
+          "status": "in_progress"
+        },
         "productionDeployed": false
       }
     },
