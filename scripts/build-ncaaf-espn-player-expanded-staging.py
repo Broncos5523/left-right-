@@ -17,33 +17,33 @@ METRICS.update({
    "fumbles"
   ],
   "fumblesLost": [
-   "fumbles_lost"
+   "fumblesLost"
   ],
   "fumblesRecovered": [
-   "fumbles_recovered"
+   "fumblesRecovered"
   ]
  },
  "defensive": {
   "tackles": [
-   "total_tackles"
+   "totalTackles"
   ],
   "soloTackles": [
-   "solo_tackles"
+   "soloTackles"
   ],
   "sacks": [
    "sacks"
   ],
   "tacklesForLoss": [
-   "tackles_for_loss"
+   "tacklesForLoss"
   ],
   "passesDefended": [
-   "passes_defended"
+   "passesDefended"
   ],
   "qbHurries": [
    "hurries"
   ],
   "defensiveTD": [
-   "defensive_touchdowns"
+   "defensiveTouchdowns"
   ]
  },
  "interceptions": {
@@ -51,37 +51,37 @@ METRICS.update({
    "interceptions"
   ],
   "intReturnYards": [
-   "interception_yards"
+   "interceptionYards"
   ],
   "intReturnTD": [
-   "interception_touchdowns"
+   "interceptionTouchdowns"
   ]
  },
  "kickreturns": {
   "kickReturns": [
-   "kick_returns"
+   "kickReturns"
   ],
   "kickReturnYards": [
-   "kick_return_yards"
+   "kickReturnYards"
   ],
   "kickReturnTD": [
-   "kick_return_touchdowns"
+   "kickReturnTouchdowns"
   ]
  },
  "puntreturns": {
   "puntReturns": [
-   "punt_returns"
+   "puntReturns"
   ],
   "puntReturnYards": [
-   "punt_return_yards"
+   "puntReturnYards"
   ],
   "puntReturnTD": [
-   "punt_return_touchdowns"
+   "puntReturnTouchdowns"
   ]
  },
  "kicking": {
   "kickingPoints": [
-   "total_kicking_points"
+   "totalKickingPoints"
   ]
  },
  "punting": {
@@ -89,17 +89,17 @@ METRICS.update({
    "punts"
   ],
   "puntYards": [
-   "punt_yards"
+   "puntYards"
   ],
   "puntTouchbacks": [
    "touchbacks"
   ],
   "puntsInside20": [
-   "punts_inside20"
+   "puntsInside20"
   ]
  }
 })
-PAIRS={"passing":{"completions_passing_attempts":("passCompletions","passAttempts")},"kicking":{"field_goals_made_field_goal_attempts":("fgMade","fgAttempts"),"extra_points_made_extra_point_attempts":("xpMade","xpAttempts")}}
+PAIRS={"passing":{"completions/passingAttempts":("passCompletions","passAttempts")},"kicking":{"fieldGoalsMade/fieldGoalAttempts":("fgMade","fgAttempts"),"extraPointsMade/extraPointAttempts":("xpMade","xpAttempts")}}
 FRACTIONAL={"sacks","tacklesForLoss"}
 SIGNED={"passYards","rushYards","recYards","intReturnYards","kickReturnYards","puntReturnYards","puntYards"}
 def ident(v):
@@ -187,6 +187,7 @@ def main():
     assert baseline<=observed_metrics,"previously validated baseline metrics absent"
     expected={m for ms in METRICS.values() for m in ms}|{m for ms in PAIRS.values() for pair in ms.values() for m in pair}
     missing=sorted(expected-observed_metrics)
+    assert len(observed_metrics)>=15,"expanded calculation regressed"
     by_season=collections.defaultdict(collections.Counter)
     for k in kept:by_season[k[0]][k[4]]+=1
     audit={"schema":schema_audit,"rawCategoryCounts":{str(r["season"]):r["sourceCategories"] for r in coverage},"pairNonemptyCounts":dict(pair_audit),"metricCountsBySeason":{str(y):dict(v) for y,v in sorted(by_season.items())},"missingMetrics":missing}
