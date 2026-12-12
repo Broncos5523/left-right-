@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-12T04:24:00Z",
+  "asOf": "2026-12-12T04:24:46Z",
   "productionPromotionAllowed": false,
   "coveragePolicy": "All numbers are source-scoped; game counts are not league lifetime totals and cannot be summed as a deduplicated game archive. Game facts count numeric fields, not unique games or independent verified facts. Derived metrics and overlapping supplements not added. Workflow artifact names locate staging outputs; retention is finite and does not establish permanent storage.",
   "normalizedGameStatFacts": 284560007,
@@ -46,7 +46,8 @@
         48927832430,
         48928392920,
         48929952003,
-        48930306684
+        48930306684,
+        48930493039
       ],
       "gameFacts": 14069577,
       "sourceRange": "1994–2026 normalized ESPN box statistics; older aggregate source starts 1947",
@@ -54,7 +55,7 @@
       "coverage": "partial",
       "gaps": [
         "Early BAA/NBA and defunct franchises",
-        "Provider player identity reconciliation",
+        "65 unresolved supplemental source player IDs; further canonical reconciliation",
         "Career integration of 1,913 recovered games"
       ],
       "artifacts": [
@@ -77,8 +78,22 @@
         {
           "run": 48930306684,
           "name": "nba-priority-missing-team-recovery-staging"
+        },
+        {
+          "run": 48930493039,
+          "name": "nba-priority-player-identity-staging"
         }
-      ]
+      ],
+      "priorityRecovery": {
+        "recoveredGames": 1913,
+        "playerRows": 40052,
+        "metricFacts": 600780,
+        "corroboratedIdentityRows": 39324,
+        "corroboratedMetricFacts": 589860,
+        "unresolvedIdentityRows": 728,
+        "unresolvedSourcePlayerIds": 65,
+        "corroboratedCandidateIdentities": 2749
+      }
     },
     {
       "league": "NHL",
@@ -280,8 +295,8 @@
   ],
   "sourceAgreementPolicy": "Cross-source equal values are not necessarily independent verification.",
   "pending": [
-    "NBA recovered player identity audit run 48930493039",
     "Permanent database storage and source-rights review",
-    "Controller integration and full historical coverage"
+    "Controller integration and full historical coverage",
+    "NBA canonical career integration and 728 unresolved supplement rows"
   ]
 }
