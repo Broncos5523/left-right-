@@ -9,26 +9,27 @@ function scoreState(comp,event){
  return {state:comp.status.type.state,teams:pairs.map(x=>x[0]).join(':'),scores:pairs.map(x=>x[1]),key:pairs.map(x=>x.join(':')).join('|')};
 }
 export class ScoreboardLatencyShadow{
- constructor({read,clock=()=>Date.now()}){this.read=read;this.clock=clock;this.game=null;this.day=null;this.packet=null;this.until=0;this.inflight=null;this.reset()}
+ constructor({read,clock=()=>Date.now()}){this.read=read;this.clock=clock;this.game=null;this.day=null;this.packet=null;this.until=0;this.inflight=null;this.failureCode='unknown';this.reset()}
  reset(){this.previous=null;this.baseline=null;this.observed=new Map();this.matched=new Map();this.lastAt=0;}
  async get(league,event){
   if(!Object.hasOwn(sports,league)||!/^\d{5,15}$/.test(event))throw Error('Invalid game');
   const key=league+':'+event;if(this.game&&this.game!==key)throw Error('Game identity mismatch');this.game=key;
   if(this.inflight)return this.inflight;
-  if(this.clock()<this.until){if(this.packet)return this.packet;throw Error('Shadow cooling down')}
+  if(this.clock()<this.until){if(this.packet)return this.packet;throw Object.assign(Error('Shadow cooling down'),{shadowCode:this.failureCode})}
   this.inflight=this.poll(league,event).finally(()=>{this.inflight=null});return this.inflight;
  }
  async poll(league,event){
   try{
-   const url=base+sports[league],timed=async u=>{const data=await this.read(u);return {data,at:this.clock()}};
+   const url=base+sports[league],timed=async u=>{try{const data=await this.read(u);return {data,at:this.clock()}}catch(e){const stage=u.includes('/summary?')?'summary':'alternative',message=String(e?.message||''),http=/Upstream HTTP (\d{3})/.exec(message);const reason=http?'http_'+http[1]:/size/i.test(message)?'size_limit':/identity|matchup|team|ambiguous/i.test(message)?'identity':/abort|timeout/i.test(message)?'timeout':'request_failed';throw Object.assign(e,{shadowCode:stage+'_'+reason})}};
    let summary,board;
    if(!this.day){
     summary=await timed(url+'/summary?event='+event);
     const c=summary.data?.header?.competitions?.[0],date=Date.parse(c?.date);
     if(String(summary.data?.header?.id)!==event||!Number.isFinite(date))throw Error('Invalid summary identity');
-    // Include adjacent North American calendar dates to cover UTC midnight.
-    const day=ms=>new Date(ms).toISOString().slice(0,10).replaceAll('-','');
-    this.day=day(date-86400000)+'-'+day(date+86400000);
+    // ESPN scoreboard dates use the North American sports calendar. Fetch one
+    // date, rather than a three-day high-volume scoreboard response.
+    const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(date));
+    const part=k=>parts.find(x=>x.type===k)?.value;this.day=part('year')+part('month')+part('day');
     board=await timed(url+'/scoreboard?dates='+this.day+'&limit=1000');
    }else [summary,board]=await Promise.all([timed(url+'/summary?event='+event),timed(url+'/scoreboard?dates='+this.day+'&limit=1000')]);
    if(String(summary.data?.header?.id)!==event)throw Error('Wrong summary');
@@ -51,6 +52,6 @@ export class ScoreboardLatencyShadow{
    this.previous={a,b};this.lastAt=now;
    this.packet={ok:true,league,event,state:live?'in':a.state,baseline:!!baseline,observedAt:now,matched:[...this.matched.values()].slice(-40),unmatched:[...this.observed.entries()].filter(([key])=>!this.matched.has(key)).slice(-40).map(([scoreKey,v])=>({scoreKey,...v,verifiedForDisplay:false})),fastEvents:false};
    this.until=now+(live?4000:60000);return this.packet;
-  }catch(e){this.packet=null;this.reset();this.until=this.clock()+(/Upstream HTTP (403|429)/.test(String(e?.message))?300000:30000);throw e}
+  }catch(e){this.failureCode=e?.shadowCode||(/missing or ambiguous/.test(String(e?.message))?'game_missing':/identity|team|competition|summary/.test(String(e?.message))?'identity':'invalid_source');this.packet=null;this.reset();this.until=this.clock()+(/Upstream HTTP (403|429)/.test(String(e?.message))?300000:30000);throw Object.assign(e,{shadowCode:this.failureCode})}
  }
 }
