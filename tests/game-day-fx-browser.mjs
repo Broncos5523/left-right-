@@ -868,4 +868,57 @@ try{
  assert.equal(nextFootball.value.left.touchdownFX.cfbAnalyticsOffsetMs,1200);
  console.log('PASS independent NFL and NCAA Football live calibration persistence and future assignment; NHL unchanged');
 
+ // Off-season MLB receipt test over already assigned hockey boards. No fake
+ // baseball score or celebration; the assignment must remain intact.
+ for(const side of ['left','right','analytics'])await phone.evaluate(({side,value})=>window.__MOCK_ASSIGN__['screens/'+side](value),{side,value:hockeyAssignment(side)});
+ await phone.locator('#fxTestLeague').selectOption('mlb');
+ await phone.locator('#fxTestAnalyticsOffset').selectOption('0');
+ await phone.locator('#fxTestTarget').selectOption('all');
+ const previousWrites=await phone.evaluate(()=>window.__MOCK_WRITES__.length);
+ await phone.locator('#fxTestSend').click();
+ await phone.waitForFunction(n=>window.__MOCK_WRITES__.length===n+1,previousWrites);
+ const delivery=await phone.evaluate(()=>window.__MOCK_WRITES__.at(-1));
+ assert.deepEqual(Object.keys(delivery.value),['left/fxTest','right/fxTest','analytics/fxTest']);
+ const deliveryId=delivery.value['left/fxTest'].id;
+ assert.ok(Object.values(delivery.value).every(v=>v.id===deliveryId&&v.league==='mlb'&&v.effect==='receipt'&&v.preview===true));
+ const oldReport={revision:'R8',seenAt:mockNow,diagnostics:{schema:1,test:{id:'old-test-id',stage:'mounted',lateMs:7,at:mockNow}}};
+ await phone.evaluate(report=>window.__MOCK_ASSIGN__['receiverStatus']({left:report,right:report,analytics:report}),oldReport);
+ assert.match(await phone.locator('#fxTestReceipts').textContent(),/Awaiting current test receipt/);
+ assert.doesNotMatch(await phone.locator('#fxTestReceipts').textContent(),/7 ms late/);
+ const delivered={};
+ for(let j=0;j<testPages.length;j++){
+  const side=['left','right','analytics'][j],p=testPages[j],command=delivery.value[side+'/fxTest'];
+  const original=await p.locator('#board').getAttribute('src');
+  await p.clock.setSystemTime(new Date(mockNow+[-4200,0,3800][j]));
+  const assignment=hockeyAssignment(side);
+  await assign(p,side,{...assignment,nhlGoalFX:{enabled:false},liveSync:0,fxTest:{...command,at:mockNow+2000,expires:mockNow+17000}});
+  await until(p,id=>window.ManCaveTakeoverTest.testReceipt()?.id===id&&window.ManCaveTakeoverTest.testReceipt()?.stage==='scheduled',deliveryId);
+  assert.equal(await p.locator('#board').getAttribute('src'),original);
+ }
+ await advance(testPages,2000);
+ for(let j=0;j<testPages.length;j++){
+  const side=['left','right','analytics'][j],p=testPages[j];
+  assert.match(await p.frameLocator('#board').locator('#mancaveTakeoverTestBadge').textContent(),/MLB.*BOARD DELIVERY CHECK/);
+  assert.equal(await p.frameLocator('#board').locator('.nhlgfx,.tdfx').count(),0);
+  const t=await p.evaluate(()=>window.ManCaveTakeoverTest.testReceipt());
+  assert.equal(t.id,deliveryId);assert.equal(t.stage,'mounted');assert.equal(t.mode,'delivery-only');
+  delivered[side]={revision:'R8',seenAt:mockNow,diagnostics:{schema:1,test:t}};
+ }
+ await phone.evaluate(reports=>window.__MOCK_ASSIGN__['receiverStatus'](reports),delivered);
+ assert.match(await phone.locator('#fxTestReceipts').textContent(),/Reported mount spread:/);
+ assert.match(await phone.locator('#fxTestReceipts').textContent(),/delivery only/);
+ await advance(testPages,4100);
+ for(const p of testPages)assert.equal(await p.frameLocator('#board').locator('#mancaveTakeoverTestBadge').count(),0);
+ await phone.locator('#fxTestTarget').selectOption('left');
+ await phone.locator('#fxTestSend').click();
+ await phone.waitForFunction(n=>window.__MOCK_WRITES__.length===n+2,previousWrites);
+ const solo=await phone.evaluate(()=>window.__MOCK_WRITES__.at(-1));
+ assert.deepEqual(Object.keys(solo.value),['left/fxTest']);
+ const readback=await phone.locator('#fxTestReceipts').textContent();
+ assert.match(readback,/Left wing: Awaiting current test receipt/);
+ assert.match(readback,/Right wing: Not targeted/);
+ assert.match(readback,/Analytics: Not targeted/);
+ console.log('PASS off-season MLB delivery check over existing boards, current-command-only receipts, untargeted screen labels, no fake scoring, cleanup and unchanged assignments');
+
+
 }finally{for(const ctx of contexts)await ctx.close();await browser.close();}
