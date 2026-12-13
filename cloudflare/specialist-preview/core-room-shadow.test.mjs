@@ -59,3 +59,15 @@ test('scoreboard outage does not disable ordinary Core/Summary comparison or rep
  h.board(102);h.set(9000,[a,b],[a,b]);
  assert.deepEqual((await h.service.get('nba',event)).scoreboardCorroborated,[]);
 });
+
+test('upstream 403 is classified and respected with a five-minute cooldown',async()=>{
+ let now=1000,requests=0;
+ const service=new CoreRoomShadow({clock:()=>now,read:async url=>{requests++;if(url.includes('sports.core.api.espn.com'))throw Error('Upstream HTTP 403');return {};}});
+ await assert.rejects(service.get('nba',event),e=>e.shadowCode==='core_http_403');
+ const count=requests;now+=60000;
+ await assert.rejects(service.get('nba',event),e=>e.shadowCode==='core_http_403');
+ assert.equal(requests,count);
+ now+=240001;
+ await assert.rejects(service.get('nba',event),e=>e.shadowCode==='core_http_403');
+ assert.ok(requests>count);
+});
