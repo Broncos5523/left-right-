@@ -1,0 +1,42 @@
+name: Verify live sports recovery independently
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-specialist-recovery-live.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify normal feed and independently report specialist availability
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const root='https://man-cave-room-feed.broncos5523.workers.dev';
+          async function read(path){
+            try{
+              const r=await fetch(root+path,{signal:AbortSignal.timeout(15000),headers:{Origin:'https://broncos5523.github.io'}});
+              const p=await r.json();
+              const result={path,status:r.status,ok:p.ok,reason:p.reason,error:p.error,source:p.provider?.source||p.source,fastEvents:p.provider?.fastEvents??p.fastEvents,game:p.event||p.espnId,nhlId:p.nhlId,officialPlays:p.play?.plays?.length,scoreboardCorroborated:Array.isArray(p.scoreboardCorroborated)};
+              console.log('LIVE_RESULT',JSON.stringify(result));return {r,p};
+            }catch(e){console.log('LIVE_FAILED',path,String(e).slice(0,150));return null;}
+          }
+          const h=await read('/health');assert.equal(h?.r.status,200);assert.equal(h.p.leagues.length,7);assert.equal(h.p.fastEvents,false);
+          let normal=true;
+          for(const [league,event] of [['nba','401909456'],['nfl','401873109'],['nhl','401892893']]){
+            const d=await read('/sync/'+league+'/'+event);
+            normal=normal&&d?.r.status===200&&String(d?.p.summary?.header?.id)===event&&d?.p.provider?.fastEvents===false;
+          }
+          const nhl=await read('/nhl-official/401892893');
+          const official=nhl?.r.status===200&&nhl.p.nhlId==='2026020498'&&nhl.p.source==='nhl-official'&&nhl.p.play?.plays?.length>0;
+          for(const [league,event] of [['nba','401909456'],['nfl','401873109']])await read('/core-shadow/'+league+'/'+event);
+          console.log('RECOVERY_SUMMARY',JSON.stringify({normal,official,fastTakeoversEnabled:false}));
+          assert.ok(normal,'Normal synchronized feed verification failed');
+          assert.ok(official,'Official NHL recovery not verified');
+          JS
