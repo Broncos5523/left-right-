@@ -1,4 +1,4 @@
-name: Retrieve Hockey Summary Project 1987–88 playoff index for cross-check
+name: Retrieve Hockey Summary Project 1987–88 playoff index using playoff year for cross-check
 on:
   push:
     branches: [encyclopedia-historical-data]
@@ -39,11 +39,11 @@ jobs:
                   if tag=="form":self.playoff=False
           parser=Parser();parser.feed(b.decode(errors="replace"))
           out=pathlib.Path("hsp-1987-playoffs");out.mkdir()
-          matches=[v if v is not None else t.strip() for v,t in parser.options if "1987" in t or (v and "1987" in v)]
+          matches=[v if v is not None else t.strip() for v,t in parser.options if (v or t.strip())=="1988"]
           report={"sourceRun":49043454937,"selectedOptions":matches,"attribution":m["requiredAttribution"],"productionPromotionAllowed":False}
           ua="ManCaveSportsBookHistoryAudit/1.0";url="https://www.flyershistory.com/cgi-bin/hsppogames.cgi"
           try:
-              assert len(matches)==1
+              assert matches==["1988"]
               rp=urllib.robotparser.RobotFileParser()
               try:
                   with urllib.request.urlopen(urllib.request.Request("https://www.flyershistory.com/robots.txt",headers={"User-Agent":ua}),timeout=25) as f:rp.parse(f.read().decode(errors="replace").splitlines())
