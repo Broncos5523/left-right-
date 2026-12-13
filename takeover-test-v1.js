@@ -8,6 +8,7 @@ const leagueOf=v=>v?.type==='team'?String(v.game||'').split('-')[0].replace(/^nc
 const kindOf=v=>v?.type==='analytics'||location.pathname.endsWith('/analytics-tv.html')?'analytics':'wing';
 const assignmentKey=v=>JSON.stringify([v?.type||'',v?.game||'',v?.league||'',String(v?.eventId||''),String(v?.updatedAt||'')]);
 const canPreview=v=>!!v?.type&&['team','analytics','broncos-legends','broncos-moments','gta-map','gta-gallery','upcoming','live','wrestling','rotation','gta6','gta-neon','gta-street','gta-crew','gta-firefight'].includes(v.type);
+const canPreviewTest=(league,effect,v)=>canPreview(v)&&(league==='nhl'||(league==='mlb'&&effect==='receipt'));
 const supports=(league,effect,kind)=>!!catalog[league]?.some(([id])=>id===effect)&&(!(league==='nba'||league==='cbb'||league==='wnba')||kind==='wing');
 const label=(league,effect)=>catalog[league]?.find(([id])=>id===effect)?.[1]||'Delivery check';
 const seen=new Set();let current=null,timer=0,stop=null,clockOffset=0,roomOffset=0,roomRTT=null,report=null,calibrating=null;
@@ -38,7 +39,7 @@ function show(c,v){
  const f=frame();if(!f||f.hidden||f.classList.contains('hidden'))return;
  let doc,w,url;try{doc=f.contentDocument;w=f.contentWindow;if(!doc?.body||!w)return;url=new URL(doc.location.href)}catch{return}
  const eid=url.searchParams.get('eventId')||url.searchParams.get('event');
- const preview=c.preview===true&&c.league==='nhl'&&c.assignmentKey===assignmentKey(v)&&canPreview(v);
+ const preview=c.preview===true&&c.assignmentKey===assignmentKey(v)&&canPreviewTest(c.league,c.effect,v);
  if((!preview&&String(eid)!==String(v.eventId))||url.origin!==location.origin||!supports(c.league,c.effect,kindOf(v)))return;
  if(doc.querySelector('.tdfx,.nhlgfx,#nbaFlash.active,#wingFxTakeover'))return; // never cover a live celebration
  const k=kindOf(v),e=c.effect,league=c.league,full=durationOf(league,e),elapsed=Math.max(0,testNow(c)-c.at);let remove=()=>{},duration=full-elapsed,selector='';if(duration<=0)return;
@@ -59,19 +60,19 @@ function show(c,v){
  if(selector&&!doc.querySelector(selector)){remove();return}
  alignAnimations(selector?doc.querySelector(selector):null,elapsed);
  // Clearly distinguish every synthetic effect from a real sporting event.
- const badge=doc.createElement('div');badge.id='mancaveTakeoverTestBadge';badge.textContent='TEST ONLY · R6 · '+league.toUpperCase()+' · '+label(league,e).toUpperCase()+' · '+Math.round(elapsed)+'ms late';
+ const badge=doc.createElement('div');badge.id='mancaveTakeoverTestBadge';badge.textContent='TEST ONLY · R7 · '+league.toUpperCase()+' · '+label(league,e).toUpperCase()+' · '+Math.round(elapsed)+'ms late';
  badge.style.cssText='position:fixed;z-index:2147483647;top:3px;left:50%;transform:translateX(-50%);padding:6px 12px;background:#ffd54a;color:#111;font:bold 14px Arial,sans-serif;white-space:nowrap;border-radius:3px;pointer-events:none';
  doc.body.appendChild(badge);
  let done=false;stop=()=>{if(done)return;done=true;badge.remove();if(typeof remove==='function')remove()};
  timer=setTimeout(()=>{stop?.();stop=null;timer=0},Math.max(0,c.at+full-testNow(c)));
  g.__ManCaveTakeoverTest={id:c.id,league,effect:e,at:testNow(c),localAt:Date.now(),scheduledAt:c.at,lateMs:Math.max(0,testNow(c)-c.at),mode:selector?'renderer':'delivery-only'};
- receipt(c,'mounted',{lateMs:g.__ManCaveTakeoverTest.lateMs});
+ receipt(c,'mounted',{lateMs:g.__ManCaveTakeoverTest.lateMs,mode:g.__ManCaveTakeoverTest.mode});
 }
 async function receive(v){
  const c=v?.fxTest;
  const assignment=assignmentKey(v);
  if(current&&current.assignment!==assignment){cleanup();current=null}
- const preview=c?.preview===true&&c.league==='nhl'&&canPreview(v)&&c.assignmentKey===assignment;
+ const preview=c?.preview===true&&canPreviewTest(c.league,c.effect,v)&&c.assignmentKey===assignment;
  if(!c||!catalog[c.league]||(!preview&&(leagueOf(v)!==c.league||String(v.eventId)!==String(c.eventId)))||!supports(c.league,c.effect,kindOf(v)))return;
  if(typeof c.id!=='string'||!/^[a-z0-9-]{8,80}$/i.test(c.id)||!Number.isFinite(c.at)||!Number.isFinite(c.expires)||c.expires-c.at>30000||seen.has(c.id)||(!['room',undefined].includes(c.clock)))return;
  try{if(sessionStorage.getItem('mancave-last-fx-test')===c.id)return;sessionStorage.setItem('mancave-last-fx-test',c.id)}catch{}
@@ -88,6 +89,6 @@ async function receive(v){
  };
  timer=setTimeout(fire,Math.max(0,c.at-testNow(c)));
 }
-g.ManCaveTakeoverTest=Object.freeze({catalog,leagueOf,kindOf,supports,label,receive,assignmentKey,canPreview,setClockOffset,serverNow,durationOf,calibrate,testReceipt:()=>report?{...report}:null,revision:6});
+g.ManCaveTakeoverTest=Object.freeze({catalog,leagueOf,kindOf,supports,label,receive,assignmentKey,canPreview,canPreviewTest,setClockOffset,serverNow,durationOf,calibrate,testReceipt:()=>report?{...report}:null,revision:7});
 g.addEventListener('pagehide',cleanup);
 })(window);
