@@ -7,7 +7,7 @@ function seconds(v){const m=String(v??'').match(/^(\d{1,2}):(\d{2})$/);return m&
 function key(team,period,remaining){return team+':'+period+':'+remaining}
 function add(map,id,team,period,remaining){
  if(!id||!team||!Number.isInteger(period)||period<1||remaining===null||remaining>1200)return;
- const k=key(team,period,remaining);if(map.has(k)&&map.get(k).id!==String(id)){map.set(k,null);return}
+ const k=key(team,period,remaining);if(map.has(k)&&map.get(k)?.id!==String(id)){map.set(k,null);return}
  map.set(k,{id:String(id),team,period,remaining});
 }
 function espnGoals(d,event,expected){
