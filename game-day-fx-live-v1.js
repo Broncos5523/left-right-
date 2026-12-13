@@ -28,11 +28,12 @@ function settings(league){
  const enabled=override==='1'||(override!=='0'&&config.enabled!==false);
  return {enabled,delay:clamp(!hockey&&qs.has('tdDelay')?qs.get('tdDelay'):config.delay)};
 }
-// Physical display calibration is NHL-only and affects only the Analytics
-// takeover, not the game snapshot, scoreboard, or the user's master delay.
+// Independent physical display calibration, applied only to the Analytics
+// takeover release, never to game snapshots or the master broadcast delay.
 function displayOffset(league){
- const raw=g.ManCaveNHLConfig?.analyticsOffsetMs;
- return league==='nhl'&&location.pathname.endsWith('/analytics-tv.html')&&Number.isFinite(raw)?Math.max(0,Math.min(3000,Math.round(raw))):0;
+ if(!location.pathname.endsWith('/analytics-tv.html'))return 0;
+ const raw=league==='nhl'?g.ManCaveNHLConfig?.analyticsOffsetMs:league==='nfl'?g.ManCaveTDConfig?.nflAnalyticsOffsetMs:league==='cfb'?g.ManCaveTDConfig?.cfbAnalyticsOffsetMs:0;
+ return Number.isFinite(raw)?Math.max(0,Math.min(3000,Math.round(raw))):0;
 }
 function renderer(){return game?.league==='nhl'?g.ManCaveNHLGoalFX:g.ManCaveTouchdownFX}
 function clearQueue(){
