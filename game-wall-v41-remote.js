@@ -124,22 +124,28 @@ window.ManCaveTakeoverTestSettings={render:fxTestRender};
 
 const nhlKey='mancave-nhl-goal-fx-settings-v1';
 let nhlEnabled=true,nhlBusy=false,nhlStatus='';
+const nhlOffsetKey='mancave-nhl-analytics-offset-v1',nhlOffsets=[0,1000,1200,1300,1400,1500,1800,2000,2500,3000];
+let nhlOffset=0;try{const n=Number(localStorage.getItem(nhlOffsetKey));if(nhlOffsets.includes(n))nhlOffset=n}catch(e){}
 try{const stored=localStorage.getItem(nhlKey);if(stored!==null)nhlEnabled=stored!=='0'}catch(e){}
 const nhlAssignment=v=>!!v&&((v.type==='team'&&String(v.game||'').startsWith('nhl-'))||(v.type==='analytics'&&v.league==='NHL'));
 function nhlRender(){
  const node=document.getElementById('nhlGoalFXSettings');if(!node)return;
  const blocked=!state.user||state.user.isAnonymous||nhlBusy;
  node.innerHTML='<div class="settingsHeading"><strong>NHL goal celebrations</strong><span>Automatic · visual only</span></div><label style="display:flex;align-items:center;gap:10px;color:#f2f6fb;font-weight:bold;padding:10px 0"><input type="checkbox" id="nhlfxEnable" '+(nhlEnabled?'checked':'')+(blocked?' disabled':'')+'> Enable synchronized goals</label><p style="color:#a7c4d7;font-size:11px;line-height:1.4" role="status">'+safe(nhlStatus||'Automatic goals, power-play goals and hat tricks with team logo and event-specific effects. Both wings + 32″ Analytics; regular goals 8s, power-play goals 5s, hat tricks 10s. Shared-clock timing follows LIVE SYNC above. Visual only.')+'</p><a href="./nhl-goal-fx-preview.html" target="_blank" rel="noopener noreferrer" style="color:#8dd3ff;font-size:12px">Open animation preview</a>';
+ const calibration=document.createElement('div');calibration.style.cssText='margin-top:12px;display:grid;gap:6px';calibration.innerHTML='<label>Live NHL Analytics timing correction<select id="nhlLiveAnalyticsOffset" '+(blocked?'disabled':'')+'>'+nhlOffsets.map(ms=>'<option value="'+ms+'"'+(ms===nhlOffset?' selected':'')+'>'+(ms===0?'Off — common start':ms===1300?'Delay Analytics 1300 ms (calibrated)':'Delay Analytics '+ms+' ms')+'</option>').join('')+'</select></label><p style="font-size:11px;color:#a7c4d7">NHL automatic takeovers only. Scoreboards and master Live Sync stay unchanged. New events use the saved value.</p>';
+ node.appendChild(calibration);
+ node.querySelector('#nhlLiveAnalyticsOffset').onchange=e=>nhlSave(nhlEnabled,Number(e.target.value));
  node.querySelector('#nhlfxEnable').onchange=e=>nhlSave(e.target.checked);
 }
-async function nhlSave(next){
+async function nhlSave(next,offset=nhlOffset){
  if(!state.user||state.user.isAnonymous||nhlBusy)return;
+ if(!nhlOffsets.includes(offset))return;
  nhlBusy=true;nhlStatus='Applying…';nhlRender();const patch={};
- for(const side of ['left','right','analytics'])if(nhlAssignment(state[side]))patch[side+'/nhlGoalFX']={enabled:next};
- try{if(Object.keys(patch).length)await update(ref(db,'screens'),patch);nhlEnabled=next;try{localStorage.setItem(nhlKey,next?'1':'0')}catch(e){}nhlStatus=next?'Enabled for current and future NHL assignments.':'Disabled for current and future NHL assignments.'}
+ for(const side of ['left','right','analytics'])if(nhlAssignment(state[side]))patch[side+'/nhlGoalFX']={enabled:next,analyticsOffsetMs:offset};
+ try{if(Object.keys(patch).length)await update(ref(db,'screens'),patch);nhlEnabled=next;nhlOffset=offset;try{localStorage.setItem(nhlKey,next?'1':'0');localStorage.setItem(nhlOffsetKey,String(offset))}catch(e){}nhlStatus=(next?'Enabled':'Disabled')+' for current and future NHL assignments. Analytics correction: +'+offset+' ms.'}
  catch(e){nhlStatus='Not saved: '+(e.code||e.message)}finally{nhlBusy=false;nhlRender()}
 }
-function nhlFor(v){return nhlAssignment(v)?{...v,nhlGoalFX:{enabled:nhlEnabled}}:v}
+function nhlFor(v){return nhlAssignment(v)?{...v,nhlGoalFX:{enabled:nhlEnabled,analyticsOffsetMs:nhlOffset}}:v}
 window.ManCaveNHLSettings={render:nhlRender};
 
 
