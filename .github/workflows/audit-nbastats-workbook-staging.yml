@@ -10,7 +10,7 @@ jobs:
   inspect:
     if: github.ref == 'refs/heads/encyclopedia-historical-data'
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - name: Inspect bounded source workbook metadata without redistribution
         run: |
@@ -27,7 +27,7 @@ jobs:
               robot.parse([])
           ns={"x":"http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
           assets=[];stopped=None
-          for name in ("gamelogsNBA1946.47-1955.56.xlsx","gamelogsABA.xlsx","gamelogsNBL.xlsx"):
+          for name in ("gamelogsNBA1946.47-1965.66.xlsx","gamelogsABA.xlsx","gamelogsNBL.xlsx"):
               url=base+"/01NbaAbaNblAbl/05-GameLogs/"+name
               if not robot.can_fetch(ua,url):stopped="robots_disallowed";break
               try:
