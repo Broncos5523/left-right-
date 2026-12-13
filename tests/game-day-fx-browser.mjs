@@ -59,7 +59,7 @@ async function context(viewport={width:1920,height:1080},initial={}){
 }
 async function until(page,condition,arg){
  for(let n=0;n<150;n++){if(await page.evaluate(condition,arg))return;await new Promise(resolve=>setTimeout(resolve,20));}
- throw Error('Timed out waiting for FX fixture state: '+await page.evaluate(()=>JSON.stringify(window.ManCaveGameDayFX?.getState())));
+ throw Error('Timed out waiting for FX fixture state: '+await page.evaluate(()=>JSON.stringify({game:window.ManCaveGameDayFX?.getState(),test:window.ManCaveTakeoverTest?.testReceipt?.(),revision:window.ManCaveTakeoverTest?.revision,localNow:Date.now(),mounted:window.__ManCaveTakeoverTest,location:location.pathname})));
 }
 async function advance(pages,ms){
  while(ms>0){const step=Math.min(ms,1000);mockNow+=step;await Promise.all(pages.map(p=>p.clock.fastForward(step)));await new Promise(resolve=>setTimeout(resolve,12));ms-=step;}
@@ -698,7 +698,10 @@ try{
   await p.clock.setSystemTime(new Date(mockNow+skew));
   await p.evaluate(()=>window.__MOCK_ASSIGN__['.info/serverTimeOffset'](0));
   await assign(p,side,{...value,fxTest:{...write.value[side+'/fxTest'],at:mockNow+2000,expires:mockNow+17000}});
-  await until(p,()=>window.ManCaveTakeoverTest.testReceipt()?.stage==='scheduled');
+  await until(p,()=>!!window.ManCaveTakeoverTest.testReceipt());
+  const receipt=await p.evaluate(()=>window.ManCaveTakeoverTest.testReceipt());
+  console.log('R6 CLOCK RECEIPT',side,JSON.stringify(receipt),'server',mockNow);
+  assert.equal(receipt.stage,'scheduled',side+' calibration/assignment must succeed');
  }
  await advance(testPages,2000);
  for(const p of testPages){await until(p,()=>!!window.__ManCaveTakeoverTest);assert.equal(await p.frameLocator('#board').locator('.nhlgfx').count(),1);assert.match(await p.frameLocator('#board').locator('#mancaveTakeoverTestBadge').textContent(),/TEST ONLY/);assert.equal(await p.evaluate(()=>window.__ManCaveTakeoverTest.effect),'hat');}
