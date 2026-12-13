@@ -1,0 +1,34 @@
+name: Acquire historical NFL playoffs in one pass
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/acquire-nfl-historical-playoffs.py
+      - .github/workflows/acquire-nfl-historical-playoffs.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nfl-historical-playoff-acquisition
+  cancel-in-progress: false
+jobs:
+  acquire:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up HTML parser
+        run: python3 -m pip install beautifulsoup4
+      - name: Index all playoff seasons and existing statistics
+        run: python3 scripts/build-nfl-playoff-coverage.py --output reports/baseline-coverage.json
+      - name: Attempt every missing historical playoff box
+        run: python3 scripts/acquire-nfl-historical-playoffs.py --coverage reports/baseline-coverage.json --output reports/historical-playoff-candidates.json
+      - name: Upload review candidates and unresolved report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nfl-historical-playoff-acquisition-review
+          path: reports/*.json
+          retention-days: 14
+          if-no-files-found: warn
