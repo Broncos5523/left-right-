@@ -4,12 +4,21 @@
 <body><main><h1>MAN CAVE SPORTS BOOK</h1><h2>LIVE FEED SPEED LAB · READ ONLY</h2><p>Compare when providers first report the same event. This does not send commands, trigger takeovers or change broadcast sync. Keep this page open during a game; monitoring stops when closed. Reported leads are observations at a four-second sampling cadence, not broadcast latency.</p>
 <section><label>League<select id="league"><option value="nfl">NFL</option><option value="cfb">NCAA Football</option><option value="nba">NBA</option><option value="cbb">NCAA Basketball</option><option value="wnba">WNBA</option><option value="nhl">NHL</option><option value="mlb">MLB</option></select></label><label>ESPN game ID<input id="event" inputmode="numeric" placeholder="Numeric game ID" pattern="[0-9]{5,15}"></label><button id="games">Find games today</button><label>Choose matchup<select id="matchup"><option value="">Enter game ID or load games</option></select></label><button id="start">Start timing comparison</button><button class="secondary" id="stop" disabled>Stop</button><p id="status" role="status">Idle — no feed requests running.</p></section>
 <section id="score"><h2>ESPN scoreboard vs detailed summary</h2><div class="value">—</div><p>Awaiting samples.</p><div class="results"></div></section><section id="hockey" hidden><h2>Official NHL goals vs ESPN</h2><div class="value">—</div><p>Awaiting samples.</p><div class="results"></div></section>
-<section><button id="export" class="secondary" disabled>Copy measured results</button><p>Positive lead = alternative source first. Negative = ESPN summary first. A baseline is not an event measurement. No earlier event is assumed to be confirmed for display.</p></section></main>
+<section id="baseball" hidden><h2>Official MLB score feed vs ESPN</h2><div class="value">—</div><p>Awaiting samples.</p><div class="results"></div></section><section id="push" hidden><h2>MLB Gameday push probe</h2><p id="pushStatus">Waiting for verified MLB game identity.</p><button id="pushStart" disabled>Connect to game notifications</button><div id="pushCount" class="value">0 notifications</div><p>Notification timing only. A message is not proof of a run, pitch or confirmed play. No TV effects.</p></section><section><button id="export" class="secondary" disabled>Copy measured results</button><p>Positive lead = alternative source first. Negative = ESPN summary first. A baseline is not an event measurement. No earlier event is assumed to be confirmed for display.</p></section></main>
 <script>
 'use strict';
 const root='https://man-cave-room-feed.broncos5523.workers.dev',sports={nfl:'football/nfl',cfb:'football/college-football',nba:'basketball/nba',cbb:'basketball/mens-college-basketball',wnba:'basketball/wnba',nhl:'hockey/nhl',mlb:'baseball/mlb'};
 const $=id=>document.getElementById(id),status=s=>$('status').textContent=s;
 let generation=0,timer=0,active=false,selection=null,results={},controller=null;
+let socket=null,heartbeat=0,mlbPk=null,pushMessages=[],pushIds=new Set();
+function closePush(){clearInterval(heartbeat);heartbeat=0;if(socket){const old=socket;socket=null;try{old.close()}catch{}}$('pushStart').disabled=!active||!mlbPk;}
+function resetPush(){closePush();mlbPk=null;pushMessages=[];pushIds.clear();$('pushStart').disabled=true;$('pushCount').textContent='0 notifications';$('pushStatus').textContent='Waiting for verified MLB game identity.';}
+$('pushStart').onclick=()=>{if(!active||selection?.league!=='mlb'||!/^\\d{5,15}$/.test(mlbPk||'')||socket)return;const gen=generation,pk=mlbPk;let ws;try{ws=new WebSocket('wss://ws.statsapi.mlb.com/api/v1/game/push/subscribe/gameday/'+pk)}catch(e){$('pushStatus').textContent='Connection unavailable: '+e.message;return;}socket=ws;$('pushStart').disabled=true;$('pushStatus').textContent='Connecting to MLB Gameday…';
+ const current=()=>active&&generation===gen&&socket===ws;
+ ws.onopen=()=>{if(!current())return;$('pushStatus').textContent='Connected — awaiting live game notifications.';heartbeat=setInterval(()=>{if(current()&&ws.readyState===WebSocket.OPEN)try{ws.send('Gameday5')}catch{}},30000)};
+ ws.onmessage=e=>{if(!current()||typeof e.data!=='string'||e.data.length>65536)return;let d;try{d=JSON.parse(e.data)}catch{return}if(!d||typeof d!=='object'||Array.isArray(d))return;const updateId=String(d.updateId??d.UpdateId??'');if(!updateId||updateId.length>160||pushIds.has(updateId))return;pushIds.add(updateId);if(pushIds.size>500)pushIds.delete(pushIds.values().next().value);pushMessages.push({updateId,receivedAt:Date.now(),verifiedForDisplay:false});if(pushMessages.length>500)pushMessages.shift();$('pushCount').textContent=pushMessages.length+' unique notifications (retained)';$('pushStatus').textContent='Last notification: '+new Date().toLocaleTimeString();};
+ ws.onerror=()=>{if(current())$('pushStatus').textContent='Connection error — the polling probes remain independent.'};ws.onclose=e=>{if(!current())return;closePush();$('pushStatus').textContent='Disconnected (code '+e.code+'). No automatic reconnect.';};
+};
 const ms=n=>(n>0?'+':'')+(n/1000).toFixed(2)+' s';
 function draw(id,packet,key,rows){
  const el=$(id),v=el.querySelector('.value'),p=el.querySelector('p'),box=el.querySelector('.results');
@@ -23,18 +32,20 @@ function draw(id,packet,key,rows){
  box.append(table);
 }
 async function get(url,signal){const r=await fetch(url,{signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
-function stop(){active=false;generation++;clearTimeout(timer);controller?.abort();$('start').disabled=false;$('stop').disabled=true;$('league').disabled=false;$('event').disabled=false;$('matchup').disabled=false;$('games').disabled=false;}
+function stop(){active=false;generation++;clearTimeout(timer);controller?.abort();closePush();$('start').disabled=false;$('stop').disabled=true;$('league').disabled=false;$('event').disabled=false;$('matchup').disabled=false;$('games').disabled=false;}
 async function poll(gen){
  if(!active||gen!==generation)return;
  controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);
  const tasks=[['score','/score-shadow/'+selection.league+'/'+selection.event,'scoreboardLeadMs']];
  if(selection.league==='nhl')tasks.push(['hockey','/nhl-goal-shadow/'+selection.event,'officialLeadMs']);
+ if(selection.league==='mlb')tasks.push(['baseball','/mlb-score-shadow/'+selection.event,'officialLeadMs']);
  const outcomes=await Promise.allSettled(tasks.map(async([id,path,key])=>{
   const d=await get(root+path,controller.signal);if(!active||gen!==generation)return;
   if(d.ok!==true||String(d.event)!==selection.event||d.fastEvents!==false||!Array.isArray(d.matched)||!Number.isFinite(d.observedAt))throw Error('Invalid probe packet');
   const map=results[id].rows;if(d.baseline)map.clear();
   for(const item of d.matched){if(item.verifiedForDisplay===false&&Number.isFinite(item[key]))map.set(item.scoreKey||item.key,item)}
   results[id].packet=d;draw(id,d,key,map);
+  if(id==='baseball'&&/^\\d{5,15}$/.test(String(d.mlbGamePk))){if(mlbPk&&mlbPk!==String(d.mlbGamePk))resetPush();mlbPk=String(d.mlbGamePk);if(d.state==='post'){closePush();$('pushStart').disabled=true;$('pushStatus').textContent='Game complete — push test requires a live game.'}else if(!socket){$('pushStart').disabled=d.state!=='in';$('pushStatus').textContent=d.state==='in'?'Verified game '+mlbPk+' — ready to connect.':'Awaiting live game.'}}
  }));
  clearTimeout(timeout);if(!active||gen!==generation)return;
  const errors=outcomes.map((x,i)=>x.status==='rejected'?tasks[i][0]+': '+x.reason.message:null).filter(Boolean);
@@ -52,11 +63,11 @@ $('games').onclick=async()=>{try{
 $('matchup').onchange=()=>{$('event').value=$('matchup').value};
 $('league').onchange=()=>{$('matchup').replaceChildren(new Option('Load games for selected league',''));$('event').value=''};
 $('start').onclick=()=>{const event=$('event').value.trim(),league=$('league').value;if(!/^\d{5,15}$/.test(event)){status('Enter a valid numeric ESPN game ID.');return}
- stop();selection={league,event};results={score:{rows:new Map(),packet:null},hockey:{rows:new Map(),packet:null}};
- for(const id of ['score','hockey']){const el=$(id);el.querySelector('.value').textContent='Awaiting samples';el.querySelector('p').textContent='Starting new baseline';el.querySelector('.results').replaceChildren();}
- $('hockey').hidden=league!=='nhl';active=true;$('start').disabled=true;$('stop').disabled=false;for(const id of ['league','event','matchup','games'])$(id).disabled=true;
+ stop();selection={league,event};results={score:{rows:new Map(),packet:null},hockey:{rows:new Map(),packet:null},baseball:{rows:new Map(),packet:null}};resetPush();$('export').disabled=true;
+ for(const id of ['score','hockey','baseball']){const el=$(id);el.querySelector('.value').textContent='Awaiting samples';el.querySelector('p').textContent='Starting new baseline';el.querySelector('.results').replaceChildren();}
+ $('hockey').hidden=league!=='nhl';$('baseball').hidden=league!=='mlb';$('push').hidden=league!=='mlb';active=true;$('start').disabled=true;$('stop').disabled=false;for(const id of ['league','event','matchup','games'])$(id).disabled=true;
  status('Starting read-only probe…');poll(generation)};
 $('stop').onclick=()=>{stop();status('Stopped. Results retained until a new comparison starts.')};
-$('export').onclick=async()=>{if(!selection)return;const report={...selection,exportedAt:new Date().toISOString(),sources:Object.fromEntries(Object.entries(results).map(([k,v])=>[k,{matched:[...v.rows.values()],latest:v.packet}]))};const value=JSON.stringify(report,null,2);try{await navigator.clipboard.writeText(value);status('Measured results copied.')}catch{const pre=document.createElement('pre');pre.textContent=value;document.querySelector('main').append(pre);status('Clipboard unavailable; results displayed below.')}};
+$('export').onclick=async()=>{if(!selection)return;const report={...selection,exportedAt:new Date().toISOString(),sources:Object.fromEntries(Object.entries(results).map(([k,v])=>[k,{matched:[...v.rows.values()],latest:v.packet}])),mlbPush:{gamePk:mlbPk,notifications:pushMessages}};const value=JSON.stringify(report,null,2);try{await navigator.clipboard.writeText(value);status('Measured results copied.')}catch{const pre=document.createElement('pre');pre.textContent=value;document.querySelector('main').append(pre);status('Clipboard unavailable; results displayed below.')}};
 window.addEventListener('pagehide',stop);
 </script></body></html>
