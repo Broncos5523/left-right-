@@ -261,3 +261,43 @@ test('Core shadow routes are isolated, read-only and restricted to NBA/NFL',asyn
  assert.equal((await worker.fetch(request('/core-shadow/nba/'+event,{headers:{Origin:'https://untrusted.invalid'}}),env)).status,403);
  assert.equal((await worker.fetch(request('/core-shadow/nba/'+event),{})).status,503);
 });
+
+test('NHL independent goal shadow measures first observed live goals, ignores history and resets on corrections',async()=>{
+ const {NhlGoalShadow}=await import('../specialist-preview/nhl-goal-shadow.mjs');
+ const event='401892893',id=2026020498,start='2026-12-10T02:30:00Z';
+ const teamA={id:28,abbrev:'SJS'},teamH={id:26,abbrev:'LAK'};
+ let now=1800000000000,eGoals=[],nGoals=[],calls=0,denied=false;
+ const eGoal=(id,time)=>({id,type:{text:'Goal'},scoringPlay:true,team:{id:'18'},period:{number:2},clock:{displayValue:time}});
+ const nGoal=(id,time)=>({eventId:id,typeDescKey:'goal',details:{eventOwnerTeamId:28},periodDescriptor:{number:2,periodType:'REG'},timeRemaining:time});
+ const nhlBase={id,startTimeUTC:start,awayTeam:teamA,homeTeam:teamH};
+ const read=async url=>{
+  calls++;
+  if(denied&&url.endsWith('/play-by-play'))throw Error('Upstream HTTP 403');
+  if(url.includes('summary?event='))return {header:{id:event,competitions:[{date:start,status:{type:{state:'in'}},competitors:[{homeAway:'away',team:{id:'18',abbreviation:'SJ'}},{homeAway:'home',team:{id:'8',abbreviation:'LA'}}]}]},plays:eGoals};
+  if(url.includes('/schedule/'))return {gameWeek:[{games:[nhlBase]}]};
+  if(url.endsWith('/play-by-play'))return {...nhlBase,gameState:'LIVE',plays:nGoals};
+  throw Error('Unexpected URL');
+ };
+ const shadow=new NhlGoalShadow({read,clock:()=>now});
+ eGoals=[eGoal('old','15:00')];nGoals=[nGoal(1,'15:00')];
+ const first=await Promise.all([shadow.get(event),shadow.get(event),shadow.get(event)]);
+ assert.equal(calls,3);assert.ok(first.every(p=>p.baseline&&p.matched.length===0&&p.fastEvents===false));
+ await shadow.get(event);assert.equal(calls,3);
+ now+=4000;nGoals.push(nGoal(2,'12:30'));let p=await shadow.get(event);
+ assert.equal(p.matched.length,0);assert.equal(p.unmatched[0].officialId,'2');assert.equal(p.unmatched[0].verifiedForDisplay,false);
+ now+=8000;eGoals.push(eGoal('new','12:30'));p=await shadow.get(event);
+ assert.equal(p.matched.length,1);assert.equal(p.matched[0].officialLeadMs,8000);assert.equal(p.matched[0].verifiedForDisplay,false);
+ now+=4000;nGoals.pop();p=await shadow.get(event);assert.equal(p.baseline,true);assert.equal(p.matched.length,0);
+ now+=4000;denied=true;await assert.rejects(()=>shadow.get(event),/403/);
+ const count=calls;now+=30000;await assert.rejects(()=>shadow.get(event),/cooling down/);assert.equal(calls,count);
+ now+=270000;denied=false;p=await shadow.get(event);assert.equal(p.baseline,true);assert.equal(p.matched.length,0);
+ await assert.rejects(()=>shadow.get('401892999'),/Invalid shadow game/);
+});
+test('NHL goal shadow uses an isolated namespace with no changes to the normal journal',async()=>{
+ const calls=[],env={GAME_FEEDS:{idFromName:x=>x,get:id=>({fetch:async()=>{calls.push(id);return json({id})}})}};
+ assert.equal((await worker.fetch(request('/nhl-goal-shadow/'+event),env)).status,200);
+ assert.equal((await worker.fetch(request('/feed/nhl/'+event),env)).status,200);
+ assert.deepEqual(calls,['nhl-goal-shadow:'+event,'nhl:'+event]);
+ assert.equal((await worker.fetch(request('/nhl-goal-shadow/'+event,{method:'POST'}),env)).status,405);
+ assert.equal((await worker.fetch(request('/nhl-goal-shadow/invalid'),env)).status,404);
+});
