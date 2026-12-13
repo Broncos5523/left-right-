@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Man Cave Sports Book — Scene Artwork</title><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}img{display:block;width:100%;height:100%;object-fit:fill;border:0}
+</style></head><body><img id="artwork" alt="" draggable="false"><script src="./custom-scenes-catalog.js?v=20261213-r1"></script><script>
+'use strict';
+const params=new URLSearchParams(location.search),scene=params.get('scene'),screen=params.get('screen'),asset=ManCaveSceneCatalog.asset(scene,screen),artwork=document.getElementById('artwork');
+if(asset){
+ artwork.style.objectFit=ManCaveSceneCatalog.displayFit;
+ artwork.onload=async()=>{try{await artwork.decode()}catch{}parent.postMessage({channel:'mancave-scene-artwork',scene,screen,transitionId:params.get('transitionId')||'',loaded:true,path:asset.path},location.origin)};
+ artwork.onerror=()=>parent.postMessage({channel:'mancave-scene-artwork',scene,screen,transitionId:params.get('transitionId')||'',loaded:false,path:asset.path},location.origin);
+ artwork.src='./'+asset.path;
+}
+</script></body></html>

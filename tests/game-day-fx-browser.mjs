@@ -8,7 +8,7 @@ export const db={},auth={currentUser:{uid:'fx-fixture',email:'fixture@example.in
 export const ref=(db,path)=>({path});
 export async function set(location,value){window.__MOCK_WRITES__.push({path:location.path,value});}
 export async function update(location,value){window.__MOCK_WRITES__.push({path:location.path,value});}
-export function onValue(location,callback){window.__MOCK_ASSIGN__[location.path]=value=>callback({val:()=>value});queueMicrotask(()=>callback({val:()=>window.__INITIAL_ASSIGNMENTS__[location.path.split('/').at(-1)]||null}));return ()=>{};}
+export function onValue(location,callback){const all=window.__MOCK_SUBSCRIPTIONS__??={},listeners=all[location.path]??=[];listeners.push(callback);window.__MOCK_ASSIGN__[location.path]=value=>{for(const listener of [...listeners])listener({val:()=>value})};queueMicrotask(()=>callback({val:()=>window.__INITIAL_ASSIGNMENTS__[location.path.split('/').at(-1)]||null}));return ()=>{const index=listeners.indexOf(callback);if(index>=0)listeners.splice(index,1)};}
 export function onAuthStateChanged(auth,callback){queueMicrotask(()=>callback(auth.currentUser));return ()=>{};}
 export async function signInAnonymously(){return {user:auth.currentUser};}
 export async function signInWithEmailAndPassword(){return {user:auth.currentUser};}

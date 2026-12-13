@@ -1,0 +1,55 @@
+import {db,auth,ref,update,onValue,onAuthStateChanged} from './firebase.js';
+const catalog=window.ManCaveSceneCatalog,sides=['left','right','analytics'],assignments={},ready=new Set(),receipts={};
+const restoreKey='mcsb-custom-scenes-previous-layout-v1';let user=null,busy=false,message='',clockOffset=0,clockReady=false,unsubs=[],restore=null;
+try{const saved=JSON.parse(localStorage.getItem(restoreKey)||'null');if(validRestore(saved))restore=saved}catch{}
+const allowed=new Set(['team','analytics','live','upcoming','rotation','wrestling','gta-gallery','gta6','gta-neon','gta-street','gta-crew','gta-firefight','gta-map','broncos-legends','broncos-moments']);
+function validRestore(v){return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).every(k=>sides.includes(k))&&sides.every(k=>v[k]===null||v[k]&&typeof v[k]==='object'&&v[k].type!=='scene-artwork')}
+function canSend(){return !!user&&!user.isAnonymous&&ready.size===3&&clockReady&&!busy&&!window.ManCaveBridge?.wingStatus?.().busy}
+function activeScene(){const values=sides.map(s=>assignments[s]);return values.every(v=>v?.type==='scene-artwork'&&v.scene===values[0]?.scene&&v.transitionId===values[0]?.transitionId)?values[0].scene:''}
+const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){
+ const node=document.getElementById('customScenes');if(!node)return;
+ const selected=activeScene(),scene=catalog.get(selected),loaded=sides.filter(side=>receipts[side]?.scene?.stage==='loaded'&&receipts[side].scene.transitionId===assignments[side]?.transitionId&&receipts[side].scene.scene===selected).length;
+ const status=message||(!user||user.isAnonymous?'Connect your controller to enable scenes.':ready.size!==3||!clockReady?'Loading your display assignments…':scene?scene.label+' · '+loaded+'/3 receivers report artwork loaded.':'Choose a scene to switch both wings and the 32″ display.');
+ node.className='customScenes';node.innerHTML='<h2>Custom Scenes</h2><p>One tap sets both wings and the 32″ landscape display.</p><div class="customSceneGrid">'+catalog.scenes.map(s=>'<button type="button" class="customSceneTile" data-custom-scene="'+s.id+'" aria-pressed="'+(selected===s.id)+'" '+(!canSend()?'disabled':'')+'><img src="./'+s.assets['landscape-32'].path+'" alt="" loading="eager" decoding="async"><strong>'+escape(s.label)+'</strong></button>').join('')+'</div><p class="customSceneStatus" role="status" aria-live="polite">'+escape(status)+'</p><div class="customSceneActions"><button type="button" data-custom-scene-restore '+(!canSend()||!restore?'disabled':'')+'>Return to previous layout</button>'+(!user||user.isAnonymous?'<a href="./command-center-2-controls.html?tab=settings&section=liveBridge">Connect controller</a>':'')+'</div><p class="customSceneMain">'+escape(scene?'Main TV: '+scene.mainProgramming+'. Select its source using your existing TV controls.':'Main TV programming uses your existing TV controls.')+'</p>';
+}
+function preloadScene(scene){return Promise.all(Object.values(scene.assets).map(asset=>new Promise((resolve,reject)=>{const img=new Image();img.onload=resolve;img.onerror=()=>reject(Error('Artwork could not load. Your displays were left unchanged.'));img.src='./'+asset.path})))}
+function restoreAssignment(v,now){if(v===null)return null;if(!allowed.has(v?.type))throw Error('Previous layout contains an unsupported board.');const {fxTest,receiverRefresh,...clean}=v;return {...clean,updatedAt:now}}
+async function selectScene(id){
+ if(!canSend())return;
+ const scene=catalog.get(id);if(!scene)return;
+ busy=true;message='Preparing '+scene.label+'…';render();
+ try{
+  await preloadScene(scene);
+  if(!user||user.isAnonymous||ready.size!==3)throw Error('Controller connection changed. Reconnect before selecting a scene.');
+  if(sides.every(k=>assignments[k]?.type!=='scene-artwork')){
+   const previous=Object.fromEntries(sides.map(k=>[k,assignments[k]??null]));
+   for(const value of Object.values(previous))if(value!==null&&!allowed.has(value.type))throw Error('Your current layout cannot be saved for automatic return.');
+   restore=JSON.parse(JSON.stringify(previous));try{localStorage.setItem(restoreKey,JSON.stringify(restore))}catch{}
+  }
+  const now=Math.round(Date.now()+clockOffset),transitionId='scene-'+now.toString(36)+'-'+crypto.randomUUID().replaceAll('-','').slice(0,12),upgrade=sides.filter(side=>receipts[side]?.scene?.revision!==catalog.revision),patch=catalog.assignments(id,{now,transitionId,transitionAt:now+(upgrade.length?6000:2200)});
+  // R8 receivers already understand this maintenance command. Upgrade only the
+  // selected three players whose reported code does not yet support scenes.
+  for(const side of upgrade)patch[side].receiverRefresh={id:'refresh-'+transitionId,at:now,expires:now+90000};
+  await update(ref(db,'screens'),patch);
+  message=scene.label+' sent to all three displays.';
+ }catch(e){message=String(e?.message||e)}finally{busy=false;render()}
+}
+async function restoreLayout(){
+ if(!canSend()||!restore)return;busy=true;message='Restoring previous layout…';render();
+ try{const now=Math.round(Date.now()+clockOffset),patch=Object.fromEntries(sides.map(side=>[side,restoreAssignment(restore[side],now)]));await update(ref(db,'screens'),patch);message='Previous layout restored.'}catch(e){message='Could not restore layout: '+String(e?.message||e)}finally{busy=false;render()}
+}
+document.addEventListener('click',event=>{const b=event.target.closest('[data-custom-scene],[data-custom-scene-restore]');if(!b)return;if(b.hasAttribute('data-custom-scene'))selectScene(b.dataset.customScene);else restoreLayout()});
+onValue(ref(db,'.info/serverTimeOffset'),snapshot=>{const n=snapshot.val();clockReady=Number.isFinite(n);if(clockReady)clockOffset=n;render()},()=>{clockReady=false;render()});
+onAuthStateChanged(auth,next=>{
+ user=next;unsubs.forEach(fn=>fn());unsubs=[];ready.clear();for(const key of sides)delete assignments[key];message='';
+ if(next&&!next.isAnonymous){
+  for(const side of sides)unsubs.push(onValue(ref(db,'screens/'+side),snapshot=>{assignments[side]=snapshot.val();ready.add(side);render();const v=assignments[side];if(v?.type==='scene-artwork')window.dispatchEvent(new CustomEvent('man-cave-board-update',{detail:{side,label:catalog.get(v.scene)?.label||'Scene artwork',assignment:v}}))},()=>{ready.delete(side);render()}));
+  unsubs.push(onValue(ref(db,'receiverStatus'),snapshot=>{const value=snapshot.val()||{};for(const side of sides)receipts[side]=value[side]||null;render()},()=>{}));
+ }
+ render();
+});
+window.ManCaveScenes=Object.freeze({render,selectScene,restoreLayout});
+// Existing page renderers create this mount point; no approved layout is replaced.
+new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.id==='customScenes'||n.querySelector?.('#customScenes')))))render()}).observe(document.body,{childList:true,subtree:true});
+render();

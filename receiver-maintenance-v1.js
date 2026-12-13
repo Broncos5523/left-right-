@@ -7,7 +7,7 @@ let side='',reporter=null,last='',timer=0,reportError='',connected=false,diagnos
 function report(){
  if(!reporter||!connected)return;
  const id=new URL(location.href).searchParams.get('receiverRefresh')||'';
- Promise.resolve().then(()=>reporter({revision,seenAt:now(),refreshId:validId(id)?id:'',diagnostics:g.ManCaveEventDiagnostics?.snapshot?.()||{schema:1,events:[],feed:{}}})).then(()=>{reportError=''}).catch(e=>{reportError=String(e?.code||e?.message||e)});
+ Promise.resolve().then(()=>reporter({revision,seenAt:now(),refreshId:validId(id)?id:'',diagnostics:g.ManCaveEventDiagnostics?.snapshot?.()||{schema:1,events:[],feed:{}},scene:g.ManCaveSceneReceiver?.status?.()||null})).then(()=>{reportError=''}).catch(e=>{reportError=String(e?.code||e?.message||e)});
 }
 function start(target,send){
  if(side)return;side=target;reporter=typeof send==='function'?send:null;

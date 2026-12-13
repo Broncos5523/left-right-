@@ -207,7 +207,7 @@ const thirdLabel=(v)=>{if(!v)return 'No Firebase assignment yet';
  if(v.type==='wrestling')return 'Inside the Squared Circle';
  if(v.type==='board')return thirdBoards.find(x=>x[0]===v.board)?.[1]||('Board '+String(v.board||'unknown'));
  return 'Other mode ('+(v.type||'unknown')+')';};
-function label(v){if(!v)return 'No Firebase assignment yet';return (v.type==='team'?(v.team||'Team')+' · player board':(descriptions[v.type]||'Unsupported mode'));}
+function label(v){if(!v)return 'No Firebase assignment yet';if(v.type==='scene-artwork')return window.ManCaveSceneCatalog?.get(v.scene)?.label||'Scene artwork';return (v.type==='team'?(v.team||'Team')+' · player board':(descriptions[v.type]||'Unsupported mode'));}
 function options(mode){return [['keep','Keep current'],['upcoming','Upcoming Games'],['live','Live Lookin · Live Games / Results'],['wrestling','Inside the Squared Circle'],['rotation','League Deep Dive · All 28 Sports Pages'],['gta-gallery','GTA VI Gallery · 19 pictures']].map(x=>
  '<option value="'+x[0]+'"'+(mode===x[0]?' selected':'')+'>'+x[1]+'</option>').join('');}
 function render(){
@@ -287,7 +287,7 @@ function listen(){
   unsubs.push(onValue(ref(db,'screens/'+path),snap=>{
     state[side]=snap.val();
     window.dispatchEvent(new CustomEvent('man-cave-board-update',{
-      detail:{side,label:side==='third'?thirdLabel(state[side]):side==='analytics'?(state.analytics?.type==='broncos-moments'?'Broncos Greatest Moments':state.analytics?.type==='gta-map'?'GTA VI · Leonida Map':state.analytics?.type==='analytics'?'Sports analytics · '+String(state.analytics.league||''):'No assignment'):label(state[side]),
+      detail:{side,label:side==='third'?thirdLabel(state[side]):side==='analytics'?(state.analytics?.type==='scene-artwork'?label(state.analytics):state.analytics?.type==='broncos-moments'?'Broncos Greatest Moments':state.analytics?.type==='gta-map'?'GTA VI · Leonida Map':state.analytics?.type==='analytics'?'Sports analytics · '+String(state.analytics.league||''):'No assignment'):label(state[side]),
      assignment:state[side]}
     }));
     if(!state.busy)state.message='Signed in · Saved Firebase assignments loaded (not TV receipts).';
