@@ -3,7 +3,7 @@
 import collections,csv,gzip,hashlib,json,pathlib
 SOURCES=[("nhl-inaugural-game-staging",4392,216),("nhl-1922-1926-game-staging",12821,554),("nhl-1927-1931-game-staging",30774,1137),("nhl-1932-1936-game-staging",34506,1106),("nhl-1937-1941-game-staging",30334,959),("nhl-1942-1946-game-staging",26405,859),("nhl-1947-1951-game-staging",36722,1072),("nhl-1952-1956-game-staging",39050,1130),("nhl-1957-1961-game-staging",40269,1133),("nhl-1962-1966-game-staging",40667,1139),("nhl-1967-playoff-game-staging",1461,40),("nhl-1968-index-playoffs-game-staging",2113,489),("nhl-1969-index-playoffs-game-staging",2180,490),("nhl-1970-1974-index-goalie-playoffs-game-staging",20283,3266),("nhl-1975-1979-index-goalie-playoffs-game-staging",24524,3929),("nhl-1980-1984-index-goalie-playoffs-game-staging",31131,4545),("nhl-1985-1989-index-goalie-playoffs-game-staging",34053,4609)]
 OUT=pathlib.Path("nhl-fifty-plus-1967-1989-playoffs-career-staging")
-FIELDS={"skater":("gamesPlayed","goals","assists","points","penaltyMinutes","gameWinningGoals"),"goalie":("gamesPlayed","gamesStarted","wins","losses","ties","goalsAgainst","shutouts","timeOnIce"),"team":("gamesPlayed","goalsFor","goalsAgainst","wins","losses","ties","points")}
+FIELDS={"skater":("gamesPlayed","goals","assists","points","penaltyMinutes","gameWinningGoals"),"goalie":("gamesPlayed","gamesStarted","wins","losses","ties","goalsAgainst","shutouts","timeOnIce","goals"),"team":("gamesPlayed","goalsFor","goalsAgainst","wins","losses","ties","points")}
 def write(name,header,rows):
     with gzip.open(OUT/name,"wt",encoding="utf-8",newline="") as f:
         w=csv.writer(f);w.writerow(header);w.writerows(rows)
@@ -108,6 +108,7 @@ def main():
                     if role!="team":people.add(p)
                     for metric in FIELDS[role]:
                         v=r.get(metric)
+                        if role=="goalie" and metric=="goals" and not (isinstance(v,int) and not isinstance(v,bool) and v>0):continue
                         if not isinstance(v,(int,float)) or isinstance(v,bool):continue
                         if metric!="timeOnIce" and (v<0 or int(v)!=v):
                             issues["invalid_numeric_field"]+=1;continue
@@ -115,7 +116,7 @@ def main():
                         scopes=[("season",y,""),("observed-period",0,"")] if role=="team" else [("season",y,""),("observed-period",0,""),("team-season",y,t),("team-observed-period",0,t)]
                         for scope,sy,team in scopes:
                             z=totals[(typ,role,scope,sy,team,p,metric)];z[0]+=v;z[1]+=1
-                        yield(y,typ,g,role,t,p,metric,v,"source-observed-scoring-reconciled")
+                        yield(y,typ,g,role,t,p,metric,v,"source_observed_goalie_goal_scoring_reconciled" if role=="goalie" and metric=="goals" else "source-observed-scoring-reconciled")
     special_coverage=collections.Counter()
     def special_rows():
         for key in sorted(eligible):
@@ -171,7 +172,7 @@ def main():
     write("skater-extra-observations.csv.gz",["seasonStart","gameType","gameId","sourceTeamId","sourceEntityId","metric","value","coverageStatus"],skater_extra_observations())
     write("skater-extra-coverage.csv.gz",["seasonStart","gameType","metric","coverageStatus","playerGameRows"],((*k,v) for k,v in sorted(skater_extra_coverage.items())))
     write("game-facts.csv.gz",["seasonStart","gameType","gameId","role","sourceTeamId","sourceEntityId","metric","value","coverageStatus"],factrows())
-    write("observed-totals.csv.gz",["gameType","role","scope","seasonStart","sourceTeamId","sourceEntityId","metric","observedTotal","sourceGamesWithMetric","coverageStatus"],((*k,*v,"1917-1990-partial-source-period-1967-1989-playoffs-only") for k,v in sorted(totals.items())))
+    write("observed-totals.csv.gz",["gameType","role","scope","seasonStart","sourceTeamId","sourceEntityId","metric","observedTotal","sourceGamesWithMetric","coverageStatus"],((*k,*v,"positive_source_observation_only_not_complete_career" if k[1]=="goalie" and k[-1]=="goals" else "1917-1990-partial-source-period-1967-1989-playoffs-only") for k,v in sorted(totals.items())))
     report={"sourceRuns":[48932239556,48976329533,48976843481,48987982506,48995701758,48996614447,48997621472,48998554927,48999880000,49001036863,49008112265,49008993377,49021295125,49022356604,49026402949,49034598664,49035903706,49039314439,49039439801],"quarantinedPlayerRows":36,"unpairedGoalieRows":2,"unpairedGameKeys":1,"quarantinedRowsByGame":dict(excluded_summary),"gapAuditRun":48977162756,"documentedForfeits":2,"documentedTeamSideCorrections":2,"sourceGames":len(games),"scoringStatusCounts":dict(counts),"reconciledGames":len(eligible),"playerIds":len(people),"teamIds":len(teams),"gameFacts":sum(facts.values()),"factsByRole":dict(facts),"aggregateRows":len(totals),"issues":dict(issues),"specialTeamsCoverage":{"|".join(map(str,k)):v for k,v in sorted(special_coverage.items())},"specialTeamsObservedFields":sum(v for k,v in special_coverage.items() if k[-1]=="source_reported_era_review_pending"),"goalieShotObservationStatus":{status:sum(v for k,v in goalie_coverage.items() if k[-1]==status) for status in sorted({k[-1] for k in goalie_coverage})},"skaterExtraObservationStatus":{"|".join((metric,status)):sum(v for k,v in skater_extra_coverage.items() if k[-2:]==(metric,status)) for metric,status in sorted({k[-2:] for k in skater_extra_coverage})},"coverageNote":"1967–68 through 1989–90 postseason only; 1987–88 has 36 unresolved player rows excluded; those regular seasons are not included in this artifact.","productionPromotionAllowed":False,"policy":"Two documented unplayed forfeits excluded from player calculations; two 1923 team report side labels corrected against historical venues, dates, team IDs and scores, original data preserved. Only games with paired reciprocal scores, skater goal/assist/point identity and total skater+goalie goals matching each team. Source game and player IDs, season type preserved. No unavailable shots, save rates, plus/minus or special-teams data inferred. Totals for observed period, not complete careers; source numeric values not independently era-certified. 36 explicitly quarantined source records and two goalie rows from one game key without team reports excluded; playoff player coverage remains partial despite matching scoring. No production or global count addition until reviewed."}
     (OUT/"manifest.json").write_text(json.dumps(report,indent=2)+"\n")
     print("NHL_FIFTY_PLUS_1967_1989_PLAYOFFS",json.dumps(report),flush=True)
