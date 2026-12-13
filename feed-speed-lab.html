@@ -9,7 +9,7 @@
 'use strict';
 const root='https://man-cave-room-feed.broncos5523.workers.dev',sports={nfl:'football/nfl',cfb:'football/college-football',nba:'basketball/nba',cbb:'basketball/mens-college-basketball',wnba:'basketball/wnba',nhl:'hockey/nhl',mlb:'baseball/mlb'};
 const $=id=>document.getElementById(id),status=s=>$('status').textContent=s;
-let generation=0,timer=0,active=false,selection=null,results={},controller=null;
+let generation=0,active=false,selection=null,results={};const probeTimers=new Map(),probeControllers=new Map(),probeStatus=new Map();
 let socket=null,heartbeat=0,mlbPk=null,pushMessages=[],pushIds=new Set();
 function closePush(){clearInterval(heartbeat);heartbeat=0;if(socket){const old=socket;socket=null;try{old.close()}catch{}}$('pushStart').disabled=!active||!mlbPk;}
 function resetPush(){closePush();mlbPk=null;pushMessages=[];pushIds.clear();$('pushStart').disabled=true;$('pushCount').textContent='0 notifications';$('pushStatus').textContent='Waiting for verified MLB game identity.';}
@@ -32,26 +32,36 @@ function draw(id,packet,key,rows){
  box.append(table);
 }
 async function get(url,signal){const r=await fetch(url,{signal,cache:'no-store'});if(!r.ok){let detail='';try{const d=await r.json();if(typeof d.reason==='string'&&/^[a-z0-9_]{1,64}$/.test(d.reason))detail=' · '+d.reason.replaceAll('_',' ')}catch{}throw Error('HTTP '+r.status+detail)}return r.json()}
-function stop(){active=false;generation++;clearTimeout(timer);controller?.abort();closePush();$('start').disabled=false;$('stop').disabled=true;$('league').disabled=false;$('event').disabled=false;$('matchup').disabled=false;$('games').disabled=false;}
-async function poll(gen){
- if(!active||gen!==generation)return;
- controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);
+function stop(){active=false;generation++;for(const timer of probeTimers.values())clearTimeout(timer);probeTimers.clear();for(const controller of probeControllers.values())controller.abort();probeControllers.clear();probeStatus.clear();closePush();$('start').disabled=false;$('stop').disabled=true;$('league').disabled=false;$('event').disabled=false;$('matchup').disabled=false;$('games').disabled=false;}
+function poll(gen){
  const tasks=[['score','/score-shadow/'+selection.league+'/'+selection.event,'scoreboardLeadMs']];
  if(selection.league==='nhl')tasks.push(['hockey','/nhl-goal-shadow/'+selection.event,'officialLeadMs']);
  if(selection.league==='nba')tasks.push(['basketball','/nba-score-shadow/'+selection.event,'officialLeadMs']);
  if(selection.league==='mlb')tasks.push(['baseball','/mlb-score-shadow/'+selection.event,'officialLeadMs']);
- const outcomes=await Promise.allSettled(tasks.map(async([id,path,key])=>{
+ for(const task of tasks){probeStatus.set(task[0],'starting');pollSource(gen,task)}
+}
+async function pollSource(gen,[id,path,key]){
+ if(!active||gen!==generation)return;
+ const controller=new AbortController();probeControllers.set(id,controller);
+ const timeout=setTimeout(()=>controller.abort(),15000);let delay=4200;
+ try{
   const d=await get(root+path,controller.signal);if(!active||gen!==generation)return;
   if(d.ok!==true||String(d.event)!==selection.event||d.fastEvents!==false||!Array.isArray(d.matched)||!Number.isFinite(d.observedAt))throw Error('Invalid probe packet');
   const map=results[id].rows;if(d.baseline)map.clear();
   for(const item of d.matched){if(item.verifiedForDisplay===false&&Number.isFinite(item[key]))map.set(item.scoreKey||item.key,item)}
-  results[id].packet=d;draw(id,d,key,map);
-  if(id==='baseball'&&/^\\d{5,15}$/.test(String(d.mlbGamePk))){if(mlbPk&&mlbPk!==String(d.mlbGamePk))resetPush();mlbPk=String(d.mlbGamePk);if(d.state==='post'){closePush();$('pushStart').disabled=true;$('pushStatus').textContent='Game complete — push test requires a live game.'}else if(!socket){$('pushStart').disabled=d.state!=='in';$('pushStatus').textContent=d.state==='in'?'Verified game '+mlbPk+' — ready to connect.':'Awaiting live game.'}}
- }));
- clearTimeout(timeout);if(!active||gen!==generation)return;
- const errors=outcomes.map((x,i)=>{if(x.status!=='rejected')return null;const id=tasks[i][0],el=$(id),p=el.querySelector('p');p.textContent='Source unavailable — '+x.reason.message+'. Last measured results, if any, are retained below.';return id+': '+x.reason.message}).filter(Boolean);
- status(errors.length?'Probe unavailable: '+errors.join(' · ')+'. Retrying with backoff. No live TV changes.':'Monitoring '+selection.league.toUpperCase()+' '+selection.event+' · '+new Date().toLocaleTimeString());
- $('export').disabled=false;timer=setTimeout(()=>poll(gen),errors.length?30000:4000);
+  results[id].packet=d;draw(id,d,key,map);probeStatus.set(id,'connected');
+  if(d.state==='post')delay=60000;else if(d.state==='pre')delay=30000;
+  if(id==='baseball'&&/^\d{5,15}$/.test(String(d.mlbGamePk))){if(mlbPk&&mlbPk!==String(d.mlbGamePk))resetPush();mlbPk=String(d.mlbGamePk);if(d.state==='post'){closePush();$('pushStart').disabled=true;$('pushStatus').textContent='Game complete — push test requires a live game.'}else if(!socket){$('pushStart').disabled=d.state!=='in';$('pushStatus').textContent=d.state==='in'?'Verified game '+mlbPk+' — ready to connect.':'Awaiting live game.'}}
+ }catch(e){
+  if(!active||gen!==generation)return;
+  $(id).querySelector('p').textContent='Source unavailable — '+e.message+'. Last measured results, if any, are retained below.';
+  probeStatus.set(id,e.message);delay=/http 403|http 429/i.test(e.message)?300000:30000;
+ }finally{
+  clearTimeout(timeout);if(probeControllers.get(id)===controller)probeControllers.delete(id);
+ }
+ if(!active||gen!==generation)return;
+ status('Monitoring '+selection.league.toUpperCase()+' '+selection.event+' · '+[...probeStatus].map(([source,state])=>source+': '+state).join(' · '));
+ $('export').disabled=false;probeTimers.set(id,setTimeout(()=>pollSource(gen,[id,path,key]),delay));
 }
 $('games').onclick=async()=>{try{
  const league=$('league').value;const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).replaceAll('-','');
