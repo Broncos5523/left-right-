@@ -16,8 +16,14 @@ def main():
     OUT.mkdir(exist_ok=True)
     m=json.loads((SRC/"manifest.json").read_text())
     assert m["requestedSeasons"]==[1985,1989] and not m["halted"]
-    assert len(m["reportCoverage"])==25 and all(a["status"]=="complete_report" for a in m["reportCoverage"])
-    assert not m["issues"] and m["teamSourceGames"]==m["reciprocalScoreGames"]
+    regular=[a for a in m["reportCoverage"] if a["gameType"]==2]
+    assert len(m["reportCoverage"])==25 and len(regular)==10
+    assert all(a["status"]=="complete_report" and a["reportedRows"]==a["acquiredUniqueRows"] for a in regular)
+    assert {(a["season"],a["role"]) for a in regular}=={(y,role) for y in range(1985,1990) for role in ("team","goalie")}
+    bad=[a for a in m["reportCoverage"] if a["status"]!="complete_report" or a["reportedRows"]!=a["acquiredUniqueRows"]]
+    assert m["issues"]=={"invalid_identity":36} and len(bad)==1
+    assert (bad[0]["season"],bad[0]["gameType"],bad[0]["role"],bad[0]["reportedRows"]-bad[0]["acquiredUniqueRows"])==(1987,3,"skater",36)
+    assert m["teamSourceGames"]==m["reciprocalScoreGames"]
     matches=[a for a in m["reportCoverage"] if a["season"]==YEAR and a["gameType"]==2 and a["role"]=="team"]
     assert len(matches)==1 and matches[0]["reportedRows"]==1680 and matches[0]["acquiredUniqueRows"]==1680
     games=collections.defaultdict(dict)
