@@ -70,7 +70,13 @@ jobs:
             for(const [name,path,error] of routes){
               try{
                 const r=await read(worker+path),d=JSON.parse(r.body);
-                if(r.status===200&&d.ok===true&&String(d.event)===String(game.id)&&d.fastEvents===false)console.log('SOURCE OK '+league+' '+name+' state='+d.state+' baseline='+d.baseline+' matched='+d.matched?.length);
+                if(r.status===200&&d.ok===true&&String(d.event)===String(game.id)&&d.fastEvents===false){
+                  console.log('SOURCE OK '+league+' '+name+' state='+d.state+' baseline='+d.baseline+' matched='+d.matched?.length);
+                  if(league==='nba'&&name==='scoreboard'){
+                    const revision=Object.hasOwn(d,'earlyScoreCandidate')&&Object.hasOwn(d,'preparedScore')&&Array.isArray(d.confirmedPreparations)&&Array.isArray(d.preparationAudit);
+                    console.log('NBA LATEST DETECTOR '+(revision?'VERIFIED':'NOT DEPLOYED OR OLDER REVISION'));
+                  }
+                }
                 else if(r.status===503&&d.error===error)console.log('SOURCE UNAVAILABLE '+league+' '+name+' HTTP 503 reason='+String(d.reason||'not yet reported'));
                 else console.log('ROUTE UNVERIFIED '+league+' '+name+' HTTP '+r.status+' '+String(d.error||'unexpected response'));
               }catch(e){console.log('SOURCE UNVERIFIED '+league+' '+name+' '+e.message);}
