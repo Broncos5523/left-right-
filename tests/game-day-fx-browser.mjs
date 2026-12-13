@@ -693,13 +693,17 @@ try{
   await p.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+'?feed=render&realtime=0&fxRelease='+release);
   await until(p,side=>!!window.__MOCK_ASSIGN__['screens/'+side]&&!!window.ManCaveTakeoverTest,side);
   await until(p,()=>document.getElementById('board')?.contentDocument?.querySelector('#original-board'));
+  // Deliberately wrong local clocks and inaccurate Firebase offsets.
+  const skew=[-4200,0,3800][testPages.length-1];
+  await p.clock.setSystemTime(new Date(mockNow+skew));
+  await p.evaluate(()=>window.__MOCK_ASSIGN__['.info/serverTimeOffset'](0));
   await assign(p,side,{...value,fxTest:{...write.value[side+'/fxTest'],at:mockNow+2000,expires:mockNow+17000}});
+  await until(p,()=>window.ManCaveTakeoverTest.testReceipt()?.stage==='scheduled');
  }
- // Independent device clocks: compensate using the Firebase server offset.
- for(let j=0;j<testPages.length;j++){const skew=[-1200,0,1400][j];await testPages[j].clock.setSystemTime(new Date(mockNow+skew));await testPages[j].evaluate(offset=>window.__MOCK_ASSIGN__['.info/serverTimeOffset'](offset),-skew);}
- await advance(testPages,2600);
+ await advance(testPages,2000);
  for(const p of testPages){await until(p,()=>!!window.__ManCaveTakeoverTest);assert.equal(await p.frameLocator('#board').locator('.nhlgfx').count(),1);assert.match(await p.frameLocator('#board').locator('#mancaveTakeoverTestBadge').textContent(),/TEST ONLY/);assert.equal(await p.evaluate(()=>window.__ManCaveTakeoverTest.effect),'hat');}
- const serverStarts=await Promise.all(testPages.map(p=>p.evaluate(()=>window.__ManCaveTakeoverTest.at)));assert.ok(Math.max(...serverStarts)-Math.min(...serverStarts)<=1000,'Shared server-clock test start');
+ const serverStarts=await Promise.all(testPages.map(p=>p.evaluate(()=>window.__ManCaveTakeoverTest.at)));assert.ok(Math.max(...serverStarts)-Math.min(...serverStarts)<=100,'Shared room-clock test start despite inaccurate device clocks');
+ for(const p of testPages){const receipt=await p.evaluate(()=>window.ManCaveEventDiagnostics.snapshot().test);assert.equal(receipt.stage,'mounted');assert.equal(receipt.clock,'room');assert.ok(receipt.lateMs<=100);}
  await advance(testPages,10100);
  for(const p of testPages)assert.equal(await p.frameLocator('#board').locator('#mancaveTakeoverTestBadge').count(),0);
  // NHL test without an assigned NHL game; preserve the football assignment.
@@ -719,6 +723,7 @@ try{
  await until(cp,()=>document.getElementById('board')?.contentDocument?.querySelector('#original-board'));
  const prior=await cp.locator('#board').getAttribute('src');
  await assign(cp,'left',{...cross,fxTest:{...crossWrite.value['left/fxTest'],at:mockNow+2000,expires:mockNow+17000}});
+ await until(cp,()=>window.ManCaveTakeoverTest.testReceipt()?.stage==='scheduled');
  await advance([cp],2600);
  assert.equal(await cp.frameLocator('#board').locator('.nhlgfx').count(),1);
  assert.equal(await cp.locator('#board').getAttribute('src'),prior);
