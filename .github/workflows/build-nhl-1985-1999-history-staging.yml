@@ -17,7 +17,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          for id in 49037261258 49035903706; do
+          for id in 49039287089 49035903706; do
             test "$(gh run view "$id" --repo "$GITHUB_REPOSITORY" --json conclusion --jq .conclusion)" = success || exit 1
           done
   season_1985:
