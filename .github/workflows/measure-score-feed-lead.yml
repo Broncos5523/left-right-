@@ -1,0 +1,56 @@
+name: Measure live scoreboard feed lead
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/measure-score-feed-lead.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: live-score-lead-observation
+  cancel-in-progress: true
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Bounded live score comparison
+        run: |
+          node --input-type=module <<'JS'
+          const worker='https://man-cave-room-feed.broncos5523.workers.dev';
+          const sports={nba:'basketball/nba',cbb:'basketball/mens-college-basketball',nfl:'football/nfl',cfb:'football/college-football',nhl:'hockey/nhl',wnba:'basketball/wnba',mlb:'baseball/mlb'};
+          const day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).replaceAll('-','');
+          const read=async url=>{const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(8000)});let d;try{d=await r.json()}catch{throw Error('HTTP '+r.status+' non-JSON')};if(!r.ok)throw Error('HTTP '+r.status+' '+String(d.reason||d.error||''));return d};
+          const choices=await Promise.all(Object.entries(sports).map(async([league,sport])=>{
+            try{const d=await read('https://site.api.espn.com/apis/site/v2/sports/'+sport+'/scoreboard?dates='+day+'&limit=300');
+              const g=(d.events||[]).find(g=>g.status?.type?.state==='in'&&/^\d{5,15}$/.test(String(g.id)));return g?{league,event:String(g.id),name:g.shortName||g.name}:null;
+            }catch(e){console.log('DISCOVERY FAILED '+league+' '+e.message);return null}
+          }));
+          const games=choices.filter(Boolean).slice(0,3);
+          if(!games.length){console.log('NO LIVE GAMES — no measurement possible');process.exit(0)}
+          const started=Date.now(),end=started+100000,hardEnd=end+15000;
+          await Promise.all(games.map(async game=>{
+            console.log('LIVE SCORE GAME '+JSON.stringify(game));
+            let fresh=0,valid=0,failures=0,pending=0,lastAt=0;const seen=new Map();
+            while(Date.now()<end||(pending&&Date.now()<hardEnd)){
+              try{
+                const p=await read(worker+'/score-shadow/'+game.league+'/'+game.event);
+                if(p.ok!==true||p.league!==game.league||String(p.event)!==game.event||p.fastEvents!==false||!Number.isFinite(p.observedAt)||!Array.isArray(p.matched))throw Error('Invalid packet');
+                valid++;failures=0;
+                if(p.observedAt>lastAt){
+                  const interval=lastAt?p.observedAt-lastAt:null;lastAt=p.observedAt;fresh++;pending=p.unmatched?.length||0;
+                  console.log('SCORE SAMPLE '+game.league+' '+fresh+' intervalMs='+interval+' state='+p.state+' baseline='+p.baseline+' pending='+pending);
+                  for(const m of p.matched){
+                    if(!m.scoreKey||seen.has(m.scoreKey)||m.verifiedForDisplay!==false||!Number.isFinite(m.scoreboardAt)||!Number.isFinite(m.summaryAt)||Math.min(m.scoreboardAt,m.summaryAt)<started||!Number.isFinite(m.scoreboardLeadMs))continue;
+                    if(m.scoreboardLeadMs!==m.summaryAt-m.scoreboardAt)continue;
+                    seen.set(m.scoreKey,m.scoreboardLeadMs);console.log('MATCHED SCORE '+game.league+' '+JSON.stringify(m));
+                  }
+                }
+                if(p.state==='post')break;
+              }catch(e){console.log('SCORE UNAVAILABLE '+game.league+' '+e.message);if(++failures>=3)break}
+              await new Promise(r=>setTimeout(r,4200));
+            }
+            const values=[...seen.values()].sort((a,b)=>a-b),n=values.length,median=n?(values[Math.floor((n-1)/2)]+values[Math.floor(n/2)])/2:null;
+            console.log('SCORE OBSERVATION COMPLETE '+JSON.stringify({...game,validResponses:valid,freshSamples:fresh,matched:n,scoreboardFirst:values.filter(v=>v>0).length,summaryFirst:values.filter(v=>v<0).length,ties:values.filter(v=>v===0).length,medianLeadMs:median}));
+          }));
+          JS
