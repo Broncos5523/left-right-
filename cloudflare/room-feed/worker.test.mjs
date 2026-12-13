@@ -327,3 +327,35 @@ test('score timing probe is isolated for each league and rejects writes',async()
  assert.equal((await worker.fetch(request('/score-shadow/nba/'+event,{method:'POST'}),env)).status,405);
  assert.equal((await worker.fetch(request('/score-shadow/invalid/'+event),env)).status,404);
 });
+
+test('MLB official score shadow matches schedule and team identities, detects early scores, and rejects ambiguity',async()=>{
+ const {MlbScoreShadow}=await import('../specialist-preview/mlb-score-shadow.mjs');
+ const start='2026-06-10T23:10:00Z',gamePk=824321;
+ let now=1800000000000,espnScore=0,mlbScore=0,calls=0,bad=false,ambiguous=false;
+ const away={id:2,abbreviation:'BOS'},home={id:10,abbreviation:'NYY'},officialAway={id:111,abbreviation:'BOS'},officialHome={id:147,abbreviation:'NYY'};
+ const officialGame={gamePk,gameDate:start,teams:{away:{team:officialAway},home:{team:officialHome}}};
+ const read=async url=>{
+  calls++;
+  if(url.includes('/summary?'))return {header:{id:event,competitions:[{id:event,date:start,status:{type:{state:'in'}},competitors:[{homeAway:'away',team:away,score:String(espnScore)},{homeAway:'home',team:home,score:'0'}]}]}};
+  if(url.includes('/schedule?'))return {dates:[{games:ambiguous?[officialGame,{...officialGame,gamePk:824322}]:[officialGame]}]};
+  if(url.includes('/feed/live?'))return {gamePk,gameData:{datetime:{dateTime:start},status:{abstractGameState:'Live'},teams:{away:officialAway,home:bad?{...officialHome,id:999}:officialHome}},liveData:{linescore:{teams:{away:{runs:mlbScore},home:{runs:0}}}}};
+  throw Error('Unexpected URL');
+ };
+ const shadow=new MlbScoreShadow({read,clock:()=>now});
+ const initial=await Promise.all([shadow.get(event),shadow.get(event)]);
+ assert.equal(calls,3);assert.ok(initial.every(p=>p.baseline&&p.matched.length===0&&p.mlbGamePk===String(gamePk)));
+ now+=4000;mlbScore=1;let p=await shadow.get(event);
+ assert.equal(p.matched.length,0);assert.equal(p.unmatched.length,1);assert.equal(p.unmatched[0].verifiedForDisplay,false);
+ now+=8000;espnScore=1;p=await shadow.get(event);
+ assert.equal(p.matched[0].officialLeadMs,8000);assert.equal(p.matched[0].verifiedForDisplay,false);
+ now+=4000;bad=true;await assert.rejects(()=>shadow.get(event),/team or score invalid/);
+ bad=false;ambiguous=true;
+ await assert.rejects(()=>new MlbScoreShadow({read,clock:()=>now}).get(event),/ambiguous/);
+});
+test('MLB score shadow has isolated object identity and rejects writes',async()=>{
+ const calls=[],env={GAME_FEEDS:{idFromName:x=>x,get:id=>({fetch:async()=>{calls.push(id);return json({id})}})}};
+ assert.equal((await worker.fetch(request('/mlb-score-shadow/'+event),env)).status,200);
+ assert.equal((await worker.fetch(request('/feed/mlb/'+event),env)).status,200);
+ assert.deepEqual(calls,['mlb-score-shadow:'+event,'mlb:'+event]);
+ assert.equal((await worker.fetch(request('/mlb-score-shadow/'+event,{method:'POST'}),env)).status,405);
+});
