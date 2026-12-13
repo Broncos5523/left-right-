@@ -208,7 +208,7 @@ test('official NHL route uses a separate object namespace without changing seven
 test('official NHL object coalesces callers and keeps sports journal untouched',async t=>{
  const game='401892893',official=2026020498,start='2026-12-10T02:30:00Z';
  const teams={awayTeam:{abbrev:'SJS'},homeTeam:{abbrev:'LAK'}};
- const raw={header:{id:game,competitions:[{date:start,competitors:[{homeAway:'away',team:{abbreviation:'SJ'}},{homeAway:'home',team:{abbreviation:'LA'}}]}]}};
+ const raw={plays:[],header:{id:game,competitions:[{date:start,status:{type:{state:'in'}},competitors:[{homeAway:'away',team:{id:'18',abbreviation:'SJ'}},{homeAway:'home',team:{id:'8',abbreviation:'LA'}}]}]}};
  const nhl={id:official,startTimeUTC:start,...teams};
  const h=harness(t);let requests=0,offline=false;
  h.source(async url=>{
