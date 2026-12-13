@@ -1,0 +1,56 @@
+name: Audit Hockey Summary Project inventory and available query options
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths: [".github/workflows/inspect-hsp-inventory-staging.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: hsp-source-pilot
+          run-id: 49043454937
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: source
+      - name: Extract public query forms and inventory structure without new requests
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,pathlib,collections
+          from html.parser import HTMLParser
+          p=pathlib.Path("source");m=json.loads((p/"manifest.json").read_text());assert len(m["assets"])==3 and not m["stopped"]
+          class Tables(HTMLParser):
+              def __init__(self):super().__init__();self.rows=[];self.row=None;self.cell=None
+              def handle_starttag(self,tag,attrs):
+                  if tag=="tr":self.row=[]
+                  if tag in ("td","th") and self.row is not None:self.cell=[]
+              def handle_data(self,data):
+                  if self.cell is not None:self.cell.append(data)
+              def handle_endtag(self,tag):
+                  if tag in ("td","th") and self.cell is not None and self.row is not None:self.row.append(" ".join("".join(self.cell).split()));self.cell=None
+                  if tag=="tr" and self.row is not None:self.rows.append(self.row);self.row=None
+          report=[]
+          for a in m["assets"]:
+              b=(p/a["file"]).read_bytes();assert hashlib.sha256(b).hexdigest()==a["sha256"]
+              parser=Tables();parser.feed(b.decode(errors="replace"))
+              forms=[]
+              for f in a["forms"]:
+                  fields=[x for x in f["fields"] if x["tag"]!="option"]
+                  options=[x["attributes"].get("value") for x in f["fields"] if x["tag"]=="option"]
+                  forms.append({"attributes":f["attributes"],"fields":fields,"optionCount":len(options),"optionSample":options[:15]})
+              report.append({"url":a["url"],"forms":forms,"tableRowCount":len(parser.rows),"tableRowShapes":dict(collections.Counter(len(r) for r in parser.rows)),"inventorySamples":[r for r in parser.rows if 3<=len(r)<=12][:5]})
+          out=pathlib.Path("hsp-inventory");out.mkdir()
+          (out/"manifest.json").write_text(json.dumps({"sourceRun":49043454937,"pages":report,"productionPromotionAllowed":False,"externalRequests":0,"requiredAttribution":m["requiredAttribution"]},indent=2))
+          print("HSP_INVENTORY_AUDIT",json.dumps(report))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hsp-inventory-audit
+          path: hsp-inventory/
+          if-no-files-found: error
