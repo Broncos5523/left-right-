@@ -2,6 +2,7 @@
 // Configure on the device, not in this repository:
 // HARMONY_IP=... HARMONY_ID=... HARMONY_DEVICE=... node harmony-bridge.mjs
 import http from 'node:http';
+import { execFile } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 const ip=process.env.HARMONY_IP, hub=process.env.HARMONY_ID, device=process.env.HARMONY_DEVICE;
 const port=Number(process.env.PORT || 8787);
@@ -11,6 +12,63 @@ if (!/^[0-9a-f]{32}$/.test(token || '')) throw new Error('Missing or invalid per
 const groups=[["Power",[["Power on","PowerOn"],["Power off","PowerOff"]]],["Volume",[["Volume −","VolumeDown"],["Mute","Mute"],["Volume +","VolumeUp"]]],["Inputs",[["HDMI 2","InputHdmi2"],["HDMI 3","InputHdmi3"],["Bluetooth","InputBluetooth"]]]];
 const allowed=new Set(groups.flatMap(group=>group[1].map(pair=>pair[1])));
 let busy=false;
+
+const wings=Object.freeze({
+  left:{serial:'192.168.4.29:5555',url:'https://broncos5523.github.io/left-right-/left.html'},
+  right:{serial:'192.168.4.28:5555',url:'https://broncos5523.github.io/left-right-/right.html'}
+});
+const wingBusy=new Set();
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+function adb(args,timeout=4500){
+  return new Promise((resolve,reject)=>execFile('adb',args,{timeout,maxBuffer:2*1024*1024},(error,stdout,stderr)=>error?reject(new Error('ADB unavailable or command failed')):resolve(String(stdout))));
+}
+async function wingAdb(side,args){
+  return adb(['-s',wings[side].serial,...args]);
+}
+function parseWing(power,window){
+  const wake=power.match(/\bmWakefulness=(\w+)/)?.[1]||null;
+  const display=power.match(/Display Power:\s*state=(\w+)/)?.[1]||null;
+  const focus=window.split(/\r?\n/).find(line=>line.includes('mCurrentFocus=')&& !line.includes('mCurrentFocus=null'))||'';
+  const app=focus.match(/\b([\w.]+)\/[\w.$]+/)?.[1]||null;
+  return {wake,display,app,silk:app===null?null:app==='com.amazon.cloud9',board:null};
+}
+async function wingStatus(side){
+  try{
+    const state=(await wingAdb(side,['get-state'])).trim();
+    if(state!=='device')return {side,connected:false,reason:state||'not authorized',checkedAt:Date.now()};
+  }catch{
+    try{
+      await adb(['connect',wings[side].serial]);
+      if((await wingAdb(side,['get-state'])).trim()!=='device')throw Error();
+    }catch{return {side,connected:false,reason:'Unreachable or unauthorized; power unknown',checkedAt:Date.now()};}
+  }
+  try{
+    const power=await wingAdb(side,['shell','dumpsys','power']);
+    const window=await wingAdb(side,['shell','dumpsys','window','windows']);
+    return {side,connected:true,...parseWing(power,window),checkedAt:Date.now()};
+  }catch{return {side,connected:true,reason:'State query failed',checkedAt:Date.now()};}
+}
+async function restoreWing(side){
+  if(wingBusy.has(side))throw Error('Recovery already running');
+  wingBusy.add(side);
+  try{
+    const state=await wingStatus(side);
+    if(!state.connected||state.display!=='ON'||state.wake!=='Awake')throw Error('TV must be connected, awake and display ON before recovery');
+    // Establish the same starting state as the successful manual test.
+    await wingAdb(side,['shell','input','keyevent','3']);
+    await delay(1000);
+    const started=await wingAdb(side,['shell','am','start','-a','android.intent.action.VIEW','-d',wings[side].url,'-n','com.amazon.cloud9/.browsing.BrowserActivity']);
+    if(/Error:|Exception/i.test(started))throw Error('Silk failed to launch');
+    await delay(5000);
+    const before=await wingAdb(side,['shell','dumpsys','window','windows']);
+    if(parseWing('',before).silk!==true)throw Error('Silk is not in foreground; toolbar presses skipped');
+    await wingAdb(side,['shell','input','keyevent','82']);
+    await delay(1000);
+    await wingAdb(side,['shell','input','keyevent','82']);
+    return {side,sequenceSent:true,...await wingStatus(side)};
+  }finally{wingBusy.delete(side);}
+}
+
 function command(key) {
   return new Promise((resolve,reject)=>{
     const id=randomUUID(), ws=new WebSocket('ws://'+ip+':8088/?domain=svcs.myharmony.com&hubId='+encodeURIComponent(hub));
@@ -23,13 +81,23 @@ function command(key) {
     ws.addEventListener('close',()=>finish(new Error('Connection closed before acknowledgment')));
   });
 }
-const page="<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Man Cave | Soundbar</title><style>body{background:#0b1420;color:#eaf5ff;font:16px system-ui;padding:20px;max-width:560px;margin:auto}h1{font-size:28px;margin:5px 0}h2{font-size:14px;letter-spacing:.12em;color:#75d9f5;text-transform:uppercase}p{color:#b5c9d8;line-height:1.45}button,input{font:inherit;padding:12px;border-radius:10px}button{min-height:48px;background:#17334b;color:white;border:1px solid #44738e;cursor:pointer}button:disabled{opacity:.55}input[type=password]{width:100%;box-sizing:border-box;background:#102337;color:white;border:1px solid #44738e}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.group{border:1px solid #29465e;border-radius:14px;padding:12px;margin:12px 0;background:#101e30}.eyebrow{color:#55d4fa;font-size:12px;font-weight:bold;letter-spacing:.1em}#status{position:sticky;bottom:0;background:#102337;border:1px solid #44738e;border-radius:10px;padding:12px;margin:12px 0}.settings{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}#forget{font-size:12px;min-height:36px;padding:8px}.note{font-size:12px}a{color:#75d9f5}</style></head><body><div class=\"eyebrow\">MAN CAVE SPORTS BOOK / HARDWARE CONTROL</div><h1>MartinLogan Cadence</h1><p>Soundbar remote · Harmony · Local network</p><input id=\"code\" type=\"password\" placeholder=\"Access code\" autocomplete=\"off\" aria-label=\"Access code\"><div class=\"settings\"><label><input type=\"checkbox\" id=\"remember\" checked> Remember on this device</label><button id=\"forget\" type=\"button\">Forget saved code</button></div><p class=\"note\">Only use this page on your trusted home network. HDMI and Bluetooth input switching still need a physical test.</p><div id=\"buttons\"></div><p id=\"status\" role=\"status\" aria-live=\"polite\">Ready. Equipment state is not measured.</p><script>const groups=[[\"Power\",[[\"Power on\",\"PowerOn\"],[\"Power off\",\"PowerOff\"]]],[\"Volume\",[[\"Volume −\",\"VolumeDown\"],[\"Mute\",\"Mute\"],[\"Volume +\",\"VolumeUp\"]]],[\"Inputs\",[[\"HDMI 2\",\"InputHdmi2\"],[\"HDMI 3\",\"InputHdmi3\"],[\"Bluetooth\",\"InputBluetooth\"]]]],s=document.getElementById(\"status\"),code=document.getElementById(\"code\"),remember=document.getElementById(\"remember\"),storageKey=\"mancave.harmony.code.v1\";let busy=false;function clearSaved(){try{localStorage.removeItem(storageKey)}catch{}}try{const saved=localStorage.getItem(storageKey);if(saved)code.value=saved}catch{}document.getElementById(\"forget\").onclick=()=>{clearSaved();code.value=\"\";remember.checked=false;s.textContent=\"Saved code cleared.\"};remember.onchange=()=>{if(!remember.checked)clearSaved()};async function send(cmd,label){if(busy)return;if(!code.value.trim()){s.textContent=\"Enter your access code first.\";code.focus();return}busy=true;const sentCode=code.value.trim();document.querySelectorAll(\"[data-command]\").forEach(b=>b.disabled=true);s.textContent=\"Sending \"+label+\"…\";try{const r=await fetch(\"/command\",{method:\"POST\",headers:{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer \"+sentCode},body:JSON.stringify({command:cmd})});const j=await r.json();if(r.ok&&remember.checked&&code.value.trim()===sentCode){try{localStorage.setItem(storageKey,sentCode)}catch{}}if(r.status===401)clearSaved();s.textContent=r.ok?\"Hub acknowledged \"+label+\". Verify equipment response.\":j.error||\"Command failed\"}catch(e){s.textContent=\"Connection failed; check the local bridge.\"}finally{busy=false;document.querySelectorAll(\"[data-command]\").forEach(b=>b.disabled=false)}}for(const [name,items] of groups){const section=document.createElement(\"section\"),title=document.createElement(\"h2\"),grid=document.createElement(\"div\");section.className=\"group\";title.textContent=name;grid.className=\"grid\";for(const [label,cmd] of items){const b=document.createElement(\"button\");b.type=\"button\";b.textContent=label;b.dataset.command=cmd;b.onclick=()=>send(cmd,label);grid.append(b)}section.append(title,grid);document.getElementById(\"buttons\").append(section)}</script></body></html>";
+const page="<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Man Cave | Hardware Control</title><style>body{background:#0b1420;color:#eaf5ff;font:16px system-ui;padding:20px;max-width:560px;margin:auto}h1{font-size:28px;margin:5px 0}h2{font-size:14px;letter-spacing:.12em;color:#75d9f5;text-transform:uppercase}p{color:#b5c9d8;line-height:1.45}button,input{font:inherit;padding:12px;border-radius:10px}button{min-height:48px;background:#17334b;color:white;border:1px solid #44738e;cursor:pointer}button:disabled{opacity:.55}input[type=password]{width:100%;box-sizing:border-box;background:#102337;color:white;border:1px solid #44738e}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.group{border:1px solid #29465e;border-radius:14px;padding:12px;margin:12px 0;background:#101e30}.eyebrow{color:#55d4fa;font-size:12px;font-weight:bold;letter-spacing:.1em}#status{position:sticky;bottom:0;background:#102337;border:1px solid #44738e;border-radius:10px;padding:12px;margin:12px 0}.settings{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}#forget{font-size:12px;min-height:36px;padding:8px}.note{font-size:12px}a{color:#75d9f5}</style></head><body><div class=\"eyebrow\">MAN CAVE SPORTS BOOK / HARDWARE CONTROL</div><h1>Hardware Control</h1><p>Fire TV wings and MartinLogan Cadence · Local network</p><input id=\"code\" type=\"password\" placeholder=\"Access code\" autocomplete=\"off\" aria-label=\"Access code\"><div class=\"settings\"><label><input type=\"checkbox\" id=\"remember\" checked> Remember on this device</label><button id=\"forget\" type=\"button\">Forget saved code</button></div><p class=\"note\">Only use this page on your trusted home network. HDMI and Bluetooth input switching still need a physical test.</p><section class=\"group\"><h2>Sports Board Recovery</h2><div id=\"wingRows\"></div><button id=\"restoreBoth\" type=\"button\">Restore both boards</button><button id=\"refreshWings\" type=\"button\">Refresh status</button><p class=\"note\">Recovery is manual only. It returns an awake TV to its assigned board. Browser foreground is measured; exact visible page is not yet verified.</p></section><h2>MartinLogan Cadence</h2><div id=\"buttons\"></div><p id=\"status\" role=\"status\" aria-live=\"polite\">Ready. Equipment state is not measured.</p><script>const groups=[[\"Power\",[[\"Power on\",\"PowerOn\"],[\"Power off\",\"PowerOff\"]]],[\"Volume\",[[\"Volume −\",\"VolumeDown\"],[\"Mute\",\"Mute\"],[\"Volume +\",\"VolumeUp\"]]],[\"Inputs\",[[\"HDMI 2\",\"InputHdmi2\"],[\"HDMI 3\",\"InputHdmi3\"],[\"Bluetooth\",\"InputBluetooth\"]]]],s=document.getElementById(\"status\"),code=document.getElementById(\"code\"),remember=document.getElementById(\"remember\"),storageKey=\"mancave.harmony.code.v1\";let busy=false;function clearSaved(){try{localStorage.removeItem(storageKey)}catch{}}try{const saved=localStorage.getItem(storageKey);if(saved)code.value=saved}catch{}document.getElementById(\"forget\").onclick=()=>{clearSaved();code.value=\"\";remember.checked=false;s.textContent=\"Saved code cleared.\"};remember.onchange=()=>{if(!remember.checked)clearSaved()};async function send(cmd,label){if(busy)return;if(!code.value.trim()){s.textContent=\"Enter your access code first.\";code.focus();return}busy=true;const sentCode=code.value.trim();document.querySelectorAll(\"[data-command]\").forEach(b=>b.disabled=true);s.textContent=\"Sending \"+label+\"…\";try{const r=await fetch(\"/command\",{method:\"POST\",headers:{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer \"+sentCode},body:JSON.stringify({command:cmd})});const j=await r.json();if(r.ok&&remember.checked&&code.value.trim()===sentCode){try{localStorage.setItem(storageKey,sentCode)}catch{}}if(r.status===401)clearSaved();s.textContent=r.ok?\"Hub acknowledged \"+label+\". Verify equipment response.\":j.error||\"Command failed\"}catch(e){s.textContent=\"Connection failed; check the local bridge.\"}finally{busy=false;document.querySelectorAll(\"[data-command]\").forEach(b=>b.disabled=false)}}for(const [name,items] of groups){const section=document.createElement(\"section\"),title=document.createElement(\"h2\"),grid=document.createElement(\"div\");section.className=\"group\";title.textContent=name;grid.className=\"grid\";for(const [label,cmd] of items){const b=document.createElement(\"button\");b.type=\"button\";b.textContent=label;b.dataset.command=cmd;b.onclick=()=>send(cmd,label);grid.append(b)}section.append(title,grid);document.getElementById(\"buttons\").append(section)}\nconst wingRows=document.getElementById(\"wingRows\"),wingButtons={};let wingRequest=false;\nfor(const side of [\"left\",\"right\"]){const row=document.createElement(\"div\"),heading=document.createElement(\"h3\"),info=document.createElement(\"p\"),button=document.createElement(\"button\");heading.textContent=side===\"left\"?\"Left Wing\":\"Right Wing\";info.textContent=\"Status not checked\";info.setAttribute(\"aria-live\",\"polite\");button.textContent=\"Restore \"+side+\" board\";button.type=\"button\";button.onclick=()=>recover([side]);row.append(heading,info,button);wingRows.append(row);wingButtons[side]={info,button}}\nasync function wingApi(path,body){const sentCode=code.value.trim();if(!sentCode)throw Error(\"Enter your access code first.\");const r=await fetch(path,{method:\"POST\",headers:{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer \"+sentCode},body:JSON.stringify(body)});const j=await r.json();if(r.status===401)clearSaved();if(!r.ok)throw Error(j.error||\"Request failed\");if(remember.checked&&code.value.trim()===sentCode){try{localStorage.setItem(storageKey,sentCode)}catch{}}return j;}\nfunction showWing(w){const info=wingButtons[w.side]?.info;if(!info)return;info.textContent=!w.connected?\"Connection unavailable · TV power unknown\":(\"Connected · Display \"+(w.display||\"unknown\")+\" · \"+(w.wake||\"wake unknown\")+\" · \"+(w.silk===true?\"Silk foreground\":w.silk===false?\"Other app foreground\":\"App unknown\")+\" · Board visibility unverified\");}\nfunction lockWings(v){wingRequest=v;for(const w of Object.values(wingButtons))w.button.disabled=v;document.getElementById(\"restoreBoth\").disabled=v;document.getElementById(\"refreshWings\").disabled=v;}\nasync function refreshWings(){if(wingRequest||!code.value.trim())return;lockWings(true);try{const j=await wingApi(\"/wings/status\",{});for(const w of j.wings)showWing(w)}catch(e){for(const w of Object.values(wingButtons))w.info.textContent=e.message+\" · state unknown\"}finally{lockWings(false)}}\nasync function recover(sides){if(wingRequest)return;if(!confirm(\"Restore \"+sides.join(\" and \")+\" sports board(s)? This will interrupt their current app.\"))return;lockWings(true);s.textContent=\"Restoring sports board(s)…\";try{const j=await wingApi(\"/wings/restore\",{sides});for(const w of j.wings){if(w.error)wingButtons[w.side].info.textContent=w.error;else showWing(w)}s.textContent=j.wings.map(w=>w.side+\": \"+(w.error||\"launch sequence sent; check display\")).join(\" / \")}catch(e){s.textContent=e.message}finally{lockWings(false)}}\ndocument.getElementById(\"restoreBoth\").onclick=()=>recover([\"left\",\"right\"]);document.getElementById(\"refreshWings\").onclick=refreshWings;code.addEventListener(\"change\",refreshWings);if(code.value.trim())refreshWings();setInterval(()=>{if(!document.hidden)refreshWings()},15000);\n</script></body></html>";
 function json(res,status,data){res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data));}
 http.createServer(async(req,res)=>{
   if(req.method==='GET' && req.url==='/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Frame-Options':'DENY'});return res.end(page);}
-  if(req.method!=='POST'||req.url!=='/command')return json(res,404,{error:'Not found'});
+  if(req.method!=='POST'||!['/command','/wings/status','/wings/restore'].includes(req.url))return json(res,404,{error:'Not found'});
   if(req.headers.authorization!=='Bearer '+token)return json(res,401,{error:'Invalid session code'});
   if(req.headers.origin && req.headers.origin!=='http://'+req.headers.host)return json(res,403,{error:'Cross-origin request denied'});
+  if(req.url.startsWith('/wings/')){
+    try{
+      if(req.url==='/wings/status')return json(res,200,{wings:await Promise.all(Object.keys(wings).map(wingStatus))});
+      let body='';for await(const chunk of req){body+=chunk;if(body.length>1024)return json(res,413,{error:'Request too large'});}
+      const sides=JSON.parse(body).sides;
+      if(!Array.isArray(sides)||!sides.length||sides.length>2||new Set(sides).size!==sides.length||sides.some(side=>typeof side!=='string'||!Object.hasOwn(wings,side)))return json(res,400,{error:'Invalid wing selection'});
+      const results=await Promise.all(sides.map(async side=>{try{return await restoreWing(side)}catch(e){return {side,error:e.message}}}));
+      return json(res,200,{wings:results});
+    }catch(e){return json(res,400,{error:'Invalid wing request'});}
+  }
   if(busy)return json(res,429,{error:'Command in progress'});
   busy=true;
   try{let body='';for await(const chunk of req){body+=chunk;if(body.length>1024){return json(res,413,{error:'Request too large'});}}
