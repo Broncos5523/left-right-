@@ -14,9 +14,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
+      - uses: actions/checkout@v4
       - name: Bounded live score comparison
         run: |
           node --input-type=module <<'JS'
+          import {ScoreboardLatencyShadow} from './cloudflare/specialist-preview/scoreboard-latency-shadow.mjs';
           const worker='https://man-cave-room-feed.broncos5523.workers.dev';
           const sports={nba:'basketball/nba',cbb:'basketball/mens-college-basketball',nfl:'football/nfl',cfb:'football/college-football',nhl:'hockey/nhl',wnba:'basketball/wnba',mlb:'baseball/mlb'};
           const day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).replaceAll('-','');
@@ -31,10 +33,14 @@ jobs:
           const started=Date.now(),end=started+100000,hardEnd=end+15000;
           await Promise.all(games.map(async game=>{
             console.log('LIVE SCORE GAME '+JSON.stringify(game));
+            // Compare checked-in NBA preparation code directly against public ESPN sources.
+            // This is a separate runner observation, not a measurement of deployed Worker latency.
+            const local=game.league==='nba'?new ScoreboardLatencyShadow({read}):null;
+            console.log('MEASUREMENT PATH '+game.league+' '+(local?'runner direct ESPN; latest source':'published Worker'));
             let fresh=0,valid=0,failures=0,pending=0,lastAt=0;const seen=new Map(),prepared=new Set(),confirmed=new Map();let preparationSupported=false;
             while(Date.now()<end||(pending&&Date.now()<hardEnd)){
               try{
-                const p=await read(worker+'/score-shadow/'+game.league+'/'+game.event);
+                const p=local?await local.get(game.league,game.event):await read(worker+'/score-shadow/'+game.league+'/'+game.event);
                 if(p.ok!==true||p.league!==game.league||String(p.event)!==game.event||p.fastEvents!==false||!Number.isFinite(p.observedAt)||!Array.isArray(p.matched))throw Error('Invalid packet');
                 valid++;failures=0;
                 if(p.observedAt>lastAt){
@@ -60,6 +66,6 @@ jobs:
               await new Promise(r=>setTimeout(r,4200));
             }
             const values=[...seen.values()].sort((a,b)=>a-b),n=values.length,median=n?(values[Math.floor((n-1)/2)]+values[Math.floor(n/2)])/2:null;
-            console.log('SCORE OBSERVATION COMPLETE '+JSON.stringify({...game,validResponses:valid,freshSamples:fresh,matched:n,scoreboardFirst:values.filter(v=>v>0).length,summaryFirst:values.filter(v=>v<0).length,ties:values.filter(v=>v===0).length,medianLeadMs:median,preparationSupported,preparedScoreCount:prepared.size,confirmedPlayCount:confirmed.size,confirmedPreparationIntervalsMs:[...confirmed.values()]}));
+            console.log('SCORE OBSERVATION COMPLETE '+JSON.stringify({...game,measurementPath:local?'runner-direct-espn':'published-worker',validResponses:valid,freshSamples:fresh,matched:n,scoreboardFirst:values.filter(v=>v>0).length,summaryFirst:values.filter(v=>v<0).length,ties:values.filter(v=>v===0).length,medianLeadMs:median,preparationSupported,preparedScoreCount:prepared.size,confirmedPlayCount:confirmed.size,confirmedPreparationIntervalsMs:[...confirmed.values()]}));
           }));
           JS
