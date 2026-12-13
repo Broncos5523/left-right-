@@ -49,8 +49,15 @@ export class ScoreboardLatencyShadow{
      this.matched.set(state.key,{scoreKey:state.key,...entry,scoreboardLeadMs:entry.summaryAt-entry.scoreboardAt,verifiedForDisplay:false});
     }
    }
+   // Score-only diagnostic candidate. Never infer a player, shot type or takeover.
+   // A baseline, correction, conflicting team scores or stale report cannot qualify.
+   const entry=this.observed.get(b.key);
+   const deltas=b.scores.map((n,i)=>n-a.scores[i]);
+   const candidate=league==='nba'&&!baseline&&live&&entry&&Number.isFinite(entry.scoreboardAt)&&entry.summaryAt===undefined&&now-entry.scoreboardAt<=15000&&deltas.every(n=>n>=0)&&deltas.some(n=>n>0)?{
+    scoreKey:b.key,teams:b.teams.split(':'),scoreboardScores:b.scores,summaryScores:a.scores,firstObservedAt:entry.scoreboardAt,expiresAt:entry.scoreboardAt+15000,verifiedForDisplay:false
+   }:null;
    this.previous={a,b};this.lastAt=now;
-   this.packet={ok:true,league,event,state:live?'in':a.state,baseline:!!baseline,observedAt:now,matched:[...this.matched.values()].slice(-40),unmatched:[...this.observed.entries()].filter(([key])=>!this.matched.has(key)).slice(-40).map(([scoreKey,v])=>({scoreKey,...v,verifiedForDisplay:false})),fastEvents:false};
+   this.packet={ok:true,league,event,state:live?'in':a.state,baseline:!!baseline,observedAt:now,earlyScoreCandidate:candidate,matched:[...this.matched.values()].slice(-40),unmatched:[...this.observed.entries()].filter(([key])=>!this.matched.has(key)).slice(-40).map(([scoreKey,v])=>({scoreKey,...v,verifiedForDisplay:false})),fastEvents:false};
    this.until=now+(live?4000:60000);return this.packet;
   }catch(e){this.failureCode=e?.shadowCode||(/missing or ambiguous/.test(String(e?.message))?'game_missing':/identity|team|competition|summary/.test(String(e?.message))?'identity':'invalid_source');this.packet=null;this.reset();this.until=this.clock()+(/Upstream HTTP (403|429)/.test(String(e?.message))?300000:30000);throw Object.assign(e,{shadowCode:this.failureCode})}
  }
