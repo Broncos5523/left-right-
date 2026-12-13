@@ -698,7 +698,11 @@ try{
   await p.clock.setSystemTime(new Date(mockNow+skew));
   await p.evaluate(()=>window.__MOCK_ASSIGN__['.info/serverTimeOffset'](0));
   await assign(p,side,{...value,fxTest:{...write.value[side+'/fxTest'],at:mockNow+2000,expires:mockNow+17000}});
+  // Network clock calibration is asynchronous; observe receipt stage, not a fake-timer advance.
+  console.log('R6 COMMAND',side,JSON.stringify({...write.value[side+'/fxTest'],at:mockNow+2000,expires:mockNow+17000}));
   await until(p,()=>!!window.ManCaveTakeoverTest.testReceipt());
+  console.log('R6 INITIAL',side,JSON.stringify(await p.evaluate(()=>window.ManCaveTakeoverTest.testReceipt())));
+  await until(p,()=>['scheduled','clock-unavailable','expired'].includes(window.ManCaveTakeoverTest.testReceipt()?.stage));
   const receipt=await p.evaluate(()=>window.ManCaveTakeoverTest.testReceipt());
   console.log('R6 CLOCK RECEIPT',side,JSON.stringify(receipt),'server',mockNow);
   assert.equal(receipt.stage,'scheduled',side+' calibration/assignment must succeed');
