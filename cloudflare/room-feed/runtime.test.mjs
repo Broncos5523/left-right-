@@ -21,7 +21,7 @@ test('real workerd runtime and SQLite object coordinate three receivers and surv
     modules: [
       {type: 'ESModule', path: fileURLToPath(new URL('./worker.mjs', import.meta.url)), contents: fs.readFileSync(new URL('./worker.mjs', import.meta.url),'utf8')},
       {type: 'ESModule', path: fileURLToPath(new URL('../specialist-preview/nhl-bundle.mjs', import.meta.url)), contents: fs.readFileSync(new URL('../specialist-preview/nhl-bundle.mjs', import.meta.url),'utf8')},
-      ...['core-room-shadow.mjs','core-shadow.mjs','core-confirm.mjs','core-possession.mjs','core-score-gate.mjs'].map(name=>({type:'ESModule',path:fileURLToPath(new URL('../specialist-preview/'+name,import.meta.url)),contents:fs.readFileSync(new URL('../specialist-preview/'+name,import.meta.url),'utf8')}))
+      ...['core-room-shadow.mjs','core-shadow.mjs','core-confirm.mjs','core-possession.mjs','core-score-gate.mjs','nhl-goal-shadow.mjs','scoreboard-latency-shadow.mjs'].map(name=>({type:'ESModule',path:fileURLToPath(new URL('../specialist-preview/'+name,import.meta.url)),contents:fs.readFileSync(new URL('../specialist-preview/'+name,import.meta.url),'utf8')}))
     ],
     compatibilityDate: '2026-12-12',
     outboundService: async request => {
@@ -63,6 +63,10 @@ test('real workerd runtime and SQLite object coordinate three receivers and surv
     assert.equal(cached.observedAt,official[0].observedAt);
     assert.equal(hockeyCalls,5);
     assert.equal(sourceCalls,1,'NHL official data does not alter NBA journal');
+    const nhlShadows=await Promise.all(Array.from({length:3},()=>read('/nhl-goal-shadow/'+hockeyEvent)));
+    assert.ok(nhlShadows.every(p=>p.nhlId===String(hockeyId)&&p.baseline&&p.matched.length===0&&p.fastEvents===false));
+    assert.equal(hockeyCalls,8,'Goal shadow coalesces independent identity, schedule and play-by-play fetches');
+    assert.equal(sourceCalls,1,'Goal shadow leaves production journal untouched');
     const shadows=await Promise.all(Array.from({length:3},()=>read('/core-shadow/nba/'+shadowEvent)));
     assert.equal(shadowCalls,3);
     assert.ok(shadows.every(p=>p.event===shadowEvent&&p.fastEvents===false&&p.baseline&&p.matched.length===0&&p.scoreboardCorroborated.length===0&&p.candidates[0].verifiedForDisplay===false));
