@@ -31,11 +31,12 @@ jobs:
               def handle_starttag(self,tag,attrs):
                   a=dict(attrs)
                   if tag=="form":self.playoff=a.get("action","").endswith("/hsppogames.cgi")
-                  if self.playoff and tag=="option":self.option=[a.get("value"),""]
+                  if self.playoff and tag=="option":
+                      self.option=[a.get("value"),""];self.options.append(self.option)
               def handle_data(self,data):
                   if self.option is not None:self.option[1]+=data
               def handle_endtag(self,tag):
-                  if tag=="option" and self.option is not None:self.options.append(self.option);self.option=None
+                  if tag in ("option","select","form"):self.option=None
                   if tag=="form":self.playoff=False
           parser=Parser();parser.feed(b.decode(errors="replace"))
           out=pathlib.Path("hsp-1987-playoffs");out.mkdir()
