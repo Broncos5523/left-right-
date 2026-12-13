@@ -183,7 +183,7 @@ export class GameFeed {
     const shadow=shadowRoute(url);
     if(shadow && request.method==='GET'){
       try{return json(await this.shadow.get(shadow[1],shadow[2]));}
-      catch{return json({ok:false,error:'core_shadow_unavailable',fastEvents:false},503);}
+      catch(e){const code=String(e?.shadowCode||'invalid_source');const reason=/^(?:(?:core|summary|scoreboard)_(?:http_\d{3}|non_json|size_limit|timeout|no_plays|identity|request_failed)|invalid_source|unknown)$/.test(code)?code:'unknown';return json({ok:false,error:'core_shadow_unavailable',reason,fastEvents:false},503);}
     }
     const route = parseRoute(url);
     if (!route || request.method !== 'GET') return json({ok: false, error: 'invalid_request'}, 400);
