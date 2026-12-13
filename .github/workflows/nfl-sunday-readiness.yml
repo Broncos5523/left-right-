@@ -1,0 +1,54 @@
+name: NFL Sunday receiver readiness
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nfl-sunday-readiness.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read-only Sunday NFL production feed preflight
+        run: |
+          node --input-type=module <<'JS'
+          const base='https://man-cave-room-feed.broncos5523.workers.dev';
+          const espn='https://site.api.espn.com/apis/site/v2/sports/football/nfl';
+          const read=async url=>{const r=await fetch(url,{signal:AbortSignal.timeout(10000),headers:{Accept:'application/json'}});const d=await r.json();if(!r.ok)throw Error('HTTP '+r.status+' '+String(d.reason||d.error||''));return d};
+          const health=await read(base+'/health');
+          if(!health.ok||!health.configured||!health.leagues.includes('nfl'))throw Error('NFL worker not configured');
+          console.log('NFL WORKER READY '+JSON.stringify({releaseLeadMs:health.releaseLeadMs,fastEvents:health.fastEvents}));
+          const dates=await Promise.all(['20261213','20261210'].map(day=>read(espn+'/scoreboard?dates='+day+'&limit=100')));
+          const games=(dates[0].events||[]).filter(g=>/^\d{5,15}$/.test(String(g.id)));
+          if(!games.length)throw Error('Sunday schedule empty');
+          const broncos=games.find(g=>g.competitions?.[0]?.competitors?.some(t=>t.team?.abbreviation==='DEN'));
+          if(!broncos)throw Error('Broncos game missing');
+          console.log('SUNDAY GAMES '+games.length);
+          const check=async(g,day)=>{
+            const id=String(g.id), label=g.shortName||g.name;
+            try{
+              const f=await read(base+'/feed/nfl/'+id),s=f.snapshots?.at(-1),c=s?.summary?.header?.competitions?.[0];
+              const expected=g.competitions?.[0]?.competitors?.map(t=>String(t.team.id)).sort().join(':');
+              const actual=c?.competitors?.map(t=>String(t.team.id)).sort().join(':');
+              if(f.ok!==true||f.league!=='nfl'||String(f.event)!==id||String(s?.summary?.header?.id)!==id||actual!==expected||f.latestSeq!==s.seq||!Number.isFinite(f.snapshotValidatedAt)||f.serverNow-f.snapshotValidatedAt>90000||s.releaseAt-s.seq!==health.releaseLeadMs)throw Error('Invalid coordinated feed identity/freshness');
+              console.log('NFL FEED PASS '+JSON.stringify({day,id,label,state:c.status?.type?.state,source:f.provider?.source,pollMs:f.pollAfterMs,fastEvents:f.provider?.fastEvents,scoringPlays:s.summary.scoringPlays?.length||0,completedDrives:s.summary.drives?.previous?.length||0}));
+              return true;
+            }catch(e){console.log('NFL FEED FAIL '+JSON.stringify({day,id,label,reason:e.message}));return false}
+          };
+          let passed=0;
+          for(let i=0;i<games.length;i+=3){
+            const result=await Promise.all(games.slice(i,i+3).map(g=>check(g,'Sunday')));
+            passed+=result.filter(Boolean).length;
+          }
+          const prior=(dates[1].events||[]).find(g=>g.status?.type?.state==='post');
+          if(prior)await check(prior,'Thursday completed game');
+          try{
+            const d=await read(base+'/score-shadow/nfl/'+broncos.id);
+            if(d.ok!==true||d.league!=='nfl'||String(d.event)!==String(broncos.id)||d.fastEvents!==false)throw Error('Invalid diagnostic response');
+            console.log('BRONCOS SCORE DIAGNOSTIC PASS '+JSON.stringify({id:broncos.id,state:d.state,baseline:d.baseline}));
+          }catch(e){console.log('BRONCOS SCORE DIAGNOSTIC UNAVAILABLE '+e.message)}
+          console.log('SUNDAY PREFLIGHT COMPLETE '+JSON.stringify({passed,total:games.length,broncos:broncos.shortName,gameId:broncos.id}));
+          if(passed!==games.length)throw Error('One or more Sunday production feeds unavailable');
+          JS
