@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'feed-speed-lab.html'
+      - 'tests/feed-speed-lab-preview.mjs'
       - '.github/workflows/verify-feed-speed-lab.yml'
   workflow_dispatch:
 permissions:
@@ -20,6 +21,8 @@ jobs:
       - name: Check monitor JavaScript
         run: |
           node --input-type=module -e 'import fs from "node:fs";import vm from "node:vm";const html=fs.readFileSync("feed-speed-lab.html","utf8");const script=html.match(/<script>([\s\S]*?)<\/script>/);if(!script)throw Error("Script missing");new vm.Script(script[1]);console.log("PASS Speed Lab syntax");'
+      - name: Test early-score preview safety
+        run: node --test tests/feed-speed-lab-preview.mjs
       - name: Read-only check of published monitor and Worker
         run: |
           node --input-type=module <<'JS'
@@ -33,7 +36,7 @@ jobs:
             }
             console.log('UNVERIFIED '+label+' '+message);return false;
           }
-          const exact=await check('Published Speed Lab',pages+'?v='+process.env.GITHUB_SHA,r=>{if(r.status!==200||!r.body.includes('MLB Gameday push probe')||!r.body.includes('Official NBA CDN vs ESPN'))throw Error('HTTP '+r.status+' or older page')},6);
+          const exact=await check('Published Speed Lab',pages+'?v='+process.env.GITHUB_SHA,r=>{if(r.status!==200||!r.body.includes('MLB Gameday push probe')||!r.body.includes('Official NBA CDN vs ESPN')||!r.body.includes('earlyExpiryTimer'))throw Error('HTTP '+r.status+' or older page')},6);
           const healthy=await check('Worker health',worker+'/health',r=>{const d=JSON.parse(r.body);if(r.status!==200||d.ok!==true||d.configured!==true)throw Error('HTTP '+r.status+' or unconfigured Worker')});
           // Use real game IDs, not synthetic fixture IDs, for upstream checks.
           const sports={nfl:'football/nfl',cfb:'football/college-football',nba:'basketball/nba',cbb:'basketball/mens-college-basketball',wnba:'basketball/wnba',nhl:'hockey/nhl',mlb:'baseball/mlb'};
