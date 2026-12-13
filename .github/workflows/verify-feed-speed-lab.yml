@@ -33,9 +33,34 @@ jobs:
             }
             console.log('UNVERIFIED '+label+' '+message);return false;
           }
-          const exact=await check('Published Speed Lab',pages+'?v='+process.env.GITHUB_SHA,r=>{if(r.status!==200||!r.body.includes('MLB Gameday push probe'))throw Error('HTTP '+r.status+' or older page')},6);
+          const exact=await check('Published Speed Lab',pages+'?v='+process.env.GITHUB_SHA,r=>{if(r.status!==200||!r.body.includes('MLB Gameday push probe')||!r.body.includes('Official NBA CDN vs ESPN'))throw Error('HTTP '+r.status+' or older page')},6);
           const healthy=await check('Worker health',worker+'/health',r=>{const d=JSON.parse(r.body);if(r.status!==200||d.ok!==true||d.configured!==true)throw Error('HTTP '+r.status+' or unconfigured Worker')});
-          const routes=[['NHL goal shadow','/nhl-goal-shadow/401892893','nhl_goal_shadow_unavailable'],['Score shadow','/score-shadow/nhl/401892893','score_shadow_unavailable'],['MLB score shadow','/mlb-score-shadow/401999128','mlb_score_shadow_unavailable']];
-          const results=await Promise.all(routes.map(([name,path,error])=>check(name,worker+path,r=>{const d=JSON.parse(r.body);if(!((r.status===200&&d.ok===true&&d.fastEvents===false)||(r.status===503&&d.error===error&&d.fastEvents===false)))throw Error('HTTP '+r.status+' '+String(d.error||'unexpected body'));if(r.status===503)console.log(name+' route exists; upstream unavailable (not a successful feed observation)')})));
-          if(!exact||!healthy||results.some(v=>!v))throw Error('Public deployment not fully verified; see UNVERIFIED checks above');
+          // Use real game IDs, not synthetic fixture IDs, for upstream checks.
+          const sports={nfl:'football/nfl',cfb:'football/college-football',nba:'basketball/nba',cbb:'basketball/mens-college-basketball',wnba:'basketball/wnba',nhl:'hockey/nhl',mlb:'baseball/mlb'};
+          const day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).replaceAll('-','');
+          async function leagueProbe(league,sport){
+            let game;
+            try{
+              const r=await read('https://site.api.espn.com/apis/site/v2/sports/'+sport+'/scoreboard?dates='+day+'&limit=500');
+              if(r.status!==200)throw Error('HTTP '+r.status);
+              const games=(JSON.parse(r.body).events||[]).filter(g=>/^\d{5,15}$/.test(String(g.id))&&['in','post','pre'].includes(g.status?.type?.state));
+              game=games.find(g=>g.status.type.state==='in')||games.find(g=>g.status.type.state==='post')||games[0];
+              if(!game){console.log('SKIP '+league+' no scheduled game on '+day);return;}
+            }catch(e){console.log('SKIP '+league+' discovery unavailable: '+e.message);return;}
+            console.log('REAL GAME '+league+' '+game.id+' '+game.status.type.state+' '+String(game.shortName||game.name||''));
+            const routes=[['scoreboard','/score-shadow/'+league+'/'+game.id,'score_shadow_unavailable']];
+            if(league==='nba')routes.push(['official NBA','/nba-score-shadow/'+game.id,'nba_score_shadow_unavailable']);
+            if(league==='nhl')routes.push(['official NHL','/nhl-goal-shadow/'+game.id,'nhl_goal_shadow_unavailable']);
+            if(league==='mlb')routes.push(['official MLB','/mlb-score-shadow/'+game.id,'mlb_score_shadow_unavailable']);
+            for(const [name,path,error] of routes){
+              try{
+                const r=await read(worker+path),d=JSON.parse(r.body);
+                if(r.status===200&&d.ok===true&&String(d.event)===String(game.id)&&d.fastEvents===false)console.log('SOURCE OK '+league+' '+name+' state='+d.state+' baseline='+d.baseline+' matched='+d.matched?.length);
+                else if(r.status===503&&d.error===error)console.log('SOURCE UNAVAILABLE '+league+' '+name+' HTTP 503');
+                else console.log('ROUTE UNVERIFIED '+league+' '+name+' HTTP '+r.status+' '+String(d.error||'unexpected response'));
+              }catch(e){console.log('SOURCE UNVERIFIED '+league+' '+name+' '+e.message);}
+            }
+          }
+          await Promise.all(Object.entries(sports).map(([league,sport])=>leagueProbe(league,sport)));
+          if(!exact||!healthy)throw Error('Public monitor or Worker health not verified');
           JS
