@@ -5,7 +5,7 @@
   "officialRecordEligible": false,
   "identityPolicy": "Local research identifiers only; never autojoin by name. No source rights or identity promotion.",
   "countPolicy": "Recorded numeric values, explicit nulls and calculated rates are separate counts. Missing field is not zero. Modern overlap is excluded from historical rates. No game coverage claimed.",
-  "ratePolicy": "Rates calculated from recorded non-null numerators and strictly positive denominators on each individual team-season row; rounded to four decimals. Not official or independently source-verified. No aggregation across incomplete seasons or team stints.",
+  "ratePolicy": "Rates calculated from recorded non-null numerators and strictly positive denominators on each individual team-season row; rounded to four decimals. Not official or independently source-verified. No aggregation across incomplete seasons or team stints. Field goal percentage also included for the new kicking dataset; no distance-bucket inference.",
   "sourceBatches": [
     {
       "path": "data/historical-source-pilots/nfl/broncos-hof-season-statistics.json",
@@ -26,74 +26,79 @@
     {
       "path": "data/historical-source-pilots/nfl/broncos-pre1999-season-statistics-batch5.json",
       "blobSha": "67bf55b28fc8b0a691fc2805e2b14490dbf140f6"
+    },
+    {
+      "path": "data/historical-source-pilots/nfl/broncos-pre1999-season-statistics-batch8.json",
+      "blobSha": "9a265f258bc6ce5598c8ef9c951965bae1610bca"
     }
   ],
   "counts": {
-    "profiles": 29,
-    "teamSeasonRows": 333,
-    "pre1999Rows": 311,
-    "modernOverlapRows": 22,
-    "sourceNumericValues": 1856,
-    "pre1999NumericValues": 1735,
-    "modernOverlapNumericValues": 121,
-    "metricFields": 31,
-    "derivedPre1999Rates": 452,
+    "profiles": 34,
+    "teamSeasonRows": 394,
+    "pre1999Rows": 361,
+    "modernOverlapRows": 33,
+    "sourceNumericValues": 2102,
+    "pre1999NumericValues": 1948,
+    "modernOverlapNumericValues": 154,
+    "metricFields": 33,
+    "derivedPre1999Rates": 529,
     "flaggedRows": 51,
-    "gameBoxscoresAdded": 0
+    "gameBoxscoresAdded": 0,
+    "leagueClassificationCandidates": 48
   },
   "metricCoverage": {
     "games": {
-      "earlyRecorded": 311,
-      "modernRecorded": 22,
+      "earlyRecorded": 361,
+      "modernRecorded": 33,
       "earlyExplicitNull": 0,
       "modernExplicitNull": 0
     },
     "attempts": {
-      "earlyRecorded": 50,
+      "earlyRecorded": 58,
       "modernRecorded": 0,
       "earlyExplicitNull": 0,
       "modernExplicitNull": 0
     },
     "completions": {
-      "earlyRecorded": 50,
+      "earlyRecorded": 58,
       "modernRecorded": 0,
       "earlyExplicitNull": 0,
       "modernExplicitNull": 0
     },
     "passing_yards": {
-      "earlyRecorded": 50,
+      "earlyRecorded": 58,
       "modernRecorded": 0,
       "earlyExplicitNull": 0,
       "modernExplicitNull": 0
     },
     "passing_tds": {
-      "earlyRecorded": 50,
+      "earlyRecorded": 58,
       "modernRecorded": 0,
       "earlyExplicitNull": 0,
       "modernExplicitNull": 0
     },
     "passing_interceptions": {
-      "earlyRecorded": 50,
+      "earlyRecorded": 58,
       "modernRecorded": 0,
       "earlyExplicitNull": 0,
       "modernExplicitNull": 0
     },
     "carries": {
-      "earlyRecorded": 92,
+      "earlyRecorded": 104,
       "modernRecorded": 11,
-      "earlyExplicitNull": 29,
+      "earlyExplicitNull": 37,
       "modernExplicitNull": 5
     },
     "rushing_yards": {
-      "earlyRecorded": 92,
+      "earlyRecorded": 104,
       "modernRecorded": 11,
-      "earlyExplicitNull": 29,
+      "earlyExplicitNull": 37,
       "modernExplicitNull": 5
     },
     "rushing_tds": {
-      "earlyRecorded": 92,
+      "earlyRecorded": 104,
       "modernRecorded": 11,
-      "earlyExplicitNull": 29,
+      "earlyExplicitNull": 37,
       "modernExplicitNull": 5
     },
     "fumbles_total": {
@@ -121,21 +126,21 @@
       "modernExplicitNull": 0
     },
     "def_interceptions": {
-      "earlyRecorded": 76,
+      "earlyRecorded": 83,
       "modernRecorded": 1,
-      "earlyExplicitNull": 31,
+      "earlyExplicitNull": 32,
       "modernExplicitNull": 0
     },
     "def_interception_yards": {
-      "earlyRecorded": 76,
+      "earlyRecorded": 83,
       "modernRecorded": 1,
-      "earlyExplicitNull": 31,
+      "earlyExplicitNull": 32,
       "modernExplicitNull": 0
     },
     "def_interception_tds": {
-      "earlyRecorded": 74,
+      "earlyRecorded": 81,
       "modernRecorded": 1,
-      "earlyExplicitNull": 22,
+      "earlyExplicitNull": 23,
       "modernExplicitNull": 0
     },
     "total_tds": {
@@ -227,6 +232,18 @@
       "modernRecorded": 0,
       "earlyExplicitNull": 5,
       "modernExplicitNull": 0
+    },
+    "fg_made": {
+      "earlyRecorded": 33,
+      "modernRecorded": 11,
+      "earlyExplicitNull": 1,
+      "modernExplicitNull": 0
+    },
+    "fg_att": {
+      "earlyRecorded": 33,
+      "modernRecorded": 11,
+      "earlyExplicitNull": 1,
+      "modernExplicitNull": 0
     }
   },
   "profiles": [
@@ -258,7 +275,7 @@
             "fumbles_total"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "completion_pct": {
@@ -286,7 +303,9 @@
               "numeratorMetric": "rushing_yards",
               "denominatorMetric": "carries"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1984,
@@ -307,7 +326,7 @@
             "fumbles_total"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "completion_pct": {
@@ -335,7 +354,9 @@
               "numeratorMetric": "rushing_yards",
               "denominatorMetric": "carries"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1985,
@@ -356,7 +377,7 @@
             "fumbles_total"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "completion_pct": {
@@ -384,7 +405,9 @@
               "numeratorMetric": "rushing_yards",
               "denominatorMetric": "carries"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1986,
@@ -405,7 +428,7 @@
             "fumbles_total"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "completion_pct": {
@@ -433,7 +456,9 @@
               "numeratorMetric": "rushing_yards",
               "denominatorMetric": "carries"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1987,
@@ -454,7 +479,7 @@
             "fumbles_total"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "completion_pct": {
@@ -482,7 +507,9 @@
               "numeratorMetric": "rushing_yards",
               "denominatorMetric": "carries"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1988,
@@ -503,7 +530,7 @@
             "fumbles_total"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "completion_pct": {
@@ -531,7 +558,9 @@
               "numeratorMetric": "rushing_yards",
               "denominatorMetric": "carries"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1989,
@@ -552,7 +581,7 @@
             "fumbles_total"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "completion_pct": {
@@ -580,7 +609,9 @@
               "numeratorMetric": "rushing_yards",
               "denominatorMetric": "carries"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1990,
@@ -601,7 +632,7 @@
             "fumbles_total"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "completion_pct": {
@@ -629,7 +660,9 @@
               "numeratorMetric": "rushing_yards",
               "denominatorMetric": "carries"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1991,
@@ -650,7 +683,7 @@
             "fumbles_total"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "completion_pct": {
@@ -678,7 +711,9 @@
               "numeratorMetric": "rushing_yards",
               "denominatorMetric": "carries"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1992,
@@ -699,7 +734,7 @@
             "fumbles_total"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "completion_pct": {
@@ -727,7 +762,9 @@
               "numeratorMetric": "rushing_yards",
               "denominatorMetric": "carries"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1993,
@@ -748,7 +785,7 @@
             "fumbles_total"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "completion_pct": {
@@ -776,7 +813,9 @@
               "numeratorMetric": "rushing_yards",
               "denominatorMetric": "carries"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1994,
@@ -797,7 +836,7 @@
             "fumbles_total"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "completion_pct": {
@@ -825,7 +864,9 @@
               "numeratorMetric": "rushing_yards",
               "denominatorMetric": "carries"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1995,
@@ -846,7 +887,7 @@
             "fumbles_total"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "completion_pct": {
@@ -874,7 +915,9 @@
               "numeratorMetric": "rushing_yards",
               "denominatorMetric": "carries"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1996,
@@ -895,7 +938,7 @@
             "fumbles_total"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "completion_pct": {
@@ -923,7 +966,9 @@
               "numeratorMetric": "rushing_yards",
               "denominatorMetric": "carries"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1997,
@@ -944,7 +989,7 @@
             "fumbles_total"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "completion_pct": {
@@ -972,7 +1017,9 @@
               "numeratorMetric": "rushing_yards",
               "denominatorMetric": "carries"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1998,
@@ -993,7 +1040,7 @@
             "fumbles_total"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "completion_pct": {
@@ -1021,7 +1068,9 @@
               "numeratorMetric": "rushing_yards",
               "denominatorMetric": "carries"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         }
       ]
     },
@@ -1050,7 +1099,7 @@
             "receiving_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "rushing_yards_per_carry": {
@@ -1063,7 +1112,9 @@
               "numeratorMetric": "receiving_yards",
               "denominatorMetric": "receptions"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1996,
@@ -1081,7 +1132,7 @@
             "receiving_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "rushing_yards_per_carry": {
@@ -1094,7 +1145,9 @@
               "numeratorMetric": "receiving_yards",
               "denominatorMetric": "receptions"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1997,
@@ -1112,7 +1165,7 @@
             "receiving_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "rushing_yards_per_carry": {
@@ -1125,7 +1178,9 @@
               "numeratorMetric": "receiving_yards",
               "denominatorMetric": "receptions"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1998,
@@ -1143,7 +1198,7 @@
             "receiving_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "rushing_yards_per_carry": {
@@ -1156,7 +1211,9 @@
               "numeratorMetric": "receiving_yards",
               "denominatorMetric": "receptions"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1999,
@@ -1174,9 +1231,11 @@
             "receiving_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
-          "calculated": {}
+          "calculated": {},
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 2000,
@@ -1194,9 +1253,11 @@
             "receiving_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
-          "calculated": {}
+          "calculated": {},
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 2001,
@@ -1214,9 +1275,11 @@
             "receiving_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
-          "calculated": {}
+          "calculated": {},
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         }
       ]
     },
@@ -1242,7 +1305,7 @@
             "receiving_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "receiving_yards_per_reception": {
@@ -1250,7 +1313,9 @@
               "numeratorMetric": "receiving_yards",
               "denominatorMetric": "receptions"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1991,
@@ -1265,7 +1330,7 @@
             "receiving_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "receiving_yards_per_reception": {
@@ -1273,7 +1338,9 @@
               "numeratorMetric": "receiving_yards",
               "denominatorMetric": "receptions"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1992,
@@ -1288,7 +1355,7 @@
             "receiving_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "receiving_yards_per_reception": {
@@ -1296,7 +1363,9 @@
               "numeratorMetric": "receiving_yards",
               "denominatorMetric": "receptions"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1993,
@@ -1311,7 +1380,7 @@
             "receiving_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "receiving_yards_per_reception": {
@@ -1319,7 +1388,9 @@
               "numeratorMetric": "receiving_yards",
               "denominatorMetric": "receptions"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1994,
@@ -1334,7 +1405,7 @@
             "receiving_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "receiving_yards_per_reception": {
@@ -1342,7 +1413,9 @@
               "numeratorMetric": "receiving_yards",
               "denominatorMetric": "receptions"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1995,
@@ -1357,7 +1430,7 @@
             "receiving_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "receiving_yards_per_reception": {
@@ -1365,7 +1438,9 @@
               "numeratorMetric": "receiving_yards",
               "denominatorMetric": "receptions"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1996,
@@ -1380,7 +1455,7 @@
             "receiving_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "receiving_yards_per_reception": {
@@ -1388,7 +1463,9 @@
               "numeratorMetric": "receiving_yards",
               "denominatorMetric": "receptions"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1997,
@@ -1403,7 +1480,7 @@
             "receiving_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "receiving_yards_per_reception": {
@@ -1411,7 +1488,9 @@
               "numeratorMetric": "receiving_yards",
               "denominatorMetric": "receptions"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1998,
@@ -1426,7 +1505,7 @@
             "receiving_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
           "calculated": {
             "receiving_yards_per_reception": {
@@ -1434,7 +1513,9 @@
               "numeratorMetric": "receiving_yards",
               "denominatorMetric": "receptions"
             }
-          }
+          },
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1999,
@@ -1449,9 +1530,11 @@
             "receiving_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
-          "calculated": {}
+          "calculated": {},
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 2000,
@@ -1466,9 +1549,11 @@
             "receiving_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
-          "calculated": {}
+          "calculated": {},
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 2001,
@@ -1483,9 +1568,11 @@
             "receiving_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
-          "calculated": {}
+          "calculated": {},
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 2002,
@@ -1500,9 +1587,11 @@
             "receiving_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
-          "calculated": {}
+          "calculated": {},
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 2003,
@@ -1517,9 +1606,11 @@
             "receiving_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
-          "calculated": {}
+          "calculated": {},
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         }
       ]
     },
@@ -1545,9 +1636,11 @@
             "def_interception_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
-          "calculated": {}
+          "calculated": {},
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1990,
@@ -1562,9 +1655,11 @@
             "def_interception_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
-          "calculated": {}
+          "calculated": {},
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1991,
@@ -1579,9 +1674,11 @@
             "def_interception_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
-          "calculated": {}
+          "calculated": {},
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1992,
@@ -1596,9 +1693,11 @@
             "def_interception_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
-          "calculated": {}
+          "calculated": {},
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1993,
@@ -1613,9 +1712,11 @@
             "def_interception_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
-          "calculated": {}
+          "calculated": {},
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1994,
@@ -1630,9 +1731,11 @@
             "def_interception_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
-          "calculated": {}
+          "calculated": {},
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1995,
@@ -1647,9 +1750,11 @@
             "def_interception_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
-          "calculated": {}
+          "calculated": {},
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1996,
@@ -1664,9 +1769,11 @@
             "def_interception_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
-          "calculated": {}
+          "calculated": {},
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1997,
@@ -1681,9 +1788,11 @@
             "def_interception_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
-          "calculated": {}
+          "calculated": {},
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1998,
@@ -1698,9 +1807,11 @@
             "def_interception_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
-          "calculated": {}
+          "calculated": {},
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         },
         {
           "season": 1999,
@@ -1715,9 +1826,11 @@
             "def_interception_tds"
           ],
           "reviewFlags": [
-            "league_not_explicit_in_source_batch"
+            "league_inferred_review_pending"
           ],
-          "calculated": {}
+          "calculated": {},
+          "leagueCandidate": "NFL",
+          "leagueCandidateBasis": "Post-merger era and source NFL team; inferred classification, original league remains null"
         }
       ]
     },
@@ -8610,6 +8723,1404 @@
           "calculated": {}
         }
       ]
+    },
+    {
+      "localResearchId": "jim-turner",
+      "name": "Jim Turner",
+      "position": "K",
+      "canonicalPlayerId": null,
+      "sourcePath": "data/historical-source-pilots/nfl/broncos-pre1999-season-statistics-batch8.json",
+      "sourceBlobSha": "9a265f258bc6ce5598c8ef9c951965bae1610bca",
+      "sourceUrl": "https://www.nfl.com/players/jim-turner-2/stats/career",
+      "seasons": [
+        {
+          "season": 1964,
+          "team": "NYJ",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 0,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 48.1481,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1965,
+          "team": "NYJ",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 1,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 58.8235,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1966,
+          "team": "NYJ",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 2,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 50,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1967,
+          "team": "NYJ",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 3,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 53.125,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1968,
+          "team": "NYJ",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 4,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 73.913,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1969,
+          "team": "NYJ",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 5,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 68.0851,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1970,
+          "team": "NYJ",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 6,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 54.2857,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1971,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 7,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 65.7895,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1972,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 8,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 68.9655,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1973,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 9,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 66.6667,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1974,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 10,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 52.381,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1975,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 11,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 72.4138,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1976,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 12,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 71.4286,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1977,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 13,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 68.4211,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1978,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 14,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 50,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1979,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 15,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 61.9048,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "localResearchId": "jason-elam",
+      "name": "Jason Elam",
+      "position": "K",
+      "canonicalPlayerId": null,
+      "sourcePath": "data/historical-source-pilots/nfl/broncos-pre1999-season-statistics-batch8.json",
+      "sourceBlobSha": "9a265f258bc6ce5598c8ef9c951965bae1610bca",
+      "sourceUrl": "https://www.nfl.com/players/jason-elam/stats/career",
+      "seasons": [
+        {
+          "season": 1993,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 0,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 74.2857,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1994,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 1,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 81.0811,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1995,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 2,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 81.5789,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1996,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 3,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 75,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1997,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 4,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 72.2222,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1998,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 5,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 85.1852,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1999,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_only",
+          "sourceRowIndex": 6,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {}
+        },
+        {
+          "season": 2000,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_only",
+          "sourceRowIndex": 7,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {}
+        },
+        {
+          "season": 2001,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_only",
+          "sourceRowIndex": 8,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {}
+        },
+        {
+          "season": 2002,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_only",
+          "sourceRowIndex": 9,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {}
+        },
+        {
+          "season": 2003,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_only",
+          "sourceRowIndex": 10,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {}
+        },
+        {
+          "season": 2004,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_only",
+          "sourceRowIndex": 11,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {}
+        },
+        {
+          "season": 2005,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_only",
+          "sourceRowIndex": 12,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {}
+        },
+        {
+          "season": 2006,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_only",
+          "sourceRowIndex": 13,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {}
+        },
+        {
+          "season": 2007,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_only",
+          "sourceRowIndex": 14,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {}
+        },
+        {
+          "season": 2008,
+          "team": "ATL",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_only",
+          "sourceRowIndex": 15,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {}
+        },
+        {
+          "season": 2009,
+          "team": "ATL",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_only",
+          "sourceRowIndex": 16,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {}
+        }
+      ]
+    },
+    {
+      "localResearchId": "frank-tripucka",
+      "name": "Frank Tripucka",
+      "position": "QB",
+      "canonicalPlayerId": null,
+      "sourcePath": "data/historical-source-pilots/nfl/broncos-pre1999-season-statistics-batch8.json",
+      "sourceBlobSha": "9a265f258bc6ce5598c8ef9c951965bae1610bca",
+      "sourceUrl": "https://www.nfl.com/players/frank-tripucka/stats/career",
+      "seasons": [
+        {
+          "season": 1950,
+          "team": "CHI_CARD",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 0,
+          "recordedMetricKeys": [
+            "games",
+            "attempts",
+            "completions",
+            "passing_yards",
+            "passing_tds",
+            "passing_interceptions",
+            "carries",
+            "rushing_yards",
+            "rushing_tds"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "completion_pct": {
+              "value": 43.5185,
+              "numeratorMetric": "completions",
+              "denominatorMetric": "attempts"
+            },
+            "passing_yards_per_attempt": {
+              "value": 6.6667,
+              "numeratorMetric": "passing_yards",
+              "denominatorMetric": "attempts"
+            },
+            "passing_td_pct": {
+              "value": 3.7037,
+              "numeratorMetric": "passing_tds",
+              "denominatorMetric": "attempts"
+            },
+            "passing_int_pct": {
+              "value": 6.4815,
+              "numeratorMetric": "passing_interceptions",
+              "denominatorMetric": "attempts"
+            },
+            "rushing_yards_per_carry": {
+              "value": 8.75,
+              "numeratorMetric": "rushing_yards",
+              "denominatorMetric": "carries"
+            }
+          }
+        },
+        {
+          "season": 1951,
+          "team": "CHI_CARD",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 1,
+          "recordedMetricKeys": [
+            "games",
+            "attempts",
+            "completions",
+            "passing_yards",
+            "passing_tds",
+            "passing_interceptions",
+            "carries",
+            "rushing_yards",
+            "rushing_tds"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "completion_pct": {
+              "value": 58.6207,
+              "numeratorMetric": "completions",
+              "denominatorMetric": "attempts"
+            },
+            "passing_yards_per_attempt": {
+              "value": 8.4138,
+              "numeratorMetric": "passing_yards",
+              "denominatorMetric": "attempts"
+            },
+            "passing_td_pct": {
+              "value": 6.8966,
+              "numeratorMetric": "passing_tds",
+              "denominatorMetric": "attempts"
+            },
+            "passing_int_pct": {
+              "value": 3.4483,
+              "numeratorMetric": "passing_interceptions",
+              "denominatorMetric": "attempts"
+            },
+            "rushing_yards_per_carry": {
+              "value": 14,
+              "numeratorMetric": "rushing_yards",
+              "denominatorMetric": "carries"
+            }
+          }
+        },
+        {
+          "season": 1952,
+          "team": "CHI_CARD",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 2,
+          "recordedMetricKeys": [
+            "games",
+            "attempts",
+            "completions",
+            "passing_yards",
+            "passing_tds",
+            "passing_interceptions",
+            "carries",
+            "rushing_yards",
+            "rushing_tds"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "completion_pct": {
+              "value": 41.6667,
+              "numeratorMetric": "completions",
+              "denominatorMetric": "attempts"
+            },
+            "passing_yards_per_attempt": {
+              "value": 3.3333,
+              "numeratorMetric": "passing_yards",
+              "denominatorMetric": "attempts"
+            },
+            "passing_td_pct": {
+              "value": 0,
+              "numeratorMetric": "passing_tds",
+              "denominatorMetric": "attempts"
+            },
+            "passing_int_pct": {
+              "value": 0,
+              "numeratorMetric": "passing_interceptions",
+              "denominatorMetric": "attempts"
+            },
+            "rushing_yards_per_carry": {
+              "value": -3,
+              "numeratorMetric": "rushing_yards",
+              "denominatorMetric": "carries"
+            }
+          }
+        },
+        {
+          "season": 1952,
+          "team": "DAL_TEXANS_1952",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 3,
+          "recordedMetricKeys": [
+            "games",
+            "attempts",
+            "completions",
+            "passing_yards",
+            "passing_tds",
+            "passing_interceptions",
+            "carries",
+            "rushing_yards",
+            "rushing_tds"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "completion_pct": {
+              "value": 49.4253,
+              "numeratorMetric": "completions",
+              "denominatorMetric": "attempts"
+            },
+            "passing_yards_per_attempt": {
+              "value": 4.4195,
+              "numeratorMetric": "passing_yards",
+              "denominatorMetric": "attempts"
+            },
+            "passing_td_pct": {
+              "value": 1.7241,
+              "numeratorMetric": "passing_tds",
+              "denominatorMetric": "attempts"
+            },
+            "passing_int_pct": {
+              "value": 9.7701,
+              "numeratorMetric": "passing_interceptions",
+              "denominatorMetric": "attempts"
+            },
+            "rushing_yards_per_carry": {
+              "value": 3.1111,
+              "numeratorMetric": "rushing_yards",
+              "denominatorMetric": "carries"
+            }
+          }
+        },
+        {
+          "season": 1960,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 4,
+          "recordedMetricKeys": [
+            "games",
+            "attempts",
+            "completions",
+            "passing_yards",
+            "passing_tds",
+            "passing_interceptions",
+            "carries",
+            "rushing_yards",
+            "rushing_tds"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "completion_pct": {
+              "value": 51.8828,
+              "numeratorMetric": "completions",
+              "denominatorMetric": "attempts"
+            },
+            "passing_yards_per_attempt": {
+              "value": 6.3556,
+              "numeratorMetric": "passing_yards",
+              "denominatorMetric": "attempts"
+            },
+            "passing_td_pct": {
+              "value": 5.0209,
+              "numeratorMetric": "passing_tds",
+              "denominatorMetric": "attempts"
+            },
+            "passing_int_pct": {
+              "value": 7.113,
+              "numeratorMetric": "passing_interceptions",
+              "denominatorMetric": "attempts"
+            },
+            "rushing_yards_per_carry": {
+              "value": 0,
+              "numeratorMetric": "rushing_yards",
+              "denominatorMetric": "carries"
+            }
+          }
+        },
+        {
+          "season": 1961,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 5,
+          "recordedMetricKeys": [
+            "games",
+            "attempts",
+            "completions",
+            "passing_yards",
+            "passing_tds",
+            "passing_interceptions",
+            "carries",
+            "rushing_yards",
+            "rushing_tds"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "completion_pct": {
+              "value": 48.5465,
+              "numeratorMetric": "completions",
+              "denominatorMetric": "attempts"
+            },
+            "passing_yards_per_attempt": {
+              "value": 4.9128,
+              "numeratorMetric": "passing_yards",
+              "denominatorMetric": "attempts"
+            },
+            "passing_td_pct": {
+              "value": 2.907,
+              "numeratorMetric": "passing_tds",
+              "denominatorMetric": "attempts"
+            },
+            "passing_int_pct": {
+              "value": 6.1047,
+              "numeratorMetric": "passing_interceptions",
+              "denominatorMetric": "attempts"
+            },
+            "rushing_yards_per_carry": {
+              "value": -2,
+              "numeratorMetric": "rushing_yards",
+              "denominatorMetric": "carries"
+            }
+          }
+        },
+        {
+          "season": 1962,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 6,
+          "recordedMetricKeys": [
+            "games",
+            "attempts",
+            "completions",
+            "passing_yards",
+            "passing_tds",
+            "passing_interceptions",
+            "carries",
+            "rushing_yards",
+            "rushing_tds"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "completion_pct": {
+              "value": 54.5455,
+              "numeratorMetric": "completions",
+              "denominatorMetric": "attempts"
+            },
+            "passing_yards_per_attempt": {
+              "value": 6.6295,
+              "numeratorMetric": "passing_yards",
+              "denominatorMetric": "attempts"
+            },
+            "passing_td_pct": {
+              "value": 3.8636,
+              "numeratorMetric": "passing_tds",
+              "denominatorMetric": "attempts"
+            },
+            "passing_int_pct": {
+              "value": 5.6818,
+              "numeratorMetric": "passing_interceptions",
+              "denominatorMetric": "attempts"
+            },
+            "rushing_yards_per_carry": {
+              "value": -0.5,
+              "numeratorMetric": "rushing_yards",
+              "denominatorMetric": "carries"
+            }
+          }
+        },
+        {
+          "season": 1963,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 7,
+          "recordedMetricKeys": [
+            "games",
+            "attempts",
+            "completions",
+            "passing_yards",
+            "passing_tds",
+            "passing_interceptions"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "completion_pct": {
+              "value": 46.6667,
+              "numeratorMetric": "completions",
+              "denominatorMetric": "attempts"
+            },
+            "passing_yards_per_attempt": {
+              "value": 2.0667,
+              "numeratorMetric": "passing_yards",
+              "denominatorMetric": "attempts"
+            },
+            "passing_td_pct": {
+              "value": 0,
+              "numeratorMetric": "passing_tds",
+              "denominatorMetric": "attempts"
+            },
+            "passing_int_pct": {
+              "value": 33.3333,
+              "numeratorMetric": "passing_interceptions",
+              "denominatorMetric": "attempts"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "localResearchId": "gene-mingo",
+      "name": "Gene Mingo",
+      "position": "RB/K",
+      "canonicalPlayerId": null,
+      "sourcePath": "data/historical-source-pilots/nfl/broncos-pre1999-season-statistics-batch8.json",
+      "sourceBlobSha": "9a265f258bc6ce5598c8ef9c951965bae1610bca",
+      "sourceUrl": "https://www.nfl.com/players/gene-mingo/stats/career",
+      "seasons": [
+        {
+          "season": 1960,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 0,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att",
+            "carries",
+            "rushing_yards",
+            "rushing_tds"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "rushing_yards_per_carry": {
+              "value": 3.8916,
+              "numeratorMetric": "rushing_yards",
+              "denominatorMetric": "carries"
+            },
+            "field_goal_pct": {
+              "value": 64.2857,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1961,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 1,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att",
+            "carries",
+            "rushing_yards",
+            "rushing_tds"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "rushing_yards_per_carry": {
+              "value": 2.8333,
+              "numeratorMetric": "rushing_yards",
+              "denominatorMetric": "carries"
+            },
+            "field_goal_pct": {
+              "value": 25,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1962,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 2,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att",
+            "carries",
+            "rushing_yards",
+            "rushing_tds"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "rushing_yards_per_carry": {
+              "value": 5.3148,
+              "numeratorMetric": "rushing_yards",
+              "denominatorMetric": "carries"
+            },
+            "field_goal_pct": {
+              "value": 69.2308,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1963,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 3,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att",
+            "carries",
+            "rushing_yards",
+            "rushing_tds"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "rushing_yards_per_carry": {
+              "value": 3.75,
+              "numeratorMetric": "rushing_yards",
+              "denominatorMetric": "carries"
+            },
+            "field_goal_pct": {
+              "value": 55.1724,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1964,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 4,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att",
+            "carries",
+            "rushing_yards",
+            "rushing_tds"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "rushing_yards_per_carry": {
+              "value": 4.3333,
+              "numeratorMetric": "rushing_yards",
+              "denominatorMetric": "carries"
+            },
+            "field_goal_pct": {
+              "value": 66.6667,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1964,
+          "team": "OAK",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 5,
+          "recordedMetricKeys": [
+            "games"
+          ],
+          "reviewFlags": [],
+          "calculated": {}
+        },
+        {
+          "season": 1965,
+          "team": "OAK",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 6,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 42.1053,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1966,
+          "team": "MIA",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 7,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 45.4545,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1967,
+          "team": "MIA",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 8,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 16.6667,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1967,
+          "team": "WAS",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 9,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 40,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1969,
+          "team": "PIT",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 10,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 46.1538,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        },
+        {
+          "season": 1970,
+          "team": "PIT",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 11,
+          "recordedMetricKeys": [
+            "games",
+            "fg_made",
+            "fg_att"
+          ],
+          "reviewFlags": [],
+          "calculated": {
+            "field_goal_pct": {
+              "value": 27.7778,
+              "numeratorMetric": "fg_made",
+              "denominatorMetric": "fg_att"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "localResearchId": "goose-gonsoulin",
+      "name": "Goose Gonsoulin",
+      "position": "DB",
+      "canonicalPlayerId": null,
+      "sourcePath": "data/historical-source-pilots/nfl/broncos-pre1999-season-statistics-batch8.json",
+      "sourceBlobSha": "9a265f258bc6ce5598c8ef9c951965bae1610bca",
+      "sourceUrl": "https://www.nfl.com/players/goose-gonsoulin/stats/",
+      "seasons": [
+        {
+          "season": 1960,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 0,
+          "recordedMetricKeys": [
+            "games",
+            "def_interceptions",
+            "def_interception_yards",
+            "def_interception_tds"
+          ],
+          "reviewFlags": [],
+          "calculated": {}
+        },
+        {
+          "season": 1961,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 1,
+          "recordedMetricKeys": [
+            "games",
+            "def_interceptions",
+            "def_interception_yards",
+            "def_interception_tds"
+          ],
+          "reviewFlags": [],
+          "calculated": {}
+        },
+        {
+          "season": 1962,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 2,
+          "recordedMetricKeys": [
+            "games",
+            "def_interceptions",
+            "def_interception_yards",
+            "def_interception_tds"
+          ],
+          "reviewFlags": [],
+          "calculated": {}
+        },
+        {
+          "season": 1963,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 3,
+          "recordedMetricKeys": [
+            "games",
+            "def_interceptions",
+            "def_interception_yards",
+            "def_interception_tds"
+          ],
+          "reviewFlags": [],
+          "calculated": {}
+        },
+        {
+          "season": 1964,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 4,
+          "recordedMetricKeys": [
+            "games",
+            "def_interceptions",
+            "def_interception_yards",
+            "def_interception_tds"
+          ],
+          "reviewFlags": [],
+          "calculated": {}
+        },
+        {
+          "season": 1965,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 5,
+          "recordedMetricKeys": [
+            "games",
+            "def_interceptions",
+            "def_interception_yards",
+            "def_interception_tds"
+          ],
+          "reviewFlags": [],
+          "calculated": {}
+        },
+        {
+          "season": 1966,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 6,
+          "recordedMetricKeys": [
+            "games"
+          ],
+          "reviewFlags": [],
+          "calculated": {}
+        },
+        {
+          "season": 1967,
+          "team": "SF",
+          "league": "NFL",
+          "archiveRole": "pre1999_review_candidate",
+          "sourceRowIndex": 7,
+          "recordedMetricKeys": [
+            "games",
+            "def_interceptions",
+            "def_interception_yards",
+            "def_interception_tds"
+          ],
+          "reviewFlags": [],
+          "calculated": {}
+        }
+      ]
     }
   ],
   "reviewIssues": [
@@ -8618,7 +10129,7 @@
       "season": 1983,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8626,7 +10137,7 @@
       "season": 1984,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8634,7 +10145,7 @@
       "season": 1985,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8642,7 +10153,7 @@
       "season": 1986,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8650,7 +10161,7 @@
       "season": 1987,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8658,7 +10169,7 @@
       "season": 1988,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8666,7 +10177,7 @@
       "season": 1989,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8674,7 +10185,7 @@
       "season": 1990,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8682,7 +10193,7 @@
       "season": 1991,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8690,7 +10201,7 @@
       "season": 1992,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8698,7 +10209,7 @@
       "season": 1993,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8706,7 +10217,7 @@
       "season": 1994,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8714,7 +10225,7 @@
       "season": 1995,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8722,7 +10233,7 @@
       "season": 1996,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8730,7 +10241,7 @@
       "season": 1997,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8738,7 +10249,7 @@
       "season": 1998,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8746,7 +10257,7 @@
       "season": 1995,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8754,7 +10265,7 @@
       "season": 1996,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8762,7 +10273,7 @@
       "season": 1997,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8770,7 +10281,7 @@
       "season": 1998,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8778,7 +10289,7 @@
       "season": 1999,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8786,7 +10297,7 @@
       "season": 2000,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8794,7 +10305,7 @@
       "season": 2001,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8802,7 +10313,7 @@
       "season": 1990,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8810,7 +10321,7 @@
       "season": 1991,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8818,7 +10329,7 @@
       "season": 1992,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8826,7 +10337,7 @@
       "season": 1993,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8834,7 +10345,7 @@
       "season": 1994,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8842,7 +10353,7 @@
       "season": 1995,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8850,7 +10361,7 @@
       "season": 1996,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8858,7 +10369,7 @@
       "season": 1997,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8866,7 +10377,7 @@
       "season": 1998,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8874,7 +10385,7 @@
       "season": 1999,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8882,7 +10393,7 @@
       "season": 2000,
       "team": "BAL",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8890,7 +10401,7 @@
       "season": 2001,
       "team": "BAL",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8898,7 +10409,7 @@
       "season": 2002,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8906,7 +10417,7 @@
       "season": 2003,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8914,7 +10425,7 @@
       "season": 1989,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8922,7 +10433,7 @@
       "season": 1990,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8930,7 +10441,7 @@
       "season": 1991,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8938,7 +10449,7 @@
       "season": 1992,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8946,7 +10457,7 @@
       "season": 1993,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8954,7 +10465,7 @@
       "season": 1994,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8962,7 +10473,7 @@
       "season": 1995,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8970,7 +10481,7 @@
       "season": 1996,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8978,7 +10489,7 @@
       "season": 1997,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8986,7 +10497,7 @@
       "season": 1998,
       "team": "DEN",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -8994,7 +10505,7 @@
       "season": 1999,
       "team": "NYJ",
       "flags": [
-        "league_not_explicit_in_source_batch"
+        "league_inferred_review_pending"
       ]
     },
     {
@@ -9021,5 +10532,6 @@
         "interception_yards_with_zero_interceptions"
       ]
     }
-  ]
+  ],
+  "leagueClassificationPolicy": "Original league fields retained. Post-1970 NFL team-season labels proposed as NFL where absent; these are candidates and not a completed source review."
 }
