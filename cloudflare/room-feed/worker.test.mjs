@@ -359,3 +359,34 @@ test('MLB score shadow has isolated object identity and rejects writes',async()=
  assert.deepEqual(calls,['mlb-score-shadow:'+event,'mlb:'+event]);
  assert.equal((await worker.fetch(request('/mlb-score-shadow/'+event,{method:'POST'}),env)).status,405);
 });
+
+test('NBA official CDN comparison verifies game and teams, measures score leads, and excludes ambiguous matches',async()=>{
+ const {NbaScoreShadow}=await import('../specialist-preview/nba-score-shadow.mjs');
+ const start='2026-12-12T23:00:00Z',gameId='0022600345';
+ let now=1800000000000,espnScore=0,nbaScore=0,calls=0,bad=false,ambiguous=false;
+ const away={id:2,abbreviation:'BOS'},home={id:18,abbreviation:'NY'},officialAway={teamId:1610612738,teamTricode:'BOS'},officialHome={teamId:1610612752,teamTricode:'NYK'};
+ const game={gameId,gameTimeUTC:start,awayTeam:officialAway,homeTeam:officialHome};
+ const read=async url=>{
+  calls++;
+  if(url.includes('/summary?'))return {header:{id:event,competitions:[{id:event,date:start,status:{type:{state:'in'}},competitors:[{homeAway:'away',team:away,score:String(espnScore)},{homeAway:'home',team:home,score:'0'}]}]}};
+  if(url.includes('todaysScoreboard'))return {scoreboard:{games:ambiguous?[game,{...game,gameId:'0022600346'}]:[game]}};
+  if(url.includes('/boxscore/'))return {game:{gameId,gameStatus:2,awayTeam:{...officialAway,score:nbaScore},homeTeam:{...officialHome,teamId:bad?999:officialHome.teamId,score:0}}};
+  throw Error('Unexpected URL');
+ };
+ const shadow=new NbaScoreShadow({read,clock:()=>now});
+ const initial=await Promise.all([shadow.get(event),shadow.get(event)]);
+ assert.equal(calls,3);assert.ok(initial.every(p=>p.baseline&&p.matched.length===0&&p.nbaGameId===gameId));
+ now+=4000;nbaScore=3;let p=await shadow.get(event);
+ assert.equal(p.matched.length,0);assert.equal(p.unmatched.length,1);
+ now+=8000;espnScore=3;p=await shadow.get(event);
+ assert.equal(p.matched[0].officialLeadMs,8000);assert.equal(p.matched[0].verifiedForDisplay,false);
+ now+=4000;bad=true;await assert.rejects(()=>shadow.get(event),/team or score invalid/);
+ bad=false;ambiguous=true;await assert.rejects(()=>new NbaScoreShadow({read,clock:()=>now}).get(event),/ambiguous/);
+});
+test('NBA CDN probe has separate object namespace and rejects writes',async()=>{
+ const calls=[],env={GAME_FEEDS:{idFromName:x=>x,get:id=>({fetch:async()=>{calls.push(id);return json({id})}})}};
+ assert.equal((await worker.fetch(request('/nba-score-shadow/'+event),env)).status,200);
+ assert.equal((await worker.fetch(request('/feed/nba/'+event),env)).status,200);
+ assert.deepEqual(calls,['nba-score-shadow:'+event,'nba:'+event]);
+ assert.equal((await worker.fetch(request('/nba-score-shadow/'+event,{method:'POST'}),env)).status,405);
+});
