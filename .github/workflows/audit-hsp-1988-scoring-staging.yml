@@ -1,0 +1,81 @@
+name: Validate HSP 1988 sample scoring events against final scores
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths: [".github/workflows/audit-hsp-1988-scoring-staging.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: hsp-1988-boxscore-pilot
+          run-id: 49044713360
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: source
+      - name: Normalize observed scoring events, preserve original text and audit final scores
+        run: |
+          python3 - <<'PY'
+          import collections,datetime,hashlib,json,pathlib,re
+          from html.parser import HTMLParser
+          src=pathlib.Path("source");m=json.loads((src/"manifest.json").read_text())
+          assert m["indexUniqueGameLinks"]==83 and len(m["assets"])==2 and not m["stopped"]
+          out=pathlib.Path("hsp-scoring-audit");out.mkdir()
+          class Text(HTMLParser):
+              def __init__(self):super().__init__();self.hidden=0;self.parts=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag in ("script","style"):self.hidden+=1
+              def handle_endtag(self,tag):
+                  if tag in ("script","style"):self.hidden=max(0,self.hidden-1)
+              def handle_data(self,data):
+                  if not self.hidden and data.strip():self.parts.append(" ".join(data.split()))
+          aliases={"Boston Bruins":"BOS","Buffalo Sabres":"BUF","Montreal Canadiens":"MTL","Hartford Whalers":"HAR","Quebec Nordiques":"QUE","New Jersey Devils":"NJD","New York Islanders":"NYI","New York Rangers":"NYR","Washington Capitals":"WSH","Philadelphia Flyers":"PHI","Pittsburgh Penguins":"PIT","Chicago Blackhawks":"CHI","Detroit Red Wings":"DET","St Louis Blues":"STL","St. Louis Blues":"STL","Toronto Maple Leafs":"TOR","Minnesota North Stars":"MNS","Calgary Flames":"CGY","Edmonton Oilers":"EDM","Los Angeles Kings":"LAK","Winnipeg Jets":"WIN","Vancouver Canucks":"VAN"}
+          result=[]
+          for a in m["assets"]:
+              raw=(src/a["file"]).read_bytes();assert hashlib.sha256(raw).hexdigest()==a["sha256"]
+              p=Text();p.feed(raw.decode(errors="replace"))
+              parts=p.parts
+              headings=[(i,re.fullmatch(r"(.+?)\s+(\d+)\s+@\s+(.+?)\s+(\d+)",v)) for i,v in enumerate(parts)]
+              headings=[(i,h) for i,h in headings if h and h.group(1) in aliases and h.group(3) in aliases]
+              rec={"source":a["url"],"sourceSha256":a["sha256"],"events":[],"status":"unresolved"}
+              if len(headings)!=1:
+                  rec["reason"]="score_heading_not_unique";rec["headingCandidates"]=[v for v in parts if " @ " in v][:10];result.append(rec);continue
+              pos,h=headings[0];away,away_score,home,home_score=h.groups()
+              rec.update({"away":away,"home":home,"awayScore":int(away_score),"homeScore":int(home_score)})
+              date_candidates=[v for v in parts[max(0,pos-5):pos] if re.fullmatch(r"\d{1,2}-[A-Za-z]{3}-\d{2}",v)]
+              if len(date_candidates)==1:rec["date"]=datetime.datetime.strptime(date_candidates[0],"%d-%b-%y").date().isoformat()
+              period=None
+              for i,v in enumerate(parts[pos+1:],pos+1):
+                  if re.fullmatch(r"(First|Second|Third|Overtime|[0-9]+(?:st|nd|rd|th) Overtime) Period",v,re.I):period=v
+                  g=re.fullmatch(r"(\d+)\s*-\s*([A-Z]{2,4})\s*:\s*(.+)",v)
+                  if not g:continue
+                  seq,team,scorer=g.groups()
+                  # Preserve raw neighboring source labels; only extract explicit parenthesized assists and clock.
+                  following=[]
+                  for q in parts[i+1:i+5]:
+                      if re.match(r"\d+\s*-\s*[A-Z]{2,4}\s*:",q) or q.startswith("Penalties") or " Period" in q:break
+                      following.append(q)
+                      if re.search(r"\b\d{1,2}:\d{2}\b",q):break
+                  clock=next((re.search(r"\b\d{1,2}:\d{2}\b",q).group() for q in following if re.search(r"\b\d{1,2}:\d{2}\b",q)),None)
+                  assist=next((q for q in following if re.fullmatch(r"\([^()]+\)",q) and q not in ("(PPG)","(SHG)","(ENG)")),None)
+                  rec["events"].append({"sequence":int(seq),"teamSourceAbbrev":team,"scorerSourceLabel":scorer,"periodSourceLabel":period,"clock":clock,"assistsSourceLabel":assist,"rawLabels":[v]+following})
+              counts=collections.Counter(e["teamSourceAbbrev"] for e in rec["events"])
+              rec["observedGoals"]=dict(counts)
+              expected={aliases[away]:int(away_score),aliases[home]:int(home_score)}
+              rec["status"]="score_reconciled" if all(counts[k]==v for k,v in expected.items()) and set(counts)<=set(expected) and [e["sequence"] for e in rec["events"]]==list(range(1,len(rec["events"])+1)) and all(e["clock"] and e["periodSourceLabel"] for e in rec["events"]) else "scoring_or_event_parse_discrepancy"
+              result.append(rec)
+          report={"sourceRun":49044713360,"games":result,"reconciledGames":sum(r["status"]=="score_reconciled" for r in result),"observedEvents":sum(len(r["events"]) for r in result),"requiredAttribution":m["requiredAttribution"],"externalRequests":0,"productionPromotionAllowed":False,"policy":"Source player labels not resolved to player IDs; missing assists not inferred; no addition to official career totals. Score reconciliation is internal, not proof of completeness."}
+          (out/"manifest.json").write_text(json.dumps(report,indent=2))
+          print("HSP_SCORING_AUDIT",json.dumps({"reconciledGames":report["reconciledGames"],"observedEvents":report["observedEvents"],"games":[{k:v for k,v in r.items() if k!="events"} for r in result]}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hsp-scoring-audit
+          path: hsp-scoring-audit/
+          if-no-files-found: error
