@@ -19,7 +19,15 @@ jobs:
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           const base='https://man-cave-room-feed.broncos5523.workers.dev';
-          const read=async path=>{const r=await fetch(base+path,{signal:AbortSignal.timeout(15000),headers:{Origin:'https://broncos5523.github.io',Accept:'application/json'}});console.log(path,'HTTP',r.status);assert.equal(r.status,200,path);assert.equal(r.headers.get('access-control-allow-origin'),'https://broncos5523.github.io');return r.json()};
+          const read=async path=>{const r=await fetch(base+path,{signal:AbortSignal.timeout(15000),headers:{Origin:'https://broncos5523.github.io',Accept:'application/json'}});console.log(path,'HTTP',r.status);if(!r.ok){const p=await r.json().catch(()=>({}));console.log('FAILURE_REASON',path,p.reason||p.error||'unclassified');}assert.equal(r.status,200,path);assert.equal(r.headers.get('access-control-allow-origin'),'https://broncos5523.github.io');return r.json()};
+          // Probe every route independently, even if one specialist fails.
+          for(const path of ['/health','/sync/nba/401909456','/core-shadow/nba/401909456','/sync/nfl/401873109','/core-shadow/nfl/401873109','/nhl-official/401892893']){
+            try{
+              const r=await fetch(base+path,{signal:AbortSignal.timeout(15000)});
+              const p=await r.json();
+              console.log('PROBE',path,r.status,JSON.stringify({ok:p.ok,reason:p.reason,error:p.error,fastEvents:p.fastEvents,event:p.event,nhlId:p.nhlId,scoreboardCorroborated:Array.isArray(p.scoreboardCorroborated)}));
+            }catch(e){console.log('PROBE_FAILED',path,String(e).slice(0,200))}
+          }
           let verified=false;
           for(let i=0;i<10;i++){
             try{
