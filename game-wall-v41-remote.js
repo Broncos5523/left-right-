@@ -84,6 +84,7 @@ window.ManCaveReceiverSettings={render:receiverRender};
 setInterval(()=>{if(document.getElementById('receiverManagement'))receiverRender()},15000);
 
 let fxTestLeague='nfl',fxTestEffect='touchdown',fxTestTarget='all',fxTestBusy=false,fxTestMessage='';
+let fxTestAnalyticsOffset=0;
 function fxTestRender(){
  const node=document.getElementById('takeoverTestSettings'),api=window.ManCaveTakeoverTest;if(!node||!api)return;
  const leagues={nfl:'NFL',cfb:'NCAA Football',nba:'NBA',cbb:'NCAA Basketball',wnba:'WNBA',nhl:'NHL',mlb:'MLB'},names={left:'Left wing',right:'Right wing',analytics:'32″ Analytics'};
@@ -96,6 +97,7 @@ function fxTestRender(){
  '<div style="display:grid;gap:8px"><label>League<select id="fxTestLeague">'+Object.entries(leagues).map(([id,n])=>'<option value="'+id+'"'+(id===fxTestLeague?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
  '<label>Effect<select id="fxTestEffect">'+api.catalog[fxTestLeague].map(([id,n])=>'<option value="'+id+'"'+(id===fxTestEffect?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
  '<label>Send to<select id="fxTestTarget">'+[['all','All eligible TVs'],...Object.entries(names)].map(([id,n])=>'<option value="'+id+'"'+(id===fxTestTarget?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
+ '<label>Analytics timing correction (test only)<select id="fxTestAnalyticsOffset">'+[0,1000,1200,1300,1400,1500,1800,2000].map(ms=>'<option value="'+ms+'"'+(ms===fxTestAnalyticsOffset?' selected':'')+'>'+(ms===0?'Off — common start':'Delay Analytics '+ms+' ms')+'</option>').join('')+'</select></label>'+
  '<button class="btn primary" id="fxTestSend" type="button" '+(blocked?'disabled':'')+'>SEND TEST TAKEOVER</button></div>'+
  '<p style="font-size:12px;color:#a7c4d7">Eligible: '+safe(eligible.map(x=>names[x]).join(' · ')||'No matching assigned boards')+'</p>'+
  '<p role="status" style="font-size:12px;color:#ffd54a">'+safe(fxTestMessage||(!state.user||state.user.isAnonymous?'Sign in to send tests.':'Tests use a calibrated shared clock and a 10-second countdown. Watch the TV receipts below.'))+'</p>';
@@ -105,13 +107,14 @@ function fxTestRender(){
  node.querySelector('#fxTestLeague').onchange=e=>{fxTestLeague=e.target.value;fxTestEffect=api.catalog[fxTestLeague][0][0];fxTestMessage='';fxTestRender()};
  node.querySelector('#fxTestEffect').onchange=e=>{fxTestEffect=e.target.value;fxTestMessage='';fxTestRender()};
  node.querySelector('#fxTestTarget').onchange=e=>{fxTestTarget=e.target.value;fxTestMessage='';fxTestRender()};
+ node.querySelector('#fxTestAnalyticsOffset').onchange=e=>{fxTestAnalyticsOffset=Number(e.target.value)||0;fxTestRender()};
  node.querySelector('#fxTestSend').onclick=async()=>{
   if(blocked||fxTestBusy)return;
   fxTestBusy=true;fxTestMessage='Sending test…';fxTestRender();
   try{
   const now=Math.round(await api.calibrate()),id='fx-'+now.toString(36)+'-'+Math.random().toString(36).slice(2,10).padEnd(8,'0'),patch={};
-  for(const side of targets){const v=state[side];patch[side+'/fxTest']={id,league:fxTestLeague,effect:fxTestEffect,eventId:String(v.eventId||''),clock:'room',at:now+10000,expires:now+25000,...(fxTestLeague==='nhl'&&!matches(side)?{preview:true,assignmentKey:api.assignmentKey(v)}:{})};}
-  await update(ref(db,'screens'),patch);fxTestMessage='Firebase accepted the test for '+targets.map(x=>names[x]).join(', ')+'. Starts in 10 seconds. Actual TV receipts appear below.';}
+  for(const side of targets){const v=state[side];patch[side+'/fxTest']={id,league:fxTestLeague,effect:fxTestEffect,eventId:String(v.eventId||''),clock:'room',at:now+10000+(side==='analytics'?fxTestAnalyticsOffset:0),expires:now+25000+(side==='analytics'?fxTestAnalyticsOffset:0),...(fxTestLeague==='nhl'&&!matches(side)?{preview:true,assignmentKey:api.assignmentKey(v)}:{})};}
+  await update(ref(db,'screens'),patch);fxTestMessage='Firebase accepted the test for '+targets.map(x=>names[x]).join(', ')+'. Starts in 10 seconds.'+(targets.includes('analytics')&&fxTestAnalyticsOffset?' Analytics test correction: +'+fxTestAnalyticsOffset+' ms.':'')+' Actual TV receipts appear below.';}
   catch(e){fxTestMessage='Test send failed: '+String(e.code||e.message||e)}
   finally{fxTestBusy=false;fxTestRender()}
  };
