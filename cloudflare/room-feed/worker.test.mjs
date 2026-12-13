@@ -446,3 +446,15 @@ test('NBA preparation waits for delayed play after score header convergence and 
  now+=4000;b=[15,10];p=await shadow.get('nba',event);assert.ok(p.preparedScore);
  now+=4000;a=[15,10];plays.push({id:event+'102',scoringPlay:true,team:{id:'1'},scoreValue:1,homeScore:13,awayScore:10},{id:event+'103',scoringPlay:true,team:{id:'1'},scoreValue:2,homeScore:15,awayScore:10});p=await shadow.get('nba',event);assert.equal(p.confirmedPreparations.length,1);assert.equal(p.preparedScore,null);
 });
+
+test('NBA header lag is not falsely counted as a lead over an already available scoring play',async()=>{
+ const {ScoreboardLatencyShadow}=await import('../specialist-preview/scoreboard-latency-shadow.mjs');
+ let now=1800000000000,a=[10,10],b=[10,10],plays=[{id:event+'100',scoringPlay:true,team:{id:'1'},scoreValue:2,homeScore:10,awayScore:10}];
+ const comp=s=>({id:event,date:'2026-12-13T02:00:00Z',status:{type:{state:'in'}},competitors:s.map((n,i)=>({homeAway:i?'away':'home',team:{id:String(i+1)},score:String(n)}))});
+ const shadow=new ScoreboardLatencyShadow({clock:()=>now,read:async url=>url.includes('/summary?')?{header:{id:event,competitions:[comp(a)]},plays}:{events:[{id:event,competitions:[comp(b)]}]}});
+ await shadow.get('nba',event);
+ now+=4000;b=[13,10];plays.push({id:event+'101',scoringPlay:true,team:{id:'1'},scoreValue:3,homeScore:13,awayScore:10});
+ let p=await shadow.get('nba',event);assert.ok(p.earlyScoreCandidate);assert.equal(p.preparedScore,null);assert.equal(p.preparationAudit[0].outcome,'play_already_available');
+ now+=4000;p=await shadow.get('nba',event);assert.equal(p.preparationAudit.length,1);
+ now+=4000;a=[13,10];p=await shadow.get('nba',event);assert.equal(p.matched[0].scoreboardLeadMs,8000);assert.equal(p.confirmedPreparations.length,0);assert.equal(p.fastEvents,false);
+});
