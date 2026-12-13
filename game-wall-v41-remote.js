@@ -6,7 +6,9 @@ const state={user:null,busy:false,message:'Checking Firebase session...',left:nu
 
 const tdKey='mancave-touchdown-fx-settings-v1';
 const tdDelays=[0,5,10,15,20,30,45,60,90,120];
-const tdNorm=v=>({enabled:v?.enabled!==false,delay:tdDelays.includes(Number(v?.delay))?Number(v.delay):0});
+const tdOffsets=[0,100,200,300,400,500,750,1000,1200,1300,1400,1500,1800,2000,2500,3000];
+const tdOffset=n=>tdOffsets.includes(n)?n:0;
+const tdNorm=v=>({enabled:v?.enabled!==false,delay:tdDelays.includes(Number(v?.delay))?Number(v.delay):0,nflAnalyticsOffsetMs:tdOffset(v?.nflAnalyticsOffsetMs),cfbAnalyticsOffsetMs:tdOffset(v?.cfbAnalyticsOffsetMs)});
 let td=tdNorm(null);try{td=tdNorm(JSON.parse(localStorage.getItem(tdKey)||'null'))}catch(e){}
 let tdSaved=tdNorm(td),tdMessage='',tdBusy=false;
 const nflAssignment=v=>!!v&&((v.type==='team'&&/^(nfl|cfb)-/.test(String(v.game||'')))||(v.type==='analytics'&&['NFL','NCAAF'].includes(v.league)));
@@ -18,6 +20,10 @@ function tdRender(){
 
  const readback=document.createElement('p');readback.style.cssText='font-size:12px;color:#a7c4d7;margin:8px 0';readback.textContent=['left','right','analytics'].map(side=>({left:'Left',right:'Right',analytics:'32″'}[side])+': '+(!nflAssignment(state[side])?'no football game':state[side]?.touchdownFX?.enabled===false?'OFF':'ON')).join(' · ');node.appendChild(readback);
  const diagnostics=document.createElement('div');diagnostics.style.cssText='font-size:12px;margin:8px 0;color:#b4c9dc';diagnostics.textContent='Read-only receiver previews on this phone: ';for(const [label,path] of [['Left','left.html'],['Right','right.html'],['32″','analytics-tv.html']]){const link=document.createElement('a');link.href='./'+path+'?fxdebug=1&v=diagnostics-20261211';link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;link.style.cssText='color:#8dd3ff;margin-right:10px';diagnostics.appendChild(link);}node.appendChild(diagnostics);
+ const calibration=document.createElement('div');calibration.style.cssText='display:grid;gap:8px;margin:10px 0';
+ calibration.innerHTML=[['NFL','nflAnalyticsOffsetMs'],['NCAA Football','cfbAnalyticsOffsetMs']].map(([name,key])=>'<label>'+name+' live Analytics timing correction<select data-td-offset="'+key+'" '+(blocked?'disabled':'')+'>'+tdOffsets.map(ms=>'<option value="'+ms+'"'+(td[key]===ms?' selected':'')+'>'+(ms===0?'Off — common start':'Delay Analytics '+ms+' ms')+'</option>').join('')+'</select></label>').join('')+'<p style="font-size:11px;color:#a7c4d7">Independent league corrections. Applies only to new automatic football takeovers after saving. Keep off until physically calibrated; master Live Sync and scoreboards are unchanged.</p>';
+ node.insertBefore(calibration,node.querySelector('#tdfxSave'));
+ calibration.querySelectorAll('[data-td-offset]').forEach(el=>el.onchange=e=>{td[el.dataset.tdOffset]=tdOffset(Number(e.target.value));tdMessage='Unsaved changes';node.querySelector('[role=status]').textContent=tdMessage});
  node.querySelector('#tdfxSave').onclick=tdSave;
 }
 async function tdSave(){
@@ -97,7 +103,7 @@ function fxTestRender(){
  '<div style="display:grid;gap:8px"><label>League<select id="fxTestLeague">'+Object.entries(leagues).map(([id,n])=>'<option value="'+id+'"'+(id===fxTestLeague?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
  '<label>Effect<select id="fxTestEffect">'+api.catalog[fxTestLeague].map(([id,n])=>'<option value="'+id+'"'+(id===fxTestEffect?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
  '<label>Send to<select id="fxTestTarget">'+[['all','All eligible TVs'],...Object.entries(names)].map(([id,n])=>'<option value="'+id+'"'+(id===fxTestTarget?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
- '<label>Analytics timing correction (test only)<select id="fxTestAnalyticsOffset">'+[0,1000,1200,1300,1400,1500,1800,2000].map(ms=>'<option value="'+ms+'"'+(ms===fxTestAnalyticsOffset?' selected':'')+'>'+(ms===0?'Off — common start':'Delay Analytics '+ms+' ms')+'</option>').join('')+'</select></label>'+
+ '<label>Analytics timing correction (test only)<select id="fxTestAnalyticsOffset">'+tdOffsets.map(ms=>'<option value="'+ms+'"'+(ms===fxTestAnalyticsOffset?' selected':'')+'>'+(ms===0?'Off — common start':'Delay Analytics '+ms+' ms')+'</option>').join('')+'</select></label>'+
  '<button class="btn primary" id="fxTestSend" type="button" '+(blocked?'disabled':'')+'>SEND TEST TAKEOVER</button></div>'+
  '<p style="font-size:12px;color:#a7c4d7">Eligible: '+safe(eligible.map(x=>names[x]).join(' · ')||'No matching assigned boards')+'</p>'+
  '<p role="status" style="font-size:12px;color:#ffd54a">'+safe(fxTestMessage||(!state.user||state.user.isAnonymous?'Sign in to send tests.':'Tests use a calibrated shared clock and a 10-second countdown. Watch the TV receipts below.'))+'</p>';
