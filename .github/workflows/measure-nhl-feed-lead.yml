@@ -22,26 +22,27 @@ jobs:
           if(!game){console.log('NO LIVE NHL GAME — no latency measurement possible');process.exit(0)}
           console.log('LIVE GAME '+game.id+' '+(game.shortName||game.name));
           const seen=new Set();let samples=0,valid=0,failures=0,lastAt=0;
-          const end=Date.now()+90000;
-          while(Date.now()<end){
+          const started=Date.now(),end=started+150000,hardEnd=end+20000;let pending=0;
+          while(Date.now()<end||(pending>0&&Date.now()<hardEnd)){
             const start=Date.now();
             try{
               const p=await read(root+'/nhl-goal-shadow/'+game.id);
               if(p.ok!==true||String(p.event)!==String(game.id)||p.fastEvents!==false||!Array.isArray(p.matched)||!Number.isFinite(p.observedAt))throw Error('invalid packet');
               valid++;failures=0;
               if(p.observedAt>lastAt){
-                lastAt=p.observedAt;samples++;
-                console.log('SAMPLE '+samples+' state='+p.state+' baseline='+p.baseline+' unmatched='+(p.unmatched?.length||0));
+                lastAt=p.observedAt;samples++;pending=p.unmatched?.length||0;
+                console.log('SAMPLE '+samples+' state='+p.state+' baseline='+p.baseline+' unmatched='+pending);for(const m of p.unmatched||[])console.log('UNMATCHED '+JSON.stringify({officialId:m.officialId,espnId:m.espnId,officialAt:m.officialAt,espnAt:m.espnAt}));
                 // Only count events observed during this run, not cached previous observations.
                 for(const m of p.matched){
                   const key=String(m.key||'');
-                  if(!key||seen.has(key)||m.verifiedForDisplay!==false||!Number.isFinite(m.officialLeadMs)||!Number.isFinite(m.officialAt)||!Number.isFinite(m.espnAt)||Math.min(m.officialAt,m.espnAt)<end-90000)continue;
+                  if(!key||seen.has(key)||m.verifiedForDisplay!==false||!Number.isFinite(m.officialLeadMs)||!Number.isFinite(m.officialAt)||!Number.isFinite(m.espnAt)||Math.min(m.officialAt,m.espnAt)<started)continue;
                   seen.add(key);console.log('MATCHED LIVE '+JSON.stringify(m));
                 }
               }
               if(p.state==='post')break;
             }catch(e){console.log('PROBE UNAVAILABLE '+e.message);if(++failures>=3)break;}
-            await new Promise(r=>setTimeout(r,Math.max(1000,4000-(Date.now()-start))));
+            // Four-second server cache starts after the source fetch completes. Wait from response completion to avoid alternating cached samples.
+            await new Promise(r=>setTimeout(r,4200));
           }
           console.log('OBSERVATION COMPLETE valid_responses='+valid+' fresh_samples='+samples+' matched_events='+seen.size);
           if(!seen.size)console.log('NO MEASURED LEAD — no matching new goals observed in this window');
