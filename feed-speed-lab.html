@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Man Cave Sports Book | Feed Speed Lab</title>
+<style>body{margin:0;background:#0b111b;color:#edf4ff;font:16px system-ui}main{max-width:740px;margin:auto;padding:20px}h1{font-size:24px;margin:0}h2{font-size:16px;color:#bed5eb}p,small{color:#a9bed2;line-height:1.5}section{background:#142130;border:1px solid #30475f;border-radius:12px;padding:16px;margin:15px 0}label{display:block;margin:12px 0}select,input,button{box-sizing:border-box;width:100%;border:1px solid #526780;border-radius:8px;background:#101b28;color:#fff;padding:12px;font:inherit;margin-top:5px}button{background:#175e9d;font-weight:bold}button:disabled{opacity:.5}button.secondary{background:#263649}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:9px 4px;border-bottom:1px solid #30475f}td:last-child,th:last-child{text-align:right}.value{font-size:24px;font-weight:800}.positive{color:#65d9a2}.negative{color:#ffac8a}.muted{color:#a9bed2}#status{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;font-size:12px}a{color:#87cbff}</style></head>
+<body><main><h1>MAN CAVE SPORTS BOOK</h1><h2>LIVE FEED SPEED LAB · READ ONLY</h2><p>Compare when providers first report the same event. This does not send commands, trigger takeovers or change broadcast sync. Keep this page open during a game; monitoring stops when closed. Reported leads are observations at a four-second sampling cadence, not broadcast latency.</p>
+<section><label>League<select id="league"><option value="nfl">NFL</option><option value="cfb">NCAA Football</option><option value="nba">NBA</option><option value="cbb">NCAA Basketball</option><option value="wnba">WNBA</option><option value="nhl">NHL</option><option value="mlb">MLB</option></select></label><label>ESPN game ID<input id="event" inputmode="numeric" placeholder="Numeric game ID" pattern="[0-9]{5,15}"></label><button id="games">Find games today</button><label>Choose matchup<select id="matchup"><option value="">Enter game ID or load games</option></select></label><button id="start">Start timing comparison</button><button class="secondary" id="stop" disabled>Stop</button><p id="status" role="status">Idle — no feed requests running.</p></section>
+<section id="score"><h2>ESPN scoreboard vs detailed summary</h2><div class="value">—</div><p>Awaiting samples.</p><div class="results"></div></section><section id="hockey" hidden><h2>Official NHL goals vs ESPN</h2><div class="value">—</div><p>Awaiting samples.</p><div class="results"></div></section>
+<section><button id="export" class="secondary" disabled>Copy measured results</button><p>Positive lead = alternative source first. Negative = ESPN summary first. A baseline is not an event measurement. No earlier event is assumed to be confirmed for display.</p></section></main>
+<script>
+'use strict';
+const root='https://man-cave-room-feed.broncos5523.workers.dev',sports={nfl:'football/nfl',cfb:'football/college-football',nba:'basketball/nba',cbb:'basketball/mens-college-basketball',wnba:'basketball/wnba',nhl:'hockey/nhl',mlb:'baseball/mlb'};
+const $=id=>document.getElementById(id),status=s=>$('status').textContent=s;
+let generation=0,timer=0,active=false,selection=null,results={},controller=null;
+const ms=n=>(n>0?'+':'')+(n/1000).toFixed(2)+' s';
+function draw(id,packet,key,rows){
+ const el=$(id),v=el.querySelector('.value'),p=el.querySelector('p'),box=el.querySelector('.results');
+ const matched=[...rows.values()].filter(x=>Number.isFinite(x[key]));
+ const values=matched.map(x=>x[key]).sort((a,b)=>a-b),m=values.length,median=m?(values[Math.floor((m-1)/2)]+values[Math.floor(m/2)])/2:null;
+ v.textContent=m?ms(median)+' median lead':'No matched changes yet';v.className='value '+(median>0?'positive':median<0?'negative':'muted');
+ p.textContent=(packet.baseline?'Baseline / recovery — no historical events counted. ': '')+'Matched '+m+' · current unmatched '+(packet.unmatched?.length||0)+' · '+packet.state+' · '+new Date(packet.observedAt).toLocaleTimeString();
+ box.replaceChildren();if(!m)return;
+ const table=document.createElement('table'),head=table.insertRow();for(const label of ['Matching event','Alternative lead']){const th=document.createElement('th');th.textContent=label;head.append(th)}
+ for(const x of matched.slice(-12).reverse()){const tr=table.insertRow();tr.insertCell().textContent=x.scoreKey||x.key;const td=tr.insertCell();td.textContent=ms(x[key]);td.className=x[key]>0?'positive':x[key]<0?'negative':'muted'}
+ box.append(table);
+}
+async function get(url,signal){const r=await fetch(url,{signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
+function stop(){active=false;generation++;clearTimeout(timer);controller?.abort();$('start').disabled=false;$('stop').disabled=true;$('league').disabled=false;$('event').disabled=false;$('matchup').disabled=false;$('games').disabled=false;}
+async function poll(gen){
+ if(!active||gen!==generation)return;
+ controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);
+ const tasks=[['score','/score-shadow/'+selection.league+'/'+selection.event,'scoreboardLeadMs']];
+ if(selection.league==='nhl')tasks.push(['hockey','/nhl-goal-shadow/'+selection.event,'officialLeadMs']);
+ const outcomes=await Promise.allSettled(tasks.map(async([id,path,key])=>{
+  const d=await get(root+path,controller.signal);if(!active||gen!==generation)return;
+  if(d.ok!==true||String(d.event)!==selection.event||d.fastEvents!==false||!Array.isArray(d.matched)||!Number.isFinite(d.observedAt))throw Error('Invalid probe packet');
+  const map=results[id].rows;if(d.baseline)map.clear();
+  for(const item of d.matched){if(item.verifiedForDisplay===false&&Number.isFinite(item[key]))map.set(item.scoreKey||item.key,item)}
+  results[id].packet=d;draw(id,d,key,map);
+ }));
+ clearTimeout(timeout);if(!active||gen!==generation)return;
+ const errors=outcomes.map((x,i)=>x.status==='rejected'?tasks[i][0]+': '+x.reason.message:null).filter(Boolean);
+ status(errors.length?'Probe unavailable: '+errors.join(' · ')+'. Retrying with backoff. No live TV changes.':'Monitoring '+selection.league.toUpperCase()+' '+selection.event+' · '+new Date().toLocaleTimeString());
+ $('export').disabled=false;timer=setTimeout(()=>poll(gen),errors.length?30000:4000);
+}
+$('games').onclick=async()=>{try{
+ const league=$('league').value;const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).replaceAll('-','');
+ const d=await get('https://site.api.espn.com/apis/site/v2/sports/'+sports[league]+'/scoreboard?dates='+today+'&limit=1000');
+ if($('league').value!==league||active)return;
+ const select=$('matchup');select.replaceChildren(new Option('Choose matchup',''));
+ for(const g of d.events||[]){if(!/^\d{5,15}$/.test(String(g.id)))continue;select.add(new Option((g.shortName||g.name||g.id)+' · '+(g.status?.type?.description||''),g.id))}
+ status((d.events||[]).length?'Choose a matchup. Live games provide useful timing samples.':'No games returned for today. Enter a known game ID.');
+ }catch(e){status('Could not load matchups. Enter a known ESPN game ID. '+e.message)}};
+$('matchup').onchange=()=>{$('event').value=$('matchup').value};
+$('league').onchange=()=>{$('matchup').replaceChildren(new Option('Load games for selected league',''));$('event').value=''};
+$('start').onclick=()=>{const event=$('event').value.trim(),league=$('league').value;if(!/^\d{5,15}$/.test(event)){status('Enter a valid numeric ESPN game ID.');return}
+ stop();selection={league,event};results={score:{rows:new Map(),packet:null},hockey:{rows:new Map(),packet:null}};
+ for(const id of ['score','hockey']){const el=$(id);el.querySelector('.value').textContent='Awaiting samples';el.querySelector('p').textContent='Starting new baseline';el.querySelector('.results').replaceChildren();}
+ $('hockey').hidden=league!=='nhl';active=true;$('start').disabled=true;$('stop').disabled=false;for(const id of ['league','event','matchup','games'])$(id).disabled=true;
+ status('Starting read-only probe…');poll(generation)};
+$('stop').onclick=()=>{stop();status('Stopped. Results retained until a new comparison starts.')};
+$('export').onclick=async()=>{if(!selection)return;const report={...selection,exportedAt:new Date().toISOString(),sources:Object.fromEntries(Object.entries(results).map(([k,v])=>[k,{matched:[...v.rows.values()],latest:v.packet}]))};const value=JSON.stringify(report,null,2);try{await navigator.clipboard.writeText(value);status('Measured results copied.')}catch{const pre=document.createElement('pre');pre.textContent=value;document.querySelector('main').append(pre);status('Clipboard unavailable; results displayed below.')}};
+window.addEventListener('pagehide',stop);
+</script></body></html>
