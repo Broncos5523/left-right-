@@ -77,7 +77,7 @@ async function receive(v){
  try{if(sessionStorage.getItem('mancave-last-fx-test')===c.id)return;sessionStorage.setItem('mancave-last-fx-test',c.id)}catch{}
  seen.add(c.id);if(seen.size>100)seen.delete(seen.values().next().value);
  cleanup();current={assignment,id:c.id};
- if(c.clock==='room'){try{await calibrate()}catch{if(current?.id===c.id)receipt(c,'clock-unavailable');return}}
+ if(c.clock==='room'){receipt(c,'calibrating');try{await calibrate()}catch{if(current?.id===c.id)receipt(c,'clock-unavailable');return}}
  if(current?.id!==c.id)return;
  const receivedAt=testNow(c);
  if(receivedAt>c.expires||c.at-receivedAt>20000){receipt(c,'expired');return;}
