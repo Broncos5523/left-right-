@@ -72,6 +72,19 @@ function verified(raw, event, source, league) {
   return summary;
 }
 
+// Use the same validated public Summary/CDN alternatives as the normal feed.
+// This is game identity only; never substitute ESPN plays for official NHL stats.
+async function specialistSummary(league,event){
+ const sport=SPORTS[league];
+ const sources=[
+  ['espn-summary','https://site.api.espn.com/apis/site/v2/sports/'+sport+'/summary?event='+event],
+  ['espn-cdn','https://cdn.espn.com/core/'+sport.split('/').at(-1)+'/playbyplay?gameId='+event+'&xhr=1']
+ ];
+ for(const [source,url] of sources){
+  try{return verified(await readSource(url),event,source,league);}catch{}
+ }
+ throw Error('NHL identity source unavailable');
+}
 // Stable ordering avoids publishing a new event just because object keys moved.
 function canonical(value) {
   if (Array.isArray(value)) return value.map(canonical);
@@ -161,19 +174,23 @@ export class GameFeed {
     if (!cache.inflight && Date.now() >= cache.until) {
       cache.inflight = (async () => {
         try {
-          const bundle = await bundleForEspn(event, readJson);
+          const summaryUrl='https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event='+event;
+          const bundle = await bundleForEspn(event, url=>url===summaryUrl?specialistSummary('nhl',event):readJson(url));
           const observedAt = Date.now();
           cache.packet = {...bundle,observedAt};
           cache.until = observedAt + (['OFF','FINAL'].includes(bundle.play.gameState) ? 60000 : 15000);
         } catch (error) {
           console.warn('Official NHL upstream failed:', String(error?.message || error).slice(0,200));
           cache.packet = null;
-          cache.until = Date.now() + 30000;
+          const message=String(error?.message||'');
+          const http=/^Upstream HTTP (\d{3})$/.exec(message);
+          cache.reason=http?'official_http_'+http[1]:message==='NHL identity source unavailable'?'identity_source_unavailable':message==='Source too large'?'size_limit':message==='Upstream non-JSON response'?'non_json':'official_source_unavailable';
+          cache.until = Date.now() + (http&&['403','429'].includes(http[1])?300000:30000);
         }
       })().finally(() => {cache.inflight = null;});
     }
     if (cache.inflight) await cache.inflight;
-    return cache.packet ? json(cache.packet) : json({ok:false,error:'official_nhl_unavailable'},503);
+    return cache.packet ? json(cache.packet) : json({ok:false,error:'official_nhl_unavailable',reason:cache.reason||'unknown'},503);
   }
 
   async fetch(request) {
