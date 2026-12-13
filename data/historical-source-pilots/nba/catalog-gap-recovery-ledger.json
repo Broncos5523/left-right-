@@ -1,0 +1,85 @@
+{
+  "schema": "mcsb.nba.catalog-gap-recovery-ledger.v1",
+  "baseline": {
+    "path": "historical-data/nba-gamebook/manifest.json",
+    "blobSha": "78c945fa257675dbb8e277aaea6082a81d140197",
+    "catalogGames": 71638,
+    "gamesWithPlayerRows": 69721,
+    "gamesWithReconciledTeamPoints": 69059,
+    "missingPlayerRows": 1917
+  },
+  "priorityRecovery": {
+    "runs": [
+      {
+        "id": 48929952003,
+        "job": 150489496499,
+        "games": 1832,
+        "playerRows": 38345,
+        "metricFacts": 575175,
+        "conclusion": "success"
+      },
+      {
+        "id": 48930306684,
+        "job": 150490674401,
+        "games": 81,
+        "playerRows": 1707,
+        "metricFacts": 25605,
+        "conclusion": "success"
+      }
+    ],
+    "totalGames": 1913,
+    "playerRows": 40052,
+    "metricFacts": 600780,
+    "bySeason": {
+      "2001": 597,
+      "2022": 1316
+    },
+    "identityAudit": {
+      "runId": 48930822776,
+      "jobId": 150492393471,
+      "artifactId": 16596924320,
+      "corroboratedRows": 39407,
+      "unresolvedRows": 645,
+      "unresolvedSourceIds": 60
+    }
+  },
+  "legacyCandidates": [
+    {
+      "path": "data/historical-source-pilots/nba/1963-02-08-syr-det-boxscore-candidate.json",
+      "blobSha": "e97b65a518630da428c9601ecca7d1fcbe5a5536",
+      "gameId": "26200259",
+      "playerRows": 22,
+      "numericValues": 110
+    },
+    {
+      "path": "data/historical-source-pilots/nba/1988-12-06-det-mil-boxscore-candidate.json",
+      "blobSha": "d48807d186f9d95cb15b5e2cdbbf246a441c1694",
+      "gameId": "28800195",
+      "playerRows": 24,
+      "numericValues": 384
+    },
+    {
+      "path": "data/historical-source-pilots/nba/1993-02-26-lac-gsw-boxscore-candidate.json",
+      "blobSha": "c9e4c354dd9883b8170c09258c21adc80f595ae2",
+      "gameId": "29200702",
+      "playerRows": 19,
+      "numericValues": 304
+    },
+    {
+      "path": "data/historical-source-pilots/nba/1995-01-05-phi-lac-boxscore-candidate.json",
+      "blobSha": "8352015d6cb7d1c4e949eeb7856ef8cc0199b77c",
+      "gameId": "29400387",
+      "playerRows": 20,
+      "numericValues": 320
+    }
+  ],
+  "provisionalCoverage": {
+    "catalogGames": 71638,
+    "baseGamesWithPlayerRows": 69721,
+    "additionalCandidateGames": 1917,
+    "allCatalogGapsHaveCandidateEvidence": true
+  },
+  "productionIntegrated": false,
+  "completeHistoricalUniverseKnown": false,
+  "policy": "Verified workflow log counts and staged file metadata, not a row-level union audit. Candidate coverage does not imply complete box scores, canonical identity or official eligibility. Do not sum duplicate observations, and do not claim 100% historical coverage. Preserve missing fields as null. Reconcile 645 unresolved player rows, all original score conflicts, early missing games, and independently verify production ingestion."
+}
