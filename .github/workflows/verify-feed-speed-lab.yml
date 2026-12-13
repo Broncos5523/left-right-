@@ -48,6 +48,18 @@ jobs:
               if(!game){console.log('SKIP '+league+' no scheduled game on '+day);return;}
             }catch(e){console.log('SKIP '+league+' discovery unavailable: '+e.message);return;}
             console.log('REAL GAME '+league+' '+game.id+' '+game.status.type.state+' '+String(game.shortName||game.name||''));
+            // Inspect source shape separately from Worker availability. Do not log payloads.
+            const root='https://site.api.espn.com/apis/site/v2/sports/'+sport;
+            try{
+              const raw=await read(root+'/summary?event='+game.id),data=JSON.parse(raw.body),c=data.header?.competitions?.[0];
+              console.log('DIRECT SUMMARY '+league+' HTTP '+raw.status+' headerId='+String(data.header?.id||'missing')+' compId='+String(c?.id||'missing')+' date='+String(c?.date||'missing')+' teams='+(c?.competitors?.length||0)+' scores='+JSON.stringify((c?.competitors||[]).map(t=>({team:t.team?.id,score:t.score})))+' bytes='+Buffer.byteLength(raw.body));
+            }catch(e){console.log('DIRECT SUMMARY '+league+' unavailable '+e.message);}
+            if(league==='nba'){
+              try{
+                const r=await read('https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json'),d=JSON.parse(r.body);
+                console.log('DIRECT NBA CDN HTTP '+r.status+' gameDate='+String(d.scoreboard?.gameDate||'missing')+' games='+(d.scoreboard?.games?.length||0)+' fields='+Object.keys(d.scoreboard?.games?.[0]||{}).slice(0,20).join(','));
+              }catch(e){console.log('DIRECT NBA CDN unavailable '+e.message);}
+            }
             const routes=[['scoreboard','/score-shadow/'+league+'/'+game.id,'score_shadow_unavailable']];
             if(league==='nba')routes.push(['official NBA','/nba-score-shadow/'+game.id,'nba_score_shadow_unavailable']);
             if(league==='nhl')routes.push(['official NHL','/nhl-goal-shadow/'+game.id,'nhl_goal_shadow_unavailable']);
