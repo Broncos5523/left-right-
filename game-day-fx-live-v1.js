@@ -28,6 +28,12 @@ function settings(league){
  const enabled=override==='1'||(override!=='0'&&config.enabled!==false);
  return {enabled,delay:clamp(!hockey&&qs.has('tdDelay')?qs.get('tdDelay'):config.delay)};
 }
+// Physical display calibration is NHL-only and affects only the Analytics
+// takeover, not the game snapshot, scoreboard, or the user's master delay.
+function displayOffset(league){
+ const raw=g.ManCaveNHLConfig?.analyticsOffsetMs;
+ return league==='nhl'&&location.pathname.endsWith('/analytics-tv.html')&&Number.isFinite(raw)?Math.max(0,Math.min(3000,Math.round(raw))):0;
+}
 function renderer(){return game?.league==='nhl'?g.ManCaveNHLGoalFX:g.ManCaveTouchdownFX}
 function clearQueue(){
  g.ManCaveSync?.clear(channel);
@@ -153,7 +159,7 @@ function processSnapshots(snapshots,selected,key,localAt,shared,wall=false){
    // newly confirmed NFL turnover just because ESPN took more than 30 seconds to verify it.
    if(!wall&&age!==null&&age>90){lastFailure='Stale play: '+age+' game seconds';continue;}
    if(wall&&age!==null&&age>30000)console.info('Late confirmed realtime play',event.id,age+' ms');
-   const record={id:event.id,event,minimum:event.confirmedScore??scores.get(event.tid),at:shared?localAt(snap.releaseAt):localAt(),shared:!!shared,generation:key,timer:0};
+   const record={id:event.id,event,minimum:event.confirmedScore??scores.get(event.tid),at:(shared?localAt(snap.releaseAt):localAt())+displayOffset(selected.league),shared:!!shared,generation:key,timer:0};
    if(pending.has(record.id)||lastEvent===record.id||accepted.has(record.id))continue;
    record.sequence=shared?snap.seq:null;record.observedAt=shared?snap.seq:(g.ManCaveTakeoverTest?.serverNow?.()??Date.now());record.providerAt=wall&&age!==null?snap.seq-age:null;
    accepted.add(record.id);pending.set(record.id,record);diag('detected',record);schedule(record);
@@ -229,7 +235,7 @@ function refresh(){
  const key=generation;
  if(wantsPilot(selected))startPilot(key);else poll=setTimeout(()=>tick(key),(interval-Date.now()%interval)%interval);
 }
-g.ManCaveGameDayFX={getState:()=>({version:'FX realtime NFL pilot 2026-12-11',transport,game:game?.key||identify()?.key||'',status,queued:pending.size,showing,lastEvent,delay:g.ManCaveSync?.managed?g.ManCaveSync.delay:game?settings(game.league).delay:0,lastPollAt,lastSuccessAt,lastDetected,lastFailure,enabled:identify()?settings(identify().league).enabled:false})};
+g.ManCaveGameDayFX={getState:()=>({version:'FX realtime NFL pilot 2026-12-11',transport,game:game?.key||identify()?.key||'',status,queued:pending.size,showing,lastEvent,delay:g.ManCaveSync?.managed?g.ManCaveSync.delay:game?settings(game.league).delay:0,displayOffsetMs:displayOffset(game?.league),lastPollAt,lastSuccessAt,lastDetected,lastFailure,enabled:identify()?settings(identify().league).enabled:false})};
 if(qs.get('fxdebug')==='1'){
  const panel=document.createElement('div');panel.style.cssText='position:fixed;top:8px;left:8px;right:8px;z-index:100001;background:#000e;color:#fff;padding:10px;border:1px solid #888;font:15px monospace;white-space:pre-wrap;pointer-events:none';document.body.appendChild(panel);
  const draw=()=>{const s=g.ManCaveGameDayFX.getState(),ago=t=>t?Math.max(0,Math.round((Date.now()-t)/1000))+'s ago':'never';panel.textContent=[s.version,s.game||'No game',s.status+' · '+s.transport+' · '+(s.enabled?'enabled':'disabled')+' · delay '+s.delay+'s','Poll: '+ago(s.lastPollAt)+' · OK: '+ago(s.lastSuccessAt),'Detected: '+(s.lastDetected||'none'),'Last event: '+(s.lastEvent||'none'),s.lastFailure].filter(Boolean).join('\n')};draw();setInterval(draw,1000);
