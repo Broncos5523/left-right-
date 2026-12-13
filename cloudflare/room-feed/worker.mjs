@@ -9,6 +9,7 @@ const nbaShadowRoute=url=>/^\/nba-score-shadow\/(\d{5,15})$/.exec(url.pathname);
 const mlbShadowRoute=url=>/^\/mlb-score-shadow\/(\d{5,15})$/.exec(url.pathname);
 const scoreShadowRoute=url=>/^\/score-shadow\/(nfl|cfb|nba|cbb|wnba|nhl|mlb)\/(\d{5,15})$/.exec(url.pathname);
 const nhlShadowRoute=url=>/^\/nhl-goal-shadow\/(\d{5,15})$/.exec(url.pathname);
+const scoreFailure=(error,route)=>{const raw=String(error?.shadowCode||'unknown');const reason=/^(?:(?:summary|alternative)_(?:http_\d{3}|size_limit|identity|timeout|request_failed)|game_missing|identity|invalid_source|unknown)$/.test(raw)?raw:'unknown';return json({ok:false,error:route,reason,fastEvents:false},503);};
 const shadowRoute = url => /^\/core-shadow\/(nba|nfl)\/(\d{5,15})$/.exec(url.pathname);
 const officialRoute = url => /^\/nhl-official\/(\d{5,15})$/.exec(url.pathname);
 export const SPORTS = Object.freeze({
@@ -210,11 +211,11 @@ export class GameFeed {
     const official = officialRoute(url);
     if (official && request.method === 'GET') return this.officialNhl(official[1]);
     const nbaShadow=nbaShadowRoute(url);
-    if(nbaShadow&&request.method==='GET'){try{return json(await this.nbaShadow.get(nbaShadow[1]));}catch{return json({ok:false,error:'nba_score_shadow_unavailable',fastEvents:false},503);}}
+    if(nbaShadow&&request.method==='GET'){try{return json(await this.nbaShadow.get(nbaShadow[1]));}catch(e){return scoreFailure(e,'nba_score_shadow_unavailable');}}
     const mlbShadow=mlbShadowRoute(url);
-    if(mlbShadow&&request.method==='GET'){try{return json(await this.mlbShadow.get(mlbShadow[1]));}catch{return json({ok:false,error:'mlb_score_shadow_unavailable',fastEvents:false},503);}}
+    if(mlbShadow&&request.method==='GET'){try{return json(await this.mlbShadow.get(mlbShadow[1]));}catch(e){return scoreFailure(e,'mlb_score_shadow_unavailable');}}
     const scoreShadow=scoreShadowRoute(url);
-    if(scoreShadow&&request.method==='GET'){try{return json(await this.scoreShadow.get(scoreShadow[1],scoreShadow[2]));}catch{return json({ok:false,error:'score_shadow_unavailable',fastEvents:false},503);}}
+    if(scoreShadow&&request.method==='GET'){try{return json(await this.scoreShadow.get(scoreShadow[1],scoreShadow[2]));}catch(e){return scoreFailure(e,'score_shadow_unavailable');}}
     const nhlShadow=nhlShadowRoute(url);
     if(nhlShadow&&request.method==='GET'){try{return json(await this.nhlShadow.get(nhlShadow[1]));}catch{return json({ok:false,error:'nhl_goal_shadow_unavailable',fastEvents:false},503);}}
     const shadow=shadowRoute(url);
