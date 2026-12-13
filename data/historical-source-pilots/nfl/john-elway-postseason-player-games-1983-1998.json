@@ -5,19 +5,23 @@
   "productionIntegrated": false,
   "officialRecordEligible": false,
   "notes": [
-    "Selected factual passing and sack statistics from linked public game log. Reuse review pending; source totals cross-check internal consistency, not independent certification. No game records overwritten. Historical opponent labels retained for Oilers and Los Angeles Raiders. January games remain in prior season. No player start or home/away inference."
+    "Selected factual passing and sack statistics from linked public game log. Reuse review pending; source totals cross-check internal consistency, not independent certification. No game records overwritten. Historical opponent labels retained for Oilers and Los Angeles Raiders. January games remain in prior season. No player start or home/away inference.",
+    "Rushing and receiving observations joined to existing player-game records by exact date. Rushing season totals cross-checked against Pro Football Archives; career receiving totals also agree. No target values inferred. Reuse rights and identity gates unchanged."
   ],
   "sources": {
     "gameLog": "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
-    "careerTotals": "https://www.statmuse.com/nfl/player/john-elway-5944/career-stats"
+    "careerTotals": "https://www.statmuse.com/nfl/player/john-elway-5944/career-stats",
+    "rushingReceivingGameLog": "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing",
+    "seasonRushingCrosscheck": "https://www.profootballarchives.com/playoffs/e/elwa00200.html"
   },
   "counts": {
     "existingGameIdsMatched": 22,
     "playerGameRows": 22,
-    "numericValues": 154,
-    "careerChecksMatched": 7,
+    "numericValues": 286,
+    "careerChecksMatched": 13,
     "completeBoxscoresAdded": 0,
-    "newGameResultsAdded": 0
+    "newGameResultsAdded": 0,
+    "seasonRushingChecksMatched": 30
   },
   "records": [
     {
@@ -40,10 +44,17 @@
         "passing_tds": 0,
         "passing_interceptions": 1,
         "sacks_taken": 0,
-        "sack_yards_lost": 0
+        "sack_yards_lost": 0,
+        "carries": 3,
+        "rushing_yards": 16,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
       },
       "sourceUrls": [
-        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games"
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
       ]
     },
     {
@@ -66,10 +77,17 @@
         "passing_tds": 2,
         "passing_interceptions": 2,
         "sacks_taken": 4,
-        "sack_yards_lost": 37
+        "sack_yards_lost": 37,
+        "carries": 4,
+        "rushing_yards": 16,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
       },
       "sourceUrls": [
-        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games"
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
       ]
     },
     {
@@ -92,10 +110,17 @@
         "passing_tds": 1,
         "passing_interceptions": 2,
         "sacks_taken": 1,
-        "sack_yards_lost": 4
+        "sack_yards_lost": 4,
+        "carries": 5,
+        "rushing_yards": 18,
+        "rushing_tds": 1,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
       },
       "sourceUrls": [
-        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games"
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
       ]
     },
     {
@@ -118,10 +143,17 @@
         "passing_tds": 1,
         "passing_interceptions": 1,
         "sacks_taken": 2,
-        "sack_yards_lost": 19
+        "sack_yards_lost": 19,
+        "carries": 4,
+        "rushing_yards": 56,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
       },
       "sourceUrls": [
-        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games"
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
       ]
     },
     {
@@ -144,10 +176,17 @@
         "passing_tds": 1,
         "passing_interceptions": 1,
         "sacks_taken": 3,
-        "sack_yards_lost": 26
+        "sack_yards_lost": 26,
+        "carries": 6,
+        "rushing_yards": 27,
+        "rushing_tds": 1,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
       },
       "sourceUrls": [
-        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games"
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
       ]
     },
     {
@@ -170,10 +209,17 @@
         "passing_tds": 2,
         "passing_interceptions": 1,
         "sacks_taken": 1,
-        "sack_yards_lost": 4
+        "sack_yards_lost": 4,
+        "carries": 4,
+        "rushing_yards": 8,
+        "rushing_tds": 1,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
       },
       "sourceUrls": [
-        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games"
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
       ]
     },
     {
@@ -196,10 +242,17 @@
         "passing_tds": 3,
         "passing_interceptions": 1,
         "sacks_taken": 2,
-        "sack_yards_lost": 25
+        "sack_yards_lost": 25,
+        "carries": 11,
+        "rushing_yards": 36,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
       },
       "sourceUrls": [
-        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games"
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
       ]
     },
     {
@@ -222,10 +275,17 @@
         "passing_tds": 1,
         "passing_interceptions": 3,
         "sacks_taken": 5,
-        "sack_yards_lost": 50
+        "sack_yards_lost": 50,
+        "carries": 3,
+        "rushing_yards": 32,
+        "rushing_tds": 0,
+        "receptions": 1,
+        "receiving_yards": 23,
+        "receiving_tds": 0
       },
       "sourceUrls": [
-        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games"
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
       ]
     },
     {
@@ -248,10 +308,17 @@
         "passing_tds": 1,
         "passing_interceptions": 1,
         "sacks_taken": 1,
-        "sack_yards_lost": 13
+        "sack_yards_lost": 13,
+        "carries": 7,
+        "rushing_yards": 44,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
       },
       "sourceUrls": [
-        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games"
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
       ]
     },
     {
@@ -274,10 +341,17 @@
         "passing_tds": 3,
         "passing_interceptions": 0,
         "sacks_taken": 1,
-        "sack_yards_lost": 8
+        "sack_yards_lost": 8,
+        "carries": 5,
+        "rushing_yards": 39,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
       },
       "sourceUrls": [
-        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games"
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
       ]
     },
     {
@@ -300,10 +374,17 @@
         "passing_tds": 0,
         "passing_interceptions": 2,
         "sacks_taken": 4,
-        "sack_yards_lost": 30
+        "sack_yards_lost": 30,
+        "carries": 4,
+        "rushing_yards": 8,
+        "rushing_tds": 1,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
       },
       "sourceUrls": [
-        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games"
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
       ]
     },
     {
@@ -326,10 +407,17 @@
         "passing_tds": 1,
         "passing_interceptions": 1,
         "sacks_taken": 0,
-        "sack_yards_lost": 0
+        "sack_yards_lost": 0,
+        "carries": 6,
+        "rushing_yards": 39,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
       },
       "sourceUrls": [
-        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games"
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
       ]
     },
     {
@@ -352,10 +440,17 @@
         "passing_tds": 0,
         "passing_interceptions": 1,
         "sacks_taken": 3,
-        "sack_yards_lost": 24
+        "sack_yards_lost": 24,
+        "carries": 4,
+        "rushing_yards": 10,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
       },
       "sourceUrls": [
-        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games"
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
       ]
     },
     {
@@ -378,10 +473,17 @@
         "passing_tds": 3,
         "passing_interceptions": 1,
         "sacks_taken": 1,
-        "sack_yards_lost": 5
+        "sack_yards_lost": 5,
+        "carries": 5,
+        "rushing_yards": 23,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
       },
       "sourceUrls": [
-        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games"
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
       ]
     },
     {
@@ -404,10 +506,17 @@
         "passing_tds": 2,
         "passing_interceptions": 0,
         "sacks_taken": 1,
-        "sack_yards_lost": 1
+        "sack_yards_lost": 1,
+        "carries": 5,
+        "rushing_yards": 30,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
       },
       "sourceUrls": [
-        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games"
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
       ]
     },
     {
@@ -430,10 +539,17 @@
         "passing_tds": 1,
         "passing_interceptions": 0,
         "sacks_taken": 3,
-        "sack_yards_lost": 22
+        "sack_yards_lost": 22,
+        "carries": 1,
+        "rushing_yards": 0,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
       },
       "sourceUrls": [
-        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games"
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
       ]
     },
     {
@@ -456,10 +572,17 @@
         "passing_tds": 0,
         "passing_interceptions": 0,
         "sacks_taken": 1,
-        "sack_yards_lost": 7
+        "sack_yards_lost": 7,
+        "carries": 1,
+        "rushing_yards": -1,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
       },
       "sourceUrls": [
-        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games"
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
       ]
     },
     {
@@ -482,10 +605,17 @@
         "passing_tds": 2,
         "passing_interceptions": 1,
         "sacks_taken": 2,
-        "sack_yards_lost": 15
+        "sack_yards_lost": 15,
+        "carries": 2,
+        "rushing_yards": 9,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
       },
       "sourceUrls": [
-        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games"
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
       ]
     },
     {
@@ -508,10 +638,17 @@
         "passing_tds": 0,
         "passing_interceptions": 1,
         "sacks_taken": 0,
-        "sack_yards_lost": 0
+        "sack_yards_lost": 0,
+        "carries": 5,
+        "rushing_yards": 17,
+        "rushing_tds": 1,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
       },
       "sourceUrls": [
-        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games"
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
       ]
     },
     {
@@ -534,10 +671,17 @@
         "passing_tds": 1,
         "passing_interceptions": 0,
         "sacks_taken": 1,
-        "sack_yards_lost": 8
+        "sack_yards_lost": 8,
+        "carries": 3,
+        "rushing_yards": 19,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
       },
       "sourceUrls": [
-        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games"
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
       ]
     },
     {
@@ -560,10 +704,17 @@
         "passing_tds": 1,
         "passing_interceptions": 0,
         "sacks_taken": 3,
-        "sack_yards_lost": 20
+        "sack_yards_lost": 20,
+        "carries": 3,
+        "rushing_yards": 13,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
       },
       "sourceUrls": [
-        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games"
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
       ]
     },
     {
@@ -586,10 +737,17 @@
         "passing_tds": 1,
         "passing_interceptions": 1,
         "sacks_taken": 0,
-        "sack_yards_lost": 0
+        "sack_yards_lost": 0,
+        "carries": 3,
+        "rushing_yards": 2,
+        "rushing_tds": 1,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
       },
       "sourceUrls": [
-        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games"
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
       ]
     }
   ],
@@ -634,6 +792,254 @@
       "metric": "sack_yards_lost",
       "observedSum": 318,
       "published": 318,
+      "match": true
+    },
+    {
+      "metric": "carries",
+      "observedSum": 94,
+      "published": 94,
+      "match": true
+    },
+    {
+      "metric": "rushing_yards",
+      "observedSum": 461,
+      "published": 461,
+      "match": true
+    },
+    {
+      "metric": "rushing_tds",
+      "observedSum": 6,
+      "published": 6,
+      "match": true
+    },
+    {
+      "metric": "receptions",
+      "observedSum": 1,
+      "published": 1,
+      "match": true
+    },
+    {
+      "metric": "receiving_yards",
+      "observedSum": 23,
+      "published": 23,
+      "match": true
+    },
+    {
+      "metric": "receiving_tds",
+      "observedSum": 0,
+      "published": 0,
+      "match": true
+    }
+  ],
+  "seasonRushingChecks": [
+    {
+      "season": 1983,
+      "metric": "carries",
+      "observedSum": 3,
+      "published": 3,
+      "match": true
+    },
+    {
+      "season": 1983,
+      "metric": "rushing_yards",
+      "observedSum": 16,
+      "published": 16,
+      "match": true
+    },
+    {
+      "season": 1983,
+      "metric": "rushing_tds",
+      "observedSum": 0,
+      "published": 0,
+      "match": true
+    },
+    {
+      "season": 1984,
+      "metric": "carries",
+      "observedSum": 4,
+      "published": 4,
+      "match": true
+    },
+    {
+      "season": 1984,
+      "metric": "rushing_yards",
+      "observedSum": 16,
+      "published": 16,
+      "match": true
+    },
+    {
+      "season": 1984,
+      "metric": "rushing_tds",
+      "observedSum": 0,
+      "published": 0,
+      "match": true
+    },
+    {
+      "season": 1986,
+      "metric": "carries",
+      "observedSum": 15,
+      "published": 15,
+      "match": true
+    },
+    {
+      "season": 1986,
+      "metric": "rushing_yards",
+      "observedSum": 101,
+      "published": 101,
+      "match": true
+    },
+    {
+      "season": 1986,
+      "metric": "rushing_tds",
+      "observedSum": 2,
+      "published": 2,
+      "match": true
+    },
+    {
+      "season": 1987,
+      "metric": "carries",
+      "observedSum": 18,
+      "published": 18,
+      "match": true
+    },
+    {
+      "season": 1987,
+      "metric": "rushing_yards",
+      "observedSum": 76,
+      "published": 76,
+      "match": true
+    },
+    {
+      "season": 1987,
+      "metric": "rushing_tds",
+      "observedSum": 1,
+      "published": 1,
+      "match": true
+    },
+    {
+      "season": 1989,
+      "metric": "carries",
+      "observedSum": 16,
+      "published": 16,
+      "match": true
+    },
+    {
+      "season": 1989,
+      "metric": "rushing_yards",
+      "observedSum": 91,
+      "published": 91,
+      "match": true
+    },
+    {
+      "season": 1989,
+      "metric": "rushing_tds",
+      "observedSum": 1,
+      "published": 1,
+      "match": true
+    },
+    {
+      "season": 1991,
+      "metric": "carries",
+      "observedSum": 10,
+      "published": 10,
+      "match": true
+    },
+    {
+      "season": 1991,
+      "metric": "rushing_yards",
+      "observedSum": 49,
+      "published": 49,
+      "match": true
+    },
+    {
+      "season": 1991,
+      "metric": "rushing_tds",
+      "observedSum": 0,
+      "published": 0,
+      "match": true
+    },
+    {
+      "season": 1993,
+      "metric": "carries",
+      "observedSum": 5,
+      "published": 5,
+      "match": true
+    },
+    {
+      "season": 1993,
+      "metric": "rushing_yards",
+      "observedSum": 23,
+      "published": 23,
+      "match": true
+    },
+    {
+      "season": 1993,
+      "metric": "rushing_tds",
+      "observedSum": 0,
+      "published": 0,
+      "match": true
+    },
+    {
+      "season": 1996,
+      "metric": "carries",
+      "observedSum": 5,
+      "published": 5,
+      "match": true
+    },
+    {
+      "season": 1996,
+      "metric": "rushing_yards",
+      "observedSum": 30,
+      "published": 30,
+      "match": true
+    },
+    {
+      "season": 1996,
+      "metric": "rushing_tds",
+      "observedSum": 0,
+      "published": 0,
+      "match": true
+    },
+    {
+      "season": 1997,
+      "metric": "carries",
+      "observedSum": 9,
+      "published": 9,
+      "match": true
+    },
+    {
+      "season": 1997,
+      "metric": "rushing_yards",
+      "observedSum": 25,
+      "published": 25,
+      "match": true
+    },
+    {
+      "season": 1997,
+      "metric": "rushing_tds",
+      "observedSum": 1,
+      "published": 1,
+      "match": true
+    },
+    {
+      "season": 1998,
+      "metric": "carries",
+      "observedSum": 9,
+      "published": 9,
+      "match": true
+    },
+    {
+      "season": 1998,
+      "metric": "rushing_yards",
+      "observedSum": 34,
+      "published": 34,
+      "match": true
+    },
+    {
+      "season": 1998,
+      "metric": "rushing_tds",
+      "observedSum": 1,
+      "published": 1,
       "match": true
     }
   ]
