@@ -1,0 +1,59 @@
+name: Validate archived HSP 1988 goalie and roster observations
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths: [".github/workflows/audit-hsp-1988-roster-goalie-staging.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: hsp-unparsed-summary
+          run-id: 49045244947
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: source
+      - run: |
+          python3 - <<'PY'
+          import json,pathlib,re,collections
+          m=json.loads(pathlib.Path("source/manifest.json").read_text())
+          labels=m["visibleLabels"]
+          assert labels[0]=="Hartford Whalers 3 @ Montreal Canadiens 4"
+          goals=[];rows=[];issues=[]
+          for label in labels[labels.index("Goaltenders")+1:labels.index("Game Rosters")]:
+              g=re.fullmatch(r"(.+?) \(([A-Z]+)\)(?: \(([WL])\))? (\d+) saves on (\d+) shots - (\d+):(\d{2}) mins",label)
+              if not g:issues.append({"type":"unparsed_goalie","sourceLabel":label});continue
+              name,team,result,sv,sa,mins,sec=g.groups()
+              sv,sa,mins,sec=map(int,(sv,sa,mins,sec))
+              assert 0<=sv<=sa and 0<=sec<60
+              goals.append({"sourceName":name,"sourceTeam":team,"decision":result,"saves":sv,"shotsAgainst":sa,"goalsAgainstDerived":sa-sv,"secondsPlayedDerived":mins*60+sec,"sourceLabel":label})
+          i=labels.index("Game Rosters")+1;team=None
+          while i<len(labels):
+              if labels[i] in ("Hartford Whalers","Montreal Canadiens"):
+                  team=labels[i];i+=1
+                  assert labels[i:i+3]==["Name","+/-","shots"];i+=3;continue
+              if i+2>=len(labels) or not re.fullmatch(r"-?\d+",labels[i+1]) or not re.fullmatch(r"\d+",labels[i+2]):break
+              assert team
+              rows.append({"sourceTeam":team,"sourceName":labels[i],"plusMinus":int(labels[i+1]),"shots":int(labels[i+2])});i+=3
+          assert len({(r["sourceTeam"],r["sourceName"]) for r in rows})==len(rows)
+          shots=collections.Counter();ga=collections.Counter();sa=collections.Counter()
+          for r in rows:shots[r["sourceTeam"]]+=r["shots"]
+          for g in goals:ga[g["sourceTeam"]]+=g["goalsAgainstDerived"];sa[g["sourceTeam"]]+=g["shotsAgainst"]
+          # Empty-net goals can differ; retain any discrepancy rather than adjusting.
+          checks={"hartfordGoalieGoalsAgainst":ga["HFD"],"montrealGoalieGoalsAgainst":ga["MTL"],"hartfordRosterShots":shots["Hartford Whalers"],"montrealRosterShots":shots["Montreal Canadiens"],"hartfordGoalieShotsAgainst":sa["HFD"],"montrealGoalieShotsAgainst":sa["MTL"],"rosterShotTotalsAgree":shots["Hartford Whalers"]==sa["MTL"] and shots["Montreal Canadiens"]==sa["HFD"]}
+          report={"sourceRun":49045244947,"source":m["source"],"sourceSha256":m["sourceSha256"],"goalies":goals,"skaterObservations":rows,"checks":checks,"unparsedTail":labels[i:],"issues":issues,"requiredAttribution":m["requiredAttribution"],"productionPromotionAllowed":False,"policy":"No scoring events inferred from missing summary; source names and observations not yet identity matched; totals of saves and shots retained separately from derived goals against."}
+          out=pathlib.Path("hsp-roster-audit");out.mkdir()
+          (out/"manifest.json").write_text(json.dumps(report,indent=2))
+          print("HSP_ROSTER_AUDIT",json.dumps({"goalies":len(goals),"skaters":len(rows),"checks":checks,"issues":issues}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hsp-roster-audit
+          path: hsp-roster-audit/
+          if-no-files-found: error
