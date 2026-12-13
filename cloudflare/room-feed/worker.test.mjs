@@ -433,3 +433,16 @@ test('NBA preparation only confirms exact new scoring play; no score-based playe
  now+=4000;a=[17,12];plays.push({id:event+'102',scoringPlay:true,team:{id:'1'},scoreValue:3,homeScore:17,awayScore:12});
  p=await shadow.get('nba',event);assert.equal(p.preparedScore,null);assert.equal(p.confirmedPreparations.length,1);
 });
+
+test('NBA preparation waits for delayed play after score header convergence and rejects multiple new scoring plays',async()=>{
+ const {ScoreboardLatencyShadow}=await import('../specialist-preview/scoreboard-latency-shadow.mjs');
+ let now=1800000000000,a=[10,10],b=[10,10],plays=[{id:event+'100',scoringPlay:true,team:{id:'1'},scoreValue:2,homeScore:10,awayScore:10}];
+ const comp=s=>({id:event,date:'2026-12-13T02:00:00Z',status:{type:{state:'in'}},competitors:s.map((n,i)=>({homeAway:i?'away':'home',team:{id:String(i+1)},score:String(n)}))});
+ const shadow=new ScoreboardLatencyShadow({clock:()=>now,read:async url=>url.includes('/summary?')?{header:{id:event,competitions:[comp(a)]},plays}:{events:[{id:event,competitions:[comp(b)]}]}});
+ await shadow.get('nba',event);
+ now+=4000;b=[12,10];let p=await shadow.get('nba',event);assert.ok(p.preparedScore);
+ now+=4000;a=[12,10];p=await shadow.get('nba',event);assert.equal(p.preparedScore,null);assert.equal(p.confirmedPreparations.length,0);
+ now+=4000;plays.push({id:event+'101',scoringPlay:true,team:{id:'1'},scoreValue:2,homeScore:12,awayScore:10});p=await shadow.get('nba',event);assert.equal(p.confirmedPreparations.length,1);assert.equal(p.confirmedPreparations[0].confirmedAt-p.confirmedPreparations[0].preparedAt,8000);
+ now+=4000;b=[15,10];p=await shadow.get('nba',event);assert.ok(p.preparedScore);
+ now+=4000;a=[15,10];plays.push({id:event+'102',scoringPlay:true,team:{id:'1'},scoreValue:1,homeScore:13,awayScore:10},{id:event+'103',scoringPlay:true,team:{id:'1'},scoreValue:2,homeScore:15,awayScore:10});p=await shadow.get('nba',event);assert.equal(p.confirmedPreparations.length,1);assert.equal(p.preparedScore,null);
+});
