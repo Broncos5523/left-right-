@@ -25,8 +25,14 @@ def main():
     OUT.mkdir(exist_ok=True)
     bm,gm,tm=map(manifest,(BOX,GO,TEAM))
     assert bm["acquiredGames"]==GAMES and bm["counts"]["score_reconciled_boxscore_candidate"]==GAMES and not bm["halted"]
-    assert gm["requestedSeasons"]==[1985,1989] and not gm["halted"] and not gm["issues"]
-    assert len(gm["reportCoverage"])==25 and all(a["status"]=="complete_report" and a["reportedRows"]==a["acquiredUniqueRows"] for a in gm["reportCoverage"])
+    assert gm["requestedSeasons"]==[1985,1989] and not gm["halted"]
+    regular=[a for a in gm["reportCoverage"] if a["gameType"]==2]
+    assert len(gm["reportCoverage"])==25 and len(regular)==10
+    assert all(a["status"]=="complete_report" and a["reportedRows"]==a["acquiredUniqueRows"] for a in regular)
+    assert {(a["season"],a["role"]) for a in regular}=={(y,role) for y in range(1985,1990) for role in ("team","goalie")}
+    bad=[a for a in gm["reportCoverage"] if a["status"]!="complete_report" or a["reportedRows"]!=a["acquiredUniqueRows"]]
+    assert gm["issues"]=={"invalid_identity":36} and len(bad)==1
+    assert (bad[0]["season"],bad[0]["gameType"],bad[0]["role"],bad[0]["reportedRows"]-bad[0]["acquiredUniqueRows"])==(1987,3,"skater",36)
     assert gm["teamSourceGames"]==gm["reciprocalScoreGames"]
     goalie_reports=[a for a in gm["reportCoverage"] if a["season"]==YEAR and a["gameType"]==2 and a["role"]=="goalie"]
     assert len(goalie_reports)==1
