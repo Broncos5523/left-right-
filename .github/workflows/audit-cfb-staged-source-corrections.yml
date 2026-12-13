@@ -1,0 +1,28 @@
+name: Reconcile staged college football source corrections offline
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/audit-cfb-staged-source-corrections.py
+      - .github/workflows/audit-cfb-staged-source-corrections.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            data/historical-source-pilots/cfb
+            historical-data/ncaaf-gamebook
+      - run: python3 scripts/audit-cfb-staged-source-corrections.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cfb-staged-corrections-audit
+          path: cfb-staged-corrections-audit/
+          if-no-files-found: error
