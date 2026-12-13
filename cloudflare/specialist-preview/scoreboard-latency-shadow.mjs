@@ -80,7 +80,15 @@ export class ScoreboardLatencyShadow{
     if(candidate&&!this.prepared&&deltas.filter(n=>n>0).length===1&&[1,2,3].includes(Math.max(...deltas))){
      const i=deltas.findIndex(n=>n>0),team=candidate.teams[i];
      const plays=Array.isArray(summary.data.plays)?summary.data.plays:[];
-     if(plays.length&&plays.length<=5000)this.prepared={scoreKey:candidate.scoreKey,team,points:deltas[i],firstObservedAt:candidate.firstObservedAt,preparedAt:now,expiresAt:candidate.expiresAt,priorPlayIds:plays.map(p=>String(p.id||''))};
+     if(plays.length&&plays.length<=5000){
+      const c=summary.data.header.competitions[0],home=String(c.competitors.find(t=>t.homeAway==='home')?.team?.id||''),away=String(c.competitors.find(t=>t.homeAway==='away')?.team?.id||'');
+      const already=plays.filter(p=>p.scoringPlay===true&&String(p.team?.id)===team&&Number(p.scoreValue)===deltas[i]&&String(p.id||'').startsWith(event)&&home&&away&&home!==away&&candidate.teams.includes(home)&&candidate.teams.includes(away)&&p.homeScore!=null&&p.awayScore!=null&&Number(p.homeScore)===b.scores[candidate.teams.indexOf(home)]&&Number(p.awayScore)===b.scores[candidate.teams.indexOf(away)]);
+      // Score header and play list can arrive in different orders. Never count a
+      // play already present when preparing as an advance over that play.
+      const auditKey=candidate.scoreKey;
+      if(already.length){if(!this.preparationAudit.some(x=>x.scoreKey===auditKey&&x.outcome==='play_already_available'))audit(candidate,'play_already_available',{matchingPlays:already.length});}
+      else this.prepared={scoreKey:candidate.scoreKey,team,points:deltas[i],firstObservedAt:candidate.firstObservedAt,preparedAt:now,expiresAt:candidate.expiresAt,priorPlayIds:plays.map(p=>String(p.id||''))};
+     }
     }
    }
    this.previous={a,b};this.lastAt=now;
