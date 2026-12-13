@@ -390,3 +390,13 @@ test('NBA CDN probe has separate object namespace and rejects writes',async()=>{
  assert.deepEqual(calls,['nba-score-shadow:'+event,'nba:'+event]);
  assert.equal((await worker.fetch(request('/nba-score-shadow/'+event,{method:'POST'}),env)).status,405);
 });
+
+test('score shadow uses a single Eastern sports date and keeps failure reason during cooldown',async()=>{
+ const {ScoreboardLatencyShadow}=await import('../specialist-preview/scoreboard-latency-shadow.mjs');
+ let now=1800000000000,urls=[];
+ const competition={id:event,date:'2026-12-13T02:00:00Z',status:{type:{state:'in'}},competitors:[{team:{id:'1'},score:'0'},{team:{id:'2'},score:'0'}]};
+ const shadow=new ScoreboardLatencyShadow({clock:()=>now,read:async url=>{urls.push(url);if(url.includes('/summary?'))return {header:{id:event,competitions:[competition]}};throw Error('Upstream HTTP 403')}});
+ await assert.rejects(()=>shadow.get('nba',event),e=>e.shadowCode==='alternative_http_403');
+ assert.match(urls[1],/dates=20261212&limit=1000$/);
+ now+=4000;await assert.rejects(()=>shadow.get('nba',event),e=>e.shadowCode==='alternative_http_403');assert.equal(urls.length,2);
+});
