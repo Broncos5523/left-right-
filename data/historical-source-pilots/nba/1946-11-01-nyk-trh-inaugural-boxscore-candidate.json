@@ -1,0 +1,378 @@
+{
+  "schema": "mcsb.nba.early-documentary-game.v1",
+  "seasonEndingYear": 1947,
+  "league": "BAA",
+  "date": "1946-11-01",
+  "phase": "REG",
+  "officialGameId": "0024600001",
+  "home": {
+    "team": "TRH",
+    "name": "Toronto Huskies",
+    "points": 66
+  },
+  "away": {
+    "team": "NYK",
+    "name": "New York Knicks",
+    "points": 68
+  },
+  "sources": [
+    "https://www.nba.com/game/nyk-vs-hus-0024600001/box-score",
+    "https://craftednba.com/box-scores/874129",
+    "https://www.statmuse.com/nba/game/11-1-1946-nyk-at-tor-1",
+    "https://www.sportingnews.com/ca/nba/news/nba-75-fast-facts-on-the-toronto-huskies-first-ever-game-against-the-new-york-knicks/a6mgvtzfp3y11mp1bfzszywz2"
+  ],
+  "baseline": {
+    "path": "historical-data/nba-gamebook/seasons/1947/11.json",
+    "blobSha": "4ca2590bba8dc5d84759a3a48abbb377cc21feb1",
+    "gameAbsentFromMonth": true
+  },
+  "rows": [
+    {
+      "team": "NYK",
+      "teamName": "New York Knicks",
+      "name": "Tommy Byrnes",
+      "archiveNameMatchCandidate": "76322",
+      "stats": {
+        "pts": 4,
+        "fgm": 1,
+        "ftm": 2,
+        "fta": 2,
+        "pf": 2
+      }
+    },
+    {
+      "team": "NYK",
+      "teamName": "New York Knicks",
+      "name": "Leo Gottlieb",
+      "archiveNameMatchCandidate": "76836",
+      "stats": {
+        "pts": 14,
+        "fgm": 6,
+        "ftm": 2,
+        "fta": 4,
+        "pf": 2
+      }
+    },
+    {
+      "team": "NYK",
+      "teamName": "New York Knicks",
+      "name": "Sonny Hertzberg",
+      "archiveNameMatchCandidate": null,
+      "stats": {
+        "pts": 2,
+        "fgm": 1,
+        "ftm": 0,
+        "fta": 0,
+        "pf": 0
+      }
+    },
+    {
+      "team": "NYK",
+      "teamName": "New York Knicks",
+      "name": "Ralph Kaplowitz",
+      "archiveNameMatchCandidate": "77221",
+      "stats": {
+        "pts": 7,
+        "fgm": 3,
+        "ftm": 1,
+        "fta": 1,
+        "pf": 0
+      }
+    },
+    {
+      "team": "NYK",
+      "teamName": "New York Knicks",
+      "name": "Nat Militzok",
+      "archiveNameMatchCandidate": "77598",
+      "stats": {
+        "pts": 5,
+        "fgm": 2,
+        "ftm": 1,
+        "fta": 1,
+        "pf": 4
+      }
+    },
+    {
+      "team": "NYK",
+      "teamName": "New York Knicks",
+      "name": "Dick Murphy",
+      "archiveNameMatchCandidate": "77672",
+      "stats": {
+        "pts": 5,
+        "fgm": 2,
+        "ftm": 1,
+        "fta": 1,
+        "pf": 1
+      }
+    },
+    {
+      "team": "NYK",
+      "teamName": "New York Knicks",
+      "name": "Hank Rosenstein",
+      "archiveNameMatchCandidate": "78019",
+      "stats": {
+        "pts": 5,
+        "fgm": 2,
+        "ftm": 1,
+        "fta": 2,
+        "pf": 5
+      }
+    },
+    {
+      "team": "NYK",
+      "teamName": "New York Knicks",
+      "name": "Ossie Schectman",
+      "archiveNameMatchCandidate": "78078",
+      "stats": {
+        "pts": 11,
+        "fgm": 4,
+        "ftm": 3,
+        "fta": 5,
+        "pf": 2
+      }
+    },
+    {
+      "team": "NYK",
+      "teamName": "New York Knicks",
+      "name": "Stan Stutz",
+      "archiveNameMatchCandidate": "78276",
+      "stats": {
+        "pts": 9,
+        "fgm": 2,
+        "ftm": 5,
+        "fta": 5,
+        "pf": 1
+      }
+    },
+    {
+      "team": "NYK",
+      "teamName": "New York Knicks",
+      "name": "Jake Weber",
+      "archiveNameMatchCandidate": null,
+      "stats": {
+        "pts": 6,
+        "fgm": 1,
+        "ftm": 4,
+        "fta": 4,
+        "pf": 5
+      }
+    },
+    {
+      "team": "TRH",
+      "teamName": "Toronto Huskies",
+      "name": "Bob Fitzgerald",
+      "archiveNameMatchCandidate": "76720",
+      "stats": {
+        "pts": 4,
+        "fgm": 1,
+        "ftm": 2,
+        "fta": 2,
+        "pf": 1
+      }
+    },
+    {
+      "team": "TRH",
+      "teamName": "Toronto Huskies",
+      "name": "Dick Fitzgerald",
+      "archiveNameMatchCandidate": "76719",
+      "stats": {
+        "pts": 6,
+        "fgm": 3,
+        "ftm": 0,
+        "fta": 3,
+        "pf": 1
+      }
+    },
+    {
+      "team": "TRH",
+      "teamName": "Toronto Huskies",
+      "name": "Frank Fucarino",
+      "archiveNameMatchCandidate": "76762",
+      "stats": {
+        "pts": 1,
+        "fgm": 0,
+        "ftm": 1,
+        "fta": 1,
+        "pf": 1
+      }
+    },
+    {
+      "team": "TRH",
+      "teamName": "Toronto Huskies",
+      "name": "Charlie Hoefer",
+      "archiveNameMatchCandidate": null,
+      "stats": {
+        "pts": 8,
+        "fgm": 2,
+        "ftm": 4,
+        "fta": 4,
+        "pf": 5
+      }
+    },
+    {
+      "team": "TRH",
+      "teamName": "Toronto Huskies",
+      "name": "Mike McCarron",
+      "archiveNameMatchCandidate": "77503",
+      "stats": {
+        "pts": 6,
+        "fgm": 1,
+        "ftm": 4,
+        "fta": 5,
+        "pf": 5
+      }
+    },
+    {
+      "team": "TRH",
+      "teamName": "Toronto Huskies",
+      "name": "Harry Miller",
+      "archiveNameMatchCandidate": "77600",
+      "stats": {
+        "pts": 1,
+        "fgm": 0,
+        "ftm": 1,
+        "fta": 1,
+        "pf": 0
+      }
+    },
+    {
+      "team": "TRH",
+      "teamName": "Toronto Huskies",
+      "name": "George Nostrand",
+      "archiveNameMatchCandidate": "77734",
+      "stats": {
+        "pts": 16,
+        "fgm": 7,
+        "ftm": 2,
+        "fta": 7,
+        "pf": 3
+      }
+    },
+    {
+      "team": "TRH",
+      "teamName": "Toronto Huskies",
+      "name": "Ed Sadowski",
+      "archiveNameMatchCandidate": "78050",
+      "stats": {
+        "pts": 18,
+        "fgm": 8,
+        "ftm": 2,
+        "fta": 6,
+        "pf": 6
+      }
+    },
+    {
+      "team": "TRH",
+      "teamName": "Toronto Huskies",
+      "name": "Ray Wertis",
+      "archiveNameMatchCandidate": "78494",
+      "stats": {
+        "pts": 6,
+        "fgm": 3,
+        "ftm": 0,
+        "fta": 0,
+        "pf": 3
+      }
+    }
+  ],
+  "totals": [
+    {
+      "team": "NYK",
+      "scorerSums": {
+        "pts": 68,
+        "fgm": 24,
+        "ftm": 20,
+        "fta": 25,
+        "pf": 22
+      },
+      "sourceTeamTotals": {
+        "pts": 68,
+        "fgm": 24,
+        "ftm": 20,
+        "fta": 26,
+        "pf": 23
+      }
+    },
+    {
+      "team": "TRH",
+      "scorerSums": {
+        "pts": 66,
+        "fgm": 25,
+        "ftm": 16,
+        "fta": 29,
+        "pf": 25
+      },
+      "sourceTeamTotals": {
+        "pts": 66,
+        "fgm": 25,
+        "ftm": 16,
+        "fta": 29,
+        "pf": 25
+      }
+    }
+  ],
+  "unresolvedParticipation": [
+    {
+      "team": "NYK",
+      "name": "Bob Mullens",
+      "archiveNameMatchCandidate": "77660",
+      "statMuse": {
+        "pts": 0,
+        "ftm": 0,
+        "fta": 1,
+        "pf": 1
+      },
+      "craftedNBA": "did not play",
+      "status": "participation conflict; no zero or attempts promoted"
+    },
+    {
+      "team": "TRH",
+      "name": "Hank Biasatti",
+      "archiveNameMatchCandidate": "76161",
+      "statMuse": {
+        "pts": 0,
+        "ftm": 0,
+        "fta": 0,
+        "pf": 0
+      },
+      "craftedNBA": "did not play"
+    },
+    {
+      "team": "TRH",
+      "name": "Roy Hurley",
+      "archiveNameMatchCandidate": "77086",
+      "statMuse": {
+        "pts": 0,
+        "ftm": 0,
+        "fta": 0,
+        "pf": 0
+      },
+      "craftedNBA": "did not play"
+    }
+  ],
+  "validation": {
+    "scoringRows": 19,
+    "numericValues": 95,
+    "scoringIdentityPasses": 19,
+    "teamScoresMatch": true,
+    "teamTotalDifferences": [
+      {
+        "team": "NYK",
+        "field": "fta",
+        "scorerSum": 25,
+        "sourceTeamTotal": 26
+      },
+      {
+        "team": "NYK",
+        "field": "pf",
+        "scorerSum": 22,
+        "sourceTeamTotal": 23
+      }
+    ],
+    "exactNameCandidates": 16
+  },
+  "notes": [
+    "Sonny Hertzberg identified via StatMuse; his CraftedNBA line is unnamed. Field goals made are also arithmetically recoverable from points and made free throws. Bob Mullens's disputed row accounts for NYK's free throw attempt and foul differences. Do not infer participation of scoreless players. CraftedNBA header scores inconsistent with its own team totals; NBA official final score used. No claim of independence between secondary sources. Do not count this as additional to staged early schedule."
+  ],
+  "productionPromotionAllowed": false
+}
