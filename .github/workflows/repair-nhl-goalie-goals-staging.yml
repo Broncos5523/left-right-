@@ -1,0 +1,70 @@
+name: Restore source-observed goalie goal to consolidated NHL facts
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths: [".github/workflows/repair-nhl-goalie-goals-staging.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  repair:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-isolated-goal-audit
+          run-id: 49045497878
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: audit
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-consolidated-through-1976-regular-1989-playoffs-staging
+          run-id: 49045224424
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: source
+      - run: |
+          python3 - <<'PY'
+          import csv,gzip,json,pathlib,shutil,collections
+          src=pathlib.Path("source");out=pathlib.Path("nhl-consolidated-through-1976-regular-1989-playoffs-goalie-goal-staging")
+          shutil.copytree(src,out)
+          m=json.loads((src/"manifest.json").read_text());assert m["playedGames"]==16477 and m["coreFacts"]==3091369
+          evidence=json.loads(pathlib.Path("audit/manifest.json").read_text());assert evidence["gameId"]=="1988030135"
+          records=[r for r in evidence["originalRows"]["goalie"] if r.get("goals")==1]
+          assert len(records)==1
+          r=records[0];assert r["goalieFullName"]=="Ron Hextall" and str(r["playerId"])=="8447775" and r["homeRoad"]=="R"
+          assert any(t["teamId"]==4 and t["homeRoad"]=="R" and t["goalsFor"]==8 for t in evidence["originalRows"]["team"])
+          status="source_observed_goalie_goal_scoring_reconciled"
+          with gzip.open(src/"game-facts.csv.gz","rt",newline="",encoding="utf-8") as f,gzip.open(out/"game-facts.csv.gz","wt",newline="",encoding="utf-8") as o:
+              rd=csv.reader(f);w=csv.writer(o);header=next(rd);w.writerow(header)
+              count=0;goals=collections.Counter()
+              for row in rd:
+                  assert not (row[3]=="goalie" and row[6]=="goals" and row[2]=="1988030135")
+                  if row[2]=="1988030135" and row[6]=="goals" and row[3] in ("skater","goalie"):goals[row[4]]+=int(row[7])
+                  w.writerow(row);count+=1
+              assert count==m["coreFacts"] and dict(goals)=={"4":7,"15":5}
+              w.writerow([1988,3,"1988030135","goalie","4","8447775","goals",1,status])
+          with gzip.open(src/"observed-totals.csv.gz","rt",newline="",encoding="utf-8") as f,gzip.open(out/"observed-totals.csv.gz","wt",newline="",encoding="utf-8") as o:
+              rd=csv.reader(f);w=csv.writer(o);w.writerow(next(rd));count=0
+              for row in rd:
+                  assert not (row[0]=="3" and row[1]=="goalie" and row[5]=="8447775" and row[6]=="goals")
+                  w.writerow(row);count+=1
+              assert count==m["aggregateRows"]
+              for scope,y,t in (("season",1988,""),("observed-period",0,""),("team-season",1988,"4"),("team-observed-period",0,"4")):
+                  w.writerow([3,"goalie",scope,y,t,"8447775","goals",1,1,"positive_source_observation_only_not_complete_career"])
+          with gzip.open(src/"metric-coverage.csv.gz","rt",newline="",encoding="utf-8") as f,gzip.open(out/"metric-coverage.csv.gz","wt",newline="",encoding="utf-8") as o:
+              rd=csv.reader(f);w=csv.writer(o);w.writerows(rd);w.writerow([1988,3,"goalie","goals",status,1])
+          m["coreFacts"]+=1;m["aggregateRows"]+=4;m["sourceRuns"].append(49045497878)
+          m["goalieGoalCorrection"]={"gameId":"1988030135","playerId":"8447775","teamId":"4","goals":1,"sourceRun":49035903706,"auditRun":49045497878,"coverage":"Positive source-observed goal only; no inference of other goalie goals or zeroes."}
+          m["policy"]+=" Explicit source-observed Hextall goal restored; goalie goal coverage not certified complete."
+          (out/"manifest.json").write_text(json.dumps(m,indent=2))
+          (out/"goalie-goal-evidence.json").write_text(json.dumps({"sourceRecord":r,"correction":m["goalieGoalCorrection"]},indent=2))
+          print("NHL_GOALIE_GOAL_REPAIR",json.dumps({"playedGames":m["playedGames"],"coreFacts":m["coreFacts"],"aggregateRows":m["aggregateRows"],"correction":m["goalieGoalCorrection"]}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-consolidated-through-1976-regular-1989-playoffs-goalie-goal-staging
+          path: nhl-consolidated-through-1976-regular-1989-playoffs-goalie-goal-staging/
+          if-no-files-found: error
