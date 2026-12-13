@@ -1,0 +1,609 @@
+{
+  "schema": "mcsb.nfl.historical-player-game-reconciliation.v1",
+  "retrieved": "2026-12-12",
+  "status": "source_review_staging",
+  "productionIntegrated": false,
+  "officialRecordEligible": false,
+  "sourceUrls": [
+    "https://www.statmuse.com/nfl/ask/shannon-sharpe-playoff-game-log",
+    "https://www.statmuse.com/nfl/ask/shannon-sharpe-playoff-stats"
+  ],
+  "notes": [
+    "Only seven missing pre-1999 player-game records are staged as additions. Four existing historical records and seven modern records are references for reconciliation, not additional imports.",
+    "Career totals reconcile to 62 receptions, 814 yards, four TDs. Targets before 1999 unavailable and omitted. Modern target discrepancy is review-only; no archive overwrite.",
+    "Consistent name/team candidate across seven archived games is not independent canonical identity certification. Source reuse review pending."
+  ],
+  "localResearchId": "shannon-sharpe",
+  "canonicalPlayerId": null,
+  "canonicalPlayerIdCandidate": "00-0014722",
+  "counts": {
+    "careerGames": 18,
+    "newHistoricalPlayerGameRows": 7,
+    "newHistoricalNumericValues": 21,
+    "previousStagedRowsMatched": 4,
+    "modernRowsCompared": 7,
+    "modernFieldMatches": 27,
+    "modernFieldDiscrepancies": 1,
+    "newGameResultsAdded": 0,
+    "completeBoxscoresAdded": 0
+  },
+  "careerTotals": {
+    "games": 18,
+    "receptions": 62,
+    "receiving_yards": 814,
+    "receiving_tds": 4
+  },
+  "careerGameIndex": [
+    {
+      "gameId": "early-1992-01-04-DEN-TEN",
+      "season": 1991,
+      "role": "historical_gap_candidate"
+    },
+    {
+      "gameId": "early-1992-01-12-BUF-DEN",
+      "season": 1991,
+      "role": "historical_gap_candidate"
+    },
+    {
+      "gameId": "early-1994-01-09-OAK-DEN",
+      "season": 1993,
+      "role": "historical_gap_candidate"
+    },
+    {
+      "gameId": "early-1997-01-04-DEN-JAX",
+      "season": 1996,
+      "role": "historical_gap_candidate"
+    },
+    {
+      "gameId": "early-1997-12-27-DEN-JAX",
+      "season": 1997,
+      "role": "existing_staging_overlap"
+    },
+    {
+      "gameId": "early-1998-01-04-KC-DEN",
+      "season": 1997,
+      "role": "existing_staging_overlap"
+    },
+    {
+      "gameId": "early-1998-01-11-PIT-DEN",
+      "season": 1997,
+      "role": "existing_staging_overlap"
+    },
+    {
+      "gameId": "early-1998-01-25-GB-DEN",
+      "season": 1997,
+      "role": "existing_staging_overlap"
+    },
+    {
+      "gameId": "early-1999-01-09-DEN-MIA",
+      "season": 1998,
+      "role": "historical_gap_candidate"
+    },
+    {
+      "gameId": "early-1999-01-17-DEN-NYJ",
+      "season": 1998,
+      "role": "historical_gap_candidate"
+    },
+    {
+      "gameId": "early-1999-01-31-DEN-ATL",
+      "season": 1998,
+      "role": "historical_gap_candidate"
+    },
+    {
+      "gameId": "2000_18_DEN_BAL",
+      "season": 2000,
+      "role": "modern_overlap"
+    },
+    {
+      "gameId": "2000_19_BAL_TEN",
+      "season": 2000,
+      "role": "modern_overlap"
+    },
+    {
+      "gameId": "2000_20_BAL_OAK",
+      "season": 2000,
+      "role": "modern_overlap"
+    },
+    {
+      "gameId": "2000_21_BAL_NYG",
+      "season": 2000,
+      "role": "modern_overlap"
+    },
+    {
+      "gameId": "2001_18_BAL_MIA",
+      "season": 2001,
+      "role": "modern_overlap"
+    },
+    {
+      "gameId": "2001_19_BAL_PIT",
+      "season": 2001,
+      "role": "modern_overlap"
+    },
+    {
+      "gameId": "2003_18_DEN_IND",
+      "season": 2003,
+      "role": "modern_overlap"
+    }
+  ],
+  "records": [
+    {
+      "season": 1991,
+      "date": "1992-01-04",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "TEN",
+      "sourceOpponent": "HOU",
+      "gameId": "early-1992-01-04-DEN-TEN",
+      "localResearchId": "shannon-sharpe",
+      "canonicalPlayerId": null,
+      "stats": {
+        "receptions": 3,
+        "receiving_yards": 20,
+        "receiving_tds": 0
+      },
+      "role": "historical_gap_candidate",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1991.json",
+      "scheduleBlobSha": "e3b79ca807800bbc3e6196626bf63cc09004f98d",
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/shannon-sharpe-playoff-game-log"
+      ]
+    },
+    {
+      "season": 1991,
+      "date": "1992-01-12",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "BUF",
+      "sourceOpponent": "BUF",
+      "gameId": "early-1992-01-12-BUF-DEN",
+      "localResearchId": "shannon-sharpe",
+      "canonicalPlayerId": null,
+      "stats": {
+        "receptions": 3,
+        "receiving_yards": 40,
+        "receiving_tds": 0
+      },
+      "role": "historical_gap_candidate",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1991.json",
+      "scheduleBlobSha": "e3b79ca807800bbc3e6196626bf63cc09004f98d",
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/shannon-sharpe-playoff-game-log"
+      ]
+    },
+    {
+      "season": 1993,
+      "date": "1994-01-09",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "OAK",
+      "sourceOpponent": "RAI",
+      "gameId": "early-1994-01-09-OAK-DEN",
+      "localResearchId": "shannon-sharpe",
+      "canonicalPlayerId": null,
+      "stats": {
+        "receptions": 13,
+        "receiving_yards": 156,
+        "receiving_tds": 1
+      },
+      "role": "historical_gap_candidate",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1993.json",
+      "scheduleBlobSha": "403e79f0b8935f0187bdd1676b36b79c0b089339",
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/shannon-sharpe-playoff-game-log",
+        "https://www.nfl.com/players/shannon-sharpe/stats/logs/1993/"
+      ]
+    },
+    {
+      "season": 1996,
+      "date": "1997-01-04",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "JAX",
+      "sourceOpponent": "JAX",
+      "gameId": "early-1997-01-04-DEN-JAX",
+      "localResearchId": "shannon-sharpe",
+      "canonicalPlayerId": null,
+      "stats": {
+        "receptions": 2,
+        "receiving_yards": 31,
+        "receiving_tds": 1
+      },
+      "role": "historical_gap_candidate",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1996.json",
+      "scheduleBlobSha": "e562b571e14ef744f0bb7ca44688d5b26fe2b97d",
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/shannon-sharpe-playoff-game-log",
+        "https://www.nfl.com/players/shannon-sharpe/stats/logs/1996/"
+      ]
+    },
+    {
+      "season": 1998,
+      "date": "1999-01-09",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "MIA",
+      "sourceOpponent": "MIA",
+      "gameId": "early-1999-01-09-DEN-MIA",
+      "localResearchId": "shannon-sharpe",
+      "canonicalPlayerId": null,
+      "stats": {
+        "receptions": 5,
+        "receiving_yards": 38,
+        "receiving_tds": 0
+      },
+      "role": "historical_gap_candidate",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1998.json",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/shannon-sharpe-playoff-game-log"
+      ]
+    },
+    {
+      "season": 1998,
+      "date": "1999-01-17",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "NYJ",
+      "sourceOpponent": "NYJ",
+      "gameId": "early-1999-01-17-DEN-NYJ",
+      "localResearchId": "shannon-sharpe",
+      "canonicalPlayerId": null,
+      "stats": {
+        "receptions": 2,
+        "receiving_yards": 14,
+        "receiving_tds": 0
+      },
+      "role": "historical_gap_candidate",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1998.json",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/shannon-sharpe-playoff-game-log"
+      ]
+    },
+    {
+      "season": 1998,
+      "date": "1999-01-31",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "ATL",
+      "sourceOpponent": "ATL",
+      "gameId": "early-1999-01-31-DEN-ATL",
+      "localResearchId": "shannon-sharpe",
+      "canonicalPlayerId": null,
+      "stats": {
+        "receptions": 2,
+        "receiving_yards": 26,
+        "receiving_tds": 0
+      },
+      "role": "historical_gap_candidate",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1998.json",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/shannon-sharpe-playoff-game-log"
+      ]
+    }
+  ],
+  "existingStagingChecks": [
+    {
+      "gameId": "early-1997-12-27-DEN-JAX",
+      "sourcePath": "data/historical-source-pilots/nfl/broncos-postseason-player-games-1996-1998.json",
+      "sourceBlobSha": "44540036a38894959fddf2f060390dac8df308ab",
+      "checks": [
+        {
+          "metric": "receptions",
+          "value": 2,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "value": 29,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "value": 0,
+          "match": true
+        }
+      ]
+    },
+    {
+      "gameId": "early-1998-01-04-KC-DEN",
+      "sourcePath": "data/historical-source-pilots/nfl/broncos-postseason-player-games-1996-1998.json",
+      "sourceBlobSha": "44540036a38894959fddf2f060390dac8df308ab",
+      "checks": [
+        {
+          "metric": "receptions",
+          "value": 2,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "value": 33,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "value": 0,
+          "match": true
+        }
+      ]
+    },
+    {
+      "gameId": "early-1998-01-11-PIT-DEN",
+      "sourcePath": "data/historical-source-pilots/nfl/broncos-postseason-player-games-1996-1998.json",
+      "sourceBlobSha": "44540036a38894959fddf2f060390dac8df308ab",
+      "checks": [
+        {
+          "metric": "receptions",
+          "value": 3,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "value": 49,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "value": 0,
+          "match": true
+        }
+      ]
+    },
+    {
+      "gameId": "early-1998-01-25-GB-DEN",
+      "sourcePath": "data/historical-source-pilots/nfl/broncos-postseason-player-games-1996-1998.json",
+      "sourceBlobSha": "44540036a38894959fddf2f060390dac8df308ab",
+      "checks": [
+        {
+          "metric": "receptions",
+          "value": 5,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "value": 38,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "value": 0,
+          "match": true
+        }
+      ]
+    }
+  ],
+  "modernArchiveChecks": [
+    {
+      "gameId": "2000_18_DEN_BAL",
+      "season": 2000,
+      "boxPath": "historical-data/nfl-gamebook/boxscores/2000/2000_18_DEN_BAL.json",
+      "boxBlobSha": "df74ebcc552ff414140849607500768886d791a1",
+      "playerIdCandidate": "00-0014722",
+      "comparisons": [
+        {
+          "metric": "receptions",
+          "reference": 3,
+          "archived": 3,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "reference": 73,
+          "archived": 73,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "reference": 1,
+          "archived": 1,
+          "match": true
+        },
+        {
+          "metric": "targets",
+          "reference": 4,
+          "archived": 4,
+          "match": true
+        }
+      ]
+    },
+    {
+      "gameId": "2000_19_BAL_TEN",
+      "season": 2000,
+      "boxPath": "historical-data/nfl-gamebook/boxscores/2000/2000_19_BAL_TEN.json",
+      "boxBlobSha": "7af70348ee77191e0abc66e613353b43ea9f46f3",
+      "playerIdCandidate": "00-0014722",
+      "comparisons": [
+        {
+          "metric": "receptions",
+          "reference": 1,
+          "archived": 1,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "reference": 56,
+          "archived": 56,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "reference": 0,
+          "archived": 0,
+          "match": true
+        },
+        {
+          "metric": "targets",
+          "reference": 7,
+          "archived": 7,
+          "match": true
+        }
+      ]
+    },
+    {
+      "gameId": "2000_20_BAL_OAK",
+      "season": 2000,
+      "boxPath": "historical-data/nfl-gamebook/boxscores/2000/2000_20_BAL_OAK.json",
+      "boxBlobSha": "815ac32bd9d8703469776340d13eb06737273058",
+      "playerIdCandidate": "00-0014722",
+      "comparisons": [
+        {
+          "metric": "receptions",
+          "reference": 1,
+          "archived": 1,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "reference": 96,
+          "archived": 96,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "reference": 1,
+          "archived": 1,
+          "match": true
+        },
+        {
+          "metric": "targets",
+          "reference": 4,
+          "archived": 4,
+          "match": true
+        }
+      ]
+    },
+    {
+      "gameId": "2000_21_BAL_NYG",
+      "season": 2000,
+      "boxPath": "historical-data/nfl-gamebook/boxscores/2000/2000_21_BAL_NYG.json",
+      "boxBlobSha": "fc60e6293cc1afd2c6ff472cb1276e241a556211",
+      "playerIdCandidate": "00-0014722",
+      "comparisons": [
+        {
+          "metric": "receptions",
+          "reference": 1,
+          "archived": 1,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "reference": 5,
+          "archived": 5,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "reference": 0,
+          "archived": 0,
+          "match": true
+        },
+        {
+          "metric": "targets",
+          "reference": 5,
+          "archived": 5,
+          "match": true
+        }
+      ]
+    },
+    {
+      "gameId": "2001_18_BAL_MIA",
+      "season": 2001,
+      "boxPath": "historical-data/nfl-gamebook/boxscores/2001/2001_18_BAL_MIA.json",
+      "boxBlobSha": "e0c9f43b2995bc6f262e3b0162838166e8748c67",
+      "playerIdCandidate": "00-0014722",
+      "comparisons": [
+        {
+          "metric": "receptions",
+          "reference": 4,
+          "archived": 4,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "reference": 23,
+          "archived": 23,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "reference": 0,
+          "archived": 0,
+          "match": true
+        },
+        {
+          "metric": "targets",
+          "reference": 5,
+          "archived": 5,
+          "match": true
+        }
+      ]
+    },
+    {
+      "gameId": "2001_19_BAL_PIT",
+      "season": 2001,
+      "boxPath": "historical-data/nfl-gamebook/boxscores/2001/2001_19_BAL_PIT.json",
+      "boxBlobSha": "889eb370ec32b825f7b1514f2f39f481c5c2e63c",
+      "playerIdCandidate": "00-0014722",
+      "comparisons": [
+        {
+          "metric": "receptions",
+          "reference": 5,
+          "archived": 5,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "reference": 56,
+          "archived": 56,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "reference": 0,
+          "archived": 0,
+          "match": true
+        },
+        {
+          "metric": "targets",
+          "reference": 7,
+          "archived": 7,
+          "match": true
+        }
+      ]
+    },
+    {
+      "gameId": "2003_18_DEN_IND",
+      "season": 2003,
+      "boxPath": "historical-data/nfl-gamebook/boxscores/2003/2003_18_DEN_IND.json",
+      "boxBlobSha": "6f732747892064183e36f05a28dd3d656d97dfb0",
+      "playerIdCandidate": "00-0014722",
+      "comparisons": [
+        {
+          "metric": "receptions",
+          "reference": 5,
+          "archived": 5,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "reference": 31,
+          "archived": 31,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "reference": 0,
+          "archived": 0,
+          "match": true
+        },
+        {
+          "metric": "targets",
+          "reference": 5,
+          "archived": 0,
+          "match": false
+        }
+      ]
+    }
+  ]
+}
