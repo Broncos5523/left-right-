@@ -30,6 +30,8 @@ jobs:
                 for(const p of [a,b,c]){
                   assert.equal(p.event,event);assert.equal(p.league,league);assert.equal(p.fastEvents,false);
                   assert.ok(Array.isArray(p.candidates));assert.ok(p.candidates.every(x=>x.verifiedForDisplay===false));assert.ok(p.matched.every(x=>x.verifiedForDisplay===false));
+                  assert.ok(Array.isArray(p.scoreboardCorroborated),'Expected deployed three-source revision');
+                  assert.ok(p.scoreboardCorroborated.every(x=>x.verifiedForDisplay===false));
                   assert.equal(p.observedAt,a.observedAt);
                 }
                 const feed=await read('/sync/'+league+'/'+event);
