@@ -1,0 +1,341 @@
+{
+  "schema": 1,
+  "season": 2020,
+  "classification": "documentary_scoring_reconciliation",
+  "games": [
+    {
+      "game": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "teams": [
+        "Tarleton State",
+        "New Mexico State"
+      ],
+      "quarterScores": [
+        [
+          23,
+          10,
+          7,
+          3
+        ],
+        [
+          7,
+          0,
+          3,
+          7
+        ]
+      ],
+      "events": [
+        {
+          "quarter": 1,
+          "clock": "14:36",
+          "team": "Tarleton State",
+          "type": "rushTD",
+          "player": "Cameron Burston",
+          "yards": 70,
+          "pointsIncludingTry": 7
+        },
+        {
+          "quarter": 1,
+          "clock": "11:31",
+          "team": "Tarleton State",
+          "type": "receiveTD",
+          "player": "Gabe Douglas",
+          "yards": 86,
+          "pointsIncludingTry": 7
+        },
+        {
+          "quarter": 1,
+          "clock": "11:19",
+          "team": "New Mexico State",
+          "type": "kickReturnTD",
+          "player": "Juwaun Price",
+          "yards": 94,
+          "pointsIncludingTry": 7
+        },
+        {
+          "quarter": 1,
+          "clock": "06:42",
+          "team": "Tarleton State",
+          "type": "safety",
+          "player": null,
+          "yards": 0,
+          "pointsIncludingTry": 2
+        },
+        {
+          "quarter": 1,
+          "clock": "03:29",
+          "team": "Tarleton State",
+          "type": "rushTD",
+          "player": "Cameron Burston",
+          "yards": 21,
+          "pointsIncludingTry": 7
+        },
+        {
+          "quarter": 2,
+          "clock": "07:16",
+          "team": "Tarleton State",
+          "type": "receiveTD",
+          "player": "Gabe Douglas",
+          "yards": 29,
+          "pointsIncludingTry": 7
+        },
+        {
+          "quarter": 2,
+          "clock": "00:00",
+          "team": "Tarleton State",
+          "type": "fieldGoal",
+          "player": "Adrian Guzman",
+          "yards": 35,
+          "pointsIncludingTry": 3
+        },
+        {
+          "quarter": 3,
+          "clock": "14:11",
+          "team": "Tarleton State",
+          "type": "rushTD",
+          "player": "Deangelo Rosemond",
+          "yards": 4,
+          "pointsIncludingTry": 7
+        },
+        {
+          "quarter": 3,
+          "clock": "01:56",
+          "team": "New Mexico State",
+          "type": "fieldGoal",
+          "player": "Ethan Albertson",
+          "yards": 27,
+          "pointsIncludingTry": 3
+        },
+        {
+          "quarter": 4,
+          "clock": "13:38",
+          "team": "Tarleton State",
+          "type": "fieldGoal",
+          "player": "Adrian Guzman",
+          "yards": 34,
+          "pointsIncludingTry": 3
+        },
+        {
+          "quarter": 4,
+          "clock": "03:28",
+          "team": "New Mexico State",
+          "type": "receiveTD",
+          "player": "Robert Downs III",
+          "yards": 27,
+          "pointsIncludingTry": 7
+        }
+      ],
+      "sources": [
+        "https://nmstatesports.com/sports/football/stats/2020-21/tarleton-state/boxscore/10063",
+        "https://tarletonsports.com/sports/football/stats/2020/new-mexico-state-university/boxscore/5502",
+        "https://nmstatesports.com/news/2021/2/21/football-back-in-action-aggies-fall-to-tarleton-43-17.aspx"
+      ]
+    },
+    {
+      "game": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "teams": [
+        "Dixie State",
+        "New Mexico State"
+      ],
+      "quarterScores": [
+        [
+          7,
+          7,
+          7,
+          8
+        ],
+        [
+          0,
+          10,
+          10,
+          16
+        ]
+      ],
+      "events": [
+        {
+          "quarter": 1,
+          "clock": "09:15",
+          "team": "Dixie State",
+          "type": "rushTD",
+          "player": "Quali Conley",
+          "yards": 43,
+          "pointsIncludingTry": 7
+        },
+        {
+          "quarter": 2,
+          "clock": "10:39",
+          "team": "New Mexico State",
+          "type": "fieldGoal",
+          "player": "Ethan Albertson",
+          "yards": 35,
+          "pointsIncludingTry": 3
+        },
+        {
+          "quarter": 2,
+          "clock": "07:36",
+          "team": "Dixie State",
+          "type": "rushTD",
+          "player": "Kody Wilstead",
+          "yards": 1,
+          "pointsIncludingTry": 7
+        },
+        {
+          "quarter": 2,
+          "clock": "02:28",
+          "team": "New Mexico State",
+          "type": "receiveTD",
+          "player": "Andre Bodison",
+          "yards": 12,
+          "pointsIncludingTry": 7
+        },
+        {
+          "quarter": 3,
+          "clock": "08:30",
+          "team": "New Mexico State",
+          "type": "rushTD",
+          "player": "Jonah Johnson",
+          "yards": 1,
+          "pointsIncludingTry": 7
+        },
+        {
+          "quarter": 3,
+          "clock": "02:38",
+          "team": "New Mexico State",
+          "type": "fieldGoal",
+          "player": "Ethan Albertson",
+          "yards": 33,
+          "pointsIncludingTry": 3
+        },
+        {
+          "quarter": 3,
+          "clock": "02:02",
+          "team": "Dixie State",
+          "type": "receiveTD",
+          "player": "Jalen Powell",
+          "yards": 65,
+          "pointsIncludingTry": 7
+        },
+        {
+          "quarter": 4,
+          "clock": "13:10",
+          "team": "New Mexico State",
+          "type": "rushTD",
+          "player": "Jonah Johnson",
+          "yards": 1,
+          "pointsIncludingTry": 6
+        },
+        {
+          "quarter": 4,
+          "clock": "06:03",
+          "team": "New Mexico State",
+          "type": "fieldGoal",
+          "player": "Ethan Albertson",
+          "yards": 32,
+          "pointsIncludingTry": 3
+        },
+        {
+          "quarter": 4,
+          "clock": "05:52",
+          "team": "Dixie State",
+          "type": "receiveTD",
+          "player": "Quali Conley",
+          "yards": 75,
+          "pointsIncludingTry": 8
+        },
+        {
+          "quarter": 4,
+          "clock": "00:21",
+          "team": "New Mexico State",
+          "type": "rushTD",
+          "player": "Juwaun Price",
+          "yards": 13,
+          "pointsIncludingTry": 7
+        }
+      ],
+      "sources": [
+        "https://nmstatesports.com/sports/football/stats/2020-21/dixie-state/boxscore/10064",
+        "https://utahtechtrailblazers.com/sports/football/stats/2020/new-mexico-state/boxscore/7778",
+        "https://nmstatesports.com/news/2021/3/7/football-prices-plunge-pushes-aggies-past-dixie-state-36-29.aspx"
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "target": "verified-spring-2021-player-defense-special-teams.json",
+      "game": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "removePlayerCategory": {
+        "player": "Kody Wilstead",
+        "category": "twoPointPassing"
+      },
+      "replaceWith": {
+        "player": "Chase Hess",
+        "category": "twoPointPassing",
+        "attempts": 1,
+        "made": 1
+      },
+      "evidence": "both school scoring summaries name Hess"
+    },
+    {
+      "target": "verified-spring-2021-player-defense-special-teams.json",
+      "game": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "removePlayerCategory": {
+        "player": "Jonah Johnson",
+        "category": "twoPointPassing"
+      },
+      "replaceWith": {
+        "player": "Isaiah Garcia-Castaneda",
+        "category": "twoPointPassing",
+        "attempts": 1,
+        "made": 0
+      },
+      "evidence": "Utah Tech scoring summary names Garcia-Castaneda; NMSU summary omits passer"
+    },
+    {
+      "target": "verified-spring-2021-player-defense-special-teams.json",
+      "game": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "player": "Juwaun Price",
+      "category": "kickReturns",
+      "add": {
+        "touchdowns": 1
+      },
+      "evidence": "both scoring summaries show 94-yard return TD"
+    }
+  ],
+  "sourceDiscrepancies": [
+    {
+      "game": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "field": "second quarter touchdown receiver",
+      "resolution": "Gabe Douglas",
+      "reason": "Tarleton summary names Douglas; NMSU summary incorrectly repeats Burston as receiver; confirm with recap before promotion"
+    },
+    {
+      "game": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "field": "extra point after return touchdown",
+      "resolution": "Ethan Albertson made",
+      "reason": "Tarleton summary and both quarter scores support made kick, NMSU scoring summary omits it"
+    },
+    {
+      "game": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "field": "final extra point",
+      "resolution": "Ethan Albertson made",
+      "reason": "Utah Tech summary and both final/quarter totals support made kick"
+    }
+  ],
+  "archiveCheck": {
+    "scope": "ncaaf-gamebook 2020 and 2021 season team indexes",
+    "teamId": "166",
+    "season2020": "No team index entry",
+    "season2021": "12 indexed games; dates not individually verified in this pass",
+    "allArchivesChecked": false,
+    "canonicalGameIds": null
+  },
+  "validation": {
+    "scoringEvents": 22,
+    "quarterTotalsMatched": 16,
+    "finalScoresMatched": 4
+  },
+  "productionPromotionAllowed": false,
+  "policy": "Scoring events are factual normalized observations and include the try where applicable; do not add to existing point totals. Corrections supersede specified staging fields only after review. Blocked-kick and other unresolved fields remain pending. No production promotion."
+}
