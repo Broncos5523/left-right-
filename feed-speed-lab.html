@@ -3,7 +3,7 @@
 <style>body{margin:0;background:#0b111b;color:#edf4ff;font:16px system-ui}main{max-width:740px;margin:auto;padding:20px}h1{font-size:24px;margin:0}h2{font-size:16px;color:#bed5eb}p,small{color:#a9bed2;line-height:1.5}section{background:#142130;border:1px solid #30475f;border-radius:12px;padding:16px;margin:15px 0}label{display:block;margin:12px 0}select,input,button{box-sizing:border-box;width:100%;border:1px solid #526780;border-radius:8px;background:#101b28;color:#fff;padding:12px;font:inherit;margin-top:5px}button{background:#175e9d;font-weight:bold}button:disabled{opacity:.5}button.secondary{background:#263649}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:9px 4px;border-bottom:1px solid #30475f}td:last-child,th:last-child{text-align:right}.value{font-size:24px;font-weight:800}.positive{color:#65d9a2}.negative{color:#ffac8a}.muted{color:#a9bed2}#status{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;font-size:12px}a{color:#87cbff}</style></head>
 <body><main><h1>MAN CAVE SPORTS BOOK</h1><h2>LIVE FEED SPEED LAB · READ ONLY</h2><p>Compare when providers first report the same event. This does not send commands, trigger takeovers or change broadcast sync. Keep this page open during a game; monitoring stops when closed. Reported leads are observations at a four-second sampling cadence, not broadcast latency.</p>
 <section><label>League<select id="league"><option value="nfl">NFL</option><option value="cfb">NCAA Football</option><option value="nba">NBA</option><option value="cbb">NCAA Basketball</option><option value="wnba">WNBA</option><option value="nhl">NHL</option><option value="mlb">MLB</option></select></label><label>ESPN game ID<input id="event" inputmode="numeric" placeholder="Numeric game ID" pattern="[0-9]{5,15}"></label><button id="games">Find games today</button><label>Choose matchup<select id="matchup"><option value="">Enter game ID or load games</option></select></label><button id="start">Start timing comparison</button><button class="secondary" id="stop" disabled>Stop</button><p id="status" role="status">Idle — no feed requests running.</p></section>
-<section id="earlyScore" hidden><h2>NBA early score preview · experimental</h2><div id="earlyValue" class="value">Waiting for a new score</div><p id="earlyDetail">Read-only. No player, play type, or takeover inferred.</p></section><section id="score"><h2>ESPN scoreboard vs detailed summary</h2><div class="value">—</div><p>Awaiting samples.</p><div class="results"></div></section><section id="hockey" hidden><h2>Official NHL goals vs ESPN</h2><div class="value">—</div><p>Awaiting samples.</p><div class="results"></div></section>
+<section id="earlyScore" hidden><h2>NBA early score preview · experimental</h2><div id="earlyValue" class="value">Waiting for a new score</div><p id="earlyDetail">Read-only. No player, play type, or takeover inferred.</p><p id="prepDetail">No prepared event.</p><p id="confirmDetail">No matched scoring play yet.</p></section><section id="score"><h2>ESPN scoreboard vs detailed summary</h2><div class="value">—</div><p>Awaiting samples.</p><div class="results"></div></section><section id="hockey" hidden><h2>Official NHL goals vs ESPN</h2><div class="value">—</div><p>Awaiting samples.</p><div class="results"></div></section>
 <section id="basketball" hidden><h2>Official NBA CDN vs ESPN</h2><div class="value">—</div><p>Awaiting samples.</p><div class="results"></div></section><section id="baseball" hidden><h2>Official MLB score feed vs ESPN</h2><div class="value">—</div><p>Awaiting samples.</p><div class="results"></div></section><section id="push" hidden><h2>MLB Gameday push probe</h2><p id="pushStatus">Waiting for verified MLB game identity.</p><button id="pushStart" disabled>Connect to game notifications</button><div id="pushCount" class="value">0 notifications</div><p>Notification timing only. A message is not proof of a run, pitch or confirmed play. No TV effects.</p></section><section><button id="export" class="secondary" disabled>Copy measured results</button><p>Positive lead = alternative source first. Negative = ESPN summary first. A baseline is not an event measurement. No earlier event is assumed to be confirmed for display.</p></section></main>
 <script>
 'use strict';
@@ -20,10 +20,21 @@ $('pushStart').onclick=()=>{if(!active||selection?.league!=='mlb'||!/^\\d{5,15}$
  ws.onerror=()=>{if(current())$('pushStatus').textContent='Connection error — the polling probes remain independent.'};ws.onclose=e=>{if(!current())return;closePush();$('pushStatus').textContent='Disconnected (code '+e.code+'). No automatic reconnect.';};
 };
 const ms=n=>(n>0?'+':'')+(n/1000).toFixed(2)+' s';
-let earlyExpiryTimer=0;
-function clearEarly(message){clearTimeout(earlyExpiryTimer);earlyExpiryTimer=0;$('earlyValue').textContent=message;$('earlyDetail').textContent='Read-only score candidate; no player, play type, or takeover inferred.';}
+let earlyExpiryTimer=0,prepImage=null,prepKey=null;
+function clearPreparation(){prepImage=null;prepKey=null;$('prepDetail').textContent='No prepared event.';}
+function warmPreparation(packet){
+ const p=packet.preparedScore,c=packet.earlyScoreCandidate;
+ if(!p||!c||p.verifiedForDisplay!==false||p.scoreKey!==c.scoreKey||p.expiresAt!==c.expiresAt||!c.teams.includes(p.team)||!/^\d{1,15}$/.test(p.team)||![1,2,3].includes(p.points)){clearPreparation();return;}
+ if(prepKey===p.scoreKey)return;prepKey=p.scoreKey;const key=prepKey;
+ $('prepDetail').textContent='Preparing team '+p.team+' branding; awaiting exact play confirmation.';
+ if(typeof Image!=='function')return;
+ const image=new Image();prepImage=image;const started=performance.now();image.onload=()=>{if(active&&prepKey===key&&prepImage===image)$('prepDetail').textContent='Team branding loaded in '+Math.round(performance.now()-started)+' ms; awaiting detailed play.';};image.onerror=()=>{if(active&&prepKey===key&&prepImage===image)$('prepDetail').textContent='Branding unavailable; no live TV changes.';};image.src='https://a.espncdn.com/i/teamlogos/nba/500/'+p.team+'.png';
+}
+function drawConfirmation(packet){const a=packet.confirmedPreparations;if(!Array.isArray(a)||!a.length){$('confirmDetail').textContent='No matched scoring play yet.';return;}const c=a[a.length-1];if(c.verifiedForDisplay!==false||!Number.isFinite(c.confirmedAt)||!Number.isFinite(c.preparedAt)||c.confirmedAt<c.preparedAt||![1,2,3].includes(c.points))return;$('confirmDetail').textContent='Exact play matched: '+c.points+' points · '+(c.playerName||'player unverified')+' · '+ms(c.confirmedAt-c.preparedAt)+' preparation interval. Diagnostic only.';}
+function clearEarly(message){clearPreparation();clearTimeout(earlyExpiryTimer);earlyExpiryTimer=0;$('earlyValue').textContent=message;$('earlyDetail').textContent='Read-only score candidate; no player, play type, or takeover inferred.';}
 function drawEarly(packet,requestMs=0){
  if(!active||selection?.league!=='nba')return;
+ drawConfirmation(packet);
  const c=packet.earlyScoreCandidate;
  const validScores=a=>Array.isArray(a)&&a.length===2&&a.every(n=>Number.isSafeInteger(n)&&n>=0);
  const validTeams=a=>Array.isArray(a)&&a.length===2&&a.every(t=>typeof t==='string'&&/^\d{1,15}$/.test(t))&&a[0]!==a[1];
@@ -34,7 +45,7 @@ function drawEarly(packet,requestMs=0){
  clearTimeout(earlyExpiryTimer);
  $('earlyValue').textContent=c.scoreboardScores.join(' – ');
  $('earlyDetail').textContent='Unconfirmed scoreboard lead · detailed feed '+c.summaryScores.join(' – ')+' · team ID order '+c.teams.join(' / ')+'. No TV changes.';
- earlyExpiryTimer=setTimeout(()=>clearEarly('Early candidate expired'),remaining);
+ warmPreparation(packet);earlyExpiryTimer=setTimeout(()=>clearEarly('Early candidate expired'),remaining);
 }
 function draw(id,packet,key,rows){
  const el=$(id),v=el.querySelector('.value'),p=el.querySelector('p'),box=el.querySelector('.results');
@@ -92,7 +103,7 @@ $('league').onchange=()=>{$('matchup').replaceChildren(new Option('Load games fo
 $('start').onclick=()=>{const event=$('event').value.trim(),league=$('league').value;if(!/^\d{5,15}$/.test(event)){status('Enter a valid numeric ESPN game ID.');return}
  stop();selection={league,event};results={score:{rows:new Map(),packet:null},hockey:{rows:new Map(),packet:null},basketball:{rows:new Map(),packet:null},baseball:{rows:new Map(),packet:null}};resetPush();$('export').disabled=true;
  for(const id of ['score','hockey','basketball','baseball']){const el=$(id);el.querySelector('.value').textContent='Awaiting samples';el.querySelector('p').textContent='Starting new baseline';el.querySelector('.results').replaceChildren();}
- $('earlyScore').hidden=league!=='nba';clearEarly('Waiting for a new score');$('hockey').hidden=league!=='nhl';$('basketball').hidden=league!=='nba';$('baseball').hidden=league!=='mlb';$('push').hidden=league!=='mlb';active=true;$('start').disabled=true;$('stop').disabled=false;for(const id of ['league','event','matchup','games'])$(id).disabled=true;
+ $('earlyScore').hidden=league!=='nba';clearEarly('Waiting for a new score');$('confirmDetail').textContent='No matched scoring play yet.';$('hockey').hidden=league!=='nhl';$('basketball').hidden=league!=='nba';$('baseball').hidden=league!=='mlb';$('push').hidden=league!=='mlb';active=true;$('start').disabled=true;$('stop').disabled=false;for(const id of ['league','event','matchup','games'])$(id).disabled=true;
  status('Starting read-only probe…');poll(generation)};
 $('stop').onclick=()=>{stop();status('Stopped. Results retained until a new comparison starts.')};
 $('export').onclick=async()=>{if(!selection)return;const report={...selection,exportedAt:new Date().toISOString(),sources:Object.fromEntries(Object.entries(results).map(([k,v])=>[k,{matched:[...v.rows.values()],latest:v.packet}])),mlbPush:{gamePk:mlbPk,notifications:pushMessages}};const value=JSON.stringify(report,null,2);try{await navigator.clipboard.writeText(value);status('Measured results copied.')}catch{const pre=document.createElement('pre');pre.textContent=value;document.querySelector('main').append(pre);status('Clipboard unavailable; results displayed below.')}};
