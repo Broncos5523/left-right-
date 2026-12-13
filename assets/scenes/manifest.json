@@ -1,0 +1,152 @@
+{
+  "revision": "20261213-r1",
+  "displayFit": "fill",
+  "originalsPreserved": true,
+  "receivers": {
+    "left": "left-wing",
+    "right": "right-wing",
+    "analytics": "landscape-32"
+  },
+  "scenes": [
+    {
+      "id": "first-amendment-audits",
+      "label": "First Amendment Audits",
+      "mainProgramming": "First Amendment Audit programming",
+      "assets": {
+        "left-wing": {
+          "path": "assets/scenes/first-amendment-audits/left-wing.png",
+          "sha256": "e9517865d966fa586359c1a89b3badeb78c030c7114306c1fa87621c41fc6bc4",
+          "width": 1086,
+          "height": 1448,
+          "bytes": 2430851
+        },
+        "right-wing": {
+          "path": "assets/scenes/first-amendment-audits/right-wing.png",
+          "sha256": "108bd8f4f78f2048dc0695af0483329109ab1c7200993ae5d9af4cdb3bfcb5d2",
+          "width": 1086,
+          "height": 1448,
+          "bytes": 2561488
+        },
+        "landscape-32": {
+          "path": "assets/scenes/first-amendment-audits/landscape-32.png",
+          "sha256": "cc5ffd4c35c2dd637e3a0684b67a652ac825f7005e0f41371235e68be960f6a6",
+          "width": 1672,
+          "height": 941,
+          "bytes": 2398262
+        }
+      }
+    },
+    {
+      "id": "watch-wwe",
+      "label": "Watch WWE",
+      "mainProgramming": "WWE programming",
+      "assets": {
+        "left-wing": {
+          "path": "assets/scenes/watch-wwe/left-wing.jpeg",
+          "sha256": "c03e793d0e40d325fe7a0ce2ad20d3e60095de70d23af1a38aec59e9ae842ff2",
+          "width": 864,
+          "height": 1536,
+          "bytes": 781922
+        },
+        "right-wing": {
+          "path": "assets/scenes/watch-wwe/right-wing.jpeg",
+          "sha256": "286ce53b012c35b8df0cd25a659da7c8eb5b36ace03d41e5ca8114d89117c6f7",
+          "width": 1024,
+          "height": 1536,
+          "bytes": 1018391
+        },
+        "landscape-32": {
+          "path": "assets/scenes/watch-wwe/landscape-32.jpeg",
+          "sha256": "3bf49e51716c4867335e748c29c96fb226c81e22b7dde8fe9ea85916c47cfce5",
+          "width": 1536,
+          "height": 768,
+          "bytes": 566020
+        }
+      }
+    },
+    {
+      "id": "xbox-and-chill",
+      "label": "Xbox & Chill",
+      "mainProgramming": "Xbox gameplay",
+      "assets": {
+        "left-wing": {
+          "path": "assets/scenes/xbox-and-chill/left-wing.jpeg",
+          "sha256": "b7877560751a329f5fb04fe172bd10ea5f899559b06720615ceb42b5970a1485",
+          "width": 1086,
+          "height": 1448,
+          "bytes": 711757
+        },
+        "right-wing": {
+          "path": "assets/scenes/xbox-and-chill/right-wing.jpeg",
+          "sha256": "99b319d20168a72f4b6342e4180f32690c259a9a0b9da13187d653d261611104",
+          "width": 1086,
+          "height": 1448,
+          "bytes": 479914
+        },
+        "landscape-32": {
+          "path": "assets/scenes/xbox-and-chill/landscape-32.jpeg",
+          "sha256": "ba949b3323dbd6b3a96b5e9500f5ba57be3e4f27718e99f6f36abd3fbe129071",
+          "width": 1536,
+          "height": 768,
+          "bytes": 496138
+        }
+      }
+    },
+    {
+      "id": "nba-2k27",
+      "label": "Play NBA 2K27",
+      "mainProgramming": "Xbox gameplay",
+      "assets": {
+        "left-wing": {
+          "path": "assets/scenes/nba-2k27/left-wing.jpeg",
+          "sha256": "fdca325516470721eebe9922501b4ef09c7b1bb23c4dd8b8f10cad705110dff1",
+          "width": 864,
+          "height": 1536,
+          "bytes": 678784
+        },
+        "right-wing": {
+          "path": "assets/scenes/nba-2k27/right-wing.jpeg",
+          "sha256": "42eea0ec22e93f90209f14bf80dd38ce90c7705cce69c4b8ee7beeede6867f04",
+          "width": 864,
+          "height": 1536,
+          "bytes": 633509
+        },
+        "landscape-32": {
+          "path": "assets/scenes/nba-2k27/landscape-32.jpeg",
+          "sha256": "a358bef520f01db8e16b121a7c998afd2857976655a77dd3483bc71ad2ac1ed7",
+          "width": 1536,
+          "height": 768,
+          "bytes": 664180
+        }
+      }
+    },
+    {
+      "id": "play-madden",
+      "label": "Play Madden",
+      "mainProgramming": "Xbox gameplay",
+      "assets": {
+        "left-wing": {
+          "path": "assets/scenes/play-madden/left-wing.jpeg",
+          "sha256": "3f33fae03fe3b5c9dc7e6eff5c537c95daebf9cf0cabbf424cdda3c3b890ef7e",
+          "width": 864,
+          "height": 1536,
+          "bytes": 734808
+        },
+        "right-wing": {
+          "path": "assets/scenes/play-madden/right-wing.jpeg",
+          "sha256": "0ebeada7da9499bd9f590ed2c7beca82389479dfffa54223eb453db6fe1574d2",
+          "width": 865,
+          "height": 1536,
+          "bytes": 628659
+        },
+        "landscape-32": {
+          "path": "assets/scenes/play-madden/landscape-32.jpeg",
+          "sha256": "ca0ae66b897b489130f2569c5a7696961848d143df066d0557a6cd8383f4cc72",
+          "width": 1536,
+          "height": 768,
+          "bytes": 646071
+        }
+      }
+    }
+  ]
+}

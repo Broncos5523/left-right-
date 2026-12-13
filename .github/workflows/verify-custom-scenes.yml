@@ -1,0 +1,45 @@
+name: Verify approved custom scenes
+on:
+  push:
+    branches: [main, custom-scenes-20261213]
+    paths:
+      - assets/scenes/**
+      - custom-scene*.js
+      - custom-scenes.css
+      - scene-artwork*
+      - left.html
+      - right.html
+      - analytics-tv.html
+      - command-center-2-controls.html
+      - command-center-2-preview.html
+      - receiver-maintenance-v1.js
+      - game-day-fx-live-v1.js
+      - tests/custom-scenes-browser.mjs
+      - .github/workflows/verify-custom-scenes.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check custom-scenes-catalog.js
+          node --check custom-scene-receiver.js
+          node --check scene-artwork-sw.js
+          node --input-type=module --check < custom-scenes-controller.js
+          node --test tests/core-shadow-receiver.test.mjs tests/cloudflare-room-receivers.mjs
+      - run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Verify the actual scene controls, receivers, originals and offline recovery
+        run: |
+          ln -s . left-right-
+          python3 -m http.server 8877 --bind 127.0.0.1 >/tmp/custom-scenes-server.log 2>&1 &
+          for i in {1..20}; do curl --silent --fail http://127.0.0.1:8877/left.html >/dev/null && break; sleep 1; done
+          TEST_BASE_URL=http://127.0.0.1:8877/left-right- node tests/custom-scenes-browser.mjs

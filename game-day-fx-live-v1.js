@@ -9,6 +9,7 @@ const pending=new Map(),accepted=new Set();
 let coreBaselined=false;
 let lastPollAt=0,lastSuccessAt=0,lastDetected='',lastFailure='',transport='poll',stream=null,watchdog=0,pilotUnsubscribe=null;
 function identify(href){
+ if(g.ManCaveStaticScene)return null;
  try{
   const url=new URL(href||frame.getAttribute('src')||'',location.href);
   if(url.origin!==location.origin)return null;
