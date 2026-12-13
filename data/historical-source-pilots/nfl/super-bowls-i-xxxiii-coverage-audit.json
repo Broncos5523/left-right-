@@ -1,0 +1,1474 @@
+{
+  "schema": "mcsb.nfl.superbowl-staging-audit.v1",
+  "sourceCommit": "183c15ff9ec0cc19a080e91a1b2db9671e511de7",
+  "status": "audit_only",
+  "notes": [
+    "All figures audited from committed staging files, not independently authenticated against external source pages. Name+team normalization is a provisional within-game grouping, not canonical identity. Existing failed checks preserved. Newly identified flags require source verification; no corrections applied. Missing field means absent in staged player observations, not necessarily absent in historical sources. Starting lineups not stored as player-stat fields. No complete boxes certified."
+  ],
+  "counts": {
+    "games": 33,
+    "sourceFiles": 15,
+    "playerGameObservations": 1142,
+    "provisionalPlayerGameKeys": 1069,
+    "crossFileNameTeamMatches": 73,
+    "provisionalPlayerMetricKeys": 5705,
+    "existingFailedChecks": 17,
+    "newAuditFlags": 9,
+    "gamesWithNewAuditFlags": 4,
+    "certifiedGames": 0,
+    "productionWrites": 0
+  },
+  "issueCounts": {
+    "longest_gain_inconsistent": 1,
+    "opponent_offense_defense_mismatch": 8
+  },
+  "games": [
+    {
+      "superBowl": 1,
+      "gameId": "early-1967-01-15-KC-GB",
+      "season": 1966,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-i-ii-offense-team-staging.json",
+          "sha": "3615c8b83cf7312dca843f3000ece8765239be90"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-i-iii-defense-special-teams-staging.json",
+          "sha": "74055f8fb5746be1f4b0cd275e54b72eff8b8b45"
+        }
+      ],
+      "coverage": {
+        "offense": 18,
+        "defenseSpecialTeams": 20,
+        "provisionalPlayerGameKeys": 35,
+        "crossFileNameTeamMatches": 3,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 2,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "season": 1967,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-i-ii-offense-team-staging.json",
+          "sha": "3615c8b83cf7312dca843f3000ece8765239be90"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-i-iii-defense-special-teams-staging.json",
+          "sha": "74055f8fb5746be1f4b0cd275e54b72eff8b8b45"
+        }
+      ],
+      "coverage": {
+        "offense": 17,
+        "defenseSpecialTeams": 18,
+        "provisionalPlayerGameKeys": 31,
+        "crossFileNameTeamMatches": 4,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [
+        {
+          "kind": "longest_gain_inconsistent",
+          "player": "Dave Grayson",
+          "team": "OAK",
+          "metric": "kickoff_return_long",
+          "attempts": 2,
+          "yards": 61,
+          "longest": 25
+        }
+      ],
+      "certified": false
+    },
+    {
+      "superBowl": 3,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "season": 1968,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-iii-v-offense-team-staging.json",
+          "sha": "b97b4ee57fbc83c19547846d636f2d95e8f39b53"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-i-iii-defense-special-teams-staging.json",
+          "sha": "74055f8fb5746be1f4b0cd275e54b72eff8b8b45"
+        }
+      ],
+      "coverage": {
+        "offense": 17,
+        "defenseSpecialTeams": 11,
+        "provisionalPlayerGameKeys": 28,
+        "crossFileNameTeamMatches": 0,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": false,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 4,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "season": 1969,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-iii-v-offense-team-staging.json",
+          "sha": "b97b4ee57fbc83c19547846d636f2d95e8f39b53"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-iv-x-defense-special-teams-staging.json",
+          "sha": "a36f51ba407817ff7b58f7feaace12b22fde91fd"
+        }
+      ],
+      "coverage": {
+        "offense": 17,
+        "defenseSpecialTeams": 18,
+        "provisionalPlayerGameKeys": 33,
+        "crossFileNameTeamMatches": 2,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 5,
+      "gameId": "early-1971-01-17-DAL-IND",
+      "season": 1970,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-iii-v-offense-team-staging.json",
+          "sha": "b97b4ee57fbc83c19547846d636f2d95e8f39b53"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-iv-x-defense-special-teams-staging.json",
+          "sha": "a36f51ba407817ff7b58f7feaace12b22fde91fd"
+        }
+      ],
+      "coverage": {
+        "offense": 17,
+        "defenseSpecialTeams": 17,
+        "provisionalPlayerGameKeys": 33,
+        "crossFileNameTeamMatches": 1,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 6,
+      "gameId": "early-1972-01-16-MIA-DAL",
+      "season": 1971,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-vi-x-offense-team-staging.json",
+          "sha": "611ba0b95d8b46ca67b6de210fc5e1a1aa973f51"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-iv-x-defense-special-teams-staging.json",
+          "sha": "a36f51ba407817ff7b58f7feaace12b22fde91fd"
+        }
+      ],
+      "coverage": {
+        "offense": 15,
+        "defenseSpecialTeams": 13,
+        "provisionalPlayerGameKeys": 27,
+        "crossFileNameTeamMatches": 1,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": false,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [
+        {
+          "source": "offense",
+          "team": "DAL",
+          "metric": "pass_attempts",
+          "actual": 19,
+          "expected": 18,
+          "match": false
+        }
+      ],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 7,
+      "gameId": "early-1973-01-14-WSH-MIA",
+      "season": 1972,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-vi-x-offense-team-staging.json",
+          "sha": "611ba0b95d8b46ca67b6de210fc5e1a1aa973f51"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-iv-x-defense-special-teams-staging.json",
+          "sha": "a36f51ba407817ff7b58f7feaace12b22fde91fd"
+        }
+      ],
+      "coverage": {
+        "offense": 15,
+        "defenseSpecialTeams": 17,
+        "provisionalPlayerGameKeys": 31,
+        "crossFileNameTeamMatches": 1,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 8,
+      "gameId": "early-1974-01-13-MIN-MIA",
+      "season": 1973,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-vi-x-offense-team-staging.json",
+          "sha": "611ba0b95d8b46ca67b6de210fc5e1a1aa973f51"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-iv-x-defense-special-teams-staging.json",
+          "sha": "a36f51ba407817ff7b58f7feaace12b22fde91fd"
+        }
+      ],
+      "coverage": {
+        "offense": 16,
+        "defenseSpecialTeams": 12,
+        "provisionalPlayerGameKeys": 27,
+        "crossFileNameTeamMatches": 1,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 9,
+      "gameId": "early-1975-01-12-PIT-MIN",
+      "season": 1974,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-vi-x-offense-team-staging.json",
+          "sha": "611ba0b95d8b46ca67b6de210fc5e1a1aa973f51"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-iv-x-defense-special-teams-staging.json",
+          "sha": "a36f51ba407817ff7b58f7feaace12b22fde91fd"
+        }
+      ],
+      "coverage": {
+        "offense": 14,
+        "defenseSpecialTeams": 20,
+        "provisionalPlayerGameKeys": 33,
+        "crossFileNameTeamMatches": 1,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 10,
+      "gameId": "early-1976-01-18-PIT-DAL",
+      "season": 1975,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-vi-x-offense-team-staging.json",
+          "sha": "611ba0b95d8b46ca67b6de210fc5e1a1aa973f51"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-iv-x-defense-special-teams-staging.json",
+          "sha": "a36f51ba407817ff7b58f7feaace12b22fde91fd"
+        }
+      ],
+      "coverage": {
+        "offense": 16,
+        "defenseSpecialTeams": 18,
+        "provisionalPlayerGameKeys": 32,
+        "crossFileNameTeamMatches": 2,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 11,
+      "gameId": "early-1977-01-09-OAK-MIN",
+      "season": 1976,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xi-xv-offense-team-staging.json",
+          "sha": "027434f8a5709198d630f19d5bd9de22e42c437e"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xi-xv-defense-special-teams-staging.json",
+          "sha": "8a9df7368a7c0924928905837c5c25cc95bcfd31"
+        }
+      ],
+      "coverage": {
+        "offense": 19,
+        "defenseSpecialTeams": 13,
+        "provisionalPlayerGameKeys": 30,
+        "crossFileNameTeamMatches": 2,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 12,
+      "gameId": "early-1978-01-15-DEN-DAL",
+      "season": 1977,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xi-xv-offense-team-staging.json",
+          "sha": "027434f8a5709198d630f19d5bd9de22e42c437e"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xi-xv-defense-special-teams-staging.json",
+          "sha": "8a9df7368a7c0924928905837c5c25cc95bcfd31"
+        }
+      ],
+      "coverage": {
+        "offense": 21,
+        "defenseSpecialTeams": 20,
+        "provisionalPlayerGameKeys": 37,
+        "crossFileNameTeamMatches": 4,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 13,
+      "gameId": "early-1979-01-21-PIT-DAL",
+      "season": 1978,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xi-xv-offense-team-staging.json",
+          "sha": "027434f8a5709198d630f19d5bd9de22e42c437e"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xi-xv-defense-special-teams-staging.json",
+          "sha": "8a9df7368a7c0924928905837c5c25cc95bcfd31"
+        }
+      ],
+      "coverage": {
+        "offense": 17,
+        "defenseSpecialTeams": 19,
+        "provisionalPlayerGameKeys": 34,
+        "crossFileNameTeamMatches": 2,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 14,
+      "gameId": "early-1980-01-20-LAR-PIT",
+      "season": 1979,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xi-xv-offense-team-staging.json",
+          "sha": "027434f8a5709198d630f19d5bd9de22e42c437e"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xi-xv-defense-special-teams-staging.json",
+          "sha": "8a9df7368a7c0924928905837c5c25cc95bcfd31"
+        }
+      ],
+      "coverage": {
+        "offense": 17,
+        "defenseSpecialTeams": 19,
+        "provisionalPlayerGameKeys": 35,
+        "crossFileNameTeamMatches": 1,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 15,
+      "gameId": "early-1981-01-25-OAK-PHI",
+      "season": 1980,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xi-xv-offense-team-staging.json",
+          "sha": "027434f8a5709198d630f19d5bd9de22e42c437e"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xi-xv-defense-special-teams-staging.json",
+          "sha": "8a9df7368a7c0924928905837c5c25cc95bcfd31"
+        }
+      ],
+      "coverage": {
+        "offense": 19,
+        "defenseSpecialTeams": 12,
+        "provisionalPlayerGameKeys": 29,
+        "crossFileNameTeamMatches": 2,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 16,
+      "gameId": "early-1982-01-24-SF-CIN",
+      "season": 1981,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xvi-xx-offense-team-staging.json",
+          "sha": "186e7edc3b068f044baf2005976bc8f2555f5dcb"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xvi-xx-defense-special-teams-staging.json",
+          "sha": "aaf2543abf11bac280fc8ab1c24e475c3d3a0972"
+        }
+      ],
+      "coverage": {
+        "offense": 17,
+        "defenseSpecialTeams": 18,
+        "provisionalPlayerGameKeys": 33,
+        "crossFileNameTeamMatches": 2,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 17,
+      "gameId": "early-1983-01-30-WSH-MIA",
+      "season": 1982,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xvi-xx-offense-team-staging.json",
+          "sha": "186e7edc3b068f044baf2005976bc8f2555f5dcb"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xvi-xx-defense-special-teams-staging.json",
+          "sha": "aaf2543abf11bac280fc8ab1c24e475c3d3a0972"
+        }
+      ],
+      "coverage": {
+        "offense": 16,
+        "defenseSpecialTeams": 15,
+        "provisionalPlayerGameKeys": 30,
+        "crossFileNameTeamMatches": 1,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 18,
+      "gameId": "early-1984-01-22-WSH-OAK",
+      "season": 1983,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xvi-xx-offense-team-staging.json",
+          "sha": "186e7edc3b068f044baf2005976bc8f2555f5dcb"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xvi-xx-defense-special-teams-staging.json",
+          "sha": "aaf2543abf11bac280fc8ab1c24e475c3d3a0972"
+        }
+      ],
+      "coverage": {
+        "offense": 17,
+        "defenseSpecialTeams": 21,
+        "provisionalPlayerGameKeys": 35,
+        "crossFileNameTeamMatches": 3,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 19,
+      "gameId": "early-1985-01-20-SF-MIA",
+      "season": 1984,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xvi-xx-offense-team-staging.json",
+          "sha": "186e7edc3b068f044baf2005976bc8f2555f5dcb"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xvi-xx-defense-special-teams-staging.json",
+          "sha": "aaf2543abf11bac280fc8ab1c24e475c3d3a0972"
+        }
+      ],
+      "coverage": {
+        "offense": 21,
+        "defenseSpecialTeams": 17,
+        "provisionalPlayerGameKeys": 35,
+        "crossFileNameTeamMatches": 3,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 20,
+      "gameId": "early-1986-01-26-NE-CHI",
+      "season": 1985,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xvi-xx-offense-team-staging.json",
+          "sha": "186e7edc3b068f044baf2005976bc8f2555f5dcb"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xvi-xx-defense-special-teams-staging.json",
+          "sha": "aaf2543abf11bac280fc8ab1c24e475c3d3a0972"
+        }
+      ],
+      "coverage": {
+        "offense": 27,
+        "defenseSpecialTeams": 18,
+        "provisionalPlayerGameKeys": 42,
+        "crossFileNameTeamMatches": 3,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 21,
+      "gameId": "early-1987-01-25-NYG-DEN",
+      "season": 1986,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxi-xxv-offense-team-staging.json",
+          "sha": "e2bd35e9033bb215b6b4ef775fe9428b44c5e9d4"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxi-xxv-defense-special-teams-staging.json",
+          "sha": "b49c8725a0ed3b54a74b0e175ede70fba180836e"
+        }
+      ],
+      "coverage": {
+        "offense": 24,
+        "defenseSpecialTeams": 16,
+        "provisionalPlayerGameKeys": 36,
+        "crossFileNameTeamMatches": 4,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 22,
+      "gameId": "early-1988-01-31-WSH-DEN",
+      "season": 1987,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxi-xxv-offense-team-staging.json",
+          "sha": "e2bd35e9033bb215b6b4ef775fe9428b44c5e9d4"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxi-xxv-defense-special-teams-staging.json",
+          "sha": "b49c8725a0ed3b54a74b0e175ede70fba180836e"
+        }
+      ],
+      "coverage": {
+        "offense": 20,
+        "defenseSpecialTeams": 18,
+        "provisionalPlayerGameKeys": 37,
+        "crossFileNameTeamMatches": 1,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 23,
+      "gameId": "early-1989-01-22-SF-CIN",
+      "season": 1988,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxi-xxv-offense-team-staging.json",
+          "sha": "e2bd35e9033bb215b6b4ef775fe9428b44c5e9d4"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxi-xxv-defense-special-teams-staging.json",
+          "sha": "b49c8725a0ed3b54a74b0e175ede70fba180836e"
+        }
+      ],
+      "coverage": {
+        "offense": 17,
+        "defenseSpecialTeams": 20,
+        "provisionalPlayerGameKeys": 33,
+        "crossFileNameTeamMatches": 4,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [
+        {
+          "source": "offense",
+          "team": "SF",
+          "metric": "rush_attempts",
+          "actual": 27,
+          "expected": 28,
+          "match": false
+        },
+        {
+          "source": "offense",
+          "team": "SF",
+          "metric": "rush_yards",
+          "actual": 112,
+          "expected": 111,
+          "match": false
+        }
+      ],
+      "additionalIssues": [
+        {
+          "kind": "opponent_offense_defense_mismatch",
+          "team": "SF",
+          "opponent": "CIN",
+          "offenseMetric": "sacks_taken",
+          "offenseValue": 3,
+          "defenseMetric": "defensive_sacks",
+          "defenseValue": 4
+        },
+        {
+          "kind": "opponent_offense_defense_mismatch",
+          "team": "SF",
+          "opponent": "CIN",
+          "offenseMetric": "sack_yards_lost",
+          "offenseValue": 14,
+          "defenseMetric": "defensive_sack_yards",
+          "defenseValue": 16
+        }
+      ],
+      "certified": false
+    },
+    {
+      "superBowl": 24,
+      "gameId": "early-1990-01-28-SF-DEN",
+      "season": 1989,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxi-xxv-offense-team-staging.json",
+          "sha": "e2bd35e9033bb215b6b4ef775fe9428b44c5e9d4"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxi-xxv-defense-special-teams-staging.json",
+          "sha": "b49c8725a0ed3b54a74b0e175ede70fba180836e"
+        }
+      ],
+      "coverage": {
+        "offense": 25,
+        "defenseSpecialTeams": 18,
+        "provisionalPlayerGameKeys": 39,
+        "crossFileNameTeamMatches": 4,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 25,
+      "gameId": "early-1991-01-27-NYG-BUF",
+      "season": 1990,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxi-xxv-offense-team-staging.json",
+          "sha": "e2bd35e9033bb215b6b4ef775fe9428b44c5e9d4"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxi-xxv-defense-special-teams-staging.json",
+          "sha": "b49c8725a0ed3b54a74b0e175ede70fba180836e"
+        }
+      ],
+      "coverage": {
+        "offense": 18,
+        "defenseSpecialTeams": 11,
+        "provisionalPlayerGameKeys": 26,
+        "crossFileNameTeamMatches": 3,
+        "defensiveInterceptionFieldPresent": false,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 26,
+      "gameId": "early-1992-01-26-WSH-BUF",
+      "season": 1991,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxvi-xxx-offense-team-staging.json",
+          "sha": "bef98bb58fff1137f0e5b179da846625366d169b"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxvi-xxx-defense-special-teams-staging.json",
+          "sha": "0d9ee6c04cd5629ef218f7ccdbda7b89913f8688"
+        }
+      ],
+      "coverage": {
+        "offense": 19,
+        "defenseSpecialTeams": 17,
+        "provisionalPlayerGameKeys": 35,
+        "crossFileNameTeamMatches": 1,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "published_detail_tables"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 27,
+      "gameId": "early-1993-01-31-DAL-BUF",
+      "season": 1992,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxvi-xxx-offense-team-staging.json",
+          "sha": "bef98bb58fff1137f0e5b179da846625366d169b"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxvi-xxx-defense-special-teams-staging.json",
+          "sha": "0d9ee6c04cd5629ef218f7ccdbda7b89913f8688"
+        }
+      ],
+      "coverage": {
+        "offense": 20,
+        "defenseSpecialTeams": 17,
+        "provisionalPlayerGameKeys": 35,
+        "crossFileNameTeamMatches": 2,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "published_detail_tables"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 28,
+      "gameId": "early-1994-01-30-DAL-BUF",
+      "season": 1993,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxvi-xxx-offense-team-staging.json",
+          "sha": "bef98bb58fff1137f0e5b179da846625366d169b"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxvi-xxx-defense-special-teams-staging.json",
+          "sha": "0d9ee6c04cd5629ef218f7ccdbda7b89913f8688"
+        }
+      ],
+      "coverage": {
+        "offense": 18,
+        "defenseSpecialTeams": 15,
+        "provisionalPlayerGameKeys": 30,
+        "crossFileNameTeamMatches": 3,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "published_detail_tables"
+      },
+      "existingFailedChecks": [
+        {
+          "source": "offense",
+          "team": "BUF",
+          "metric": "net_passing",
+          "actual": 240,
+          "expected": 227,
+          "match": false
+        }
+      ],
+      "additionalIssues": [
+        {
+          "kind": "opponent_offense_defense_mismatch",
+          "team": "BUF",
+          "opponent": "DAL",
+          "offenseMetric": "sacks_taken",
+          "offenseValue": 2,
+          "defenseMetric": "defensive_sacks",
+          "defenseValue": 3
+        },
+        {
+          "kind": "opponent_offense_defense_mismatch",
+          "team": "BUF",
+          "opponent": "DAL",
+          "offenseMetric": "sack_yards_lost",
+          "offenseValue": 20,
+          "defenseMetric": "defensive_sack_yards",
+          "defenseValue": 33
+        }
+      ],
+      "certified": false
+    },
+    {
+      "superBowl": 29,
+      "gameId": "early-1995-01-29-SF-LAC",
+      "season": 1994,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxvi-xxx-offense-team-staging.json",
+          "sha": "bef98bb58fff1137f0e5b179da846625366d169b"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxvi-xxx-defense-special-teams-staging.json",
+          "sha": "0d9ee6c04cd5629ef218f7ccdbda7b89913f8688"
+        }
+      ],
+      "coverage": {
+        "offense": 23,
+        "defenseSpecialTeams": 5,
+        "provisionalPlayerGameKeys": 28,
+        "crossFileNameTeamMatches": 0,
+        "defensiveInterceptionFieldPresent": false,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "partial_summary_only"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 30,
+      "gameId": "early-1996-01-28-PIT-DAL",
+      "season": 1995,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxvi-xxx-offense-team-staging.json",
+          "sha": "bef98bb58fff1137f0e5b179da846625366d169b"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxvi-xxx-defense-special-teams-staging.json",
+          "sha": "0d9ee6c04cd5629ef218f7ccdbda7b89913f8688"
+        }
+      ],
+      "coverage": {
+        "offense": 18,
+        "defenseSpecialTeams": 16,
+        "provisionalPlayerGameKeys": 30,
+        "crossFileNameTeamMatches": 4,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "published_detail_tables"
+      },
+      "existingFailedChecks": [
+        {
+          "source": "defense",
+          "team": "DAL",
+          "metric": "kickoff_yards",
+          "playerSum": 368,
+          "teamTotal": 343,
+          "match": false
+        }
+      ],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 31,
+      "gameId": "early-1997-01-26-NE-GB",
+      "season": 1996,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxxi-xxxiii-offense-team-staging.json",
+          "sha": "64851f3f55246306f53c51d1f606985cb5debd39"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxxi-xxxiii-defense-special-teams-staging.json",
+          "sha": "7ee88d71e7199fa9622fbbee9e90d94f6346d713"
+        }
+      ],
+      "coverage": {
+        "offense": 17,
+        "defenseSpecialTeams": 18,
+        "provisionalPlayerGameKeys": 34,
+        "crossFileNameTeamMatches": 1,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    },
+    {
+      "superBowl": 32,
+      "gameId": "early-1998-01-25-GB-DEN",
+      "season": 1997,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxxi-xxxiii-offense-team-staging.json",
+          "sha": "64851f3f55246306f53c51d1f606985cb5debd39"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxxi-xxxiii-defense-special-teams-staging.json",
+          "sha": "7ee88d71e7199fa9622fbbee9e90d94f6346d713"
+        }
+      ],
+      "coverage": {
+        "offense": 17,
+        "defenseSpecialTeams": 13,
+        "provisionalPlayerGameKeys": 26,
+        "crossFileNameTeamMatches": 4,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [
+        {
+          "source": "defense",
+          "team": "GB",
+          "metric": "interception_return_yards",
+          "playerSum": 17,
+          "teamTotal": 0,
+          "match": false
+        },
+        {
+          "source": "defense",
+          "team": "GB",
+          "metric": "punting_yards",
+          "playerSum": 142,
+          "teamTotal": 146,
+          "match": false
+        },
+        {
+          "source": "defense",
+          "team": "GB",
+          "metric": "kickoff_returns",
+          "playerSum": 6,
+          "teamTotal": 5,
+          "match": false
+        },
+        {
+          "source": "defense",
+          "team": "GB",
+          "metric": "kickoff_return_yards",
+          "playerSum": 104,
+          "teamTotal": 95,
+          "match": false
+        },
+        {
+          "source": "defense",
+          "team": "GB",
+          "metric": "defensive_sacks",
+          "playerSum": 0,
+          "teamTotal": 1,
+          "match": false
+        },
+        {
+          "source": "defense",
+          "team": "GB",
+          "metric": "defensive_sack_yards",
+          "playerSum": 0,
+          "teamTotal": 1,
+          "match": false
+        },
+        {
+          "source": "defense",
+          "team": "DEN",
+          "metric": "interception_return_yards",
+          "playerSum": 0,
+          "teamTotal": 17,
+          "match": false
+        },
+        {
+          "source": "defense",
+          "team": "DEN",
+          "metric": "punting_yards",
+          "playerSum": 146,
+          "teamTotal": 142,
+          "match": false
+        },
+        {
+          "source": "defense",
+          "team": "DEN",
+          "metric": "kickoff_returns",
+          "playerSum": 5,
+          "teamTotal": 6,
+          "match": false
+        },
+        {
+          "source": "defense",
+          "team": "DEN",
+          "metric": "kickoff_return_yards",
+          "playerSum": 95,
+          "teamTotal": 104,
+          "match": false
+        },
+        {
+          "source": "defense",
+          "team": "DEN",
+          "metric": "defensive_sacks",
+          "playerSum": 1,
+          "teamTotal": 0,
+          "match": false
+        },
+        {
+          "source": "defense",
+          "team": "DEN",
+          "metric": "defensive_sack_yards",
+          "playerSum": 1,
+          "teamTotal": 0,
+          "match": false
+        }
+      ],
+      "additionalIssues": [
+        {
+          "kind": "opponent_offense_defense_mismatch",
+          "team": "GB",
+          "opponent": "DEN",
+          "offenseMetric": "sacks_taken",
+          "offenseValue": 1,
+          "defenseMetric": "defensive_sacks",
+          "defenseValue": 0
+        },
+        {
+          "kind": "opponent_offense_defense_mismatch",
+          "team": "GB",
+          "opponent": "DEN",
+          "offenseMetric": "sack_yards_lost",
+          "offenseValue": 1,
+          "defenseMetric": "defensive_sack_yards",
+          "defenseValue": 0
+        },
+        {
+          "kind": "opponent_offense_defense_mismatch",
+          "team": "DEN",
+          "opponent": "GB",
+          "offenseMetric": "sacks_taken",
+          "offenseValue": 0,
+          "defenseMetric": "defensive_sacks",
+          "defenseValue": 1
+        },
+        {
+          "kind": "opponent_offense_defense_mismatch",
+          "team": "DEN",
+          "opponent": "GB",
+          "offenseMetric": "sack_yards_lost",
+          "offenseValue": 0,
+          "defenseMetric": "defensive_sack_yards",
+          "defenseValue": 1
+        }
+      ],
+      "certified": false
+    },
+    {
+      "superBowl": 33,
+      "gameId": "early-1999-01-31-DEN-ATL",
+      "season": 1998,
+      "sourceFiles": [
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxxi-xxxiii-offense-team-staging.json",
+          "sha": "64851f3f55246306f53c51d1f606985cb5debd39"
+        },
+        {
+          "path": "data/historical-source-pilots/nfl/super-bowls-xxxi-xxxiii-defense-special-teams-staging.json",
+          "sha": "7ee88d71e7199fa9622fbbee9e90d94f6346d713"
+        }
+      ],
+      "coverage": {
+        "offense": 20,
+        "defenseSpecialTeams": 13,
+        "provisionalPlayerGameKeys": 30,
+        "crossFileNameTeamMatches": 3,
+        "defensiveInterceptionFieldPresent": true,
+        "defensiveSackFieldPresent": true,
+        "puntingFieldPresent": true,
+        "kickingMadeFieldPresent": true,
+        "missingCategories": [
+          "tackles",
+          "assisted_tackles",
+          "forced_fumbles",
+          "field_goals_attempted",
+          "extra_points_attempted",
+          "starting_lineups"
+        ],
+        "detailCoverage": "detail_scope_unspecified"
+      },
+      "existingFailedChecks": [],
+      "additionalIssues": [],
+      "certified": false
+    }
+  ]
+}
