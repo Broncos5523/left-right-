@@ -1,0 +1,34 @@
+name: Audit NBA detailed play identity
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/audit-nba-play-shape.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Inspect exact score-to-play mapping on observed NBA game
+        run: |
+          node --input-type=module <<'JS'
+          const event='401910096',url='https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event='+event;
+          const r=await fetch(url,{signal:AbortSignal.timeout(12000)});
+          if(!r.ok)throw Error('HTTP '+r.status);
+          const d=await r.json(),c=d.header?.competitions?.[0];
+          if(String(d.header?.id)!==event||String(c?.id)!==event)throw Error('Wrong event');
+          const teamMap=(c.competitors||[]).map(t=>({id:String(t.team?.id),side:t.homeAway}));
+          console.log('TEAM MAP '+JSON.stringify(teamMap));
+          for(const key of ['plays','scoringPlays']){
+            const rows=Array.isArray(d[key])?d[key]:[],score=rows.filter(p=>p.scoringPlay===true);
+            console.log('PLAY SHAPE '+JSON.stringify({key,total:rows.length,scoring:score.length,idsPrefixed:score.filter(p=>String(p.id||'').startsWith(event)).length,withScore:score.filter(p=>p.homeScore!=null&&p.awayScore!=null).length,withTeam:score.filter(p=>p.team?.id!=null).length,withParticipant:score.filter(p=>p.participants?.[0]?.athlete?.id!=null).length}));
+            const home=teamMap.find(t=>t.side==='home')?.id,away=teamMap.find(t=>t.side==='away')?.id;
+            for(const target of [120,122]){
+              const expectedHome=home==='7'?target:101,expectedAway=away==='7'?target:101;
+              const hits=rows.filter(p=>Number(p.homeScore)===expectedHome&&Number(p.awayScore)===expectedAway);
+              console.log('TARGET '+JSON.stringify({source:key,target,matches:hits.length,rows:hits.slice(0,5).map(p=>({id:String(p.id||''),scoringPlay:p.scoringPlay,scoreValue:p.scoreValue,team:String(p.team?.id||''),homeScore:p.homeScore,awayScore:p.awayScore,participantIds:(p.participants||[]).map(x=>String(x.athlete?.id||'')),type:p.type?.text}))}));
+            }
+          }
+          JS
