@@ -27,7 +27,7 @@ test('real workerd runtime and SQLite object coordinate three receivers and surv
     outboundService: async request => {
       visited.push(request.url);
       const u=request.url;let fixture;
-      if(u==='https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event='+hockeyEvent)fixture={header:{id:hockeyEvent,competitions:[{date:hockeyStart,competitors:[{homeAway:'away',team:{abbreviation:'SJ'}},{homeAway:'home',team:{abbreviation:'LA'}}]}]}};
+      if(u==='https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event='+hockeyEvent)fixture={plays:[],header:{id:hockeyEvent,competitions:[{date:hockeyStart,status:{type:{state:'in'}},competitors:[{homeAway:'away',team:{id:'18',abbreviation:'SJ'}},{homeAway:'home',team:{id:'8',abbreviation:'LA'}}]}]}};
       else if(u==='https://api-web.nhle.com/v1/schedule/2026-12-09')fixture={gameWeek:[{games:[hockey]}]};
       else if(u==='https://api-web.nhle.com/v1/gamecenter/'+hockeyId+'/play-by-play')fixture={...hockey,plays:[],gameState:'LIVE'};
       else if(u==='https://api-web.nhle.com/v1/gamecenter/'+hockeyId+'/boxscore')fixture={...hockey,playerByGameStats:{}};
