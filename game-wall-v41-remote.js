@@ -90,16 +90,17 @@ window.ManCaveReceiverSettings={render:receiverRender};
 setInterval(()=>{if(document.getElementById('receiverManagement'))receiverRender()},15000);
 
 let fxTestLeague='nfl',fxTestEffect='touchdown',fxTestTarget='all',fxTestBusy=false,fxTestMessage='';
-let fxTestAnalyticsOffset=0;
+let fxTestAnalyticsOffset=0,fxTestRun=null;
 function fxTestRender(){
  const node=document.getElementById('takeoverTestSettings'),api=window.ManCaveTakeoverTest;if(!node||!api)return;
  const leagues={nfl:'NFL',cfb:'NCAA Football',nba:'NBA',cbb:'NCAA Basketball',wnba:'WNBA',nhl:'NHL',mlb:'MLB'},names={left:'Left wing',right:'Right wing',analytics:'32″ Analytics'};
  const matches=side=>api.leagueOf(state[side])===fxTestLeague&&/^\d{5,15}$/.test(String(state[side]?.eventId||''));
- const eligible=['left','right','analytics'].filter(side=>(matches(side)||(fxTestLeague==='nhl'&&api.canPreview(state[side])))&&api.supports(fxTestLeague,fxTestEffect,side==='analytics'?'analytics':'wing'));
+ const canPreview=side=>api.canPreviewTest?api.canPreviewTest(fxTestLeague,fxTestEffect,state[side]):fxTestLeague==='nhl'&&api.canPreview(state[side]);
+ const eligible=['left','right','analytics'].filter(side=>(matches(side)||canPreview(side))&&api.supports(fxTestLeague,fxTestEffect,side==='analytics'?'analytics':'wing'));
  const targets=eligible.filter(side=>fxTestTarget==='all'||side===fxTestTarget);
  const blocked=fxTestBusy||!state.user||state.user.isAnonymous||!targets.length;
- node.innerHTML='<div class="settingsHeading"><strong>TAKEOVER TEST LAB</strong><span>Revision 6 · shared clock</span></div>'+
- '<p style="color:#b4c9dc;font-size:12px;line-height:1.5">NHL tests can run over any supported assigned board; other leagues require a matching game (a final works too). Send an approved sample effect without changing the score or assignment. Football uses sample Denver/Arizona branding; hockey uses Boston. Basketball tests run on the wings. MLB has a delivery check, not a full-screen takeover.</p>'+
+ node.innerHTML='<div class="settingsHeading"><strong>TAKEOVER TEST LAB</strong><span>Revision 7 · shared clock</span></div>'+
+ '<p style="color:#b4c9dc;font-size:12px;line-height:1.5">NHL and MLB delivery checks can run over supported assigned boards; football and basketball require a matching game (a final works too). Send an approved sample effect without changing the score or assignment. Football uses sample Denver/Arizona branding; hockey uses Boston. Basketball tests run on the wings. MLB checks command delivery only, even in the off-season; this does not test live baseball updates.</p>'+
  '<div style="display:grid;gap:8px"><label>League<select id="fxTestLeague">'+Object.entries(leagues).map(([id,n])=>'<option value="'+id+'"'+(id===fxTestLeague?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
  '<label>Effect<select id="fxTestEffect">'+api.catalog[fxTestLeague].map(([id,n])=>'<option value="'+id+'"'+(id===fxTestEffect?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
  '<label>Send to<select id="fxTestTarget">'+[['all','All eligible TVs'],...Object.entries(names)].map(([id,n])=>'<option value="'+id+'"'+(id===fxTestTarget?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
@@ -107,8 +108,22 @@ function fxTestRender(){
  '<button class="btn primary" id="fxTestSend" type="button" '+(blocked?'disabled':'')+'>SEND TEST TAKEOVER</button></div>'+
  '<p style="font-size:12px;color:#a7c4d7">Eligible: '+safe(eligible.map(x=>names[x]).join(' · ')||'No matching assigned boards')+'</p>'+
  '<p role="status" style="font-size:12px;color:#ffd54a">'+safe(fxTestMessage||(!state.user||state.user.isAnonymous?'Sign in to send tests.':'Tests use a calibrated shared clock and a 10-second countdown. Watch the TV receipts below.'))+'</p>';
- const receipts=document.createElement('div');receipts.style.cssText='font-size:12px;color:#b4c9dc;line-height:1.6;margin-top:8px';
- receipts.textContent=Object.entries(receiverNames).map(([side,name])=>{const t=receiverReports[side]?.diagnostics?.test;return name+': '+(t?t.stage+' · '+(Number.isFinite(t.lateMs)?Math.round(t.lateMs)+' ms late':'awaiting start')+' · '+(t.id||'').slice(-8):'No test receipt')}).join(' | ');
+ const receipts=document.createElement('div');receipts.id='fxTestReceipts';receipts.style.cssText='font-size:12px;color:#b4c9dc;line-height:1.6;margin-top:8px';
+ const recent=['left','right','analytics'].map(side=>state[side]?.fxTest).filter(c=>c?.id&&Number.isFinite(c.at)).sort((a,b)=>b.at-a.at)[0];
+ const run=fxTestRun||(recent?{id:recent.id,targets:['left','right','analytics'].filter(side=>state[side]?.fxTest?.id===recent.id),league:recent.league,effect:recent.effect}:null);
+ if(run){
+  const title=document.createElement('p');title.textContent='Latest test: '+(leagues[run.league]||run.league)+' · '+api.label(run.league,run.effect)+' · '+run.id.slice(-8);receipts.appendChild(title);
+  for(const [side,name] of Object.entries(receiverNames)){
+   const p=document.createElement('p'),t=receiverReports[side]?.diagnostics?.test;
+   p.textContent=name+': '+(!run.targets.includes(side)?'Not targeted':t?.id!==run.id?'Awaiting current test receipt':t.stage+' · '+(Number.isFinite(t.lateMs)?Math.round(t.lateMs)+' ms late':'awaiting start')+(t.mode==='delivery-only'?' · delivery only':''));
+   receipts.appendChild(p);
+  }
+  const mounted=run.targets.map(side=>receiverReports[side]?.diagnostics?.test).filter(t=>t?.id===run.id&&t.stage==='mounted'&&Number.isFinite(t.at)&&Number.isFinite(t.lateMs));
+  if(mounted.length===run.targets.length&&mounted.length>1){
+   const p=document.createElement('p'),starts=mounted.map(t=>t.at),late=mounted.map(t=>t.lateMs);
+   p.textContent='Reported mount spread: '+Math.round(Math.max(...starts)-Math.min(...starts))+' ms · lateness spread: '+Math.round(Math.max(...late)-Math.min(...late))+' ms. Software measurements only.';receipts.appendChild(p);
+  }
+ }else receipts.textContent='No test sent yet.';
  node.appendChild(receipts);
  node.querySelector('#fxTestLeague').onchange=e=>{fxTestLeague=e.target.value;fxTestEffect=api.catalog[fxTestLeague][0][0];fxTestMessage='';fxTestRender()};
  node.querySelector('#fxTestEffect').onchange=e=>{fxTestEffect=e.target.value;fxTestMessage='';fxTestRender()};
@@ -119,9 +134,10 @@ function fxTestRender(){
   fxTestBusy=true;fxTestMessage='Sending test…';fxTestRender();
   try{
   const now=Math.round(await api.calibrate()),id='fx-'+now.toString(36)+'-'+Math.random().toString(36).slice(2,10).padEnd(8,'0'),patch={};
-  for(const side of targets){const v=state[side];patch[side+'/fxTest']={id,league:fxTestLeague,effect:fxTestEffect,eventId:String(v.eventId||''),clock:'room',at:now+10000+(side==='analytics'?fxTestAnalyticsOffset:0),expires:now+25000+(side==='analytics'?fxTestAnalyticsOffset:0),...(fxTestLeague==='nhl'&&!matches(side)?{preview:true,assignmentKey:api.assignmentKey(v)}:{})};}
+  fxTestRun={id,targets:[...targets],league:fxTestLeague,effect:fxTestEffect};
+  for(const side of targets){const v=state[side];patch[side+'/fxTest']={id,league:fxTestLeague,effect:fxTestEffect,eventId:String(v.eventId||''),clock:'room',at:now+10000+(side==='analytics'?fxTestAnalyticsOffset:0),expires:now+25000+(side==='analytics'?fxTestAnalyticsOffset:0),...(!matches(side)&&canPreview(side)?{preview:true,assignmentKey:api.assignmentKey(v)}:{})};}
   await update(ref(db,'screens'),patch);fxTestMessage='Firebase accepted the test for '+targets.map(x=>names[x]).join(', ')+'. Starts in 10 seconds.'+(targets.includes('analytics')&&fxTestAnalyticsOffset?' Analytics test correction: +'+fxTestAnalyticsOffset+' ms.':'')+' Actual TV receipts appear below.';}
-  catch(e){fxTestMessage='Test send failed: '+String(e.code||e.message||e)}
+  catch(e){fxTestRun=null;fxTestMessage='Test send failed: '+String(e.code||e.message||e)}
   finally{fxTestBusy=false;fxTestRender()}
  };
 }
