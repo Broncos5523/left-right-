@@ -1,0 +1,49 @@
+name: Inspect unmatched 1988 hockey scoring summary markup offline
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths: [".github/workflows/audit-hsp-1988-unparsed-summary-staging.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: hsp-1988-boxscore-pilot
+          run-id: 49044713360
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: source
+      - run: |
+          python3 - <<'PY'
+          import hashlib,json,pathlib,re
+          from html.parser import HTMLParser
+          src=pathlib.Path("source");m=json.loads((src/"manifest.json").read_text())
+          class P(HTMLParser):
+              def __init__(self):super().__init__();self.hidden=0;self.parts=[]
+              def handle_starttag(self,t,a):
+                  if t in ("script","style"):self.hidden+=1
+              def handle_endtag(self,t):
+                  if t in ("script","style"):self.hidden=max(0,self.hidden-1)
+              def handle_data(self,d):
+                  if not self.hidden and d.strip():self.parts.append(" ".join(d.split()))
+          a=m["assets"][0];b=(src/a["file"]).read_bytes();assert hashlib.sha256(b).hexdigest()==a["sha256"]
+          p=P();p.feed(b.decode(errors="replace"))
+          matches=[i for i,v in enumerate(p.parts) if "Hartford Whalers 3 @ Montreal Canadiens 4" in v]
+          assert len(matches)==1
+          rows=p.parts[matches[0]:matches[0]+160]
+          report={"sourceRun":49044713360,"source":a["url"],"sourceSha256":a["sha256"],"visibleLabels":rows,"requiredAttribution":m["requiredAttribution"],"externalRequests":0,"productionPromotionAllowed":False}
+          out=pathlib.Path("hsp-unparsed-summary");out.mkdir()
+          (out/"manifest.json").write_text(json.dumps(report,indent=2))
+          print("HSP_UNPARSED_SUMMARY",json.dumps({"labels":rows[:100]}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hsp-unparsed-summary
+          path: hsp-unparsed-summary/
+          if-no-files-found: error
