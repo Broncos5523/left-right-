@@ -1,0 +1,41 @@
+name: Verify Feed Speed Lab availability
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'feed-speed-lab.html'
+      - '.github/workflows/verify-feed-speed-lab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check monitor JavaScript
+        run: |
+          node --input-type=module -e 'import fs from "node:fs";import vm from "node:vm";const html=fs.readFileSync("feed-speed-lab.html","utf8");const script=html.match(/<script>([\s\S]*?)<\/script>/);if(!script)throw Error("Script missing");new vm.Script(script[1]);console.log("PASS Speed Lab syntax");'
+      - name: Read-only check of published monitor and Worker
+        run: |
+          node --input-type=module <<'JS'
+          const worker='https://man-cave-room-feed.broncos5523.workers.dev';
+          const pages='https://broncos5523.github.io/left-right-/feed-speed-lab.html';
+          async function read(url){const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(12000)});return {status:r.status,body:await r.text()}}
+          async function check(label,url,validate,retries=1){
+            let message='';
+            for(let i=0;i<retries;i++){
+              try{const r=await read(url);message='HTTP '+r.status;validate(r);console.log('PASS '+label+' '+message);return true;}catch(e){message=e.message;if(i+1<retries)await new Promise(r=>setTimeout(r,10000));}
+            }
+            console.log('UNVERIFIED '+label+' '+message);return false;
+          }
+          const exact=await check('Published Speed Lab',pages,r=>{if(r.status!==200||!r.body.includes('MLB Gameday push probe'))throw Error('HTTP '+r.status+' or older page')},3);
+          const healthy=await check('Worker health',worker+'/health',r=>{const d=JSON.parse(r.body);if(r.status!==200||d.ok!==true||d.configured!==true)throw Error('HTTP '+r.status+' or unconfigured Worker')});
+          const routes=[['NHL goal shadow','/nhl-goal-shadow/401892893','nhl_goal_shadow_unavailable'],['Score shadow','/score-shadow/nhl/401892893','score_shadow_unavailable'],['MLB score shadow','/mlb-score-shadow/401999128','mlb_score_shadow_unavailable']];
+          const results=await Promise.all(routes.map(([name,path,error])=>check(name,worker+path,r=>{const d=JSON.parse(r.body);if(!((r.status===200&&d.ok===true&&d.fastEvents===false)||(r.status===503&&d.error===error&&d.fastEvents===false)))throw Error('HTTP '+r.status+' '+String(d.error||'unexpected body'));if(r.status===503)console.log(name+' route exists; upstream unavailable (not a successful feed observation)')})));
+          if(!exact||!healthy||results.some(v=>!v))throw Error('Public deployment not fully verified; see UNVERIFIED checks above');
+          JS
