@@ -33,7 +33,7 @@ jobs:
             }
             console.log('UNVERIFIED '+label+' '+message);return false;
           }
-          const exact=await check('Published Speed Lab',pages,r=>{if(r.status!==200||!r.body.includes('MLB Gameday push probe'))throw Error('HTTP '+r.status+' or older page')},3);
+          const exact=await check('Published Speed Lab',pages+'?v='+process.env.GITHUB_SHA,r=>{if(r.status!==200||!r.body.includes('MLB Gameday push probe'))throw Error('HTTP '+r.status+' or older page')},6);
           const healthy=await check('Worker health',worker+'/health',r=>{const d=JSON.parse(r.body);if(r.status!==200||d.ok!==true||d.configured!==true)throw Error('HTTP '+r.status+' or unconfigured Worker')});
           const routes=[['NHL goal shadow','/nhl-goal-shadow/401892893','nhl_goal_shadow_unavailable'],['Score shadow','/score-shadow/nhl/401892893','score_shadow_unavailable'],['MLB score shadow','/mlb-score-shadow/401999128','mlb_score_shadow_unavailable']];
           const results=await Promise.all(routes.map(([name,path,error])=>check(name,worker+path,r=>{const d=JSON.parse(r.body);if(!((r.status===200&&d.ok===true&&d.fastEvents===false)||(r.status===503&&d.error===error&&d.fastEvents===false)))throw Error('HTTP '+r.status+' '+String(d.error||'unexpected body'));if(r.status===503)console.log(name+' route exists; upstream unavailable (not a successful feed observation)')})));
