@@ -39,6 +39,6 @@ export class CoreRoomShadow {
     matched:result.matched,conflicts:result.conflicts,fastEvents:false};
    this.until=now+(state==='in'?4000:60000);
    return this.packet;
-  }catch(error){this.failureCode=error?.shadowCode||'invalid_source';this.packet=null;this.cache.clear();this.ledger.outage();this.baskets.reset();this.until=this.clock()+30000;throw error;}
+  }catch(error){this.failureCode=error?.shadowCode||'invalid_source';this.packet=null;this.cache.clear();this.ledger.outage();this.baskets.reset();this.until=this.clock()+(/_http_(403|429)$/.test(this.failureCode)?300000:30000);throw error;}
  }
 }
