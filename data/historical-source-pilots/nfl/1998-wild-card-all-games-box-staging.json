@@ -1,0 +1,1376 @@
+{
+  "schema": "mcsb.nfl.historical-postseason-box-staging.v1",
+  "status": "source_review_staging",
+  "officialRecordEligible": false,
+  "productionIntegrated": false,
+  "notes": [
+    "Numerical facts from four individually opened JT-SW box score pages. Source labels preserved, ARZ mapped to schedule ARI. Selected offense/team fields only, not complete boxes. No reuse permission asserted, no automated crawling, no source prose copied. Reconciliation is arithmetic, failed checks retained."
+  ],
+  "counts": {
+    "games": 4,
+    "playerRows": 73,
+    "playerValues": 204,
+    "teamValues": 88,
+    "checksPassed": 64,
+    "checksFailed": 0
+  },
+  "games": [
+    {
+      "gameId": "early-1999-01-03-JAX-NE",
+      "season": 1998,
+      "date": "1999-01-03",
+      "phase": "POST",
+      "round": "Wild Card",
+      "sourceUrl": "https://www.jt-sw.com/football/boxes/index.nsf/Games/1998-post-wc-ne-jac",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "players": [
+        {
+          "team": "NE",
+          "sourcePlayerLabel": "R.Edwards",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 17,
+            "rushing_yards": 28,
+            "receptions": 3,
+            "receiving_yards": 33
+          }
+        },
+        {
+          "team": "NE",
+          "sourcePlayerLabel": "S.Shaw",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 4
+          }
+        },
+        {
+          "team": "NE",
+          "sourcePlayerLabel": "T.Carter",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 3,
+            "receptions": 2,
+            "receiving_yards": 3
+          }
+        },
+        {
+          "team": "NE",
+          "sourcePlayerLabel": "S.Zolak",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 21,
+            "attempts": 44,
+            "passing_interceptions": 1,
+            "passing_yards": 190
+          }
+        },
+        {
+          "team": "NE",
+          "sourcePlayerLabel": "T.Brown",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 46
+          }
+        },
+        {
+          "team": "NE",
+          "sourcePlayerLabel": "S.Jefferson",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 30
+          }
+        },
+        {
+          "team": "NE",
+          "sourcePlayerLabel": "T.Simmons",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 42
+          }
+        },
+        {
+          "team": "NE",
+          "sourcePlayerLabel": "D.Cullors",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 17
+          }
+        },
+        {
+          "team": "NE",
+          "sourcePlayerLabel": "B.Coates",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 10
+          }
+        },
+        {
+          "team": "NE",
+          "sourcePlayerLabel": "L.Purnell",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 9
+          }
+        },
+        {
+          "team": "JAX",
+          "sourcePlayerLabel": "F.Taylor",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 33,
+            "rushing_yards": 162
+          }
+        },
+        {
+          "team": "JAX",
+          "sourcePlayerLabel": "M.Brunell",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 4,
+            "rushing_yards": -2,
+            "completions": 14,
+            "attempts": 34,
+            "passing_interceptions": 0,
+            "passing_yards": 161
+          }
+        },
+        {
+          "team": "JAX",
+          "sourcePlayerLabel": "K.McCardell",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 6,
+            "receiving_yards": 72
+          }
+        },
+        {
+          "team": "JAX",
+          "sourcePlayerLabel": "J.Smith",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 56
+          }
+        },
+        {
+          "team": "JAX",
+          "sourcePlayerLabel": "P.Mitchell",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 22
+          }
+        },
+        {
+          "team": "JAX",
+          "sourcePlayerLabel": "D.Jones",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 8
+          }
+        },
+        {
+          "team": "JAX",
+          "sourcePlayerLabel": "D.Shelton",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 3
+          }
+        }
+      ],
+      "teams": [
+        {
+          "team": "NE",
+          "stats": {
+            "points": 10,
+            "carries": 19,
+            "rushing_yards": 35,
+            "completions": 21,
+            "attempts": 44,
+            "passing_interceptions": 1,
+            "net_passing_yards": 171,
+            "sacks_taken": 2,
+            "sack_yards_lost": 19,
+            "first_downs": 14,
+            "total_net_yards": 206
+          }
+        },
+        {
+          "team": "JAX",
+          "stats": {
+            "points": 25,
+            "carries": 37,
+            "rushing_yards": 160,
+            "completions": 14,
+            "attempts": 34,
+            "passing_interceptions": 0,
+            "net_passing_yards": 148,
+            "sacks_taken": 2,
+            "sack_yards_lost": 13,
+            "first_downs": 17,
+            "total_net_yards": 308
+          }
+        }
+      ],
+      "checks": [
+        {
+          "team": "NE",
+          "metric": "carries",
+          "expected": 19,
+          "observed": 19,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "rushing_yards",
+          "expected": 35,
+          "observed": 35,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "completions",
+          "expected": 21,
+          "observed": 21,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "attempts",
+          "expected": 44,
+          "observed": 44,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "passing_interceptions",
+          "expected": 1,
+          "observed": 1,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "passing_yards",
+          "expected": 190,
+          "observed": 190,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "receptions",
+          "expected": 21,
+          "observed": 21,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "receiving_yards",
+          "expected": 190,
+          "observed": 190,
+          "match": true
+        },
+        {
+          "team": "JAX",
+          "metric": "carries",
+          "expected": 37,
+          "observed": 37,
+          "match": true
+        },
+        {
+          "team": "JAX",
+          "metric": "rushing_yards",
+          "expected": 160,
+          "observed": 160,
+          "match": true
+        },
+        {
+          "team": "JAX",
+          "metric": "completions",
+          "expected": 14,
+          "observed": 14,
+          "match": true
+        },
+        {
+          "team": "JAX",
+          "metric": "attempts",
+          "expected": 34,
+          "observed": 34,
+          "match": true
+        },
+        {
+          "team": "JAX",
+          "metric": "passing_interceptions",
+          "expected": 0,
+          "observed": 0,
+          "match": true
+        },
+        {
+          "team": "JAX",
+          "metric": "passing_yards",
+          "expected": 161,
+          "observed": 161,
+          "match": true
+        },
+        {
+          "team": "JAX",
+          "metric": "receptions",
+          "expected": 14,
+          "observed": 14,
+          "match": true
+        },
+        {
+          "team": "JAX",
+          "metric": "receiving_yards",
+          "expected": 161,
+          "observed": 161,
+          "match": true
+        }
+      ],
+      "reviewFlags": []
+    },
+    {
+      "gameId": "early-1999-01-02-MIA-BUF",
+      "season": 1998,
+      "date": "1999-01-02",
+      "phase": "POST",
+      "round": "Wild Card",
+      "sourceUrl": "https://www.jt-sw.com/football/boxes/index.nsf/f6ee048790aaf7ac85256a9900018ca9/ede619e249f9417585256ac20003432c?OpenDocument=",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "players": [
+        {
+          "team": "BUF",
+          "sourcePlayerLabel": "T.Thomas",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 7,
+            "rushing_yards": 33,
+            "receptions": 1,
+            "receiving_yards": 3
+          }
+        },
+        {
+          "team": "BUF",
+          "sourcePlayerLabel": "D.Flutie",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 4,
+            "rushing_yards": 29,
+            "completions": 21,
+            "attempts": 36,
+            "passing_interceptions": 1,
+            "passing_yards": 360
+          }
+        },
+        {
+          "team": "BUF",
+          "sourcePlayerLabel": "A.Smith",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 7,
+            "rushing_yards": 15,
+            "receptions": 1,
+            "receiving_yards": 12
+          }
+        },
+        {
+          "team": "BUF",
+          "sourcePlayerLabel": "E.Moulds",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 9,
+            "receiving_yards": 240
+          }
+        },
+        {
+          "team": "BUF",
+          "sourcePlayerLabel": "A.Reed",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 60
+          }
+        },
+        {
+          "team": "BUF",
+          "sourcePlayerLabel": "K.Williams",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 20
+          }
+        },
+        {
+          "team": "BUF",
+          "sourcePlayerLabel": "K.Loud",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 12
+          }
+        },
+        {
+          "team": "BUF",
+          "sourcePlayerLabel": "S.Gash",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 9
+          }
+        },
+        {
+          "team": "BUF",
+          "sourcePlayerLabel": "J.Riemersma",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 4
+          }
+        },
+        {
+          "team": "MIA",
+          "sourcePlayerLabel": "K.Abdul-Jabbar",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 27,
+            "rushing_yards": 95,
+            "receptions": 2,
+            "receiving_yards": 4
+          }
+        },
+        {
+          "team": "MIA",
+          "sourcePlayerLabel": "B.Parmalee",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 2,
+            "rushing_yards": 10
+          }
+        },
+        {
+          "team": "MIA",
+          "sourcePlayerLabel": "S.Pritchett",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 2,
+            "rushing_yards": 7
+          }
+        },
+        {
+          "team": "MIA",
+          "sourcePlayerLabel": "Z.Thomas",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 0,
+            "rushing_yards": 7
+          }
+        },
+        {
+          "team": "MIA",
+          "sourcePlayerLabel": "O.McDuffie",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 3,
+            "receptions": 6,
+            "receiving_yards": 53
+          }
+        },
+        {
+          "team": "MIA",
+          "sourcePlayerLabel": "J.Avery",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 3
+          }
+        },
+        {
+          "team": "MIA",
+          "sourcePlayerLabel": "D.Marino",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": -1,
+            "completions": 23,
+            "attempts": 34,
+            "passing_interceptions": 1,
+            "passing_yards": 235
+          }
+        },
+        {
+          "team": "MIA",
+          "sourcePlayerLabel": "O.Gadsden",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 85
+          }
+        },
+        {
+          "team": "MIA",
+          "sourcePlayerLabel": "L.Thomas",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 36
+          }
+        },
+        {
+          "team": "MIA",
+          "sourcePlayerLabel": "T.Drayton",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 20
+          }
+        },
+        {
+          "team": "MIA",
+          "sourcePlayerLabel": "E.Perry",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 29
+          }
+        },
+        {
+          "team": "MIA",
+          "sourcePlayerLabel": "T.Ruddy",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 8
+          }
+        }
+      ],
+      "teams": [
+        {
+          "team": "BUF",
+          "stats": {
+            "points": 17,
+            "carries": 18,
+            "rushing_yards": 77,
+            "completions": 21,
+            "attempts": 36,
+            "passing_interceptions": 1,
+            "net_passing_yards": 339,
+            "sacks_taken": 3,
+            "sack_yards_lost": 21,
+            "first_downs": 23,
+            "total_net_yards": 416
+          }
+        },
+        {
+          "team": "MIA",
+          "stats": {
+            "points": 24,
+            "carries": 34,
+            "rushing_yards": 124,
+            "completions": 23,
+            "attempts": 34,
+            "passing_interceptions": 1,
+            "net_passing_yards": 228,
+            "sacks_taken": 1,
+            "sack_yards_lost": 7,
+            "first_downs": 25,
+            "total_net_yards": 352
+          }
+        }
+      ],
+      "checks": [
+        {
+          "team": "BUF",
+          "metric": "carries",
+          "expected": 18,
+          "observed": 18,
+          "match": true
+        },
+        {
+          "team": "BUF",
+          "metric": "rushing_yards",
+          "expected": 77,
+          "observed": 77,
+          "match": true
+        },
+        {
+          "team": "BUF",
+          "metric": "completions",
+          "expected": 21,
+          "observed": 21,
+          "match": true
+        },
+        {
+          "team": "BUF",
+          "metric": "attempts",
+          "expected": 36,
+          "observed": 36,
+          "match": true
+        },
+        {
+          "team": "BUF",
+          "metric": "passing_interceptions",
+          "expected": 1,
+          "observed": 1,
+          "match": true
+        },
+        {
+          "team": "BUF",
+          "metric": "passing_yards",
+          "expected": 360,
+          "observed": 360,
+          "match": true
+        },
+        {
+          "team": "BUF",
+          "metric": "receptions",
+          "expected": 21,
+          "observed": 21,
+          "match": true
+        },
+        {
+          "team": "BUF",
+          "metric": "receiving_yards",
+          "expected": 360,
+          "observed": 360,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "carries",
+          "expected": 34,
+          "observed": 34,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "rushing_yards",
+          "expected": 124,
+          "observed": 124,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "completions",
+          "expected": 23,
+          "observed": 23,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "attempts",
+          "expected": 34,
+          "observed": 34,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "passing_interceptions",
+          "expected": 1,
+          "observed": 1,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "passing_yards",
+          "expected": 235,
+          "observed": 235,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "receptions",
+          "expected": 23,
+          "observed": 23,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "receiving_yards",
+          "expected": 235,
+          "observed": 235,
+          "match": true
+        }
+      ],
+      "reviewFlags": [
+        "Source lists Z.Thomas with zero rushing attempts and seven yards; retained as printed, not independently authenticated."
+      ]
+    },
+    {
+      "gameId": "early-1999-01-02-DAL-ARI",
+      "season": 1998,
+      "date": "1999-01-02",
+      "phase": "POST",
+      "round": "Wild Card",
+      "sourceUrl": "https://www.jt-sw.com/football/boxes/index.nsf/f6ee048790aaf7ac85256a9900018ca9/aaca3dac665406a885256ac2000346c4?OpenDocument=",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "players": [
+        {
+          "team": "ARI",
+          "sourcePlayerLabel": "A.Murrell",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 12,
+            "rushing_yards": 95,
+            "receptions": 2,
+            "receiving_yards": 16
+          }
+        },
+        {
+          "team": "ARI",
+          "sourcePlayerLabel": "M.Bates",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 11,
+            "rushing_yards": 32
+          }
+        },
+        {
+          "team": "ARI",
+          "sourcePlayerLabel": "L.Centers",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 3,
+            "rushing_yards": 5,
+            "receptions": 3,
+            "receiving_yards": 16
+          }
+        },
+        {
+          "team": "ARI",
+          "sourcePlayerLabel": "J.Plummer",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 3,
+            "rushing_yards": 1,
+            "completions": 19,
+            "attempts": 36,
+            "passing_interceptions": 2,
+            "passing_yards": 213
+          }
+        },
+        {
+          "team": "ARI",
+          "sourcePlayerLabel": "R.Moore",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 41
+          }
+        },
+        {
+          "team": "ARI",
+          "sourcePlayerLabel": "F.Sanders",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 72
+          }
+        },
+        {
+          "team": "ARI",
+          "sourcePlayerLabel": "E.Metcalf",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 48
+          }
+        },
+        {
+          "team": "ARI",
+          "sourcePlayerLabel": "C.Gedney",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 15
+          }
+        },
+        {
+          "team": "ARI",
+          "sourcePlayerLabel": "J.McWilliams",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 5
+          }
+        },
+        {
+          "team": "DAL",
+          "sourcePlayerLabel": "E.Smith",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 16,
+            "rushing_yards": 74,
+            "receptions": 1,
+            "receiving_yards": 10
+          }
+        },
+        {
+          "team": "DAL",
+          "sourcePlayerLabel": "S.Williams",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 3,
+            "rushing_yards": 22,
+            "receptions": 2,
+            "receiving_yards": 6
+          }
+        },
+        {
+          "team": "DAL",
+          "sourcePlayerLabel": "T.Aikman",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 0,
+            "completions": 22,
+            "attempts": 49,
+            "passing_interceptions": 3,
+            "passing_yards": 191
+          }
+        },
+        {
+          "team": "DAL",
+          "sourcePlayerLabel": "P.Jeffers",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 7,
+            "receiving_yards": 92
+          }
+        },
+        {
+          "team": "DAL",
+          "sourcePlayerLabel": "M.Irvin",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 32
+          }
+        },
+        {
+          "team": "DAL",
+          "sourcePlayerLabel": "B.Davis",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 25
+          }
+        },
+        {
+          "team": "DAL",
+          "sourcePlayerLabel": "E.Bjornson",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 12
+          }
+        },
+        {
+          "team": "DAL",
+          "sourcePlayerLabel": "H.Clay",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 9
+          }
+        },
+        {
+          "team": "DAL",
+          "sourcePlayerLabel": "D.Johnston",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 5
+          }
+        }
+      ],
+      "teams": [
+        {
+          "team": "ARI",
+          "stats": {
+            "points": 20,
+            "carries": 29,
+            "rushing_yards": 133,
+            "completions": 19,
+            "attempts": 36,
+            "passing_interceptions": 2,
+            "net_passing_yards": 213,
+            "sacks_taken": 0,
+            "sack_yards_lost": 0,
+            "first_downs": 14,
+            "total_net_yards": 346
+          }
+        },
+        {
+          "team": "DAL",
+          "stats": {
+            "points": 7,
+            "carries": 20,
+            "rushing_yards": 96,
+            "completions": 22,
+            "attempts": 49,
+            "passing_interceptions": 3,
+            "net_passing_yards": 164,
+            "sacks_taken": 4,
+            "sack_yards_lost": 27,
+            "first_downs": 20,
+            "total_net_yards": 260
+          }
+        }
+      ],
+      "checks": [
+        {
+          "team": "ARI",
+          "metric": "carries",
+          "expected": 29,
+          "observed": 29,
+          "match": true
+        },
+        {
+          "team": "ARI",
+          "metric": "rushing_yards",
+          "expected": 133,
+          "observed": 133,
+          "match": true
+        },
+        {
+          "team": "ARI",
+          "metric": "completions",
+          "expected": 19,
+          "observed": 19,
+          "match": true
+        },
+        {
+          "team": "ARI",
+          "metric": "attempts",
+          "expected": 36,
+          "observed": 36,
+          "match": true
+        },
+        {
+          "team": "ARI",
+          "metric": "passing_interceptions",
+          "expected": 2,
+          "observed": 2,
+          "match": true
+        },
+        {
+          "team": "ARI",
+          "metric": "passing_yards",
+          "expected": 213,
+          "observed": 213,
+          "match": true
+        },
+        {
+          "team": "ARI",
+          "metric": "receptions",
+          "expected": 19,
+          "observed": 19,
+          "match": true
+        },
+        {
+          "team": "ARI",
+          "metric": "receiving_yards",
+          "expected": 213,
+          "observed": 213,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "carries",
+          "expected": 20,
+          "observed": 20,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "rushing_yards",
+          "expected": 96,
+          "observed": 96,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "completions",
+          "expected": 22,
+          "observed": 22,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "attempts",
+          "expected": 49,
+          "observed": 49,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "passing_interceptions",
+          "expected": 3,
+          "observed": 3,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "passing_yards",
+          "expected": 191,
+          "observed": 191,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "receptions",
+          "expected": 22,
+          "observed": 22,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "receiving_yards",
+          "expected": 191,
+          "observed": 191,
+          "match": true
+        }
+      ],
+      "reviewFlags": []
+    },
+    {
+      "gameId": "early-1999-01-03-SF-GB",
+      "season": 1998,
+      "date": "1999-01-03",
+      "phase": "POST",
+      "round": "Wild Card",
+      "sourceUrl": "https://www.jt-sw.com/football/boxes/index.nsf/f6ee048790aaf7ac85256a9900018ca9/54acd822e586253785256ac2000349e5?OpenDocument=",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "players": [
+        {
+          "team": "GB",
+          "sourcePlayerLabel": "D.Levens",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 27,
+            "rushing_yards": 116,
+            "receptions": 6,
+            "receiving_yards": 37
+          }
+        },
+        {
+          "team": "GB",
+          "sourcePlayerLabel": "A.Freeman",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 5,
+            "receptions": 4,
+            "receiving_yards": 75
+          }
+        },
+        {
+          "team": "GB",
+          "sourcePlayerLabel": "B.Favre",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 20,
+            "attempts": 35,
+            "passing_interceptions": 2,
+            "passing_yards": 292
+          }
+        },
+        {
+          "team": "GB",
+          "sourcePlayerLabel": "W.Henderson",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 55
+          }
+        },
+        {
+          "team": "GB",
+          "sourcePlayerLabel": "C.Bradford",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 53
+          }
+        },
+        {
+          "team": "GB",
+          "sourcePlayerLabel": "R.Brooks",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 31
+          }
+        },
+        {
+          "team": "GB",
+          "sourcePlayerLabel": "D.Mayes",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 20
+          }
+        },
+        {
+          "team": "GB",
+          "sourcePlayerLabel": "M.Chmura",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 12
+          }
+        },
+        {
+          "team": "GB",
+          "sourcePlayerLabel": "T.Davis",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 9
+          }
+        },
+        {
+          "team": "SF",
+          "sourcePlayerLabel": "G.Hearst",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 22,
+            "rushing_yards": 128,
+            "receptions": 3,
+            "receiving_yards": 15
+          }
+        },
+        {
+          "team": "SF",
+          "sourcePlayerLabel": "T.Kirby",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 5,
+            "rushing_yards": 32,
+            "receptions": 2,
+            "receiving_yards": 14
+          }
+        },
+        {
+          "team": "SF",
+          "sourcePlayerLabel": "S.Young",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 3,
+            "rushing_yards": 16,
+            "completions": 18,
+            "attempts": 32,
+            "passing_interceptions": 2,
+            "passing_yards": 182
+          }
+        },
+        {
+          "team": "SF",
+          "sourcePlayerLabel": "M.Edwards",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 2,
+            "receptions": 1,
+            "receiving_yards": 3
+          }
+        },
+        {
+          "team": "SF",
+          "sourcePlayerLabel": "J.Stokes",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 58
+          }
+        },
+        {
+          "team": "SF",
+          "sourcePlayerLabel": "T.Owens",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 73
+          }
+        },
+        {
+          "team": "SF",
+          "sourcePlayerLabel": "G.Clark",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 13
+          }
+        },
+        {
+          "team": "SF",
+          "sourcePlayerLabel": "J.Rice",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 6
+          }
+        }
+      ],
+      "teams": [
+        {
+          "team": "GB",
+          "stats": {
+            "points": 27,
+            "carries": 28,
+            "rushing_yards": 121,
+            "completions": 20,
+            "attempts": 35,
+            "passing_interceptions": 2,
+            "net_passing_yards": 282,
+            "sacks_taken": 1,
+            "sack_yards_lost": 10,
+            "first_downs": 24,
+            "total_net_yards": 403
+          }
+        },
+        {
+          "team": "SF",
+          "stats": {
+            "points": 30,
+            "carries": 31,
+            "rushing_yards": 178,
+            "completions": 18,
+            "attempts": 32,
+            "passing_interceptions": 2,
+            "net_passing_yards": 169,
+            "sacks_taken": 2,
+            "sack_yards_lost": 13,
+            "first_downs": 20,
+            "total_net_yards": 347
+          }
+        }
+      ],
+      "checks": [
+        {
+          "team": "GB",
+          "metric": "carries",
+          "expected": 28,
+          "observed": 28,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "rushing_yards",
+          "expected": 121,
+          "observed": 121,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "completions",
+          "expected": 20,
+          "observed": 20,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "attempts",
+          "expected": 35,
+          "observed": 35,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "passing_interceptions",
+          "expected": 2,
+          "observed": 2,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "passing_yards",
+          "expected": 292,
+          "observed": 292,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "receptions",
+          "expected": 20,
+          "observed": 20,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "receiving_yards",
+          "expected": 292,
+          "observed": 292,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "carries",
+          "expected": 31,
+          "observed": 31,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "rushing_yards",
+          "expected": 178,
+          "observed": 178,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "completions",
+          "expected": 18,
+          "observed": 18,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "attempts",
+          "expected": 32,
+          "observed": 32,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "passing_interceptions",
+          "expected": 2,
+          "observed": 2,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "passing_yards",
+          "expected": 182,
+          "observed": 182,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "receptions",
+          "expected": 18,
+          "observed": 18,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "receiving_yards",
+          "expected": 182,
+          "observed": 182,
+          "match": true
+        }
+      ],
+      "reviewFlags": []
+    }
+  ]
+}
