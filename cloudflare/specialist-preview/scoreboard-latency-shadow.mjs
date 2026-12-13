@@ -63,24 +63,27 @@ export class ScoreboardLatencyShadow{
     if(previous&&now<=previous.expiresAt&&a.key===previous.scoreKey){
      const c=summary.data.header.competitions[0],home=String(c.competitors.find(t=>t.homeAway==='home')?.team?.id||''),away=String(c.competitors.find(t=>t.homeAway==='away')?.team?.id||'');
      const ids=a.teams.split(':'),plays=Array.isArray(summary.data.plays)?summary.data.plays:[];
-     const matches=plays.filter(p=>p.scoringPlay===true&&String(p.team?.id)===previous.team&&Number(p.scoreValue)===previous.points&&String(p.id||'').startsWith(event)&&!previous.priorPlayIds.includes(String(p.id))&&home&&away&&home!==away&&ids.includes(home)&&ids.includes(away)&&p.homeScore!=null&&p.awayScore!=null&&Number(p.homeScore)===a.scores[ids.indexOf(home)]&&Number(p.awayScore)===a.scores[ids.indexOf(away)]);
-     if(matches.length===1){
+     const newScoring=plays.filter(p=>p.scoringPlay===true&&!previous.priorPlayIds.includes(String(p.id||'')));
+     const matches=newScoring.filter(p=>p.scoringPlay===true&&String(p.team?.id)===previous.team&&Number(p.scoreValue)===previous.points&&String(p.id||'').startsWith(event)&&!previous.priorPlayIds.includes(String(p.id))&&home&&away&&home!==away&&ids.includes(home)&&ids.includes(away)&&p.homeScore!=null&&p.awayScore!=null&&Number(p.homeScore)===a.scores[ids.indexOf(home)]&&Number(p.awayScore)===a.scores[ids.indexOf(away)]);
+     if(matches.length===1&&newScoring.length===1){
       const p=matches[0],player=String(p.participants?.[0]?.athlete?.id||p.athlete?.id||'');
       const roster=(summary.data.boxscore?.players||[]).filter(t=>String(t.team?.id)===previous.team).flatMap(t=>(t.statistics||[]).flatMap(g=>g.athletes||[]));
       const known=roster.find(x=>String(x.athlete?.id)===player);
-      this.confirmed.push({scoreKey:previous.scoreKey,team:previous.team,points:previous.points,playId:String(p.id),playerId:known?player:null,playerName:known?.athlete?.displayName||null,preparedAt:previous.firstObservedAt,confirmedAt:summary.at,verifiedForDisplay:false});
+      this.confirmed.push({scoreKey:previous.scoreKey,team:previous.team,points:previous.points,playId:String(p.id),playerId:known?player:null,playerName:known?.athlete?.displayName||null,scoreboardObservedAt:previous.firstObservedAt,preparedAt:previous.preparedAt,confirmedAt:summary.at,verifiedForDisplay:false});
       this.confirmed=this.confirmed.slice(-20);
      }
-     this.prepared=null;
+     // Header scores may catch up before the scoring play arrives. Keep the
+     // internal preparation only while the same score remains current.
+     if(matches.length||newScoring.length>0)this.prepared=null;
     }else if(previous&&(now>previous.expiresAt||!candidate||candidate.scoreKey!==previous.scoreKey))this.prepared=null;
     if(candidate&&!this.prepared&&deltas.filter(n=>n>0).length===1&&[1,2,3].includes(Math.max(...deltas))){
      const i=deltas.findIndex(n=>n>0),team=candidate.teams[i];
      const plays=Array.isArray(summary.data.plays)?summary.data.plays:[];
-     if(plays.length&&plays.length<=5000)this.prepared={scoreKey:candidate.scoreKey,team,points:deltas[i],firstObservedAt:candidate.firstObservedAt,expiresAt:candidate.expiresAt,priorPlayIds:plays.map(p=>String(p.id||''))};
+     if(plays.length&&plays.length<=5000)this.prepared={scoreKey:candidate.scoreKey,team,points:deltas[i],firstObservedAt:candidate.firstObservedAt,preparedAt:now,expiresAt:candidate.expiresAt,priorPlayIds:plays.map(p=>String(p.id||''))};
     }
    }
    this.previous={a,b};this.lastAt=now;
-   this.packet={ok:true,league,event,state:live?'in':a.state,baseline:!!baseline,observedAt:now,earlyScoreCandidate:candidate,preparedScore:this.prepared?{scoreKey:this.prepared.scoreKey,team:this.prepared.team,points:this.prepared.points,expiresAt:this.prepared.expiresAt,verifiedForDisplay:false}:null,confirmedPreparations:this.confirmed.slice(),matched:[...this.matched.values()].slice(-40),unmatched:[...this.observed.entries()].filter(([key])=>!this.matched.has(key)).slice(-40).map(([scoreKey,v])=>({scoreKey,...v,verifiedForDisplay:false})),fastEvents:false};
+   this.packet={ok:true,league,event,state:live?'in':a.state,baseline:!!baseline,observedAt:now,earlyScoreCandidate:candidate,preparedScore:this.prepared&&candidate?.scoreKey===this.prepared.scoreKey?{scoreKey:this.prepared.scoreKey,team:this.prepared.team,points:this.prepared.points,expiresAt:this.prepared.expiresAt,verifiedForDisplay:false}:null,confirmedPreparations:this.confirmed.slice(),matched:[...this.matched.values()].slice(-40),unmatched:[...this.observed.entries()].filter(([key])=>!this.matched.has(key)).slice(-40).map(([scoreKey,v])=>({scoreKey,...v,verifiedForDisplay:false})),fastEvents:false};
    this.until=now+(live?4000:60000);return this.packet;
   }catch(e){this.failureCode=e?.shadowCode||(/missing or ambiguous/.test(String(e?.message))?'game_missing':/identity|team|competition|summary/.test(String(e?.message))?'identity':'invalid_source');this.packet=null;this.reset();this.until=this.clock()+(/Upstream HTTP (403|429)/.test(String(e?.message))?300000:30000);throw Object.assign(e,{shadowCode:this.failureCode})}
  }
