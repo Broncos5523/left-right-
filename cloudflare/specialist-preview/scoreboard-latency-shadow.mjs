@@ -10,7 +10,7 @@ function scoreState(comp,event){
 }
 export class ScoreboardLatencyShadow{
  constructor({read,clock=()=>Date.now()}){this.read=read;this.clock=clock;this.game=null;this.day=null;this.packet=null;this.until=0;this.inflight=null;this.failureCode='unknown';this.reset()}
- reset(){this.previous=null;this.baseline=null;this.observed=new Map();this.matched=new Map();this.lastAt=0;this.prepared=null;this.confirmed=[];}
+ reset(){this.previous=null;this.baseline=null;this.observed=new Map();this.matched=new Map();this.lastAt=0;this.prepared=null;this.confirmed=[];this.preparationAudit=[];}
  async get(league,event){
   if(!Object.hasOwn(sports,league)||!/^\d{5,15}$/.test(event))throw Error('Invalid game');
   const key=league+':'+event;if(this.game&&this.game!==key)throw Error('Game identity mismatch');this.game=key;
@@ -60,6 +60,7 @@ export class ScoreboardLatencyShadow{
    // The detailed play must subsequently match the exact score, team, and points.
    if(league==='nba'&&!baseline&&live){
     const previous=this.prepared;
+    const audit=(p,outcome,extra={})=>{this.preparationAudit.push({scoreKey:p.scoreKey,outcome,observedAt:now,...extra});this.preparationAudit=this.preparationAudit.slice(-20);};
     if(previous&&now<=previous.expiresAt&&a.key===previous.scoreKey){
      const c=summary.data.header.competitions[0],home=String(c.competitors.find(t=>t.homeAway==='home')?.team?.id||''),away=String(c.competitors.find(t=>t.homeAway==='away')?.team?.id||'');
      const ids=a.teams.split(':'),plays=Array.isArray(summary.data.plays)?summary.data.plays:[];
@@ -70,20 +71,28 @@ export class ScoreboardLatencyShadow{
       const roster=(summary.data.boxscore?.players||[]).filter(t=>String(t.team?.id)===previous.team).flatMap(t=>(t.statistics||[]).flatMap(g=>g.athletes||[]));
       const known=roster.find(x=>String(x.athlete?.id)===player);
       this.confirmed.push({scoreKey:previous.scoreKey,team:previous.team,points:previous.points,playId:String(p.id),playerId:known?player:null,playerName:known?.athlete?.displayName||null,scoreboardObservedAt:previous.firstObservedAt,preparedAt:previous.preparedAt,confirmedAt:summary.at,verifiedForDisplay:false});
-      this.confirmed=this.confirmed.slice(-20);
+      this.confirmed=this.confirmed.slice(-20);audit(previous,'confirmed',{matchingPlays:1,newScoringPlays:1});
      }
      // Header scores may catch up before the scoring play arrives. Keep the
      // internal preparation only while the same score remains current.
-     if(matches.length||newScoring.length>0)this.prepared=null;
-    }else if(previous&&(now>previous.expiresAt||!candidate||candidate.scoreKey!==previous.scoreKey))this.prepared=null;
+     if(matches.length||newScoring.length>0){if(matches.length!==1||newScoring.length!==1)audit(previous,'rejected_play',{matchingPlays:matches.length,newScoringPlays:newScoring.length,prefixedIds:newScoring.filter(p=>String(p.id||'').startsWith(event)).length,withScores:newScoring.filter(p=>p.homeScore!=null&&p.awayScore!=null).length,withTeam:newScoring.filter(p=>p.team?.id!=null).length});this.prepared=null;}
+    }else if(previous&&(now>previous.expiresAt||!candidate||candidate.scoreKey!==previous.scoreKey)){audit(previous,now>previous.expiresAt?'expired':'score_changed');this.prepared=null;}
     if(candidate&&!this.prepared&&deltas.filter(n=>n>0).length===1&&[1,2,3].includes(Math.max(...deltas))){
      const i=deltas.findIndex(n=>n>0),team=candidate.teams[i];
      const plays=Array.isArray(summary.data.plays)?summary.data.plays:[];
-     if(plays.length&&plays.length<=5000)this.prepared={scoreKey:candidate.scoreKey,team,points:deltas[i],firstObservedAt:candidate.firstObservedAt,preparedAt:now,expiresAt:candidate.expiresAt,priorPlayIds:plays.map(p=>String(p.id||''))};
+     if(plays.length&&plays.length<=5000){
+      const c=summary.data.header.competitions[0],home=String(c.competitors.find(t=>t.homeAway==='home')?.team?.id||''),away=String(c.competitors.find(t=>t.homeAway==='away')?.team?.id||'');
+      const already=plays.filter(p=>p.scoringPlay===true&&String(p.team?.id)===team&&Number(p.scoreValue)===deltas[i]&&String(p.id||'').startsWith(event)&&home&&away&&home!==away&&candidate.teams.includes(home)&&candidate.teams.includes(away)&&p.homeScore!=null&&p.awayScore!=null&&Number(p.homeScore)===b.scores[candidate.teams.indexOf(home)]&&Number(p.awayScore)===b.scores[candidate.teams.indexOf(away)]);
+      // Score header and play list can arrive in different orders. Never count a
+      // play already present when preparing as an advance over that play.
+      const auditKey=candidate.scoreKey;
+      if(already.length){if(!this.preparationAudit.some(x=>x.scoreKey===auditKey&&x.outcome==='play_already_available'))audit(candidate,'play_already_available',{matchingPlays:already.length});}
+      else this.prepared={scoreKey:candidate.scoreKey,team,points:deltas[i],firstObservedAt:candidate.firstObservedAt,preparedAt:now,expiresAt:candidate.expiresAt,priorPlayIds:plays.map(p=>String(p.id||''))};
+     }
     }
    }
    this.previous={a,b};this.lastAt=now;
-   this.packet={ok:true,league,event,state:live?'in':a.state,baseline:!!baseline,observedAt:now,earlyScoreCandidate:candidate,preparedScore:this.prepared&&candidate?.scoreKey===this.prepared.scoreKey?{scoreKey:this.prepared.scoreKey,team:this.prepared.team,points:this.prepared.points,expiresAt:this.prepared.expiresAt,verifiedForDisplay:false}:null,confirmedPreparations:this.confirmed.slice(),matched:[...this.matched.values()].slice(-40),unmatched:[...this.observed.entries()].filter(([key])=>!this.matched.has(key)).slice(-40).map(([scoreKey,v])=>({scoreKey,...v,verifiedForDisplay:false})),fastEvents:false};
+   this.packet={ok:true,league,event,state:live?'in':a.state,baseline:!!baseline,observedAt:now,earlyScoreCandidate:candidate,preparedScore:this.prepared&&candidate?.scoreKey===this.prepared.scoreKey?{scoreKey:this.prepared.scoreKey,team:this.prepared.team,points:this.prepared.points,expiresAt:this.prepared.expiresAt,verifiedForDisplay:false}:null,confirmedPreparations:this.confirmed.slice(),preparationAudit:this.preparationAudit.slice(),matched:[...this.matched.values()].slice(-40),unmatched:[...this.observed.entries()].filter(([key])=>!this.matched.has(key)).slice(-40).map(([scoreKey,v])=>({scoreKey,...v,verifiedForDisplay:false})),fastEvents:false};
    this.until=now+(live?4000:60000);return this.packet;
   }catch(e){this.failureCode=e?.shadowCode||(/missing or ambiguous/.test(String(e?.message))?'game_missing':/identity|team|competition|summary/.test(String(e?.message))?'identity':'invalid_source');this.packet=null;this.reset();this.until=this.clock()+(/Upstream HTTP (403|429)/.test(String(e?.message))?300000:30000);throw Object.assign(e,{shadowCode:this.failureCode})}
  }
