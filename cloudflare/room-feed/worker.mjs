@@ -4,6 +4,8 @@ import {CoreRoomShadow} from '../specialist-preview/core-room-shadow.mjs';
 import {NhlGoalShadow} from '../specialist-preview/nhl-goal-shadow.mjs';
 import {ScoreboardLatencyShadow} from '../specialist-preview/scoreboard-latency-shadow.mjs';
 import {MlbScoreShadow} from '../specialist-preview/mlb-score-shadow.mjs';
+import {NbaScoreShadow} from '../specialist-preview/nba-score-shadow.mjs';
+const nbaShadowRoute=url=>/^\/nba-score-shadow\/(\d{5,15})$/.exec(url.pathname);
 const mlbShadowRoute=url=>/^\/mlb-score-shadow\/(\d{5,15})$/.exec(url.pathname);
 const scoreShadowRoute=url=>/^\/score-shadow\/(nfl|cfb|nba|cbb|wnba|nhl|mlb)\/(\d{5,15})$/.exec(url.pathname);
 const nhlShadowRoute=url=>/^\/nhl-goal-shadow\/(\d{5,15})$/.exec(url.pathname);
@@ -124,6 +126,7 @@ export class GameFeed {
     this.shadow = new CoreRoomShadow({read:readJson});
     this.scoreShadow=new ScoreboardLatencyShadow({read:readJson});
     this.mlbShadow=new MlbScoreShadow({read:readJson});
+    this.nbaShadow=new NbaScoreShadow({read:readJson});
     this.nhlShadow=new NhlGoalShadow({read:url=>url.startsWith('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=')?specialistSummary('nhl',new URL(url).searchParams.get('event')):readJson(url)});
     this.ready = ctx.blockConcurrencyWhile(async () => {
       this.saved = await ctx.storage.get('journal') || null;
@@ -206,6 +209,8 @@ export class GameFeed {
     const url = new URL(request.url);
     const official = officialRoute(url);
     if (official && request.method === 'GET') return this.officialNhl(official[1]);
+    const nbaShadow=nbaShadowRoute(url);
+    if(nbaShadow&&request.method==='GET'){try{return json(await this.nbaShadow.get(nbaShadow[1]));}catch{return json({ok:false,error:'nba_score_shadow_unavailable',fastEvents:false},503);}}
     const mlbShadow=mlbShadowRoute(url);
     if(mlbShadow&&request.method==='GET'){try{return json(await this.mlbShadow.get(mlbShadow[1]));}catch{return json({ok:false,error:'mlb_score_shadow_unavailable',fastEvents:false},503);}}
     const scoreShadow=scoreShadowRoute(url);
@@ -261,6 +266,8 @@ export default {
       if (!env.GAME_FEEDS) return json({ok:false,error:'feed_not_configured'},503);
       return env.GAME_FEEDS.get(env.GAME_FEEDS.idFromName('official-nhl:' + official[1])).fetch(request);
     }
+    const nbaShadow=nbaShadowRoute(url);
+    if(nbaShadow&&request.method==='GET'){if(!env.GAME_FEEDS)return json({ok:false,error:'feed_not_configured'},503);return env.GAME_FEEDS.get(env.GAME_FEEDS.idFromName('nba-score-shadow:'+nbaShadow[1])).fetch(request);}
     const mlbShadow=mlbShadowRoute(url);
     if(mlbShadow&&request.method==='GET'){if(!env.GAME_FEEDS)return json({ok:false,error:'feed_not_configured'},503);return env.GAME_FEEDS.get(env.GAME_FEEDS.idFromName('mlb-score-shadow:'+mlbShadow[1])).fetch(request);}
     const scoreShadow=scoreShadowRoute(url);
