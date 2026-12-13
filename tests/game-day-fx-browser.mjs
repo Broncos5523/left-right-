@@ -248,7 +248,11 @@ try{
   ['nhl','hat',3,'Goal','David Pastrnak scores wrist shot goal',10000],
   ['nhl','goal',1,'Goal','David Pastrnak scores wrist shot goal',8000,1300],
   ['nhl','pp',1,'Goal','David Pastrnak scores power play goal',5000,1300],
-  ['nhl','hat',3,'Goal','David Pastrnak scores wrist shot goal',10000,1300]
+  ['nhl','hat',3,'Goal','David Pastrnak scores wrist shot goal',10000,1300],
+  ['nfl','touchdown',6,'Rushing Touchdown','Courtland Sutton 12 Yd Run',8000,750],
+  ['nfl','fum',0,'Fumble Recovery','Fumble recovered by defense',8000,750],
+  ['cfb','fieldgoal',3,'Field Goal','Courtland Sutton 42 Yd Field Goal',8000,1200],
+  ['cfb','int',0,'Interception','Pass intercepted by defense',8000,1200]
  ].entries()){
   const [league,kind,points,type,description,duration,offset=0]=spec,ev=String(401999100+i),hockeyGame=league==='nhl',abbr=league==='cfb'?'ARIZ':'DEN';
   const baseData=hockeyGame?hockey({event:ev,score:kind==='hat'?2:0,plays:kind==='hat'?['first','second']:[]}):football({event:ev,league,abbr});
@@ -258,6 +262,7 @@ try{
    const side=['left','right','analytics'][j],assignment=hockeyGame?hockeyAssignment(side):footballAssignment(side);
    assignment.eventId=ev;if(side==='analytics')assignment.league=league==='cfb'?'NCAAF':league.toUpperCase();else assignment.game=league+'-'+ev;
    assignment.nhlGoalFX={enabled:true,analyticsOffsetMs:hockeyGame?offset:1300};
+   assignment.touchdownFX={enabled:true,nflAnalyticsOffsetMs:league==='nfl'?offset:league==='cfb'?750:2000,cfbAnalyticsOffsetMs:league==='cfb'?offset:league==='nfl'?1200:2000};
    await assign(pages[j],side,assignment);
   }
   await advance(pages,5000);
@@ -848,5 +853,19 @@ try{
  assert.ok(Object.values(savedCalibration.value).every(v=>v.analyticsOffsetMs===1300&&v.enabled===false));
  assert.equal(await phone.evaluate(()=>localStorage.getItem('mancave-nhl-analytics-offset-v1')),'1300');
  console.log('PASS live NHL calibration controller saves only NHL FX settings and retains enable state');
+ for(const side of ['left','right','analytics'])await phone.evaluate(({side,value})=>window.__MOCK_ASSIGN__['screens/'+side](value),{side,value:footballAssignment(side)});
+ await phone.locator('[data-td-offset="nflAnalyticsOffsetMs"]').selectOption('750');
+ await phone.locator('[data-td-offset="cfbAnalyticsOffsetMs"]').selectOption('1200');
+ await phone.locator('#tdfxSave').click();
+ await phone.waitForFunction(()=>window.__MOCK_WRITES__.length===11);
+ const footballCalibration=await phone.evaluate(()=>window.__MOCK_WRITES__.at(-1));
+ assert.deepEqual(Object.keys(footballCalibration.value),['left/touchdownFX','right/touchdownFX','analytics/touchdownFX']);
+ assert.ok(Object.values(footballCalibration.value).every(v=>v.nflAnalyticsOffsetMs===750&&v.cfbAnalyticsOffsetMs===1200&&v.delay===0&&v.enabled===true));
+ assert.equal(await phone.evaluate(()=>localStorage.getItem('mancave-nhl-analytics-offset-v1')),'1300');
+ await phone.evaluate(()=>window.ManCaveBridge.sendWingGame({league:'NFL',eventId:'401999003',away:{fullName:'Denver Broncos'},home:{fullName:'New York Jets'}},{left:true,right:false}));
+ const nextFootball=await phone.evaluate(()=>window.__MOCK_WRITES__.at(-1));
+ assert.equal(nextFootball.value.left.touchdownFX.nflAnalyticsOffsetMs,750);
+ assert.equal(nextFootball.value.left.touchdownFX.cfbAnalyticsOffsetMs,1200);
+ console.log('PASS independent NFL and NCAA Football live calibration persistence and future assignment; NHL unchanged');
 
 }finally{for(const ctx of contexts)await ctx.close();await browser.close();}
