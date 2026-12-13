@@ -230,6 +230,28 @@ test('official NHL object coalesces callers and keeps sports journal untouched',
  h.tick(30000);offline=false;assert.equal((await read()).status,200);assert.equal(h.disk.size,0);
 });
 
+test('official NHL identity fallback uses validated CDN and preserves official stats only',async t=>{
+ const game='401892893',official=2026020498,start='2026-12-10T02:30:00Z';
+ const raw={plays:[],header:{id:game,competitions:[{date:start,status:{type:{state:'in'}},competitors:[{homeAway:'away',team:{id:'18',abbreviation:'SJ'}},{homeAway:'home',team:{id:'8',abbreviation:'LA'}}]}]}};
+ const nhl={id:official,startTimeUTC:start,awayTeam:{abbrev:'SJS'},homeTeam:{abbrev:'LAK'}};
+ const h=harness(t);let calls=[],denied=false;
+ h.source(async url=>{
+  calls.push(url);
+  if(url.includes('summary?event='))return new Response('',{status:403});
+  if(url.includes('cdn.espn.com/core/nhl/'))return json({gamepackageJSON:raw});
+  if(url.includes('/schedule/'))return json({gameWeek:[{games:[nhl]}]});
+  if(url.endsWith('/play-by-play'))return denied?new Response('',{status:403}):json({...nhl,plays:[{eventId:1}],gameState:'LIVE'});
+  if(url.endsWith('/boxscore'))return json({...nhl,playerByGameStats:{}});
+  if(url.endsWith('/right-rail'))return json({teamGameStats:[]});
+  throw Error('unexpected URL');
+ });
+ const obj=new GameFeed(h.context()),read=()=>obj.fetch(request('/nhl-official/'+game));
+ const first=await read();assert.equal(first.status,200);const p=await first.json();
+ assert.equal(p.nhlId,String(official));assert.equal(p.source,'nhl-official');assert.equal(p.play.plays[0].eventId,1);assert.equal(calls.length,6);assert.equal(h.disk.size,0);
+ h.tick(15000);denied=true;const failure=await read();assert.equal(failure.status,503);assert.equal((await failure.json()).reason,'official_http_403');
+ const count=calls.length;h.tick(30000);assert.equal((await read()).status,503);assert.equal(calls.length,count);
+});
+ 
 test('Core shadow routes are isolated, read-only and restricted to NBA/NFL',async()=>{
  const calls=[],env={GAME_FEEDS:{idFromName:x=>x,get:id=>({fetch:async()=>{calls.push(id);return json({id})}})}};
  for(const path of ['/core-shadow/nba/'+event,'/core-shadow/nfl/'+event,'/feed/nba/'+event])assert.equal((await worker.fetch(request(path),env)).status,200);
