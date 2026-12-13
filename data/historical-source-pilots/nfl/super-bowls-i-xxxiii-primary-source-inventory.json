@@ -1,0 +1,672 @@
+{
+  "schema": "mcsb.nfl.historical-superbowl-primary-source-inventory.v1",
+  "status": "source_discovery_and_review",
+  "sourceCommit": "9dfb268f9ed9a3fe5c4f09d3ad728f5bf5c4d0a8",
+  "indexUrl": "https://football-austria.com/super-bowl-champions/",
+  "notes": [
+    "All 33 individual archive links resolved as PDFs in web retrieval; page counts recorded. Only explicitly listed pages were visually inspected. Existence does not establish completeness, availability of every statistic, or reproduction permission. No PDF copies committed. Some scan documents explicitly restrict reuse; source rights review pending. Original XXIX defensive page confirms a column interpretation error and two misassigned tackles in prior staging; corrections are candidates, not overwrites.",
+    "PFRA gamebooks archive requires membership; no purchase made.",
+    "Archive index incorrectly lists Super Bowl I score as 33-10; scanned original shows 35-10. Use game-level documents rather than index score."
+  ],
+  "alternativeSources": [
+    {
+      "url": "https://www.profootballresearchers.com/gamebooks-committee.html",
+      "access": "membership_required",
+      "action": "not_purchased"
+    }
+  ],
+  "counts": {
+    "resolvedPdfLinks": 33,
+    "pages": 445,
+    "documentsVisuallySampled": 5,
+    "primaryCorrectionCandidates": 8,
+    "certifiedCompleteBoxes": 0
+  },
+  "games": [
+    {
+      "superBowl": 1,
+      "gameId": "early-1967-01-15-KC-GB",
+      "season": 1966,
+      "date": "1967-01-15",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-i-iv-starting-lineups-staging.json",
+        "sha": "cbaa9a514d6e677378a29095fe4b81e0f2830a40"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb1/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB1.pdf",
+      "pdfPages": 10,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [
+        1
+      ],
+      "extractionStatus": "pending",
+      "documentType": "historical_scoring_sheet"
+    },
+    {
+      "superBowl": 2,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "season": 1967,
+      "date": "1968-01-14",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-i-iv-starting-lineups-staging.json",
+        "sha": "cbaa9a514d6e677378a29095fe4b81e0f2830a40"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb2/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB2.pdf",
+      "pdfPages": 14,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 3,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "season": 1968,
+      "date": "1969-01-12",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-i-iv-starting-lineups-staging.json",
+        "sha": "cbaa9a514d6e677378a29095fe4b81e0f2830a40"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb3/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB3.pdf",
+      "pdfPages": 16,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 4,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "season": 1969,
+      "date": "1970-01-11",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-i-iv-starting-lineups-staging.json",
+        "sha": "cbaa9a514d6e677378a29095fe4b81e0f2830a40"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb4/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB4.pdf",
+      "pdfPages": 16,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 5,
+      "gameId": "early-1971-01-17-DAL-IND",
+      "season": 1970,
+      "date": "1971-01-17",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-v-x-starting-lineups-staging.json",
+        "sha": "dc0ee2b4fe11155eb492f37ab1bd75f95c76df92"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb5/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB5.pdf",
+      "pdfPages": 15,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 6,
+      "gameId": "early-1972-01-16-MIA-DAL",
+      "season": 1971,
+      "date": "1972-01-16",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-v-x-starting-lineups-staging.json",
+        "sha": "dc0ee2b4fe11155eb492f37ab1bd75f95c76df92"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb6/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB6.pdf",
+      "pdfPages": 16,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 7,
+      "gameId": "early-1973-01-14-WSH-MIA",
+      "season": 1972,
+      "date": "1973-01-14",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-v-x-starting-lineups-staging.json",
+        "sha": "dc0ee2b4fe11155eb492f37ab1bd75f95c76df92"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb7/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB7.pdf",
+      "pdfPages": 16,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 8,
+      "gameId": "early-1974-01-13-MIN-MIA",
+      "season": 1973,
+      "date": "1974-01-13",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-v-x-starting-lineups-staging.json",
+        "sha": "dc0ee2b4fe11155eb492f37ab1bd75f95c76df92"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb8/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB8.pdf",
+      "pdfPages": 15,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 9,
+      "gameId": "early-1975-01-12-PIT-MIN",
+      "season": 1974,
+      "date": "1975-01-12",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-v-x-starting-lineups-staging.json",
+        "sha": "dc0ee2b4fe11155eb492f37ab1bd75f95c76df92"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb9/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB9.pdf",
+      "pdfPages": 16,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 10,
+      "gameId": "early-1976-01-18-PIT-DAL",
+      "season": 1975,
+      "date": "1976-01-18",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-v-x-starting-lineups-staging.json",
+        "sha": "dc0ee2b4fe11155eb492f37ab1bd75f95c76df92"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb10/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB10.pdf",
+      "pdfPages": 16,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 11,
+      "gameId": "early-1977-01-09-OAK-MIN",
+      "season": 1976,
+      "date": "1977-01-09",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-xi-xv-starting-lineups-staging.json",
+        "sha": "f2421fd79d41e95e4517784a1e4eec3161825afc"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb11/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB11.pdf",
+      "pdfPages": 16,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 12,
+      "gameId": "early-1978-01-15-DEN-DAL",
+      "season": 1977,
+      "date": "1978-01-15",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-xi-xv-starting-lineups-staging.json",
+        "sha": "f2421fd79d41e95e4517784a1e4eec3161825afc"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb12/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB12.pdf",
+      "pdfPages": 16,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [
+        1
+      ],
+      "extractionStatus": "pending",
+      "documentType": "NFL_game_summary"
+    },
+    {
+      "superBowl": 13,
+      "gameId": "early-1979-01-21-PIT-DAL",
+      "season": 1978,
+      "date": "1979-01-21",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-xi-xv-starting-lineups-staging.json",
+        "sha": "f2421fd79d41e95e4517784a1e4eec3161825afc"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb13/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB13.pdf",
+      "pdfPages": 19,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 14,
+      "gameId": "early-1980-01-20-LAR-PIT",
+      "season": 1979,
+      "date": "1980-01-20",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-xi-xv-starting-lineups-staging.json",
+        "sha": "f2421fd79d41e95e4517784a1e4eec3161825afc"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb14/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB14.pdf",
+      "pdfPages": 14,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 15,
+      "gameId": "early-1981-01-25-OAK-PHI",
+      "season": 1980,
+      "date": "1981-01-25",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-xi-xv-starting-lineups-staging.json",
+        "sha": "f2421fd79d41e95e4517784a1e4eec3161825afc"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb15/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB15.pdf",
+      "pdfPages": 16,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 16,
+      "gameId": "early-1982-01-24-SF-CIN",
+      "season": 1981,
+      "date": "1982-01-24",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-xvi-xx-starting-lineups-staging.json",
+        "sha": "c6e6c4f7b0e465ce6d67c4cb1e30d529d1aa9241"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb16/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB16.pdf",
+      "pdfPages": 16,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 17,
+      "gameId": "early-1983-01-30-WSH-MIA",
+      "season": 1982,
+      "date": "1983-01-30",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-xvi-xx-starting-lineups-staging.json",
+        "sha": "c6e6c4f7b0e465ce6d67c4cb1e30d529d1aa9241"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb17/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB17.pdf",
+      "pdfPages": 16,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 18,
+      "gameId": "early-1984-01-22-WSH-OAK",
+      "season": 1983,
+      "date": "1984-01-22",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-xvi-xx-starting-lineups-staging.json",
+        "sha": "c6e6c4f7b0e465ce6d67c4cb1e30d529d1aa9241"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb18/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB18.pdf",
+      "pdfPages": 12,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 19,
+      "gameId": "early-1985-01-20-SF-MIA",
+      "season": 1984,
+      "date": "1985-01-20",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-xvi-xx-starting-lineups-staging.json",
+        "sha": "c6e6c4f7b0e465ce6d67c4cb1e30d529d1aa9241"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb19/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB19.pdf",
+      "pdfPages": 12,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 20,
+      "gameId": "early-1986-01-26-NE-CHI",
+      "season": 1985,
+      "date": "1986-01-26",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-xvi-xx-starting-lineups-staging.json",
+        "sha": "c6e6c4f7b0e465ce6d67c4cb1e30d529d1aa9241"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb20/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB20.pdf",
+      "pdfPages": 12,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 21,
+      "gameId": "early-1987-01-25-NYG-DEN",
+      "season": 1986,
+      "date": "1987-01-25",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-xxi-xxv-starting-lineups-staging.json",
+        "sha": "b6f165d2e0d147aa4d5ef487ac6f5a22e02cfe25"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb21/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB21.pdf",
+      "pdfPages": 12,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 22,
+      "gameId": "early-1988-01-31-WSH-DEN",
+      "season": 1987,
+      "date": "1988-01-31",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-xxi-xxv-starting-lineups-staging.json",
+        "sha": "b6f165d2e0d147aa4d5ef487ac6f5a22e02cfe25"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb22/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB22.pdf",
+      "pdfPages": 12,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 23,
+      "gameId": "early-1989-01-22-SF-CIN",
+      "season": 1988,
+      "date": "1989-01-22",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-xxi-xxv-starting-lineups-staging.json",
+        "sha": "b6f165d2e0d147aa4d5ef487ac6f5a22e02cfe25"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb23/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB23.pdf",
+      "pdfPages": 12,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 24,
+      "gameId": "early-1990-01-28-SF-DEN",
+      "season": 1989,
+      "date": "1990-01-28",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-xxi-xxv-starting-lineups-staging.json",
+        "sha": "b6f165d2e0d147aa4d5ef487ac6f5a22e02cfe25"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb24/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB24.pdf",
+      "pdfPages": 11,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 25,
+      "gameId": "early-1991-01-27-NYG-BUF",
+      "season": 1990,
+      "date": "1991-01-27",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-xxi-xxv-starting-lineups-staging.json",
+        "sha": "b6f165d2e0d147aa4d5ef487ac6f5a22e02cfe25"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb25/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB25.pdf",
+      "pdfPages": 11,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 26,
+      "gameId": "early-1992-01-26-WSH-BUF",
+      "season": 1991,
+      "date": "1992-01-26",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-xxvi-xxx-starting-lineups-staging.json",
+        "sha": "d1a8c5868ad0f156e786a1213cf554233079dcf0"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb26/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB26.pdf",
+      "pdfPages": 13,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 27,
+      "gameId": "early-1993-01-31-DAL-BUF",
+      "season": 1992,
+      "date": "1993-01-31",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-xxvi-xxx-starting-lineups-staging.json",
+        "sha": "d1a8c5868ad0f156e786a1213cf554233079dcf0"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb27/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB27.pdf",
+      "pdfPages": 12,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 28,
+      "gameId": "early-1994-01-30-DAL-BUF",
+      "season": 1993,
+      "date": "1994-01-30",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-xxvi-xxx-starting-lineups-staging.json",
+        "sha": "d1a8c5868ad0f156e786a1213cf554233079dcf0"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb28/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB28.pdf",
+      "pdfPages": 10,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 29,
+      "gameId": "early-1995-01-29-SF-LAC",
+      "season": 1994,
+      "date": "1995-01-29",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-xxvi-xxx-starting-lineups-staging.json",
+        "sha": "d1a8c5868ad0f156e786a1213cf554233079dcf0"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb29/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB29.pdf",
+      "pdfPages": 11,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [
+        10
+      ],
+      "extractionStatus": "partial_staged_prior_batch",
+      "documentType": "NFL_defensive_statistics"
+    },
+    {
+      "superBowl": 30,
+      "gameId": "early-1996-01-28-PIT-DAL",
+      "season": 1995,
+      "date": "1996-01-28",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-xxvi-xxx-starting-lineups-staging.json",
+        "sha": "d1a8c5868ad0f156e786a1213cf554233079dcf0"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb30/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB30.pdf",
+      "pdfPages": 10,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 31,
+      "gameId": "early-1997-01-26-NE-GB",
+      "season": 1996,
+      "date": "1997-01-26",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-xxxi-xxxiii-starting-lineups-staging.json",
+        "sha": "ae6d18b30067d03e48a25c6c66a9390b6c94c9e1"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb31/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB31.pdf",
+      "pdfPages": 10,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [],
+      "extractionStatus": "pending",
+      "documentType": "unclassified_scan"
+    },
+    {
+      "superBowl": 32,
+      "gameId": "early-1998-01-25-GB-DEN",
+      "season": 1997,
+      "date": "1998-01-25",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-xxxi-xxxiii-starting-lineups-staging.json",
+        "sha": "ae6d18b30067d03e48a25c6c66a9390b6c94c9e1"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb32/",
+      "pdfUrl": "https://football-austria.com/wp-content/uploads/2021/02/SB32.pdf",
+      "pdfPages": 11,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [
+        1,
+        10
+      ],
+      "extractionStatus": "pending",
+      "documentType": "stat_book"
+    },
+    {
+      "superBowl": 33,
+      "gameId": "early-1999-01-31-DEN-ATL",
+      "season": 1998,
+      "date": "1999-01-31",
+      "priorLineupSource": {
+        "path": "data/historical-source-pilots/nfl/super-bowls-xxxi-xxxiii-starting-lineups-staging.json",
+        "sha": "ae6d18b30067d03e48a25c6c66a9390b6c94c9e1"
+      },
+      "archiveLink": "https://football-austria.com/super-bowl-champions/sb33/",
+      "pdfUrl": null,
+      "pdfPages": 11,
+      "pdfResolved": true,
+      "visuallyInspectedPages": [
+        1,
+        10
+      ],
+      "extractionStatus": "pending",
+      "documentType": "game_summary_and_postgame_quotes"
+    }
+  ],
+  "corrections": [
+    {
+      "superBowl": 29,
+      "team": "SD",
+      "sourcePlayerLabel": "L.Bush",
+      "metric": "special_teams_blocks",
+      "previous": 1,
+      "primary": 0,
+      "page": 10
+    },
+    {
+      "superBowl": 29,
+      "team": "SD",
+      "sourcePlayerLabel": "L.Bush",
+      "metric": "special_teams_fumble_recoveries",
+      "previous": null,
+      "primary": 1,
+      "page": 10
+    },
+    {
+      "superBowl": 29,
+      "team": "SD",
+      "metric": "special_teams_blocks",
+      "previous": 1,
+      "primary": 0,
+      "page": 10
+    },
+    {
+      "superBowl": 29,
+      "team": "SD",
+      "metric": "special_teams_fumble_recoveries",
+      "previous": null,
+      "primary": 1,
+      "page": 10
+    },
+    {
+      "superBowl": 29,
+      "team": "SD",
+      "sourcePlayerLabel": "R.Harmon",
+      "metric": "special_teams_tackles",
+      "previous": 0,
+      "primary": 1,
+      "page": 10
+    },
+    {
+      "superBowl": 29,
+      "team": "SD",
+      "sourcePlayerLabel": "R.Harmon",
+      "metric": "miscellaneous_tackles",
+      "previous": 1,
+      "primary": 0,
+      "page": 10
+    },
+    {
+      "superBowl": 29,
+      "team": "SD",
+      "sourcePlayerLabel": "R.Harrison",
+      "metric": "special_teams_tackles",
+      "previous": 1,
+      "primary": 0,
+      "page": 10
+    },
+    {
+      "superBowl": 29,
+      "team": "SD",
+      "sourcePlayerLabel": "R.Harrison",
+      "metric": "miscellaneous_tackles",
+      "previous": 0,
+      "primary": 1,
+      "page": 10
+    }
+  ]
+}
