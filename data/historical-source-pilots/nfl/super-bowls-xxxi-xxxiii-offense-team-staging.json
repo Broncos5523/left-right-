@@ -1,0 +1,1809 @@
+{
+  "schema": "mcsb.nfl.historical-superbowl-offense-pilot.v1",
+  "status": "source_review_staging",
+  "productionIntegrated": false,
+  "officialRecordEligible": false,
+  "notes": [
+    "Numeric facts from inspected Wikipedia team and individual statistical tables. Source URLs retained. Missing categories omitted; explicit zero receiving lines retained. Prior Broncos player-game records reconciled by existing research IDs and exact game IDs; overlapping fields excluded from incremental counts. Primary source and rights review pending. No production overwrite or full box score claim."
+  ],
+  "counts": {
+    "games": 3,
+    "playerGameRows": 54,
+    "previousPlayerGameRows": 9,
+    "newPlayerGameRows": 45,
+    "teamGameRows": 6,
+    "playerValues": 354,
+    "overlapValues": 43,
+    "teamValues": 96,
+    "checksPassed": 75,
+    "checksFlagged": 0,
+    "overlapConflicts": 0,
+    "completeBoxscoresAdded": 0,
+    "newPlayerValues": 311
+  },
+  "games": [
+    {
+      "gameId": "early-1997-01-26-NE-GB",
+      "season": 1996,
+      "date": "1997-01-26",
+      "phase": "POST",
+      "competition": "NFL Super Bowl",
+      "superBowl": 31,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1996.json",
+      "scheduleBlobSha": "e562b571e14ef744f0bb7ca44688d5b26fe2b97d",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Super_Bowl_XXXI",
+      "players": [
+        {
+          "name": "Drew Bledsoe",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 25,
+            "attempts": 48,
+            "passing_yards": 253,
+            "passing_tds": 2,
+            "passing_interceptions": 4,
+            "passer_rating": 46.6,
+            "carries": 1,
+            "rushing_yards": 1,
+            "rushing_tds": 0,
+            "rushing_long": 1
+          }
+        },
+        {
+          "name": "Curtis Martin",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 11,
+            "rushing_yards": 42,
+            "rushing_tds": 1,
+            "rushing_long": 18,
+            "receptions": 3,
+            "receiving_yards": 28,
+            "receiving_tds": 0,
+            "receiving_long": 20,
+            "targets": 5
+          }
+        },
+        {
+          "name": "Dave Meggett",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 0,
+            "rushing_tds": 0,
+            "rushing_long": 0,
+            "receptions": 3,
+            "receiving_yards": 8,
+            "receiving_tds": 0,
+            "receiving_long": 5,
+            "targets": 6
+          }
+        },
+        {
+          "name": "Ben Coates",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 6,
+            "receiving_yards": 67,
+            "receiving_tds": 1,
+            "receiving_long": 19,
+            "targets": 8
+          }
+        },
+        {
+          "name": "Terry Glenn",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 62,
+            "receiving_tds": 0,
+            "receiving_long": 44,
+            "targets": 7
+          }
+        },
+        {
+          "name": "Keith Byars",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 42,
+            "receiving_tds": 1,
+            "receiving_long": 32,
+            "targets": 7
+          }
+        },
+        {
+          "name": "Shawn Jefferson",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 34,
+            "receiving_tds": 0,
+            "receiving_long": 14,
+            "targets": 8
+          }
+        },
+        {
+          "name": "Vincent Brisby",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 12,
+            "receiving_tds": 0,
+            "receiving_long": 7,
+            "targets": 4
+          }
+        },
+        {
+          "name": "Brett Favre",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 14,
+            "attempts": 27,
+            "passing_yards": 246,
+            "passing_tds": 2,
+            "passing_interceptions": 0,
+            "passer_rating": 107.9,
+            "carries": 4,
+            "rushing_yards": 12,
+            "rushing_tds": 1,
+            "rushing_long": 12
+          }
+        },
+        {
+          "name": "Dorsey Levens",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 14,
+            "rushing_yards": 61,
+            "rushing_tds": 0,
+            "rushing_long": 12,
+            "receptions": 3,
+            "receiving_yards": 23,
+            "receiving_tds": 0,
+            "receiving_long": 14,
+            "targets": 5
+          }
+        },
+        {
+          "name": "Edgar Bennett",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 17,
+            "rushing_yards": 40,
+            "rushing_tds": 0,
+            "rushing_long": 10,
+            "receptions": 1,
+            "receiving_yards": 4,
+            "receiving_tds": 0,
+            "receiving_long": 4,
+            "targets": 1
+          }
+        },
+        {
+          "name": "William Henderson",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 2,
+            "rushing_tds": 0,
+            "rushing_long": 2,
+            "receptions": 2,
+            "receiving_yards": 14,
+            "receiving_tds": 0,
+            "receiving_long": 8,
+            "targets": 2
+          }
+        },
+        {
+          "name": "Antonio Freeman",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 105,
+            "receiving_tds": 1,
+            "receiving_long": 81,
+            "targets": 6
+          }
+        },
+        {
+          "name": "Andre Rison",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 77,
+            "receiving_tds": 1,
+            "receiving_long": 54,
+            "targets": 7
+          }
+        },
+        {
+          "name": "Mark Chmura",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 13,
+            "receiving_tds": 0,
+            "receiving_long": 8,
+            "targets": 3
+          }
+        },
+        {
+          "name": "Keith Jackson",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 10,
+            "receiving_tds": 0,
+            "receiving_long": 10,
+            "targets": 2
+          }
+        },
+        {
+          "name": "Terry Mickens",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "receiving_long": 0,
+            "targets": 1
+          }
+        }
+      ],
+      "teams": [
+        {
+          "team": "NE",
+          "league": "NFL",
+          "archiveTeamCode": "NE",
+          "stats": {
+            "points": 21,
+            "first_downs": 16,
+            "carries": 13,
+            "rushing_yards": 43,
+            "completions": 25,
+            "attempts": 48,
+            "passing_interceptions": 4,
+            "sacks_taken": 5,
+            "sack_yards_lost": 39,
+            "net_passing_yards": 214,
+            "total_net_yards": 257,
+            "third_down_conversions": 4,
+            "third_down_attempts": 14,
+            "penalties": 2,
+            "penalty_yards": 22,
+            "possession_seconds": 1545
+          }
+        },
+        {
+          "team": "GB",
+          "league": "NFL",
+          "archiveTeamCode": "GB",
+          "stats": {
+            "points": 35,
+            "first_downs": 16,
+            "carries": 36,
+            "rushing_yards": 115,
+            "completions": 14,
+            "attempts": 27,
+            "passing_interceptions": 0,
+            "sacks_taken": 5,
+            "sack_yards_lost": 38,
+            "net_passing_yards": 208,
+            "total_net_yards": 323,
+            "third_down_conversions": 3,
+            "third_down_attempts": 15,
+            "penalties": 3,
+            "penalty_yards": 41,
+            "possession_seconds": 2055
+          }
+        }
+      ],
+      "checks": [
+        {
+          "team": "NE",
+          "metric": "rush_attempts",
+          "actual": 13,
+          "expected": 13,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "rush_yards",
+          "actual": 43,
+          "expected": 43,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "pass_completions",
+          "actual": 25,
+          "expected": 25,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "pass_attempts",
+          "actual": 48,
+          "expected": 48,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "pass_interceptions",
+          "actual": 4,
+          "expected": 4,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "net_passing",
+          "actual": 214,
+          "expected": 214,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "receiving_yards",
+          "actual": 253,
+          "expected": 253,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "receptions",
+          "actual": 25,
+          "expected": 25,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "receiving_tds",
+          "actual": 2,
+          "expected": 2,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "net_total",
+          "actual": 257,
+          "expected": 257,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "score",
+          "actual": 21,
+          "expected": 21,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "targets_not_exceed_pass_attempts",
+          "actual": 45,
+          "expected": 48,
+          "comparison": "<=",
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "rush_attempts",
+          "actual": 36,
+          "expected": 36,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "rush_yards",
+          "actual": 115,
+          "expected": 115,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "pass_completions",
+          "actual": 14,
+          "expected": 14,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "pass_attempts",
+          "actual": 27,
+          "expected": 27,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "pass_interceptions",
+          "actual": 0,
+          "expected": 0,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "net_passing",
+          "actual": 208,
+          "expected": 208,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "receiving_yards",
+          "actual": 246,
+          "expected": 246,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "receptions",
+          "actual": 14,
+          "expected": 14,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "receiving_tds",
+          "actual": 2,
+          "expected": 2,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "net_total",
+          "actual": 323,
+          "expected": 323,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "score",
+          "actual": 35,
+          "expected": 35,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "targets_not_exceed_pass_attempts",
+          "actual": 27,
+          "expected": 27,
+          "comparison": "<=",
+          "match": true
+        },
+        {
+          "metric": "possession_total",
+          "actual": 3600,
+          "expected": 3600,
+          "match": true
+        }
+      ],
+      "reviewFlags": []
+    },
+    {
+      "gameId": "early-1998-01-25-GB-DEN",
+      "season": 1997,
+      "date": "1998-01-25",
+      "phase": "POST",
+      "competition": "NFL Super Bowl",
+      "superBowl": 32,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1997.json",
+      "scheduleBlobSha": "beccccd222d72b3afb920b76bcba9259460cca19",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Super_Bowl_XXXII",
+      "players": [
+        {
+          "name": "Brett Favre",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 25,
+            "attempts": 42,
+            "passing_yards": 256,
+            "passing_tds": 3,
+            "passing_interceptions": 1,
+            "passer_rating": 91
+          }
+        },
+        {
+          "name": "Dorsey Levens",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 19,
+            "rushing_yards": 90,
+            "rushing_tds": 0,
+            "rushing_long": 16,
+            "receptions": 6,
+            "receiving_yards": 56,
+            "receiving_tds": 0,
+            "receiving_long": 22,
+            "targets": 6
+          }
+        },
+        {
+          "name": "Robert Brooks",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 5,
+            "rushing_tds": 0,
+            "rushing_long": 5,
+            "receptions": 3,
+            "receiving_yards": 16,
+            "receiving_tds": 0,
+            "receiving_long": 10,
+            "targets": 11
+          }
+        },
+        {
+          "name": "Antonio Freeman",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 9,
+            "receiving_yards": 126,
+            "receiving_tds": 2,
+            "receiving_long": 27,
+            "targets": 13
+          }
+        },
+        {
+          "name": "Mark Chmura",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 43,
+            "receiving_tds": 1,
+            "receiving_long": 21,
+            "targets": 5
+          }
+        },
+        {
+          "name": "William Henderson",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 9,
+            "receiving_tds": 0,
+            "receiving_long": 7,
+            "targets": 4
+          }
+        },
+        {
+          "name": "Terry Mickens",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 6,
+            "receiving_tds": 0,
+            "receiving_long": 6,
+            "targets": 1
+          }
+        },
+        {
+          "name": "Derrick Mayes",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "receiving_long": 0,
+            "targets": 2
+          }
+        },
+        {
+          "name": "John Elway",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 12,
+            "attempts": 22,
+            "passing_yards": 123,
+            "passing_tds": 0,
+            "passing_interceptions": 1,
+            "passer_rating": 51.9,
+            "carries": 5,
+            "rushing_yards": 17,
+            "rushing_tds": 1,
+            "rushing_long": 10
+          },
+          "localResearchId": "john-elway",
+          "overlap": {
+            "sourcePath": "data/historical-source-pilots/nfl/john-elway-postseason-player-games-1983-1998.json",
+            "sourceBlobSha": "196b8278d59fc2b3e4da1e63abef30cce808018d",
+            "existingFields": [
+              {
+                "metric": "completions",
+                "prior": 12,
+                "current": 12,
+                "match": true
+              },
+              {
+                "metric": "attempts",
+                "prior": 22,
+                "current": 22,
+                "match": true
+              },
+              {
+                "metric": "passing_yards",
+                "prior": 123,
+                "current": 123,
+                "match": true
+              },
+              {
+                "metric": "passing_tds",
+                "prior": 0,
+                "current": 0,
+                "match": true
+              },
+              {
+                "metric": "passing_interceptions",
+                "prior": 1,
+                "current": 1,
+                "match": true
+              },
+              {
+                "metric": "carries",
+                "prior": 5,
+                "current": 5,
+                "match": true
+              },
+              {
+                "metric": "rushing_yards",
+                "prior": 17,
+                "current": 17,
+                "match": true
+              },
+              {
+                "metric": "rushing_tds",
+                "prior": 1,
+                "current": 1,
+                "match": true
+              }
+            ],
+            "policy": "do_not_import_duplicate; review conflicts before merge"
+          }
+        },
+        {
+          "name": "Terrell Davis",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 30,
+            "rushing_yards": 157,
+            "rushing_tds": 3,
+            "rushing_long": 27,
+            "receptions": 2,
+            "receiving_yards": 8,
+            "receiving_tds": 0,
+            "receiving_long": 4,
+            "targets": 3
+          },
+          "localResearchId": "terrell-davis",
+          "overlap": {
+            "sourcePath": "data/historical-source-pilots/nfl/broncos-postseason-player-games-1996-1998.json",
+            "sourceBlobSha": "44540036a38894959fddf2f060390dac8df308ab",
+            "existingFields": [
+              {
+                "metric": "carries",
+                "prior": 30,
+                "current": 30,
+                "match": true
+              },
+              {
+                "metric": "rushing_yards",
+                "prior": 157,
+                "current": 157,
+                "match": true
+              },
+              {
+                "metric": "rushing_tds",
+                "prior": 3,
+                "current": 3,
+                "match": true
+              },
+              {
+                "metric": "receptions",
+                "prior": 2,
+                "current": 2,
+                "match": true
+              },
+              {
+                "metric": "receiving_yards",
+                "prior": 8,
+                "current": 8,
+                "match": true
+              },
+              {
+                "metric": "receiving_tds",
+                "prior": 0,
+                "current": 0,
+                "match": true
+              }
+            ],
+            "policy": "do_not_import_duplicate; review conflicts before merge"
+          }
+        },
+        {
+          "name": "Vaughn Hebron",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 3,
+            "rushing_yards": 3,
+            "rushing_tds": 0,
+            "rushing_long": 2,
+            "receptions": 1,
+            "receiving_yards": 5,
+            "receiving_tds": 0,
+            "receiving_long": 5,
+            "targets": 2
+          }
+        },
+        {
+          "name": "Howard Griffith",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 2,
+            "rushing_tds": 0,
+            "rushing_long": 2,
+            "receptions": 1,
+            "receiving_yards": 23,
+            "receiving_tds": 0,
+            "receiving_long": 23,
+            "targets": 2
+          }
+        },
+        {
+          "name": "Shannon Sharpe",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 38,
+            "receiving_tds": 0,
+            "receiving_long": 12,
+            "targets": 5
+          },
+          "localResearchId": "shannon-sharpe",
+          "overlap": {
+            "sourcePath": "data/historical-source-pilots/nfl/broncos-postseason-player-games-1996-1998.json",
+            "sourceBlobSha": "44540036a38894959fddf2f060390dac8df308ab",
+            "existingFields": [
+              {
+                "metric": "receptions",
+                "prior": 5,
+                "current": 5,
+                "match": true
+              },
+              {
+                "metric": "receiving_yards",
+                "prior": 38,
+                "current": 38,
+                "match": true
+              },
+              {
+                "metric": "receiving_tds",
+                "prior": 0,
+                "current": 0,
+                "match": true
+              }
+            ],
+            "policy": "do_not_import_duplicate; review conflicts before merge"
+          }
+        },
+        {
+          "name": "Ed McCaffrey",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 45,
+            "receiving_tds": 0,
+            "receiving_long": 36,
+            "targets": 3
+          },
+          "localResearchId": "ed-mccaffrey",
+          "overlap": {
+            "sourcePath": "data/historical-source-pilots/nfl/smith-mccaffrey-postseason-reconciliation.json",
+            "sourceBlobSha": "11394f295968247b485edf743f637079191bdd58",
+            "existingFields": [
+              {
+                "metric": "receptions",
+                "prior": 2,
+                "current": 2,
+                "match": true
+              },
+              {
+                "metric": "receiving_yards",
+                "prior": 45,
+                "current": 45,
+                "match": true
+              },
+              {
+                "metric": "receiving_tds",
+                "prior": 0,
+                "current": 0,
+                "match": true
+              }
+            ],
+            "policy": "do_not_import_duplicate; review conflicts before merge"
+          }
+        },
+        {
+          "name": "Dwayne Carswell",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 4,
+            "receiving_tds": 0,
+            "receiving_long": 4,
+            "targets": 1
+          }
+        },
+        {
+          "name": "Rod Smith",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "receiving_long": 0,
+            "targets": 3
+          },
+          "localResearchId": "rod-smith"
+        },
+        {
+          "name": "Willie Green",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "receiving_long": 0,
+            "targets": 3
+          }
+        }
+      ],
+      "teams": [
+        {
+          "team": "GB",
+          "league": "NFL",
+          "archiveTeamCode": "GB",
+          "stats": {
+            "points": 24,
+            "first_downs": 21,
+            "carries": 20,
+            "rushing_yards": 95,
+            "completions": 25,
+            "attempts": 42,
+            "passing_interceptions": 1,
+            "sacks_taken": 1,
+            "sack_yards_lost": 1,
+            "net_passing_yards": 255,
+            "total_net_yards": 350,
+            "third_down_conversions": 5,
+            "third_down_attempts": 14,
+            "penalties": 9,
+            "penalty_yards": 59,
+            "possession_seconds": 1655
+          }
+        },
+        {
+          "team": "DEN",
+          "league": "NFL",
+          "archiveTeamCode": "DEN",
+          "stats": {
+            "points": 31,
+            "first_downs": 21,
+            "carries": 39,
+            "rushing_yards": 179,
+            "completions": 12,
+            "attempts": 22,
+            "passing_interceptions": 1,
+            "sacks_taken": 0,
+            "sack_yards_lost": 0,
+            "net_passing_yards": 123,
+            "total_net_yards": 302,
+            "third_down_conversions": 5,
+            "third_down_attempts": 10,
+            "penalties": 7,
+            "penalty_yards": 65,
+            "possession_seconds": 1945
+          }
+        }
+      ],
+      "checks": [
+        {
+          "team": "GB",
+          "metric": "rush_attempts",
+          "actual": 20,
+          "expected": 20,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "rush_yards",
+          "actual": 95,
+          "expected": 95,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "pass_completions",
+          "actual": 25,
+          "expected": 25,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "pass_attempts",
+          "actual": 42,
+          "expected": 42,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "pass_interceptions",
+          "actual": 1,
+          "expected": 1,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "net_passing",
+          "actual": 255,
+          "expected": 255,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "receiving_yards",
+          "actual": 256,
+          "expected": 256,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "receptions",
+          "actual": 25,
+          "expected": 25,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "receiving_tds",
+          "actual": 3,
+          "expected": 3,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "net_total",
+          "actual": 350,
+          "expected": 350,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "score",
+          "actual": 24,
+          "expected": 24,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "targets_not_exceed_pass_attempts",
+          "actual": 42,
+          "expected": 42,
+          "comparison": "<=",
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "rush_attempts",
+          "actual": 39,
+          "expected": 39,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "rush_yards",
+          "actual": 179,
+          "expected": 179,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "pass_completions",
+          "actual": 12,
+          "expected": 12,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "pass_attempts",
+          "actual": 22,
+          "expected": 22,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "pass_interceptions",
+          "actual": 1,
+          "expected": 1,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "net_passing",
+          "actual": 123,
+          "expected": 123,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "receiving_yards",
+          "actual": 123,
+          "expected": 123,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "receptions",
+          "actual": 12,
+          "expected": 12,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "receiving_tds",
+          "actual": 0,
+          "expected": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "net_total",
+          "actual": 302,
+          "expected": 302,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "score",
+          "actual": 31,
+          "expected": 31,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "targets_not_exceed_pass_attempts",
+          "actual": 22,
+          "expected": 22,
+          "comparison": "<=",
+          "match": true
+        },
+        {
+          "metric": "possession_total",
+          "actual": 3600,
+          "expected": 3600,
+          "match": true
+        }
+      ],
+      "reviewFlags": []
+    },
+    {
+      "gameId": "early-1999-01-31-DEN-ATL",
+      "season": 1998,
+      "date": "1999-01-31",
+      "phase": "POST",
+      "competition": "NFL Super Bowl",
+      "superBowl": 33,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1998.json",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Super_Bowl_XXXIII",
+      "players": [
+        {
+          "name": "John Elway",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 18,
+            "attempts": 29,
+            "passing_yards": 336,
+            "passing_tds": 1,
+            "passing_interceptions": 1,
+            "passer_rating": 99.2,
+            "carries": 3,
+            "rushing_yards": 2,
+            "rushing_tds": 1,
+            "rushing_long": 3
+          },
+          "localResearchId": "john-elway",
+          "overlap": {
+            "sourcePath": "data/historical-source-pilots/nfl/john-elway-postseason-player-games-1983-1998.json",
+            "sourceBlobSha": "196b8278d59fc2b3e4da1e63abef30cce808018d",
+            "existingFields": [
+              {
+                "metric": "completions",
+                "prior": 18,
+                "current": 18,
+                "match": true
+              },
+              {
+                "metric": "attempts",
+                "prior": 29,
+                "current": 29,
+                "match": true
+              },
+              {
+                "metric": "passing_yards",
+                "prior": 336,
+                "current": 336,
+                "match": true
+              },
+              {
+                "metric": "passing_tds",
+                "prior": 1,
+                "current": 1,
+                "match": true
+              },
+              {
+                "metric": "passing_interceptions",
+                "prior": 1,
+                "current": 1,
+                "match": true
+              },
+              {
+                "metric": "carries",
+                "prior": 3,
+                "current": 3,
+                "match": true
+              },
+              {
+                "metric": "rushing_yards",
+                "prior": 2,
+                "current": 2,
+                "match": true
+              },
+              {
+                "metric": "rushing_tds",
+                "prior": 1,
+                "current": 1,
+                "match": true
+              }
+            ],
+            "policy": "do_not_import_duplicate; review conflicts before merge"
+          }
+        },
+        {
+          "name": "Terrell Davis",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 25,
+            "rushing_yards": 102,
+            "rushing_tds": 0,
+            "rushing_long": 15,
+            "receptions": 2,
+            "receiving_yards": 50,
+            "receiving_tds": 0,
+            "receiving_long": 39,
+            "targets": 3
+          },
+          "localResearchId": "terrell-davis",
+          "overlap": {
+            "sourcePath": "data/historical-source-pilots/nfl/broncos-postseason-player-games-1996-1998.json",
+            "sourceBlobSha": "44540036a38894959fddf2f060390dac8df308ab",
+            "existingFields": [
+              {
+                "metric": "carries",
+                "prior": 25,
+                "current": 25,
+                "match": true
+              },
+              {
+                "metric": "rushing_yards",
+                "prior": 102,
+                "current": 102,
+                "match": true
+              },
+              {
+                "metric": "rushing_tds",
+                "prior": 0,
+                "current": 0,
+                "match": true
+              },
+              {
+                "metric": "receptions",
+                "prior": 2,
+                "current": 2,
+                "match": true
+              },
+              {
+                "metric": "receiving_yards",
+                "prior": 50,
+                "current": 50,
+                "match": true
+              },
+              {
+                "metric": "receiving_tds",
+                "prior": 0,
+                "current": 0,
+                "match": true
+              }
+            ],
+            "policy": "do_not_import_duplicate; review conflicts before merge"
+          }
+        },
+        {
+          "name": "Howard Griffith",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 4,
+            "rushing_yards": 9,
+            "rushing_tds": 2,
+            "rushing_long": 4,
+            "receptions": 1,
+            "receiving_yards": 7,
+            "receiving_tds": 0,
+            "receiving_long": 7,
+            "targets": 1
+          }
+        },
+        {
+          "name": "Derek Loville",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 2,
+            "rushing_yards": 8,
+            "rushing_tds": 0,
+            "rushing_long": 6
+          }
+        },
+        {
+          "name": "Rod Smith",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 1,
+            "rushing_tds": 0,
+            "rushing_long": 1,
+            "receptions": 5,
+            "receiving_yards": 152,
+            "receiving_tds": 1,
+            "receiving_long": 80,
+            "targets": 7
+          },
+          "localResearchId": "rod-smith",
+          "overlap": {
+            "sourcePath": "data/historical-source-pilots/nfl/smith-mccaffrey-postseason-reconciliation.json",
+            "sourceBlobSha": "11394f295968247b485edf743f637079191bdd58",
+            "existingFields": [
+              {
+                "metric": "receptions",
+                "prior": 5,
+                "current": 5,
+                "match": true
+              },
+              {
+                "metric": "receiving_yards",
+                "prior": 152,
+                "current": 152,
+                "match": true
+              },
+              {
+                "metric": "receiving_tds",
+                "prior": 1,
+                "current": 1,
+                "match": true
+              }
+            ],
+            "policy": "do_not_import_duplicate; review conflicts before merge"
+          }
+        },
+        {
+          "name": "Bubby Brister",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": -1,
+            "rushing_tds": 0,
+            "rushing_long": -1
+          }
+        },
+        {
+          "name": "Ed McCaffrey",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 72,
+            "receiving_tds": 0,
+            "receiving_long": 25,
+            "targets": 7
+          },
+          "localResearchId": "ed-mccaffrey",
+          "overlap": {
+            "sourcePath": "data/historical-source-pilots/nfl/smith-mccaffrey-postseason-reconciliation.json",
+            "sourceBlobSha": "11394f295968247b485edf743f637079191bdd58",
+            "existingFields": [
+              {
+                "metric": "receptions",
+                "prior": 5,
+                "current": 5,
+                "match": true
+              },
+              {
+                "metric": "receiving_yards",
+                "prior": 72,
+                "current": 72,
+                "match": true
+              },
+              {
+                "metric": "receiving_tds",
+                "prior": 0,
+                "current": 0,
+                "match": true
+              }
+            ],
+            "policy": "do_not_import_duplicate; review conflicts before merge"
+          }
+        },
+        {
+          "name": "Byron Chamberlain",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 29,
+            "receiving_tds": 0,
+            "receiving_long": 13,
+            "targets": 4
+          }
+        },
+        {
+          "name": "Shannon Sharpe",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 26,
+            "receiving_tds": 0,
+            "receiving_long": 14,
+            "targets": 4
+          },
+          "localResearchId": "shannon-sharpe",
+          "overlap": {
+            "sourcePath": "data/historical-source-pilots/nfl/shannon-sharpe-postseason-reconciliation.json",
+            "sourceBlobSha": "f11036a412bb5ceb369632fd70d0279329dcc5a0",
+            "existingFields": [
+              {
+                "metric": "receptions",
+                "prior": 2,
+                "current": 2,
+                "match": true
+              },
+              {
+                "metric": "receiving_yards",
+                "prior": 26,
+                "current": 26,
+                "match": true
+              },
+              {
+                "metric": "receiving_tds",
+                "prior": 0,
+                "current": 0,
+                "match": true
+              }
+            ],
+            "policy": "do_not_import_duplicate; review conflicts before merge"
+          }
+        },
+        {
+          "name": "Dwayne Carswell",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "receiving_long": 0,
+            "targets": 1
+          }
+        },
+        {
+          "name": "Willie Green",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "receiving_long": 0,
+            "targets": 1
+          }
+        },
+        {
+          "name": "Chris Chandler",
+          "team": "ATL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 19,
+            "attempts": 35,
+            "passing_yards": 219,
+            "passing_tds": 1,
+            "passing_interceptions": 3,
+            "passer_rating": 47.2,
+            "carries": 4,
+            "rushing_yards": 30,
+            "rushing_tds": 0,
+            "rushing_long": 12
+          }
+        },
+        {
+          "name": "Jamal Anderson",
+          "team": "ATL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 18,
+            "rushing_yards": 96,
+            "rushing_tds": 0,
+            "rushing_long": 15,
+            "receptions": 3,
+            "receiving_yards": 16,
+            "receiving_tds": 0,
+            "receiving_long": 9,
+            "targets": 4
+          }
+        },
+        {
+          "name": "Tim Dwight",
+          "team": "ATL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 5,
+            "rushing_tds": 0,
+            "rushing_long": 5,
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "receiving_long": 0,
+            "targets": 5
+          }
+        },
+        {
+          "name": "Terance Mathis",
+          "team": "ATL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 7,
+            "receiving_yards": 85,
+            "receiving_tds": 1,
+            "receiving_long": 30,
+            "targets": 8
+          }
+        },
+        {
+          "name": "Tony Martin",
+          "team": "ATL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 79,
+            "receiving_tds": 0,
+            "receiving_long": 23,
+            "targets": 8
+          }
+        },
+        {
+          "name": "Ronnie Harris",
+          "team": "ATL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 21,
+            "receiving_tds": 0,
+            "receiving_long": 13,
+            "targets": 3
+          }
+        },
+        {
+          "name": "O. J. Santiago",
+          "team": "ATL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 13,
+            "receiving_tds": 0,
+            "receiving_long": 13,
+            "targets": 4
+          }
+        },
+        {
+          "name": "Brian Kozlowski",
+          "team": "ATL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 5,
+            "receiving_tds": 0,
+            "receiving_long": 5,
+            "targets": 1
+          }
+        },
+        {
+          "name": "Harold Green",
+          "team": "ATL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "receiving_long": 0,
+            "targets": 1
+          }
+        }
+      ],
+      "teams": [
+        {
+          "team": "DEN",
+          "league": "NFL",
+          "archiveTeamCode": "DEN",
+          "stats": {
+            "points": 34,
+            "first_downs": 22,
+            "carries": 36,
+            "rushing_yards": 121,
+            "completions": 18,
+            "attempts": 29,
+            "passing_interceptions": 1,
+            "sacks_taken": 0,
+            "sack_yards_lost": 0,
+            "net_passing_yards": 336,
+            "total_net_yards": 457,
+            "third_down_conversions": 6,
+            "third_down_attempts": 13,
+            "penalties": 4,
+            "penalty_yards": 61,
+            "possession_seconds": 1883
+          }
+        },
+        {
+          "team": "ATL",
+          "league": "NFL",
+          "archiveTeamCode": "ATL",
+          "stats": {
+            "points": 19,
+            "first_downs": 21,
+            "carries": 23,
+            "rushing_yards": 131,
+            "completions": 19,
+            "attempts": 35,
+            "passing_interceptions": 3,
+            "sacks_taken": 2,
+            "sack_yards_lost": 13,
+            "net_passing_yards": 206,
+            "total_net_yards": 337,
+            "third_down_conversions": 5,
+            "third_down_attempts": 11,
+            "penalties": 0,
+            "penalty_yards": 0,
+            "possession_seconds": 1717
+          }
+        }
+      ],
+      "checks": [
+        {
+          "team": "DEN",
+          "metric": "rush_attempts",
+          "actual": 36,
+          "expected": 36,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "rush_yards",
+          "actual": 121,
+          "expected": 121,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "pass_completions",
+          "actual": 18,
+          "expected": 18,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "pass_attempts",
+          "actual": 29,
+          "expected": 29,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "pass_interceptions",
+          "actual": 1,
+          "expected": 1,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "net_passing",
+          "actual": 336,
+          "expected": 336,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "receiving_yards",
+          "actual": 336,
+          "expected": 336,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "receptions",
+          "actual": 18,
+          "expected": 18,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "receiving_tds",
+          "actual": 1,
+          "expected": 1,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "net_total",
+          "actual": 457,
+          "expected": 457,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "score",
+          "actual": 34,
+          "expected": 34,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "targets_not_exceed_pass_attempts",
+          "actual": 28,
+          "expected": 29,
+          "comparison": "<=",
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "rush_attempts",
+          "actual": 23,
+          "expected": 23,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "rush_yards",
+          "actual": 131,
+          "expected": 131,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "pass_completions",
+          "actual": 19,
+          "expected": 19,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "pass_attempts",
+          "actual": 35,
+          "expected": 35,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "pass_interceptions",
+          "actual": 3,
+          "expected": 3,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "net_passing",
+          "actual": 206,
+          "expected": 206,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "receiving_yards",
+          "actual": 219,
+          "expected": 219,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "receptions",
+          "actual": 19,
+          "expected": 19,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "receiving_tds",
+          "actual": 1,
+          "expected": 1,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "net_total",
+          "actual": 337,
+          "expected": 337,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "score",
+          "actual": 19,
+          "expected": 19,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "targets_not_exceed_pass_attempts",
+          "actual": 34,
+          "expected": 35,
+          "comparison": "<=",
+          "match": true
+        },
+        {
+          "metric": "possession_total",
+          "actual": 3600,
+          "expected": 3600,
+          "match": true
+        }
+      ],
+      "reviewFlags": []
+    }
+  ]
+}
