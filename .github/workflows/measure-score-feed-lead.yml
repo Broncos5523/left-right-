@@ -31,7 +31,7 @@ jobs:
           const started=Date.now(),end=started+100000,hardEnd=end+15000;
           await Promise.all(games.map(async game=>{
             console.log('LIVE SCORE GAME '+JSON.stringify(game));
-            let fresh=0,valid=0,failures=0,pending=0,lastAt=0;const seen=new Map();
+            let fresh=0,valid=0,failures=0,pending=0,lastAt=0;const seen=new Map(),prepared=new Set(),confirmed=new Map();let preparationSupported=false;
             while(Date.now()<end||(pending&&Date.now()<hardEnd)){
               try{
                 const p=await read(worker+'/score-shadow/'+game.league+'/'+game.event);
@@ -40,6 +40,15 @@ jobs:
                 if(p.observedAt>lastAt){
                   const interval=lastAt?p.observedAt-lastAt:null;lastAt=p.observedAt;fresh++;pending=p.unmatched?.length||0;
                   console.log('SCORE SAMPLE '+game.league+' '+fresh+' intervalMs='+interval+' state='+p.state+' baseline='+p.baseline+' pending='+pending);
+                  if(game.league==='nba'&&Array.isArray(p.confirmedPreparations)){
+                    preparationSupported=true;
+                    const c=p.preparedScore;
+                    if(c&&c.verifiedForDisplay===false&&c.scoreKey&&!prepared.has(c.scoreKey)&&Number.isFinite(c.expiresAt)&&c.expiresAt-15000>=started){prepared.add(c.scoreKey);console.log('PREPARED NBA '+JSON.stringify(c))}
+                    for(const q of p.confirmedPreparations){
+                      if(q.verifiedForDisplay!==false||!q.playId||confirmed.has(q.playId)||!Number.isFinite(q.preparedAt)||q.preparedAt<started||!Number.isFinite(q.confirmedAt)||q.confirmedAt<q.preparedAt)continue;
+                      confirmed.set(q.playId,q.confirmedAt-q.preparedAt);console.log('CONFIRMED NBA PLAY '+JSON.stringify(q));
+                    }
+                  }
                   for(const m of p.matched){
                     if(!m.scoreKey||seen.has(m.scoreKey)||m.verifiedForDisplay!==false||!Number.isFinite(m.scoreboardAt)||!Number.isFinite(m.summaryAt)||Math.min(m.scoreboardAt,m.summaryAt)<started||!Number.isFinite(m.scoreboardLeadMs))continue;
                     if(m.scoreboardLeadMs!==m.summaryAt-m.scoreboardAt)continue;
@@ -51,6 +60,6 @@ jobs:
               await new Promise(r=>setTimeout(r,4200));
             }
             const values=[...seen.values()].sort((a,b)=>a-b),n=values.length,median=n?(values[Math.floor((n-1)/2)]+values[Math.floor(n/2)])/2:null;
-            console.log('SCORE OBSERVATION COMPLETE '+JSON.stringify({...game,validResponses:valid,freshSamples:fresh,matched:n,scoreboardFirst:values.filter(v=>v>0).length,summaryFirst:values.filter(v=>v<0).length,ties:values.filter(v=>v===0).length,medianLeadMs:median}));
+            console.log('SCORE OBSERVATION COMPLETE '+JSON.stringify({...game,validResponses:valid,freshSamples:fresh,matched:n,scoreboardFirst:values.filter(v=>v>0).length,summaryFirst:values.filter(v=>v<0).length,ties:values.filter(v=>v===0).length,medianLeadMs:median,preparationSupported,preparedScoreCount:prepared.size,confirmedPlayCount:confirmed.size,confirmedPreparationIntervalsMs:[...confirmed.values()]}));
           }));
           JS
