@@ -76,8 +76,10 @@ def main():
     SUM(CASE WHEN f.team_id=g.home_team_id THEN f.value ELSE 0 END),
     SUM(CASE WHEN f.team_id=g.away_team_id THEN f.value ELSE 0 END)
     FROM games g JOIN game_facts f USING(game_id)
-    WHERE f.role='skater' AND f.metric='goals' GROUP BY g.game_id""").fetchall()
-    assert len(checks)==15757 and all(h==hp and a==ap for _,h,a,hp,ap in checks)
+    WHERE f.role IN ('skater','goalie') AND f.metric='goals' GROUP BY g.game_id""").fetchall()
+    mismatches=[{"gameId":g,"homeScore":h,"awayScore":a,"observedHomeGoals":hp,"observedAwayGoals":ap} for g,h,a,hp,ap in checks if h!=hp or a!=ap]
+    print("NHL_QUERY_SCORING_AUDIT",json.dumps({"checked":len(checks),"mismatches":mismatches[:30],"mismatchCount":len(mismatches)}),flush=True)
+    assert len(checks)==15757 and not mismatches
     assert con.execute("SELECT COUNT(*) FROM games").fetchone()[0]==15759
     assert con.execute("SELECT COUNT(*) FROM game_facts").fetchone()[0]==m["coreFacts"]
     assert con.execute("SELECT COUNT(*) FROM observed_totals").fetchone()[0]==m["aggregateRows"]
