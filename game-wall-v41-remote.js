@@ -109,7 +109,7 @@ function fxTestRender(){
   if(blocked||fxTestBusy)return;
   fxTestBusy=true;fxTestMessage='Sending test…';fxTestRender();
   try{
-  const now=await api.calibrate(),id='fx-'+now.toString(36)+'-'+Math.random().toString(36).slice(2,10),patch={};
+  const now=Math.round(await api.calibrate()),id='fx-'+now.toString(36)+'-'+Math.random().toString(36).slice(2,10).padEnd(8,'0'),patch={};
   for(const side of targets){const v=state[side];patch[side+'/fxTest']={id,league:fxTestLeague,effect:fxTestEffect,eventId:String(v.eventId||''),clock:'room',at:now+10000,expires:now+25000,...(fxTestLeague==='nhl'&&!matches(side)?{preview:true,assignmentKey:api.assignmentKey(v)}:{})};}
   await update(ref(db,'screens'),patch);fxTestMessage='Firebase accepted the test for '+targets.map(x=>names[x]).join(', ')+'. Starts in 10 seconds. Actual TV receipts appear below.';}
   catch(e){fxTestMessage='Test send failed: '+String(e.code||e.message||e)}
