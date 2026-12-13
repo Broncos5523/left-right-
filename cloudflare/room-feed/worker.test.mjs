@@ -415,3 +415,21 @@ test('NBA early score candidate is read-only, expires, clears on confirmation, a
  now+=16000;p=await shadow.get('nba',event);assert.equal(p.earlyScoreCandidate,null);
  now+=4000;b=[13,12];p=await shadow.get('nba',event);assert.equal(p.baseline,true);assert.equal(p.earlyScoreCandidate,null);
 });
+
+test('NBA preparation only confirms exact new scoring play; no score-based player guessing or multi-team preparation',async()=>{
+ const {ScoreboardLatencyShadow}=await import('../specialist-preview/scoreboard-latency-shadow.mjs');
+ let now=1800000000000,a=[10,10],b=[10,10],plays=[{id:event+'100',scoringPlay:true,team:{id:'1'},scoreValue:2,homeScore:10,awayScore:10}];
+ const competition=s=>({id:event,date:'2026-12-13T02:00:00Z',status:{type:{state:'in'}},competitors:s.map((n,i)=>({homeAway:i?'away':'home',team:{id:String(i+1)},score:String(n)}))});
+ const boxscore={players:[{team:{id:'1'},statistics:[{athletes:[{athlete:{id:'123',displayName:'Test Player'}}]}]}]};
+ const shadow=new ScoreboardLatencyShadow({clock:()=>now,read:async url=>url.includes('/summary?')?{header:{id:event,competitions:[competition(a)]},plays,boxscore}:{events:[{id:event,competitions:[competition(b)]}]}});
+ assert.equal((await shadow.get('nba',event)).preparedScore,null);
+ now+=4000;b=[13,10];let p=await shadow.get('nba',event);
+ assert.equal(p.preparedScore.team,'1');assert.equal(p.preparedScore.points,3);assert.equal(p.preparedScore.verifiedForDisplay,false);assert.equal(p.confirmedPreparations.length,0);
+ now+=8000;a=[13,10];plays.push({id:event+'101',scoringPlay:true,team:{id:'1'},scoreValue:3,homeScore:13,awayScore:10,participants:[{athlete:{id:'123'}}]});
+ p=await shadow.get('nba',event);assert.equal(p.preparedScore,null);assert.equal(p.confirmedPreparations.length,1);assert.equal(p.confirmedPreparations[0].playId,event+'101');assert.equal(p.confirmedPreparations[0].playerId,'123');assert.equal(p.confirmedPreparations[0].verifiedForDisplay,false);assert.equal(p.fastEvents,false);
+ now+=4000;b=[15,12];p=await shadow.get('nba',event);assert.equal(p.preparedScore,null);
+ now+=4000;a=[15,12];await shadow.get('nba',event);
+ now+=4000;b=[17,12];p=await shadow.get('nba',event);assert.equal(p.preparedScore.points,2);
+ now+=4000;a=[17,12];plays.push({id:event+'102',scoringPlay:true,team:{id:'1'},scoreValue:3,homeScore:17,awayScore:12});
+ p=await shadow.get('nba',event);assert.equal(p.preparedScore,null);assert.equal(p.confirmedPreparations.length,1);
+});
