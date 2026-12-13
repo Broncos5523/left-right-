@@ -1,0 +1,865 @@
+{
+  "schema": "mcsb.nfl.historical-superbowl-offense-pilot.v1",
+  "retrieved": "2026-12-12",
+  "status": "source_review_staging",
+  "productionIntegrated": false,
+  "officialRecordEligible": false,
+  "notes": [
+    "Selected numerical facts from Wikipedia Super Bowl I and II individual and team statistical tables; attribution via source URLs; source articles link underlying NFL records. Primary document authentication pending. Reconciliation checks internal arithmetic, not independent authentication.",
+    "Player rows merged within game/team by source name; canonical identity unresolved. No inferred zeros for absent categories, no targets, no defense or special-teams player lines. No complete boxscores claimed. Pre-merger competition and team league labels retained; Oakland historical identity preserved."
+  ],
+  "counts": {
+    "games": 2,
+    "playerGameRows": 35,
+    "teamGameRows": 4,
+    "playerValues": 156,
+    "teamValues": 64,
+    "reconciliationChecks": 46,
+    "completeBoxscoresAdded": 0
+  },
+  "games": [
+    {
+      "gameId": "early-1967-01-15-KC-GB",
+      "season": 1966,
+      "date": "1967-01-15",
+      "phase": "POST",
+      "competition": "AFL-NFL World Championship",
+      "superBowl": 1,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1966.json",
+      "scheduleBlobSha": "cc7b31fe0f7a84d0b1806738a57dfae635456eeb",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Super_Bowl_I",
+      "players": [
+        {
+          "name": "Len Dawson",
+          "team": "KC",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 16,
+            "attempts": 27,
+            "passing_yards": 211,
+            "passing_tds": 1,
+            "passing_interceptions": 1,
+            "carries": 3,
+            "rushing_yards": 24,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "name": "Pete Beathard",
+          "team": "KC",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 1,
+            "attempts": 5,
+            "passing_yards": 17,
+            "passing_tds": 0,
+            "passing_interceptions": 0,
+            "carries": 1,
+            "rushing_yards": 14,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "name": "Mike Garrett",
+          "team": "KC",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 6,
+            "rushing_yards": 17,
+            "rushing_tds": 0,
+            "receptions": 3,
+            "receiving_yards": 28,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "name": "Curtis McClinton",
+          "team": "KC",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 6,
+            "rushing_yards": 16,
+            "rushing_tds": 0,
+            "receptions": 2,
+            "receiving_yards": 34,
+            "receiving_tds": 1
+          }
+        },
+        {
+          "name": "Bert Coan",
+          "team": "KC",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 3,
+            "rushing_yards": 1,
+            "rushing_tds": 0,
+            "receptions": 1,
+            "receiving_yards": 5,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "name": "Chris Burford",
+          "team": "KC",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 67,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "name": "Otis Taylor",
+          "team": "KC",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 57,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "name": "Fred Arbanas",
+          "team": "KC",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 30,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "name": "Reg Carolan",
+          "team": "KC",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 7,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "name": "Bart Starr",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 16,
+            "attempts": 23,
+            "passing_yards": 250,
+            "passing_tds": 2,
+            "passing_interceptions": 1
+          }
+        },
+        {
+          "name": "Zeke Bratkowski",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 0,
+            "attempts": 1,
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "passing_interceptions": 0
+          }
+        },
+        {
+          "name": "Jim Taylor",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 17,
+            "rushing_yards": 56,
+            "rushing_tds": 1,
+            "receptions": 1,
+            "receiving_yards": -1,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "name": "Elijah Pitts",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 11,
+            "rushing_yards": 45,
+            "rushing_tds": 2,
+            "receptions": 2,
+            "receiving_yards": 32,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "name": "Donny Anderson",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 4,
+            "rushing_yards": 30,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "name": "Jim Grabowski",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 2,
+            "rushing_yards": 2,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "name": "Max McGee",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 7,
+            "receiving_yards": 138,
+            "receiving_tds": 2
+          }
+        },
+        {
+          "name": "Carroll Dale",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 59,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "name": "Marv Fleming",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 22,
+            "receiving_tds": 0
+          }
+        }
+      ],
+      "teams": [
+        {
+          "team": "KC",
+          "league": "AFL",
+          "stats": {
+            "points": 10,
+            "first_downs": 17,
+            "carries": 19,
+            "rushing_yards": 72,
+            "completions": 17,
+            "attempts": 32,
+            "passing_interceptions": 1,
+            "sacks_taken": 6,
+            "sack_yards_lost": 61,
+            "net_passing_yards": 167,
+            "total_net_yards": 239,
+            "third_down_conversions": 3,
+            "third_down_attempts": 13,
+            "penalties": 4,
+            "penalty_yards": 26,
+            "possession_seconds": 1715
+          }
+        },
+        {
+          "team": "GB",
+          "league": "NFL",
+          "stats": {
+            "points": 35,
+            "first_downs": 21,
+            "carries": 34,
+            "rushing_yards": 133,
+            "completions": 16,
+            "attempts": 24,
+            "passing_interceptions": 1,
+            "sacks_taken": 3,
+            "sack_yards_lost": 22,
+            "net_passing_yards": 228,
+            "total_net_yards": 361,
+            "third_down_conversions": 11,
+            "third_down_attempts": 15,
+            "penalties": 4,
+            "penalty_yards": 40,
+            "possession_seconds": 1885
+          }
+        }
+      ],
+      "checks": [
+        {
+          "team": "KC",
+          "metric": "rush_attempts",
+          "actual": 19,
+          "expected": 19,
+          "match": true
+        },
+        {
+          "team": "KC",
+          "metric": "rush_yards",
+          "actual": 72,
+          "expected": 72,
+          "match": true
+        },
+        {
+          "team": "KC",
+          "metric": "pass_completions",
+          "actual": 17,
+          "expected": 17,
+          "match": true
+        },
+        {
+          "team": "KC",
+          "metric": "pass_attempts",
+          "actual": 32,
+          "expected": 32,
+          "match": true
+        },
+        {
+          "team": "KC",
+          "metric": "pass_interceptions",
+          "actual": 1,
+          "expected": 1,
+          "match": true
+        },
+        {
+          "team": "KC",
+          "metric": "net_passing",
+          "actual": 167,
+          "expected": 167,
+          "match": true
+        },
+        {
+          "team": "KC",
+          "metric": "receiving_yards",
+          "actual": 228,
+          "expected": 228,
+          "match": true
+        },
+        {
+          "team": "KC",
+          "metric": "receptions",
+          "actual": 17,
+          "expected": 17,
+          "match": true
+        },
+        {
+          "team": "KC",
+          "metric": "receiving_tds",
+          "actual": 1,
+          "expected": 1,
+          "match": true
+        },
+        {
+          "team": "KC",
+          "metric": "net_total",
+          "actual": 239,
+          "expected": 239,
+          "match": true
+        },
+        {
+          "team": "KC",
+          "metric": "score",
+          "actual": 10,
+          "expected": 10,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "rush_attempts",
+          "actual": 34,
+          "expected": 34,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "rush_yards",
+          "actual": 133,
+          "expected": 133,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "pass_completions",
+          "actual": 16,
+          "expected": 16,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "pass_attempts",
+          "actual": 24,
+          "expected": 24,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "pass_interceptions",
+          "actual": 1,
+          "expected": 1,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "net_passing",
+          "actual": 228,
+          "expected": 228,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "receiving_yards",
+          "actual": 250,
+          "expected": 250,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "receptions",
+          "actual": 16,
+          "expected": 16,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "receiving_tds",
+          "actual": 2,
+          "expected": 2,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "net_total",
+          "actual": 361,
+          "expected": 361,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "score",
+          "actual": 35,
+          "expected": 35,
+          "match": true
+        },
+        {
+          "metric": "possession_total",
+          "actual": 3600,
+          "expected": 3600,
+          "match": true
+        }
+      ]
+    },
+    {
+      "gameId": "early-1968-01-14-OAK-GB",
+      "season": 1967,
+      "date": "1968-01-14",
+      "phase": "POST",
+      "competition": "AFL-NFL World Championship",
+      "superBowl": 2,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1967.json",
+      "scheduleBlobSha": "1cf530f4eab629f30599123f9b1a140d076e6826",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Super_Bowl_II",
+      "players": [
+        {
+          "name": "Bart Starr",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 13,
+            "attempts": 24,
+            "passing_yards": 202,
+            "passing_tds": 1,
+            "passing_interceptions": 0,
+            "carries": 1,
+            "rushing_yards": 14,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "name": "Ben Wilson",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 17,
+            "rushing_yards": 62,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "name": "Donny Anderson",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 14,
+            "rushing_yards": 48,
+            "rushing_tds": 1,
+            "receptions": 2,
+            "receiving_yards": 18,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "name": "Travis Williams",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 8,
+            "rushing_yards": 36,
+            "rushing_tds": 0,
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "name": "Chuck Mercein",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 0,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "name": "Carroll Dale",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 43,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "name": "Marv Fleming",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 35,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "name": "Boyd Dowler",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 71,
+            "receiving_tds": 1
+          }
+        },
+        {
+          "name": "Max McGee",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 35,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "name": "Daryle Lamonica",
+          "team": "OAK",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 15,
+            "attempts": 34,
+            "passing_yards": 208,
+            "passing_tds": 2,
+            "passing_interceptions": 1
+          }
+        },
+        {
+          "name": "Hewritt Dixon",
+          "team": "OAK",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 12,
+            "rushing_yards": 54,
+            "rushing_tds": 0,
+            "receptions": 1,
+            "receiving_yards": 3,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "name": "Larry Todd",
+          "team": "OAK",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 2,
+            "rushing_yards": 37,
+            "rushing_tds": 0,
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "name": "Pete Banaszak",
+          "team": "OAK",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 6,
+            "rushing_yards": 16,
+            "rushing_tds": 0,
+            "receptions": 4,
+            "receiving_yards": 69,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "name": "Bill Miller",
+          "team": "OAK",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 84,
+            "receiving_tds": 2
+          }
+        },
+        {
+          "name": "Billy Cannon",
+          "team": "OAK",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 25,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "name": "Fred Biletnikoff",
+          "team": "OAK",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 10,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "name": "Warren Wells",
+          "team": "OAK",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 17,
+            "receiving_tds": 0
+          }
+        }
+      ],
+      "teams": [
+        {
+          "team": "GB",
+          "league": "NFL",
+          "stats": {
+            "points": 33,
+            "first_downs": 19,
+            "carries": 41,
+            "rushing_yards": 160,
+            "completions": 13,
+            "attempts": 24,
+            "passing_interceptions": 0,
+            "sacks_taken": 4,
+            "sack_yards_lost": 40,
+            "net_passing_yards": 162,
+            "total_net_yards": 322,
+            "third_down_conversions": 5,
+            "third_down_attempts": 16,
+            "penalties": 1,
+            "penalty_yards": 12,
+            "possession_seconds": 2154
+          }
+        },
+        {
+          "team": "OAK",
+          "league": "AFL",
+          "stats": {
+            "points": 14,
+            "first_downs": 16,
+            "carries": 20,
+            "rushing_yards": 107,
+            "completions": 15,
+            "attempts": 34,
+            "passing_interceptions": 1,
+            "sacks_taken": 3,
+            "sack_yards_lost": 22,
+            "net_passing_yards": 186,
+            "total_net_yards": 293,
+            "third_down_conversions": 3,
+            "third_down_attempts": 11,
+            "penalties": 4,
+            "penalty_yards": 31,
+            "possession_seconds": 1446
+          }
+        }
+      ],
+      "checks": [
+        {
+          "team": "GB",
+          "metric": "rush_attempts",
+          "actual": 41,
+          "expected": 41,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "rush_yards",
+          "actual": 160,
+          "expected": 160,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "pass_completions",
+          "actual": 13,
+          "expected": 13,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "pass_attempts",
+          "actual": 24,
+          "expected": 24,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "pass_interceptions",
+          "actual": 0,
+          "expected": 0,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "net_passing",
+          "actual": 162,
+          "expected": 162,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "receiving_yards",
+          "actual": 202,
+          "expected": 202,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "receptions",
+          "actual": 13,
+          "expected": 13,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "receiving_tds",
+          "actual": 1,
+          "expected": 1,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "net_total",
+          "actual": 322,
+          "expected": 322,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "score",
+          "actual": 33,
+          "expected": 33,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "rush_attempts",
+          "actual": 20,
+          "expected": 20,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "rush_yards",
+          "actual": 107,
+          "expected": 107,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "pass_completions",
+          "actual": 15,
+          "expected": 15,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "pass_attempts",
+          "actual": 34,
+          "expected": 34,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "pass_interceptions",
+          "actual": 1,
+          "expected": 1,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "net_passing",
+          "actual": 186,
+          "expected": 186,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "receiving_yards",
+          "actual": 208,
+          "expected": 208,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "receptions",
+          "actual": 15,
+          "expected": 15,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "receiving_tds",
+          "actual": 2,
+          "expected": 2,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "net_total",
+          "actual": 293,
+          "expected": 293,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "score",
+          "actual": 14,
+          "expected": 14,
+          "match": true
+        },
+        {
+          "metric": "possession_total",
+          "actual": 3600,
+          "expected": 3600,
+          "match": true
+        }
+      ]
+    }
+  ]
+}
