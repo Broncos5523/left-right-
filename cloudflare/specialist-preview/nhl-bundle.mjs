@@ -45,9 +45,10 @@ export async function readJson(url){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
  try{
   const r=await fetch(url,{signal:controller.signal,redirect:'manual',headers:{Accept:'application/json'}});
-  if(!r.ok||!r.headers.get('content-type')?.includes('json'))throw Error('Upstream unavailable');
+  if(!r.ok){await r.body?.cancel();throw Error('Upstream HTTP '+r.status);}
+  if(!r.headers.get('content-type')?.includes('json')){await r.body?.cancel();throw Error('Upstream non-JSON response');}
   const limit=2500000;
-  if(Number(r.headers.get('content-length'))>limit)throw Error('Source too large');
+  if(Number(r.headers.get('content-length'))>limit){await r.body?.cancel();throw Error('Source too large');}
   const reader=r.body.getReader(),chunks=[];let size=0;
   try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>limit){await reader.cancel();throw Error('Source too large')}chunks.push(value)}}finally{reader.releaseLock()}
   const bytes=new Uint8Array(size);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length}
