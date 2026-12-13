@@ -1,0 +1,1976 @@
+{
+  "schema": "mcsb.nfl.historical-superbowl-starting-lineups.v1",
+  "status": "source_review_staging",
+  "officialRecordEligible": false,
+  "productionIntegrated": false,
+  "retrieved": "2026-12-12",
+  "notes": [
+    "Factual lineup entries transcribed from directly inspected linked pages. Source names, positions, jersey strings retained. Each unit contains 11 unique listed names; duplicate jersey numbers across or within units and apparent spelling errors flagged. No automatic corrections, no canonical identities inferred, no reserve participation inferred. Independent authentication and reuse review pending."
+  ],
+  "counts": {
+    "games": 5,
+    "teamLineups": 10,
+    "offensiveStartingAssignments": 110,
+    "defensiveStartingAssignments": 110,
+    "startingAssignments": 220,
+    "reviewFlags": 5,
+    "canonicalIdentitiesVerified": 0,
+    "productionWrites": 0
+  },
+  "games": [
+    {
+      "superBowl": 16,
+      "season": 1981,
+      "date": "1982-01-24",
+      "gameId": "early-1982-01-24-SF-CIN",
+      "phase": "POST",
+      "sourceUrl": "https://www.profootballarchives.com/nflboxscores1/1981nfl233.html",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1981.json",
+      "scheduleBlobSha": "6483bae116337680dced34963b23b6327bbf9646",
+      "teams": [
+        {
+          "team": "SF",
+          "league": "NFL",
+          "archiveTeamCode": "SF",
+          "starters": [
+            {
+              "unit": "offense",
+              "sourceOrder": 1,
+              "jerseyNumber": "87",
+              "sourcePosition": "WR",
+              "name": "Dwight Clark",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 2,
+              "jerseyNumber": "88",
+              "sourcePosition": "WR",
+              "name": "Freddie Solomon",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 3,
+              "jerseyNumber": "61",
+              "sourcePosition": "LOT",
+              "name": "Dan Audick",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 4,
+              "jerseyNumber": "68",
+              "sourcePosition": "LOG",
+              "name": "John Ayers",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 5,
+              "jerseyNumber": "56",
+              "sourcePosition": "C",
+              "name": "Fred Quillan",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 6,
+              "jerseyNumber": "51",
+              "sourcePosition": "ROG",
+              "name": "Randy Cross",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 7,
+              "jerseyNumber": "71",
+              "sourcePosition": "ROT",
+              "name": "Keith Fahnhorst",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 8,
+              "jerseyNumber": "86",
+              "sourcePosition": "TE",
+              "name": "Charle Young",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 9,
+              "jerseyNumber": "16",
+              "sourcePosition": "QB",
+              "name": "Joe Montana",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 10,
+              "jerseyNumber": "32",
+              "sourcePosition": "RB",
+              "name": "Ricky Patton",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 11,
+              "jerseyNumber": "49",
+              "sourcePosition": "FB",
+              "name": "Earl Cooper",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 1,
+              "jerseyNumber": "79",
+              "sourcePosition": "LDE",
+              "name": "Jim Stuckey",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 2,
+              "jerseyNumber": "78",
+              "sourcePosition": "NT",
+              "name": "Archie Reese",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 3,
+              "jerseyNumber": "76",
+              "sourcePosition": "RDE",
+              "name": "Dwaine Board",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 4,
+              "jerseyNumber": "74",
+              "sourcePosition": "LOLB",
+              "name": "Fred Dean",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 5,
+              "jerseyNumber": "64",
+              "sourcePosition": "LILB",
+              "name": "Jack Reynolds",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 6,
+              "jerseyNumber": "52",
+              "sourcePosition": "RILB",
+              "name": "Bobby Leopold",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 7,
+              "jerseyNumber": "58",
+              "sourcePosition": "ROLB",
+              "name": "Keena Turner",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 8,
+              "jerseyNumber": "42",
+              "sourcePosition": "LCB",
+              "name": "Ronnie Lott",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 9,
+              "jerseyNumber": "27",
+              "sourcePosition": "SS",
+              "name": "Carlton Williamson",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 10,
+              "jerseyNumber": "32",
+              "sourcePosition": "FS",
+              "name": "Dwight Hicks",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 11,
+              "jerseyNumber": "21",
+              "sourcePosition": "RCB",
+              "name": "Eric Wright",
+              "canonicalPlayerId": null
+            }
+          ]
+        },
+        {
+          "team": "CIN",
+          "league": "NFL",
+          "archiveTeamCode": "CIN",
+          "starters": [
+            {
+              "unit": "offense",
+              "sourceOrder": 1,
+              "jerseyNumber": "80",
+              "sourcePosition": "WR",
+              "name": "Cris Collinsworth",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 2,
+              "jerseyNumber": "85",
+              "sourcePosition": "WR",
+              "name": "Isaac Curtis",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 3,
+              "jerseyNumber": "78",
+              "sourcePosition": "LOT",
+              "name": "Anthony Munoz",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 4,
+              "jerseyNumber": "62",
+              "sourcePosition": "LOG",
+              "name": "Dave Lapham",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 5,
+              "jerseyNumber": "58",
+              "sourcePosition": "C",
+              "name": "Blair Bush",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 6,
+              "jerseyNumber": "65",
+              "sourcePosition": "ROG",
+              "name": "Max Montoya",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 7,
+              "jerseyNumber": "77",
+              "sourcePosition": "ROT",
+              "name": "Mike Wilson",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 8,
+              "jerseyNumber": "89",
+              "sourcePosition": "TE",
+              "name": "Dan Ross",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 9,
+              "jerseyNumber": "14",
+              "sourcePosition": "QB",
+              "name": "Ken Anderson",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 10,
+              "jerseyNumber": "40",
+              "sourcePosition": "RB",
+              "name": "Charles Alexander",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 11,
+              "jerseyNumber": "46",
+              "sourcePosition": "FB",
+              "name": "Pete Johnson",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 1,
+              "jerseyNumber": "73",
+              "sourcePosition": "LDE",
+              "name": "Eddie Edwards",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 2,
+              "jerseyNumber": "75",
+              "sourcePosition": "NT",
+              "name": "Wilson Whitley",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 3,
+              "jerseyNumber": "79",
+              "sourcePosition": "RDE",
+              "name": "Ross Browner",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 4,
+              "jerseyNumber": "53",
+              "sourcePosition": "LOLB",
+              "name": "Bo Harris",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 5,
+              "jerseyNumber": "55",
+              "sourcePosition": "LILB",
+              "name": "Jim LeClair",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 6,
+              "jerseyNumber": "50",
+              "sourcePosition": "RILB",
+              "name": "Glenn Cameron",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 7,
+              "jerseyNumber": "57",
+              "sourcePosition": "ROLB",
+              "name": "Reggie Williams",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 8,
+              "jerseyNumber": "34",
+              "sourcePosition": "LCB",
+              "name": "Louis Breeden",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 9,
+              "jerseyNumber": "26",
+              "sourcePosition": "SS",
+              "name": "Bobby Kemp",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 10,
+              "jerseyNumber": "27",
+              "sourcePosition": "FS",
+              "name": "Bryan Hicks",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 11,
+              "jerseyNumber": "13",
+              "sourcePosition": "RCB",
+              "name": "Ken Riley",
+              "canonicalPlayerId": null
+            }
+          ]
+        }
+      ],
+      "reviewFlags": [
+        {
+          "team": "SF",
+          "kind": "duplicate_source_jersey",
+          "jerseyNumber": "32",
+          "players": [
+            {
+              "name": "Ricky Patton",
+              "unit": "offense"
+            },
+            {
+              "name": "Dwight Hicks",
+              "unit": "defense"
+            }
+          ],
+          "status": "review_only"
+        }
+      ]
+    },
+    {
+      "superBowl": 17,
+      "season": 1982,
+      "date": "1983-01-30",
+      "gameId": "early-1983-01-30-WSH-MIA",
+      "phase": "POST",
+      "sourceUrl": "https://www.profootballarchives.com/nflboxscores1/1982nfl141.html",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1982.json",
+      "scheduleBlobSha": "7c6a578e6b13d51bbc9df345e2be15038a4e8c5e",
+      "teams": [
+        {
+          "team": "MIA",
+          "league": "NFL",
+          "archiveTeamCode": "MIA",
+          "starters": [
+            {
+              "unit": "offense",
+              "sourceOrder": 1,
+              "jerseyNumber": "81",
+              "sourcePosition": "WR",
+              "name": "Jimmy Cefalo",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 2,
+              "jerseyNumber": "82",
+              "sourcePosition": "WR",
+              "name": "Duriel Harris",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 3,
+              "jerseyNumber": "79",
+              "sourcePosition": "LOT",
+              "name": "Jon Giesler",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 4,
+              "jerseyNumber": "67",
+              "sourcePosition": "LOG",
+              "name": "Bob Kuechenberg",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 5,
+              "jerseyNumber": "57",
+              "sourcePosition": "C",
+              "name": "Dwight Stephenson",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 6,
+              "jerseyNumber": "60",
+              "sourcePosition": "ROG",
+              "name": "Jeff Toews",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 7,
+              "jerseyNumber": "68",
+              "sourcePosition": "ROT",
+              "name": "Eric Laakso",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 8,
+              "jerseyNumber": "84",
+              "sourcePosition": "TE",
+              "name": "Bruce Hardy",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 9,
+              "jerseyNumber": "16",
+              "sourcePosition": "QB",
+              "name": "David Woodley",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 10,
+              "jerseyNumber": "22",
+              "sourcePosition": "RB",
+              "name": "Tony Nathan",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 11,
+              "jerseyNumber": "37",
+              "sourcePosition": "FB",
+              "name": "Andra Franklin",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 1,
+              "jerseyNumber": "58",
+              "sourcePosition": "LDE",
+              "name": "Kim Bokamper",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 2,
+              "jerseyNumber": "73",
+              "sourcePosition": "NT",
+              "name": "Bob Baumhower",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 3,
+              "jerseyNumber": "75",
+              "sourcePosition": "RDE",
+              "name": "Doug Betters",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 4,
+              "jerseyNumber": "59",
+              "sourcePosition": "LOLB",
+              "name": "Bob Brudzinski",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 5,
+              "jerseyNumber": "77",
+              "sourcePosition": "LILB",
+              "name": "A.J. Duhe",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 6,
+              "jerseyNumber": "55",
+              "sourcePosition": "RILB",
+              "name": "Earnie Rhone",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 7,
+              "jerseyNumber": "50",
+              "sourcePosition": "ROLB",
+              "name": "Larry Gordon",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 8,
+              "jerseyNumber": "48",
+              "sourcePosition": "LCB",
+              "name": "Gerald Small",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 9,
+              "jerseyNumber": "47",
+              "sourcePosition": "SS",
+              "name": "Glenn Blackwood",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 10,
+              "jerseyNumber": "42",
+              "sourcePosition": "FS",
+              "name": "Lyle Blackwood",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 11,
+              "jerseyNumber": "28",
+              "sourcePosition": "RCB",
+              "name": "Don McNeal",
+              "canonicalPlayerId": null
+            }
+          ]
+        },
+        {
+          "team": "WAS",
+          "league": "NFL",
+          "archiveTeamCode": "WSH",
+          "starters": [
+            {
+              "unit": "offense",
+              "sourceOrder": 1,
+              "jerseyNumber": "87",
+              "sourcePosition": "WR",
+              "name": "Charlie Brown",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 2,
+              "jerseyNumber": "89",
+              "sourcePosition": "WR",
+              "name": "Alvin Garrett",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 3,
+              "jerseyNumber": "66",
+              "sourcePosition": "LOT",
+              "name": "Joe Jacoby",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 4,
+              "jerseyNumber": "68",
+              "sourcePosition": "LOG",
+              "name": "Russ Grimm",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 5,
+              "jerseyNumber": "53",
+              "sourcePosition": "C",
+              "name": "Jeff Bostic",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 6,
+              "jerseyNumber": "63",
+              "sourcePosition": "ROG",
+              "name": "Fred Dean",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 7,
+              "jerseyNumber": "74",
+              "sourcePosition": "ROT",
+              "name": "George Starke",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 8,
+              "jerseyNumber": "88",
+              "sourcePosition": "TE",
+              "name": "Rick Walker",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 9,
+              "jerseyNumber": "85",
+              "sourcePosition": "TE",
+              "name": "Don Warren",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 10,
+              "jerseyNumber": "7",
+              "sourcePosition": "QB",
+              "name": "Joe Theismann",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 11,
+              "jerseyNumber": "44",
+              "sourcePosition": "RB",
+              "name": "John Riggins",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 1,
+              "jerseyNumber": "76",
+              "sourcePosition": "LDE",
+              "name": "Mat Mendenhall",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 2,
+              "jerseyNumber": "65",
+              "sourcePosition": "LDT",
+              "name": "Dave Butz",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 3,
+              "jerseyNumber": "77",
+              "sourcePosition": "RDT",
+              "name": "Darryl Grant",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 4,
+              "jerseyNumber": "72",
+              "sourcePosition": "RDE",
+              "name": "Dexter Manley",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 5,
+              "jerseyNumber": "55",
+              "sourcePosition": "LLB",
+              "name": "Mel Kaufman",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 6,
+              "jerseyNumber": "52",
+              "sourcePosition": "MLB",
+              "name": "Neal Olkewicz",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 7,
+              "jerseyNumber": "57",
+              "sourcePosition": "RLB",
+              "name": "Rich Milot",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 8,
+              "jerseyNumber": "45",
+              "sourcePosition": "LCB",
+              "name": "Jeris White",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 9,
+              "jerseyNumber": "23",
+              "sourcePosition": "SS",
+              "name": "Tony Peters",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 10,
+              "jerseyNumber": "29",
+              "sourcePosition": "FS",
+              "name": "Mark Muprhy",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 11,
+              "jerseyNumber": "32",
+              "sourcePosition": "RCB",
+              "name": "Vernon Dean",
+              "canonicalPlayerId": null
+            }
+          ]
+        }
+      ],
+      "reviewFlags": [
+        {
+          "team": "WAS",
+          "sourceName": "Mark Muprhy",
+          "kind": "possible_source_name_typo",
+          "candidateName": "Mark Murphy",
+          "status": "review_only"
+        }
+      ]
+    },
+    {
+      "superBowl": 18,
+      "season": 1983,
+      "date": "1984-01-22",
+      "gameId": "early-1984-01-22-WSH-OAK",
+      "phase": "POST",
+      "sourceUrl": "https://www.profootballarchives.com/nflboxscores1/1983nfl233.html",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1983.json",
+      "scheduleBlobSha": "9f3a41daa5a354574f6b4f8e15d0ddb3670f7f19",
+      "teams": [
+        {
+          "team": "WAS",
+          "league": "NFL",
+          "archiveTeamCode": "WSH",
+          "starters": [
+            {
+              "unit": "offense",
+              "sourceOrder": 1,
+              "jerseyNumber": "87",
+              "sourcePosition": "WR",
+              "name": "Charlie Brown",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 2,
+              "jerseyNumber": "81",
+              "sourcePosition": "WR",
+              "name": "Art Monk",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 3,
+              "jerseyNumber": "66",
+              "sourcePosition": "LOT",
+              "name": "Joe Jacoby",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 4,
+              "jerseyNumber": "68",
+              "sourcePosition": "LOG",
+              "name": "Russ Grimm",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 5,
+              "jerseyNumber": "53",
+              "sourcePosition": "C",
+              "name": "Jeff Bostic",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 6,
+              "jerseyNumber": "73",
+              "sourcePosition": "ROG",
+              "name": "Mark May",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 7,
+              "jerseyNumber": "74",
+              "sourcePosition": "ROT",
+              "name": "George Starke",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 8,
+              "jerseyNumber": "88",
+              "sourcePosition": "TE",
+              "name": "Rick Walker",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 9,
+              "jerseyNumber": "85",
+              "sourcePosition": "TE",
+              "name": "Don Warren",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 10,
+              "jerseyNumber": "7",
+              "sourcePosition": "QB",
+              "name": "Joe Theismann",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 11,
+              "jerseyNumber": "44",
+              "sourcePosition": "RB",
+              "name": "John Riggins",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 1,
+              "jerseyNumber": "79",
+              "sourcePosition": "LDE",
+              "name": "Todd Liebenstein",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 2,
+              "jerseyNumber": "65",
+              "sourcePosition": "LDT",
+              "name": "Dave Butz",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 3,
+              "jerseyNumber": "77",
+              "sourcePosition": "RDT",
+              "name": "Darryl Grant",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 4,
+              "jerseyNumber": "72",
+              "sourcePosition": "RDE",
+              "name": "Dexter Manley",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 5,
+              "jerseyNumber": "55",
+              "sourcePosition": "LLB",
+              "name": "Mel Kaufman",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 6,
+              "jerseyNumber": "52",
+              "sourcePosition": "MLB",
+              "name": "Neal Olkewicz",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 7,
+              "jerseyNumber": "57",
+              "sourcePosition": "RLB",
+              "name": "Rich Milot",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 8,
+              "jerseyNumber": "28",
+              "sourcePosition": "LCB",
+              "name": "Darrell Green",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 9,
+              "jerseyNumber": "48",
+              "sourcePosition": "SS",
+              "name": "Ken Coffey",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 10,
+              "jerseyNumber": "29",
+              "sourcePosition": "FS",
+              "name": "Mark Muprhy",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 11,
+              "jerseyNumber": "24",
+              "sourcePosition": "RCB",
+              "name": "Anthony Washington",
+              "canonicalPlayerId": null
+            }
+          ]
+        },
+        {
+          "team": "LA_RAIDERS",
+          "league": "NFL",
+          "archiveTeamCode": "OAK",
+          "starters": [
+            {
+              "unit": "offense",
+              "sourceOrder": 1,
+              "jerseyNumber": "80",
+              "sourcePosition": "WR",
+              "name": "Malcolm Barnwell",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 2,
+              "jerseyNumber": "21",
+              "sourcePosition": "WR",
+              "name": "Cliff Branch",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 3,
+              "jerseyNumber": "79",
+              "sourcePosition": "LOT",
+              "name": "Bruce Davis",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 4,
+              "jerseyNumber": "73",
+              "sourcePosition": "LOG",
+              "name": "Charley Hannah",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 5,
+              "jerseyNumber": "50",
+              "sourcePosition": "C",
+              "name": "Dave Dalby",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 6,
+              "jerseyNumber": "65",
+              "sourcePosition": "ROG",
+              "name": "Mickey Marvin",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 7,
+              "jerseyNumber": "70",
+              "sourcePosition": "ROT",
+              "name": "Henry Lawrence",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 8,
+              "jerseyNumber": "46",
+              "sourcePosition": "TE",
+              "name": "Todd Christensen",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 9,
+              "jerseyNumber": "16",
+              "sourcePosition": "QB",
+              "name": "Jim Plunkett",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 10,
+              "jerseyNumber": "32",
+              "sourcePosition": "RB",
+              "name": "Marcus Allen",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 11,
+              "jerseyNumber": "33",
+              "sourcePosition": "RB",
+              "name": "Kenny King",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 1,
+              "jerseyNumber": "75",
+              "sourcePosition": "LDE",
+              "name": "Howie Long",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 2,
+              "jerseyNumber": "62",
+              "sourcePosition": "NT",
+              "name": "Reggie Kinlaw",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 3,
+              "jerseyNumber": "77",
+              "sourcePosition": "RDE",
+              "name": "Lyle Alzado",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 4,
+              "jerseyNumber": "83",
+              "sourcePosition": "LOLB",
+              "name": "Ted Hendricks",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 5,
+              "jerseyNumber": "55",
+              "sourcePosition": "LILB",
+              "name": "Matt Millen",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 6,
+              "jerseyNumber": "51",
+              "sourcePosition": "RILB",
+              "name": "Bob Nelson",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 7,
+              "jerseyNumber": "53",
+              "sourcePosition": "ROLB",
+              "name": "Rod Martin",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 8,
+              "jerseyNumber": "37",
+              "sourcePosition": "LCB",
+              "name": "Lester Hayes",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 9,
+              "jerseyNumber": "36",
+              "sourcePosition": "SS",
+              "name": "Mike Davis",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 10,
+              "jerseyNumber": "26",
+              "sourcePosition": "FS",
+              "name": "Vann McElroy",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 11,
+              "jerseyNumber": "22",
+              "sourcePosition": "RCB",
+              "name": "Mike Haynes",
+              "canonicalPlayerId": null
+            }
+          ]
+        }
+      ],
+      "reviewFlags": [
+        {
+          "team": "WAS",
+          "sourceName": "Mark Muprhy",
+          "kind": "possible_source_name_typo",
+          "candidateName": "Mark Murphy",
+          "status": "review_only"
+        }
+      ]
+    },
+    {
+      "superBowl": 19,
+      "season": 1984,
+      "date": "1985-01-20",
+      "gameId": "early-1985-01-20-SF-MIA",
+      "phase": "POST",
+      "sourceUrl": "https://www.profootballarchives.com/nflboxscores1/1984nfl233.html",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1984.json",
+      "scheduleBlobSha": "b74e845c53236ef0f7dd1e8f786272b60f39b0f9",
+      "teams": [
+        {
+          "team": "MIA",
+          "league": "NFL",
+          "archiveTeamCode": "MIA",
+          "starters": [
+            {
+              "unit": "offense",
+              "sourceOrder": 1,
+              "jerseyNumber": "83",
+              "sourcePosition": "WR",
+              "name": "Mark Clayton",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 2,
+              "jerseyNumber": "85",
+              "sourcePosition": "WR",
+              "name": "Mark Duper",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 3,
+              "jerseyNumber": "79",
+              "sourcePosition": "LOT",
+              "name": "Jon Giesler",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 4,
+              "jerseyNumber": "61",
+              "sourcePosition": "LOG",
+              "name": "Roy Foster",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 5,
+              "jerseyNumber": "57",
+              "sourcePosition": "C",
+              "name": "Dwight Stephenson",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 6,
+              "jerseyNumber": "64",
+              "sourcePosition": "ROG",
+              "name": "Ed Newman",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 7,
+              "jerseyNumber": "74",
+              "sourcePosition": "ROT",
+              "name": "Cleveland Green",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 8,
+              "jerseyNumber": "84",
+              "sourcePosition": "TE",
+              "name": "Bruce Hardy",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 9,
+              "jerseyNumber": "13",
+              "sourcePosition": "QB",
+              "name": "Dan Marino",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 10,
+              "jerseyNumber": "22",
+              "sourcePosition": "RB",
+              "name": "Tony Nathan",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 11,
+              "jerseyNumber": "34",
+              "sourcePosition": "FB",
+              "name": "Woody Bennett",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 1,
+              "jerseyNumber": "75",
+              "sourcePosition": "LDE",
+              "name": "Doug Betters",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 2,
+              "jerseyNumber": "73",
+              "sourcePosition": "NT",
+              "name": "Bob Baumhower",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 3,
+              "jerseyNumber": "58",
+              "sourcePosition": "RDE",
+              "name": "Kim Bokamper",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 4,
+              "jerseyNumber": "59",
+              "sourcePosition": "LOLB",
+              "name": "Bob Brudzinski",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 5,
+              "jerseyNumber": "53",
+              "sourcePosition": "LILB",
+              "name": "Jay Brophy",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 6,
+              "jerseyNumber": "58",
+              "sourcePosition": "RILB",
+              "name": "Mark Brown",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 7,
+              "jerseyNumber": "56",
+              "sourcePosition": "ROLB",
+              "name": "Charles Bowser",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 8,
+              "jerseyNumber": "28",
+              "sourcePosition": "LCB",
+              "name": "Don McNeal",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 9,
+              "jerseyNumber": "47",
+              "sourcePosition": "SS",
+              "name": "Glenn Blackwood",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 10,
+              "jerseyNumber": "42",
+              "sourcePosition": "FS",
+              "name": "Lyle Blackwood",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 11,
+              "jerseyNumber": "49",
+              "sourcePosition": "RCB",
+              "name": "William Judson",
+              "canonicalPlayerId": null
+            }
+          ]
+        },
+        {
+          "team": "SF",
+          "league": "NFL",
+          "archiveTeamCode": "SF",
+          "starters": [
+            {
+              "unit": "offense",
+              "sourceOrder": 1,
+              "jerseyNumber": "87",
+              "sourcePosition": "WR",
+              "name": "Dwight Clark",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 2,
+              "jerseyNumber": "88",
+              "sourcePosition": "WR",
+              "name": "Freddie Solomon",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 3,
+              "jerseyNumber": "77",
+              "sourcePosition": "LOT",
+              "name": "Bubba Paris",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 4,
+              "jerseyNumber": "68",
+              "sourcePosition": "LOG",
+              "name": "John Ayers",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 5,
+              "jerseyNumber": "56",
+              "sourcePosition": "C",
+              "name": "Fred Quillan",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 6,
+              "jerseyNumber": "51",
+              "sourcePosition": "ROG",
+              "name": "Randy Cross",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 7,
+              "jerseyNumber": "71",
+              "sourcePosition": "ROT",
+              "name": "Keith Fahnhorst",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 8,
+              "jerseyNumber": "81",
+              "sourcePosition": "TE",
+              "name": "Russ Francis",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 9,
+              "jerseyNumber": "16",
+              "sourcePosition": "QB",
+              "name": "Joe Montana",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 10,
+              "jerseyNumber": "26",
+              "sourcePosition": "RB",
+              "name": "Wendell Tyler",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 11,
+              "jerseyNumber": "33",
+              "sourcePosition": "FB",
+              "name": "Roger Craig",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 1,
+              "jerseyNumber": "65",
+              "sourcePosition": "LDE",
+              "name": "Lawrence Pillers",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 2,
+              "jerseyNumber": "78",
+              "sourcePosition": "NT",
+              "name": "Manu Tuiasosopo",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 3,
+              "jerseyNumber": "76",
+              "sourcePosition": "RDE",
+              "name": "Dwaine Board",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 4,
+              "jerseyNumber": "57",
+              "sourcePosition": "LOLB",
+              "name": "Dan Bunz",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 5,
+              "jerseyNumber": "50",
+              "sourcePosition": "LILB",
+              "name": "Riki Ellison",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 6,
+              "jerseyNumber": "64",
+              "sourcePosition": "RILB",
+              "name": "Jack Reynolds",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 7,
+              "jerseyNumber": "58",
+              "sourcePosition": "ROLB",
+              "name": "Keena Turner",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 8,
+              "jerseyNumber": "42",
+              "sourcePosition": "LCB",
+              "name": "Ronnie Lott",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 9,
+              "jerseyNumber": "27",
+              "sourcePosition": "SS",
+              "name": "Carlton Williamson",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 10,
+              "jerseyNumber": "22",
+              "sourcePosition": "FS",
+              "name": "Dwight Hicks",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 11,
+              "jerseyNumber": "21",
+              "sourcePosition": "RCB",
+              "name": "Eric Wright",
+              "canonicalPlayerId": null
+            }
+          ]
+        }
+      ],
+      "reviewFlags": [
+        {
+          "team": "MIA",
+          "kind": "duplicate_source_jersey",
+          "jerseyNumber": "58",
+          "players": [
+            {
+              "name": "Kim Bokamper",
+              "unit": "defense"
+            },
+            {
+              "name": "Mark Brown",
+              "unit": "defense"
+            }
+          ],
+          "status": "review_only"
+        },
+        {
+          "team": "SF",
+          "name": "Dwight Hicks",
+          "kind": "cross_game_jersey_discrepancy",
+          "sourceNumber": "22",
+          "priorSuperBowl": 16,
+          "priorSourceNumber": "32",
+          "status": "review_only"
+        }
+      ]
+    },
+    {
+      "superBowl": 20,
+      "season": 1985,
+      "date": "1986-01-26",
+      "gameId": "early-1986-01-26-NE-CHI",
+      "phase": "POST",
+      "sourceUrl": "https://www.profootballarchives.com/nflboxscores1/1985nfl233.html",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1985.json",
+      "scheduleBlobSha": "4f4f48ca05c357f130f6a7ca8a96ddb2271a337b",
+      "teams": [
+        {
+          "team": "CHI",
+          "league": "NFL",
+          "archiveTeamCode": "CHI",
+          "starters": [
+            {
+              "unit": "offense",
+              "sourceOrder": 1,
+              "jerseyNumber": "83",
+              "sourcePosition": "WR",
+              "name": "Willie Gault",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 2,
+              "jerseyNumber": "85",
+              "sourcePosition": "WR",
+              "name": "Dennis McKinnon",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 3,
+              "jerseyNumber": "74",
+              "sourcePosition": "LOT",
+              "name": "Jim Covert",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 4,
+              "jerseyNumber": "62",
+              "sourcePosition": "LOG",
+              "name": "Mark Bortz",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 5,
+              "jerseyNumber": "63",
+              "sourcePosition": "C",
+              "name": "Jay Hilgenberg",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 6,
+              "jerseyNumber": "57",
+              "sourcePosition": "ROG",
+              "name": "Tom Thayer",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 7,
+              "jerseyNumber": "78",
+              "sourcePosition": "ROT",
+              "name": "Keith Van Horne",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 8,
+              "jerseyNumber": "87",
+              "sourcePosition": "TE",
+              "name": "Emery Moorehead",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 9,
+              "jerseyNumber": "9",
+              "sourcePosition": "QB",
+              "name": "Jim McMahon",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 10,
+              "jerseyNumber": "34",
+              "sourcePosition": "RB",
+              "name": "Walter Payton",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 11,
+              "jerseyNumber": "26",
+              "sourcePosition": "FB",
+              "name": "Matt Suhey",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 1,
+              "jerseyNumber": "99",
+              "sourcePosition": "LDE",
+              "name": "Dan Hampton",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 2,
+              "jerseyNumber": "76",
+              "sourcePosition": "LDT",
+              "name": "Steve McMichael",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 3,
+              "jerseyNumber": "72",
+              "sourcePosition": "RDT",
+              "name": "William Perry",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 4,
+              "jerseyNumber": "95",
+              "sourcePosition": "RDE",
+              "name": "Richard Dent",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 5,
+              "jerseyNumber": "55",
+              "sourcePosition": "LLB",
+              "name": "Otis Wilson",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 6,
+              "jerseyNumber": "50",
+              "sourcePosition": "MLB",
+              "name": "Mike Singletary",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 7,
+              "jerseyNumber": "58",
+              "sourcePosition": "RLB",
+              "name": "Wilber Marshall",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 8,
+              "jerseyNumber": "27",
+              "sourcePosition": "LCB",
+              "name": "Mike Richardson",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 9,
+              "jerseyNumber": "22",
+              "sourcePosition": "SS",
+              "name": "Dave Duerson",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 10,
+              "jerseyNumber": "45",
+              "sourcePosition": "FS",
+              "name": "Gary Fencik",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 11,
+              "jerseyNumber": "21",
+              "sourcePosition": "RCB",
+              "name": "Leslie Frazier",
+              "canonicalPlayerId": null
+            }
+          ]
+        },
+        {
+          "team": "NE",
+          "league": "NFL",
+          "archiveTeamCode": "NE",
+          "starters": [
+            {
+              "unit": "offense",
+              "sourceOrder": 1,
+              "jerseyNumber": "86",
+              "sourcePosition": "WR",
+              "name": "Stanley Morgan",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 2,
+              "jerseyNumber": "81",
+              "sourcePosition": "WR",
+              "name": "Stephen Starring",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 3,
+              "jerseyNumber": "76",
+              "sourcePosition": "LOT",
+              "name": "Brian Holloway",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 4,
+              "jerseyNumber": "73",
+              "sourcePosition": "LOG",
+              "name": "John Hannah",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 5,
+              "jerseyNumber": "58",
+              "sourcePosition": "C",
+              "name": "Pete Brock",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 6,
+              "jerseyNumber": "61",
+              "sourcePosition": "ROG",
+              "name": "Ron Wooten",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 7,
+              "jerseyNumber": "67",
+              "sourcePosition": "ROT",
+              "name": "Steve Moore",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 8,
+              "jerseyNumber": "87",
+              "sourcePosition": "TE",
+              "name": "Lin Dawson",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 9,
+              "jerseyNumber": "11",
+              "sourcePosition": "QB",
+              "name": "Tony Eason",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 10,
+              "jerseyNumber": "33",
+              "sourcePosition": "HB",
+              "name": "Tony Collins",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "offense",
+              "sourceOrder": 11,
+              "jerseyNumber": "32",
+              "sourcePosition": "FB",
+              "name": "Craig James",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 1,
+              "jerseyNumber": "60",
+              "sourcePosition": "LDE",
+              "name": "Garin Veris",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 2,
+              "jerseyNumber": "72",
+              "sourcePosition": "NT",
+              "name": "Lester Williams",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 3,
+              "jerseyNumber": "85",
+              "sourcePosition": "RDE",
+              "name": "Julius Adams",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 4,
+              "jerseyNumber": "66",
+              "sourcePosition": "LOLB",
+              "name": "Andre Tippett",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 5,
+              "jerseyNumber": "57",
+              "sourcePosition": "LILB",
+              "name": "Steve Nelson",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 6,
+              "jerseyNumber": "50",
+              "sourcePosition": "RILB",
+              "name": "Larry McGrew",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 7,
+              "jerseyNumber": "55",
+              "sourcePosition": "ROLB",
+              "name": "Don Blackmon",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 8,
+              "jerseyNumber": "42",
+              "sourcePosition": "LCB",
+              "name": "Ronnie Lippett",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 9,
+              "jerseyNumber": "38",
+              "sourcePosition": "SS",
+              "name": "Roland James",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 10,
+              "jerseyNumber": "31",
+              "sourcePosition": "FS",
+              "name": "Fred Marion",
+              "canonicalPlayerId": null
+            },
+            {
+              "unit": "defense",
+              "sourceOrder": 11,
+              "jerseyNumber": "26",
+              "sourcePosition": "RCB",
+              "name": "Raymond Clayborn",
+              "canonicalPlayerId": null
+            }
+          ]
+        }
+      ],
+      "reviewFlags": []
+    }
+  ]
+}
