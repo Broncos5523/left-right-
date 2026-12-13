@@ -1,0 +1,48 @@
+name: Measure NHL live feed lead
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/measure-nhl-feed-lead.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Bounded read-only live NHL observation
+        run: |
+          node --input-type=module <<'JS'
+          const root='https://man-cave-room-feed.broncos5523.workers.dev';
+          const read=async url=>{const r=await fetch(url,{signal:AbortSignal.timeout(8000),cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()};
+          const day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).replaceAll('-','');
+          const schedule=await read('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates='+day+'&limit=100');
+          const game=(schedule.events||[]).find(g=>g.status?.type?.state==='in'&&/^\d{5,15}$/.test(String(g.id)));
+          if(!game){console.log('NO LIVE NHL GAME — no latency measurement possible');process.exit(0)}
+          console.log('LIVE GAME '+game.id+' '+(game.shortName||game.name));
+          const seen=new Set();let samples=0,valid=0,failures=0,lastAt=0;
+          const end=Date.now()+90000;
+          while(Date.now()<end){
+            const start=Date.now();
+            try{
+              const p=await read(root+'/nhl-goal-shadow/'+game.id);
+              if(p.ok!==true||String(p.event)!==String(game.id)||p.fastEvents!==false||!Array.isArray(p.matched)||!Number.isFinite(p.observedAt))throw Error('invalid packet');
+              valid++;failures=0;
+              if(p.observedAt>lastAt){
+                lastAt=p.observedAt;samples++;
+                console.log('SAMPLE '+samples+' state='+p.state+' baseline='+p.baseline+' unmatched='+(p.unmatched?.length||0));
+                // Only count events observed during this run, not cached previous observations.
+                for(const m of p.matched){
+                  const key=String(m.key||'');
+                  if(!key||seen.has(key)||m.verifiedForDisplay!==false||!Number.isFinite(m.officialLeadMs)||!Number.isFinite(m.officialAt)||!Number.isFinite(m.espnAt)||Math.min(m.officialAt,m.espnAt)<end-90000)continue;
+                  seen.add(key);console.log('MATCHED LIVE '+JSON.stringify(m));
+                }
+              }
+              if(p.state==='post')break;
+            }catch(e){console.log('PROBE UNAVAILABLE '+e.message);if(++failures>=3)break;}
+            await new Promise(r=>setTimeout(r,Math.max(1000,4000-(Date.now()-start))));
+          }
+          console.log('OBSERVATION COMPLETE valid_responses='+valid+' fresh_samples='+samples+' matched_events='+seen.size);
+          if(!seen.size)console.log('NO MEASURED LEAD — no matching new goals observed in this window');
+          JS
