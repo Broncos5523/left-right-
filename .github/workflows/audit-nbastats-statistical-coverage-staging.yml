@@ -1,0 +1,73 @@
+name: Validate historical basketball workbook columns and statistical coverage
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths: [".github/workflows/audit-nbastats-statistical-coverage-staging.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nbastats-workbook-audit
+          run-id: 49044202647
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: verified
+      - name: Install read-only workbook parser
+        run: python3 -m pip install --disable-pip-version-check openpyxl==3.1.5
+      - name: Audit source statistics without publishing individual records
+        run: |
+          python3 - <<'PY'
+          import collections,hashlib,json,pathlib,time,urllib.request,urllib.robotparser,urllib.error
+          import openpyxl
+          m=json.loads(pathlib.Path("verified/manifest.json").read_text());assert len(m["assets"])==3 and not m["stopped"]
+          out=pathlib.Path("nba-coverage");out.mkdir()
+          ua="ManCaveSportsBookHistoryAudit/1.0";rp=urllib.robotparser.RobotFileParser()
+          try:
+              with urllib.request.urlopen(urllib.request.Request("https://nbastats.net/robots.txt",headers={"User-Agent":ua}),timeout=25) as r:rp.parse(r.read(200000).decode(errors="replace").splitlines())
+          except urllib.error.HTTPError as e:
+              if e.code!=404:raise
+              rp.parse([])
+          reports=[];stopped=None
+          for a in m["assets"]:
+              p=pathlib.Path("temporary-source.xlsx")
+              try:
+                  assert rp.can_fetch(ua,a["source"])
+                  with urllib.request.urlopen(urllib.request.Request(a["source"],headers={"User-Agent":ua}),timeout=75) as r:b=r.read(60000001)
+                  assert len(b)==a["bytes"] and hashlib.sha256(b).hexdigest()==a["sha256"]
+                  p.write_bytes(b);del b
+                  wb=openpyxl.load_workbook(p,read_only=True,data_only=True)
+                  for ws in wb:
+                      populated=collections.Counter();numeric=collections.Counter();zeros=collections.Counter();nonempty=0
+                      rows=iter(ws.values);headers=next(rows)
+                      columns=[str(v).strip() if v is not None else f"unnamed_{i+1}" for i,v in enumerate(headers)]
+                      for row in rows:
+                          if not any(v is not None and v!="" for v in row):continue
+                          nonempty+=1
+                          for i,v in enumerate(row):
+                              if v is None or v=="":continue
+                              populated[i]+=1
+                              if isinstance(v,(int,float)) and not isinstance(v,bool):
+                                  numeric[i]+=1
+                                  if v==0:zeros[i]+=1
+                      reports.append({"source":a["source"],"sheet":ws.title,"nonemptyRowsAfterFirst":nonempty,"columns":[{"index":i+1,"header":h,"populated":populated[i],"numeric":numeric[i],"numericZero":zeros[i]} for i,h in enumerate(columns)]})
+                  wb.close()
+                  time.sleep(2)
+              except Exception as e:stopped=type(e).__name__+":"+str(e);break
+              finally:
+                  if p.exists():p.unlink()
+          report={"sourceRun":49044202647,"workbooks":reports,"stopped":stopped,"rights":"Redistribution permission unverified; aggregated column metadata only; workbooks deleted after inspection.","productionPromotionAllowed":False}
+          (out/"manifest.json").write_text(json.dumps(report,indent=2))
+          print("NBA_WORKBOOK_COVERAGE",json.dumps(report))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nbastats-statistical-coverage
+          path: nba-coverage/
+          if-no-files-found: error
