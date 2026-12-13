@@ -662,6 +662,9 @@ try{
 
  const initial={left:footballAssignment('left'),right:footballAssignment('right'),analytics:footballAssignment('analytics'),third:{type:'broncos-legends',view:'random'}};
  const ctx=await context({width:390,height:844},initial);contexts.push(ctx);const phone=await ctx.newPage();phone.on('pageerror',e=>errors.push(String(e)));
+ // A fractional estimate is inevitable when measuring odd-millisecond RTTs.
+ // Force one here so the command-ID validation regression cannot pass by chance.
+ await phone.route('https://man-cave-room-feed.broncos5523.workers.dev/clock',route=>route.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({serverNow:mockNow+0.25})}));
  await phone.goto(base+'/command-center-2-controls.html?feed=render&fxRelease='+release);await phone.waitForFunction(()=>window.ManCaveBridge?.wingStatus?.().connected);
  await phone.locator('button.tab[data-nav="settings"]').click();
  assert.match(await phone.locator('#content').textContent(),/GAME DAY FX/);
@@ -683,6 +686,7 @@ try{
  await phone.waitForFunction(()=>window.__MOCK_WRITES__.length===5);
  write=await phone.evaluate(()=>window.__MOCK_WRITES__.at(-1));assert.deepEqual(Object.keys(write.value),['left/fxTest','right/fxTest','analytics/fxTest']);
  assert.ok(Object.values(write.value).every(x=>x.league==='nhl'&&x.effect==='hat'&&x.eventId==='401999002'&&x.expires>x.at));
+ assert.ok(Object.values(write.value).every(x=>/^[a-z0-9-]{8,80}$/i.test(x.id)&&Number.isInteger(x.at)&&Number.isInteger(x.expires)&&x.clock==='room'),'Fractional clock estimate must generate valid integer-time commands');
  // Deliver to freshly loaded receivers on a common clock; no live effect may obscure the test.
  const testPages=[];
  feeds.set('401999002',hockey());
