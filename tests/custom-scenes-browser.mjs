@@ -56,7 +56,7 @@ async function context(viewport){
  await page.exposeFunction('__FIREBASE_DB__',()=>structuredClone(database));
  return {ctx,page};
 }
-async function loaded(page,scene,screen){
+async function loaded(page,scene,screen,{offline=false}={}){
  await page.waitForFunction(({scene,screen})=>{const s=window.ManCaveSceneReceiver?.status();return s?.stage==='loaded'&&s.scene===scene&&s.screen===screen},{scene,screen},{timeout:15000});
  const frame=page.frameLocator('#board'),img=frame.locator('#artwork');
  await img.waitFor();
@@ -64,7 +64,9 @@ async function loaded(page,scene,screen){
  assert.equal(await img.getAttribute('src'),'./'+manifest.scenes.find(s=>s.id===scene).assets[screen].path);
  assert.deepEqual(await img.evaluate(img=>({width:img.getBoundingClientRect().width,height:img.getBoundingClientRect().height})),await img.evaluate(()=>({width:innerWidth,height:innerHeight})));
  assert.equal(await page.locator('html').getAttribute('data-static-scene'),scene);
- assert.equal(await page.evaluate(()=>window.ManCaveGameDayFX?.getState().enabled),false);
+ if(!offline)await page.waitForFunction(()=>!!window.ManCaveGameDayFX);
+ assert.equal(await page.evaluate(()=>window.ManCaveStaticScene),true);
+ assert.equal(await page.evaluate(()=>window.ManCaveGameDayFX?.getState().enabled??false),false);
  assert.equal(await page.locator('#fallback:visible,#waiting:visible,#alert:visible').count(),0);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollHeight>innerHeight||document.documentElement.scrollWidth>innerWidth),false);
 }
@@ -102,6 +104,8 @@ try{
  await publish('screens',patch,true);await publish('screens',Object.fromEntries(sides.map(s=>[s,original[s]])),true);
  await new Promise(r=>setTimeout(r,650));for(const side of sides)assert.equal(await tvs[side].page.locator('html').getAttribute('data-static-scene'),null);
  const hub=await context({width:390,height:844});await hub.page.goto(base+'/command-center-2-preview.html?view=scenes');await hub.page.locator('[data-custom-scene]:enabled').first().waitFor();assert.equal(await hub.page.locator('[data-custom-scene]').count(),5);
+ if(await hub.page.locator('#skip').isVisible())await hub.page.locator('#skip').click();
+ await hub.page.locator('[data-custom-scene="nba-2k27"]').click();await Promise.all(sides.map(side=>loaded(tvs[side].page,'nba-2k27',manifest.receivers[side])));
  if(process.env.SCENE_SCREENSHOT_PATH)await hub.page.screenshot({path:process.env.SCENE_SCREENSHOT_PATH,fullPage:true});
  console.log('PASS Command Center 2.0 scene tiles and cancellation of stale transitions');
  // Test real service-worker caching independently of Firebase fixtures.
@@ -111,7 +115,7 @@ try{
  await offline.route('**/firebase.js',route=>route.abort());
  const offpage=await offline.newPage();await offpage.goto(base+'/left.html');await loaded(offpage,'xbox-and-chill','left-wing');
  await offpage.evaluate(()=>navigator.serviceWorker.ready);await offpage.waitForFunction(()=>!!navigator.serviceWorker.controller);
- await offline.setOffline(true);await offpage.reload({waitUntil:'domcontentloaded'});await loaded(offpage,'xbox-and-chill','left-wing');
+ await offline.setOffline(true);await offpage.reload({waitUntil:'domcontentloaded'});await loaded(offpage,'xbox-and-chill','left-wing',{offline:true});
  assert.equal(await offpage.frameLocator('#board').locator('#artwork').evaluate(img=>img.complete&&img.naturalWidth>0),true);
  console.log('PASS fully offline refresh uses cached receiver and exact approved artwork');
  assert.deepEqual(errors,[]);
