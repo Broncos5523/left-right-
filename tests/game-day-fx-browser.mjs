@@ -800,4 +800,38 @@ try{
  console.log('PASS diagnostics: real detected/mounted milestones, scoped history report, controller rendering and manual exclusion');
  console.log('PASS remote maintenance: scoped individual/all commands, real cache-busting navigation, rotation and board restored, expired/duplicate ignored, optional receipt verified in mock');
 
+
+ // Explicitly exercise the opt-in physical-display correction. Only test timestamps
+ // may change; the actual assigned game and Live Sync settings remain untouched.
+ for(const side of ['left','right','analytics'])await phone.evaluate(({side,value})=>window.__MOCK_ASSIGN__['screens/'+side](value),{side,value:hockeyAssignment(side)});
+ await phone.locator('#fxTestLeague').selectOption('nhl');
+ await phone.locator('#fxTestEffect').selectOption('hat');
+ await phone.locator('#fxTestTarget').selectOption('all');
+ await phone.locator('#fxTestAnalyticsOffset').selectOption('1300');
+ await phone.locator('#fxTestSend').click();
+ await phone.waitForFunction(()=>window.__MOCK_WRITES__.length===9);
+ const compensated=await phone.evaluate(()=>window.__MOCK_WRITES__.at(-1));
+ assert.deepEqual(Object.keys(compensated.value),['left/fxTest','right/fxTest','analytics/fxTest']);
+ const l=compensated.value['left/fxTest'],rr=compensated.value['right/fxTest'],a=compensated.value['analytics/fxTest'];
+ assert.equal(l.at,rr.at);assert.equal(a.at-l.at,1300);assert.equal(a.expires-l.expires,1300);
+ assert.equal(new Set([l.id,rr.id,a.id]).size,1);
+ const commonTarget=mockNow+2000;
+ for(let j=0;j<testPages.length;j++){
+  const side=['left','right','analytics'][j],p=testPages[j],command=compensated.value[side+'/fxTest'],shift=command.at-l.at;
+  await p.clock.setSystemTime(new Date(mockNow+[-4200,0,3800][j]));
+  await assign(p,side,{...hockeyAssignment(side),nhlGoalFX:{enabled:false},liveSync:0,fxTest:{...command,at:commonTarget+shift,expires:commonTarget+shift+15000}});
+  await until(p,id=>window.ManCaveTakeoverTest.testReceipt()?.id===id&&window.ManCaveTakeoverTest.testReceipt()?.stage==='scheduled',command.id);
+ }
+ await advance(testPages,2000);
+ for(const p of testPages.slice(0,2))assert.equal(await p.frameLocator('#board').locator('.nhlgfx').count(),1);
+ assert.equal(await testPages[2].frameLocator('#board').locator('.nhlgfx').count(),0);
+ await advance(testPages,1300);
+ assert.equal(await testPages[2].frameLocator('#board').locator('.nhlgfx').count(),1);
+ const correctedStarts=await Promise.all(testPages.map(p=>p.evaluate(()=>window.ManCaveTakeoverTest.testReceipt().at)));
+ assert.ok(Math.abs(correctedStarts[2]-correctedStarts[0]-1300)<=100);
+ for(const p of testPages)assert.equal(await p.evaluate(()=>window.ManCaveSync.delay),0);
+ await advance(testPages,10100);
+ for(const p of testPages)assert.equal(await p.frameLocator('#board').locator('#mancaveTakeoverTestBadge').count(),0);
+ console.log('PASS opt-in Analytics +1300ms test compensation: both wings unchanged, delayed actual renderer, shared ID and automatic cleanup; Live Sync unchanged');
+
 }finally{for(const ctx of contexts)await ctx.close();await browser.close();}
