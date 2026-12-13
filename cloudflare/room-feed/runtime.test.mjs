@@ -21,7 +21,7 @@ test('real workerd runtime and SQLite object coordinate three receivers and surv
     modules: [
       {type: 'ESModule', path: fileURLToPath(new URL('./worker.mjs', import.meta.url)), contents: fs.readFileSync(new URL('./worker.mjs', import.meta.url),'utf8')},
       {type: 'ESModule', path: fileURLToPath(new URL('../specialist-preview/nhl-bundle.mjs', import.meta.url)), contents: fs.readFileSync(new URL('../specialist-preview/nhl-bundle.mjs', import.meta.url),'utf8')},
-      ...['core-room-shadow.mjs','core-shadow.mjs','core-confirm.mjs','core-possession.mjs','core-score-gate.mjs','nhl-goal-shadow.mjs','scoreboard-latency-shadow.mjs','mlb-score-shadow.mjs'].map(name=>({type:'ESModule',path:fileURLToPath(new URL('../specialist-preview/'+name,import.meta.url)),contents:fs.readFileSync(new URL('../specialist-preview/'+name,import.meta.url),'utf8')}))
+      ...['core-room-shadow.mjs','core-shadow.mjs','core-confirm.mjs','core-possession.mjs','core-score-gate.mjs','nhl-goal-shadow.mjs','scoreboard-latency-shadow.mjs','mlb-score-shadow.mjs','nba-score-shadow.mjs'].map(name=>({type:'ESModule',path:fileURLToPath(new URL('../specialist-preview/'+name,import.meta.url)),contents:fs.readFileSync(new URL('../specialist-preview/'+name,import.meta.url),'utf8')}))
     ],
     compatibilityDate: '2026-12-12',
     outboundService: async request => {
