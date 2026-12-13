@@ -400,3 +400,18 @@ test('score shadow uses a single Eastern sports date and keeps failure reason du
  assert.match(urls[1],/dates=20261212&limit=1000$/);
  now+=4000;await assert.rejects(()=>shadow.get('nba',event),e=>e.shadowCode==='alternative_http_403');assert.equal(urls.length,2);
 });
+
+test('NBA early score candidate is read-only, expires, clears on confirmation, and rejects conflicting scores',async()=>{
+ const {ScoreboardLatencyShadow}=await import('../specialist-preview/scoreboard-latency-shadow.mjs');
+ let now=1800000000000,a=[10,10],b=[10,10];
+ const competition=s=>({id:event,date:'2026-12-13T02:00:00Z',status:{type:{state:'in'}},competitors:s.map((n,i)=>({team:{id:String(i+1)},score:String(n)}))});
+ const shadow=new ScoreboardLatencyShadow({clock:()=>now,read:async url=>url.includes('/summary?')?{header:{id:event,competitions:[competition(a)]}}:{events:[{id:event,competitions:[competition(b)]}]}});
+ assert.equal((await shadow.get('nba',event)).earlyScoreCandidate,null);
+ now+=4000;b=[12,10];let p=await shadow.get('nba',event);
+ assert.deepEqual(p.earlyScoreCandidate.scoreboardScores,[12,10]);assert.deepEqual(p.earlyScoreCandidate.summaryScores,[10,10]);assert.equal(p.earlyScoreCandidate.verifiedForDisplay,false);assert.equal(p.fastEvents,false);
+ now+=8000;a=[12,10];p=await shadow.get('nba',event);assert.equal(p.earlyScoreCandidate,null);assert.equal(p.matched[0].scoreboardLeadMs,8000);
+ now+=4000;b=[14,10];a=[12,12];p=await shadow.get('nba',event);assert.equal(p.earlyScoreCandidate,null);
+ now+=4000;b=[14,12];p=await shadow.get('nba',event);assert.ok(p.earlyScoreCandidate);
+ now+=16000;p=await shadow.get('nba',event);assert.equal(p.earlyScoreCandidate,null);
+ now+=4000;b=[13,12];p=await shadow.get('nba',event);assert.equal(p.baseline,true);assert.equal(p.earlyScoreCandidate,null);
+});
