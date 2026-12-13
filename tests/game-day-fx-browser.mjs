@@ -245,15 +245,19 @@ try{
   ['cfb','fum',0,'Fumble Recovery','Fumble recovered by defense',8000],
   ['cfb','downs',0,'Pass Incompletion','Incomplete on fourth down',8000],
   ['nhl','pp',1,'Goal','David Pastrnak scores power play goal',5000],
-  ['nhl','hat',3,'Goal','David Pastrnak scores wrist shot goal',10000]
+  ['nhl','hat',3,'Goal','David Pastrnak scores wrist shot goal',10000],
+  ['nhl','goal',1,'Goal','David Pastrnak scores wrist shot goal',8000,1300],
+  ['nhl','pp',1,'Goal','David Pastrnak scores power play goal',5000,1300],
+  ['nhl','hat',3,'Goal','David Pastrnak scores wrist shot goal',10000,1300]
  ].entries()){
-  const [league,kind,points,type,description,duration]=spec,ev=String(401999100+i),hockeyGame=league==='nhl',abbr=league==='cfb'?'ARIZ':'DEN';
+  const [league,kind,points,type,description,duration,offset=0]=spec,ev=String(401999100+i),hockeyGame=league==='nhl',abbr=league==='cfb'?'ARIZ':'DEN';
   const baseData=hockeyGame?hockey({event:ev,score:kind==='hat'?2:0,plays:kind==='hat'?['first','second']:[]}):football({event:ev,league,abbr});
   if(!hockeyGame)baseData.drives={previous:[],current:{id:'a',team:{id:'13'},plays:[]}};
   feeds.set(ev,baseData);
   for(let j=0;j<pages.length;j++){
    const side=['left','right','analytics'][j],assignment=hockeyGame?hockeyAssignment(side):footballAssignment(side);
    assignment.eventId=ev;if(side==='analytics')assignment.league=league==='cfb'?'NCAAF':league.toUpperCase();else assignment.game=league+'-'+ev;
+   assignment.nhlGoalFX={enabled:true,analyticsOffsetMs:hockeyGame?offset:1300};
    await assign(pages[j],side,assignment);
   }
   await advance(pages,5000);
@@ -274,15 +278,19 @@ try{
   await advance(pages,Math.max(0,due(ev)-mockNow-1));
   for(let j=0;j<pages.length;j++)assert.equal(await pages[j].evaluate(()=>window.__FX_STARTS__.length),counts[j],league+' '+kind+' early');
   await advance(pages,1);
-  for(const page of pages)await until(page,()=>window.ManCaveGameDayFX.getState().showing);
-  const starts=await Promise.all(pages.map(p=>p.evaluate(()=>window.__FX_STARTS__.at(-1).at)));assert.equal(new Set(starts).size,1,league+' '+kind+' synchronization');
+  for(const page of pages.slice(0,2))await until(page,()=>window.ManCaveGameDayFX.getState().showing);
+  if(offset){assert.equal(await pages[2].evaluate(()=>window.ManCaveGameDayFX.getState().showing),false);await advance(pages,offset);}
+  await until(pages[2],()=>window.ManCaveGameDayFX.getState().showing);
+  const starts=await Promise.all(pages.map(p=>p.evaluate(()=>window.__FX_STARTS__.at(-1).at)));assert.equal(starts[0],starts[1]);assert.equal(starts[2]-starts[0],offset,league+' '+kind+' calibrated release');
+  for(const page of pages)assert.equal(await page.evaluate(()=>window.ManCaveSync.delay),10);
   const selector=hockeyGame?'.nhlgfx':'.tdfx';
   for(const page of pages)assert.equal(await page.frameLocator('#board').locator(selector).count(),1);
-  await advance(pages,duration-100);
+  await advance(pages,duration-100-offset);
   for(const page of pages)assert.equal(await page.frameLocator('#board').locator(selector).count(),1,league+' '+kind+' duration');
   await advance(pages,110);
+  if(offset){for(const page of pages.slice(0,2))assert.equal(await page.frameLocator('#board').locator(selector).count(),0);assert.equal(await pages[2].frameLocator('#board').locator(selector).count(),1);await advance(pages,offset);}
   for(let j=0;j<pages.length;j++){assert.equal(await pages[j].frameLocator('#board').locator(selector).count(),0);assert.equal(await pages[j].evaluate(()=>window.__FX_STARTS__.length),counts[j]+1);}
-  console.log('PASS takeover timing',league,kind,duration+'ms','all three receivers, no early start, no duplicate, automatic cleanup');
+  console.log('PASS takeover timing',league,kind,duration+'ms','Analytics offset '+offset+'ms; all three receivers, no early start, no duplicate, automatic cleanup');
  }
 
 
@@ -833,5 +841,12 @@ try{
  await advance(testPages,10100);
  for(const p of testPages)assert.equal(await p.frameLocator('#board').locator('#mancaveTakeoverTestBadge').count(),0);
  console.log('PASS opt-in Analytics +1300ms test compensation: both wings unchanged, delayed actual renderer, shared ID and automatic cleanup; Live Sync unchanged');
+ await phone.locator('#nhlLiveAnalyticsOffset').selectOption('1300');
+ await phone.waitForFunction(()=>window.__MOCK_WRITES__.length===10);
+ const savedCalibration=await phone.evaluate(()=>window.__MOCK_WRITES__.at(-1));
+ assert.deepEqual(Object.keys(savedCalibration.value),['left/nhlGoalFX','right/nhlGoalFX','analytics/nhlGoalFX']);
+ assert.ok(Object.values(savedCalibration.value).every(v=>v.analyticsOffsetMs===1300&&v.enabled===false));
+ assert.equal(await phone.evaluate(()=>localStorage.getItem('mancave-nhl-analytics-offset-v1')),'1300');
+ console.log('PASS live NHL calibration controller saves only NHL FX settings and retains enable state');
 
 }finally{for(const ctx of contexts)await ctx.close();await browser.close();}
