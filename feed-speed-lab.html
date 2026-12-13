@@ -20,8 +20,22 @@ $('pushStart').onclick=()=>{if(!active||selection?.league!=='mlb'||!/^\\d{5,15}$
  ws.onerror=()=>{if(current())$('pushStatus').textContent='Connection error — the polling probes remain independent.'};ws.onclose=e=>{if(!current())return;closePush();$('pushStatus').textContent='Disconnected (code '+e.code+'). No automatic reconnect.';};
 };
 const ms=n=>(n>0?'+':'')+(n/1000).toFixed(2)+' s';
-function clearEarly(message){$('earlyValue').textContent=message;$('earlyDetail').textContent='Read-only score candidate; no player, play type, or takeover inferred.';}
-function drawEarly(packet){if(selection?.league!=='nba')return;const c=packet.earlyScoreCandidate;if(packet.baseline||packet.state!=='in'||!c||c.verifiedForDisplay!==false||!Array.isArray(c.scoreboardScores)||!Array.isArray(c.summaryScores)||!Number.isFinite(c.expiresAt)||c.expiresAt<=packet.observedAt){clearEarly('No current early candidate');return;}if(!c.scoreboardScores.every(Number.isSafeInteger)||!c.summaryScores.every(Number.isSafeInteger))return; $('earlyValue').textContent=c.scoreboardScores.join(' – ');$('earlyDetail').textContent='Unconfirmed scoreboard lead · detailed feed '+c.summaryScores.join(' – ')+' · team ID order '+c.teams.join(' / ')+'. No TV changes.';}
+let earlyExpiryTimer=0;
+function clearEarly(message){clearTimeout(earlyExpiryTimer);earlyExpiryTimer=0;$('earlyValue').textContent=message;$('earlyDetail').textContent='Read-only score candidate; no player, play type, or takeover inferred.';}
+function drawEarly(packet,requestMs=0){
+ if(!active||selection?.league!=='nba')return;
+ const c=packet.earlyScoreCandidate;
+ const validScores=a=>Array.isArray(a)&&a.length===2&&a.every(n=>Number.isSafeInteger(n)&&n>=0);
+ const validTeams=a=>Array.isArray(a)&&a.length===2&&a.every(t=>typeof t==='string'&&/^\d{1,15}$/.test(t))&&a[0]!==a[1];
+ if(packet.baseline||packet.state!=='in'||!c||c.verifiedForDisplay!==false||!validScores(c.scoreboardScores)||!validScores(c.summaryScores)||!validTeams(c.teams)||!Number.isFinite(c.firstObservedAt)||!Number.isFinite(c.expiresAt)||!Number.isFinite(packet.observedAt)||c.firstObservedAt>packet.observedAt||c.expiresAt!==c.firstObservedAt+15000||c.scoreKey!==c.teams.map((t,i)=>t+':'+c.scoreboardScores[i]).join('|')||!c.scoreboardScores.every((n,i)=>n>=c.summaryScores[i])||!c.scoreboardScores.some((n,i)=>n>c.summaryScores[i])){clearEarly('No current early candidate');return;}
+ // Independent local expiry; conservative deduction of network request duration.
+ const remaining=c.expiresAt-packet.observedAt-Math.max(0,requestMs);
+ if(remaining<=0){clearEarly('Early candidate expired');return;}
+ clearTimeout(earlyExpiryTimer);
+ $('earlyValue').textContent=c.scoreboardScores.join(' – ');
+ $('earlyDetail').textContent='Unconfirmed scoreboard lead · detailed feed '+c.summaryScores.join(' – ')+' · team ID order '+c.teams.join(' / ')+'. No TV changes.';
+ earlyExpiryTimer=setTimeout(()=>clearEarly('Early candidate expired'),remaining);
+}
 function draw(id,packet,key,rows){
  const el=$(id),v=el.querySelector('.value'),p=el.querySelector('p'),box=el.querySelector('.results');
  const matched=[...rows.values()].filter(x=>Number.isFinite(x[key]));
@@ -47,11 +61,11 @@ async function pollSource(gen,[id,path,key]){
  const controller=new AbortController();probeControllers.set(id,controller);
  const timeout=setTimeout(()=>controller.abort(),15000);let delay=4200;
  try{
-  const d=await get(root+path,controller.signal);if(!active||gen!==generation)return;
+  const requestStarted=performance.now();const d=await get(root+path,controller.signal);if(!active||gen!==generation)return;
   if(d.ok!==true||String(d.event)!==selection.event||d.fastEvents!==false||!Array.isArray(d.matched)||!Number.isFinite(d.observedAt))throw Error('Invalid probe packet');
   const map=results[id].rows;if(d.baseline)map.clear();
   for(const item of d.matched){if(item.verifiedForDisplay===false&&Number.isFinite(item[key]))map.set(item.scoreKey||item.key,item)}
-  results[id].packet=d;draw(id,d,key,map);if(id==='score')drawEarly(d);probeStatus.set(id,'connected');
+  results[id].packet=d;draw(id,d,key,map);if(id==='score')drawEarly(d,performance.now()-requestStarted);probeStatus.set(id,'connected');
   if(d.state==='post')delay=60000;else if(d.state==='pre')delay=30000;
   if(id==='baseball'&&/^\d{5,15}$/.test(String(d.mlbGamePk))){if(mlbPk&&mlbPk!==String(d.mlbGamePk))resetPush();mlbPk=String(d.mlbGamePk);if(d.state==='post'){closePush();$('pushStart').disabled=true;$('pushStatus').textContent='Game complete — push test requires a live game.'}else if(!socket){$('pushStart').disabled=d.state!=='in';$('pushStatus').textContent=d.state==='in'?'Verified game '+mlbPk+' — ready to connect.':'Awaiting live game.'}}
  }catch(e){
