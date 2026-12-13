@@ -28,7 +28,7 @@ function sample(){
   const sig=game+'|'+transport+'|'+feed.sourceTransport;if(sig!==signature){const prev=signature;signature=sig;if(game||prev)record({stage:'feed',game,league:game.split(':')[0],kind:transport,detail:feed.reason})}
  }catch{}
 }
-function snapshot(){try{sample();return {schema:1,feed:{...feed},events:rows.filter(x=>now()-x.at<86400000).slice(0,limit)}}catch{return {schema:1,feed:{},events:[]}}}
+function snapshot(){try{sample();return {schema:1,feed:{...feed},events:rows.filter(x=>now()-x.at<86400000).slice(0,limit),test:g.ManCaveTakeoverTest?.testReceipt?.()||null}}catch{return {schema:1,feed:{},events:[]}}}
 g.ManCaveEventDiagnostics=Object.freeze({record,snapshot});
 setInterval(sample,5000);
 })(window);
