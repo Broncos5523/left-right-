@@ -1,0 +1,71 @@
+name: Verify native Command Center staging
+on:
+  push:
+    paths:
+      - 'command-center-native-staging.html'
+      - '.github/workflows/verify-command-center-native.yml'
+  workflow_dispatch:
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Offline native controller integration smoke test
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          import {spawn} from 'node:child_process';
+          const file='command-center-native-staging.html';
+          const html=fs.readFileSync(file,'utf8');
+          const original=fs.readFileSync('command-center-2-controls.html','utf8');
+          const scripts=s=>[...s.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(m=>m[1]);
+          for(const src of scripts(original))assert.ok(scripts(html).includes(src),'Lost original script '+src);
+          for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
+            if(/\bsrc\s*=/.test(m[1])||/type\s*=\s*["']module/.test(m[1]))continue;
+            new vm.Script(m[2]);
+          }
+          const server=spawn('python3',['-m','http.server','8765']);
+          let browser;
+          try {
+            await new Promise(r=>setTimeout(r,1500));
+            browser=await chromium.launch({headless:true});
+            const page=await browser.newPage({viewport:{width:390,height:844}});
+            await page.route('**/*',r=>r.request().url().startsWith('http://localhost:8765/')||r.request().url().startsWith('data:')?r.continue():r.abort());
+            const errors=[];
+            page.on('pageerror',e=>errors.push(e.message));
+            await page.goto('http://localhost:8765/'+file);
+            await page.locator('#ccApproved main').waitFor();
+            assert.equal(await page.locator('#ccApproved main .tv').count(),13);
+            assert.equal(await page.locator('#ccApproved main .scene').count(),8);
+            assert.equal(await page.locator('#customScenes').count(),1);
+            assert.equal(await page.locator('body>.bottomNav').evaluate(e=>getComputedStyle(e).display),'none');
+            for(const tab of ['Games','Boards','Sync','Control','Encyclopedia','Settings','Home']){
+              await page.locator('#ccApproved nav button[data-tab="'+tab+'"]').click();
+              assert.equal(await page.locator('#ccApproved nav button[data-tab="'+tab+'"]').getAttribute('aria-current'),'true');
+              assert.equal(await page.locator('#ccNativeShell').isVisible(),!['Home','Encyclopedia'].includes(tab));
+              if(tab==='Games'){
+                assert.equal(await page.locator('.wall-games .tv').count(),7);
+                assert.equal(await page.locator('[data-filter="today"]').getAttribute('aria-pressed'),'true');
+                await page.locator('.wall-games .tv.main').click();
+                await page.locator('.wall-games .tv.left').click();
+                assert.deepEqual((await page.evaluate(()=>window.CCNative.gameTargets())).sort(),['left','main']);
+              }
+              if(tab==='Boards'){
+                assert.equal(await page.locator('.wall-boards .tv').count(),8);
+                await page.locator('.wall-boards .tv.left').click();
+                await page.locator('.wall-boards .tv.right').click();
+                assert.equal(await page.evaluate(()=>window.CCNative.boardTarget()),'right');
+              }
+            }
+            assert.deepEqual(errors,[]);
+            console.log('Native staging offline navigation and original module inventory passed');
+          } finally {await browser?.close();server.kill()}
+          JS
