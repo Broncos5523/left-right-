@@ -1,4 +1,4 @@
-# Roku companion deployment — staging only
+# Hardware companion deployment — staging only
 
 Do not replace the existing Harmony bridge. Run the companion as a separate process on the trusted LAN host.
 
@@ -11,7 +11,7 @@ Do not replace the existing Harmony bridge. Run the companion as a separate proc
 ## Staging
 In a separate directory, obtain the main branch and install firebase-admin locally. Run:
 ```sh
-node --test tests/hardware-device-protocol.test.mjs
+node --test tests/hardware-device-protocol.test.mjs tests/hardware-local-command-adapter.test.mjs
 ```
 Check the dependency works on Termux before configuring credentials.
 
@@ -22,3 +22,8 @@ After security approval, start hardware-device-bridge-start.mjs with locally con
 Stop only the companion process. Do not stop the Harmony server. Remove companion credentials and revert only the reviewed hardwareDevices rules changes if necessary.
 
 No port forwarding. No automatic launch at boot until physical acceptance.
+
+## Optional native Harmony controls
+The companion reuses the existing local Harmony server at loopback port 8787; it does not expose it to the internet or replace it. After reviewing and deploying the scoped Firebase rules, enable only on the trusted host with MANCAVE_ENABLE_LOCAL_HARMONY=1 and the existing HARMONY_TOKEN supplied privately in its environment. The capability heartbeat reports configuration, not physical device availability. No token is sent to the browser or Firebase.
+The staging controller supports eight soundbar keys and the existing GLANCE launch sequence. GLANCE acknowledgment can take longer than a Roku keypress. Do not repeat a timed-out command without checking the TV. Test actual soundbar response and Corner TV foreground once, using the existing LAN remote as fallback. Disabling the flag and restarting only the companion removes native Harmony availability.
+The current Firebase Admin credential approach remains gated on least-privilege review; this documentation is not authorization to deploy broad credentials or replace live rules.
