@@ -954,7 +954,7 @@ render();
 <script>
 (function(){
  const p=new URLSearchParams(location.search),tab=p.get('tab'),event=p.get('game'),section=p.get('section'),board=p.get('board');
- const validTabs=['games','boards','screens','networks','presets','settings'];
+ const validTabs=['games','boards','screens','networks','presets','settings'];const scene=p.get('scene');if(['game-time','nfl-game-day','xbox-and-chill','nba-2k27','play-madden','gta6','watch-wwe','first-amendment-audits'].includes(scene)){const start=Date.now();const timer=setInterval(()=>{const b=document.querySelector('[data-custom-scene="'+scene+'"],[data-custom-scene-sports="'+scene+'"]');if(b){clearInterval(timer);b.scrollIntoView({block:'center'});b.style.outline='3px solid #00e5ff';b.focus({preventScroll:true})}else if(Date.now()-start>15000)clearInterval(timer)},250)}
  if(validTabs.includes(tab))document.querySelector('[data-nav="'+tab+'"]')?.click();
  const screen=p.get('screen');if(tab==='screens'&&screen)window.MCSB2SelectScreen?.(screen);
  const started=Date.now(),timer=setInterval(()=>{
