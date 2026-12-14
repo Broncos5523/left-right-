@@ -1,0 +1,39 @@
+name: Package hardware companion
+on:
+  push:
+    paths:
+      - 'build-hardware-companion.mjs'
+      - 'hardware-*.mjs'
+      - 'hardware-*-rules.fragment.json'
+      - 'hardware-device-deployment.md'
+      - '.github/workflows/package-hardware-companion.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node build-hardware-companion.mjs
+      - name: Validate standalone package without credentials
+        working-directory: dist/hardware-companion
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          for file in *.mjs; do node --check "$file"; done
+          node --input-type=module -e "import firebase from 'firebase/compat/app'; import 'firebase/compat/auth'; import 'firebase/compat/database'; if(typeof firebase.initializeApp !== 'function')process.exit(1)"
+          test ! -e .env.local
+          test ! -e .git
+          test ! -e hardware-device-bridge-start.mjs
+          rm -rf node_modules
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mcsb-hardware-companion
+          path: dist/hardware-companion/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
