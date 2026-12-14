@@ -961,7 +961,7 @@ render();
   if(Date.now()-started>90000){clearInterval(timer);if(event){const notice=document.createElement('p');notice.setAttribute('role','status');notice.textContent='Selected game could not be loaded. No command sent. Select the matchup again from Games.';notice.style.cssText='padding:12px;color:#ffd54a';document.body.prepend(notice)}return}
   if(event&&/^(NFL|NBA|NHL|MLB|WNBA|NCAAF|NCAAB)-\d{5,15}$/.test(event)){
    const g=window.ManCaveRealGames?.state?.games?.find(x=>x.id===event);
-   if(g){clearInterval(timer);window.ManCaveRealGames.openAssign(event,p.has('targets')?p.get('targets').split(','):undefined)}
+   if(g){const action=p.get('action');if(action==='analytics'){if(!window.ManCaveVisualAnalytics?.openById?.(event))return}else if(action==='stats'){if(!window.ManCaveRealGames?.showStats)return;window.ManCaveRealGames.showStats(event)}else window.ManCaveRealGames.openAssign(event,p.has('targets')?p.get('targets').split(','):undefined);clearInterval(timer)}
    else if(window.ManCaveRealGames?.state?.loaded&&!window.ManCaveRealGames.state.loading&&!window.MCSBGameHandoffRetried){window.MCSBGameHandoffRetried=true;window.ManCaveRealGames.refresh()}
   }else if(board&&/^[a-z0-9-]{1,70}$/.test(board)){
    if(window.ManCaveBridge?.openLibraryBoard){clearInterval(timer);window.ManCaveBridge.openLibraryBoard(board)}
