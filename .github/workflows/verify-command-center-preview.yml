@@ -92,6 +92,15 @@ jobs:
             assert.equal(await page.locator('.wall-boards .tv[aria-pressed="true"]').count(),1);
             assert.equal(await page.locator('.wall-boards .tv.right').getAttribute('aria-pressed'),'true');
             assert.deepEqual(errors,[]);
+            const networks=await browser.newPage({viewport:{width:390,height:844}});
+            await networks.route('**/*',route=>route.request().url().startsWith('http://localhost:8765/')||route.request().url().startsWith('data:')?route.continue():route.abort());
+            await networks.goto('http://localhost:8765/command-center-2-controls.html?tab=networks&embed=networks');
+            await networks.locator('body.embeddedNetworks').waitFor();
+            assert.equal(await networks.locator('.bottomNav').evaluate(el=>getComputedStyle(el).display),'none');
+            await networks.goto('http://localhost:8765/command-center-2-controls.html?tab=networks');
+            assert.notEqual(await networks.locator('.bottomNav').evaluate(el=>getComputedStyle(el).display),'none');
+            await networks.close();
+
             console.log('Seven tabs and Home TV navigation passed');
           } finally {await browser?.close();server.kill()}
           JS
