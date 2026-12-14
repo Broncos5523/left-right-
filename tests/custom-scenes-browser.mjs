@@ -132,6 +132,20 @@ try{
  await controller.page.waitForFunction(()=>document.querySelector('[data-custom-scene="gta6"]')?.getAttribute('aria-pressed')==='false');
  for(const side of sides){const {updatedAt,...actual}=database.screens[side],{updatedAt:old,...expected}=gtaBefore[side];assert.deepEqual(actual,expected);}
  console.log('PASS GTA 6: both wing showcases, landscape Leonida map, previous layout restored');
+ // Sports scenes must leave entertainment without selecting a new matchup.
+ const audit=await controller.page.evaluate(()=>ManCaveSceneCatalog.assignments('first-amendment-audits',{now:Date.now(),transitionId:'scene-audit-to-sports',transitionAt:Date.now()}));
+ await publish('screens',audit,true);
+ await Promise.all(sides.map(side=>loaded(tvs[side].page,'first-amendment-audits',manifest.receivers[side])));
+ await controller.page.locator('[data-custom-scene-sports="game-time"]').click();
+ await controller.page.waitForFunction(()=>['left','right','analytics'].every(side=>window.__DB__.screens[side]?.type!=='scene-artwork'));
+ for(const side of sides){
+  const {updatedAt,...actual}=database.screens[side],{updatedAt:old,...expected}=original[side];
+  // FX settings may be applied separately; assert the prior matchup is preserved.
+  for(const key of Object.keys(expected))assert.deepEqual(actual[key],expected[key]);
+  await tvs[side].page.locator('#board').waitFor({state:'visible'});
+ }
+ console.log('PASS Game Time restores existing sports receivers from audit without choosing new games');
+
 
  // A later sports command must cancel an artwork transition still waiting to start.
  const patch=await controller.page.evaluate(()=>ManCaveSceneCatalog.assignments('nba-2k27',{now:Date.now(),transitionId:'scene-stale-transition-check',transitionAt:Date.now()+400}));
