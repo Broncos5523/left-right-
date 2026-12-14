@@ -72,6 +72,9 @@ jobs:
             }
             await page.locator('nav button[data-tab="Games"]').click();
             assert.equal(await page.locator('.wall-games .tv').count(),7);
+            assert.equal(await page.locator('.league-row button[aria-pressed="true"]').textContent(),'All');
+            assert.equal(await page.locator('#tabPanel .choices button[aria-pressed="true"]').textContent(),'All');
+
             await page.locator('.wall-games .tv.main').click();
             await page.locator('.wall-games .tv.left').click();
             assert.equal(await page.locator('.wall-games .tv[aria-pressed="true"]').count(),2);
