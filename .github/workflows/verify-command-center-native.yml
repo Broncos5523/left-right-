@@ -69,6 +69,23 @@ jobs:
                 assert.equal(await page.locator('#takeoverTestSettings').isVisible(),true);
                 assert.equal(await page.locator('#masterLiveSync').isVisible(),false);
               }
+              if(tab==='Control'){
+                assert.equal(await page.locator('#ccSubnav button').count(),8);
+                assert.equal(await page.locator('#ccSubnav button[aria-pressed=true]').textContent(),'Xfinity Remotes');
+                await page.getByRole('button',{name:'Sports Networks',exact:true}).click();
+                assert.equal(await page.locator('.wall-networks .tv').count(),4);
+                assert.equal(await page.locator('#networkPicker').count(),1);
+                assert.equal(await page.locator('iframe').count(),0);
+                await page.getByRole('button',{name:'Roku',exact:true}).click();
+                await page.locator('#ccHardwareDetail').getByRole('button',{name:'Right 65″',exact:true}).click();
+                assert.equal(await page.locator('#ccHardwareDetail').getByRole('button',{name:'Load installed apps',exact:true}).count(),1);
+                assert.equal(await page.locator('#ccHardwareDetail .ccDeviceGrid').count(),3);
+                await page.getByRole('button',{name:'Apple TV',exact:true}).click();
+                assert.ok((await page.locator('#ccHardwareDetail').textContent()).includes('GLANCE'));
+                await page.getByRole('button',{name:'Soundbar',exact:true}).click();
+                assert.ok((await page.locator('#ccHardwareDetail').textContent()).includes('MartinLogan Cadence'));
+                assert.equal(await page.locator('#ccSubnav button').count(),8);
+              }
               if(tab==='Settings'){
                 assert.equal(await page.locator('#ccSubnav button').count(),7);
                 assert.equal(await page.locator('#liveBridge').isVisible(),true);
