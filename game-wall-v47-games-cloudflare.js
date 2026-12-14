@@ -478,13 +478,13 @@ function routeToCommand(route,box){
  if(/^\d{1,5}$/.test(String(number||'')))return {box,kind:'channel',value:String(number)};
  throw Error('Neither a valid voice phrase nor a fallback channel exists for '+ch.id);
 }
-async function openAssign(id){
+async function openAssign(id,initialTargets){
  const game=state.games.find(g=>g.id===id);if(!game)return;
  // Keep Xfinity destinations and Firebase wing receivers separate. No command sends on selection.
  await Promise.all([checkPairing(),game.league==='NFL'&&isSundayAfternoonNFL(game)?
   loadNflCoverage(eastern(game.start).date):Promise.resolve()]);
  const route=routeFor(game),selectedTVs=new Set(),selectedWings=new Set();
- let swapWings=false,analyticsFollow=false;try{analyticsFollow=localStorage.getItem('mancave-analytics-follow')==='1'}catch(e){}let analyticsSelected=analyticsFollow;
+ let swapWings=false,analyticsFollow=false;try{analyticsFollow=localStorage.getItem('mancave-analytics-follow')==='1'}catch(e){}let analyticsSelected=analyticsFollow;if(Array.isArray(initialTargets)){const cable={topl:'Top Left',topr:'Top Right',main:'Center',side:'Side'};for(const key of initialTargets){if(Object.hasOwn(cable,key)&&state.paired.has(cable[key]))selectedTVs.add(cable[key]);if(key==='left'||key==='right')selectedWings.add(key)}analyticsSelected=initialTargets.includes('analytics');}
  const canDelay=false; // Master Live Sync replaces separate per-game delay.
  const allowedDelays=[0,15,30,45,60,90,120];
  let savedDelay=30;
