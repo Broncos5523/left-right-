@@ -91,6 +91,25 @@ try{
  assert.match(await tvs.right.page.locator('#board').evaluate(e=>getComputedStyle(e).transform),/^matrix\(0, -1, 1, 0,/);
  for(const side of sides){await tvs[side].page.reload();await loaded(tvs[side].page,'play-madden',manifest.receivers[side]);}
  console.log('PASS refresh restores each receiver without a new controller command');
+ // Regression: a legacy GTA route immediately after a static scene must unhide
+ // the actual iframe, not merely change its src or remove the CSS class.
+ const maddenAssignments=Object.fromEntries(sides.map(side=>[side,structuredClone(database.screens[side])]));
+ const gtaTime=Date.now();
+ await publish('screens',{left:{type:'gta6',updatedAt:gtaTime},right:{type:'gta6',updatedAt:gtaTime},analytics:{type:'gta-map',map:'leonida',updatedAt:gtaTime}},true);
+ for(const side of ['left','right']){
+  const page=tvs[side].page;
+  await page.waitForFunction(side=>{const f=document.getElementById('board');return f.getAttribute('src')?.includes('gta-vi-wing-fullscreen.html?side='+side)&&!f.hidden&&!f.classList.contains('hidden')},side);
+  await page.locator('#board').waitFor({state:'visible'});
+  const image=page.frameLocator('#board').locator('.wing img');
+  await image.waitFor({state:'visible'});
+  assert.equal(await image.getAttribute('src'),'./assets/gamecenter/gta-vi-'+side+'-original.jpeg');
+  assert.equal(await image.evaluate(async img=>{await img.decode();return img.naturalWidth>0}),true);
+ }
+ await tvs.analytics.page.waitForFunction(()=>document.getElementById('board').getAttribute('src')?.includes('gta-vi-leonida-map.html?display=landscape'));
+ await publish('screens',maddenAssignments,true);
+ await Promise.all(sides.map(side=>loaded(tvs[side].page,'play-madden',manifest.receivers[side])));
+ console.log('PASS visible original GTA wing images after a static scene, then return to Madden');
+
  await controller.page.reload();await controller.page.locator('[data-custom-scene-restore]:enabled').waitFor();await controller.page.locator('[data-custom-scene-restore]').click();
  for(const side of sides){
   await tvs[side].page.waitForFunction(()=>!document.documentElement.hasAttribute('data-static-scene'));
