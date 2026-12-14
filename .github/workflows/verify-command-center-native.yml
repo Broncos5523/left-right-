@@ -97,6 +97,22 @@ jobs:
                 assert.equal(await page.evaluate(()=>window.CCNative.boardTarget()),'right');
               }
             }
+            for(const id of ['topl','topr','main','side','left','right','analytics','portrait','upcoming','left19','right19','right65','corner']){
+              await page.locator('#ccApproved main .tv.'+id).click();
+              await page.locator('#ccHardwareDetail').waitFor();
+              assert.match(await page.locator('#ccHardwareDetail').innerText(),/Assigned source/);
+              await page.getByRole('button',{name:'‹ TV Wall',exact:true}).click();
+              assert.equal(await page.locator('#ccApproved nav button[data-tab="Home"]').getAttribute('aria-current'),'true');
+            }
+            await page.locator('#ccApproved nav button[data-tab="Control"]').click();
+            await page.locator('#ccSubnav').getByRole('button',{name:'Roku',exact:true}).click();
+            await page.locator('#ccHardwareDetail').getByRole('button',{name:'Right 65″',exact:true}).click();
+            assert.equal(await page.locator('#ccHardwareDetail').getByRole('button',{name:'Load installed apps',exact:true}).count(),1);
+            await page.locator('#ccSubnav').getByRole('button',{name:'Apple TV',exact:true}).click();
+            assert.match(await page.locator('#ccHardwareDetail').innerText(),/GLANCE/);
+            await page.locator('#ccSubnav').getByRole('button',{name:'Sports Networks',exact:true}).click();
+            assert.equal(await page.locator('.wall-networks .tv').count(),4);
+            assert.equal(await page.locator('#ccSubnav').isVisible(),true);
             assert.deepEqual(errors,[]);
             console.log('Native staging offline navigation and original module inventory passed');
           } finally {await browser?.close();server.kill()}
