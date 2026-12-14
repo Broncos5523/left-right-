@@ -22,7 +22,7 @@ export function waitForReceipt(id){
  const user=auth.currentUser;
  if(!user||user.isAnonymous||!/^[-a-zA-Z0-9]{16,80}$/.test(id))return Promise.reject(Error('Invalid scene receipt request'));
  return new Promise((resolve,reject)=>{
-  let off=()=>{};const timer=setTimeout(()=>{off();reject(Error('No scene acknowledgment; execution unknown'))},175000);
+  let off=()=>{};const timer=setTimeout(()=>{off();reject(Error('No scene acknowledgment; execution unknown'))},210000);
   off=onValue(ref(db,'hardwareScenes/'+user.uid+'/receipts/'+id),s=>{const v=s.val();if(v?.id!==id)return;clearTimeout(timer);off();resolve(v)},e=>{clearTimeout(timer);off();reject(e)});
  });
 }
