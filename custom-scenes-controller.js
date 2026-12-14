@@ -17,7 +17,7 @@ function render(){
  {id:'xbox-and-chill',label:'Xbox & Chill',image:'xbox-and-chill'},
  {id:'nba-2k27',label:'NBA 2K27',image:'nba-2k-27'},
  {id:'play-madden',label:'Madden 27',image:'madden-27'},
- {id:'gta6',label:'GTA 6',image:'gta-6',pending:true},
+ {id:'gta6',label:'GTA 6',image:'gta-6'},
  {id:'watch-wwe',label:'Wrestling',image:'wrestling'},
  {id:'first-amendment-audits',label:'Time to Audit',image:'time-to-audit'}
  ].map(s=>'<button type="button" class="customSceneTile" '+(s.restore?'data-custom-scene-restore':s.pending?'':'data-custom-scene="'+s.id+'"')+' aria-label="'+escape(s.label)+'" aria-pressed="'+(selected===s.id)+'" '+(s.pending||!canSend()||(s.restore&&!restore)?'disabled':'')+(s.pending?' title="Control mapping pending"':'')+'><img src="./assets/scene-buttons/'+s.image+'.jpeg" alt="'+escape(s.label)+'" loading="eager" decoding="async"></button>').join('')+'</div><p class="customSceneStatus" role="status" aria-live="polite">'+escape(status)+'</p><div class="customSceneActions"><button type="button" data-custom-scene-restore '+(!canSend()||!restore?'disabled':'')+'>Return to previous layout</button>'+(!user||user.isAnonymous?'<a href="./command-center-2-controls.html?tab=settings&section=liveBridge">Connect controller</a>':'')+'</div><p class="customSceneMain">'+escape(scene?'Main TV: '+scene.mainProgramming+'. Select its source using your existing TV controls.':'Main TV programming uses your existing TV controls.')+'</p>';
@@ -26,6 +26,7 @@ function preloadScene(scene){return Promise.all(Object.values(scene.assets).map(
 function restoreAssignment(v,now){if(v===null)return null;if(!allowed.has(v?.type))throw Error('Previous layout contains an unsupported board.');const {fxTest,receiverRefresh,...clean}=v;return {...clean,updatedAt:now}}
 async function selectScene(id){
  if(!canSend())return;
+ if(id==='gta6'){await selectGta();return;}
  const scene=catalog.get(id);if(!scene)return;
  busy=true;message='Preparing '+scene.label+'…';render();
  try{
@@ -42,6 +43,20 @@ async function selectScene(id){
   for(const side of upgrade)patch[side].receiverRefresh={id:'refresh-'+transitionId,at:now,expires:now+90000};
   await update(ref(db,'screens'),patch);
   message=scene.label+' sent to all three displays.';
+ }catch(e){message=String(e?.message||e)}finally{busy=false;render()}
+}
+async function selectGta(){
+ if(!canSend())return;
+ busy=true;message='Preparing GTA VI…';render();
+ try{
+  if(sides.every(k=>assignments[k]?.type!=='scene-artwork')){
+   const previous=Object.fromEntries(sides.map(k=>[k,assignments[k]??null]));
+   for(const value of Object.values(previous))if(value!==null&&!allowed.has(value.type))throw Error('Current layout cannot be saved for automatic return.');
+   restore=JSON.parse(JSON.stringify(previous));try{localStorage.setItem(restoreKey,JSON.stringify(restore))}catch{}
+  }
+  const now=Math.round(Date.now()+clockOffset);
+  await update(ref(db,'screens'),{left:{type:'gta6',updatedAt:now},right:{type:'gta6',updatedAt:now}});
+  message='GTA VI showcase sent to both wings. Analytics and cable TVs unchanged.';
  }catch(e){message=String(e?.message||e)}finally{busy=false;render()}
 }
 async function restoreLayout(){
