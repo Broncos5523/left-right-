@@ -1,6 +1,7 @@
 // Confirmed scene subset, using the original local bridge endpoint mappings.
 // No invented main-TV input switching or Xbox app launches.
-import {executeXboxPower} from './hardware-xbox-network-adapter.mjs';
+import {executeXboxCommand} from './hardware-xbox-network-adapter.mjs';
+const sceneGames=Object.freeze({'nba-2k27':'9N3D82TFF6C4','play-madden':'9NJ6F163VF8C'});
 const xboxScenes=new Set(['xbox-and-chill','nba-2k27','play-madden','gta6','watch-wwe']);
 import {sceneIds,validateRequest} from './hardware-scene-protocol.mjs';
 export function sceneSteps(scene){
@@ -15,7 +16,7 @@ export function sceneSteps(scene){
  step('Right 19 GLANCE','/roku',{device:'right19',app:'glance'}),
  step('Right 65','/roku',{device:'right65',app:scene==='nfl-game-day'?'youtube':'xfinity'})];
 }
-export async function executeSceneRequest(request,{uid,now=Date.now(),seen,token,fetcher=fetch,xboxEnabled=false,xboxExecutor=executeXboxPower}){
+export async function executeSceneRequest(request,{uid,now=Date.now(),seen,token,fetcher=fetch,xboxEnabled=false,xboxExecutor=executeXboxCommand}){
  if(!validateRequest(request,uid,now))throw Error('Invalid or expired scene request');
  if(!(seen instanceof Map))throw Error('Replay protection required');
  if(!/^[0-9a-f]{32}$/.test(token||''))throw Error('Local Harmony adapter disabled');
@@ -35,8 +36,9 @@ export async function executeSceneRequest(request,{uid,now=Date.now(),seen,token
   }catch(e){steps.push({label:step.label,status:'failed',verified:false,message:String(e.message).slice(0,120)})}
  }
  if(xboxScenes.has(request.scene)&&xboxEnabled){
-  try{const result=await xboxExecutor('PowerOn',{enabled:true});if(result.status!=='accepted')throw Error('Xbox power not acknowledged');steps.push({label:'Xbox Network Power On',status:'accepted',verified:false});}
-  catch(e){steps.push({label:'Xbox Network Power On',status:'failed',verified:false,message:String(e.message).slice(0,120)});}
+  const product=sceneGames[request.scene],label=product?'Xbox Network Game Launch':'Xbox Network Power On';
+  try{const result=await xboxExecutor(product?'WakeLaunch:'+product:'PowerOn',{enabled:true,scene:true});if(result.status!=='accepted')throw Error('Xbox operation not acknowledged');steps.push({label,status:'accepted',verified:false});}
+  catch(e){steps.push({label,status:'failed',verified:false,message:String(e.message).slice(0,120)});}
  }
- return {id:request.id,scene:request.scene,status:steps.every(s=>s.status==='accepted')?'partial':'failed',steps,manual:[...(xboxScenes.has(request.scene)?[xboxEnabled?'Select game or WWE manually':'Xbox power control not yet connected; select game or WWE manually']:['Xbox power unchanged; select programming manually']),'Soundbar handles source selection; physical display and artwork verification separate']};
+ return {id:request.id,scene:request.scene,status:steps.every(s=>s.status==='accepted')?'partial':'failed',steps,manual:[...(xboxScenes.has(request.scene)?[xboxEnabled?(sceneGames[request.scene]?'Verify game appeared on TV':'Select game or WWE manually'):'Xbox power control not yet connected; select game or WWE manually']:['Xbox power unchanged; select programming manually']),'Soundbar handles source selection; physical display and artwork verification separate']};
 }
