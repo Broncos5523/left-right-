@@ -12,3 +12,17 @@ test('installed apps discovered and launch verified',async()=>{const calls=[];co
 
 import {createDeviceHandler} from '../hardware-device-handler.mjs';
 test('receipt write failure does not repeat physical command',async()=>{let calls=0,writes=0,removed=0;const handler=createDeviceHandler({uid,addresses:{'left-19':'192.168.1.25'},clock:()=>now,fetcher:async()=>{calls++;return {ok:true}},writeReceipt:async(id,value)=>{assert.equal(value.status,'accepted');if(++writes===1)throw Error('storage unavailable')},removeRequest:async()=>{removed++}});await assert.rejects(handler(id,request),/storage unavailable/);await handler(id,request);assert.equal(calls,1);assert.equal(removed,1)});
+
+test('local hardware pairs reject mismatched keys and preserve Roku isolation',async()=>{
+ for(const [device,key] of [['soundbar','Glance'],['apple-tv','VolumeUp'],['left-19','PowerOn']])assert.throws(()=>makeDeviceRequest(device,key,uid,now,id),/Invalid/);
+ const sound=makeDeviceRequest('soundbar','Mute',uid,now,id);
+ assert.equal(validateDeviceRequest(sound,uid,now),true);
+ await assert.rejects(executeRokuRequest(sound,{uid,now,addresses:{soundbar:'192.168.1.25'},seen:new Map(),fetcher:()=>{throw Error('unexpected request')}}),/Invalid/);
+});
+test('local queue opt-in and cached receipt prevent duplicate Harmony actions',async()=>{
+ const sound=makeDeviceRequest('soundbar','Mute',uid,now,id);let calls=0,writes=0;
+ const opts={uid,clock:()=>now,addresses:{},removeRequest:async()=>{},fetcher:async(url,opts)=>{calls++;assert.equal(url,'http://127.0.0.1:8787/command');assert.deepEqual(JSON.parse(opts.body),{command:'Mute'});return {ok:true,json:async()=>({accepted:true})}}};
+ await createDeviceHandler({...opts,writeReceipt:async(id,value)=>{assert.equal(value.status,'rejected');assert.match(value.message,/disabled/)}})(id,sound);assert.equal(calls,0);
+ const handler=createDeviceHandler({...opts,localToken:'a'.repeat(32),writeReceipt:async(id,value)=>{assert.equal(value.status,'accepted');assert.equal(value.verified,false);if(++writes===1)throw Error('storage unavailable')}});
+ await assert.rejects(handler(id,sound),/storage unavailable/);await handler(id,sound);assert.equal(calls,1);
+});
