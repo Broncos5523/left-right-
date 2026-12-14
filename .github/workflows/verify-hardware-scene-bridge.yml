@@ -1,0 +1,31 @@
+name: Verify hardware scene bridge
+on:
+  push:
+    branches: [harmony-local-bridge]
+    paths:
+      - hardware/harmony-bridge.mjs
+      - .github/workflows/verify-hardware-scene-bridge.yml
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check hardware/harmony-bridge.mjs
+      - run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          const source=fs.readFileSync('hardware/harmony-bridge.mjs','utf8');
+          const match=source.match(/^const page=("(?:[^"\\]|\\.)*");$/m);
+          if(!match)throw Error('Embedded page not found');
+          const html=JSON.parse(match[1]);
+          const script=html.match(/<script>([\s\S]*?)<\/script>/);
+          if(!script)throw Error('Embedded script not found');
+          new vm.Script(script[1]);
+          console.log('Embedded browser script syntax OK');
+          JS
