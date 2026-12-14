@@ -26,6 +26,10 @@ jobs:
           npm install --ignore-scripts --no-audit --no-fund
           for file in *.mjs; do node --check "$file"; done
           node --input-type=module -e "import firebase from 'firebase/compat/app'; import 'firebase/compat/auth'; import 'firebase/compat/database'; if(typeof firebase.initializeApp !== 'function')process.exit(1)"
+          node --input-type=module -e "await import('./hardware-device-listener.mjs'); await import('./hardware-scene-listener.mjs'); await import('./hardware-scope-preflight.mjs'); await import('./hardware-scheduler.mjs'); await import('./hardware-scoped-rules.mjs'); await import('./hardware-xbox-power-discovery.mjs')"
+          if node hardware-scoped-bridge-start.mjs > startup-check.log 2>&1; then exit 1; fi
+          grep -F "Missing local configuration:" startup-check.log
+          rm startup-check.log
           test ! -e .env.local
           test ! -e .git
           test ! -e hardware-device-bridge-start.mjs
