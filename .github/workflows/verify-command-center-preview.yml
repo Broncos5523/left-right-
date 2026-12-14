@@ -53,6 +53,7 @@ jobs:
             await page.route('**/*',route=>route.request().url().startsWith('http://localhost:8765/')||route.request().url().startsWith('data:')?route.continue():route.abort());
             const errors=[];
             page.on('pageerror',e=>errors.push(e.message));
+            await page.route('https://site.api.espn.com/**',route=>route.fulfill({json:{events:[{id:'fixture-1',name:'Fixture Away at Fixture Home',shortName:'Fixture Away at Fixture Home',date:new Date().toISOString(),status:{type:{state:'pre',shortDetail:'Upcoming'}},competitions:[{competitors:[]}]}]}}));
             await page.goto('http://localhost:8765/command-center-seven-tab-test.html');
             assert.equal(await page.locator('main > .wall .tv').count(),13);
             for(const tab of ['Games','Boards','Sync','Control','Encyclopedia','Settings','Home']){
@@ -73,6 +74,7 @@ jobs:
             await page.locator('nav button[data-tab="Games"]').click();
             assert.equal(await page.locator('.wall-games .tv').count(),7);
             assert.equal(await page.locator('.league-row button[aria-pressed="true"]').textContent(),'All');
+            await page.getByRole('button',{name:/NFL · Fixture Away at Fixture Home/}).waitFor();
             assert.equal(await page.locator('#tabPanel .choices button[aria-pressed="true"]').textContent(),'All');
 
             await page.locator('.wall-games .tv.main').click();
