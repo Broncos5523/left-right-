@@ -1,5 +1,5 @@
 import {db,auth,ref,set,onValue,onAuthStateChanged} from './firebase.js';
-import {makeDeviceRequest,isLocalDeviceCommand,isXboxPowerCommand} from './hardware-device-protocol.mjs?v=20261214-xbox';
+import {makeDeviceRequest,isLocalDeviceCommand,isXboxCommand} from './hardware-device-protocol.mjs?v=20261214-xbox-games';
 import {awaitHardwareReady} from './hardware-client-readiness.mjs?v=20261214-ready';
 let heartbeatUid=null,heartbeat=null,offset=null,connected=false,unsubscribe=()=>{},busy=false;
 onValue(ref(db,'.info/serverTimeOffset'),s=>{offset=Number.isFinite(s.val())?s.val():null},()=>{offset=null});
@@ -13,7 +13,7 @@ export async function request(device,key){
  try{
  const ready=await awaitHardwareReady({uid:user.uid,read:()=>({user:auth.currentUser,heartbeat,heartbeatUid,offset,connected})});
  if(isLocalDeviceCommand(device,key)&&ready.heartbeat.localHarmony!==true)throw Error('Native Harmony commands are not enabled on the local bridge');
- if(isXboxPowerCommand(device,key)&&ready.heartbeat.xboxNetwork!==true)throw Error('Xbox Network power is not enabled on the hardware companion');
+ if(isXboxCommand(device,key)&&ready.heartbeat.xboxNetwork!==true)throw Error('Xbox Network control is not enabled on the hardware companion');
  const id=crypto.randomUUID(),value=makeDeviceRequest(device,key,user.uid,ready.now,id);
  await set(ref(db,'hardwareDevices/'+user.uid+'/requests/'+id),value);
  return id;
