@@ -15,3 +15,20 @@ export async function executeXboxPower(key,{enabled=false,runner=exec}={}){
  if(result?.status!=='accepted'||result.verified!==false)throw Error('Xbox Network did not acknowledge command');
  return {status:'accepted',verified:false,message:'Xbox Network acknowledged '+key+'; check console power'};
 }
+
+// Only installed-product launch and inventory. Combined wake-launch is internal to scenes.
+export async function executeXboxCommand(key,{enabled=false,runner=exec,scene=false}={}){
+ if(['PowerOn','PowerOff'].includes(key))return executeXboxPower(key,{enabled,runner});
+ if(!enabled)throw Error('Xbox Network control is not enabled');
+ const match=/^(Launch|WakeLaunch):([a-zA-Z0-9]{8,32})$/.exec(key);
+ if(key!=='Apps'&&(!match||(match[1]==='WakeLaunch'&&!scene)))throw Error('Unsupported Xbox command');
+ const args=key==='Apps'?[script,'apps']:[script,match[1]==='WakeLaunch'?'wake-launch':'launch',match[2]];
+ let output;try{output=await runner(process.execPath,args,{timeout:scene?150000:90000,maxBuffer:524288,windowsHide:true})}catch{throw Error('Xbox Network operation failed; inspect console before retrying')}
+ let result;try{result=JSON.parse(output.stdout.trim())}catch{throw Error('Invalid Xbox Network response')}
+ if(key==='Apps'){
+ if(!Array.isArray(result)||result.some(a=>typeof a.name!=='string'||!/^[a-zA-Z0-9]{8,32}$/.test(a.productId)))throw Error('Invalid installed Xbox library');
+ return {status:'accepted',apps:result.slice(0,500).map(a=>({id:a.productId,name:a.name.slice(0,180),type:String(a.type||'').slice(0,50)})),truncated:result.length>500};
+ }
+ if(result?.status!=='accepted'||result.verified!==false)throw Error('Xbox Network did not acknowledge launch');
+ return {status:'accepted',verified:false,message:'Xbox Network acknowledged launch; inspect console'};
+}
