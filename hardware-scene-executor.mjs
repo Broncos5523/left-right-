@@ -32,5 +32,5 @@ export async function executeSceneRequest(request,{uid,now=Date.now(),seen,token
    steps.push({label:step.label,status:'accepted',verified:v?.verified===true});
   }catch(e){steps.push({label:step.label,status:'failed',verified:false,message:String(e.message).slice(0,120)})}
  }
- return {id:request.id,scene:request.scene,status:steps.every(s=>s.status==='accepted')?'partial':'failed',steps,manual:['Main TV source or programming not automated','Physical display and artwork verification separate']};
+ return {id:request.id,scene:request.scene,status:steps.every(s=>s.status==='accepted')?'partial':'failed',steps,manual:[...(['xbox-and-chill','nba-2k27','play-madden','gta6','watch-wwe'].includes(request.scene)?['Xbox power control not yet connected; select game or WWE manually']:['Xbox power control not yet connected; select programming manually']),'Soundbar handles source selection; physical display and artwork verification separate']};
 }
