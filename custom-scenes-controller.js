@@ -5,12 +5,15 @@ try{const saved=JSON.parse(localStorage.getItem(restoreKey)||'null');if(validRes
 const allowed=new Set(['team','analytics','live','upcoming','rotation','wrestling','gta-gallery','gta6','gta-neon','gta-street','gta-crew','gta-firefight','gta-map','broncos-legends','broncos-moments']);
 function validRestore(v){return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).every(k=>sides.includes(k))&&sides.every(k=>v[k]===null||v[k]&&typeof v[k]==='object'&&v[k].type!=='scene-artwork')}
 function canSend(){return !!user&&!user.isAnonymous&&ready.size===3&&clockReady&&!busy&&!window.ManCaveBridge?.wingStatus?.().busy}
-function activeScene(){if(assignments.left?.type==='gta6'&&assignments.right?.type==='gta6'&&assignments.analytics?.type==='gta-map'&&assignments.analytics.map==='leonida'&&assignments.left.updatedAt===assignments.right.updatedAt&&assignments.left.updatedAt===assignments.analytics.updatedAt)return 'gta6';const values=sides.map(s=>assignments[s]);return values.every(v=>v?.type==='scene-artwork'&&v.scene===values[0]?.scene&&v.transitionId===values[0]?.transitionId)?values[0].scene:''}
+function gtaWing(v){return v?.type==='gta6'||(v?.type==='gta-gallery'&&v.view==='random')}
+function gtaSceneWing(side){const v=assignments[side],map=assignments.analytics;return gtaWing(v)&&map?.type==='gta-map'&&map.map==='leonida'&&v.updatedAt===map.updatedAt}
+function activeGta(){return gtaSceneWing('left')&&gtaSceneWing('right')}
+function activeScene(){if(activeGta())return 'gta6';const values=sides.map(s=>assignments[s]);return values.every(v=>v?.type==='scene-artwork'&&v.scene===values[0]?.scene&&v.transitionId===values[0]?.transitionId)?values[0].scene:''}
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(){
  const node=document.getElementById('customScenes');if(!node)return;
  const selected=activeScene(),scene=catalog.get(selected),loaded=sides.filter(side=>receipts[side]?.scene?.stage==='loaded'&&receipts[side].scene.transitionId===assignments[side]?.transitionId&&receipts[side].scene.scene===selected).length;
- const status=message||(!user||user.isAnonymous?'Connect your controller to enable scenes.':ready.size!==3||!clockReady?'Loading your display assignments…':scene?scene.label+' · '+loaded+'/3 receivers report artwork loaded.':selected==='gta6'?'GTA VI showcase assigned to both wings and Leonida map to the 32″ Analytics Center.':'Choose a scene to configure your displays.');
+ const status=message||(!user||user.isAnonymous?'Connect your controller to enable scenes.':ready.size!==3||!clockReady?'Loading your display assignments…':scene?scene.label+' · '+loaded+'/3 receivers report artwork loaded.':selected==='gta6'?'GTA VI 19-photo slideshow assigned to both wings and Leonida map to the 32″ Analytics Center.':'Choose a scene to configure your displays.');
  node.className='customScenes';node.innerHTML='<h2>Custom Scenes</h2><p>Each scene uses its approved display assignments.</p><div class="customSceneGrid">'+[
  {id:'game-time',label:'Game Time',image:'game-time',navigate:true},
  {id:'nfl-game-day',label:'NFL Game Day',image:'nfl-game-day',navigate:true},
@@ -32,7 +35,7 @@ async function selectScene(id){
  try{
   await preloadScene(scene);
   if(!user||user.isAnonymous||ready.size!==3)throw Error('Controller connection changed. Reconnect before selecting a scene.');
-  if(sides.every(k=>!['scene-artwork','gta6'].includes(assignments[k]?.type))){
+  if(!activeGta()&&sides.every(k=>!['scene-artwork','gta6'].includes(assignments[k]?.type))){
    const previous=Object.fromEntries(sides.map(k=>[k,assignments[k]??null]));
    for(const value of Object.values(previous))if(value!==null&&!allowed.has(value.type))throw Error('Your current layout cannot be saved for automatic return.');
    restore=JSON.parse(JSON.stringify(previous));try{localStorage.setItem(restoreKey,JSON.stringify(restore))}catch{}
@@ -49,19 +52,19 @@ async function selectGta(){
  if(!canSend())return;
  busy=true;message='Preparing GTA VI…';render();
  try{
-  if(sides.every(k=>!['scene-artwork','gta6'].includes(assignments[k]?.type))){
+  if(!activeGta()&&sides.every(k=>!['scene-artwork','gta6'].includes(assignments[k]?.type))){
    const previous=Object.fromEntries(sides.map(k=>[k,assignments[k]??null]));
    for(const value of Object.values(previous))if(value!==null&&!allowed.has(value.type))throw Error('Current layout cannot be saved for automatic return.');
    restore=JSON.parse(JSON.stringify(previous));try{localStorage.setItem(restoreKey,JSON.stringify(restore))}catch{}
   }
   const now=Math.round(Date.now()+clockOffset);
-  await update(ref(db,'screens'),{left:{type:'gta6',updatedAt:now},right:{type:'gta6',updatedAt:now},analytics:{type:'gta-map',map:'leonida',updatedAt:now}});
-  message='GTA VI showcase sent to both wings and Leonida map to the 32″ Analytics Center. Cable assignments unchanged.';message+=await requestSceneHardware('gta6');try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(false);}catch(e){message+=' FX not changed: '+e.message;}
+  await update(ref(db,'screens'),{left:{type:'gta-gallery',view:'random',seconds:7,updatedAt:now},right:{type:'gta-gallery',view:'random',seconds:7,updatedAt:now},analytics:{type:'gta-map',map:'leonida',updatedAt:now}});
+  message='GTA VI 19-photo slideshow sent to both wings and Leonida map to the 32″ Analytics Center. Cable assignments unchanged.';message+=await requestSceneHardware('gta6');try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(false);}catch(e){message+=' FX not changed: '+e.message;}
  }catch(e){message=String(e?.message||e)}finally{busy=false;render()}
 }
 async function restoreLayout(){
  if(!canSend()||!restore)return;busy=true;message='Restoring previous layout…';render();
- try{const now=Math.round(Date.now()+clockOffset),targets=sides.filter(side=>assignments[side]?.type==='scene-artwork'||(side!=='analytics'&&assignments[side]?.type==='gta6')||(side==='analytics'&&assignments.analytics?.type==='gta-map'&&assignments.analytics.map==='leonida'&&['left','right'].some(wing=>assignments[wing]?.type==='gta6'&&assignments[wing].updatedAt===assignments.analytics.updatedAt))),patch=Object.fromEntries(targets.map(side=>[side,restoreAssignment(restore[side],now)]));if(!targets.length)throw Error('No scene-controlled boards remain to restore.');await update(ref(db,'screens'),patch);message='Previous layout restored on scene-controlled displays.'}catch(e){message='Could not restore layout: '+String(e?.message||e)}finally{busy=false;render()}
+ try{const now=Math.round(Date.now()+clockOffset),targets=sides.filter(side=>assignments[side]?.type==='scene-artwork'||(side!=='analytics'&&gtaSceneWing(side))||(side==='analytics'&&['left','right'].some(gtaSceneWing))),patch=Object.fromEntries(targets.map(side=>[side,restoreAssignment(restore[side],now)]));if(!targets.length)throw Error('No scene-controlled boards remain to restore.');await update(ref(db,'screens'),patch);message='Previous layout restored on scene-controlled displays.'}catch(e){message='Could not restore layout: '+String(e?.message||e)}finally{busy=false;render()}
 }
 async function requestSceneHardware(id){
  const seq=++hardwareSequence;hardwareStatus='';
