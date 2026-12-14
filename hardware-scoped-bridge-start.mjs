@@ -4,6 +4,7 @@ import 'firebase/compat/auth';
 import 'firebase/compat/database';
 import {startDeviceListener} from './hardware-device-listener.mjs';
 import {startSceneListener} from './hardware-scene-listener.mjs';
+import {checkHardwareScope} from './hardware-scope-preflight.mjs';
 import {createHardwareScheduler} from './hardware-scheduler.mjs';
 const schedule=createHardwareScheduler();
 const e=process.env;
@@ -18,6 +19,13 @@ await auth.setPersistence(firebase.auth.Auth.Persistence.NONE);
 const credential=await auth.signInWithEmailAndPassword(e.MANCAVE_BRIDGE_EMAIL,e.MANCAVE_BRIDGE_PASSWORD);
 if(credential.user?.uid!==e.MANCAVE_BRIDGE_UID){await auth.signOut();await app.delete();throw Error('Bridge account identity mismatch')}
 const db=app.database(),uid=e.MANCAVE_OWNER_UID,stops=[];
+try{
+ const report=await checkHardwareScope({db,uid,sceneEnabled});
+ if(!report.pass)throw Error('Hardware permission preflight failed: '+report.results.filter(r=>!r.pass).map(r=>r.path).join(', '));
+ console.log('Dedicated hardware read-scope preflight passed');
+ if(e.MANCAVE_PREFLIGHT_ONLY==='1'){await auth.signOut();await app.delete();process.exit(0)}
+}catch(e){await auth.signOut();await app.delete();throw e}
+
 stops.push(startDeviceListener({schedule,db,uid,localToken:localEnabled?e.HARMONY_TOKEN:undefined,addresses:{'right-65':'192.168.4.39','left-19':'192.168.4.43','right-19':'192.168.4.44'}}));
 if(sceneEnabled)stops.push(startSceneListener({schedule,db,uid,token:e.HARMONY_TOKEN}));
 let stopping=false;
