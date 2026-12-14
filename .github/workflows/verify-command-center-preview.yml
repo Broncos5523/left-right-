@@ -78,7 +78,8 @@ jobs:
             await page.getByRole('button',{name:/NFL · Fixture Away at Fixture Home/}).waitFor();
             assert.ok(scoreboardDates.length>0);
             assert.ok(scoreboardDates.every(d=>/^[0-9]{8}$/.test(d)),JSON.stringify(scoreboardDates));
-            assert.equal(await page.locator('#tabPanel .choices button[aria-pressed="true"]').textContent(),'All');
+            assert.equal(await page.locator('#tabPanel .choices button[aria-pressed="true"]').textContent(),'Today');
+            assert.deepEqual(await page.locator('#tabPanel .choices button').allTextContents(),['Today','Upcoming','Past results','Live']);
 
             await page.locator('.wall-games .tv.main').click();
             await page.locator('.wall-games .tv.left').click();
