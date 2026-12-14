@@ -31,3 +31,7 @@ test('a failed step is explicit and remaining mapped steps still execute',async(
  const receipt=await executeSceneRequest(makeRequest('game-time',uid,now,id),{uid,now,token,seen:new Map(),fetcher:async()=>++calls===1?{ok:false,status:502}:{ok:true,json:async()=>({onn:{launchSent:true},message:'ack'})}});
  assert.equal(calls,6);assert.equal(receipt.status,'failed');assert.equal(receipt.steps[0].status,'failed');assert.equal(receipt.steps.at(-1).status,'accepted');
 });
+
+test('only Xbox scenes send network wake, never automatic power off',async()=>{
+ for(const scene of sceneIds){const commands=[];const receipt=await executeSceneRequest(makeRequest(scene,uid,now,id),{uid,now,token,seen:new Map(),xboxEnabled:true,xboxExecutor:async(key)=>{commands.push(key);return {status:'accepted'}},fetcher:async()=>({ok:true,json:async()=>({accepted:true,onn:{launchSent:true},message:'ack'})})});const gaming=['xbox-and-chill','nba-2k27','play-madden','gta6','watch-wwe'].includes(scene);assert.deepEqual(commands,gaming?['PowerOn']:[]);assert.equal(receipt.steps.some(s=>s.label==='Xbox Network Power On'),gaming);}
+});
