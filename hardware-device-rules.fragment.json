@@ -14,10 +14,10 @@
             ".write": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider !== 'anonymous' && !data.exists() && newData.exists()",
             ".validate": "newData.hasChildren(['version','id','device','key','uid','issuedAt','expiresAt']) && newData.child('version').val() === 1 && newData.child('id').val() === $id && newData.child('uid').val() === $uid && newData.child('issuedAt').isNumber() && newData.child('issuedAt').val() <= now + 2000 && newData.child('expiresAt').val() === newData.child('issuedAt').val() + 15000 && newData.child('expiresAt').val() > now",
             "device": {
-              ".validate": "newData.val() === 'right-65' || newData.val() === 'left-19' || newData.val() === 'right-19'"
+              ".validate": "newData.val() === 'right-65' || newData.val() === 'left-19' || newData.val() === 'right-19' || newData.val() === 'soundbar' || newData.val() === 'apple-tv'"
             },
             "key": {
-              ".validate": "newData.isString() && newData.val().matches(/^(Home|Back|Up|Down|Left|Right|Select|Play|Rev|Fwd|InstantReplay|Info|Apps|Launch:[a-zA-Z0-9_-]{1,64})$/)"
+              ".validate": "newData.isString() && (((newData.parent().child('device').val() === 'right-65' || newData.parent().child('device').val() === 'left-19' || newData.parent().child('device').val() === 'right-19') && newData.val().matches(/^(Home|Back|Up|Down|Left|Right|Select|Play|Rev|Fwd|InstantReplay|Info|Apps|Launch:[a-zA-Z0-9_-]{1,64})$/)) || (newData.parent().child('device').val() === 'soundbar' && newData.val().matches(/^(PowerOn|PowerOff|VolumeDown|VolumeUp|Mute|InputHdmi2|InputHdmi3|InputBluetooth)$/)) || (newData.parent().child('device').val() === 'apple-tv' && newData.val() === 'Glance'))"
             },
             "version": {},
             "id": {},
