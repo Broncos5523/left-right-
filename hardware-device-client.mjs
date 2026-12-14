@@ -17,3 +17,5 @@ export async function request(device,key){
  return id;
  }finally{busy=false}
 }
+
+export function waitForReceipt(id){const user=auth.currentUser;if(!user||user.isAnonymous||!/^[-a-zA-Z0-9]{16,80}$/.test(id))return Promise.reject(Error('Invalid receipt request'));return new Promise((resolve,reject)=>{let off=()=>{};const timer=setTimeout(()=>{off();reject(Error('No bridge acknowledgment; execution unknown'))},18000);off=onValue(ref(db,'hardwareDevices/'+user.uid+'/receipts/'+id),snap=>{const v=snap.val();if(v?.id!==id)return;clearTimeout(timer);off();resolve(v)},e=>{clearTimeout(timer);off();reject(e)})})}
