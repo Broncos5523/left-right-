@@ -25,3 +25,24 @@ test('library and launch are bounded; wake-launch is scene only',async()=>{
  assert.equal((await executeXboxCommand('Launch:9N3D82TFF6C4',{enabled:true,runner})).status,'accepted');
  assert.equal((await executeXboxCommand('WakeLaunch:9N3D82TFF6C4',{enabled:true,scene:true,runner})).status,'accepted');
 });
+
+import {awaitXboxLaunchReady} from '../hardware-xbox-network.mjs';
+test('cold console wakes once, waits for On and dashboard settling before launch',async()=>{
+ let now=0,wakes=0;const events=[];
+ const result=await awaitXboxLaunchReady({clock:()=>now,sleep:async ms=>{now+=ms},readPower:async()=>{events.push(['status',now]);return now>=10000?'On':'ConnectedStandby'},wake:async()=>{wakes++}});
+ assert.equal(result.woke,true);assert.equal(wakes,1);assert.equal(now,18000);assert.deepEqual(events.at(-1),['status',18000]);
+});
+test('already awake console does not wake or incur artificial delay',async()=>{
+ const result=await awaitXboxLaunchReady({readPower:async()=>'On',wake:async()=>assert.fail('unexpected wake'),sleep:async()=>assert.fail('unexpected delay')});
+ assert.equal(result.woke,false);
+});
+test('never-ready console times out without repeating wake',async()=>{
+ let now=0,wakes=0;
+ await assert.rejects(awaitXboxLaunchReady({clock:()=>now,sleep:async ms=>{now+=ms},readPower:async()=>'ConnectedStandby',wake:async()=>{wakes++}}),/launch not sent/);
+ assert.equal(wakes,1);assert.equal(now,45000);
+});
+test('transient network status errors during wake do not launch early',async()=>{
+ let now=0,wakes=0;
+ await awaitXboxLaunchReady({clock:()=>now,sleep:async ms=>{now+=ms},readPower:async()=>{if(now<5000)throw Error('offline');return 'On'},wake:async()=>{wakes++}});
+ assert.equal(now,13000);assert.equal(wakes,1);
+});
