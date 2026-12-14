@@ -42,7 +42,7 @@ async function selectScene(id){
   // selected three players whose reported code does not yet support scenes.
   for(const side of upgrade)patch[side].receiverRefresh={id:'refresh-'+transitionId,at:now,expires:now+90000};
   await update(ref(db,'screens'),patch);
-  message=scene.label+' sent to all three displays.';
+  message=scene.label+' sent to all three displays.';try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(false);}catch(e){message+=' FX not changed: '+e.message;}
  }catch(e){message=String(e?.message||e)}finally{busy=false;render()}
 }
 async function selectGta(){
@@ -56,7 +56,7 @@ async function selectGta(){
   }
   const now=Math.round(Date.now()+clockOffset);
   await update(ref(db,'screens'),{left:{type:'gta6',updatedAt:now},right:{type:'gta6',updatedAt:now}});
-  message='GTA VI showcase sent to both wings. Analytics and cable TVs unchanged.';
+  message='GTA VI showcase sent to both wings. Analytics and cable TVs unchanged.';try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(false);}catch(e){message+=' FX not changed: '+e.message;}
  }catch(e){message=String(e?.message||e)}finally{busy=false;render()}
 }
 async function restoreLayout(){
@@ -73,7 +73,7 @@ async function activateSportsRoom(nfl){
  busy=true;message='Preparing '+(nfl?'NFL Game Day':'Game Time')+'…';render();
  try{
   await bridge.sendPresetAssignments({third:{type:'rotation'}});
-  message='28-page portrait rotation sent. Select your games manually. Other device setup is pending.';
+  message='28-page portrait rotation sent. Select your games manually. Other device setup is pending.';try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(true);}catch(e){message+=' FX not changed: '+e.message;}
  }catch(e){message='Games opened; portrait setup failed: '+String(e?.message||e)}
  finally{busy=false;render();}
 }
