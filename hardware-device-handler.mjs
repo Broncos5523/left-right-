@@ -1,8 +1,9 @@
 import {executeRokuRequest} from './hardware-roku-executor.mjs';
-import {validateDeviceRequest,isLocalDeviceCommand} from './hardware-device-protocol.mjs';
+import {validateDeviceRequest,isLocalDeviceCommand,isXboxPowerCommand} from './hardware-device-protocol.mjs';
+import {executeXboxPower} from './hardware-xbox-network-adapter.mjs';
 import {executeLocalCommand} from './hardware-local-command-adapter.mjs';
 // Adapter for an authenticated local bridge. Storage methods must be scoped to uid.
-export function createDeviceHandler({uid,addresses,writeReceipt,removeRequest,fetcher=fetch,clock=Date.now,localToken}){
+export function createDeviceHandler({uid,addresses,writeReceipt,removeRequest,fetcher=fetch,clock=Date.now,localToken,xboxEnabled=false,xboxExecutor=executeXboxPower}){
  const seen=new Map(),pending=new Set(),receipts=new Map();
  return async function handle(id,request){
   if(!/^[-a-zA-Z0-9]{16,80}$/.test(id)||request?.id!==id||pending.has(id))return;
@@ -12,14 +13,16 @@ export function createDeviceHandler({uid,addresses,writeReceipt,removeRequest,fe
    let receipt=receipts.get(id);
    if(!receipt){
    try{
-    if(isLocalDeviceCommand(request?.device,request?.key)){
+    if(isLocalDeviceCommand(request?.device,request?.key)||isXboxPowerCommand(request?.device,request?.key)){
      const now=clock();
      if(!validateDeviceRequest(request,uid,now))throw Error('Invalid or expired request');
-     if(!/^[0-9a-f]{32}$/.test(localToken||''))throw Error('Local Harmony adapter disabled');
+     const xbox=isXboxPowerCommand(request.device,request.key);
+     if(xbox&&!xboxEnabled)throw Error('Xbox Network power is not enabled');
+     if(!xbox&&!/^[0-9a-f]{32}$/.test(localToken||''))throw Error('Local Harmony adapter disabled');
      for(const [key,expiry] of seen)if(expiry<=now)seen.delete(key);
      if(seen.has(id))throw Error('Duplicate request');
      seen.set(id,request.expiresAt);
-     receipt={id,device:request.device,...await executeLocalCommand(request.device,request.key,{token:localToken,fetcher})};
+     receipt={id,device:request.device,...await (xbox?xboxExecutor(request.key,{enabled:xboxEnabled}):executeLocalCommand(request.device,request.key,{token:localToken,fetcher}))};
     }else receipt=await executeRokuRequest(request,{uid,now:clock(),addresses,seen,fetcher});
    }
    catch(e){receipt={id,status:'rejected',message:String(e.message).slice(0,200)};}
