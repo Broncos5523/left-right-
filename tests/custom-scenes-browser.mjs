@@ -99,6 +99,21 @@ try{
   const {updatedAt,...value}=database.screens[side],{updatedAt:old,...expected}=original[side];assert.deepEqual(value,expected);
  }
  console.log('PASS return to previous sports layout after controller refresh');
+ const gtaBefore=structuredClone(database.screens);
+ await controller.page.locator('[data-custom-scene="gta6"]:enabled').click();
+ await controller.page.waitForFunction(()=>document.querySelector('[data-custom-scene="gta6"]')?.getAttribute('aria-pressed')==='true');
+ const gtaPatch=writes.filter(w=>w.path==='screens').at(-1).value;
+ assert.deepEqual(Object.keys(gtaPatch).sort(),['analytics','left','right']);
+ assert.equal(gtaPatch.left.type,'gta6');assert.equal(gtaPatch.right.type,'gta6');
+ assert.equal(gtaPatch.analytics.type,'gta-map');assert.equal(gtaPatch.analytics.map,'leonida');
+ assert.equal(new Set(Object.values(gtaPatch).map(v=>v.updatedAt)).size,1);
+ await tvs.analytics.page.waitForFunction(()=>document.getElementById('board').getAttribute('src')?.includes('gta-vi-leonida-map.html?display=landscape'));
+ assert.deepEqual(database.screens.third,gtaBefore.third);assert.deepEqual(database.screens.main,gtaBefore.main);
+ await controller.page.locator('[data-custom-scene-restore]:enabled').click();
+ await controller.page.waitForFunction(()=>document.querySelector('[data-custom-scene="gta6"]')?.getAttribute('aria-pressed')==='false');
+ for(const side of sides){const {updatedAt,...actual}=database.screens[side],{updatedAt:old,...expected}=gtaBefore[side];assert.deepEqual(actual,expected);}
+ console.log('PASS GTA 6: both wing showcases, landscape Leonida map, previous layout restored');
+
  // A later sports command must cancel an artwork transition still waiting to start.
  const patch=await controller.page.evaluate(()=>ManCaveSceneCatalog.assignments('nba-2k27',{now:Date.now(),transitionId:'scene-stale-transition-check',transitionAt:Date.now()+400}));
  await publish('screens',patch,true);await publish('screens',Object.fromEntries(sides.map(s=>[s,original[s]])),true);
