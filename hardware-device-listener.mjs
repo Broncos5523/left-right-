@@ -1,0 +1,13 @@
+import {createDeviceHandler} from './hardware-device-handler.mjs';
+// Requires an initialized, trusted Firebase Admin database instance.
+export function startDeviceListener({db,uid,addresses,onError=console.error}){
+ if(!uid||/[.#$\[\]/]/.test(uid))throw Error('Invalid owner UID');
+ const root=db.ref('hardwareDevices/'+uid),queue=root.child('requests');
+ const handle=createDeviceHandler({uid,addresses,writeReceipt:(id,value)=>root.child('receipts').child(id).set(value),removeRequest:id=>queue.child(id).remove()});
+ let stopped=false,chain=Promise.resolve();
+ const listener=snapshot=>{chain=chain.then(()=>stopped?undefined:handle(snapshot.key,snapshot.val())).catch(onError)};
+ queue.on('child_added',listener,onError);
+ const beat=()=>root.child('heartbeat').set({version:1,at:Date.now()}).catch(onError);
+ beat();const timer=setInterval(beat,5000);
+ return async()=>{stopped=true;clearInterval(timer);queue.off('child_added',listener);await chain;await root.child('heartbeat').remove()};
+}
