@@ -63,6 +63,7 @@ async function restoreLayout(){
  if(!canSend()||!restore)return;busy=true;message='Restoring previous layout…';render();
  try{const now=Math.round(Date.now()+clockOffset),patch=Object.fromEntries(sides.map(side=>[side,restoreAssignment(restore[side],now)]));await update(ref(db,'screens'),patch);message='Previous layout restored.'}catch(e){message='Could not restore layout: '+String(e?.message||e)}finally{busy=false;render()}
 }
+function openSportsHardware(nfl){let ip='';try{ip=localStorage.getItem('mancave.hardware.bridge.address.v1')||''}catch{}const a=ip.split('.').map(Number);if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)||!a.every(n=>n>=0&&n<=255)||!(a[0]===10||(a[0]===192&&a[1]===168)||(a[0]===172&&a[1]>=16&&a[1]<=31))){alert('Configure the local hardware bridge in Settings first.');return;}window.open('http://'+ip+':8787/?scene='+(nfl?'nfl-game-day':'game-time'),'_blank','noopener');}
 async function activateSportsRoom(nfl){
  if(busy)return;
  const bridge=window.ManCaveBridge;
@@ -76,7 +77,7 @@ async function activateSportsRoom(nfl){
  }catch(e){message='Games opened; portrait setup failed: '+String(e?.message||e)}
  finally{busy=false;render();}
 }
-document.addEventListener('click',event=>{const sports=event.target.closest('[data-custom-scene-sports]');if(sports){activateSportsRoom(sports.dataset.customSceneSports==='nfl-game-day');return;}const b=event.target.closest('[data-custom-scene],[data-custom-scene-restore]');if(!b)return;if(b.hasAttribute('data-custom-scene'))selectScene(b.dataset.customScene);else restoreLayout()});
+document.addEventListener('click',event=>{const sports=event.target.closest('[data-custom-scene-sports]');if(sports){const nfl=sports.dataset.customSceneSports==='nfl-game-day';openSportsHardware(nfl);activateSportsRoom(nfl);return;}const b=event.target.closest('[data-custom-scene],[data-custom-scene-restore]');if(!b)return;if(b.hasAttribute('data-custom-scene'))selectScene(b.dataset.customScene);else restoreLayout()});
 onValue(ref(db,'.info/serverTimeOffset'),snapshot=>{const n=snapshot.val();clockReady=Number.isFinite(n);if(clockReady)clockOffset=n;render()},()=>{clockReady=false;render()});
 onAuthStateChanged(auth,next=>{
  user=next;unsubs.forEach(fn=>fn());unsubs=[];ready.clear();for(const key of sides)delete assignments[key];message='';
