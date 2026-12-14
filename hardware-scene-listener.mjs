@@ -1,6 +1,6 @@
 import {executeSceneRequest} from './hardware-scene-executor.mjs';
 // Single existing request slot; remove transactionally only if it still holds the handled ID.
-export function startSceneListener({db,uid,token,onError=console.error,schedule=fn=>fn()}){
+export function startSceneListener({db,uid,token,xboxEnabled=false,onError=console.error,schedule=fn=>fn()}){
  if(!uid||/[.#$\[\]/]/.test(uid)||!/^[0-9a-f]{32}$/.test(token||''))throw Error('Scene companion requires local configuration');
  const root=db.ref('hardwareScenes/'+uid),slot=root.child('request'),seen=new Map(),receipts=new Map();
  let stopped=false,chain=Promise.resolve();
@@ -8,7 +8,7 @@ export function startSceneListener({db,uid,token,onError=console.error,schedule=
  chain=chain.then(()=>schedule(async()=>{if(stopped)return;
   const now=Date.now();for(const [id,v] of receipts)if(v.at<now-300000)receipts.delete(id);
   let receipt=receipts.get(request.id);
-  if(!receipt){try{receipt=await executeSceneRequest(request,{uid,now,seen,token})}catch(e){receipt={id:request.id,status:'rejected',message:String(e.message).slice(0,120)}}receipt={...receipt,at:Date.now()};receipts.set(request.id,receipt)}
+  if(!receipt){try{receipt=await executeSceneRequest(request,{uid,now,seen,token,xboxEnabled})}catch(e){receipt={id:request.id,status:'rejected',message:String(e.message).slice(0,120)}}receipt={...receipt,at:Date.now()};receipts.set(request.id,receipt)}
   await root.child('receipts').child(request.id).set(receipt);
   await slot.transaction(current=>current?.id===request.id?null:undefined);
  })).catch(onError)};
