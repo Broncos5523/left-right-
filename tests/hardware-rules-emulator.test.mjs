@@ -31,6 +31,8 @@ test('actual RTDB rules enforce hardware ownership and bridge isolation',async()
  }
  const xboxId='xbox-request-123456',xp=prefix+'/requests/'+xboxId,xv=makeDeviceRequest('xbox','PowerOn','owner123',Date.now(),xboxId);
  await assertFails(write(other,xp,xv));await assertFails(write(owner,xp,{...xv,key:'PowerToggle'}));await assertFails(write(owner,xp,{...xv,key:'Launch:game'}));await assertSucceeds(write(owner,xp,xv));await assertSucceeds(remove(ref(bridge,xp)));
+ for(const key of ['Apps','Launch:9N3D82TFF6C4']){const req=makeDeviceRequest('xbox',key,'owner123',Date.now(),xboxId);await assertSucceeds(write(owner,xp,req));await assertSucceeds(remove(ref(bridge,xp)));}
+ await assertFails(write(owner,xp,{...xv,key:'WakeLaunch:9N3D82TFF6C4'}));
  const sceneRoot='hardwareScenes/owner123',scene=makeRequest('gta6','owner123',Date.now(),'scene-request-12345');
  await assertFails(write(bridge,sceneRoot+'/request',scene));await assertSucceeds(write(owner,sceneRoot+'/request',scene));await assertFails(write(owner,sceneRoot+'/request',{...scene,scene:'game-time'}));
  await assertFails(write(owner,sceneRoot+'/receipts/'+scene.id,{status:'accepted'}));await assertSucceeds(write(bridge,sceneRoot+'/receipts/'+scene.id,{status:'partial'}));await assertSucceeds(remove(ref(bridge,sceneRoot+'/request')));
