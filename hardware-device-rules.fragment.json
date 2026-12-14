@@ -17,7 +17,7 @@
               ".validate": "newData.val() === 'right-65' || newData.val() === 'left-19' || newData.val() === 'right-19'"
             },
             "key": {
-              ".validate": "newData.isString() && newData.val().matches(/^(Home|Back|Up|Down|Left|Right|Select|Play|Rev|Fwd|InstantReplay|Info)$/)"
+              ".validate": "newData.isString() && newData.val().matches(/^(Home|Back|Up|Down|Left|Right|Select|Play|Rev|Fwd|InstantReplay|Info|Apps|Launch:[a-zA-Z0-9_-]{1,64})$/)"
             },
             "version": {},
             "id": {},
