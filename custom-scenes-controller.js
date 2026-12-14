@@ -1,6 +1,6 @@
 import {db,auth,ref,update,onValue,onAuthStateChanged} from './firebase.js';
 const catalog=window.ManCaveSceneCatalog,sides=['left','right','analytics'],assignments={},ready=new Set(),receipts={};
-const restoreKey='mcsb-custom-scenes-previous-layout-v1';let user=null,busy=false,message='',clockOffset=0,clockReady=false,unsubs=[],restore=null;
+const restoreKey='mcsb-custom-scenes-previous-layout-v1';let user=null,busy=false,message='',clockOffset=0,clockReady=false,unsubs=[],restore=null,hardwareStatus='',hardwareSequence=0;
 try{const saved=JSON.parse(localStorage.getItem(restoreKey)||'null');if(validRestore(saved))restore=saved}catch{}
 const allowed=new Set(['team','analytics','live','upcoming','rotation','wrestling','gta-gallery','gta6','gta-neon','gta-street','gta-crew','gta-firefight','gta-map','broncos-legends','broncos-moments']);
 function validRestore(v){return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).every(k=>sides.includes(k))&&sides.every(k=>v[k]===null||v[k]&&typeof v[k]==='object'&&v[k].type!=='scene-artwork')}
@@ -20,7 +20,7 @@ function render(){
  {id:'gta6',label:'GTA 6',image:'gta-6'},
  {id:'watch-wwe',label:'Wrestling',image:'wrestling'},
  {id:'first-amendment-audits',label:'Time to Audit',image:'time-to-audit'}
- ].map(s=>'<button type="button" class="customSceneTile" '+(s.restore?'data-custom-scene-restore':s.navigate?'data-custom-scene-sports="'+s.id+'"':'data-custom-scene="'+s.id+'"')+' aria-label="'+escape(s.label)+'" aria-pressed="'+(selected===s.id)+'" '+(!s.navigate&&(!canSend()||(s.restore&&!restore))?'disabled':'')+(s.pending?' title="Control mapping pending"':'')+'><img src="./assets/scene-buttons/'+s.image+'.jpeg" alt="'+escape(s.label)+'" loading="eager" decoding="async"></button>').join('')+'</div><p class="customSceneStatus" role="status" aria-live="polite">'+escape(status)+'</p><div class="customSceneActions"><button type="button" data-custom-scene-restore '+(!canSend()||!restore?'disabled':'')+'>Return to previous layout</button>'+(!user||user.isAnonymous?'<a href="./command-center-2-controls.html?tab=settings&section=liveBridge">Connect controller</a>':'')+'</div><p class="customSceneMain">'+escape(scene?'Main TV: '+scene.mainProgramming+'. Select its source using your existing TV controls.':'Main TV programming uses your existing TV controls.')+'</p>';
+ ].map(s=>'<button type="button" class="customSceneTile" '+(s.restore?'data-custom-scene-restore':s.navigate?'data-custom-scene-sports="'+s.id+'"':'data-custom-scene="'+s.id+'"')+' aria-label="'+escape(s.label)+'" aria-pressed="'+(selected===s.id)+'" '+(!s.navigate&&(!canSend()||(s.restore&&!restore))?'disabled':'')+(s.pending?' title="Control mapping pending"':'')+'><img src="./assets/scene-buttons/'+s.image+'.jpeg" alt="'+escape(s.label)+'" loading="eager" decoding="async"></button>').join('')+'</div><p class="customSceneStatus" role="status" aria-live="polite">'+escape(status+(hardwareStatus?' '+hardwareStatus:''))+'</p><div class="customSceneActions"><button type="button" data-custom-scene-restore '+(!canSend()||!restore?'disabled':'')+'>Return to previous layout</button>'+(!user||user.isAnonymous?'<a href="./command-center-2-controls.html?tab=settings&section=liveBridge">Connect controller</a>':'')+'</div><p class="customSceneMain">'+escape(scene?'Main TV: '+scene.mainProgramming+'. Select its source using your existing TV controls.':'Main TV programming uses your existing TV controls.')+'</p>';
 }
 function preloadScene(scene){return Promise.all(Object.values(scene.assets).map(asset=>new Promise((resolve,reject)=>{const img=new Image();img.onload=resolve;img.onerror=()=>reject(Error('Artwork could not load. Your displays were left unchanged.'));img.src='./'+asset.path})))}
 function restoreAssignment(v,now){if(v===null)return null;if(!allowed.has(v?.type))throw Error('Previous layout contains an unsupported board.');const {fxTest,receiverRefresh,...clean}=v;return {...clean,updatedAt:now}}
@@ -63,7 +63,21 @@ async function restoreLayout(){
  if(!canSend()||!restore)return;busy=true;message='Restoring previous layout…';render();
  try{const now=Math.round(Date.now()+clockOffset),patch=Object.fromEntries(sides.map(side=>[side,restoreAssignment(restore[side],now)]));await update(ref(db,'screens'),patch);message='Previous layout restored.'}catch(e){message='Could not restore layout: '+String(e?.message||e)}finally{busy=false;render()}
 }
-async function requestSceneHardware(id){if(!window.ManCaveHardwareScenes?.request)return ' Hardware automation not connected.';try{await window.ManCaveHardwareScenes.request(id);return ' Hardware request submitted; awaiting device confirmation.';}catch(e){return ' Hardware request failed: '+String(e?.message||e);}}
+async function requestSceneHardware(id){
+ const seq=++hardwareSequence;hardwareStatus='';
+ const client=window.ManCaveHardwareScenes;
+ if(!client?.request)return ' Hardware automation not connected.';
+ try{
+  const requestId=await client.request(id);
+  if(client.waitForReceipt)client.waitForReceipt(requestId).then(receipt=>{
+   if(seq!==hardwareSequence)return;
+   const steps=Array.isArray(receipt.steps)?receipt.steps:[];
+   hardwareStatus=receipt.status==='rejected'?'Hardware rejected: '+(receipt.message||'Unknown reason'):'Hardware: '+steps.map(s=>s.label+' '+s.status).join(' · ')+'. '+(receipt.manual||[]).join('. ');
+   render();
+  }).catch(e=>{if(seq===hardwareSequence){hardwareStatus=e.message;render()}});
+  return ' Hardware request submitted; see receipt below.';
+ }catch(e){return ' Hardware request failed: '+String(e?.message||e);}
+}
 async function activateSportsRoom(nfl){
  if(busy)return;
  const bridge=window.ManCaveBridge;
@@ -80,7 +94,7 @@ async function activateSportsRoom(nfl){
 document.addEventListener('click',event=>{const sports=event.target.closest('[data-custom-scene-sports]');if(sports){const nfl=sports.dataset.customSceneSports==='nfl-game-day';activateSportsRoom(nfl);return;}const b=event.target.closest('[data-custom-scene],[data-custom-scene-restore]');if(!b)return;if(b.hasAttribute('data-custom-scene')){if(!canSend())return;selectScene(b.dataset.customScene);}else restoreLayout()});
 onValue(ref(db,'.info/serverTimeOffset'),snapshot=>{const n=snapshot.val();clockReady=Number.isFinite(n);if(clockReady)clockOffset=n;render()},()=>{clockReady=false;render()});
 onAuthStateChanged(auth,next=>{
- user=next;unsubs.forEach(fn=>fn());unsubs=[];ready.clear();for(const key of sides)delete assignments[key];message='';
+ user=next;unsubs.forEach(fn=>fn());unsubs=[];ready.clear();hardwareSequence++;hardwareStatus='';for(const key of sides)delete assignments[key];message='';
  if(next&&!next.isAnonymous){
   for(const side of sides)unsubs.push(onValue(ref(db,'screens/'+side),snapshot=>{assignments[side]=snapshot.val();ready.add(side);render();const v=assignments[side];if(v?.type==='scene-artwork')window.dispatchEvent(new CustomEvent('man-cave-board-update',{detail:{side,label:catalog.get(v.scene)?.label||'Scene artwork',assignment:v}}))},()=>{ready.delete(side);render()}));
   unsubs.push(onValue(ref(db,'receiverStatus'),snapshot=>{const value=snapshot.val()||{};for(const side of sides)receipts[side]=value[side]||null;render()},()=>{}));
