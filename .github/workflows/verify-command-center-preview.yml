@@ -83,6 +83,13 @@ jobs:
             await page.locator('.wall-games .tv.main').click();
             await page.locator('.wall-games .tv.left').click();
             assert.equal(await page.locator('.wall-games .tv[aria-pressed="true"]').count(),2);
+            await page.getByRole('button',{name:/NFL · Fixture Away at Fixture Home/}).click();
+            const review=page.getByRole('button',{name:/review/i});
+            await review.click();
+            const assignmentUrl=new URL(await page.getByRole('link',{name:'Open live game assignment'}).getAttribute('href'),'http://localhost:8765/');
+            assert.equal(assignmentUrl.searchParams.get('game'),'NFL-fixture-1');
+            assert.deepEqual(assignmentUrl.searchParams.get('targets').split(',').sort(),['left','main']);
+
             await page.locator('.wall-games .tv.main').click();
             assert.equal(await page.locator('.wall-games .tv[aria-pressed="true"]').count(),1);
             await page.locator('nav button[data-tab="Boards"]').click();
