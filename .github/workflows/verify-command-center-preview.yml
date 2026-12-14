@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'command-center-*.html'
+      - 'game-wall-v41-remote.js'
+      - 'game-wall-v47-games-cloudflare.js'
       - '.github/workflows/verify-command-center-preview.yml'
   workflow_dispatch:
 jobs:
@@ -28,3 +30,9 @@ jobs:
             console.log(file+': '+count+' inline scripts parsed');
           }
           JS
+      - name: Check live assignment modules
+        run: |
+          for file in game-wall-v41-remote.js game-wall-v47-games-cloudflare.js; do
+            cp "$file" /tmp/mcsb-check.mjs
+            node --check /tmp/mcsb-check.mjs
+          done
