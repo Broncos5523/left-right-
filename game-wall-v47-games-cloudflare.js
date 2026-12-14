@@ -532,7 +532,7 @@ async function openAssign(id,initialTargets){
   '<button type="button" class="btn primary" id="realGameTune" disabled>Select destinations</button></div>'))return;
  const modal=document.getElementById('modalBody');
  const button=document.getElementById('realGameTune');
- const note=document.getElementById('realGameReceipt');
+ const note=document.getElementById('realGameReceipt');if(Array.isArray(initialTargets)){const cable={topl:'Top Left',topr:'Top Right',main:'Center',side:'Side'};const unavailable=initialTargets.filter(key=>Object.hasOwn(cable,key)&&!state.paired.has(cable[key])).map(key=>cable[key]);if(unavailable.length)note.textContent='Not paired: '+unavailable.join(', ')+'. These TVs were not selected. Review remaining destinations before sending.';}
  const repaint=()=>{
   const wingStatus=status();
   modal.querySelectorAll('[data-real-tv]').forEach(el=>{
