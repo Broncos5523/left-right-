@@ -4,6 +4,8 @@ import 'firebase/compat/auth';
 import 'firebase/compat/database';
 import {startDeviceListener} from './hardware-device-listener.mjs';
 import {startSceneListener} from './hardware-scene-listener.mjs';
+import {createHardwareScheduler} from './hardware-scheduler.mjs';
+const schedule=createHardwareScheduler();
 const e=process.env;
 for(const name of ['MANCAVE_OWNER_UID','MANCAVE_BRIDGE_UID','MANCAVE_BRIDGE_EMAIL','MANCAVE_BRIDGE_PASSWORD','MANCAVE_FIREBASE_API_KEY','MANCAVE_DATABASE_URL'])if(!e[name])throw Error('Missing local configuration: '+name);
 if(e.MANCAVE_OWNER_UID===e.MANCAVE_BRIDGE_UID)throw Error('Use a separate hardware bridge account');
@@ -16,8 +18,8 @@ await auth.setPersistence(firebase.auth.Auth.Persistence.NONE);
 const credential=await auth.signInWithEmailAndPassword(e.MANCAVE_BRIDGE_EMAIL,e.MANCAVE_BRIDGE_PASSWORD);
 if(credential.user?.uid!==e.MANCAVE_BRIDGE_UID){await auth.signOut();await app.delete();throw Error('Bridge account identity mismatch')}
 const db=app.database(),uid=e.MANCAVE_OWNER_UID,stops=[];
-stops.push(startDeviceListener({db,uid,localToken:localEnabled?e.HARMONY_TOKEN:undefined,addresses:{'right-65':'192.168.4.39','left-19':'192.168.4.43','right-19':'192.168.4.44'}}));
-if(sceneEnabled)stops.push(startSceneListener({db,uid,token:e.HARMONY_TOKEN}));
+stops.push(startDeviceListener({schedule,db,uid,localToken:localEnabled?e.HARMONY_TOKEN:undefined,addresses:{'right-65':'192.168.4.39','left-19':'192.168.4.43','right-19':'192.168.4.44'}}));
+if(sceneEnabled)stops.push(startSceneListener({schedule,db,uid,token:e.HARMONY_TOKEN}));
 let stopping=false;
 async function shutdown(){if(stopping)return;stopping=true;try{await Promise.allSettled(stops.map(stop=>stop()));await auth.signOut();await app.delete()}finally{process.exit(0)}}
 for(const signal of ['SIGINT','SIGTERM'])process.once(signal,shutdown);
