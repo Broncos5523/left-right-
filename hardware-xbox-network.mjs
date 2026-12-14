@@ -5,6 +5,7 @@ import {randomBytes,randomUUID} from 'node:crypto';
 import {mkdir,chmod,readFile,writeFile,rename} from 'node:fs/promises';
 import {homedir} from 'node:os';
 import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
 import {createInterface} from 'node:readline/promises';
 import {Writable} from 'node:stream';
 const root=join(homedir(),'.mcsb-xbox-node'),redirect='http://localhost:8080/auth/callback',clientId='388ea51c-0b25-4029-aae2-17df49d23905',scope='Xboxlive.signin Xboxlive.offline_access';
@@ -14,8 +15,33 @@ async function save(path,value){await mkdir(root,{recursive:true,mode:0o700});aw
 async function ask(prompt,hidden=false){if(!process.stdin.isTTY)throw Error('Interactive terminal required');if(hidden)process.stdout.write(prompt);const muted=new Writable({write(_c,_e,done){done()}});const rl=createInterface({input:process.stdin,output:hidden?muted:process.stdout,terminal:true});try{return (await rl.question(hidden?'':prompt)).trim()}finally{rl.close();if(hidden)process.stdout.write('\n')}}
 async function request(url,{method='GET',json,form,headers={}}={}){const r=await fetch(url,{method,headers:{...headers,...(json?{'Content-Type':'application/json'}:form?{'Content-Type':'application/x-www-form-urlencoded'}:{})},body:json?JSON.stringify(json):form?new URLSearchParams(form):undefined,redirect:'error',signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('Xbox request failed (HTTP '+r.status+') at '+new URL(url).hostname);return r.json()}
 async function oauth(form){const t=await request(tokenUrl,{method:'POST',form:{client_id:clientId,scope,...form}});if(typeof t.access_token!=='string'||!t.access_token||typeof t.refresh_token!=='string'||!t.refresh_token)throw Error('OAuth response did not include required tokens');await save(tokenPath,t);return t;}
-async function authorize(){const state=randomBytes(24).toString('base64url');const u=new URL('https://login.live.com/oauth20_authorize.srf');u.search=new URLSearchParams({client_id:clientId,response_type:'code',approval_prompt:'auto',scope,redirect_uri:redirect,state});console.log('Open this Microsoft sign-in URL on your iPhone:\n'+u.href+'\nAfter login, copy the full localhost callback address from Safari even if the page fails to load. Paste it only into this hidden prompt, never into chat.');const answer=new URL(await ask('Callback address: ',true));const expected=new URL(redirect);if(answer.origin!==expected.origin||answer.pathname!==expected.pathname||answer.searchParams.get('state')!==state||!answer.searchParams.get('code'))throw Error('Invalid or cancelled Microsoft callback');return oauth({grant_type:'authorization_code',code:answer.searchParams.get('code'),redirect_uri:redirect});}
+// Only return a code when the callback target and current state both match.
+export function parseCallback(input,state){
+ let answer;
+ try{answer=new URL(input.trim())}catch{return {error:'The full callback URL was not received. Copy the complete Safari address, not just localhost.'}}
+ const expected=new URL(redirect);
+ if(answer.origin!==expected.origin||answer.pathname!==expected.pathname||answer.username||answer.password)return {error:'Wrong callback address. Expected http://localhost:8080/auth/callback.'};
+ if(answer.searchParams.getAll('state').length!==1||answer.searchParams.get('state')!==state)return {error:'Sign-in session does not match. Use the newest Microsoft sign-in link, not an older Safari tab.'};
+ if(answer.searchParams.has('error'))return {error:'Microsoft declined or cancelled authorization. Restart sign-in and review the consent screen.'};
+ const codes=answer.searchParams.getAll('code');
+ if(codes.length!==1||!codes[0])return {error:'The callback is missing the authorization code. Copy the full address including its query string.'};
+ return {code:codes[0]};
+}
+async function authorize(){
+ const state=randomBytes(24).toString('base64url'),u=new URL('https://login.live.com/oauth20_authorize.srf');
+ u.search=new URLSearchParams({client_id:clientId,response_type:'code',approval_prompt:'auto',scope,redirect_uri:redirect,state});
+ console.log('Open this NEW Microsoft sign-in URL on your iPhone:\n'+u.href+'\nAfter login, tap the Safari address bar and copy the full localhost callback address. Paste only into this hidden prompt, never into chat.');
+ for(let i=0;i<4;i++){
+  const input=await ask('Callback address (or type cancel): ',true);
+  if(input==='cancel')throw Error('Authorization cancelled');
+  const result=parseCallback(input,state);
+  if(result.code)return oauth({grant_type:'authorization_code',code:result.code,redirect_uri:redirect});
+  console.log(result.error);
+  if(i<3)console.log('You can paste again without restarting or generating a new sign-in link.');
+ }
+ throw Error('Callback validation failed');
+}
 async function refresh(){const t=JSON.parse(await readFile(tokenPath,'utf8'));return oauth({grant_type:'refresh_token',refresh_token:t.refresh_token});}
 async function authHeader(t){const user=await request('https://user.auth.xboxlive.com/user/authenticate',{method:'POST',headers:{'x-xbl-contract-version':'1'},json:{RelyingParty:'http://auth.xboxlive.com',TokenType:'JWT',Properties:{AuthMethod:'RPS',SiteName:'user.auth.xboxlive.com',RpsTicket:'d='+t.access_token}}});if(!user.Token)throw Error('Xbox user token unavailable');const x=await request('https://xsts.auth.xboxlive.com/xsts/authorize',{method:'POST',headers:{'x-xbl-contract-version':'1'},json:{RelyingParty:'http://xboxlive.com',TokenType:'JWT',Properties:{UserTokens:[user.Token],SandboxId:'RETAIL'}}});const hash=x.DisplayClaims?.xui?.[0]?.uhs;if(!hash||!x.Token)throw Error('Xbox authorization unavailable');return 'XBL3.0 x='+hash+';'+x.Token;}
 async function run(action){if(!['authorize','select','status','on','off'].includes(action))throw Error('Choose authorize, select, status, on or off');const auth=await authHeader(await(action==='authorize'?authorize():refresh()));const sg=(path,options={})=>request(base+path,{...options,headers:{Authorization:auth,'x-xbl-contract-version':'4',skillplatform:'RemoteManagement','MS-CV':randomBytes(16).toString('base64').replace(/=+$/,'')+'.0'}});const valid=r=>{if(r?.status?.errorCode!=='OK')throw Error('Xbox Network rejected request');return r};if(['authorize','select'].includes(action)){const r=valid(await sg('/lists/devices?queryCurrentDevice=false&includeStorageDevices=false'));const items=(Array.isArray(r.result)?r.result:[]).filter(c=>c.remoteManagementEnabled===true&&typeof c.id==='string');if(!items.length)throw Error('No remote-enabled console found');items.forEach((c,i)=>console.log((i+1)+'. '+String(c.name)+' ('+String(c.consoleType)+', '+String(c.powerState)+')'));const index=Number(await ask('Select console number: '));if(!Number.isInteger(index)||index<1||index>items.length)throw Error('Invalid console selection');await save(consolePath,{id:items[index-1].id});console.log('Xbox selected. No power command sent.');return}const target=JSON.parse(await readFile(consolePath,'utf8')).id;if(typeof target!=='string'||!target)throw Error('Select console first');if(action==='status'){const r=valid(await sg('/consoles/'+encodeURIComponent(target)));console.log(JSON.stringify({status:'accepted',power:r.powerState}));return}valid(await sg('/commands',{method:'POST',json:{destination:'Xbox',type:'Power',command:action==='on'?'WakeUp':'TurnOff',sessionId:randomUUID(),sourceId:'com.microsoft.smartglass',parameters:[{}],linkedXboxId:target}}));console.log(JSON.stringify({status:'accepted',verified:false,message:'Xbox Network acknowledged power command; inspect the console.'}));}
-try{await run(process.argv[2])}catch(e){console.error('Xbox operation failed: '+(e instanceof SyntaxError?'Invalid response':String(e.message).startsWith('Xbox request failed')?e.message:['Invalid or cancelled Microsoft callback','No remote-enabled console found','Invalid console selection','Xbox Network rejected request'].includes(e.message)?e.message:e.code==='ENOENT'?'Authorize and select console first':'Check local configuration or network connection'));process.exitCode=1}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)try{await run(process.argv[2])}catch(e){console.error('Xbox operation failed: '+(e instanceof SyntaxError?'Invalid response':String(e.message).startsWith('Xbox request failed')?e.message:['Authorization cancelled','Callback validation failed','No remote-enabled console found','Invalid console selection','Xbox Network rejected request'].includes(e.message)?e.message:e.code==='ENOENT'?'Authorize and select console first':'Check local configuration or network connection'));process.exitCode=1}
