@@ -14,10 +14,10 @@ test('all eight scenes use only confirmed mappings',()=>{
  assert.equal(sceneSteps('nfl-game-day').at(-1).body.app,'youtube');
  assert.throws(()=>sceneSteps('unknown'),/Unsupported/);
 });
-test('sports room uses loopback and reports partial, never claims main TV changed',async()=>{
+test('sports room uses loopback and reports partial, never claims Xbox power changed',async()=>{
  const calls=[];const request=makeRequest('nfl-game-day',uid,now,id);
  const options={uid,now,token,seen:new Map(),fetcher:async(url,opts)=>{calls.push([url,JSON.parse(opts.body)]);assert.equal(opts.headers.Authorization,'Bearer '+token);assert.equal(opts.redirect,'error');return {ok:true,json:async()=>({accepted:true,onn:{launchSent:true},message:'ack',verified:false})}}};
- const receipt=await executeSceneRequest(request,options);assert.equal(receipt.status,'partial');assert.equal(receipt.steps.length,6);assert.equal(calls.length,6);assert.ok(receipt.manual[0].includes('Main TV'));assert.ok(calls.every(([url])=>url.startsWith('http://127.0.0.1:8787/')));
+ const receipt=await executeSceneRequest(request,options);assert.equal(receipt.status,'partial');assert.equal(receipt.steps.length,6);assert.equal(calls.length,6);assert.ok(receipt.manual[0].includes('Xbox power'));assert.ok(receipt.manual[1].includes('Soundbar handles source selection'));assert.ok(calls.every(([url])=>url.startsWith('http://127.0.0.1:8787/')));
  await assert.rejects(executeSceneRequest(request,options),/Duplicate/);assert.equal(calls.length,6);
 });
 test('expired or unauthenticated requests fail without hardware access',async()=>{
