@@ -113,6 +113,20 @@ import {auth,onAuthStateChanged} from './firebase.js';
   render();
   if(user)refresh();
  });
- window.XfinityStreaming={render,refresh};
+ // Explicit scene destination; never depend on the currently selected remote.
+ async function launchAuditYouTube(){
+  if(!state.user||state.user.isAnonymous||state.sending)throw Error('Authenticated Xfinity controller required and no other streaming command may be active');
+  const user=state.user;state.sending=true;render();
+  try{
+   const data=await api('/api/boxes');
+   if(state.user!==user)throw Error('Xfinity session changed');
+   if(!(data.boxes||[]).some(b=>b.name==='Center'&&b.paired))throw Error('Main Xfinity box is not paired');
+   const result=await api('/api/send',{box:'Center',kind:'app',value:'youtube'});
+   if(result.commandAccepted!==true)throw Error('Xfinity did not confirm YouTube command');
+   window.dispatchEvent(new CustomEvent('mancave-network-command-accepted',{detail:{network:'YouTube',cable:['Center'],source:'Time to Audit scene'}}));
+   return {accepted:true,verified:false};
+  }finally{state.sending=false;render();}
+ }
+ window.XfinityStreaming={render,refresh,launchAuditYouTube};
  render();
 })();
