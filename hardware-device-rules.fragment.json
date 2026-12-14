@@ -1,0 +1,35 @@
+{
+  "rules": {
+    "hardwareDevices": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider !== 'anonymous'",
+        "heartbeat": {
+          ".write": false
+        },
+        "receipts": {
+          ".write": false
+        },
+        "requests": {
+          "$id": {
+            ".write": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider !== 'anonymous' && !data.exists() && newData.exists()",
+            ".validate": "newData.hasChildren(['version','id','device','key','uid','issuedAt','expiresAt']) && newData.child('version').val() === 1 && newData.child('id').val() === $id && newData.child('uid').val() === $uid && newData.child('issuedAt').isNumber() && newData.child('issuedAt').val() <= now + 2000 && newData.child('expiresAt').val() === newData.child('issuedAt').val() + 15000 && newData.child('expiresAt').val() > now",
+            "device": {
+              ".validate": "newData.val() === 'right-65' || newData.val() === 'left-19' || newData.val() === 'right-19'"
+            },
+            "key": {
+              ".validate": "newData.isString() && newData.val().matches(/^(Home|Back|Up|Down|Left|Right|Select|Play|Rev|Fwd|InstantReplay|Info)$/)"
+            },
+            "version": {},
+            "id": {},
+            "uid": {},
+            "issuedAt": {},
+            "expiresAt": {},
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    }
+  }
+}
