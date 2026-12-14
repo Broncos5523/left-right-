@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'command-center-native-staging.html'
+      - 'game-wall-v41-remote.js'
+      - 'custom-scenes-controller.js'
       - '.github/workflows/verify-command-center-native.yml'
   workflow_dispatch:
 jobs:
@@ -27,11 +29,12 @@ jobs:
           const html=fs.readFileSync(file,'utf8');
           const original=fs.readFileSync('command-center-2-controls.html','utf8');
           const scripts=s=>[...s.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(m=>m[1]);
-          for(const src of scripts(original))assert.ok(scripts(html).includes(src),'Lost original script '+src);
+          for(const src of scripts(original))assert.ok(scripts(html).some(s=>s.split('?')[0]===src.split('?')[0]),'Lost original script '+src);
           for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
             if(/\bsrc\s*=/.test(m[1])||/type\s*=\s*["']module/.test(m[1]))continue;
             new vm.Script(m[2]);
           }
+          for(const f of ['game-wall-v41-remote.js','custom-scenes-controller.js']){const s=fs.readFileSync(f,'utf8');fs.writeFileSync('/tmp/cc-module.mjs',s);assert.equal((await import('node:child_process')).spawnSync('node',['--check','/tmp/cc-module.mjs']).status,0,f+' syntax');}
           const server=spawn('python3',['-m','http.server','8765']);
           let browser;
           try {
@@ -57,6 +60,18 @@ jobs:
                 await page.locator('.wall-games .tv.main').click();
                 await page.locator('.wall-games .tv.left').click();
                 assert.deepEqual((await page.evaluate(()=>window.CCNative.gameTargets())).sort(),['left','main']);
+              }
+              if(tab==='Sync'){
+                assert.equal(await page.locator('#ccSubnav button[aria-pressed=true]').textContent(),'Stats Sync');
+                assert.equal(await page.locator('#masterLiveSync').isVisible(),true);
+                await page.getByRole('button',{name:'Takeover Testing',exact:true}).click();
+                assert.equal(await page.locator('#ccSubnav button').count(),6);
+                assert.equal(await page.locator('#takeoverTestSettings').isVisible(),true);
+                assert.equal(await page.locator('#masterLiveSync').isVisible(),false);
+              }
+              if(tab==='Settings'){
+                assert.equal(await page.locator('#ccSubnav button').count(),7);
+                assert.equal(await page.locator('#liveBridge').isVisible(),true);
               }
               if(tab==='Boards'){
                 assert.equal(await page.locator('.wall-boards .tv').count(),8);
