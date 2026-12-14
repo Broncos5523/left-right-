@@ -36,3 +36,33 @@ jobs:
             cp "$file" /tmp/mcsb-check.mjs
             node --check /tmp/mcsb-check.mjs
           done
+      - name: Test browser navigation
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          import {spawn} from 'node:child_process';
+          const server=spawn('python3',['-m','http.server','8765']);
+          let browser;
+          try {
+            await new Promise(r=>setTimeout(r,1500));
+            browser=await chromium.launch({headless:true});
+            const page=await browser.newPage({viewport:{width:390,height:844}});
+            await page.route('**/*',route=>route.request().url().startsWith('http://localhost:8765/')||route.request().url().startsWith('data:')?route.continue():route.abort());
+            const errors=[];
+            page.on('pageerror',e=>errors.push(e.message));
+            await page.goto('http://localhost:8765/command-center-seven-tab-test.html');
+            assert.equal(await page.locator('main > .wall .tv').count(),13);
+            for(const tab of ['Games','Boards','Sync','Control','Encyclopedia','Settings','Home']){
+              await page.locator('nav button[data-tab="'+tab+'"]').click();
+              assert.equal(await page.locator('nav button[data-tab="'+tab+'"]').getAttribute('aria-current'),'true');
+            }
+            await page.locator('main > .wall .tv.main').click();
+            await page.getByRole('button',{name:'‹ TV Wall',exact:true}).click();
+            assert.equal(await page.locator('nav button[data-tab="Home"]').getAttribute('aria-current'),'true');
+            assert.deepEqual(errors,[]);
+            console.log('Seven tabs and Home TV navigation passed');
+          } finally {await browser?.close();server.kill()}
+          JS
