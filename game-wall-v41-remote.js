@@ -34,8 +34,8 @@ async function tdSave(){
  for(const side of ['left','right','analytics'])if(nflAssignment(state[side]))patch[side+'/touchdownFX']=next;
  try{if(Object.keys(patch).length)await update(ref(db,'screens'),patch);
  try{localStorage.setItem(tdKey,JSON.stringify(next))}catch(e){}
- tdSaved=tdNorm(next);td=tdNorm(next);tdMessage=Object.keys(patch).length?'Saved to '+Object.keys(patch).length+' current football receivers. Future football assignments inherit this setting.':'Saved on this controller. Send a football game to apply it to the TVs.';
- }catch(e){tdMessage='Settings not saved: '+(e.code||e.message)}finally{tdBusy=false;tdRender()}
+ tdSaved=tdNorm(next);td=tdNorm(next);tdMessage=Object.keys(patch).length?'Saved to '+Object.keys(patch).length+' current football receivers. Future football assignments inherit this setting.':'Saved on this controller. Send a football game to apply it to the TVs.';return true;
+ }catch(e){tdMessage='Settings not saved: '+(e.code||e.message);return false}finally{tdBusy=false;tdRender()}
 }
 function tdFor(v){return syncFor(nhlFor(nflAssignment(v)?{...v,touchdownFX:tdNorm(tdSaved)}:v))}
 window.ManCaveTouchdownSettings={render:tdRender};
@@ -164,8 +164,8 @@ async function nhlSave(next,offset=nhlOffset){
  if(!nhlOffsets.includes(offset))return;
  nhlBusy=true;nhlStatus='Applying…';nhlRender();const patch={};
  for(const side of ['left','right','analytics'])if(nhlAssignment(state[side]))patch[side+'/nhlGoalFX']={enabled:next,analyticsOffsetMs:offset};
- try{if(Object.keys(patch).length)await update(ref(db,'screens'),patch);nhlEnabled=next;nhlOffset=offset;try{localStorage.setItem(nhlKey,next?'1':'0');localStorage.setItem(nhlOffsetKey,String(offset))}catch(e){}nhlStatus=(next?'Enabled':'Disabled')+' for current and future NHL assignments. Analytics correction: +'+offset+' ms.'}
- catch(e){nhlStatus='Not saved: '+(e.code||e.message)}finally{nhlBusy=false;nhlRender()}
+ try{if(Object.keys(patch).length)await update(ref(db,'screens'),patch);nhlEnabled=next;nhlOffset=offset;try{localStorage.setItem(nhlKey,next?'1':'0');localStorage.setItem(nhlOffsetKey,String(offset))}catch(e){}nhlStatus=(next?'Enabled':'Disabled')+' for current and future NHL assignments. Analytics correction: +'+offset+' ms.';return true}
+ catch(e){nhlStatus='Not saved: '+(e.code||e.message);return false}finally{nhlBusy=false;nhlRender()}
 }
 function nhlFor(v){return nhlAssignment(v)?{...v,nhlGoalFX:{enabled:nhlEnabled,analyticsOffsetMs:nhlOffset}}:v}
 window.ManCaveNHLSettings={render:nhlRender};
@@ -270,7 +270,8 @@ async function sendAnalyticsGame(game){
  return {saved:true};
 }
 window.ManCaveBridge={render,renderBoardExtras,openScreenAssignment,openLibraryBoard,sendAnalyticsGame,
- sendWingGame,wingStatus:()=>({connected:!!state.user,busy:!!state.busy})};
+ sendWingGame,wingStatus:()=>({connected:!!state.user,busy:!!state.busy}),presetStatus:()=>({ready:!!state.user&&!state.user.isAnonymous&&!state.busy}),async sendPresetAssignments(patch){if(!state.user||state.user.isAnonymous||state.busy)throw Error('Connect the controller before sending a preset');if(!patch||Object.keys(patch).length!==1||patch.third?.type!=='rotation'||Object.keys(patch.third).length!==1)throw Error('Unsupported preset assignment');if(!await send({third:{type:'rotation',updatedAt:Date.now()}},'Portrait rotation sent.'))throw Error(state.message||'Portrait assignment failed');}};
+window.ManCaveSceneFX=Object.freeze({async setEnabled(enabled){if(typeof enabled!=='boolean'||!state.user||state.user.isAnonymous||tdBusy||nhlBusy)throw Error('FX settings are not ready');td={...tdSaved,enabled};if(!await tdSave())throw Error(tdMessage||'Football FX could not be saved');if(!await nhlSave(enabled))throw Error('Football FX saved; NHL FX failed: '+nhlStatus);}});
 let renderQueued=false;
 function scheduleRender(){
  if(renderQueued)return;
