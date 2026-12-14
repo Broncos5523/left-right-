@@ -1,8 +1,8 @@
 import {discoverRokuApps,launchInstalledRokuApp} from './hardware-roku-apps.mjs';
-import {validateDeviceRequest} from './hardware-device-protocol.mjs';
+import {validateDeviceRequest,rokuDevices} from './hardware-device-protocol.mjs';
 import {isIP} from 'node:net';
 export async function executeRokuRequest(request,{uid,now=Date.now(),addresses,seen,fetcher=fetch}){
- if(!validateDeviceRequest(request,uid,now))throw Error('Invalid or expired request');
+ if(!validateDeviceRequest(request,uid,now)||!rokuDevices.includes(request.device))throw Error('Invalid or expired request');
  if(!(seen instanceof Map))throw Error('Replay protection required');
  for(const [id,expiry] of seen)if(expiry<=now)seen.delete(id);
  if(seen.has(request.id))throw Error('Duplicate request');
