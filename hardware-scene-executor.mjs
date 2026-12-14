@@ -1,0 +1,36 @@
+// Confirmed scene subset, using the original local bridge endpoint mappings.
+// No invented main-TV input switching or Xbox app launches.
+import {sceneIds,validateRequest} from './hardware-scene-protocol.mjs';
+export function sceneSteps(scene){
+ if(!sceneIds.includes(scene))throw Error('Unsupported scene');
+ const step=(label,path,body)=>({label,path,body});
+ const sound=step('Soundbar','/command',{command:['game-time','nfl-game-day','first-amendment-audits'].includes(scene)?'InputHdmi2':'InputHdmi3'});
+ if(!['game-time','nfl-game-day'].includes(scene))return [sound];
+ return [sound,
+ step('Portrait board','/onn/launch',{device:'portrait'}),
+ step('Analytics HDMI 1','/tcl',{action:'hdmi1'}),
+ step('Left 19 GLANCE','/roku',{device:'left19',app:'glance'}),
+ step('Right 19 GLANCE','/roku',{device:'right19',app:'glance'}),
+ step('Right 65','/roku',{device:'right65',app:scene==='nfl-game-day'?'youtube':'xfinity'})];
+}
+export async function executeSceneRequest(request,{uid,now=Date.now(),seen,token,fetcher=fetch}){
+ if(!validateRequest(request,uid,now))throw Error('Invalid or expired scene request');
+ if(!(seen instanceof Map))throw Error('Replay protection required');
+ if(!/^[0-9a-f]{32}$/.test(token||''))throw Error('Local Harmony adapter disabled');
+ for(const [id,expiry] of seen)if(expiry<=now)seen.delete(id);
+ if(seen.has(request.id))throw Error('Duplicate scene request');
+ seen.set(request.id,request.expiresAt);
+ const steps=[];
+ for(const step of sceneSteps(request.scene)){
+  try{
+   const response=await fetcher('http://127.0.0.1:8787'+step.path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(step.body),redirect:'error',signal:AbortSignal.timeout(25000)});
+   if(!response.ok)throw Error('Local bridge HTTP '+response.status);
+   const v=await response.json();
+   if(step.path==='/command'&&v?.accepted!==true)throw Error('No Harmony acknowledgment');
+   if(step.path==='/onn/launch'&&v?.onn?.launchSent!==true)throw Error('No board launch acknowledgment');
+   if((step.path==='/tcl'||step.path==='/roku')&&typeof v?.message!=='string')throw Error('No device acknowledgment');
+   steps.push({label:step.label,status:'accepted',verified:v?.verified===true});
+  }catch(e){steps.push({label:step.label,status:'failed',verified:false,message:String(e.message).slice(0,120)})}
+ }
+ return {id:request.id,scene:request.scene,status:steps.every(s=>s.status==='accepted')?'partial':'failed',steps,manual:['Main TV source or programming not automated','Physical display and artwork verification separate']};
+}
