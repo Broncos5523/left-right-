@@ -63,7 +63,20 @@ async function restoreLayout(){
  if(!canSend()||!restore)return;busy=true;message='Restoring previous layout…';render();
  try{const now=Math.round(Date.now()+clockOffset),patch=Object.fromEntries(sides.map(side=>[side,restoreAssignment(restore[side],now)]));await update(ref(db,'screens'),patch);message='Previous layout restored.'}catch(e){message='Could not restore layout: '+String(e?.message||e)}finally{busy=false;render()}
 }
-document.addEventListener('click',event=>{const nfl=event.target.closest('[data-custom-scene-nfl]');if(nfl){document.querySelector('[data-nav="games"]')?.click();document.querySelector('[data-league="NFL"]')?.click();return;}const b=event.target.closest('[data-custom-scene],[data-custom-scene-restore]');if(!b)return;if(b.hasAttribute('data-custom-scene'))selectScene(b.dataset.customScene);else restoreLayout()});
+async function activateNflGameDay(){
+ if(busy)return;
+ const bridge=window.ManCaveBridge;
+ document.querySelector('[data-nav="games"]')?.click();
+ document.querySelector('[data-league="NFL"]')?.click();
+ if(!bridge?.presetStatus?.().ready){message='NFL games opened. Connect board controls before configuring the room.';render();return;}
+ busy=true;message='Preparing NFL Game Day…';render();
+ try{
+  await bridge.sendPresetAssignments({third:{type:'rotation'}});
+  message='28-page portrait rotation sent. Select your NFL games. Other device setup is pending.';
+ }catch(e){message='NFL games opened; portrait setup failed: '+String(e?.message||e)}
+ finally{busy=false;render();}
+}
+document.addEventListener('click',event=>{const nfl=event.target.closest('[data-custom-scene-nfl]');if(nfl){activateNflGameDay();return;}const b=event.target.closest('[data-custom-scene],[data-custom-scene-restore]');if(!b)return;if(b.hasAttribute('data-custom-scene'))selectScene(b.dataset.customScene);else restoreLayout()});
 onValue(ref(db,'.info/serverTimeOffset'),snapshot=>{const n=snapshot.val();clockReady=Number.isFinite(n);if(clockReady)clockOffset=n;render()},()=>{clockReady=false;render()});
 onAuthStateChanged(auth,next=>{
  user=next;unsubs.forEach(fn=>fn());unsubs=[];ready.clear();for(const key of sides)delete assignments[key];message='';
