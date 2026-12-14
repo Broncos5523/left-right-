@@ -965,7 +965,7 @@ render();
    else if(window.ManCaveRealGames?.state?.loaded&&!window.ManCaveRealGames.state.loading&&!window.MCSBGameHandoffRetried){window.MCSBGameHandoffRetried=true;window.ManCaveRealGames.refresh()}
   }else if(board&&/^[a-z0-9-]{1,70}$/.test(board)){
    if(window.ManCaveBridge?.openLibraryBoard){clearInterval(timer);window.ManCaveBridge.openLibraryBoard(board)}
-  }else if(section&&['masterLiveSync','touchdownFXSettings','takeoverTestSettings','receiverManagement','liveEventDiagnostics','liveBridge'].includes(section)){
+  }else if(section&&['masterLiveSync','touchdownFXSettings','nhlGoalFXSettings','takeoverTestSettings','receiverManagement','liveEventDiagnostics','liveBridge'].includes(section)){
    const el=document.getElementById(section);if(el&&el.children.length){clearInterval(timer);el.scrollIntoView({block:'start'})}
   }else clearInterval(timer);
  },250);
