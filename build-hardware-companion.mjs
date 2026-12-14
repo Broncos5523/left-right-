@@ -12,7 +12,7 @@ const files=[
  'hardware-roku-executor.mjs','hardware-local-command-adapter.mjs','hardware-scene-listener.mjs',
  'hardware-scene-executor.mjs','hardware-scene-protocol.mjs','hardware-scheduler.mjs',
  'hardware-xbox-power-discovery.mjs','hardware-device-rules.fragment.json','hardware-scene-rules.fragment.json',
- 'hardware-device-deployment.md'
+ 'hardware-device-deployment.md','command-center-2-acceptance.md'
 ];
 mkdirSync(dest,{recursive:true});
 for(const name of files)copyFileSync(resolve(root,name),resolve(dest,name));
