@@ -11,6 +11,7 @@ on:
       - 'tests/hardware-scheduler.test.mjs'
       - 'tests/hardware-scope-preflight.test.mjs'
       - 'tests/hardware-client-readiness.test.mjs'
+      - 'tests/hardware-xbox-network-adapter.test.mjs'
       - 'hardware-*-rules.fragment.json'
       - '.github/workflows/verify-hardware-devices.yml'
   workflow_dispatch:
@@ -24,6 +25,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/hardware-device-protocol.test.mjs tests/hardware-local-command-adapter.test.mjs tests/hardware-scene-executor.test.mjs tests/hardware-xbox-power-discovery.test.mjs tests/hardware-scoped-rules.test.mjs tests/hardware-scheduler.test.mjs tests/hardware-scope-preflight.test.mjs tests/hardware-client-readiness.test.mjs
+      - run: node --test tests/hardware-device-protocol.test.mjs tests/hardware-local-command-adapter.test.mjs tests/hardware-scene-executor.test.mjs tests/hardware-xbox-power-discovery.test.mjs tests/hardware-scoped-rules.test.mjs tests/hardware-scheduler.test.mjs tests/hardware-scope-preflight.test.mjs tests/hardware-client-readiness.test.mjs tests/hardware-xbox-network-adapter.test.mjs
       - run: |
           for file in hardware-*.mjs; do node --check "$file"; done
