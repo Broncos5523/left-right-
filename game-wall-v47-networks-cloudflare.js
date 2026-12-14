@@ -97,7 +97,7 @@ async function checkBoxes(){
   state.paired=new Set((response.boxes||[]).filter(box=>box.paired&&BOXES.includes(box.name)).map(box=>box.name));
   state.checked=true;
   state.selected=new Set([...state.selected].filter(box=>state.paired.has(box)));
-  if(!state.selected.size&&state.paired.size)state.selected.add(state.paired.has('Center')?'Center':[...state.paired][0]);
+  if(!state.explicitDestination&&!state.selected.size&&state.paired.size)state.selected.add(state.paired.has('Center')?'Center':[...state.paired][0]);
   state.message=state.paired.size+' of 4 Xfinity boxes paired.';
  }catch(e){state.checked=false;state.paired.clear();state.message='Box check failed: '+e.message;}
  finally{
@@ -162,7 +162,7 @@ async function send(){
   state.receipt=results.join(' · ')+' · Command sent, playback not verified.';
  state.loading=false;showPicker();render();
 }
-window.ManCaveNetworks={render,checkBoxes,openNetwork,catalog};
+window.ManCaveNetworks={render,checkBoxes,openNetwork,catalog,selectDestination(box){if(!BOXES.includes(box))return;state.explicitDestination=true;state.selected=new Set([box]);if(state.checked&&!state.paired.has(box)){state.selected.clear();state.message=box+' is not paired. Choose an eligible TV.'}render();}};
 onAuthStateChanged(auth,user=>{
  const changed=(state.user?.uid||null)!==(user?.uid||null);
  state.user=user;
