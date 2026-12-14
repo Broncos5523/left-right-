@@ -77,7 +77,7 @@ async function activateSportsRoom(nfl){
  }catch(e){message='Games opened; portrait setup failed: '+String(e?.message||e)}
  finally{busy=false;render();}
 }
-document.addEventListener('click',event=>{const sports=event.target.closest('[data-custom-scene-sports]');if(sports){const nfl=sports.dataset.customSceneSports==='nfl-game-day';openSceneHardware(nfl?'nfl-game-day':'game-time');activateSportsRoom(nfl);return;}const b=event.target.closest('[data-custom-scene],[data-custom-scene-restore]');if(!b)return;if(b.hasAttribute('data-custom-scene')){if(!canSend())return;openSceneHardware(b.dataset.customScene);selectScene(b.dataset.customScene);}else restoreLayout()});
+document.addEventListener('click',event=>{const sports=event.target.closest('[data-custom-scene-sports]');if(sports){const nfl=sports.dataset.customSceneSports==='nfl-game-day';activateSportsRoom(nfl);return;}const b=event.target.closest('[data-custom-scene],[data-custom-scene-restore]');if(!b)return;if(b.hasAttribute('data-custom-scene')){if(!canSend())return;selectScene(b.dataset.customScene);}else restoreLayout()});
 onValue(ref(db,'.info/serverTimeOffset'),snapshot=>{const n=snapshot.val();clockReady=Number.isFinite(n);if(clockReady)clockOffset=n;render()},()=>{clockReady=false;render()});
 onAuthStateChanged(auth,next=>{
  user=next;unsubs.forEach(fn=>fn());unsubs=[];ready.clear();for(const key of sides)delete assignments[key];message='';
