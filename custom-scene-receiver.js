@@ -34,7 +34,7 @@ function schedule(v,key){
 function leave(){
  clearTimeout(timer);generation++;selected=null;save(null);g.ManCaveStaticScene=false;delete document.documentElement.dataset.staticScene;
  // The normal receiver immediately replaces this with its sports route.
- if(report.stage!=='sports'){frame.removeAttribute('src');frame.hidden=true;frame.classList.add('hidden')}
+ if(report.stage!=='sports'){frame.removeAttribute('src');frame.hidden=side==='analytics';frame.classList.add('hidden')}
  publish('sports');
 }
 function receive(v,restoring=false){
