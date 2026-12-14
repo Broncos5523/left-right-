@@ -12,7 +12,7 @@ function render(){
  const selected=activeScene(),scene=catalog.get(selected),loaded=sides.filter(side=>receipts[side]?.scene?.stage==='loaded'&&receipts[side].scene.transitionId===assignments[side]?.transitionId&&receipts[side].scene.scene===selected).length;
  const status=message||(!user||user.isAnonymous?'Connect your controller to enable scenes.':ready.size!==3||!clockReady?'Loading your display assignments…':scene?scene.label+' · '+loaded+'/3 receivers report artwork loaded.':'Choose a scene to switch both wings and the 32″ display.');
  node.className='customScenes';node.innerHTML='<h2>Custom Scenes</h2><p>One tap sets both wings and the 32″ landscape display.</p><div class="customSceneGrid">'+[
- {id:'restore',label:'Game Time',image:'game-time',restore:true},
+ {id:'game-time',label:'Game Time',image:'game-time',navigate:true},
  {id:'nfl-game-day',label:'NFL Game Day',image:'nfl-game-day',navigate:true},
  {id:'xbox-and-chill',label:'Xbox & Chill',image:'xbox-and-chill'},
  {id:'nba-2k27',label:'NBA 2K27',image:'nba-2k-27'},
@@ -20,7 +20,7 @@ function render(){
  {id:'gta6',label:'GTA 6',image:'gta-6'},
  {id:'watch-wwe',label:'Wrestling',image:'wrestling'},
  {id:'first-amendment-audits',label:'Time to Audit',image:'time-to-audit'}
- ].map(s=>'<button type="button" class="customSceneTile" '+(s.restore?'data-custom-scene-restore':s.navigate?'data-custom-scene-nfl':'data-custom-scene="'+s.id+'"')+' aria-label="'+escape(s.label)+'" aria-pressed="'+(selected===s.id)+'" '+(!s.navigate&&(!canSend()||(s.restore&&!restore))?'disabled':'')+(s.pending?' title="Control mapping pending"':'')+'><img src="./assets/scene-buttons/'+s.image+'.jpeg" alt="'+escape(s.label)+'" loading="eager" decoding="async"></button>').join('')+'</div><p class="customSceneStatus" role="status" aria-live="polite">'+escape(status)+'</p><div class="customSceneActions"><button type="button" data-custom-scene-restore '+(!canSend()||!restore?'disabled':'')+'>Return to previous layout</button>'+(!user||user.isAnonymous?'<a href="./command-center-2-controls.html?tab=settings&section=liveBridge">Connect controller</a>':'')+'</div><p class="customSceneMain">'+escape(scene?'Main TV: '+scene.mainProgramming+'. Select its source using your existing TV controls.':'Main TV programming uses your existing TV controls.')+'</p>';
+ ].map(s=>'<button type="button" class="customSceneTile" '+(s.restore?'data-custom-scene-restore':s.navigate?'data-custom-scene-sports="'+s.id+'"':'data-custom-scene="'+s.id+'"')+' aria-label="'+escape(s.label)+'" aria-pressed="'+(selected===s.id)+'" '+(!s.navigate&&(!canSend()||(s.restore&&!restore))?'disabled':'')+(s.pending?' title="Control mapping pending"':'')+'><img src="./assets/scene-buttons/'+s.image+'.jpeg" alt="'+escape(s.label)+'" loading="eager" decoding="async"></button>').join('')+'</div><p class="customSceneStatus" role="status" aria-live="polite">'+escape(status)+'</p><div class="customSceneActions"><button type="button" data-custom-scene-restore '+(!canSend()||!restore?'disabled':'')+'>Return to previous layout</button>'+(!user||user.isAnonymous?'<a href="./command-center-2-controls.html?tab=settings&section=liveBridge">Connect controller</a>':'')+'</div><p class="customSceneMain">'+escape(scene?'Main TV: '+scene.mainProgramming+'. Select its source using your existing TV controls.':'Main TV programming uses your existing TV controls.')+'</p>';
 }
 function preloadScene(scene){return Promise.all(Object.values(scene.assets).map(asset=>new Promise((resolve,reject)=>{const img=new Image();img.onload=resolve;img.onerror=()=>reject(Error('Artwork could not load. Your displays were left unchanged.'));img.src='./'+asset.path})))}
 function restoreAssignment(v,now){if(v===null)return null;if(!allowed.has(v?.type))throw Error('Previous layout contains an unsupported board.');const {fxTest,receiverRefresh,...clean}=v;return {...clean,updatedAt:now}}
@@ -32,7 +32,7 @@ async function selectScene(id){
  try{
   await preloadScene(scene);
   if(!user||user.isAnonymous||ready.size!==3)throw Error('Controller connection changed. Reconnect before selecting a scene.');
-  if(sides.every(k=>assignments[k]?.type!=='scene-artwork')){
+  if(sides.every(k=>!['scene-artwork','gta6'].includes(assignments[k]?.type))){
    const previous=Object.fromEntries(sides.map(k=>[k,assignments[k]??null]));
    for(const value of Object.values(previous))if(value!==null&&!allowed.has(value.type))throw Error('Your current layout cannot be saved for automatic return.');
    restore=JSON.parse(JSON.stringify(previous));try{localStorage.setItem(restoreKey,JSON.stringify(restore))}catch{}
@@ -49,7 +49,7 @@ async function selectGta(){
  if(!canSend())return;
  busy=true;message='Preparing GTA VI…';render();
  try{
-  if(sides.every(k=>assignments[k]?.type!=='scene-artwork')){
+  if(sides.every(k=>!['scene-artwork','gta6'].includes(assignments[k]?.type))){
    const previous=Object.fromEntries(sides.map(k=>[k,assignments[k]??null]));
    for(const value of Object.values(previous))if(value!==null&&!allowed.has(value.type))throw Error('Current layout cannot be saved for automatic return.');
    restore=JSON.parse(JSON.stringify(previous));try{localStorage.setItem(restoreKey,JSON.stringify(restore))}catch{}
@@ -63,20 +63,20 @@ async function restoreLayout(){
  if(!canSend()||!restore)return;busy=true;message='Restoring previous layout…';render();
  try{const now=Math.round(Date.now()+clockOffset),patch=Object.fromEntries(sides.map(side=>[side,restoreAssignment(restore[side],now)]));await update(ref(db,'screens'),patch);message='Previous layout restored.'}catch(e){message='Could not restore layout: '+String(e?.message||e)}finally{busy=false;render()}
 }
-async function activateNflGameDay(){
+async function activateSportsRoom(nfl){
  if(busy)return;
  const bridge=window.ManCaveBridge;
  document.querySelector('[data-nav="games"]')?.click();
- document.querySelector('[data-league="NFL"]')?.click();
- if(!bridge?.presetStatus?.().ready){message='NFL games opened. Connect board controls before configuring the room.';render();return;}
- busy=true;message='Preparing NFL Game Day…';render();
+ if(nfl)document.querySelector('[data-league="NFL"]')?.click();
+ if(!bridge?.presetStatus?.().ready){message='Games opened. Connect board controls before configuring the room.';render();return;}
+ busy=true;message='Preparing '+(nfl?'NFL Game Day':'Game Time')+'…';render();
  try{
   await bridge.sendPresetAssignments({third:{type:'rotation'}});
-  message='28-page portrait rotation sent. Select your NFL games. Other device setup is pending.';
- }catch(e){message='NFL games opened; portrait setup failed: '+String(e?.message||e)}
+  message='28-page portrait rotation sent. Select your games manually. Other device setup is pending.';
+ }catch(e){message='Games opened; portrait setup failed: '+String(e?.message||e)}
  finally{busy=false;render();}
 }
-document.addEventListener('click',event=>{const nfl=event.target.closest('[data-custom-scene-nfl]');if(nfl){activateNflGameDay();return;}const b=event.target.closest('[data-custom-scene],[data-custom-scene-restore]');if(!b)return;if(b.hasAttribute('data-custom-scene'))selectScene(b.dataset.customScene);else restoreLayout()});
+document.addEventListener('click',event=>{const sports=event.target.closest('[data-custom-scene-sports]');if(sports){activateSportsRoom(sports.dataset.customSceneSports==='nfl-game-day');return;}const b=event.target.closest('[data-custom-scene],[data-custom-scene-restore]');if(!b)return;if(b.hasAttribute('data-custom-scene'))selectScene(b.dataset.customScene);else restoreLayout()});
 onValue(ref(db,'.info/serverTimeOffset'),snapshot=>{const n=snapshot.val();clockReady=Number.isFinite(n);if(clockReady)clockOffset=n;render()},()=>{clockReady=false;render()});
 onAuthStateChanged(auth,next=>{
  user=next;unsubs.forEach(fn=>fn());unsubs=[];ready.clear();for(const key of sides)delete assignments[key];message='';
