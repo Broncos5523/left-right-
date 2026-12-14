@@ -81,6 +81,19 @@ async function requestSceneHardware(id){
   return ' Hardware request submitted; see receipt below.';
  }catch(e){return ' Hardware request failed: '+String(e?.message||e);}
 }
+// Leave entertainment assignments without selecting a new game.
+function sportsRoomPatch(now){
+ const patch={};
+ for(const side of sides){
+  const v=assignments[side];
+  const isSports=side==='analytics'?v?.type==='analytics':['team','live','upcoming','rotation'].includes(v?.type);
+  if(isSports)continue;
+  const previous=restore?.[side];
+  const validPrevious=side==='analytics'?previous?.type==='analytics':['team','live','upcoming','rotation'].includes(previous?.type);
+  patch[side]=validPrevious?restoreAssignment(previous,now):side==='analytics'?null:{type:'live',updatedAt:now};
+ }
+ return patch;
+}
 async function activateSportsRoom(nfl){
  if(busy)return;
  const bridge=window.ManCaveBridge;
@@ -90,7 +103,10 @@ async function activateSportsRoom(nfl){
  busy=true;message='Preparing '+(nfl?'NFL Game Day':'Game Time')+'…';render();
  try{
   await bridge.sendPresetAssignments({third:{type:'rotation'}});
-  message='28-page portrait rotation sent. Select your games manually.';message+=await requestSceneHardware(nfl?'nfl-game-day':'game-time');try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(true);}catch(e){message+=' FX not changed: '+e.message;}
+  if(!user||user.isAnonymous||ready.size!==3||!clockReady)throw Error('Display assignments not ready; reconnect before restoring sports boards.');
+  const patch=sportsRoomPatch(Math.round(Date.now()+clockOffset));
+  if(Object.keys(patch).length)await update(ref(db,'screens'),patch);
+  message='28-page portrait rotation sent. Sports displays restored; select your games manually.';message+=await requestSceneHardware(nfl?'nfl-game-day':'game-time');try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(true);}catch(e){message+=' FX not changed: '+e.message;}
  }catch(e){message='Games opened; portrait setup failed: '+String(e?.message||e)}
  finally{busy=false;render();}
 }
