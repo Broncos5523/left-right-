@@ -42,7 +42,7 @@ async function selectScene(id){
   // selected three players whose reported code does not yet support scenes.
   for(const side of upgrade)patch[side].receiverRefresh={id:'refresh-'+transitionId,at:now,expires:now+90000};
   await update(ref(db,'screens'),patch);
-  message=scene.label+' sent to all three displays.';message+=await requestSceneHardware(id);try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(false);}catch(e){message+=' FX not changed: '+e.message;}
+  message=scene.label+' sent to all three displays.';message+=await requestSceneHardware(id);if(id==='first-amendment-audits'){try{if(!window.XfinityStreaming?.launchAuditYouTube)throw Error('Main Xfinity launcher unavailable');await window.XfinityStreaming.launchAuditYouTube();message+=' Main Xfinity box accepted YouTube launch; TV input and playback unverified.';}catch(e){message+=' Main Xfinity YouTube not confirmed: '+e.message;}}try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(false);}catch(e){message+=' FX not changed: '+e.message;}
  }catch(e){message=String(e?.message||e)}finally{busy=false;render()}
 }
 async function selectGta(){
