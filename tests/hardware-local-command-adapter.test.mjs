@@ -22,3 +22,12 @@ test('fails closed with absent credentials or rejected or malformed response',as
  await assert.rejects(executeLocalCommand('soundbar','Mute',{token,fetcher:async()=>({ok:false,status:401})}),/HTTP 401/);
  await assert.rejects(executeLocalCommand('soundbar','Mute',{token,fetcher:async()=>({ok:true,json:async()=>({})})}),/No Harmony/);
 });
+
+test('Onn commands use only existing server and portrait routes',async()=>{
+ assert.deepEqual(localCommandRoute('onn-server','Status'),{path:'/onn/status',body:{device:'server'},timeout:35000});
+ assert.deepEqual(localCommandRoute('onn-portrait','RestoreBoard'),{path:'/onn/launch',body:{device:'portrait'},timeout:35000});
+ assert.throws(()=>localCommandRoute('onn-portrait','Port'),/Unsupported/);
+ const receipt=await executeLocalCommand('onn-portrait','RestoreBoard',{token,fetcher:async(url,opts)=>{assert.equal(url,'http://127.0.0.1:8787/onn/launch');assert.deepEqual(JSON.parse(opts.body),{device:'portrait'});return {ok:true,json:async()=>({onn:{connected:true,browser:true,launchSent:true,note:'Board contents not verified'}})}}});
+ assert.equal(receipt.verified,false);assert.match(receipt.message,/TV Bro foreground/);
+ await assert.rejects(executeLocalCommand('onn-server','RestoreBoard',{token,fetcher:async()=>({ok:true,json:async()=>({onn:{connected:true,browser:true,note:'Status only'}})})}),/No board launch acknowledgment/);
+});
