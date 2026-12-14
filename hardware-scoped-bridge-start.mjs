@@ -28,7 +28,7 @@ try{
 }catch(e){await auth.signOut();await app.delete();throw e}
 
 stops.push(startDeviceListener({schedule,db,uid,xboxEnabled,localToken:localEnabled?e.HARMONY_TOKEN:undefined,addresses:{'right-65':'192.168.4.39','left-19':'192.168.4.43','right-19':'192.168.4.44'}}));
-if(sceneEnabled)stops.push(startSceneListener({schedule,db,uid,token:e.HARMONY_TOKEN}));
+if(sceneEnabled)stops.push(startSceneListener({schedule,db,uid,xboxEnabled,token:e.HARMONY_TOKEN}));
 let stopping=false;
 async function shutdown(){if(stopping)return;stopping=true;try{await Promise.allSettled(stops.map(stop=>stop()));await auth.signOut();await app.delete()}finally{process.exit(0)}}
 for(const signal of ['SIGINT','SIGTERM'])process.once(signal,shutdown);
