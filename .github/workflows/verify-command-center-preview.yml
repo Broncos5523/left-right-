@@ -62,6 +62,27 @@ jobs:
             await page.locator('main > .wall .tv.main').click();
             await page.getByRole('button',{name:'‹ TV Wall',exact:true}).click();
             assert.equal(await page.locator('nav button[data-tab="Home"]').getAttribute('aria-current'),'true');
+            const scenes={'Game Time':'game-time','NFL Game Day':'nfl-game-day','Time to Audit':'first-amendment-audits','Wrestling':'watch-wwe','Xbox and Chill':'xbox-and-chill','NBA 2K 27':'nba-2k27','Madden 27':'play-madden','GTA 6':'gta6'};
+            assert.equal(await page.locator('.scene').count(),8);
+            for(const [name,id] of Object.entries(scenes)){
+              const tile=page.locator('.scene[data-scene="'+name+'"]');
+              await tile.click();
+              assert.equal(await tile.getAttribute('aria-pressed'),'true');
+              assert.equal(new URL(await page.locator('#notice a').getAttribute('href'),'http://localhost:8765/').searchParams.get('scene'),id);
+            }
+            await page.locator('nav button[data-tab="Games"]').click();
+            assert.equal(await page.locator('.wall-games .tv').count(),7);
+            await page.locator('.wall-games .tv.main').click();
+            await page.locator('.wall-games .tv.left').click();
+            assert.equal(await page.locator('.wall-games .tv[aria-pressed="true"]').count(),2);
+            await page.locator('.wall-games .tv.main').click();
+            assert.equal(await page.locator('.wall-games .tv[aria-pressed="true"]').count(),1);
+            await page.locator('nav button[data-tab="Boards"]').click();
+            assert.equal(await page.locator('.wall-boards .tv').count(),8);
+            await page.locator('.wall-boards .tv.left').click();
+            await page.locator('.wall-boards .tv.right').click();
+            assert.equal(await page.locator('.wall-boards .tv[aria-pressed="true"]').count(),1);
+            assert.equal(await page.locator('.wall-boards .tv.right').getAttribute('aria-pressed'),'true');
             assert.deepEqual(errors,[]);
             console.log('Seven tabs and Home TV navigation passed');
           } finally {await browser?.close();server.kill()}
