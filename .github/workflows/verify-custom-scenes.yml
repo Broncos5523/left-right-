@@ -17,6 +17,8 @@ on:
       - receiver-maintenance-v1.js
       - game-day-fx-live-v1.js
       - tests/custom-scenes-browser.mjs
+      - hardware-scene-protocol.mjs
+      - tests/hardware-scene-protocol.test.mjs
       - .github/workflows/verify-custom-scenes.yml
   workflow_dispatch:
 permissions:
@@ -32,6 +34,7 @@ jobs:
           node-version: '22'
       - run: |
           node --input-type=module --check < command-center-2-remote-review.js
+          node --test tests/hardware-scene-protocol.test.mjs
           node --check custom-scenes-catalog.js
           node --check custom-scene-receiver.js
           node --check scene-artwork-sw.js
