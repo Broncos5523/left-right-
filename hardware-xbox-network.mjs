@@ -43,22 +43,37 @@ async function authorize(){
 }
 async function refresh(){const t=JSON.parse(await readFile(tokenPath,'utf8'));return oauth({grant_type:'refresh_token',refresh_token:t.refresh_token});}
 async function authHeader(t){const user=await request('https://user.auth.xboxlive.com/user/authenticate',{method:'POST',headers:{'x-xbl-contract-version':'1'},json:{RelyingParty:'http://auth.xboxlive.com',TokenType:'JWT',Properties:{AuthMethod:'RPS',SiteName:'user.auth.xboxlive.com',RpsTicket:'d='+t.access_token}}});if(!user.Token)throw Error('Xbox user token unavailable');const x=await request('https://xsts.auth.xboxlive.com/xsts/authorize',{method:'POST',headers:{'x-xbl-contract-version':'1'},json:{RelyingParty:'http://xboxlive.com',TokenType:'JWT',Properties:{UserTokens:[user.Token],SandboxId:'RETAIL'}}});const hash=x.DisplayClaims?.xui?.[0]?.uhs;if(!hash||!x.Token)throw Error('Xbox authorization unavailable');return 'XBL3.0 x='+hash+';'+x.Token;}
+// Wake once, wait for an observed On state, then let the dashboard settle.
+export async function awaitXboxLaunchReady({readPower,wake,clock=Date.now,sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms)),wakeTimeoutMs=45000,pollMs=2500,settleMs=8000}){
+ const on=async()=>{try{return await readPower()==='On'}catch{return false}};
+ if(await on())return {woke:false};
+ await wake();
+ const deadline=clock()+wakeTimeoutMs;
+ while(clock()<deadline){
+  await sleep(Math.min(pollMs,deadline-clock()));
+  if(clock()>=deadline)break;
+  if(await on()){
+   if(clock()>=deadline)break;
+   await sleep(settleMs);
+   if(await on())return {woke:true};
+  }
+ }
+ throw Error('Xbox wake not confirmed; launch not sent');
+}
 async function run(action){if(!['authorize','select','status','on','off','apps','launch','wake-launch'].includes(action))throw Error('Choose authorize, select, status, on, off, apps or launch');const auth=await authHeader(await(action==='authorize'?authorize():refresh()));const sg=(path,options={})=>request(base+path,{...options,headers:{Authorization:auth,'x-xbl-contract-version':'4',skillplatform:'RemoteManagement','MS-CV':randomBytes(16).toString('base64').replace(/=+$/,'')+'.0'}});const valid=r=>{if(r?.status?.errorCode!=='OK')throw Error('Xbox Network rejected request');return r};if(['authorize','select'].includes(action)){const r=valid(await sg('/lists/devices?queryCurrentDevice=false&includeStorageDevices=false'));const items=(Array.isArray(r.result)?r.result:[]).filter(c=>c.remoteManagementEnabled===true&&typeof c.id==='string');if(!items.length)throw Error('No remote-enabled console found');items.forEach((c,i)=>console.log((i+1)+'. '+String(c.name)+' ('+String(c.consoleType)+', '+String(c.powerState)+')'));const index=Number(await ask('Select console number: '));if(!Number.isInteger(index)||index<1||index>items.length)throw Error('Invalid console selection');await save(consolePath,{id:items[index-1].id});console.log('Xbox selected. No power command sent.');return}const target=JSON.parse(await readFile(consolePath,'utf8')).id;if(typeof target!=='string'||!target)throw Error('Select console first');if(action==='apps'||action==='launch'||action==='wake-launch'){
+ if(action==='wake-launch'){
+ await awaitXboxLaunchReady({
+ readPower:async()=>{const r=await sg('/consoles/'+encodeURIComponent(target));return r?.status?.errorCode==='OK'?r.powerState:null},
+ wake:async()=>valid(await sg('/commands',{method:'POST',json:{destination:'Xbox',type:'Power',command:'WakeUp',sessionId:randomUUID(),sourceId:'com.microsoft.smartglass',parameters:[{}],linkedXboxId:target}}))
+ });
+ }
  const inventory=valid(await sg('/lists/installedApps?'+new URLSearchParams({deviceId:target})));
  const apps=(Array.isArray(inventory.result)?inventory.result:[]).filter(a=>typeof a.oneStoreProductId==='string'&&/^[a-zA-Z0-9]{8,32}$/.test(a.oneStoreProductId)&&typeof a.name==='string').map(a=>({name:a.name.replace(/[\x00-\x1f\x7f]/g,' ').slice(0,180),productId:a.oneStoreProductId,type:String(a.contentType||'').slice(0,50)}));
  if(action==='apps'){console.log(JSON.stringify(apps,null,2));return}
  const productId=process.argv[3];
  const chosen=apps.find(a=>a.productId===productId);
  if(!chosen)throw Error('Selected title is not in the installed library');
- if(action==='wake-launch'){
- const power=await sg('/consoles/'+encodeURIComponent(target));
- if(power?.status?.errorCode!=='OK'||power.powerState!=='On'){
-  valid(await sg('/commands',{method:'POST',json:{destination:'Xbox',type:'Power',command:'WakeUp',sessionId:randomUUID(),sourceId:'com.microsoft.smartglass',parameters:[{}],linkedXboxId:target}}));
-  let ready=false;const deadline=Date.now()+35000;
-  while(Date.now()<deadline){await new Promise(resolve=>setTimeout(resolve,2500));const status=await sg('/consoles/'+encodeURIComponent(target));if(status?.status?.errorCode==='OK'&&status.powerState==='On'){ready=true;break}}
-  if(!ready)throw Error('Xbox wake not confirmed; launch not sent');
- }
- }
+
  const result=valid(await sg('/commands',{method:'POST',json:{destination:'Xbox',type:'Shell',command:'ActivateApplicationWithOneStoreProductId',sessionId:randomUUID(),sourceId:'com.microsoft.smartglass',parameters:[{oneStoreProductId:chosen.productId}],linkedXboxId:target}}));
  console.log(JSON.stringify({status:'accepted',verified:false,name:chosen.name,message:'Xbox Network acknowledged launch; check the TV.'}));return;
  }if(action==='status'){const r=valid(await sg('/consoles/'+encodeURIComponent(target)));console.log(JSON.stringify({status:'accepted',power:r.powerState}));return}valid(await sg('/commands',{method:'POST',json:{destination:'Xbox',type:'Power',command:action==='on'?'WakeUp':'TurnOff',sessionId:randomUUID(),sourceId:'com.microsoft.smartglass',parameters:[{}],linkedXboxId:target}}));console.log(JSON.stringify({status:'accepted',verified:false,message:'Xbox Network acknowledged power command; inspect the console.'}));}
