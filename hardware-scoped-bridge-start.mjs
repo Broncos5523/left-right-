@@ -11,6 +11,7 @@ const e=process.env;
 for(const name of ['MANCAVE_OWNER_UID','MANCAVE_BRIDGE_UID','MANCAVE_BRIDGE_EMAIL','MANCAVE_BRIDGE_PASSWORD','MANCAVE_FIREBASE_API_KEY','MANCAVE_DATABASE_URL'])if(!e[name])throw Error('Missing local configuration: '+name);
 if(e.MANCAVE_OWNER_UID===e.MANCAVE_BRIDGE_UID)throw Error('Use a separate hardware bridge account');
 if(!/^https:\/\/[a-z0-9-]+(?:-default-rtdb)?\.firebaseio\.com\/?$/.test(e.MANCAVE_DATABASE_URL)&&!/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.firebasedatabase\.app\/?$/.test(e.MANCAVE_DATABASE_URL))throw Error('Expected a Firebase RTDB HTTPS URL');
+const xboxEnabled=e.MANCAVE_ENABLE_XBOX_NETWORK==='1';
 const localEnabled=e.MANCAVE_ENABLE_LOCAL_HARMONY==='1',sceneEnabled=e.MANCAVE_ENABLE_LOCAL_SCENES==='1';
 if((localEnabled||sceneEnabled)&&!/^[0-9a-f]{32}$/.test(e.HARMONY_TOKEN||''))throw Error('Missing local Harmony authorization');
 const app=firebase.initializeApp({apiKey:e.MANCAVE_FIREBASE_API_KEY,databaseURL:e.MANCAVE_DATABASE_URL},'hardware-companion');
@@ -26,7 +27,7 @@ try{
  if(e.MANCAVE_PREFLIGHT_ONLY==='1'){await auth.signOut();await app.delete();process.exit(0)}
 }catch(e){await auth.signOut();await app.delete();throw e}
 
-stops.push(startDeviceListener({schedule,db,uid,localToken:localEnabled?e.HARMONY_TOKEN:undefined,addresses:{'right-65':'192.168.4.39','left-19':'192.168.4.43','right-19':'192.168.4.44'}}));
+stops.push(startDeviceListener({schedule,db,uid,xboxEnabled,localToken:localEnabled?e.HARMONY_TOKEN:undefined,addresses:{'right-65':'192.168.4.39','left-19':'192.168.4.43','right-19':'192.168.4.44'}}));
 if(sceneEnabled)stops.push(startSceneListener({schedule,db,uid,token:e.HARMONY_TOKEN}));
 let stopping=false;
 async function shutdown(){if(stopping)return;stopping=true;try{await Promise.allSettled(stops.map(stop=>stop()));await auth.signOut();await app.delete()}finally{process.exit(0)}}
