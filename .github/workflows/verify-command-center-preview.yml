@@ -1,0 +1,30 @@
+name: Verify Command Center preview
+on:
+  push:
+    paths:
+      - 'command-center-*.html'
+      - '.github/workflows/verify-command-center-preview.yml'
+  workflow_dispatch:
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check inline JavaScript
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          for (const file of ['command-center-seven-tab-test.html','command-center-2-controls.html','command-center-live-bridge.html']) {
+            const html=fs.readFileSync(file,'utf8');
+            let count=0;
+            for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
+              if(/\bsrc\s*=/.test(match[1])||/type\s*=\s*["'](?:module|application\/json)["']/.test(match[1]))continue;
+              new vm.Script(match[2],{filename:file+':script-'+(++count)});
+            }
+            console.log(file+': '+count+' inline scripts parsed');
+          }
+          JS
