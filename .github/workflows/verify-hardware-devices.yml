@@ -7,6 +7,8 @@ on:
       - 'tests/hardware-local-command-adapter.test.mjs'
       - 'tests/hardware-scene-executor.test.mjs'
       - 'tests/hardware-xbox-power-discovery.test.mjs'
+      - 'tests/hardware-scoped-rules.test.mjs'
+      - 'hardware-*-rules.fragment.json'
       - '.github/workflows/verify-hardware-devices.yml'
   workflow_dispatch:
 permissions:
@@ -19,4 +21,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/hardware-device-protocol.test.mjs tests/hardware-local-command-adapter.test.mjs tests/hardware-scene-executor.test.mjs tests/hardware-xbox-power-discovery.test.mjs
+      - run: node --test tests/hardware-device-protocol.test.mjs tests/hardware-local-command-adapter.test.mjs tests/hardware-scene-executor.test.mjs tests/hardware-xbox-power-discovery.test.mjs tests/hardware-scoped-rules.test.mjs
+      - run: node --check hardware-scoped-bridge-start.mjs
