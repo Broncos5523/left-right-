@@ -1,9 +1,9 @@
 import {executeRokuRequest} from './hardware-roku-executor.mjs';
-import {validateDeviceRequest,isLocalDeviceCommand,isXboxPowerCommand} from './hardware-device-protocol.mjs';
-import {executeXboxPower} from './hardware-xbox-network-adapter.mjs';
+import {validateDeviceRequest,isLocalDeviceCommand,isXboxCommand} from './hardware-device-protocol.mjs';
+import {executeXboxCommand} from './hardware-xbox-network-adapter.mjs';
 import {executeLocalCommand} from './hardware-local-command-adapter.mjs';
 // Adapter for an authenticated local bridge. Storage methods must be scoped to uid.
-export function createDeviceHandler({uid,addresses,writeReceipt,removeRequest,fetcher=fetch,clock=Date.now,localToken,xboxEnabled=false,xboxExecutor=executeXboxPower}){
+export function createDeviceHandler({uid,addresses,writeReceipt,removeRequest,fetcher=fetch,clock=Date.now,localToken,xboxEnabled=false,xboxExecutor=executeXboxCommand}){
  const seen=new Map(),pending=new Set(),receipts=new Map();
  return async function handle(id,request){
   if(!/^[-a-zA-Z0-9]{16,80}$/.test(id)||request?.id!==id||pending.has(id))return;
@@ -13,10 +13,10 @@ export function createDeviceHandler({uid,addresses,writeReceipt,removeRequest,fe
    let receipt=receipts.get(id);
    if(!receipt){
    try{
-    if(isLocalDeviceCommand(request?.device,request?.key)||isXboxPowerCommand(request?.device,request?.key)){
+    if(isLocalDeviceCommand(request?.device,request?.key)||isXboxCommand(request?.device,request?.key)){
      const now=clock();
      if(!validateDeviceRequest(request,uid,now))throw Error('Invalid or expired request');
-     const xbox=isXboxPowerCommand(request.device,request.key);
+     const xbox=isXboxCommand(request.device,request.key);
      if(xbox&&!xboxEnabled)throw Error('Xbox Network power is not enabled');
      if(!xbox&&!/^[0-9a-f]{32}$/.test(localToken||''))throw Error('Local Harmony adapter disabled');
      for(const [key,expiry] of seen)if(expiry<=now)seen.delete(key);
