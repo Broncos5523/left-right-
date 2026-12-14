@@ -1,7 +1,7 @@
 // Confirmed scene subset, using the original local bridge endpoint mappings.
 // No invented main-TV input switching or Xbox app launches.
 import {executeXboxCommand} from './hardware-xbox-network-adapter.mjs';
-const sceneGames=Object.freeze({'nba-2k27':'9N3D82TFF6C4','play-madden':'9NJ6F163VF8C'});
+const sceneGames=Object.freeze({'nba-2k27':'9N3D82TFF6C4','play-madden':'9NJ6F163VF8C','gta6':'9NL3WWNZLZZN'});
 const xboxScenes=new Set(['xbox-and-chill','nba-2k27','play-madden','gta6','watch-wwe']);
 import {sceneIds,validateRequest} from './hardware-scene-protocol.mjs';
 export function sceneSteps(scene){
