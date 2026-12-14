@@ -1,5 +1,5 @@
 import {db,auth,ref,set,onValue,onAuthStateChanged} from './firebase.js';
-import {makeDeviceRequest,isLocalDeviceCommand} from './hardware-device-protocol.mjs?v=20261214-harmony';
+import {makeDeviceRequest,isLocalDeviceCommand} from './hardware-device-protocol.mjs?v=20261214-onn';
 let heartbeat=null,offset=null,connected=false,unsubscribe=()=>{},busy=false;
 onValue(ref(db,'.info/serverTimeOffset'),s=>{offset=Number.isFinite(s.val())?s.val():null},()=>{offset=null});
 onValue(ref(db,'.info/connected'),s=>{connected=s.val()===true},()=>{connected=false});
