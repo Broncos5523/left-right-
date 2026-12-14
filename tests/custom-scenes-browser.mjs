@@ -123,7 +123,7 @@ try{
  await controller.page.waitForFunction(()=>document.querySelector('[data-custom-scene="gta6"]')?.getAttribute('aria-pressed')==='true');
  const gtaPatch=writes.filter(w=>w.path==='screens').at(-1).value;
  assert.deepEqual(Object.keys(gtaPatch).sort(),['analytics','left','right']);
- assert.equal(gtaPatch.left.type,'gta6');assert.equal(gtaPatch.right.type,'gta6');
+ for(const side of ['left','right']){assert.equal(gtaPatch[side].type,'gta-gallery');assert.equal(gtaPatch[side].view,'random');assert.equal(gtaPatch[side].seconds,7);await tvs[side].page.waitForFunction(()=>{const f=document.getElementById('board');return f.getAttribute('src')?.includes('gta-vi-gallery.html?mode=random')&&!f.hidden&&!f.classList.contains('hidden')});await tvs[side].page.locator('#board').waitFor({state:'visible'});}
  assert.equal(gtaPatch.analytics.type,'gta-map');assert.equal(gtaPatch.analytics.map,'leonida');
  assert.equal(new Set(Object.values(gtaPatch).map(v=>v.updatedAt)).size,1);
  await tvs.analytics.page.waitForFunction(()=>document.getElementById('board').getAttribute('src')?.includes('gta-vi-leonida-map.html?display=landscape'));
