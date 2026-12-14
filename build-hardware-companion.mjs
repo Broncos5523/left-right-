@@ -11,7 +11,7 @@ const files=[
  'hardware-device-listener.mjs','hardware-device-handler.mjs','hardware-device-protocol.mjs',
  'hardware-roku-executor.mjs','hardware-roku-apps.mjs','hardware-local-command-adapter.mjs','hardware-scene-listener.mjs',
  'hardware-scene-executor.mjs','hardware-scene-protocol.mjs','hardware-scheduler.mjs',
- 'hardware-xbox-power-discovery.mjs','hardware-device-rules.fragment.json','hardware-scene-rules.fragment.json',
+ 'hardware-xbox-power-discovery.mjs','hardware-xbox-network.mjs','hardware-xbox-network-adapter.mjs','hardware-device-rules.fragment.json','hardware-scene-rules.fragment.json',
  'hardware-device-deployment.md','command-center-2-acceptance.md'
 ];
 mkdirSync(dest,{recursive:true});
@@ -21,7 +21,7 @@ writeFileSync(resolve(dest,'.env.example'),[
  '# Copy to .env.local on the trusted hardware host. Never upload the filled file.',
  'MANCAVE_OWNER_UID=','MANCAVE_BRIDGE_UID=','MANCAVE_BRIDGE_EMAIL=','MANCAVE_BRIDGE_PASSWORD=',
  'MANCAVE_FIREBASE_API_KEY=','MANCAVE_DATABASE_URL=','HARMONY_TOKEN=','HARMONY_IP=','HARMONY_ID=',
- 'MANCAVE_ENABLE_LOCAL_HARMONY=0','MANCAVE_ENABLE_LOCAL_SCENES=0',''
+ 'MANCAVE_ENABLE_LOCAL_HARMONY=0','MANCAVE_ENABLE_LOCAL_SCENES=0','MANCAVE_ENABLE_XBOX_NETWORK=0',''
 ].join('\n'));
 writeFileSync(resolve(dest,'.gitignore'),'.env.local\n.env\nnode_modules/\n');
 console.log('Prepared '+files.length+' allowlisted files in '+dest);
