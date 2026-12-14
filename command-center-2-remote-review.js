@@ -52,6 +52,17 @@ async function nhlSave(next){
 }
 function nhlFor(v){return nhlAssignment(v)?{...v,nhlGoalFX:{enabled:nhlEnabled}}:v}
 window.ManCaveNHLSettings={render:nhlRender};
+window.ManCaveSceneFX=Object.freeze({async setEnabled(enabled){
+ if(typeof enabled!=='boolean'||!state.user||state.user.isAnonymous||!fxReadReady()||tdBusy||nhlBusy)throw Error('Celebration settings not ready');
+ tdBusy=nhlBusy=true;const next=tdNorm({...tdSaved,enabled}),patch={};
+ try{for(const side of ['left','right','analytics']){if(nflAssignment(state[side]))patch[side+'/touchdownFX']=next;if(nhlAssignment(state[side]))patch[side+'/nhlGoalFX']={enabled};}
+ if(Object.keys(patch).length)await update(ref(db,'screens'),patch);
+ tdSaved=tdNorm(next);td=tdNorm(next);nhlEnabled=enabled;
+ try{localStorage.setItem(tdKey,JSON.stringify(next));localStorage.setItem(nhlKey,enabled?'1':'0')}catch{}
+ tdMessage=nhlStatus='Scene celebrations '+(enabled?'enabled':'disabled');
+ }finally{tdBusy=nhlBusy=false;tdRender();nhlRender();}
+}});
+
 
 
 
