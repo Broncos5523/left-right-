@@ -51,7 +51,7 @@ async function context(viewport){
   if(route.request().resourceType()==='image')return route.fulfill({status:200,contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>'});
   return route.fulfill({status:200,contentType:'application/json',body:'{"events":[]}'});
  });
- const page=await ctx.newPage();pages.push(page);page.on('pageerror',e=>errors.push(e.message));
+ const page=await ctx.newPage();await page.addInitScript(()=>{window.alert=()=>{};window.open=()=>null;});pages.push(page);page.on('pageerror',e=>errors.push(e.message));
  await page.exposeFunction('__FIREBASE_WRITE',publish);
  await page.exposeFunction('__FIREBASE_DB__',()=>structuredClone(database));
  return {ctx,page};
@@ -74,7 +74,7 @@ try{
  const tvs={};for(const side of sides){const h=await context(side==='analytics'?{width:1280,height:720}:{width:1920,height:1080});tvs[side]=h;await h.page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+(side==='right'?'?rotate=ccw':''));}
  const controller=await context({width:390,height:844});await controller.page.goto(base+'/command-center-2-controls.html?tab=presets');
  await controller.page.locator('[data-custom-scene]:enabled').first().waitFor();
- assert.equal(await controller.page.locator('[data-custom-scene]').count(),5);
+ assert.equal(await controller.page.locator('[data-custom-scene]').count(),6);assert.equal(await controller.page.locator('[data-custom-scene-sports]').count(),2);assert.equal(await controller.page.locator('.customSceneTile img').count(),8);
  for(const scene of manifest.scenes){
   const before=writes.filter(w=>w.path==='screens').length;
   await controller.page.locator('[data-custom-scene="'+scene.id+'"]').click();
@@ -103,7 +103,7 @@ try{
  const patch=await controller.page.evaluate(()=>ManCaveSceneCatalog.assignments('nba-2k27',{now:Date.now(),transitionId:'scene-stale-transition-check',transitionAt:Date.now()+400}));
  await publish('screens',patch,true);await publish('screens',Object.fromEntries(sides.map(s=>[s,original[s]])),true);
  await new Promise(r=>setTimeout(r,650));for(const side of sides)assert.equal(await tvs[side].page.locator('html').getAttribute('data-static-scene'),null);
- const hub=await context({width:390,height:844});await hub.page.goto(base+'/command-center-2-preview.html?view=scenes');await hub.page.locator('[data-custom-scene]:enabled').first().waitFor();assert.equal(await hub.page.locator('[data-custom-scene]').count(),5);
+ const hub=await context({width:390,height:844});await hub.page.goto(base+'/command-center-2-preview.html?view=scenes');await hub.page.locator('[data-custom-scene]:enabled').first().waitFor();assert.equal(await hub.page.locator('[data-custom-scene]').count(),6);assert.equal(await hub.page.locator('[data-custom-scene-sports]').count(),2);
  if(await hub.page.locator('#skip').isVisible())await hub.page.locator('#skip').click();
  await publish('receiverStatus',Object.fromEntries(sides.map(side=>[side,{revision:'R8',seenAt:Date.now()}])),false);
  await hub.page.locator('[data-custom-scene="nba-2k27"]').click();await Promise.all(sides.map(side=>loaded(tvs[side].page,'nba-2k27',manifest.receivers[side])));

@@ -1,11 +1,13 @@
 name: Verify approved custom scenes
 on:
   push:
-    branches: [main, custom-scenes-20261213]
+    branches: [main, custom-scenes-20261213, remote-redesign-scene-grid]
     paths:
       - assets/scenes/**
       - custom-scene*.js
       - custom-scenes.css
+      - assets/scene-buttons/**
+      - command-center-2-remote-review.js
       - scene-artwork*
       - left.html
       - right.html
@@ -15,6 +17,8 @@ on:
       - receiver-maintenance-v1.js
       - game-day-fx-live-v1.js
       - tests/custom-scenes-browser.mjs
+      - hardware-scene-protocol.mjs
+      - tests/hardware-scene-protocol.test.mjs
       - .github/workflows/verify-custom-scenes.yml
   workflow_dispatch:
 permissions:
@@ -29,6 +33,8 @@ jobs:
         with:
           node-version: '22'
       - run: |
+          node --input-type=module --check < command-center-2-remote-review.js
+          node --test tests/hardware-scene-protocol.test.mjs
           node --check custom-scenes-catalog.js
           node --check custom-scene-receiver.js
           node --check scene-artwork-sw.js
