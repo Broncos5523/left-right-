@@ -1,0 +1,24 @@
+// Optional least-privilege local companion; never requires Firebase Admin credentials.
+import firebase from 'firebase/compat/app';
+import 'firebase/compat/auth';
+import 'firebase/compat/database';
+import {startDeviceListener} from './hardware-device-listener.mjs';
+import {startSceneListener} from './hardware-scene-listener.mjs';
+const e=process.env;
+for(const name of ['MANCAVE_OWNER_UID','MANCAVE_BRIDGE_UID','MANCAVE_BRIDGE_EMAIL','MANCAVE_BRIDGE_PASSWORD','MANCAVE_FIREBASE_API_KEY','MANCAVE_DATABASE_URL'])if(!e[name])throw Error('Missing local configuration: '+name);
+if(e.MANCAVE_OWNER_UID===e.MANCAVE_BRIDGE_UID)throw Error('Use a separate hardware bridge account');
+if(!/^https:\/\/[a-z0-9-]+(?:-default-rtdb)?\.firebaseio\.com\/?$/.test(e.MANCAVE_DATABASE_URL)&&!/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.firebasedatabase\.app\/?$/.test(e.MANCAVE_DATABASE_URL))throw Error('Expected a Firebase RTDB HTTPS URL');
+const localEnabled=e.MANCAVE_ENABLE_LOCAL_HARMONY==='1',sceneEnabled=e.MANCAVE_ENABLE_LOCAL_SCENES==='1';
+if((localEnabled||sceneEnabled)&&!/^[0-9a-f]{32}$/.test(e.HARMONY_TOKEN||''))throw Error('Missing local Harmony authorization');
+const app=firebase.initializeApp({apiKey:e.MANCAVE_FIREBASE_API_KEY,databaseURL:e.MANCAVE_DATABASE_URL},'hardware-companion');
+const auth=app.auth();
+await auth.setPersistence(firebase.auth.Auth.Persistence.NONE);
+const credential=await auth.signInWithEmailAndPassword(e.MANCAVE_BRIDGE_EMAIL,e.MANCAVE_BRIDGE_PASSWORD);
+if(credential.user?.uid!==e.MANCAVE_BRIDGE_UID){await auth.signOut();await app.delete();throw Error('Bridge account identity mismatch')}
+const db=app.database(),uid=e.MANCAVE_OWNER_UID,stops=[];
+stops.push(startDeviceListener({db,uid,localToken:localEnabled?e.HARMONY_TOKEN:undefined,addresses:{'right-65':'192.168.4.39','left-19':'192.168.4.43','right-19':'192.168.4.44'}}));
+if(sceneEnabled)stops.push(startSceneListener({db,uid,token:e.HARMONY_TOKEN}));
+let stopping=false;
+async function shutdown(){if(stopping)return;stopping=true;try{await Promise.allSettled(stops.map(stop=>stop()));await auth.signOut();await app.delete()}finally{process.exit(0)}}
+for(const signal of ['SIGINT','SIGTERM'])process.once(signal,shutdown);
+auth.onAuthStateChanged(user=>{if(!user||user.uid!==e.MANCAVE_BRIDGE_UID)shutdown()});
