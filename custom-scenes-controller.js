@@ -42,7 +42,7 @@ async function selectScene(id){
   // selected three players whose reported code does not yet support scenes.
   for(const side of upgrade)patch[side].receiverRefresh={id:'refresh-'+transitionId,at:now,expires:now+90000};
   await update(ref(db,'screens'),patch);
-  message=scene.label+' sent to all three displays.';try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(false);}catch(e){message+=' FX not changed: '+e.message;}
+  message=scene.label+' sent to all three displays.';message+=await requestSceneHardware(id);try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(false);}catch(e){message+=' FX not changed: '+e.message;}
  }catch(e){message=String(e?.message||e)}finally{busy=false;render()}
 }
 async function selectGta(){
@@ -56,14 +56,14 @@ async function selectGta(){
   }
   const now=Math.round(Date.now()+clockOffset);
   await update(ref(db,'screens'),{left:{type:'gta6',updatedAt:now},right:{type:'gta6',updatedAt:now}});
-  message='GTA VI showcase sent to both wings. Analytics and cable TVs unchanged.';try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(false);}catch(e){message+=' FX not changed: '+e.message;}
+  message='GTA VI showcase sent to both wings.';message+=await requestSceneHardware('gta6');try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(false);}catch(e){message+=' FX not changed: '+e.message;}
  }catch(e){message=String(e?.message||e)}finally{busy=false;render()}
 }
 async function restoreLayout(){
  if(!canSend()||!restore)return;busy=true;message='Restoring previous layout…';render();
  try{const now=Math.round(Date.now()+clockOffset),patch=Object.fromEntries(sides.map(side=>[side,restoreAssignment(restore[side],now)]));await update(ref(db,'screens'),patch);message='Previous layout restored.'}catch(e){message='Could not restore layout: '+String(e?.message||e)}finally{busy=false;render()}
 }
-function openSceneHardware(id){let ip='';try{ip=localStorage.getItem('mancave.hardware.bridge.address.v1')||''}catch{}const a=ip.split('.').map(Number);if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)||!a.every(n=>n>=0&&n<=255)||!(a[0]===10||(a[0]===192&&a[1]===168)||(a[0]===172&&a[1]>=16&&a[1]<=31))){alert('Configure the local hardware bridge in Settings first.');return;}window.open('http://'+ip+':8787/?scene='+encodeURIComponent(id),'_blank','noopener');}
+async function requestSceneHardware(id){if(!window.ManCaveHardwareScenes?.request)return ' Hardware automation not connected.';try{await window.ManCaveHardwareScenes.request(id);return ' Hardware request submitted; awaiting device confirmation.';}catch(e){return ' Hardware request failed: '+String(e?.message||e);}}
 async function activateSportsRoom(nfl){
  if(busy)return;
  const bridge=window.ManCaveBridge;
@@ -73,7 +73,7 @@ async function activateSportsRoom(nfl){
  busy=true;message='Preparing '+(nfl?'NFL Game Day':'Game Time')+'…';render();
  try{
   await bridge.sendPresetAssignments({third:{type:'rotation'}});
-  message='28-page portrait rotation sent. Select your games manually. Other device setup is pending.';try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(true);}catch(e){message+=' FX not changed: '+e.message;}
+  message='28-page portrait rotation sent. Select your games manually.';message+=await requestSceneHardware(nfl?'nfl-game-day':'game-time');try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(true);}catch(e){message+=' FX not changed: '+e.message;}
  }catch(e){message='Games opened; portrait setup failed: '+String(e?.message||e)}
  finally{busy=false;render();}
 }
