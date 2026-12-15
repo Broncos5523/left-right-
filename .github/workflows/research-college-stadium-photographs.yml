@@ -1,0 +1,31 @@
+name: Research college football stadium photographs
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/research-college-stadium-photographs.yml'
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        conference: [ACC, Big Ten, Big 12, SEC, American, Conference USA, MAC, Mountain West, Pac-12, Sun Belt, Independents, Big Sky, CAA Football, Missouri Valley, SWAC]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/research-college-stadium-photos.mjs "$CONFERENCE"
+        env:
+          CONFERENCE: ${{ matrix.conference }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: college-stadium-review-${{ matrix.conference }}
+          path: venue-research-output/
+          if-no-files-found: warn
