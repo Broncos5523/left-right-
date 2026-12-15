@@ -17,7 +17,7 @@ export function model(data,league,id){
  const plays=raw.filter(p=>txt(p.text));
  const latest=plays.at(-1);
  const situation=c.situation||data.situation||{};
- const result={league,surface:leagues[league][2],id:String(id),teams:teams.map(team),phase,clock:txt(status.type?.shortDetail)||txt(status.displayClock)||'—',venue:txt(data.gameInfo?.venue?.fullName||c.venue?.fullName),latest:live||phase==='post'?txt(latest?.text)||'Waiting for reported plays':'Scheduled matchup',recent:live||phase==='post'?plays.slice(-3,-1).reverse().map(p=>txt(p.text)):[],detail:'',baseState:null,counts:null,position:null,shot:null,ballSpot:null,featured:[],lineups:[null,null],playId:latest?.id==null?null:String(latest.id),scoring:latest?.scoringPlay===true&&latest?.id!=null&&latest?.team?.id!=null?{id:String(latest.id),teamId:String(latest.team.id)}:null};
+ const result={league,surface:leagues[league][2],id:String(id),teams:teams.map(team),phase,clock:txt(status.type?.shortDetail)||txt(status.displayClock)||'—',venue:txt(data.gameInfo?.venue?.fullName||c.venue?.fullName),latest:live||phase==='post'?txt(latest?.text)||'Waiting for reported plays':'Scheduled matchup',recent:live||phase==='post'?plays.slice(-3,-1).reverse().map(p=>txt(p.text)):[],detail:'',baseState:null,counts:null,position:null,shot:null,ballSpot:null,featured:[],lineups:[null,null],baseballPersonnel:null,playId:latest?.id==null?null:String(latest.id),scoring:latest?.scoringPlay===true&&latest?.id!=null&&latest?.team?.id!=null?{id:String(latest.id),teamId:String(latest.team.id)}:null};
  if(result.surface==='field'&&live){
   result.detail=txt(situation.downDistanceText||situation.shortDownDistanceText)||'Down and distance unavailable';
   // Only reported team-relative yard line text; no invented physical orientation.
@@ -34,6 +34,7 @@ export function model(data,league,id){
   const keys=['onFirst','onSecond','onThird'];
   if(keys.every(k=>typeof situation[k]==='boolean'))result.baseState=keys.map(k=>situation[k]);
   result.counts={balls:count(situation.balls,4),strikes:count(situation.strikes,3),outs:count(situation.outs,3)};
+  result.baseballPersonnel=baseballMatchup(situation,data,result.teams);
   result.detail='Reported base occupancy only';
  }
  return result;
@@ -106,4 +107,30 @@ export function reportedFive(data,teams){
  });
  if(sides.every(Boolean)&&sides[0].some(a=>sides[1].some(b=>a.id===b.id)))return [null,null];
  return sides;
+}
+
+/* Explicit current situation, reconciled to unique game-boxscore identities. */
+export function baseballMatchup(situation,data,teams){
+ const identities=new Map();
+ for(const b of list(data.boxscore?.players)){
+  const side=teams.findIndex(t=>t.id===String(b.team?.id||''));
+  if(side<0)continue;
+  for(const g of list(b.statistics))for(const row of list(g.athletes)){
+   const a=row.athlete,id=String(a?.id||'');if(!id)continue;
+   const old=identities.get(id);
+   if(old===null)continue;
+   if(old&&old.side!==side){identities.set(id,null);continue;}
+   identities.set(id,{side,a:{...old?.a,...a}});
+  }
+ }
+ function resolve(v,role){
+  const id=String(v?.athlete?.id||v?.id||'');if(!id)return null;
+  const match=identities.get(id);if(!match)return null;
+  const a=match.a,name=txt(a.displayName||a.fullName||a.shortName);
+  if(!name)return null;
+  return {id,name,side:match.side,role,jersey:txt(a.jersey),headshot:[a.headshot?.href,v?.athlete?.headshot?.href].find(u=>typeof u==='string'&&/^https:\/\/a\.espncdn\.com\//i.test(u))||''};
+ }
+ const batter=resolve(situation?.batter,'BATTER'),pitcher=resolve(situation?.pitcher,'PITCHER');
+ if(batter&&pitcher&&(batter.id===pitcher.id||batter.side===pitcher.side))return null;
+ return batter||pitcher?{batter,pitcher}:null;
 }
