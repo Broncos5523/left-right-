@@ -112,22 +112,6 @@
     ]
   },
   {
-    "id": "0c3b9e689a2739e57ecf",
-    "sport": "football",
-    "league": "NFL",
-    "team": "DAL",
-    "teamId": "DAL",
-    "venue": "AT&T Stadium",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
     "id": "80b3d4e283f2f5a14d75",
     "sport": "football",
     "league": "NFL",
@@ -224,44 +208,12 @@
     ]
   },
   {
-    "id": "e207990f39705f4c159d",
-    "sport": "football",
-    "league": "NFL",
-    "team": "KC",
-    "teamId": "KC",
-    "venue": "Arrowhead Stadium",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
     "id": "7ccf6e4599750052c0da",
     "sport": "football",
     "league": "NFL",
     "team": "MIA",
     "teamId": "MIA",
     "venue": "Hard Rock Stadium",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "9211ed2bbcaf4a08b274",
-    "sport": "football",
-    "league": "NFL",
-    "team": "MIN",
-    "teamId": "MIN",
-    "venue": "U.S. Bank Stadium",
     "conference": null,
     "status": "missing",
     "researchAttempts": [
@@ -360,38 +312,6 @@
     "venue": "Acrisure Stadium",
     "conference": null,
     "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "0d3d2021ea783548edf5",
-    "sport": "football",
-    "league": "NFL",
-    "team": "SEA",
-    "teamId": "SEA",
-    "venue": "Lumen Field",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "9644432bb376ae765e2e",
-    "sport": "football",
-    "league": "NFL",
-    "team": "SF",
-    "teamId": "SF",
-    "venue": "Levi's Stadium",
-    "conference": null,
-    "status": "missing",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
@@ -720,22 +640,6 @@
     ]
   },
   {
-    "id": "6140ee11c23306a4605b",
-    "sport": "basketball",
-    "league": "NBA",
-    "team": "POR",
-    "teamId": "POR",
-    "venue": "Moda Center",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
     "id": "44595b3c12f8558974cb",
     "sport": "basketball",
     "league": "NBA",
@@ -838,22 +742,6 @@
     "team": "ATL",
     "teamId": "ATL",
     "venue": "Truist Park",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "5e01354aef3927b902ff",
-    "sport": "baseball",
-    "league": "MLB",
-    "team": "BAL",
-    "teamId": "BAL",
-    "venue": "Oriole Park at Camden Yards",
     "conference": null,
     "status": "missing",
     "researchAttempts": [
@@ -1072,38 +960,16 @@
       {
         "type": "GitHub ballpark photo reverse-check",
         "result": "Oakland Coliseum photo is wrong venue; rights-checked Sacramento aerial excluded as a review candidate"
-      }
-    ]
-  },
-  {
-    "id": "376e904b4a8d68ed7638",
-    "sport": "baseball",
-    "league": "MLB",
-    "team": "PHI",
-    "teamId": "PHI",
-    "venue": "Citizens Bank Park",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
+      },
       {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "ea34ed825cd6c504e561",
-    "sport": "baseball",
-    "league": "MLB",
-    "team": "SD",
-    "teamId": "SD",
-    "venue": "Petco Park",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
+        "type": "targeted missing venue research",
+        "result": "licensed; in-venue landscape but obstructed and only partial field; excluded",
+        "sourceUrl": "https://unsplash.com/photos/baseball-game-at-sutter-health-park-U0aBycOy5Ms"
+      },
       {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
+        "type": "targeted missing venue research",
+        "result": "licensed portrait; current venue but wrong framing; excluded",
+        "sourceUrl": "https://unsplash.com/photos/baseball-game-at-sutter-health-park-EpGmLHQ0mvQ"
       }
     ]
   },
@@ -1188,22 +1054,6 @@
     ]
   },
   {
-    "id": "fa07e33979d5792d099e",
-    "sport": "basketball",
-    "league": "WNBA",
-    "team": "CON",
-    "teamId": "CON",
-    "venue": "Mohegan Sun Arena",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
     "id": "1c5dbffd536ac49a51e4",
     "sport": "basketball",
     "league": "WNBA",
@@ -1211,11 +1061,16 @@
     "teamId": "DAL",
     "venue": "College Park Center",
     "conference": null,
-    "status": "missing",
+    "status": "source-lead",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "targeted missing venue research",
+        "result": "historical shared venue; not Wings, only partial court; excluded from previews",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Interior_view_of_College_Park_Center.jpg"
       }
     ]
   },
@@ -1268,22 +1123,6 @@
     ]
   },
   {
-    "id": "8d38c50f814eabfe261d",
-    "sport": "basketball",
-    "league": "WNBA",
-    "team": "POR",
-    "teamId": "POR",
-    "venue": "Moda Center",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
     "id": "11fe8a1fbe89cd1e62d5",
     "sport": "basketball",
     "league": "WNBA",
@@ -1328,474 +1167,6 @@
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "87496ad984e160f2137a",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "ANA",
-    "teamId": "ANA",
-    "venue": "Honda Center",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "38ace272fff8a2b59bc5",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "BOS",
-    "teamId": "BOS",
-    "venue": "TD Garden",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "bdaf020003983e3af1f2",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "BUF",
-    "teamId": "BUF",
-    "venue": "KeyBank Center",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "e7b3fe3be07e8672b4c8",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "CGY",
-    "teamId": "CGY",
-    "venue": "Scotiabank Saddledome",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "3420d825895f2f84ce85",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "CHI",
-    "teamId": "CHI",
-    "venue": "United Center",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "f8bf699883d475645cf9",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "COL",
-    "teamId": "COL",
-    "venue": "Ball Arena",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "69a87244f88714ad8524",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "CBJ",
-    "teamId": "CBJ",
-    "venue": "Nationwide Arena",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "07da3f9aa94ca3d0f346",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "DAL",
-    "teamId": "DAL",
-    "venue": "American Airlines Center",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "915f0ec2b6877563a270",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "DET",
-    "teamId": "DET",
-    "venue": "Little Caesars Arena",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "9b8713cfa64460aa1539",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "EDM",
-    "teamId": "EDM",
-    "venue": "Rogers Place",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "a6924a694ea3bee1b1f7",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "FLA",
-    "teamId": "FLA",
-    "venue": "Amerant Bank Arena",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "515a76476cd25f330ffe",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "LAK",
-    "teamId": "LAK",
-    "venue": "Crypto.com Arena",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "d885b7be1a1f93be0c88",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "MTL",
-    "teamId": "MTL",
-    "venue": "Bell Centre",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "65155bde3daba905bd52",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "NSH",
-    "teamId": "NSH",
-    "venue": "Bridgestone Arena",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "8283c23619f91c025cd6",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "NJD",
-    "teamId": "NJD",
-    "venue": "Prudential Center",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "964d90e71961c2e49521",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "NYI",
-    "teamId": "NYI",
-    "venue": "UBS Arena",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "d8d13cdc4957b8b94679",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "NYR",
-    "teamId": "NYR",
-    "venue": "Madison Square Garden",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "f2643f0b485a5fa2ad56",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "OTT",
-    "teamId": "OTT",
-    "venue": "Canadian Tire Centre",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "cbfbebda70cdf0585f69",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "PHI",
-    "teamId": "PHI",
-    "venue": "Xfinity Mobile Arena",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "7b39c93233289e26d7a0",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "PIT",
-    "teamId": "PIT",
-    "venue": "PPG Paints Arena",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "4b681283ee0995f51e27",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "SJS",
-    "teamId": "SJS",
-    "venue": "SAP Center",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "7218ac02d1d984044243",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "STL",
-    "teamId": "STL",
-    "venue": "Enterprise Center",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "661b9be858496500837d",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "TBL",
-    "teamId": "TBL",
-    "venue": "Benchmark International Arena",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "2079209e14a139d44509",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "TOR",
-    "teamId": "TOR",
-    "venue": "Scotiabank Arena",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "5395f6714ce8ad92d27d",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "UTA",
-    "teamId": "UTA",
-    "venue": "Delta Center",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      },
-      {
-        "type": "exact current hockey configuration search",
-        "result": "identified exact photo entry; no reusable image verified"
-      }
-    ]
-  },
-  {
-    "id": "6482194fc1bfcad915aa",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "VAN",
-    "teamId": "VAN",
-    "venue": "Rogers Arena",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "9729320ddb359f7b0344",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "VGK",
-    "teamId": "VGK",
-    "venue": "T-Mobile Arena",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "5883163f635d574ebc9a",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "WSH",
-    "teamId": "WSH",
-    "venue": "Capital One Arena",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "1825cc908675db69534b",
-    "sport": "hockey",
-    "league": "NHL",
-    "team": "WPG",
-    "teamId": "WPG",
-    "venue": "Canada Life Centre",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
       }
     ]
   },
@@ -2045,12 +1416,17 @@
     "teamId": "project:50b3116372b86f28a3ae",
     "venue": "Allegacy Federal Credit Union Stadium",
     "conference": "ACC",
-    "status": "missing",
+    "status": "source-lead",
     "researchAttempts": [
       {
         "type": "consolidated metadata and framing audit",
         "artifactId": 16929966457,
         "result": "missing"
+      },
+      {
+        "type": "targeted missing venue research",
+        "result": "official venue and game; rights and wide framing unverified",
+        "sourceUrl": "https://godeacs.com/galleries/football/fb-vs-merrimack/the-deacons-game-against-merri/2506/154639"
       }
     ]
   },
@@ -2402,12 +1778,17 @@
     "teamId": "project:1723a1a093d0edfa7d9c",
     "venue": "David Booth Kansas Memorial Stadium",
     "conference": "Big 12",
-    "status": "missing",
+    "status": "source-lead",
     "researchAttempts": [
       {
         "type": "consolidated metadata and framing audit",
         "artifactId": 16929966457,
         "result": "missing"
+      },
+      {
+        "type": "targeted missing venue research",
+        "result": "licensed 16:9 but aerial, not a seating view; excluded",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:David_Booth_Memorial_Stadium_-_August_2025.jpg"
       }
     ]
   },
@@ -3235,12 +2616,17 @@
     "teamId": "project:e3c28e4bbc7602ca4f3e",
     "venue": "AmFirst Stadium",
     "conference": "Conference USA",
-    "status": "missing",
+    "status": "source-lead",
     "researchAttempts": [
       {
         "type": "consolidated metadata and framing audit",
         "artifactId": 16929966457,
         "result": "missing"
+      },
+      {
+        "type": "targeted missing venue research",
+        "result": "licensed, but a partial playing surface in older configuration; excluded",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burgess-Snow_Field_at_JSU_Stadium%2C_September_2015.JPG"
       }
     ]
   },
@@ -4170,12 +3556,17 @@
     "teamId": "project:3e803fe47d42eb5f9085",
     "venue": "Gaylord Family Oklahoma Memorial Stadium",
     "conference": "SEC",
-    "status": "missing",
+    "status": "source-lead",
     "researchAttempts": [
       {
         "type": "consolidated metadata and framing audit",
         "artifactId": 16929966457,
         "result": "missing"
+      },
+      {
+        "type": "targeted missing venue research",
+        "result": "licensed game shot, stands and press box only; excluded",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gaylord_Family_Oklahoma_Memorial_Stadium%2C_press_box_and_home_stands%2C_far.jpg"
       }
     ]
   },
@@ -4578,12 +3969,17 @@
     "teamId": "project:306f232fba334aa1a1c9",
     "venue": "Cajun Field",
     "conference": "Sun Belt",
-    "status": "missing",
+    "status": "source-lead",
     "researchAttempts": [
       {
         "type": "consolidated metadata and framing audit",
         "artifactId": 16929966457,
         "result": "missing"
+      },
+      {
+        "type": "targeted missing venue research",
+        "result": "licensed game view but 719 pixels wide and prior stadium configuration; excluded",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cajun_field_gameday.jpg"
       }
     ]
   },
@@ -4969,12 +4365,17 @@
     "teamId": "project:12d16cd3f66c14e5760a",
     "venue": "Knights Hall",
     "conference": "ASUN",
-    "status": "missing",
+    "status": "source-lead",
     "researchAttempts": [
       {
         "type": "consolidated metadata and framing audit",
         "artifactId": 16929966457,
         "result": "missing"
+      },
+      {
+        "type": "targeted missing venue research",
+        "result": "venue confirmation; no open photo license established",
+        "sourceUrl": "https://athletics.bellarmine.edu/sports/2009/9/8/Knights%20Hall.aspx"
       }
     ]
   },
@@ -4986,12 +4387,17 @@
     "teamId": "project:5cdd0990524ba0aba939",
     "venue": "Alico Arena",
     "conference": "ASUN",
-    "status": "missing",
+    "status": "source-lead",
     "researchAttempts": [
       {
         "type": "consolidated metadata and framing audit",
         "artifactId": 16929966457,
         "result": "missing"
+      },
+      {
+        "type": "targeted missing venue research",
+        "result": "venue/current court confirmation; no open photo license established",
+        "sourceUrl": "https://fgcuathletics.com/news/2025/6/20/general-fgcu-unveils-new-look-for-alico-arena-court.aspx"
       }
     ]
   },
@@ -10721,6 +10127,474 @@
         "type": "consolidated metadata and framing audit",
         "artifactId": 16929966457,
         "result": "missing"
+      }
+    ]
+  },
+  {
+    "id": "87496ad984e160f2137a",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "ANA",
+    "teamId": "ANA",
+    "venue": "Honda Center",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "38ace272fff8a2b59bc5",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "BOS",
+    "teamId": "BOS",
+    "venue": "TD Garden",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "bdaf020003983e3af1f2",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "BUF",
+    "teamId": "BUF",
+    "venue": "KeyBank Center",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "e7b3fe3be07e8672b4c8",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "CGY",
+    "teamId": "CGY",
+    "venue": "Scotiabank Saddledome",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "3420d825895f2f84ce85",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "CHI",
+    "teamId": "CHI",
+    "venue": "United Center",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "f8bf699883d475645cf9",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "COL",
+    "teamId": "COL",
+    "venue": "Ball Arena",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "69a87244f88714ad8524",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "CBJ",
+    "teamId": "CBJ",
+    "venue": "Nationwide Arena",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "07da3f9aa94ca3d0f346",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "DAL",
+    "teamId": "DAL",
+    "venue": "American Airlines Center",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "915f0ec2b6877563a270",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "DET",
+    "teamId": "DET",
+    "venue": "Little Caesars Arena",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "9b8713cfa64460aa1539",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "EDM",
+    "teamId": "EDM",
+    "venue": "Rogers Place",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "a6924a694ea3bee1b1f7",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "FLA",
+    "teamId": "FLA",
+    "venue": "Amerant Bank Arena",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "515a76476cd25f330ffe",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "LAK",
+    "teamId": "LAK",
+    "venue": "Crypto.com Arena",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "d885b7be1a1f93be0c88",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "MTL",
+    "teamId": "MTL",
+    "venue": "Bell Centre",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "65155bde3daba905bd52",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "NSH",
+    "teamId": "NSH",
+    "venue": "Bridgestone Arena",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "8283c23619f91c025cd6",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "NJD",
+    "teamId": "NJD",
+    "venue": "Prudential Center",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "964d90e71961c2e49521",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "NYI",
+    "teamId": "NYI",
+    "venue": "UBS Arena",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "d8d13cdc4957b8b94679",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "NYR",
+    "teamId": "NYR",
+    "venue": "Madison Square Garden",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "f2643f0b485a5fa2ad56",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "OTT",
+    "teamId": "OTT",
+    "venue": "Canadian Tire Centre",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "cbfbebda70cdf0585f69",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "PHI",
+    "teamId": "PHI",
+    "venue": "Xfinity Mobile Arena",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "7b39c93233289e26d7a0",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "PIT",
+    "teamId": "PIT",
+    "venue": "PPG Paints Arena",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "4b681283ee0995f51e27",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "SJS",
+    "teamId": "SJS",
+    "venue": "SAP Center",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "7218ac02d1d984044243",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "STL",
+    "teamId": "STL",
+    "venue": "Enterprise Center",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "661b9be858496500837d",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "TBL",
+    "teamId": "TBL",
+    "venue": "Benchmark International Arena",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "2079209e14a139d44509",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "TOR",
+    "teamId": "TOR",
+    "venue": "Scotiabank Arena",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "5395f6714ce8ad92d27d",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "UTA",
+    "teamId": "UTA",
+    "venue": "Delta Center",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      },
+      {
+        "type": "exact current hockey configuration search",
+        "result": "identified exact photo entry; no reusable image verified"
+      }
+    ]
+  },
+  {
+    "id": "6482194fc1bfcad915aa",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "VAN",
+    "teamId": "VAN",
+    "venue": "Rogers Arena",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "9729320ddb359f7b0344",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "VGK",
+    "teamId": "VGK",
+    "venue": "T-Mobile Arena",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "5883163f635d574ebc9a",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "WSH",
+    "teamId": "WSH",
+    "venue": "Capital One Arena",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
+      }
+    ]
+  },
+  {
+    "id": "1825cc908675db69534b",
+    "sport": "hockey",
+    "league": "NHL",
+    "team": "WPG",
+    "teamId": "WPG",
+    "venue": "Canada Life Centre",
+    "conference": null,
+    "status": "source-lead",
+    "researchAttempts": [
+      {
+        "type": "existing pro catalog and targeted source audit",
+        "result": "source-lead"
       }
     ]
   }

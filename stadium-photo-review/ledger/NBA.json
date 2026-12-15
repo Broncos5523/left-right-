@@ -738,13 +738,45 @@
       "Rose Garden"
     ],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:portland-trail-blazers-moda-center-december-2025-09-jpg",
+        "title": "Portland Trail Blazers, Moda Center - December 2025 - 09.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portland_Trail_Blazers%2C_Moda_Center_-_December_2025_-_09.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Portland_Trail_Blazers%2C_Moda_Center_-_December_2025_-_09.jpg",
+        "width": 4032,
+        "height": 3024,
+        "photographer": "Another Believer",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "aspectRatio": 1.3333,
+        "captureDateSource": "18 December 2025, 19:50:22",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 25,
+          "notes": "A packed December 2025 Trail Blazers game with the full court and both hoops. Elevated end view; 4:3 needs padding."
+        },
+        "usageRestrictions": "Display unchanged. A packed December 2025 Trail Blazers game with the full court and both hoops. Elevated end view; 4:3 needs padding.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing and event caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "preferred"
+      }
+    ],
     "sourceLeads": [],
-    "status": "missing",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "original source, attribution, license and full-frame visual inspection",
+        "result": "visually-verified",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portland_Trail_Blazers%2C_Moda_Center_-_December_2025_-_09.jpg"
       }
     ],
     "sport": "basketball"

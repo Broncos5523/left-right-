@@ -1736,13 +1736,24 @@
     ],
     "conference": "ACC",
     "candidates": [],
-    "sourceLeads": [],
-    "status": "missing",
+    "sourceLeads": [
+      {
+        "title": "Wake Forest–Merrimack at Allegacy Stadium, 2026, team photo",
+        "sourceUrl": "https://godeacs.com/galleries/football/fb-vs-merrimack/the-deacons-game-against-merri/2506/154639",
+        "status": "official venue and game; rights and wide framing unverified"
+      }
+    ],
+    "status": "source-lead",
     "researchAttempts": [
       {
         "type": "consolidated metadata and framing audit",
         "artifactId": 16929966457,
         "result": "missing"
+      },
+      {
+        "type": "targeted missing venue research",
+        "result": "official venue and game; rights and wide framing unverified",
+        "sourceUrl": "https://godeacs.com/galleries/football/fb-vs-merrimack/the-deacons-game-against-merri/2506/154639"
       }
     ],
     "sport": "football"
@@ -4222,13 +4233,24 @@
     ],
     "conference": "Big 12",
     "candidates": [],
-    "sourceLeads": [],
-    "status": "missing",
+    "sourceLeads": [
+      {
+        "title": "Rebuilt David Booth Memorial Stadium in August 2025",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:David_Booth_Memorial_Stadium_-_August_2025.jpg",
+        "status": "licensed 16:9 but aerial, not a seating view; excluded"
+      }
+    ],
+    "status": "source-lead",
     "researchAttempts": [
       {
         "type": "consolidated metadata and framing audit",
         "artifactId": 16929966457,
         "result": "missing"
+      },
+      {
+        "type": "targeted missing venue research",
+        "result": "licensed 16:9 but aerial, not a seating view; excluded",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:David_Booth_Memorial_Stadium_-_August_2025.jpg"
       }
     ],
     "sport": "football"
@@ -8577,13 +8599,24 @@
     ],
     "conference": "Conference USA",
     "candidates": [],
-    "sourceLeads": [],
-    "status": "missing",
+    "sourceLeads": [
+      {
+        "title": "AmFirst Stadium end-zone view (2015)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burgess-Snow_Field_at_JSU_Stadium%2C_September_2015.JPG",
+        "status": "licensed, but a partial playing surface in older configuration; excluded"
+      }
+    ],
+    "status": "source-lead",
     "researchAttempts": [
       {
         "type": "consolidated metadata and framing audit",
         "artifactId": 16929966457,
         "result": "missing"
+      },
+      {
+        "type": "targeted missing venue research",
+        "result": "licensed, but a partial playing surface in older configuration; excluded",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burgess-Snow_Field_at_JSU_Stadium%2C_September_2015.JPG"
       }
     ],
     "sport": "football"
@@ -13720,13 +13753,24 @@
     "aliases": [],
     "conference": "SEC",
     "candidates": [],
-    "sourceLeads": [],
-    "status": "missing",
+    "sourceLeads": [
+      {
+        "title": "Sooners–LSU at Gaylord Family Oklahoma Memorial Stadium, 2025",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gaylord_Family_Oklahoma_Memorial_Stadium%2C_press_box_and_home_stands%2C_far.jpg",
+        "status": "licensed game shot, stands and press box only; excluded"
+      }
+    ],
+    "status": "source-lead",
     "researchAttempts": [
       {
         "type": "consolidated metadata and framing audit",
         "artifactId": 16929966457,
         "result": "missing"
+      },
+      {
+        "type": "targeted missing venue research",
+        "result": "licensed game shot, stands and press box only; excluded",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gaylord_Family_Oklahoma_Memorial_Stadium%2C_press_box_and_home_stands%2C_far.jpg"
       }
     ],
     "sport": "football"
@@ -15404,13 +15448,24 @@
     "aliases": [],
     "conference": "Sun Belt",
     "candidates": [],
-    "sourceLeads": [],
-    "status": "missing",
+    "sourceLeads": [
+      {
+        "title": "Cajun Field game day from the stands",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cajun_field_gameday.jpg",
+        "status": "licensed game view but 719 pixels wide and prior stadium configuration; excluded"
+      }
+    ],
+    "status": "source-lead",
     "researchAttempts": [
       {
         "type": "consolidated metadata and framing audit",
         "artifactId": 16929966457,
         "result": "missing"
+      },
+      {
+        "type": "targeted missing venue research",
+        "result": "licensed game view but 719 pixels wide and prior stadium configuration; excluded",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cajun_field_gameday.jpg"
       }
     ],
     "sport": "football"

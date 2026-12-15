@@ -6,8 +6,8 @@
     "CFB": {
       "venues": 185,
       "metadataQualified": 14,
-      "sourceLeadOnly": 150,
-      "missing": 21,
+      "sourceLeadOnly": 155,
+      "missing": 16,
       "visuallyVerifiedVenues": 3,
       "productionApproved": 0,
       "withCandidateRecords": 164
@@ -15,47 +15,47 @@
     "CBB": {
       "venues": 366,
       "metadataQualified": 12,
-      "sourceLeadOnly": 167,
-      "missing": 187,
+      "sourceLeadOnly": 169,
+      "missing": 185,
       "visuallyVerifiedVenues": 2,
       "productionApproved": 0,
       "withCandidateRecords": 179
     },
     "NBA": {
       "venues": 30,
-      "metadataQualified": 7,
+      "metadataQualified": 8,
       "sourceLeadOnly": 7,
-      "missing": 16,
-      "visuallyVerifiedVenues": 7,
+      "missing": 15,
+      "visuallyVerifiedVenues": 8,
       "productionApproved": 0,
-      "withCandidateRecords": 7
+      "withCandidateRecords": 8
     },
     "NFL": {
       "venues": 32,
-      "metadataQualified": 4,
-      "sourceLeadOnly": 9,
-      "missing": 19,
-      "visuallyVerifiedVenues": 4,
-      "productionApproved": 0,
-      "withCandidateRecords": 4
-    },
-    "MLB": {
-      "venues": 30,
       "metadataQualified": 9,
-      "sourceLeadOnly": 4,
-      "missing": 17,
+      "sourceLeadOnly": 9,
+      "missing": 14,
       "visuallyVerifiedVenues": 9,
       "productionApproved": 0,
       "withCandidateRecords": 9
     },
+    "MLB": {
+      "venues": 30,
+      "metadataQualified": 12,
+      "sourceLeadOnly": 4,
+      "missing": 14,
+      "visuallyVerifiedVenues": 12,
+      "productionApproved": 0,
+      "withCandidateRecords": 12
+    },
     "WNBA": {
       "venues": 15,
-      "metadataQualified": 4,
-      "sourceLeadOnly": 8,
-      "missing": 3,
-      "visuallyVerifiedVenues": 4,
+      "metadataQualified": 6,
+      "sourceLeadOnly": 9,
+      "missing": 0,
+      "visuallyVerifiedVenues": 6,
       "productionApproved": 0,
-      "withCandidateRecords": 4
+      "withCandidateRecords": 6
     },
     "NHL": {
       "venues": 32,

@@ -243,13 +243,45 @@
       "Cowboys Stadium"
     ],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:att-stadium-interior-jpg",
+        "title": "ATT Stadium Interior.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:ATT_Stadium_Interior.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/94/ATT_Stadium_Interior.jpg",
+        "width": 4984,
+        "height": 2480,
+        "photographer": "Drew Tarvin from New York, United States",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "aspectRatio": 2.0097,
+        "captureDateSource": "Taken on 9 October 2016, 15:12",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 11.5,
+          "notes": "Elevated panorama during 2016 Cowboys–Bengals, with both end zones and the seating bowl. Lower foreground spectators; use the wide frame unchanged."
+        },
+        "usageRestrictions": "Display unchanged. Elevated panorama during 2016 Cowboys–Bengals, with both end zones and the seating bowl. Lower foreground spectators; use the wide frame unchanged.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing and event caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "preferred"
+      }
+    ],
     "sourceLeads": [],
-    "status": "missing",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "original source, attribution, license and full-frame visual inspection",
+        "result": "visually-verified",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:ATT_Stadium_Interior.jpg"
       }
     ],
     "sport": "football"
@@ -399,13 +431,45 @@
       "GEHA Field at Arrowhead Stadium"
     ],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:arrowhead-stadium-for-chiefs-vs-chargers-10-22-2023-13-53283733533-jpg",
+        "title": "Arrowhead Stadium for Chiefs vs Chargers 10-22-2023 (13) (53283733533).jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arrowhead_Stadium_for_Chiefs_vs_Chargers_10-22-2023_%2813%29_%2853283733533%29.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Arrowhead_Stadium_for_Chiefs_vs_Chargers_10-22-2023_%2813%29_%2853283733533%29.jpg",
+        "width": 4032,
+        "height": 3024,
+        "photographer": "Larry Koester",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "aspectRatio": 1.3333,
+        "captureDateSource": "22 October 2023, 15:15",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 25,
+          "notes": "Chiefs–Chargers 2023 pregame with the field and red stands, team flag on the turf. Foreground spectators obscure a little of the near edge."
+        },
+        "usageRestrictions": "Display unchanged. Chiefs–Chargers 2023 pregame with the field and red stands, team flag on the turf. Foreground spectators obscure a little of the near edge.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing and event caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "preferred"
+      }
+    ],
     "sourceLeads": [],
-    "status": "missing",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "original source, attribution, license and full-frame visual inspection",
+        "result": "visually-verified",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arrowhead_Stadium_for_Chiefs_vs_Chargers_10-22-2023_%2813%29_%2853283733533%29.jpg"
       }
     ],
     "sport": "football"
@@ -594,13 +658,45 @@
       "US Bank Stadium"
     ],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:panorama-us-bank-stadium-interior-jpg",
+        "title": "Panorama-US Bank Stadium Interior.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama-US_Bank_Stadium_Interior.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Panorama-US_Bank_Stadium_Interior.jpg",
+        "width": 9454,
+        "height": 3786,
+        "photographer": "Myotus",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "aspectRatio": 2.4971,
+        "captureDateSource": "14 August 2021, 16:03:41",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 28.8,
+          "notes": "2021 Vikings–Broncos preseason panorama with most of the field and filled seating. Wide aspect ratio needs substantial padding; foreground near the bottom."
+        },
+        "usageRestrictions": "Display unchanged. 2021 Vikings–Broncos preseason panorama with most of the field and filled seating. Wide aspect ratio needs substantial padding; foreground near the bottom.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing and event caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "preferred"
+      }
+    ],
     "sourceLeads": [],
-    "status": "missing",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "original source, attribution, license and full-frame visual inspection",
+        "result": "visually-verified",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama-US_Bank_Stadium_Interior.jpg"
       }
     ],
     "sport": "football"
@@ -762,13 +858,45 @@
       "Qwest Field"
     ],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:centurylink-field-panorama-2016-2-jpg",
+        "title": "CenturyLink Field panorama 2016 2.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:CenturyLink_Field_panorama_2016_2.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/CenturyLink_Field_panorama_2016_2.jpg",
+        "width": 7462,
+        "height": 3850,
+        "photographer": "kallerna",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "aspectRatio": 1.9382,
+        "captureDateSource": "24 December 2016 (according to Exif data)",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 8.3,
+          "notes": "Elevated Seahawks–Cardinals pregame panorama in 2016, with the flag ceremony, full field, and seating. Foreground spectators and a roof beam frame the edges."
+        },
+        "usageRestrictions": "Display unchanged. Elevated Seahawks–Cardinals pregame panorama in 2016, with the flag ceremony, full field, and seating. Foreground spectators and a roof beam frame the edges.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing and event caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "preferred"
+      }
+    ],
     "sourceLeads": [],
-    "status": "missing",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "original source, attribution, license and full-frame visual inspection",
+        "result": "visually-verified",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:CenturyLink_Field_panorama_2016_2.jpg"
       }
     ],
     "sport": "football"
@@ -783,13 +911,45 @@
       "Levi’s Stadium"
     ],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:levis-stadium-interior-02-dllu-jpg",
+        "title": "Levis Stadium interior 02 dllu.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Levis_Stadium_interior_02_dllu.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Levis_Stadium_interior_02_dllu.jpg",
+        "width": 8253,
+        "height": 5502,
+        "photographer": "Daniel Lu (User:dllu)",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "aspectRatio": 1.5,
+        "captureDateSource": "3 October 2020",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 15.6,
+          "notes": "Elevated diagonal view with the full field and empty seating, 2020; no game in progress."
+        },
+        "usageRestrictions": "Display unchanged. Elevated diagonal view with the full field and empty seating, 2020; no game in progress.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing and event caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "preferred"
+      }
+    ],
     "sourceLeads": [],
-    "status": "missing",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "original source, attribution, license and full-frame visual inspection",
+        "result": "visually-verified",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Levis_Stadium_interior_02_dllu.jpg"
       }
     ],
     "sport": "football"

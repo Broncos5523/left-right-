@@ -51,13 +51,45 @@
       "Camden Yards"
     ],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:orioleparkatcamdenyardssummer2025-jpg",
+        "title": "OrioleParkatCamdenYardsSummer2025.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:OrioleParkatCamdenYardsSummer2025.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/OrioleParkatCamdenYardsSummer2025.jpg",
+        "width": 4032,
+        "height": 3024,
+        "photographer": "Aspifi",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "aspectRatio": 1.3333,
+        "captureDateSource": "10 June 2025, 18:14:55",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 25,
+          "notes": "Wide 2025 Orioles–Tigers pregame interior, with the warehouse and diamond. Lower seats and near-field railing are visible."
+        },
+        "usageRestrictions": "Display unchanged. Wide 2025 Orioles–Tigers pregame interior, with the warehouse and diamond. Lower seats and near-field railing are visible.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing and event caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "preferred"
+      }
+    ],
     "sourceLeads": [],
-    "status": "missing",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "original source, attribution, license and full-frame visual inspection",
+        "result": "visually-verified",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:OrioleParkatCamdenYardsSummer2025.jpg"
       }
     ],
     "sport": "baseball"
@@ -581,6 +613,22 @@
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sutter_Health_Park_in_Sacramento%2C_CA.jpg",
         "status": "venue verified; aerial, not a qualifying seating-view photo",
         "usageRestrictions": "Not selected. Keep searching for current Athletics in-game interior."
+      },
+      {
+        "title": "Spenser Sembrat: 2026 Sutter Health Park from the stands",
+        "sourceUrl": "https://unsplash.com/photos/baseball-game-at-sutter-health-park-U0aBycOy5Ms",
+        "status": "licensed; in-venue landscape but obstructed and only partial field; excluded",
+        "license": "Unsplash License",
+        "licenseUrl": "https://unsplash.com/license",
+        "photographer": "Spenser Sembrat"
+      },
+      {
+        "title": "Spenser Sembrat: Sutter Health Park from behind home plate",
+        "sourceUrl": "https://unsplash.com/photos/baseball-game-at-sutter-health-park-EpGmLHQ0mvQ",
+        "status": "licensed portrait; current venue but wrong framing; excluded",
+        "license": "Unsplash License",
+        "licenseUrl": "https://unsplash.com/license",
+        "photographer": "Spenser Sembrat"
       }
     ],
     "status": "source-lead",
@@ -592,6 +640,16 @@
       {
         "type": "GitHub ballpark photo reverse-check",
         "result": "Oakland Coliseum photo is wrong venue; rights-checked Sacramento aerial excluded as a review candidate"
+      },
+      {
+        "type": "targeted missing venue research",
+        "result": "licensed; in-venue landscape but obstructed and only partial field; excluded",
+        "sourceUrl": "https://unsplash.com/photos/baseball-game-at-sutter-health-park-U0aBycOy5Ms"
+      },
+      {
+        "type": "targeted missing venue research",
+        "result": "licensed portrait; current venue but wrong framing; excluded",
+        "sourceUrl": "https://unsplash.com/photos/baseball-game-at-sutter-health-park-EpGmLHQ0mvQ"
       }
     ],
     "sport": "baseball"
@@ -604,13 +662,45 @@
     "venue": "Citizens Bank Park",
     "aliases": [],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:citizens-bank-park-panorama-jpg",
+        "title": "Citizens Bank Park panorama.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Citizens_Bank_Park_panorama.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Citizens_Bank_Park_panorama.jpg",
+        "width": 8592,
+        "height": 2936,
+        "photographer": "PLBechly",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "aspectRatio": 2.9264,
+        "captureDateSource": "15 September 2021, 18:09:46",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 39.3,
+          "notes": "Elevated panorama includes the full playing area and seating. Mostly empty stands, strong deck overhang and glare; substantial padding on a TV."
+        },
+        "usageRestrictions": "Display unchanged. Elevated panorama includes the full playing area and seating. Mostly empty stands, strong deck overhang and glare; substantial padding on a TV.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing and event caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate"
+      }
+    ],
     "sourceLeads": [],
-    "status": "missing",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "original source, attribution, license and full-frame visual inspection",
+        "result": "visually-verified",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Citizens_Bank_Park_panorama.jpg"
       }
     ],
     "sport": "baseball"
@@ -674,13 +764,45 @@
     "venue": "Petco Park",
     "aliases": [],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:petcoparkleftfieldpanoramaapr2009-jpg",
+        "title": "PetcoParkLeftFieldPanoramaApr2009.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PetcoParkLeftFieldPanoramaApr2009.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/PetcoParkLeftFieldPanoramaApr2009.jpg",
+        "width": 5180,
+        "height": 2050,
+        "photographer": "SD Dirk at https://www.flickr.com/photos/dirkhansen/",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "aspectRatio": 2.5268,
+        "captureDateSource": "12 April 2009",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 29.6,
+          "notes": "Elevated 2009 in-game panorama with the diamond, most of the outfield and seating. The near left-field edge is slightly outside the frame; older signage."
+        },
+        "usageRestrictions": "Display unchanged. Elevated 2009 in-game panorama with the diamond, most of the outfield and seating. The near left-field edge is slightly outside the frame; older signage.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing and event caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate"
+      }
+    ],
     "sourceLeads": [],
-    "status": "missing",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "original source, attribution, license and full-frame visual inspection",
+        "result": "visually-verified",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PetcoParkLeftFieldPanoramaApr2009.jpg"
       }
     ],
     "sport": "baseball"

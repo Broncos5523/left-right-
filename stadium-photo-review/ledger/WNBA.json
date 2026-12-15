@@ -73,13 +73,45 @@
     "venue": "Mohegan Sun Arena",
     "aliases": [],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:mohegan-sun-arena-june-20-2025-jpg",
+        "title": "Mohegan Sun Arena - June 20, 2025.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mohegan_Sun_Arena_-_June_20%2C_2025.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/80/Mohegan_Sun_Arena_-_June_20%2C_2025.jpg",
+        "width": 5712,
+        "height": 4284,
+        "photographer": "Sammythecat7",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "aspectRatio": 1.3333,
+        "captureDateSource": "20 June 2025, 19:33:42",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 25,
+          "notes": "Elevated view of both baskets and the court before a 2025 Connecticut Sun game, with packed seating. Slight foreground obstruction at bottom edge."
+        },
+        "usageRestrictions": "Display unchanged. Elevated view of both baskets and the court before a 2025 Connecticut Sun game, with packed seating. Slight foreground obstruction at bottom edge.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing and event caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "preferred"
+      }
+    ],
     "sourceLeads": [],
-    "status": "missing",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "original source, attribution, license and full-frame visual inspection",
+        "result": "visually-verified",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mohegan_Sun_Arena_-_June_20%2C_2025.jpg"
       }
     ],
     "sport": "basketball"
@@ -93,12 +125,23 @@
     "aliases": [],
     "conference": null,
     "candidates": [],
-    "sourceLeads": [],
-    "status": "missing",
+    "sourceLeads": [
+      {
+        "title": "College Park Center during UTA–Boise State warmups",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Interior_view_of_College_Park_Center.jpg",
+        "status": "historical shared venue; not Wings, only partial court; excluded from previews"
+      }
+    ],
+    "status": "source-lead",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "targeted missing venue research",
+        "result": "historical shared venue; not Wings, only partial court; excluded from previews",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Interior_view_of_College_Park_Center.jpg"
       }
     ],
     "sport": "basketball"
@@ -429,13 +472,56 @@
       "Rose Garden"
     ],
     "conference": null,
-    "candidates": [],
-    "sourceLeads": [],
-    "status": "missing",
+    "candidates": [
+      {
+        "id": "commons:portland-trail-blazers-moda-center-december-2025-09-jpg",
+        "title": "Portland Trail Blazers, Moda Center - December 2025 - 09.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portland_Trail_Blazers%2C_Moda_Center_-_December_2025_-_09.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Portland_Trail_Blazers%2C_Moda_Center_-_December_2025_-_09.jpg",
+        "width": 4032,
+        "height": 3024,
+        "photographer": "Another Believer",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "aspectRatio": 1.3333,
+        "captureDateSource": "18 December 2025, 19:50:22",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 25,
+          "notes": "Elevated full hardwood and both hoops in a 2025 Trail Blazers game. Correct shared arena but not the Portland Fire court or branding."
+        },
+        "usageRestrictions": "Display unchanged. Elevated full hardwood and both hoops in a 2025 Trail Blazers game. Correct shared arena but not the Portland Fire court or branding.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing and event caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate"
+      }
+    ],
+    "sourceLeads": [
+      {
+        "title": "Portland Fire gameday at Moda Center",
+        "sourceUrl": "https://fire.wnba.com/moda-center",
+        "status": "correct venue confirmation only; Fire-specific photo still needed"
+      }
+    ],
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "original source, attribution, license and full-frame visual inspection",
+        "result": "visually-verified",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portland_Trail_Blazers%2C_Moda_Center_-_December_2025_-_09.jpg"
+      },
+      {
+        "type": "targeted missing venue research",
+        "result": "correct venue confirmation only; Fire-specific photo still needed",
+        "sourceUrl": "https://fire.wnba.com/moda-center"
       }
     ],
     "sport": "basketball"

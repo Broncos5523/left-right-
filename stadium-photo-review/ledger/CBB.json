@@ -1239,13 +1239,24 @@
     "aliases": [],
     "conference": "ASUN",
     "candidates": [],
-    "sourceLeads": [],
-    "status": "missing",
+    "sourceLeads": [
+      {
+        "title": "Bellarmine official Knights Hall facility gallery",
+        "sourceUrl": "https://athletics.bellarmine.edu/sports/2009/9/8/Knights%20Hall.aspx",
+        "status": "venue confirmation; no open photo license established"
+      }
+    ],
+    "status": "source-lead",
     "researchAttempts": [
       {
         "type": "consolidated metadata and framing audit",
         "artifactId": 16929966457,
         "result": "missing"
+      },
+      {
+        "type": "targeted missing venue research",
+        "result": "venue confirmation; no open photo license established",
+        "sourceUrl": "https://athletics.bellarmine.edu/sports/2009/9/8/Knights%20Hall.aspx"
       }
     ],
     "sport": "basketball"
@@ -1259,13 +1270,24 @@
     "aliases": [],
     "conference": "ASUN",
     "candidates": [],
-    "sourceLeads": [],
-    "status": "missing",
+    "sourceLeads": [
+      {
+        "title": "FGCU shows renovated Alico Arena court",
+        "sourceUrl": "https://fgcuathletics.com/news/2025/6/20/general-fgcu-unveils-new-look-for-alico-arena-court.aspx",
+        "status": "venue/current court confirmation; no open photo license established"
+      }
+    ],
+    "status": "source-lead",
     "researchAttempts": [
       {
         "type": "consolidated metadata and framing audit",
         "artifactId": 16929966457,
         "result": "missing"
+      },
+      {
+        "type": "targeted missing venue research",
+        "result": "venue/current court confirmation; no open photo license established",
+        "sourceUrl": "https://fgcuathletics.com/news/2025/6/20/general-fgcu-unveils-new-look-for-alico-arena-court.aspx"
       }
     ],
     "sport": "basketball"
