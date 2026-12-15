@@ -17,7 +17,7 @@ export function model(data,league,id){
  const plays=raw.filter(p=>txt(p.text));
  const latest=plays.at(-1);
  const situation=c.situation||data.situation||{};
- const result={league,surface:leagues[league][2],id:String(id),teams:teams.map(team),phase,clock:txt(status.type?.shortDetail)||txt(status.displayClock)||'—',venue:txt(data.gameInfo?.venue?.fullName||c.venue?.fullName),latest:live||phase==='post'?txt(latest?.text)||'Waiting for reported plays':'Scheduled matchup',recent:live||phase==='post'?plays.slice(-3,-1).reverse().map(p=>txt(p.text)):[],detail:'',baseState:null,counts:null,position:null,shot:null,ballSpot:null,featured:[],playId:latest?.id==null?null:String(latest.id),scoring:latest?.scoringPlay===true&&latest?.id!=null&&latest?.team?.id!=null?{id:String(latest.id),teamId:String(latest.team.id)}:null};
+ const result={league,surface:leagues[league][2],id:String(id),teams:teams.map(team),phase,clock:txt(status.type?.shortDetail)||txt(status.displayClock)||'—',venue:txt(data.gameInfo?.venue?.fullName||c.venue?.fullName),latest:live||phase==='post'?txt(latest?.text)||'Waiting for reported plays':'Scheduled matchup',recent:live||phase==='post'?plays.slice(-3,-1).reverse().map(p=>txt(p.text)):[],detail:'',baseState:null,counts:null,position:null,shot:null,ballSpot:null,featured:[],lineups:[null,null],playId:latest?.id==null?null:String(latest.id),scoring:latest?.scoringPlay===true&&latest?.id!=null&&latest?.team?.id!=null?{id:String(latest.id),teamId:String(latest.team.id)}:null};
  if(result.surface==='field'&&live){
   result.detail=txt(situation.downDistanceText||situation.shortDownDistanceText)||'Down and distance unavailable';
   // Only reported team-relative yard line text; no invented physical orientation.
@@ -25,6 +25,7 @@ export function model(data,league,id){
  }
  if(result.surface==='court'&&(live||phase==='post')){
   result.shot=shotLocation(latest,result.teams);
+  if(live)result.lineups=reportedFive(data,result.teams);
   result.detail=result.shot?'Latest field-goal location · team-side schematic':'Play-by-play · no coordinates for latest play';
  }
  if(result.surface==='field'&&live)result.ballSpot=fieldSpot(result.position,result.teams);
@@ -84,4 +85,25 @@ export function playAthletes(p,data,teams){
   if(out.length===4)break;
  }
  return out;
+}
+
+/* Same explicit active-player rule as the locked Analytics current-five view.
+   Never substitute starters, minute leaders or guessed players for a missing five. */
+export function reportedFive(data,teams){
+ const boxes=list(data.boxscore?.players);
+ const sides=teams.map(t=>{
+  const box=boxes.find(b=>String(b.team?.id||'')===t.id),rows=new Map();
+  for(const group of list(box?.statistics))for(const row of list(group.athletes)){
+   const a=row.athlete,id=String(a?.id||'');if(!id)continue;
+   const old=rows.get(id)||{a:{},active:false,dnp:false};
+   old.a={...old.a,...a};old.active||=row.active===true||a.active===true;old.dnp||=row.didNotPlay===true;
+   rows.set(id,old);
+  }
+  const active=[...rows.entries()].filter(([,r])=>r.active&&!r.dnp);
+  if(active.length!==5)return null;
+  const players=active.map(([id,r])=>({id,name:txt(r.a.displayName||r.a.fullName||r.a.shortName),jersey:txt(r.a.jersey),headshot:typeof r.a.headshot?.href==='string'&&/^https:\/\/a\.espncdn\.com\//i.test(r.a.headshot.href)?r.a.headshot.href:''}));
+  return players.every(p=>p.name)?players:null;
+ });
+ if(sides.every(Boolean)&&sides[0].some(a=>sides[1].some(b=>a.id===b.id)))return [null,null];
+ return sides;
 }
