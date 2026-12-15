@@ -42,9 +42,10 @@ jobs:
           const source=fs.readFileSync('game-wall-v41-remote.js','utf8');
           const picker=source.slice(source.indexOf('(function installGtaGalleryPicker'),source.indexOf('// Broncos Legends uses'));
           let targets=[],mode='random',sent,click,markup;
-          const dom={getElementById(id){if(id==='liveModalSend')return {addEventListener(type,fn){click=fn}};return {};},querySelectorAll(sel){return sel.includes('[data-gallery-target]:checked')?targets.map(galleryTarget=>({dataset:{galleryTarget}})):[];},querySelector(){return {value:mode}}};
-          const context={window:{ManCaveBridge:{openLibraryBoard(){return false}}},document:dom,liveModalBase(title,desc,html){markup=html;return true},boardDestinationTiles(items,attr){return items.map(i=>i[0]).join(',')+' '+attr},submitBridgeModal(patch){sent=JSON.parse(JSON.stringify(patch))},Date};
-          vm.runInNewContext(picker,context);
+          const status={textContent:''},calls=[],events=[];const hardware={async request(id,key){calls.push([id,key]);return {id,key}},async waitForReceipt(req){return req.key==='Apps'?{status:'accepted',apps:[{name:'GLANCE Zone',id:'12345'}]}:{status:'accepted'}}};
+          const dom={getElementById(id){if(id==='liveModalSend')return {addEventListener(type,fn){click=fn}};if(id==='liveModalStatus')return status;return {};},querySelectorAll(sel){return sel.includes('[data-gallery-target]:checked')?targets.map(galleryTarget=>({dataset:{galleryTarget}})):sel.includes('[data-glance-target]:checked')?targets.map(glanceTarget=>({dataset:{glanceTarget}})):[];},querySelector(){return {value:mode}}};
+          const context={window:{ManCaveBridge:{openLibraryBoard(){return false}},dispatchEvent(e){events.push(e.detail.device)}},CustomEvent:class{constructor(type,opts){this.detail=opts.detail}},hardware,document:dom,liveModalBase(title,desc,html){markup=html;return true},boardDestinationTiles(items,attr){return items.map(i=>i[0]).join(',')+' '+attr},submitBridgeModal(patch){sent=JSON.parse(JSON.stringify(patch))},Date};
+          vm.runInNewContext(picker.replace("import('./hardware-device-client.mjs?v=20261215-chill')",'Promise.resolve(hardware)'),context);
           assert.equal(context.window.ManCaveBridge.openLibraryBoard('gta-gallery'),true);
           assert.match(markup,/left,right,analytics data-gallery-target/);
           for(const selection of [['left'],['right'],['analytics'],['left','right'],['left','analytics'],['right','analytics'],['left','right','analytics']]){
@@ -57,6 +58,11 @@ jobs:
           targets=['left','analytics'];click();assert.equal(sent.left.view,'static');assert.equal(sent.analytics.map,'leonida');
           assert.equal(context.window.ManCaveBridge.openLibraryBoard('glance-zone'),true);
           assert.match(markup,/left-19,right-19,apple-tv data-glance-target/);
+          for(const selection of [['left-19'],['right-19'],['apple-tv'],['left-19','right-19','apple-tv']]){
+            targets=selection;calls.length=0;events.length=0;await click();
+            assert.deepEqual(events,selection);
+            assert.deepEqual(calls,selection.flatMap(id=>id==='apple-tv'?[[id,'Glance']]:[[id,'Apps'],[id,'Launch:12345']]));
+          }
           const server=spawn('python3',['-m','http.server','8765']);
           let browser;
           try {
