@@ -1,0 +1,70 @@
+{
+  "sourceArtifact": 16929966457,
+  "sourceDigest": "4a5475ff3c0dffa3a089f6d87dfa5de187e85ff6ebffe5a63e97ac7e2bd04039",
+  "approvalPolicy": "Review only; no production deployment. College IDs are local stable identifiers, not provider IDs.",
+  "leagues": {
+    "CFB": {
+      "venues": 185,
+      "metadataQualified": 11,
+      "sourceLeadOnly": 150,
+      "missing": 24,
+      "visuallyVerifiedVenues": 0,
+      "productionApproved": 0,
+      "withCandidateRecords": 161
+    },
+    "CBB": {
+      "venues": 366,
+      "metadataQualified": 10,
+      "sourceLeadOnly": 167,
+      "missing": 189,
+      "visuallyVerifiedVenues": 0,
+      "productionApproved": 0,
+      "withCandidateRecords": 177
+    },
+    "NBA": {
+      "venues": 30,
+      "metadataQualified": 3,
+      "sourceLeadOnly": 8,
+      "missing": 19,
+      "visuallyVerifiedVenues": 3,
+      "productionApproved": 0,
+      "withCandidateRecords": 3
+    },
+    "NFL": {
+      "venues": 32,
+      "metadataQualified": 0,
+      "sourceLeadOnly": 10,
+      "missing": 22,
+      "visuallyVerifiedVenues": 0,
+      "productionApproved": 0,
+      "withCandidateRecords": 1
+    },
+    "MLB": {
+      "venues": 30,
+      "metadataQualified": 2,
+      "sourceLeadOnly": 5,
+      "missing": 23,
+      "visuallyVerifiedVenues": 2,
+      "productionApproved": 0,
+      "withCandidateRecords": 2
+    },
+    "WNBA": {
+      "venues": 15,
+      "metadataQualified": 0,
+      "sourceLeadOnly": 8,
+      "missing": 7,
+      "visuallyVerifiedVenues": 0,
+      "productionApproved": 0,
+      "withCandidateRecords": 0
+    },
+    "NHL": {
+      "venues": 32,
+      "metadataQualified": 3,
+      "sourceLeadOnly": 29,
+      "missing": 0,
+      "visuallyVerifiedVenues": 0,
+      "productionApproved": 0,
+      "withCandidateRecords": 3
+    }
+  }
+}

@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Stadium Photo Review | Man Cave Sports Book</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a111a;color:#eef5ff;font:16px system-ui}main{max-width:1000px;margin:auto;padding:16px}h1{margin:.15em 0}.k{color:#84ebd6;font-size:12px;letter-spacing:.16em}.muted{color:#bbcadb}.controls,.actions{display:flex;flex-wrap:wrap;gap:8px}.controls label{flex:1 1 130px}.controls select{display:block;width:100%;margin-top:4px}select,button{min-height:44px;font:inherit;border:1px solid #49627d;border-radius:8px;background:#16273a;color:#eef5ff;padding:8px}a{color:#98d6ff;overflow-wrap:anywhere}section,article{margin:16px 0;padding:12px;border:1px solid #3b526b;border-radius:12px;background:#111e2c;overflow-wrap:anywhere}article{background:#152436}.frame{aspect-ratio:16/9;background:#000;width:100%;display:grid;place-items:center}.frame img{width:100%;height:100%;min-height:0;object-fit:contain;object-position:center;display:block}summary{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #84ebd6}.active{border-color:#84ebd6;color:#84ebd6}.error{color:#ffc18c}
+</style>
+<main><p class="k">MAN CAVE SPORTS BOOK / TOP-LEFT TV</p><h1>Venue Photo Review</h1><p class="muted">Complete photos, no crop. Decisions stay on this browser until exported. Nothing here publishes a photo or changes a TV.</p>
+<div class="controls">
+<label>League<select id="league"></select></label>
+<label id="confWrap">Conference<select id="conf"></select></label>
+<label>Team or school<select id="team"></select></label>
+<label>Show<select id="filter"><option value="all">All venues</option><option value="unresolved">Missing rights-checked preview</option><option value="missing">No candidate or lead</option><option value="verified">Visually verified candidates</option><option value="decided">Your review decisions</option></select></label>
+</div><p id="status" role="status"></p><button id="export">Copy review decisions</button><div id="views"></div></main>
+<script>
+const base=new URL('./ledger/',location.href), names={NFL:'NFL',NBA:'NBA',MLB:'MLB',WNBA:'WNBA',NHL:'NHL',CFB:'NCAA Football',CBB:'NCAA Men’s Basketball'};
+const get=id=>document.getElementById(id),league=get('league'),conf=get('conf'),team=get('team'),filter=get('filter'),view=get('views'),status=get('status');
+const key='mcsb-photo-review-v1',safe=url=>{try{const u=new URL(url);return u.protocol==='https:'?u.href:null}catch{return null}};
+const e=(p,tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;p.append(n);return n};
+const action=(p,text,fn)=>{const n=e(p,'button',text);n.type='button';n.onclick=fn;return n};
+function link(p,label,url){if(!url||!safe(url))return;const a=e(p,'a',label);a.href=safe(url);a.target='_blank';a.rel='noopener noreferrer';return a}
+function opts(node,choices){node.replaceChildren(...choices.map(([v,t])=>new Option(t,v)))}
+let decisions={};let persistent=true;try{decisions=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{persistent=false}
+let manifests,rows=[],seq=0,cap=10;const cache=new Map();
+const read=async name=>{const r=await fetch(new URL(name+'.json',base));if(!r.ok)throw Error('Could not load '+name);return r.json()};
+function decided(d){return Object.values(decisions).some(x=>x.venueId===d.id)}
+function record(d,c,state){
+ if(state==='approve'&&c.status==='excluded')return;
+ decisions[d.id+':'+c.id]={venueId:d.id,league:d.league,team:d.team,venue:d.venue,candidateId:c.id,sourceUrl:c.sourceUrl,decision:state,productionApproved:false,at:new Date().toISOString()};
+ try{localStorage.setItem(key,JSON.stringify(decisions))}catch{persistent=false}paint();
+}
+function photo(d,c,p){
+ const box=e(p,'article');e(box,'h3',c.title);
+ const frameUrl=safe(c.imageUrl);
+ if(frameUrl&&c.status!=='source-lead'){
+  const frame=e(box,'div',null,'frame'),im=e(frame,'img');im.loading='lazy';im.alt='Candidate photograph for '+d.venue;im.src=frameUrl;im.referrerPolicy='no-referrer';
+  im.onerror=()=>{frame.remove();e(box,'p','Photo preview unavailable. Open the source to inspect it.','error')};
+ }
+ e(box,'p',[c.status,c.width&&c.height?c.width+' × '+c.height:null,c.aspectRatio?c.aspectRatio+' : 1':null,c.photographer,c.license].filter(Boolean).join(' · '));
+ if(c.quality)e(box,'p',typeof c.quality==='string'?c.quality:(c.quality.paddingPercent==null?'Framing not measured':c.quality.paddingPercent+'% padding on a 16:9 TV'),'muted');
+ e(box,'p','Venue: '+c.venueVerification+' · Playing surface: '+c.playingSurfaceVerification,'muted');e(box,'p',c.usageRestrictions,'muted');
+ link(box,'Original source and license',c.sourceUrl);
+ const line=e(box,'p',null,'actions'),previous=decisions[d.id+':'+c.id]?.decision;
+ for(const [state,label] of [['approve','Approve photo'],['reject','Reject'],['replace','Find replacement']]){
+   const b=action(line,label,()=>record(d,c,state));if(state==='approve'&&(!frameUrl||c.status==='excluded'||c.status==='source-lead'))b.disabled=true;
+   b.setAttribute('aria-pressed',String(previous===state));if(previous===state)b.className='active';
+ }
+ if(previous)e(box,'p','Your decision: '+previous+' · review only','muted');
+}
+function selected(ignoreTeam=false){return rows.filter(d=>(!conf.value||d.conference===conf.value)&&(ignoreTeam||!team.value||d.team===team.value))}
+function paint(){
+ if(!manifests)return;
+ const matches=selected().filter(d=>filter.value==='all'||(filter.value==='unresolved'&&d.status!=='metadata-qualified')||(filter.value==='missing'&&d.status==='missing')||(filter.value==='verified'&&d.candidates.some(c=>c.status==='visually-verified'))||(filter.value==='decided'&&decided(d)));
+ const tally=selected(true),qualified=tally.filter(d=>d.status==='metadata-qualified').length,vis=tally.filter(d=>d.candidates.some(c=>c.status==='visually-verified')).length;
+ status.textContent=qualified+'/'+tally.length+' venues with usable preview metadata ('+(tally.length?Math.round(100*qualified/tally.length):0)+'%) · '+vis+' visually verified · '+tally.filter(d=>d.candidates.length||d.sourceLeads.length).length+' with candidates or leads · '+matches.length+' shown. '+(persistent?'':'Browser storage unavailable; copy decisions before leaving.');
+ view.replaceChildren();if(!matches.length)e(view,'p','No venues match these filters.');
+ for(const d of matches.slice(0,cap)){
+  const card=e(view,'section');e(card,'h2',d.venue);
+  e(card,'p',[d.team,d.conference,d.status].filter(Boolean).join(' · '),'muted');
+  if(d.aliases.length)e(card,'p','Former names: '+d.aliases.join(', '),'muted');
+  for(const c of d.candidates)photo(d,c,card);
+  if(d.status!=='metadata-qualified')e(card,'p','No qualifying photograph confirmed for this venue.');
+  if(d.sourceLeads.length){const details=e(card,'details');e(details,'summary','Source leads ('+d.sourceLeads.length+')');for(const s of d.sourceLeads){const p=e(details,'p');link(p,s.title,s.sourceUrl);e(p,'span',' · '+s.status+(s.details?.section?' · section '+s.details.section+', row '+s.details.row+', seat '+s.details.seat+' · '+s.details.author:''));}}
+ }
+ if(matches.length>cap)action(view,'Show more venues',()=>{cap+=10;paint()});
+}
+function teams(){opts(team,[['','All teams'],...[...new Set(selected(true).map(d=>d.team))].sort().map(n=>[n,n])]);cap=10;paint()}
+async function selectLeague(){
+ const t=++seq;status.textContent='Loading venue inventory…';view.replaceChildren();
+ const l=league.value;try{if(!cache.has(l))cache.set(l,await read(l));if(t!==seq)return;
+ rows=cache.get(l);const groups=[...new Set(rows.map(d=>d.conference).filter(Boolean))].sort();
+ get('confWrap').hidden=!groups.length;opts(conf,[['','All conferences'],...groups.map(x=>[x,x])]);teams();
+ }catch(err){if(t===seq)status.textContent=err.message;}
+}
+get('export').onclick=async()=>{const json=JSON.stringify({reviewOnly:true,decisions:Object.values(decisions)},null,2);try{await navigator.clipboard.writeText(json);status.textContent='Copied '+Object.keys(decisions).length+' review decisions.'}catch{const t=e(view,'textarea',json);t.value=json;t.setAttribute('aria-label','Review decisions JSON');t.focus();t.select()}};
+league.onchange=selectLeague;conf.onchange=teams;team.onchange=filter.onchange=()=>{cap=10;paint()};
+(async()=>{try{manifests=await read('manifest');opts(league,Object.entries(names));await selectLeague()}catch(err){status.textContent=err.message}})();
+</script></html>
