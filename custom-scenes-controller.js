@@ -14,7 +14,7 @@ const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>'
 function render(){
  const node=document.getElementById('customScenes');if(!node)return;
  const selected=activeScene(),scene=catalog.get(selected),loaded=sides.filter(side=>receipts[side]?.scene?.stage==='loaded'&&receipts[side].scene.transitionId===assignments[side]?.transitionId&&receipts[side].scene.scene===selected).length;
- const status=message||(!user||user.isAnonymous?'Connect your controller to enable scenes.':ready.size!==3||!clockReady?'Loading your display assignments…':scene?scene.label+' · '+loaded+'/3 receivers report artwork loaded.':selected==='gta6'?'GTA VI 19-photo slideshow assigned to both wings and Leonida map to the 32″ Analytics Center.':'Choose a scene to configure your displays.');
+ const status=message||(!user||user.isAnonymous?'Connect your controller to enable scenes.':ready.size!==3||!clockReady?'Loading your display assignments…':scene?scene.label+' · '+loaded+'/3 receivers report artwork loaded.':selected==='gta6'?'GTA VI 21-photo slideshow assigned to both wings and Leonida map to the 32″ Analytics Center.':'Choose a scene to configure your displays.');
  node.className='customScenes';node.innerHTML='<h2>Custom Scenes</h2><p>Each scene uses its approved display assignments.</p><div class="customSceneGrid">'+[
  {id:'game-time',label:'Game Time',image:'game-time',navigate:true},
  {id:'nfl-game-day',label:'NFL Game Day',image:'nfl-game-day',navigate:true},
@@ -60,7 +60,7 @@ async function selectGta(){
   }
   const now=Math.round(Date.now()+clockOffset);
   await update(ref(db,'screens'),{left:{type:'gta-gallery',view:'random',seconds:7,updatedAt:now},right:{type:'gta-gallery',view:'random',seconds:7,updatedAt:now},analytics:{type:'gta-map',map:'leonida',updatedAt:now}});
-  message='GTA VI 19-photo slideshow sent to both wings and Leonida map to the 32″ Analytics Center. Cable assignments unchanged.';message+=await requestSceneHardware('gta6');try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(false);}catch(e){message+=' FX not changed: '+e.message;}
+  message='GTA VI 21-photo slideshow sent to both wings and Leonida map to the 32″ Analytics Center. Cable assignments unchanged.';message+=await requestSceneHardware('gta6');try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(false);}catch(e){message+=' FX not changed: '+e.message;}
  }catch(e){message=String(e?.message||e)}finally{busy=false;render()}
 }
 async function restoreLayout(){

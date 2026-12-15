@@ -16,7 +16,7 @@ const art={
  wrestling:['inside-squared-circle-portrait.png','inside-squared-circle-banner.jpg'],
  'broncos-legends':[null,'broncos-legends-banner.png'],
  'broncos-greatest-moments':[null,'broncos-greatest-moments-banner.jpg'],
- 'gta-leonida-map':[null,'../gta-vi/leonida-map-approved.png']
+ 'gta-leonida-map':[null,'gta-vi-custom-landscape.webp']
 };
 const scenes={'first-amendment-audits':'Time to Audit','watch-wwe':'Wrestling','xbox-and-chill':'Xbox & Chill','nba-2k27':'NBA 2K27','play-madden':'Madden 27'};
 const state={}, games=new Map(), pendingGames=new Set(), storage='mcsb-native-wall-readback-v1';

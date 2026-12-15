@@ -149,6 +149,9 @@ jobs:
               assert.ok((await img.getAttribute('src')).endsWith(path));
               await page.waitForFunction(({key})=>{const im=document.querySelector('#ccApproved .tv.'+key+' .screen img');return im?.complete&&im.naturalWidth>0},{key});
             }
+            await page.evaluate(()=>window.dispatchEvent(new CustomEvent('man-cave-board-update',{detail:{side:'analytics',label:'GTA VI · Leonida Map',assignment:{type:'gta-map',map:'leonida'}}})));
+            assert.match(await page.locator('#ccApproved .tv.analytics .screen img').getAttribute('src'),/gta-vi-custom-landscape\.webp$/);
+            await page.waitForFunction(()=>{const im=document.querySelector('#ccApproved .tv.analytics .screen img');return im?.complete&&im.naturalWidth>0});
             assert.deepEqual(errors,[]);
             console.log('Native staging offline navigation and original module inventory passed');
           } finally {await browser?.close();server.kill()}
