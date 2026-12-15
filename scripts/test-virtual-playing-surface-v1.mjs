@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {leagues,normalizeLeague,assignment,model,scoringChange} from '../virtual-playing-surface-model-v1.mjs';
+import {leagues,normalizeLeague,assignment,model,scoringChange,shotLocation,fieldSpot,playAthletes} from '../virtual-playing-surface-model-v1.mjs';
 const fixture=(state='in',situation={})=>({header:{id:'123456',competitions:[{competitors:[{homeAway:'home',team:{id:'2',displayName:'Home',abbreviation:'H'},score:'7'},{homeAway:'away',team:{id:'1',displayName:'Away',abbreviation:'A'},score:'0'}],status:{type:{state,shortDetail:'TEST'}},situation}]},plays:[{text:'Older play'},{text:'Latest play'}]});
 assert.equal(normalizeLeague('NCAAF'),'CFB');assert.equal(normalizeLeague('NCAAB'),'CBB');
 for(const l of Object.keys(leagues)){const m=model(fixture(),l,'123456');assert.equal(m.teams[0].id,'1');assert.equal(m.teams[1].id,'2');assert.equal(m.latest,'Latest play');assert.equal(m.surface,leagues[l][2]);assert.equal(m.position,null);assert.equal(m.baseState,null);assert.equal(model(fixture('pre'),l,'123456').latest,'Scheduled matchup');assert.throws(()=>model(fixture(),l,'999999'));assert.deepEqual(assignment({type:'analytics',eventId:'123456',league:l}),{id:'123456',league:l})}
@@ -27,3 +27,20 @@ assert.equal(scoringChange(p,{...n,teams:n.teams.map(t=>({...t,score:'7'}))}),nu
 const d=fixture();delete d.plays;d.drives={current:{plays:[{id:'5',text:'Drive play'}]}};
 assert.equal(model(d,'NFL','123456').latest,'Drive play');
 console.log('PASS: scoring identity, no initial replay, game switch, non-live and football drive fixtures');
+
+const t=[{id:'1',abbr:'DEN'},{id:'2',abbr:'NE'}];
+const shot={shootingPlay:true,scoringPlay:true,coordinate:{x:25,y:12},team:{id:'1'},text:'Player makes jumper'};
+assert.deepEqual(shotLocation(shot,t),{x:25,y:12,side:0,made:true});
+assert.equal(shotLocation({...shot,text:'Player makes free throw'},t),null);
+assert.equal(shotLocation({...shot,coordinate:{x:null,y:12}},t),null);
+assert.equal(shotLocation({...shot,coordinate:{x:51,y:12}},t),null);
+assert.equal(shotLocation({...shot,team:{id:'3'}},t),null);
+assert.equal(shotLocation({...shot,scoringPlay:undefined},t),null);
+assert.deepEqual(fieldSpot('DEN 35',t),{yard:35,side:0,fromAwayEnd:35});
+assert.deepEqual(fieldSpot('NE 20',t),{yard:20,side:1,fromAwayEnd:80});
+assert.equal(fieldSpot('DEN 55',t),null);
+assert.equal(fieldSpot('50',t),null);
+const ap={participants:[{athlete:{id:'10'},type:'shooter'},{athlete:{id:'10'}},{athlete:{id:'11'}}]};
+const ad={boxscore:{players:[{team:{id:'1'},statistics:[{athletes:[{athlete:{id:'10',displayName:'Test Player',jersey:'4',headshot:{href:'https://a.espncdn.com/test.png'}}}]}]}]}};
+assert.deepEqual(playAthletes(ap,ad,t),[{id:'10',name:'Test Player',side:0,role:'shooter',jersey:'4',headshot:'https://a.espncdn.com/test.png'}]);
+console.log('PASS: coordinate limits, free-throw exclusion, team-relative yard lines and reconciled participant identity');
