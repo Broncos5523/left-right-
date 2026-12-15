@@ -1,5 +1,8 @@
 // Confirmed scene subset, using the original local bridge endpoint mappings.
 // No invented main-TV input switching or Xbox app launches.
+import {launchInstalledRokuApp} from './hardware-roku-apps.mjs';
+const rokuAddresses=Object.freeze({left19:'192.168.4.43',right19:'192.168.4.44',right65:'192.168.4.39'});
+const rokuAppIds=Object.freeze({glance:'883742',xfinity:'123132',youtube:'837'});
 import {executeXboxCommand} from './hardware-xbox-network-adapter.mjs';
 const sceneGames=Object.freeze({'nba-2k27':'9N3D82TFF6C4','play-madden':'9NJ6F163VF8C','gta6':'9NL3WWNZLZZN'});
 const xboxScenes=new Set(['xbox-and-chill','nba-2k27','play-madden','gta6','watch-wwe']);
@@ -26,12 +29,20 @@ export async function executeSceneRequest(request,{uid,now=Date.now(),seen,token
  const steps=[];
  for(const step of sceneSteps(request.scene)){
   try{
+   if(step.path==='/roku'){
+    const ip=rokuAddresses[step.body.device],app=rokuAppIds[step.body.app];
+    if(!ip||!app)throw Error('Unmapped scene Roku or app');
+    const result=await launchInstalledRokuApp(ip,app,fetcher);
+    if(result.status!=='accepted')throw Error('Roku launch not acknowledged');
+    steps.push({label:step.label,status:'accepted',verified:false});
+    continue;
+   }
    const response=await fetcher('http://127.0.0.1:8787'+step.path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(step.body),redirect:'error',signal:AbortSignal.timeout(25000)});
    if(!response.ok)throw Error('Local bridge HTTP '+response.status);
    const v=await response.json();
    if(step.path==='/command'&&v?.accepted!==true)throw Error('No Harmony acknowledgment');
    if(step.path==='/onn/launch'&&v?.onn?.launchSent!==true)throw Error('No board launch acknowledgment');
-   if((step.path==='/tcl'||step.path==='/roku')&&typeof v?.message!=='string')throw Error('No device acknowledgment');
+   if(step.path==='/tcl'&&typeof v?.message!=='string')throw Error('No device acknowledgment');
    steps.push({label:step.label,status:'accepted',verified:v?.verified===true});
   }catch(e){steps.push({label:step.label,status:'failed',verified:false,message:String(e.message).slice(0,120)})}
  }
