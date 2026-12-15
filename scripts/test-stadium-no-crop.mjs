@@ -21,8 +21,10 @@ try{
    await p.waitForFunction(()=>document.querySelector('#stadium').dataset.photoDimensions);
    for(const viewport of [{width:1920,height:1080},{width:3840,height:2160},{width:390,height:844}]){
     await p.setViewportSize(viewport);
+    // Resize dispatch and layout occur asynchronously; wait for the exact fitted stage.
+    await p.waitForFunction(({width,height})=>{const r=document.querySelector('#stadium').getBoundingClientRect(),scale=Math.min(width/1600,height/900);return Math.abs(r.width-1600*scale)<.1&&Math.abs(r.height-900*scale)<.1&&Math.abs(r.left-(width-r.width)/2)<.1&&Math.abs(r.top-(height-r.height)/2)<.1},viewport);
     const v=await p.locator('#stadium').evaluate(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return {size:s.backgroundSize,position:s.backgroundPosition,repeat:s.backgroundRepeat,dim:el.dataset.photoDimensions,ratio:r.width/r.height,w:r.width,h:r.height}});
-    assert.equal(v.size,'contain');assert.equal(v.position,'50% 50%');assert.equal(v.repeat,'no-repeat');assert.equal(v.dim,w+'x'+h);assert.ok(Math.abs(v.ratio-16/9)<.001);assert.ok(v.w<=viewport.width+.01&&v.h<=viewport.height+.01);
+    assert.equal(v.size,'contain');assert.equal(v.position,'50% 50%');assert.equal(v.repeat,'no-repeat');assert.equal(v.dim,w+'x'+h);assert.ok(Math.abs(v.ratio-16/9)<.001);assert.ok(v.w<=viewport.width+.1&&v.h<=viewport.height+.1,JSON.stringify({v,viewport}));
    }
   }else{await p.locator('.demo').filter({hasText:'VENUE PHOTO UNAVAILABLE'}).waitFor();assert.equal(await p.locator('#stadium').evaluate(el=>getComputedStyle(el).backgroundImage),'none');}
   assert.deepEqual(errors,[]);console.log('PASS photo '+w+'x'+h+' full-frame policy');await context.close();
