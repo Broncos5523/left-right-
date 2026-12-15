@@ -1,0 +1,73 @@
+{
+  "asOf": "2026-12-15",
+  "previousResearch": "venue-research/missing-venues-targeted-20261215.json",
+  "status": "All four final venue galleries located; individual image selection and display-mode approval pending",
+  "license": {
+    "source": "https://aviewfrommyseat.com/legal/terms_of_service/",
+    "section": "6.1.2",
+    "conditions": [
+      "Use only if not a Competitive Business",
+      "Link to original content wherever reasonably practicable",
+      "Do not edit or modify the photo",
+      "No sublicensing; do not relicense"
+    ],
+    "implementation": "Unmodified photo with aspect-ratio-preserving containment, no crop, filter or overlaid text; adjacent source link. Do not automatically promote into current cropped/shaded design."
+  },
+  "venues": [
+    {
+      "team": "ATL",
+      "venue": "Gateway Center Arena",
+      "gallery": "https://aviewfrommyseat.com/team/Atlanta%2BDream/Gateway%2BCenter%2BArena/",
+      "candidate": {
+        "match": "Atlanta Dream vs Phoenix Mercury",
+        "section": "103",
+        "row": "F",
+        "seat": "12",
+        "author": "anonymous"
+      },
+      "alternate": "https://www.stadiumjourney.com/stadiums/gateway-center-arena-at-college-park-atlanta-dream"
+    },
+    {
+      "team": "LV",
+      "venue": "Michelob ULTRA Arena",
+      "gallery": "https://aviewfrommyseat.com/team/Las%2BVegas%2BAces/Michelob%2BUltra%2BArena/",
+      "candidate": {
+        "match": "Las Vegas Aces vs Minnesota Lynx",
+        "section": "204",
+        "row": "j",
+        "seat": "15",
+        "author": "Ellzy"
+      },
+      "alternate": "https://www.stadiumjourney.com/stadiums/michelob-ultra-arena-las-vegas-aces"
+    },
+    {
+      "team": "PHX",
+      "venue": "Mortgage Matchup Center",
+      "gallery": "https://aviewfrommyseat.com/team/Phoenix%2BMercury/Mortgage%2BMatchup%2BCenter/",
+      "candidate": {
+        "match": "Phoenix Mercury vs Seattle Storm",
+        "section": "107",
+        "row": "28",
+        "seat": "3",
+        "author": "Tango"
+      },
+      "alternate": "https://www.reutersconnect.com/item/wnba-new-york-liberty-at-phoenix-mercury/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX01UMVVTQVRPREFZMjk0OTU2MDQ"
+    },
+    {
+      "team": "TOR",
+      "venue": "Coca-Cola Coliseum",
+      "gallery": "https://aviewfrommyseat.com/team/Toronto%2BTempo/Coca-Cola%2BColiseum/",
+      "candidate": {
+        "match": "Toronto Tempo vs Dallas Wings",
+        "section": "109",
+        "row": "6",
+        "seat": "1",
+        "author": "msophia8",
+        "description": "Contributor describes full court view"
+      },
+      "alternate": "https://www.gettyimages.co.uk/detail/news-photo/wide-view-of-the-court-before-the-preseason-game-between-news-photo/2273946826"
+    }
+  ],
+  "visualApproved": 0,
+  "productionInstalled": 0
+}
