@@ -25,7 +25,7 @@ test('sports room uses loopback and reports partial, never claims Xbox power cha
  const calls=[];const request=makeRequest('nfl-game-day',uid,now,id);
  const options={uid,now,token,seen:new Map(),fetcher:async(url,opts)=>{if(url.includes(':8060/')){calls.push([url,null]);return rokuResponse(url,opts)}calls.push([url,JSON.parse(opts.body)]);assert.equal(opts.headers.Authorization,'Bearer '+token);assert.equal(opts.redirect,'error');return {ok:true,json:async()=>({accepted:true,onn:{launchSent:true},message:'ack',verified:false})}}};
  const receipt=await executeSceneRequest(request,options);assert.equal(receipt.status,'partial');assert.equal(receipt.steps.length,6);assert.equal(calls.length,9);assert.ok(receipt.manual[0].includes('Xbox power'));assert.ok(receipt.manual[1].includes('Soundbar handles source selection'));assert.deepEqual(calls.filter(([url])=>url.includes('/launch/')).map(([url])=>url),['http://192.168.4.43:8060/launch/883742','http://192.168.4.44:8060/launch/883742','http://192.168.4.39:8060/launch/837']);assert.equal(calls.filter(([url])=>url.startsWith('http://127.0.0.1:8787/')).length,3);
- await assert.rejects(executeSceneRequest(request,options),/Duplicate/);assert.equal(calls.length,6);
+ await assert.rejects(executeSceneRequest(request,options),/Duplicate/);assert.equal(calls.length,9);
 });
 test('expired or unauthenticated requests fail without hardware access',async()=>{
  const request=makeRequest('game-time',uid,now,id),fetcher=()=>{throw Error('unexpected network')};
