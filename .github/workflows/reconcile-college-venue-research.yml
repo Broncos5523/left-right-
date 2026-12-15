@@ -10,7 +10,7 @@ permissions:
   actions: read
 jobs:
   reconcile:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -21,6 +21,7 @@ jobs:
           gh run download 49627490963 --repo "$GITHUB_REPOSITORY" --dir venue-audit-input/football
           gh run download 49633330399 --repo "$GITHUB_REPOSITORY" --dir venue-audit-input/football-gaps
           gh run download 49631800916 --repo "$GITHUB_REPOSITORY" --dir venue-audit-input/basketball
+          gh run download 49640215863 --repo "$GITHUB_REPOSITORY" --dir venue-audit-input/basketball-gaps
       - run: python scripts/reconcile-college-venue-research.py
       - uses: actions/upload-artifact@v4
         with:

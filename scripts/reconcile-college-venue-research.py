@@ -19,6 +19,10 @@ def read_reports(folder,prefix,expected):
 first=read_reports('football','college-stadium-review-',15)
 second=read_reports('football-gaps','college-stadium-gap-review-',14)
 basket=read_reports('basketball','college-basketball-review-',32)
+basket_second=read_reports('basketball-gaps','college-basketball-gap-review-',32)
+if len(basket_second)!=226 or set(basket_second)!={k for k,r in basket.items() if not r['candidates']}: raise ValueError('Basketball gap coverage mismatch')
+basket_recovered=sum(bool(r['candidates']) for r in basket_second.values())
+basket={k:(basket_second[k] if k in basket_second else r) for k,r in basket.items()}
 inventory=next((root/'basketball'/'college-basketball-inventory').rglob('inventory.json'))
 inv=json.loads(inventory.read_text())
 if inv.get('status')!='validated' or len(inv['schools'])!=365: raise ValueError('Basketball inventory invalid')
@@ -30,7 +34,7 @@ def summarize(rows):
     schools=defaultdict(list)
     for k,r in rows.items(): schools[k[:2]].append(bool(r['candidates']))
     return dict(schools=len(schools),venues=len(rows),venuesWithCandidates=sum(bool(r['candidates']) for r in rows.values()),schoolsWithAllVenueCandidates=sum(all(v) for v in schools.values()),schoolsWithAnyVenueCandidate=sum(any(v) for v in schools.values()),visualApproved=0,unresolved=[dict(conference=k[0],school=k[1],venue=k[2]) for k,r in sorted(rows.items()) if not r['candidates']])
-summary={'status':'review only','football':summarize(football),'basketball':summarize(basket),'sourceRuns':{'football':49627490963,'footballGaps':49633330399,'basketball':49631800916}}
+summary={'status':'review only','football':summarize(football),'basketball':summarize(basket),'sourceRuns':{'football':49627490963,'footballGaps':49633330399,'basketball':49631800916,'basketballGaps':49640215863},'basketballRecovered':basket_recovered}
 (output/'summary.json').write_text(json.dumps(summary,indent=2))
 def esc(x):return html.escape(str(x or ''),quote=True)
 def safe(x):return esc(x) if isinstance(x,str) and x.startswith(('https://commons.wikimedia.org/','https://upload.wikimedia.org/')) else ''
@@ -52,4 +56,5 @@ for title,rows in [('College football',football),('College basketball',basket)]:
             parts.append('</section>')
         parts.append('</details>')
 (output/'review.html').write_text(''.join(parts))
+print('BASKETBALL RECOVERED '+str(basket_recovered))
 print('RECONCILED '+json.dumps({k:{a:b for a,b in v.items() if a!='unresolved'} for k,v in summary.items() if k in ('football','basketball')}))
