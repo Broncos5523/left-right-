@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-15",
+  "sourceRun": "https://github.com/Broncos5523/left-right-/actions/runs/49627490963",
+  "status": "review-only; no image production promotion",
+  "totals": {
+    "schools": 185,
+    "metadataQualified": 132,
+    "unresolved": 53,
+    "visualApproved": 0
+  },
+  "conferences": [
+    {
+      "conference": "SEC",
+      "schools": 16,
+      "withCandidates": 14,
+      "unresolved": [
+        "Missouri",
+        "Oklahoma"
+      ]
+    },
+    {
+      "conference": "Mountain West",
+      "schools": 10,
+      "withCandidates": 7,
+      "unresolved": [
+        "Hawaii",
+        "Northern Illinois",
+        "North Dakota State"
+      ]
+    },
+    {
+      "conference": "MAC",
+      "schools": 13,
+      "withCandidates": 10,
+      "unresolved": [
+        "Buffalo",
+        "Miami (Ohio)",
+        "Toledo"
+      ]
+    },
+    {
+      "conference": "American",
+      "schools": 14,
+      "withCandidates": 8,
+      "unresolved": [
+        "East Carolina",
+        "Navy",
+        "South Florida",
+        "Temple",
+        "Tulane",
+        "UAB"
+      ]
+    },
+    {
+      "conference": "Conference USA",
+      "schools": 10,
+      "withCandidates": 6,
+      "unresolved": [
+        "Jacksonville State",
+        "Kennesaw State",
+        "Middle Tennessee",
+        "Missouri State"
+      ]
+    },
+    {
+      "conference": "Independents",
+      "schools": 2,
+      "withCandidates": 1,
+      "unresolved": [
+        "Notre Dame"
+      ]
+    },
+    {
+      "conference": "Big 12",
+      "schools": 16,
+      "withCandidates": 14,
+      "unresolved": [
+        "Cincinnati",
+        "Kansas"
+      ]
+    },
+    {
+      "conference": "Sun Belt",
+      "schools": 14,
+      "withCandidates": 9,
+      "unresolved": [
+        "Georgia Southern",
+        "James Madison",
+        "Louisiana",
+        "Troy",
+        "UL Monroe"
+      ]
+    },
+    {
+      "conference": "Pac-12",
+      "schools": 8,
+      "withCandidates": 7,
+      "unresolved": [
+        "San Diego State"
+      ]
+    },
+    {
+      "conference": "ACC",
+      "schools": 17,
+      "withCandidates": 10,
+      "unresolved": [
+        "Georgia Tech",
+        "NC State",
+        "North Carolina",
+        "SMU",
+        "Stanford",
+        "Virginia Tech",
+        "Wake Forest"
+      ]
+    },
+    {
+      "conference": "Big Sky",
+      "schools": 13,
+      "withCandidates": 8,
+      "unresolved": [
+        "Northern Colorado",
+        "Portland State",
+        "Southern Utah",
+        "Utah Tech",
+        "Weber State"
+      ]
+    },
+    {
+      "conference": "Big Ten",
+      "schools": 18,
+      "withCandidates": 18,
+      "unresolved": []
+    },
+    {
+      "conference": "SWAC",
+      "schools": 12,
+      "withCandidates": 6,
+      "unresolved": [
+        "Alabama A&M",
+        "Alcorn State",
+        "Bethune-Cookman",
+        "Florida A&M",
+        "Jackson State",
+        "Mississippi Valley State"
+      ]
+    },
+    {
+      "conference": "CAA Football",
+      "schools": 13,
+      "withCandidates": 8,
+      "unresolved": [
+        "Bryant",
+        "Campbell",
+        "Monmouth",
+        "North Carolina A&T",
+        "Sacred Heart"
+      ]
+    },
+    {
+      "conference": "Missouri Valley",
+      "schools": 9,
+      "withCandidates": 6,
+      "unresolved": [
+        "Indiana State",
+        "Murray State",
+        "South Dakota"
+      ]
+    }
+  ],
+  "manualSourceLeads": [
+    {
+      "school": "Notre Dame",
+      "source": "https://commons.wikimedia.org/wiki/File:University_of_Notre_Dame_Stadium.jpg",
+      "author": "Cdnd",
+      "license": "CC BY-SA 4.0",
+      "width": 3264,
+      "height": 2448,
+      "date": "2016-09-23",
+      "status": "license metadata verified; playing surface, current configuration and visual fit pending"
+    },
+    {
+      "school": "Missouri",
+      "source": "https://commons.wikimedia.org/wiki/File:Farout_Field_with_a_a_game_in_progress.jpg",
+      "status": "historical candidate only; verify renovations and license before use"
+    },
+    {
+      "school": "Oklahoma",
+      "source": "https://commons.wikimedia.org/wiki/Category:Gaylord_Family_Oklahoma_Memorial_Stadium",
+      "status": "category lead; select modern interior"
+    },
+    {
+      "school": "Cincinnati",
+      "source": "https://commons.wikimedia.org/wiki/Category:Nippert_Stadium",
+      "status": "category lead; select current football configuration"
+    },
+    {
+      "school": "Virginia Tech",
+      "source": "https://commons.wikimedia.org/wiki/Category:Lane_Stadium",
+      "status": "category lead; select current interior"
+    },
+    {
+      "school": "Georgia Tech",
+      "source": "https://commons.wikimedia.org/wiki/Category:Bobby_Dodd_Stadium",
+      "status": "category lead; select current interior"
+    }
+  ]
+}
