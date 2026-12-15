@@ -5,7 +5,7 @@ const list=v=>Array.isArray(v)?v:[];
 const txt=v=>typeof v==='string'?v.trim():'';
 const count=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max?v:null;
 const logo=t=>[t.logo,...list(t.logos).map(x=>x.href)].find(v=>typeof v==='string'&&/^https:\/\/a\.espncdn\.com\//i.test(v))||'';
-export function model(data,league,id){
+export function model(data,league,id,footballHelper=null){
  league=normalizeLeague(league);
  if(!leagues[league]||String(data?.header?.id)!==String(id))throw Error('Unexpected game');
  const c=data.header.competitions?.[0],teams=['away','home'].map(side=>list(c?.competitors).find(t=>t.homeAway===side));
@@ -17,7 +17,7 @@ export function model(data,league,id){
  const plays=raw.filter(p=>txt(p.text));
  const latest=plays.at(-1);
  const situation=c.situation||data.situation||{};
- const result={league,surface:leagues[league][2],id:String(id),teams:teams.map(team),phase,clock:txt(status.type?.shortDetail)||txt(status.displayClock)||'—',venue:txt(data.gameInfo?.venue?.fullName||c.venue?.fullName),latest:live||phase==='post'?txt(latest?.text)||'Waiting for reported plays':'Scheduled matchup',recent:live||phase==='post'?plays.slice(-3,-1).reverse().map(p=>txt(p.text)):[],detail:'',baseState:null,counts:null,position:null,shot:null,ballSpot:null,featured:[],lineups:[null,null],baseballPersonnel:null,playId:latest?.id==null?null:String(latest.id),scoring:latest?.scoringPlay===true&&latest?.id!=null&&latest?.team?.id!=null?{id:String(latest.id),teamId:String(latest.team.id)}:null};
+ const result={league,surface:leagues[league][2],id:String(id),teams:teams.map(team),phase,clock:txt(status.type?.shortDetail)||txt(status.displayClock)||'—',venue:txt(data.gameInfo?.venue?.fullName||c.venue?.fullName),latest:live||phase==='post'?txt(latest?.text)||'Waiting for reported plays':'Scheduled matchup',recent:live||phase==='post'?plays.slice(-3,-1).reverse().map(p=>txt(p.text)):[],detail:'',baseState:null,counts:null,position:null,shot:null,ballSpot:null,featured:[],lineups:[null,null],baseballPersonnel:null,footballPersonnel:null,playId:latest?.id==null?null:String(latest.id),scoring:latest?.scoringPlay===true&&latest?.id!=null&&latest?.team?.id!=null?{id:String(latest.id),teamId:String(latest.team.id)}:null};
  if(result.surface==='field'&&live){
   result.detail=txt(situation.downDistanceText||situation.shortDownDistanceText)||'Down and distance unavailable';
   // Only reported team-relative yard line text; no invented physical orientation.
@@ -28,7 +28,7 @@ export function model(data,league,id){
   if(live)result.lineups=reportedFive(data,result.teams);
   result.detail=result.shot?'Latest field-goal location · team-side schematic':'Play-by-play · no coordinates for latest play';
  }
- if(result.surface==='field'&&live)result.ballSpot=fieldSpot(result.position,result.teams);
+ if(result.surface==='field'&&live){result.ballSpot=fieldSpot(result.position,result.teams);result.footballPersonnel=footballContributors(situation,data,result.teams,footballHelper);}
  if((live||phase==='post')&&latest)result.featured=playAthletes(latest,data,result.teams);
  if(result.surface==='diamond'&&live){
   const keys=['onFirst','onSecond','onThird'];
@@ -133,4 +133,30 @@ export function baseballMatchup(situation,data,teams){
  const batter=resolve(situation?.batter,'BATTER'),pitcher=resolve(situation?.pitcher,'PITCHER');
  if(batter&&pitcher&&(batter.id===pitcher.id||batter.side===pitcher.side))return null;
  return batter||pitcher?{batter,pitcher}:null;
+}
+
+/* Current possession + the existing six-slot game-contributor selector.
+   This is NOT snap personnel, a depth chart, or tracked player location. */
+export function footballContributors(situation,data,teams,helper){
+ if(!helper?.selectOffense||!helper?.selectDefense)return null;
+ const poss=situation?.possession,raw=String(poss?.team?.id??poss?.id??situation?.possessionId??(typeof poss==='object'?'':poss??''));
+ const drive=String(data.drives?.current?.team?.id??'');
+ const ids=teams.map(t=>t.id),explicit=ids.includes(raw)?raw:null,driveId=ids.includes(drive)?drive:null;
+ if(explicit&&driveId&&explicit!==driveId)return null;
+ const owner=explicit||driveId;if(!owner)return null;
+ const offenseSide=ids.indexOf(owner),groups=list(data.boxscore?.players);
+ const cards=teams.map((t,side)=>{
+  const box=groups.find(b=>String(b.team?.id||'')===t.id);
+  if(!box)return [];
+  const offensive=side===offenseSide;
+  const selected=offensive?helper.selectOffense(box,null):helper.selectDefense(box,null);
+  const seen=new Set();
+  return list(selected).filter(p=>{
+   if(p?.verified!==true||!p.id||!txt(p.name)||seen.has(String(p.id)))return false;
+   if(offensive&&!['passing','rushing','receiving'].some(k=>p.groups?.[k]))return false;
+   if(!offensive&&!p.groups?.defensive&&!p.groups?.interceptions)return false;
+   seen.add(String(p.id));return true;
+  }).slice(0,6).map(p=>({id:String(p.id),name:txt(p.name),role:txt(p.position)||txt(p.role)||'PLAYER',headshot:typeof p.headshot==='string'&&/^https:\/\/a\.espncdn\.com\//i.test(p.headshot)?p.headshot:''}));
+ });
+ return {offenseSide,source:explicit?'reported-possession':'current-drive',cards};
 }
