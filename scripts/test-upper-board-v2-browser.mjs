@@ -13,7 +13,7 @@ await context.route('**/*',async route=>{
  if(u.hostname==='site.api.espn.com'){
   const id=u.searchParams.get('event'),path=u.pathname.split('/sports/')[1]?.split('/summary')[0],basket=path?.startsWith('basketball'),football=path?.startsWith('football'),hockey=path==='hockey/nhl',r=revision;
   const clubs=[{id:'1',displayName:'Fixture Away',abbreviation:hockey?'BOS':'AWY'},{id:'2',displayName:'Fixture Home',abbreviation:hockey?'MTL':'HME'}];
-  const blocks=clubs.map((t,i)=>({team:t,statistics:[{keys:['fieldGoalsMade','threePointFieldGoalsMade','points'],labels:['FG','3PT','PTS'],athletes:Array.from({length:6},(_,j)=>({athlete:{id:String(i*10+j+1),displayName:'Player '+(i*10+j+1),jersey:String(j+1)},active:i===0&&r===1?j>0:j<5,stats:['2-5','1-3','7']}))}]}));
+  const blocks=clubs.map((t,i)=>({team:t,statistics:[{keys:['fieldGoalsMade','threePointFieldGoalsMade','points'],labels:['FG','3PT','PTS'],athletes:Array.from({length:6},(_,j)=>({athlete:{id:String(i*10+j+1),displayName:'Player '+(i*10+j+1),jersey:String(j+1)},active:i===0&&r===3?j<4:i===0&&r===1?j>0:j<5,stats:['2-5','1-3','7']}))}]}));
   const plays=basket?[shot('1','1','a'),shot('6','1','b',false),...(r===1?[shot('6','1','c')]:r===2?[shot('1','1','d',false)]:[])]:football?[{id:'run',type:{text:'Rush'},text:'Player 1 rushes for 5 yards',statYardage:5,participants:[{athlete:{id:'1'},type:{text:'Rusher'}}]}]:hockey?[{id:'1',team:{id:'1'},type:{text:'Shot On Goal'},coordinate:{x:-75,y:12},period:{number:1},clock:{displayValue:'10:00'}}]:[{id:'last',text:'Fixture play'}];
   const situation=football?{possession:'1',possessionText:'AWY 20',distance:8,downDistanceText:'2nd & 8'}:{};
   const f={header:{id,competitions:[{competitors:clubs.map((team,i)=>({homeAway:i?'home':'away',score:'1',team})),status:{type:{state:'in',shortDetail:'LIVE FIXTURE'},displayClock:'10:00'},situation}]},gameInfo:{venue:{fullName:'Fixture Arena'}},plays,boxscore:{players:blocks},drives:{current:{team:{id:'1'},plays:[{start:{yardLineText:'AWY 15'},end:{yardLineText:'AWY 20'}}]}}};
@@ -37,10 +37,11 @@ try{
    assert.ok((await card.locator('.statline').innerText()).includes('1–3'));
    assert.ok((await card.locator('.statline').innerText()).includes('7'));
    assert.equal(await f.locator('#surface').isHidden(),true);
-   if(league==='NBA'){
+   if(['NBA','WNBA','NCAAB'].includes(league)){
     revision=1;const incoming=f.locator('.shotcard').filter({has:f.locator('strong',{hasText:/^Player 6$/})});await incoming.waitFor({timeout:15000});
     assert.equal(await card.count(),0);assert.equal(await incoming.locator('.mini svg g[transform^="translate("]').count(),2);
     revision=2;await card.waitFor({timeout:15000});assert.equal(await incoming.count(),0);assert.equal(await card.locator('.mini svg g[transform^="translate("]').count(),2);
+    const slot=await card.evaluate(el=>Array.from(el.parentElement.children).indexOf(el));revision=3;await f.locator('.shotmissing').filter({hasText:'CONFIRMED ACTIVE FIVE UNAVAILABLE'}).waitFor({timeout:15000});assert.equal(await f.locator('.shotcard').count(),5);revision=2;await card.waitFor({timeout:15000});assert.equal(await card.evaluate(el=>Array.from(el.parentElement.children).indexOf(el)),slot);
    }
   }else if(path.startsWith('football')){
    await f.locator('.featured .resulttile').filter({hasText:'RUN'}).waitFor();
@@ -63,6 +64,7 @@ try{
  }
  await p.evaluate(()=>window.__fixtureAssignment({type:'other',eventId:'123999',league:'NFL'}));await p.locator('#waiting').waitFor();assert.equal(await p.locator('#view').isHidden(),true);
  const nh=await context.newPage();nh.on('pageerror',e=>errors.push(e.message));await nh.goto(base+'/nhl-five-panel-review-v2.html?event=123999&tv=1');await nh.locator('.board.fivepanel').waitFor();assert.equal(await nh.locator('.panel:visible').count(),5);assert.equal(await nh.locator('#shoot').isHidden(),true);
+ for(const league of ['NBA','WNBA','CBB']){const b=await context.newPage();b.on('pageerror',e=>errors.push(e.message));await b.goto(base+'/virtual-playing-surface-review-v2.html?demo=basketball&league='+league+'&screen=tv');await b.locator('.shotcard').nth(9).waitFor();assert.equal(await b.locator('.shotcard').count(),10);assert.match(await b.locator('#status').textContent(),/DEMO \/ NOT LIVE/);await b.close();}
  const demo=await context.newPage();demo.on('pageerror',e=>errors.push(e.message));await demo.goto(base+'/virtual-playing-surface-review-v2.html?demo=football&picker=1');
  for(const [play,title] of Object.entries({pass:'PASS',run:'RUN',touchdown:'TOUCHDOWN',interception:'INTERCEPTION',sack:'SACK',fumble:'FUMBLE',fieldgoal:'FIELD GOAL GOOD',missedfg:'FIELD GOAL MISSED'})){await demo.locator('.demo-picker button[data-play="'+play+'"]').click();if(['sack','interception','fumble'].includes(play)){assert.equal(await demo.locator('#featured').isHidden(),true);assert.equal(await demo.locator('.featured .resulttile').count(),0);assert.match(await demo.locator('#latest').textContent(),{sack:/sacked/i,interception:/intercepted/i,fumble:/fumbles/i}[play]);}else{assert.equal(await demo.locator('.featured .resulttile strong').textContent(),title);assert.equal(await demo.locator('#featured').isVisible(),true);}assert.equal(await demo.locator('.demo-picker button[data-play="'+play+'"]').getAttribute('aria-pressed'),'true');}
  console.log('PASS all eight football demo selections without navigation');
