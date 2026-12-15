@@ -1,0 +1,29 @@
+name: Reconcile college venue research
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/reconcile-college-venue-research.yml'
+      - 'scripts/reconcile-college-venue-research.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download completed research reports
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 49627490963 --repo "$GITHUB_REPOSITORY" --dir venue-audit-input/football
+          gh run download 49633330399 --repo "$GITHUB_REPOSITORY" --dir venue-audit-input/football-gaps
+          gh run download 49631800916 --repo "$GITHUB_REPOSITORY" --dir venue-audit-input/basketball
+      - run: python scripts/reconcile-college-venue-research.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: consolidated-college-venue-review
+          path: venue-audit-output/
+          if-no-files-found: error
