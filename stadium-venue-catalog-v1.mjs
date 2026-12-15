@@ -555,10 +555,14 @@ export const alternateWNBA=[
 ];
 export const photoCandidates={
   "NBA": {
-    "TD Garden": "Basketball Game TD Garden.jpg",
+    "TD Garden": "Center Court Panorama.jpg",
     "Madison Square Garden": "Madison Square Garden court.jpg",
     "Chase Center": "San Francisco - Chase Center 001.jpg",
-    "Gainbridge Fieldhouse": "Bankers Life for Pacers Game.jpg"
+    "Gainbridge Fieldhouse": "ConsecoFieldhouseinteriorpano.jpg",
+    "State Farm Arena": "State Farm Arena - Bulls VS Hawks NBA Game.jpg",
+    "United Center": "United Center pano.jpg",
+    "Ball Arena": "Pepsi Center interior.jpg",
+    "Toyota Center": "Toyota Center inside.jpg"
   },
   "NFL": {
     "Empower Field at Mile High": "EmpowerFieldAtMileHigh 2026 SEA@DEN.jpg",
@@ -571,7 +575,10 @@ export const photoCandidates={
     "Wrigley Field": "Wrigley Field Panorama.jpg",
     "Coors Field": "Coors Field Pano.jpg"
   },
-  "WNBA": {"Wintrust Arena":"Chicago Sky game at Wintrust Arena.jpg","Climate Pledge Arena":"Seattle Storm vs Atlanta Dream at Climate Pledge Arena (July 2022) - 01.jpg"}
+  "WNBA": {
+    "Wintrust Arena": "Chicago Sky game at Wintrust Arena.jpg",
+    "Climate Pledge Arena": "Seattle Storm vs Atlanta Dream at Climate Pledge Arena (July 2022) - 01.jpg"
+  }
 };
 export const sportsTerms={"NBA":"basketball court NBA game interior panorama","NFL":"American football field NFL game stadium panorama","MLB":"baseball diamond ballpark panorama","WNBA":"WNBA basketball game court interior panorama"};
 export function normalizeVenue(s){return String(s||'').normalize('NFKC').toLowerCase().trim().replace(/[’]/g,"'").replace(/\s+/g,' ')}
