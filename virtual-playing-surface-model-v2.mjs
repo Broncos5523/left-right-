@@ -180,5 +180,14 @@ export function driveDetails(situation,data,teams,latest){
  if(side>=0&&owner===ids[side])for(const p of list(drive?.plays)){const start=fieldSpot(p.start?.yardLineText||p.start?.possessionText,teams),end=fieldSpot(p.end?.yardLineText||p.end?.possessionText,teams);if(start&&end)points.push({start:start.fromAwayEnd,end:end.fromAwayEnd});}
  const current=side>=0&&owner===ids[side]?drive:null;
  const driveYards=finite(current?.yards),driveTime=txt(current?.timeElapsed?.displayValue),drivePlays=Array.isArray(current?.plays)?current.plays.length:null;
- return {side,target,points,type:type||'PLAY RESULT',yards,driveYards,driveTime,drivePlays};
+ // Explicit play classification; distinguish attempts from confirmed scores.
+ const description=String(latest?.text||''),eventText=rawType+' '+description;
+ let eventKind='normal';
+ if(/intercept/i.test(rawType)||/\bintercepted\b/i.test(description))eventKind='interception';
+ else if(/fumble/i.test(rawType)||/\bfumbles?\b/i.test(description))eventKind='fumble';
+ else if(latest?.scoringPlay===true&&/touchdown|\bTD\b/i.test(eventText))eventKind='touchdown';
+ else if(/sack/i.test(rawType)||/\bsacked\b/i.test(description))eventKind='sack';
+ else if(/field goal/i.test(eventText))eventKind=latest?.scoringPlay===true?'field-goal-good':/miss|no good|blocked/i.test(eventText)?'field-goal-missed':'field-goal-attempt';
+ const eventSide=ids.indexOf(String(latest?.team?.id??''));
+ return {side,target,points,type:type||'PLAY RESULT',yards,driveYards,driveTime,drivePlays,eventKind,eventSide};
 }
