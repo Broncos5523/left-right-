@@ -1,7 +1,7 @@
 name: Verify automatic Game Day FX
 on:
   push:
-    branches: [main, feature/game-day-fx-20261209]
+    branches: [main, feature/game-day-fx-20261209, upper-board-integration-review]
     paths:
       - game-day-fx-live-v1.js
       - realtime-nfl-feed-v1.js
@@ -13,6 +13,8 @@ on:
       - analytics-tv.html
       - analytics-32-inch-*.html
       - nhl-six-panel-live-review-v1.html
+      - nhl-five-panel-review-v2.html
+      - nhl-five-panel-review-v2.js
       - analytics-header-system-20261211.js
       - analytics-venue-header-v1.js
       - assets/analytics-header/**
@@ -36,6 +38,8 @@ on:
       - analytics-tv.html
       - analytics-32-inch-*.html
       - nhl-six-panel-live-review-v1.html
+      - nhl-five-panel-review-v2.html
+      - nhl-five-panel-review-v2.js
       - analytics-header-system-20261211.js
       - analytics-venue-header-v1.js
       - assets/analytics-header/**
