@@ -486,7 +486,7 @@ async function submitBridgeModal(patch){
  status.textContent=success?'Saved to Firebase. TV playback has not been independently verified.':(state.message||'Send failed. Check the Live TV Link status.');
  if(button)button.disabled=false;
  if(success && Object.values(patch).some(v=>v.type==='gta-map')){
-  status.textContent='Firebase accepted Leonida Map for '+Object.keys(patch).map(k=>k==='analytics'?'32″ Landscape':k==='third'?'32″ Portrait':k).join(' and ')+'. If the TV does not switch, check its receiver connection. This confirms the database write, not playback.';
+  status.textContent='Firebase accepted '+Object.entries(patch).map(([k,v])=>(k==='analytics'?'32″ Analytics':k==='third'?'32″ Portrait':k==='left'?'Left Wing':k==='right'?'Right Wing':k)+': '+(v.type==='gta-map'?'Leonida map':v.type==='gta-gallery'?(v.view==='static'?'GTA still image':'GTA rotation'):'board')).join(' · ')+'. Database write confirmed; TV playback not independently verified.';
   return;
  }
  if(success){
