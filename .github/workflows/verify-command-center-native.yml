@@ -38,6 +38,25 @@ jobs:
             new vm.Script(m[2]);
           }
           for(const f of ['game-wall-v41-remote.js','custom-scenes-controller.js']){const s=fs.readFileSync(f,'utf8');fs.writeFileSync('/tmp/cc-module.mjs',s);assert.equal((await import('node:child_process')).spawnSync('node',['--check','/tmp/cc-module.mjs']).status,0,f+' syntax');}
+          // Exercise actual GTA picker callback in isolation; no Firebase or hardware writes.
+          const source=fs.readFileSync('game-wall-v41-remote.js','utf8');
+          const picker=source.slice(source.indexOf('(function installGtaGalleryPicker'),source.indexOf('// Broncos Legends uses'));
+          let targets=[],mode='random',sent,click,markup;
+          const dom={getElementById(id){if(id==='liveModalSend')return {addEventListener(type,fn){click=fn}};return {};},querySelectorAll(sel){return sel.includes('[data-gallery-target]:checked')?targets.map(galleryTarget=>({dataset:{galleryTarget}})):[];},querySelector(){return {value:mode}}};
+          const context={window:{ManCaveBridge:{openLibraryBoard(){return false}}},document:dom,liveModalBase(title,desc,html){markup=html;return true},boardDestinationTiles(items,attr){return items.map(i=>i[0]).join(',')+' '+attr},submitBridgeModal(patch){sent=JSON.parse(JSON.stringify(patch))},Date};
+          vm.runInNewContext(picker,context);
+          assert.equal(context.window.ManCaveBridge.openLibraryBoard('gta-gallery'),true);
+          assert.match(markup,/left,right,analytics data-gallery-target/);
+          for(const selection of [['left'],['right'],['analytics'],['left','right'],['left','analytics'],['right','analytics'],['left','right','analytics']]){
+            targets=selection;mode='random';click();
+            assert.deepEqual(Object.keys(sent),selection);
+            for(const key of selection)assert.equal(sent[key].type,key==='analytics'?'gta-map':'gta-gallery');
+          }
+          targets=['left','right','analytics'];mode='static';click();
+          assert.equal(sent.left.view,'random');assert.equal(sent.right.view,'random');
+          targets=['left','analytics'];click();assert.equal(sent.left.view,'static');assert.equal(sent.analytics.map,'leonida');
+          assert.equal(context.window.ManCaveBridge.openLibraryBoard('glance-zone'),true);
+          assert.match(markup,/left-19,right-19,apple-tv data-glance-target/);
           const server=spawn('python3',['-m','http.server','8765']);
           let browser;
           try {
@@ -104,6 +123,10 @@ jobs:
                 assert.equal(await page.locator('#liveBridge').isVisible(),true);
               }
               if(tab==='Boards'){
+                assert.equal(await page.locator('[data-board="gta-gallery"]').count(),1);
+                assert.equal(await page.locator('[data-board="gta-leonida-map"]').count(),0);
+                assert.equal(await page.locator('[data-board="glance-zone"]').count(),1);
+                assert.match(await page.locator('[data-board="glance-zone"] img').getAttribute('src'),/glance-zone-landscape\.png$/);
                 assert.equal(await page.locator('.wall-boards .tv').count(),8);
                 await page.locator('.wall-boards .tv.left').click();
                 await page.locator('.wall-boards .tv.right').click();
