@@ -1,0 +1,35 @@
+name: Verify three-screen upper board review
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/test-three-screen-upper-review.mjs'
+      - 'analytics-tv-upper-board-review.html'
+      - 'stadium-seven-league-no-crop-review.html'
+      - 'top-right-surface-router-review-v2.html'
+      - 'virtual-playing-surface-*-v2.*'
+      - 'nhl-five-panel-review-v2.*'
+      - '.github/workflows/verify-three-screen-upper-review.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Verify isolated receivers
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/upper-board-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:8765/top-right-surface-router-review-v2.html >/dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/test-three-screen-upper-review.mjs
