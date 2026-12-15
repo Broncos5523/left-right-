@@ -163,13 +163,76 @@
       "Jacobs Field"
     ],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:cleveland-guardians-vs-new-york-yankees-on-oct-17-2024-54102149292-jpg",
+        "title": "Cleveland Guardians vs. New York Yankees on Oct 17 2024 (54102149292).jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cleveland_Guardians_vs._New_York_Yankees_on_Oct_17_2024_%2854102149292%29.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Cleveland_Guardians_vs._New_York_Yankees_on_Oct_17_2024_%2854102149292%29.jpg",
+        "photographer": "Erik Drost",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 8256,
+        "height": 5504,
+        "aspectRatio": 1.5,
+        "captureDateSource": "17 October 2024, 18:03",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 15.6,
+          "notes": "Elevated centered view of the whole diamond at 2024 ALCS Game 3, Yankees–Guardians; both foul lines visible and no major obstruction."
+        },
+        "usageRestrictions": "Display unchanged. Elevated centered view of the whole diamond at 2024 ALCS Game 3, Yankees–Guardians; both foul lines visible and no major obstruction.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing and event caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "preferred"
+      },
+      {
+        "id": "commons:2023-cleveland-guardians-home-opener-jpg",
+        "title": "2023 Cleveland Guardians Home Opener.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Cleveland_Guardians_Home_Opener.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/2023_Cleveland_Guardians_Home_Opener.jpg",
+        "photographer": "Erik Drost",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 8256,
+        "height": 5504,
+        "aspectRatio": 1.5,
+        "captureDateSource": "7 April 2023, 15:38:50",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 15.6,
+          "notes": "2023 home opener; elevated, packed stands and both foul lines visible; overhang and foreground crowd reduce usable field size."
+        },
+        "usageRestrictions": "Display unchanged. 2023 home opener; elevated, packed stands and both foul lines visible; overhang and foreground crowd reduce usable field size.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing and event caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate"
+      }
+    ],
     "sourceLeads": [],
-    "status": "missing",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "original source, attribution and visual verification",
+        "result": "visually-verified",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Cleveland_Guardians_Home_Opener.jpg"
+      },
+      {
+        "type": "original source, attribution and visual verification",
+        "result": "visually-verified",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cleveland_Guardians_vs._New_York_Yankees_on_Oct_17_2024_%2854102149292%29.jpg"
       }
     ],
     "sport": "baseball"
@@ -388,13 +451,45 @@
     "venue": "Target Field",
     "aliases": [],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:target-field-panorama-jpg",
+        "title": "Target Field panorama.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Target_Field_panorama.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Target_Field_panorama.jpg",
+        "photographer": "Runner1928",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 5918,
+        "height": 2624,
+        "aspectRatio": 2.2553,
+        "captureDateSource": "14 August 2016 (according to Exif data)",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 21.2,
+          "notes": "Full-width game panorama, Twins–Royals in 2016; some spectators along the lower edge."
+        },
+        "usageRestrictions": "Display unchanged. Full-width game panorama, Twins–Royals in 2016; some spectators along the lower edge.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing and event caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "preferred"
+      }
+    ],
     "sourceLeads": [],
-    "status": "missing",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "original source, attribution and visual verification",
+        "result": "visually-verified",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Target_Field_panorama.jpg"
       }
     ],
     "sport": "baseball"
@@ -407,13 +502,45 @@
     "venue": "Citi Field",
     "aliases": [],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:citi-field-night-game-jpg",
+        "title": "Citi Field Night Game.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Citi_Field_Night_Game.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/Citi_Field_Night_Game.jpg",
+        "photographer": "Chris6d",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4032,
+        "height": 3024,
+        "aspectRatio": 1.3333,
+        "captureDateSource": "14 September 2019",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 25,
+          "notes": "Centered elevated full diamond and crowd at a 2019 night game, in the era before the current center-field video board."
+        },
+        "usageRestrictions": "Display unchanged. Centered elevated full diamond and crowd at a 2019 night game, in the era before the current center-field video board.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing and event caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "preferred"
+      }
+    ],
     "sourceLeads": [],
-    "status": "missing",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "GitHub discovery; full-frame pixels match original at common reference size; verified author and rights",
+        "result": "visually-verified",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Citi_Field_Night_Game.jpg"
       }
     ],
     "sport": "baseball"
@@ -448,12 +575,23 @@
     ],
     "conference": null,
     "candidates": [],
-    "sourceLeads": [],
-    "status": "missing",
+    "sourceLeads": [
+      {
+        "title": "Correct venue: 2024 Sutter Health Park aerial",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sutter_Health_Park_in_Sacramento%2C_CA.jpg",
+        "status": "venue verified; aerial, not a qualifying seating-view photo",
+        "usageRestrictions": "Not selected. Keep searching for current Athletics in-game interior."
+      }
+    ],
+    "status": "source-lead",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "GitHub ballpark photo reverse-check",
+        "result": "Oakland Coliseum photo is wrong venue; rights-checked Sacramento aerial excluded as a review candidate"
       }
     ],
     "sport": "baseball"
@@ -485,13 +623,45 @@
     "venue": "PNC Park",
     "aliases": [],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:pittsburgh-pirates-park-unsplash-jpg",
+        "title": "Pittsburgh Pirates park (Unsplash).jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pittsburgh_Pirates_park_%28Unsplash%29.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Pittsburgh_Pirates_park_%28Unsplash%29.jpg",
+        "photographer": "Joshua Peacock jcpeacock",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "width": 5184,
+        "height": 3456,
+        "aspectRatio": 1.5,
+        "captureDateSource": "9 August 2016",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 15.6,
+          "notes": "A full infield and outfield with the Pittsburgh skyline and seated crowd; lower-edge spectators, 2016."
+        },
+        "usageRestrictions": "Display unchanged. A full infield and outfield with the Pittsburgh skyline and seated crowd; lower-edge spectators, 2016.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing and event caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "preferred"
+      }
+    ],
     "sourceLeads": [],
-    "status": "missing",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "GitHub discovery; full-frame pixels match original at common reference size; verified author and rights",
+        "result": "visually-verified",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pittsburgh_Pirates_park_%28Unsplash%29.jpg"
       }
     ],
     "sport": "baseball"

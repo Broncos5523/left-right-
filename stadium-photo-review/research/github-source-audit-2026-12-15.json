@@ -5,7 +5,19 @@
       "repository": "alexmarple/mlb-images",
       "url": "https://github.com/alexmarple/mlb-images/tree/main/ballparks",
       "filesInspected": 30,
-      "findings": "26 meet minimum dimensions; many interiors. Athletics image is Oakland Coliseum, not Sutter Health Park. No attributable reuse terms were found. Use for tracking down originals, not for embedding."
+      "findings": "26 meet minimum dimensions; many interiors. Athletics image is Oakland Coliseum, not Sutter Health Park. No attributable reuse terms were found. Use for tracking down originals, not for embedding.",
+      "verifiedOriginalMatches": [
+        {
+          "file": "ballparks/pirates.jpg",
+          "original": "https://commons.wikimedia.org/wiki/File:Pittsburgh_Pirates_park_%28Unsplash%29.jpg",
+          "license": "CC0"
+        },
+        {
+          "file": "ballparks/mets.jpg",
+          "original": "https://commons.wikimedia.org/wiki/File:Citi_Field_Night_Game.jpg",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
     },
     {
       "repository": "ianiyengar/full_court_passport",

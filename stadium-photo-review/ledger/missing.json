@@ -928,22 +928,6 @@
     ]
   },
   {
-    "id": "cb2e935c07c75c8163aa",
-    "sport": "baseball",
-    "league": "MLB",
-    "team": "CLE",
-    "teamId": "CLE",
-    "venue": "Progressive Field",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
     "id": "79b6755b11a19ee50838",
     "sport": "baseball",
     "league": "MLB",
@@ -1056,38 +1040,6 @@
     ]
   },
   {
-    "id": "e3c14efba1c58456a530",
-    "sport": "baseball",
-    "league": "MLB",
-    "team": "MIN",
-    "teamId": "MIN",
-    "venue": "Target Field",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "10aeec22c41f81eb0ea5",
-    "sport": "baseball",
-    "league": "MLB",
-    "team": "NYM",
-    "teamId": "NYM",
-    "venue": "Citi Field",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
     "id": "07f1f9f2321a65305cac",
     "sport": "baseball",
     "league": "MLB",
@@ -1111,11 +1063,15 @@
     "teamId": "ATH",
     "venue": "Sutter Health Park",
     "conference": null,
-    "status": "missing",
+    "status": "source-lead",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "GitHub ballpark photo reverse-check",
+        "result": "Oakland Coliseum photo is wrong venue; rights-checked Sacramento aerial excluded as a review candidate"
       }
     ]
   },
@@ -1126,22 +1082,6 @@
     "team": "PHI",
     "teamId": "PHI",
     "venue": "Citizens Bank Park",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "fd261faef0ca45fc36bb",
-    "sport": "baseball",
-    "league": "MLB",
-    "team": "PIT",
-    "teamId": "PIT",
-    "venue": "PNC Park",
     "conference": null,
     "status": "missing",
     "researchAttempts": [
