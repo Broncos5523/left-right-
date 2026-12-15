@@ -1013,6 +1013,26 @@ function chooseControl(label){show('Control');[...sub.querySelectorAll('button')
 function openHomeTV(tv,id){const target=homeTargets[id];select('Control');const label=tv.querySelector(':scope > span')?.textContent||id;const el=showHardware(label);addButton(el,'‹ TV Wall',()=>show('Home'));note(el,'Assigned source: '+target.source+' · Physical playback not confirmed.');
 if(target.assignment){const status=note(el,'Loading existing saved assignment…');import('./firebase.js').then(f=>{if(!status.isConnected)return;let off=()=>{},authOff=()=>{};const observer=new MutationObserver(()=>{if(!status.isConnected){off();authOff();observer.disconnect()}});observer.observe(hardwareDetail,{childList:true,subtree:true});authOff=f.onAuthStateChanged(f.auth,u=>{off();if(!u||u.isAnonymous){status.textContent='Sign in to view the saved assignment.';return}off=f.onValue(f.ref(f.db,'screens/'+target.assignment),snap=>{const v=snap.val();const label=v?.type==='scene-artwork'?v.scene:[v?.league,v?.away&&v?.home?v.away+' @ '+v.home:null].filter(Boolean).join(' · ')||v?.type;status.textContent='Saved assignment: '+(label||'None')+' — playback unverified'},()=>{status.textContent='Assignment unavailable'})})}).catch(()=>{status.textContent='Assignment connection unavailable'})}
 if(target.screen)addButton(el,'Xfinity controls',()=>{chooseControl('Xfinity Remotes');routing=true;try{window.MCSB2SelectScreen?.(target.screen)}finally{routing=false}});
+if(id==='topr'){
+ const review=document.createElement('section');review.style.cssText='border-top:1px solid #486275;margin-top:18px;padding-top:14px';
+ const heading=document.createElement('h3');heading.textContent='NHL Virtual Arena';review.append(heading);
+ const desc=note(review,'Preview only — uses your existing NHL game list. No Xfinity input switch or TV assignment will be sent.');
+ const select=document.createElement('select');select.setAttribute('aria-label','Choose NHL matchup');select.style.cssText='width:100%;padding:12px;margin:8px 0;border:1px solid #46667b;border-radius:8px;background:#122435;color:white;font-size:16px';review.append(select);
+ const link=document.createElement('a');link.textContent='Open selected matchup preview ↗';link.target='_blank';link.rel='noopener noreferrer';link.style.cssText='display:block;padding:12px 0;font-weight:700;color:#9deaff';review.append(link);
+ const full=document.createElement('a');full.textContent='Open full-screen board ↗';full.target='_blank';full.rel='noopener noreferrer';full.style.cssText=link.style.cssText;review.append(full);
+ const fallback=document.createElement('a');fallback.textContent='Open approved sample demo ↗';fallback.href='./nhl-virtual-arena-pbp-review-v1.html';fallback.target='_blank';fallback.rel='noopener noreferrer';fallback.style.cssText=link.style.cssText;review.append(fallback);
+ let preferred='';function valid(id){return /^\d{5,15}$/.test(String(id||''))}
+ function syncLinks(){const id=select.value;if(!valid(id)){link.removeAttribute('href');full.removeAttribute('href');link.hidden=true;full.hidden=true;return}const url='./nhl-virtual-arena-pbp-review-v1.html?eventId='+encodeURIComponent(id)+'&v=4';link.href=url;full.href=url+'&screen=tv';link.hidden=false;full.hidden=false}
+ function populate(){if(!review.isConnected)return;const before=select.value;const games=(window.ManCaveRealGames?.state?.games||[]).filter(g=>String(g.league).toUpperCase()==='NHL'&&valid(g.eventId));const saved=window.ManCaveWallSync?.read?.()?.cable?.Center?.game;if(!preferred&&String(saved?.league).toUpperCase()==='NHL'&&valid(saved.eventId))preferred=String(saved.eventId);select.replaceChildren();const prompt=document.createElement('option');prompt.value='';prompt.textContent=games.length?'Choose NHL matchup':'No NHL games loaded';select.append(prompt);for(const g of games){const option=document.createElement('option');option.value=String(g.eventId);option.textContent=(g.away?.abbr||g.away?.name||'Away')+' @ '+(g.home?.abbr||g.home?.name||'Home')+' · '+String(g.state||'').toUpperCase();select.append(option)}const want=before||preferred;if(games.some(g=>String(g.eventId)===want))select.value=want;syncLinks()}
+ select.onchange=()=>{preferred=select.value;syncLinks()};
+ el.append(review);populate();
+ addButton(review,'Refresh NHL game list',()=>{window.ManCaveRealGames?.refresh?.();populate()});
+ const onChange=()=>populate();const onAccepted=e=>{const g=e.detail?.game;if(String(g?.league).toUpperCase()==='NHL'&&valid(g.eventId)){preferred=String(g.eventId);select.value=preferred;populate()}};
+ window.addEventListener('mancave-real-games-change',onChange);window.addEventListener('mancave-game-command-accepted',onAccepted);
+ const observer=new MutationObserver(()=>{if(!review.isConnected){window.removeEventListener('mancave-real-games-change',onChange);window.removeEventListener('mancave-game-command-accepted',onAccepted);observer.disconnect()}});observer.observe(hardwareDetail,{childList:true,subtree:true});
+ window.ManCaveRealGames?.ensureLoaded?.();
+}
+
 if(target.roku)addButton(el,'Roku remote',()=>{chooseControl('Roku');[...hardwareDetail.querySelectorAll('button')].find(b=>b.textContent===target.roku)?.click()});
 if(id==='corner')addButton(el,'Apple TV controls',()=>chooseControl('Apple TV'));
 if(id==='portrait')addButton(el,'Onn controls',()=>chooseControl('Onn Players'));
