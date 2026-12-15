@@ -209,3 +209,16 @@ jobs:
             console.log('Native staging offline navigation and original module inventory passed');
           } finally {await browser?.close();server.kill()}
           JS
+      - name: Verify published GitHub Pages board revision
+        run: |
+          url="https://broncos5523.github.io/left-right-/command-center-native-staging.html"
+          for attempt in $(seq 1 12); do
+            if curl --fail --silent --show-error --location --max-time 15 "$url?verify=${GITHUB_SHA}-$attempt" -o /tmp/published-controller.html && grep -Fq "id:'glance-zone'" /tmp/published-controller.html && ! grep -Fq "id:'gta-leonida-map'" /tmp/published-controller.html && grep -Fq 'gallery-glance-r2' /tmp/published-controller.html; then
+              echo 'Published controller contains updated GTA and GLANCE board cards.'
+              exit 0
+            fi
+            echo "Published revision not confirmed on attempt $attempt"
+            sleep 10
+          done
+          echo "::error::GitHub Pages did not serve the expected board revision."
+          exit 1
