@@ -10,3 +10,14 @@ const d=driveDetails({possession:'10',possessionText:'AWY 20',distance:8},{drive
 const home=driveDetails({possession:'20',possessionText:'HOM 20',distance:8},{},teams,{type:{text:'Pass Incompletion'}});assert.equal(home.target,72);assert.equal(home.type,'INCOMPLETE PASS');
 for(const league of ['NFL','CFB']){const result=model({header:{id:'123456',competitions:[{competitors:teams.map((t,i)=>({homeAway:i?'home':'away',team:{id:t.id,abbreviation:t.abbr}})),status:{type:{state:'in'}},situation:{possession:'10',possessionText:'AWY 20',distance:8}}]},plays:[]},league,'123456');assert.equal(result.footballPersonnel,null);assert.equal(result.drive.target,28);}
 console.log('Approved upper-board model fixtures passed');
+for(const [kind,p] of [
+ ['touchdown',{type:{text:'Passing Touchdown'},text:'12-yard touchdown pass',scoringPlay:true}],
+ ['normal',{type:{text:'Pass Reception'},text:'12-yard touchdown pass',scoringPlay:false}],
+ ['interception',{type:{text:'Pass Interception'},text:'Pass intercepted'}],
+ ['fumble',{type:{text:'Rush'},text:'Runner fumbles'}],
+ ['sack',{type:{text:'Sack'},text:'Quarterback sacked'}],
+ ['field-goal-good',{type:{text:'Field Goal Good'},scoringPlay:true}],
+ ['field-goal-missed',{type:{text:'Field Goal Missed'},scoringPlay:false}],
+ ['field-goal-attempt',{type:{text:'Field Goal'},scoringPlay:false}]
+]){const result=driveDetails({}, {}, teams,{...p,team:{id:'20'}});assert.equal(result.eventKind,kind);assert.equal(result.eventSide,1);}
+console.log('Football broadcast special-play fixtures passed');
