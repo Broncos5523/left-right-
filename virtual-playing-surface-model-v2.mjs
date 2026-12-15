@@ -82,7 +82,7 @@ export function playAthletes(p,data,teams){
   const match=map.get(id);if(!match)continue;
   const a=match.a,name=txt(a.displayName||a.fullName||a.shortName);
   if(!name)continue;
-  seen.add(id);out.push({id,name,side:match.side,role:txt(v.type),jersey:txt(a.jersey),headshot:[a.headshot?.href,v.athlete?.headshot?.href].find(u=>typeof u==='string'&&/^https:\/\/a\.espncdn\.com\//i.test(u))||''});
+  seen.add(id);out.push({id,name,side:match.side,role:txt(v.type?.text||v.type?.name||v.role||v.type),jersey:txt(a.jersey),headshot:[a.headshot?.href,v.athlete?.headshot?.href].find(u=>typeof u==='string'&&/^https:\/\/a\.espncdn\.com\//i.test(u))||''});
   if(out.length===4)break;
  }
  return out;
@@ -170,7 +170,7 @@ export function basketballCards(data,teams,lineups,plays){
  const key=String(p.id??p.sequenceNumber??'');if(key&&seen.has(key))continue;if(key)seen.add(key);
  const k=side+':'+id;const a=shotMap.get(k)||[];a.push({p,key});shotMap.set(k,a);}
  return lineups.map((five,side)=>{if(!five)return null;const rows=new Map();const box=list(data.boxscore?.players).find(b=>String(b.team?.id||'')===teams[side].id);
- for(const g of list(box?.statistics)){const cols=(g.keys?.length?g.keys:g.labels||[]).map(norm);for(const row of list(g.athletes)){const id=String(row.athlete?.id||'');if(!id)continue;const old=rows.get(id)||{};const read=names=>{const i=cols.findIndex(k=>names.includes(k));return i<0?null:row.stats?.[i]??null};const fg=pairText(read(['fg','fieldgoalsmadefieldgoalsattempted','fieldgoals'])),three=pairText(read(['3pt','3pm3pa','threepointfieldgoalsmadeattempted','threepointfieldgoalsmade','threepointfieldgoals','threepointfieldgoalsmadethreepointfieldgoalsattempted'])),pts=finite(read(['pts','points']));rows.set(id,{fg:fg??old.fg??null,three:three??old.three??null,pts:pts??old.pts??null});}}
+ for(const g of list(box?.statistics)){const cols=Array.from({length:Math.max(g.keys?.length||0,g.labels?.length||0)},(_,i)=>[norm(g.keys?.[i]),norm(g.labels?.[i])]);for(const row of list(g.athletes)){const id=String(row.athlete?.id||'');if(!id)continue;const old=rows.get(id)||{};const read=names=>{const i=cols.findIndex(keys=>keys.some(k=>names.includes(k)));return i<0?null:row.stats?.[i]??null};const fg=pairText(read(['fg','fieldgoalsmadefieldgoalsattempted','fieldgoals'])),three=pairText(read(['3pt','3pm3pa','threepointfieldgoalsmadeattempted','threepointfieldgoalsmade','threepointfieldgoals','threepointfieldgoalsmadethreepointfieldgoalsattempted'])),pts=finite(read(['pts','points']));rows.set(id,{fg:fg??old.fg??null,three:three??old.three??null,pts:pts??old.pts??null});}}
  return five.map(p=>({...p,...rows.get(p.id),shots:shotMap.get(side+':'+p.id)||[]}));});
 }
 export function driveDetails(situation,data,teams,latest){
