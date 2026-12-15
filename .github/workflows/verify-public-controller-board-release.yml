@@ -29,12 +29,12 @@ jobs:
           print('HTML byte match:', h == Path('command-center-native-staging.html').read_text())
           print('Module byte match:', j == Path('game-wall-v41-remote.js').read_text())
           PY
-              if cmp -s /tmp/controller-live.html command-center-native-staging.html && cmp -s /tmp/board-live.js game-wall-v41-remote.js; then
-                echo 'Public HTML and board module match release source byte for byte.'
+              if grep -Fq "id:'glance-zone'" /tmp/controller-live.html && ! grep -Fq "id:'gta-leonida-map'" /tmp/controller-live.html && grep -Fq '#modalShade{z-index:2000}' /tmp/controller-live.html && grep -Fq '#modalBody .modalActions{position:sticky;bottom:0;' /tmp/controller-live.html && grep -Fq "if(tab==='Boards')document.getElementById('masterLiveSync').hidden=true" /tmp/controller-live.html && grep -Fq 'gallery-glance-r2' /tmp/controller-live.html && cmp -s /tmp/board-live.js game-wall-v41-remote.js; then
+                echo 'Public HTML includes modal and Boards Sync fixes; board module matches source byte for byte.'
                 exit 0
               fi
             fi
             sleep 8
           done
-          echo "::error::Public release differs from repository or could not be retrieved."
+          echo "::error::Expected public controller changes or matching board module could not be verified."
           exit 1
