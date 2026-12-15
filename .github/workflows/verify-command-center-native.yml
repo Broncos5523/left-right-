@@ -4,6 +4,7 @@ on:
     paths:
       - 'command-center-native-staging.html'
       - 'assets/control-buttons/**'
+      - 'assets/gamecenter/screen-wall-*'
       - 'game-wall-v41-remote.js'
       - 'custom-scenes-controller.js'
       - 'xbox-chill-picker.mjs'
@@ -172,7 +173,17 @@ jobs:
               window.dispatchEvent(new CustomEvent('man-cave-board-update',{detail:{side:'right',label:'Madden 27',assignment:{type:'scene-artwork',scene:'play-madden'}}}));
               window.dispatchEvent(new CustomEvent('man-cave-board-update',{detail:{side:'analytics',label:'NBA 2K27',assignment:{type:'scene-artwork',scene:'nba-2k27'}}}));
             });
-            assert.match(await page.locator('#ccApproved main > .wall .tv.left .screen img').getAttribute('src'),/live-lookin-portrait\.png$/);
+            assert.match(await page.locator('#ccApproved main > .wall .tv.left .screen img').getAttribute('src'),/screen-wall-live-games\.webp$/);
+            await page.evaluate(()=>window.dispatchEvent(new CustomEvent('mancave-native-app-accepted',{detail:{device:'right-65',name:'Xfinity Stream'}})));
+            for(const [key,file,hash] of [['left','screen-wall-live-games.webp','798f648374b927cbd6a617490ce43efb0c473ccc3b78b6bb3cb7eee8cefcfca8'],['right65','screen-wall-xfinity-stream.jpeg','2b0981b4285553545900138f7d9d7457d9216762cac30750bf6b7add53643a64']]){
+              const im=page.locator('#ccApproved main > .wall .tv.'+key+' .screen img');
+              assert.ok((await im.getAttribute('src')).endsWith(file));
+              await page.waitForFunction(key=>{const im=document.querySelector('#ccApproved main > .wall .tv.'+key+' .screen img');return im?.complete&&im.naturalWidth>0},key);
+              assert.equal(crypto.createHash('sha256').update(fs.readFileSync('assets/gamecenter/'+file)).digest('hex'),hash);
+            }
+            await page.evaluate(()=>window.dispatchEvent(new CustomEvent('man-cave-board-update',{detail:{side:'analytics',label:'Live Games',assignment:{type:'board',board:'live-lookin'}}})));
+            assert.match(await page.locator('#ccApproved main > .wall .tv.analytics .screen img').getAttribute('src'),/screen-wall-live-games\.webp$/);
+            await page.evaluate(()=>window.dispatchEvent(new CustomEvent('man-cave-board-update',{detail:{side:'analytics',label:'NBA 2K27',assignment:{type:'scene-artwork',scene:'nba-2k27'}}})));
             assert.match(await page.locator('#ccApproved main > .wall .tv.right .screen img').getAttribute('src'),/play-madden\/right-wing\.jpeg$/);
             assert.match(await page.locator('#ccApproved main > .wall .tv.analytics .screen img').getAttribute('src'),/nba-2k27\/landscape-32\.jpeg$/);
             await page.evaluate(()=>window.dispatchEvent(new CustomEvent('mancave-game-command-accepted',{detail:{game:{eventId:'123456789',away:{name:'Away',fullName:'Away',logo:'https://a.espncdn.com/i/teamlogos/nba/500/bos.png'},home:{name:'Home',fullName:'Home',logo:'https://a.espncdn.com/i/teamlogos/nba/500/den.png'}},cable:['Center'],wings:{left:true},analytics:true}})));
