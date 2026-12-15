@@ -606,7 +606,34 @@
       "Raley Field"
     ],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:sutter-health-park-view-on-an-off-day-jpg",
+        "title": "Sutter Health Park view on an off-day.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sutter_Health_Park_view_on_an_off-day.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Sutter_Health_Park_view_on_an_off-day.jpg",
+        "width": 7972,
+        "height": 5613,
+        "photographer": "Quintin Soloviev",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "aspectRatio": 1.4203,
+        "captureDateSource": "20 August 2024, 23:35:59",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 20.1,
+          "notes": "Elevated 2024 evening roof view with the full diamond, seating, and venue signage, before the Athletics tenancy. Not in-game; a portion of the far-left outfield is outside the frame."
+        },
+        "usageRestrictions": "Display unchanged. Elevated 2024 evening roof view with the full diamond, seating, and venue signage, before the Athletics tenancy. Not in-game; a portion of the far-left outfield is outside the frame.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see event, era and framing caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate"
+      }
+    ],
     "sourceLeads": [
       {
         "title": "Correct venue: 2024 Sutter Health Park aerial",
@@ -631,7 +658,7 @@
         "photographer": "Spenser Sembrat"
       }
     ],
-    "status": "source-lead",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
@@ -650,6 +677,11 @@
         "type": "targeted missing venue research",
         "result": "licensed portrait; current venue but wrong framing; excluded",
         "sourceUrl": "https://unsplash.com/photos/baseball-game-at-sutter-health-park-EpGmLHQ0mvQ"
+      },
+      {
+        "type": "Openverse discovery and original source verification",
+        "result": "visually-verified",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sutter_Health_Park_view_on_an_off-day.jpg"
       }
     ],
     "sport": "baseball"

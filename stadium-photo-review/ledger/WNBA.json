@@ -124,7 +124,34 @@
     "venue": "College Park Center",
     "aliases": [],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:new-york-liberty-vs-dallas-wings-august-2019-01-jpg",
+        "title": "New York Liberty vs. Dallas Wings August 2019 01.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_York_Liberty_vs._Dallas_Wings_August_2019_01.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/New_York_Liberty_vs._Dallas_Wings_August_2019_01.jpg",
+        "width": 6000,
+        "height": 4000,
+        "photographer": "Michael Barera",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "aspectRatio": 1.5,
+        "captureDateSource": "16 August 2019",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 15.6,
+          "notes": "2019 Dallas Wings–NY Liberty warmups, with both baskets and visible Wings and venue branding. Near railing and spectators obscure a small part of the sideline; review-only historical alternate for the 2026 venue inventory."
+        },
+        "usageRestrictions": "Display unchanged. 2019 Dallas Wings–NY Liberty warmups, with both baskets and visible Wings and venue branding. Near railing and spectators obscure a small part of the sideline; review-only historical alternate for the 2026 venue inventory.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see event, era and framing caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate"
+      }
+    ],
     "sourceLeads": [
       {
         "title": "College Park Center during UTA–Boise State warmups",
@@ -132,7 +159,7 @@
         "status": "historical shared venue; not Wings, only partial court; excluded from previews"
       }
     ],
-    "status": "source-lead",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
@@ -142,6 +169,11 @@
         "type": "targeted missing venue research",
         "result": "historical shared venue; not Wings, only partial court; excluded from previews",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Interior_view_of_College_Park_Center.jpg"
+      },
+      {
+        "type": "venue-radius discovery, then full game-set lookup and original source verification",
+        "result": "visually-verified",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_York_Liberty_vs._Dallas_Wings_August_2019_01.jpg"
       }
     ],
     "sport": "basketball"

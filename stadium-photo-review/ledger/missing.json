@@ -944,36 +944,6 @@
     ]
   },
   {
-    "id": "94ae4e5f8e31f7dbc3bf",
-    "sport": "baseball",
-    "league": "MLB",
-    "team": "ATH",
-    "teamId": "ATH",
-    "venue": "Sutter Health Park",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      },
-      {
-        "type": "GitHub ballpark photo reverse-check",
-        "result": "Oakland Coliseum photo is wrong venue; rights-checked Sacramento aerial excluded as a review candidate"
-      },
-      {
-        "type": "targeted missing venue research",
-        "result": "licensed; in-venue landscape but obstructed and only partial field; excluded",
-        "sourceUrl": "https://unsplash.com/photos/baseball-game-at-sutter-health-park-U0aBycOy5Ms"
-      },
-      {
-        "type": "targeted missing venue research",
-        "result": "licensed portrait; current venue but wrong framing; excluded",
-        "sourceUrl": "https://unsplash.com/photos/baseball-game-at-sutter-health-park-EpGmLHQ0mvQ"
-      }
-    ]
-  },
-  {
     "id": "8a942b00580b76df4397",
     "sport": "baseball",
     "league": "MLB",
@@ -1050,27 +1020,6 @@
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "1c5dbffd536ac49a51e4",
-    "sport": "basketball",
-    "league": "WNBA",
-    "team": "DAL",
-    "teamId": "DAL",
-    "venue": "College Park Center",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      },
-      {
-        "type": "targeted missing venue research",
-        "result": "historical shared venue; not Wings, only partial court; excluded from previews",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Interior_view_of_College_Park_Center.jpg"
       }
     ]
   },
