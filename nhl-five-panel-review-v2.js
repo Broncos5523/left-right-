@@ -111,4 +111,16 @@ function presentSnapshot(make,observedAt){
  sync.submit('nhl-specialist',()=>render(make()),localAt+6500);
 }
 async function update(){if(busy)return;busy=true;try{if(!xgModel){try{const m=await fetchJ('./nhl-preview-xg-model.json');if(m.version===1&&m.testShots>=60000&&m.logLoss<m.baselineLogLoss&&Math.abs(m.testExpected-m.testGoals)/m.testGoals<=.12)xgModel=m}catch(e){}}const pending=relayFetch();let officialRendered=false;const consume=pending.then(bundle=>{if(bundle&&!officialRendered){presentSnapshot(()=>official(bundle.play,bundle.box,bundle.rail),bundle.observedAt);officialRendered=true;officialLast=true;last=true}return bundle});const fast=await Promise.race([consume,new Promise(r=>setTimeout(()=>r(null),2500))]);if(fast)return;const e=await get('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event='+espn,d=>String(d.header?.id)===espn&&!!d.header?.competitions?.length);if(officialRendered)return;if(e&&!officialLast){presentSnapshot(()=>esp(e));last=true;$('status').textContent+=' · NHL RELAY CONNECTING'}else if(last){$('status').textContent='NHL RELAY CONNECTING · LAST DATA'}else{$('status').textContent='NHL RELAY CONNECTING · RETRYING'}await consume;if(!officialRendered&&officialLast)$('status').textContent='NHL FEED INTERRUPTED · LAST OFFICIAL DATA'}catch(e){$('status').textContent='FEED ERROR · RETRYING';console.error(e)}finally{busy=false}}
-$('refresh').onclick=update;render(state());$('status').textContent='CONNECTING · REVIEW';update();setInterval(update,edgePreview?15000:8000);
+// Isolated offline fixture: never polls external services or sends assignments.
+function demoSnapshot(){
+ const s=state();s.status='DEMO / NOT LIVE';s.source='ILLUSTRATIVE DATA';
+ s.attempt=[29,24];s.sog=[20,16];s.goals=[2,1];s.danger=[8,5];s.hits=[15,12];s.blocks=[8,6];s.take=[5,3];s.give=[7,9];s.corsi=[54.7,45.3];s.fenwick=[55,45];s.ppg=[1,0];s.ppo=[3,2];s.ppatt=[7,4];s.ppsog=[4,2];s.pphd=[2,1];s.ppt=['4:35','3:18'];s.fo=[18,15];s.zones=[44,22,34];s.now=2440;
+ s.shots=Array.from({length:40},(_,i)=>{const side=i%2,x=(side?1:-1)*(35+(i*17)%53),y=(i*23)%65-32;return {side,x,y,kind:i===6||i===22||i===31?'goal':i%3===0?'miss':'save'}});
+ s.events=s.shots.map((p,i)=>({...p,t:60+i*59}));s.faceDots=Array.from({length:9},(_,i)=>[1+i%3,1+(i+1)%2]);s.faceKnown=true;
+ return s;
+}
+if(q.get('demo')==='1'&&!dynamic&&!edgePreview){
+ $('review-title').textContent='NHL DESIGN DEMO · NOT LIVE';
+ $('refresh').onclick=()=>render(demoSnapshot());render(demoSnapshot());
+}else{$('refresh').onclick=update;render(state());$('status').textContent='CONNECTING · REVIEW';update();setInterval(update,edgePreview?15000:8000);}
+
