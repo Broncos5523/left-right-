@@ -1,0 +1,55 @@
+name: Research college basketball arena photographs
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/research-college-basketball-photographs.yml'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install beautifulsoup4==4.13.4
+      - run: python scripts/import-college-basketball-venues.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: college-basketball-inventory
+          path: venue-research-output/inventory.json
+          if-no-files-found: error
+  research:
+    needs: inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        conference: [ACC, America East, American, ASUN, Atlantic 10, Big 12, Big East, Big Sky, Big South, Big Ten, Big West, CAA, CUSA, Horizon, Ivy, MAC, MEAC, Metro, Missouri Valley, Mountain West, NEC, Ohio Valley, Pac-12, Patriot, SEC, Southern, Southland, Summit, Sun Belt, SWAC, UAC, West Coast]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: college-basketball-inventory
+          path: venue-research-output
+      - run: node scripts/research-college-basketball-photos.mjs "$CONFERENCE"
+        env:
+          CONFERENCE: ${{ matrix.conference }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: college-basketball-review-${{ matrix.conference }}
+          path: |
+            venue-research-output/*.html
+            venue-research-output/*.json
+            !venue-research-output/inventory.json
+          if-no-files-found: warn
