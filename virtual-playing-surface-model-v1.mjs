@@ -28,7 +28,7 @@ export function model(data,league,id,footballHelper=null){
   if(live)result.lineups=reportedFive(data,result.teams);
   result.detail=result.shot?'Latest field-goal location · team-side schematic':'Play-by-play · no coordinates for latest play';
  }
- if(result.surface==='field'&&live){result.ballSpot=fieldSpot(result.position,result.teams);result.footballPersonnel=footballContributors(situation,data,result.teams,footballHelper);}
+ if(result.surface==='field'&&live){result.ballSpot=fieldSpot(result.position,result.teams);if(league==='CFB')result.footballPersonnel=footballContributors(situation,data,result.teams,footballHelper);}
  if((live||phase==='post')&&latest)result.featured=playAthletes(latest,data,result.teams);
  if(result.surface==='diamond'&&live){
   const keys=['onFirst','onSecond','onThird'];
