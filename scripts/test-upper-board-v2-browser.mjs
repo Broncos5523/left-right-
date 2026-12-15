@@ -52,7 +52,7 @@ try{
    assert.ok(src.includes('virtual-playing-surface-review-v1.html'));await f.locator('#latest').filter({hasText:'Fixture play'}).waitFor();
   }else{
    assert.ok(src.includes('mode=shots'));await f.locator('#status').filter({hasText:'LIVE'}).waitFor({timeout:20000});assert.equal(await f.locator('.board.shotonly .panel:visible').count(),1);
-   const rink=f.locator('#shoot rect[width="564"]').first();await rink.waitFor();assert.equal(await rink.getAttribute('height'),String(564*85/200));
+   const rink=f.locator('#shoot > rect[width="564"]').first();await rink.waitFor();assert.equal(await rink.getAttribute('height'),String(564*85/200));
   }
   console.log('PASS '+league);
  }
