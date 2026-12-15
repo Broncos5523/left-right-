@@ -212,6 +212,8 @@ function showDrive(m){const d=m?.drive,stage=document.querySelector('.stage'),ba
  const teams=m.teams||[];teams.forEach((t,i)=>{const p=teamPalette(t,m.league),el=$(i?'home':'away').closest('.team');el.style.setProperty('--team',p.base);el.style.setProperty('--accent',p.accent);});
  const p=teamPalette(teams[d?.side],m.league);stage.style.setProperty('--poss',p.accent);$('detail').dataset.direction=d?.side===1?'left':'right';
  if(!d||!m.playId||m.phase!=='in'){resetFootballBanner();return;}
+ // Defensive plays stay in the regular play-by-play ticker, never on-field overlays.
+ if(['sack','interception','fumble'].includes(d.eventKind)){resetFootballBanner();return;}
  const key=m.id+':'+m.playId;if(key===footballBannerKey)return;footballBannerKey=key;clearTimeout(footballBannerTimer);clearTimeout(footballExitTimer);root.classList.remove('exiting');
  const featured=(m.featured||[]).slice(0,2);showFeatured({...m,featured});
  const specialLabels={'touchdown':'TOUCHDOWN','interception':'INTERCEPTION','fumble':'FUMBLE','sack':'SACK','field-goal-good':'FIELD GOAL GOOD','field-goal-missed':'FIELD GOAL MISSED','field-goal-attempt':'FIELD GOAL ATTEMPT'};
