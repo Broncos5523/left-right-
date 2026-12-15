@@ -9,6 +9,9 @@ on:
       - 'custom-scenes-controller.js'
       - 'xbox-chill-picker.mjs'
       - 'command-center-wall-readback.js'
+      - 'command-center-2-intro-portrait-review.js'
+      - 'command-center-2-awakening-portrait.html'
+      - 'assets/gamecenter/awakening-portrait-approved.png'
       - 'game-wall-v47-games-cloudflare.js'
       - '.github/workflows/verify-command-center-native.yml'
   workflow_dispatch:
@@ -76,6 +79,13 @@ jobs:
             const errors=[];
             page.on('pageerror',e=>errors.push(e.message));
             await page.goto('http://localhost:8765/'+file);
+            const intro=page.locator('#mcsb-awakening-portrait-overlay');
+            await intro.waitFor({state:'visible'});
+            const introFrame=page.frameLocator('#mcsb-awakening-portrait-overlay iframe');
+            await introFrame.locator('#skip').waitFor({state:'visible'});
+            assert.ok(await introFrame.locator('#art').evaluate(im=>im.complete&&im.naturalWidth>0),'Approved portrait artwork loaded');
+            await introFrame.locator('#skip').click();
+            await intro.waitFor({state:'detached'});
             await page.locator('#ccApproved main').waitFor();
             assert.equal(await page.locator('#ccApproved main .tv').count(),13);
             assert.equal(await page.locator('#ccApproved main .scene').count(),8);

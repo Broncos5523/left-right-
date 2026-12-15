@@ -1024,6 +1024,13 @@ const mount=document.getElementById('customScenes');function mirror(){document.g
 const sceneNotice=document.getElementById('notice');home.addEventListener('click',e=>{const b=e.target.closest('.scene');if(b&&!b.disabled){if(!confirm('Activate '+b.dataset.scene+'?')){e.preventDefault();e.stopPropagation();return}sceneNotice.textContent='Scene requested — see existing scene status.';}},true);
 show('Home');
 })();
+</script>
+<script src="./command-center-2-intro-portrait-review.js?v=1"></script>
+<script>
+(()=>{const force=new URLSearchParams(location.search).get('intro')==='1';let showIntro=true;
+try{showIntro=force||sessionStorage.getItem('mcsb-native-awakening-v1')!=='1';if(showIntro)sessionStorage.setItem('mcsb-native-awakening-v1','1')}catch{}
+if(showIntro)window.MCSBIntro?.play?.();
+})();
 </script></body>
 </html>
 
