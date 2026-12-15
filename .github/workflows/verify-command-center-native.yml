@@ -232,6 +232,7 @@ jobs:
               for(const key of ['left','analytics'])await page.waitForFunction(key=>{const im=document.querySelector('#ccApproved main > .wall .tv.'+key+' .screen img');return im?.complete&&im.naturalWidth>0},key);
             }
             await page.reload();
+            assert.equal(await intro.count(),0,'Intro does not repeat on a same-session reload');
             await homeScreen('left').locator('img').waitFor({state:'attached'});
             assert.ok((await homeScreen('left').locator('img').getAttribute('src')).endsWith('first-amendment-audits/left-wing.png'));
             assert.equal(await homeScreen('right').locator('img').getAttribute('src'),unchanged);
@@ -252,16 +253,29 @@ jobs:
             await sendFixture.click();
             assert.equal(await sendFixture.getAttribute('data-clicked'),'yes');
             await page.locator('#closeModal').click();
+            // Force replay in the same session and let the approved intro finish naturally.
+            await page.goto('http://localhost:8765/'+file+'?intro=1');
+            await intro.waitFor({state:'visible'});
+            await introFrame.locator('#skip').waitFor({state:'visible'});
+            assert.ok(await introFrame.locator('#art').evaluate(im=>im.complete&&im.naturalWidth>0));
+            await intro.waitFor({state:'detached',timeout:8000});
+            await page.locator('#ccApproved main').waitFor({state:'visible'});
+            assert.equal(await page.locator('#ccApproved main .tv').count(),13);
+            await page.reload();
+            // Replay URL intentionally forces the intro on every visit.
+            await intro.waitFor({state:'visible'});
+            await introFrame.locator('#skip').click();
+            await intro.waitFor({state:'detached'});
             assert.deepEqual(errors,[]);
-            console.log('Native staging offline navigation and original module inventory passed');
+            console.log('Native staging offline navigation, startup lifecycle and original module inventory passed');
           } finally {await browser?.close();server.kill()}
           JS
       - name: Verify published GitHub Pages board revision
         run: |
           url="https://broncos5523.github.io/left-right-/command-center-native-staging.html"
           for attempt in $(seq 1 12); do
-            if curl --fail --silent --show-error --location --max-time 15 "$url?verify=${GITHUB_SHA}-$attempt" -o /tmp/published-controller.html && grep -Fq "id:'glance-zone'" /tmp/published-controller.html && ! grep -Fq "id:'gta-leonida-map'" /tmp/published-controller.html && grep -Fq 'gallery-glance-r2' /tmp/published-controller.html; then
-              echo 'Published controller contains updated GTA and GLANCE board cards.'
+            if curl --fail --silent --show-error --location --max-time 15 "$url?verify=${GITHUB_SHA}-$attempt" -o /tmp/published-controller.html && grep -Fq "id:'glance-zone'" /tmp/published-controller.html && ! grep -Fq "id:'gta-leonida-map'" /tmp/published-controller.html && grep -Fq 'gallery-glance-r2' /tmp/published-controller.html && grep -Fq 'command-center-2-intro-portrait-review.js?v=1' /tmp/published-controller.html && grep -Fq 'mcsb-native-awakening-v1' /tmp/published-controller.html && curl --fail --silent --show-error --location --max-time 15 "${url%/*}/command-center-2-awakening-portrait.html?verify=${GITHUB_SHA}" -o /tmp/published-intro.html && grep -Fq 'awakening-portrait-approved.png' /tmp/published-intro.html && curl --fail --silent --show-error --location --max-time 15 "${url%/*}/assets/gamecenter/awakening-portrait-approved.png?verify=${GITHUB_SHA}" -o /tmp/published-intro.png && cmp -s /tmp/published-intro.png assets/gamecenter/awakening-portrait-approved.png; then
+              echo 'Published controller contains updated GTA, GLANCE and exact approved startup intro artwork.'
               exit 0
             fi
             echo "Published revision not confirmed on attempt $attempt"
