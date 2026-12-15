@@ -571,7 +571,7 @@ export const photoCandidates={
     "Wrigley Field": "Wrigley Field Panorama.jpg",
     "Coors Field": "Coors Field Pano.jpg"
   },
-  "WNBA": {}
+  "WNBA": {"Wintrust Arena":"Chicago Sky game at Wintrust Arena.jpg","Climate Pledge Arena":"Seattle Storm vs Atlanta Dream at Climate Pledge Arena (July 2022) - 01.jpg"}
 };
 export const sportsTerms={"NBA":"basketball court NBA game interior panorama","NFL":"American football field NFL game stadium panorama","MLB":"baseball diamond ballpark panorama","WNBA":"WNBA basketball game court interior panorama"};
 export function normalizeVenue(s){return String(s||'').normalize('NFKC').toLowerCase().trim().replace(/[’]/g,"'").replace(/\s+/g,' ')}
