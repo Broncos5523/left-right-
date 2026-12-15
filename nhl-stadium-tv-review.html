@@ -43,8 +43,299 @@
 
 body.tv{margin:0;padding:0;width:100vw;height:100vh;overflow:hidden}#stadiumFrame[hidden],#wait[hidden],.medallion [hidden]{display:none!important}#wait{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#080c12;text-align:center}#wait h1{color:#ffc72c;letter-spacing:4px}#wait p{color:#a9b8c9}.stadium{background-image:none}.medallion .initials{font-size:50px;font-weight:900;color:#e1e7ef}.stadium .venue h2{overflow-wrap:break-word}.stadium .match-detail strong{display:block;overflow:hidden;text-overflow:ellipsis}.stadium .teamname{overflow-wrap:anywhere} .stadium .demo a{color:inherit;text-decoration:none}.stadium .demo{font-size:12px;letter-spacing:1px}</style></head><body class="tv stadium-only"><main id="wait"><h1>STADIUM EXPERIENCE</h1><p id="status">Connecting to the existing Analytics assignment…</p></main><div class="frame" id="stadiumFrame" hidden><div class="stage stadium" id="stadium"><div class="shade"></div><div class="mast"><span>MAN CAVE <b class="gold">SPORTS BOOK</b></span><span>NHL · STADIUM EXPERIENCE</span></div><div class="match"><div class="team"><div class="medallion"><img alt="" hidden></div><div class="teamname">AWAY</div><div class="team-role">AWAY</div></div><div class="venue"><div class="league">NHL HOCKEY</div><h2>VENUE</h2><div class="city">LOCATION</div><div class="status">MATCHUP</div></div><div class="team home"><div class="medallion"><img alt="" hidden></div><div class="teamname">HOME</div><div class="team-role">HOME</div></div></div><div class="line matchup-details"><div class="match-detail"><small>GAME DATE</small><strong>—</strong></div><div class="match-detail"><small>PUCK DROP</small><strong>—</strong></div><div class="match-detail"><small>BROADCAST</small><strong>—</strong></div></div><div class="demo"></div></div></div><script type="module">import {db,auth,ref,onValue,onAuthStateChanged,signInAnonymously} from "./firebase.js";
 
-const arenaPhotos=[["TD Garden",["TD Garden","TD Banknorth Garden","FleetCenter","Fleet Center"],"TDBanknorthGardenBeforeGame.jpg","AEJ","Public domain","https://creativecommons.org/publicdomain/mark/1.0/"],["Bell Centre",["Bell Centre","Centre Bell","Bell Center"],"Bell Centre Montreal April 2016.JPG","Danclahane","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"],["Madison Square Garden",["Madison Square Garden"],"Madison Square Garden Transformation Stage 3.jpg","Richiekim","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/"],["Rogers Arena",["Rogers Arena","General Motors Place","GM Place"],"Rogers Arena interior 2013.jpg","Sébastien Launay","CC BY 2.0","https://creativecommons.org/licenses/by/2.0/"],["Scotiabank Arena",["Scotiabank Arena","Air Canada Centre","Air Canada Center"],"AirCanadaCentre hockeygame.jpg","Andrea","CC BY 2.0","https://creativecommons.org/licenses/by/2.0/"],["Climate Pledge Arena",["Climate Pledge Arena"],"Climate Pledge Arena in Kraken configuration - view from NW upper tier.jpg","SounderBruce","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"],["Scotiabank Saddledome",["Scotiabank Saddledome","Saddledome","Pengrowth Saddledome"],"Scotiabank Saddledome Intermission.jpg","Jtayl132","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"]];
-function photoFor(venue){const normalized=String(venue||'').trim().toLowerCase();const entry=arenaPhotos.find(row=>row[1].some(a=>a.toLowerCase()===normalized));if(!entry)return null;const [name,aliases,file,author,license,licenseUrl]=entry;const encoded=encodeURIComponent(file.replace(/ /g,'_'));return {name,author,license,licenseUrl,source:'https://commons.wikimedia.org/wiki/File:'+encoded,url:name==='TD Garden'?'https://upload.wikimedia.org/wikipedia/commons/9/90/TDBanknorthGardenBeforeGame.jpg':'https://commons.wikimedia.org/wiki/Special:FilePath/'+encoded+'?width=1280'}}
+// Source catalog: current NHL home venues, including historical naming aliases.
+// Candidate photographs are not displayed until Commons returns usable image and license metadata.
+const arenaPhotos=[
+ [
+  "ANA",
+  "Honda Center",
+  [
+   "Arrowhead Pond",
+   "Arrowhead Pond of Anaheim"
+  ],
+  "Honda Center interior 2021.jpg"
+ ],
+ [
+  "BOS",
+  "TD Garden",
+  [
+   "TD Banknorth Garden",
+   "FleetCenter",
+   "Fleet Center"
+  ],
+  "TDBanknorthGardenBeforeGame.jpg"
+ ],
+ [
+  "BUF",
+  "KeyBank Center",
+  [
+   "First Niagara Center",
+   "HSBC Arena",
+   "Marine Midland Arena"
+  ],
+  "Oilers at Sabres 2023.jpg"
+ ],
+ [
+  "CGY",
+  "Scotiabank Saddledome",
+  [
+   "Saddledome",
+   "Pengrowth Saddledome"
+  ],
+  "Scotiabank Saddledome Intermission.jpg"
+ ],
+ [
+  "CAR",
+  "Lenovo Center",
+  [
+   "PNC Arena",
+   "RBC Center",
+   "Raleigh Entertainment and Sports Arena"
+  ],
+  "PNC Arena.jpg"
+ ],
+ [
+  "CHI",
+  "United Center",
+  [],
+  "United Center interior.JPG"
+ ],
+ [
+  "COL",
+  "Ball Arena",
+  [
+   "Pepsi Center"
+  ],
+  "Ball Arena during a game between the Colorado Avalanche and Florida Panthers during the 2025-26 season.jpg"
+ ],
+ [
+  "CBJ",
+  "Nationwide Arena",
+  [],
+  "NationwideArena.jpg"
+ ],
+ [
+  "DAL",
+  "American Airlines Center",
+  [],
+  "American Airlines Center NHL Playoffs.jpg"
+ ],
+ [
+  "DET",
+  "Little Caesars Arena",
+  [],
+  "Interior of little Caesars arena panorama.jpg"
+ ],
+ [
+  "EDM",
+  "Rogers Place",
+  [],
+  "Philadelphia Flyers vs. Edmonton Oilers December 6, 2017.jpg"
+ ],
+ [
+  "FLA",
+  "Amerant Bank Arena",
+  [
+   "FLA Live Arena",
+   "BB&T Center",
+   "BankAtlantic Center",
+   "Bank Atlantic Center",
+   "Office Depot Center",
+   "National Car Rental Center"
+  ],
+  "FLA Live Arena before a Florida Panthers playoff game.jpg"
+ ],
+ [
+  "LAK",
+  "Crypto.com Arena",
+  [
+   "Staples Center",
+   "Crypto.com Arena (Los Angeles)"
+  ],
+  "Los Angeles Kings Game @ Staples Center.jpg"
+ ],
+ [
+  "MIN",
+  "Grand Casino Arena",
+  [
+   "Xcel Energy Center"
+  ],
+  "Xcel Energy Center - March 2020.jpg"
+ ],
+ [
+  "MTL",
+  "Bell Centre",
+  [
+   "Centre Bell",
+   "Bell Center",
+   "Molson Centre"
+  ],
+  "Bell Centre Montreal April 2016.JPG"
+ ],
+ [
+  "NSH",
+  "Bridgestone Arena",
+  [
+   "Sommet Center",
+   "Gaylord Entertainment Center",
+   "Nashville Arena"
+  ],
+  "Bridgestone Arena Predators 2017.jpg"
+ ],
+ [
+  "NJD",
+  "Prudential Center",
+  [],
+  "Prudential Center hockey rink.jpg"
+ ],
+ [
+  "NYI",
+  "UBS Arena",
+  [],
+  "UBS Arena Interior.jpg"
+ ],
+ [
+  "NYR",
+  "Madison Square Garden",
+  [],
+  "Madison Square Garden Transformation Stage 3.jpg"
+ ],
+ [
+  "OTT",
+  "Canadian Tire Centre",
+  [
+   "Canadian Tire Center",
+   "Scotiabank Place",
+   "Corel Centre",
+   "Corel Center"
+  ],
+  "Canadian Tire Centre - Interior 300 Level.JPG"
+ ],
+ [
+  "PHI",
+  "Xfinity Mobile Arena",
+  [
+   "Wells Fargo Center",
+   "Wells Fargo Center (Philadelphia)",
+   "Wachovia Center",
+   "First Union Center",
+   "CoreStates Center"
+  ],
+  "Wachoviacenterpriortoflyersgame.JPG"
+ ],
+ [
+  "PIT",
+  "PPG Paints Arena",
+  [
+   "Consol Energy Center"
+  ],
+  "PPG Paints Arena interior.jpg"
+ ],
+ [
+  "SJS",
+  "SAP Center",
+  [
+   "SAP Center at San Jose",
+   "HP Pavilion",
+   "HP Pavilion at San Jose",
+   "San Jose Arena",
+   "Compaq Center at San Jose"
+  ],
+  "Sharks Pre-game April 23, 2019.jpg"
+ ],
+ [
+  "SEA",
+  "Climate Pledge Arena",
+  [],
+  "Climate Pledge Arena in Kraken configuration - view from NW upper tier.jpg"
+ ],
+ [
+  "STL",
+  "Enterprise Center",
+  [
+   "Scottrade Center",
+   "Savvis Center",
+   "Kiel Center"
+  ],
+  "Scottrade Center interior.jpg"
+ ],
+ [
+  "TBL",
+  "Benchmark International Arena",
+  [
+   "Amalie Arena",
+   "Tampa Bay Times Forum",
+   "St. Pete Times Forum",
+   "Ice Palace"
+  ],
+  "St. Pete Times Forum interior 2007.jpg"
+ ],
+ [
+  "TOR",
+  "Scotiabank Arena",
+  [
+   "Air Canada Centre",
+   "Air Canada Center"
+  ],
+  "AirCanadaCentre hockeygame.jpg"
+ ],
+ [
+  "UTA",
+  "Delta Center",
+  [
+   "Vivint Arena",
+   "Vivint Smart Home Arena",
+   "EnergySolutions Arena",
+   "Energy Solutions Arena",
+   "Salt Lake Ice Center"
+  ],
+  "Delta Center 2023.jpg",
+  "exterior"
+ ],
+ [
+  "VAN",
+  "Rogers Arena",
+  [
+   "General Motors Place",
+   "GM Place"
+  ],
+  "Rogers Arena interior 2013.jpg"
+ ],
+ [
+  "VGK",
+  "T-Mobile Arena",
+  [
+   "T Mobile Arena"
+  ],
+  "Frozen Fury, Las Vegas (35162282886).jpg"
+ ],
+ [
+  "WSH",
+  "Capital One Arena",
+  [
+   "Verizon Center",
+   "MCI Center"
+  ],
+  "Panorama of Capital One Arena.jpg"
+ ],
+ [
+  "WPG",
+  "Canada Life Centre",
+  [
+   "Canada Life Center",
+   "Bell MTS Place",
+   "MTS Centre",
+   "MTS Center"
+  ],
+  "Winnipeg Jets first home victory celebration.jpg"
+ ]
+];
+function normalizeVenue(v){return String(v||'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ')}
+function photoFor(venue){const normalized=normalizeVenue(venue),entry=arenaPhotos.find(row=>[row[1],...row[2]].some(a=>normalizeVenue(a)===normalized));if(!entry)return null;const [team,name,aliases,file,kind='hockey-interior-candidate']=entry;return {team,name,file,kind,source:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file.replace(/ /g,'_'))}}
+const photoCache=new Map();
+function textMetadata(value){const p=document.createElement('template');p.innerHTML=String(value||'');return (p.content.textContent||'').trim().slice(0,250)}
+function approvedLicense(label,url){return /^(?:CC BY(?:-SA)? [1-4]\.\d(?: [A-Z]{2,4})?|CC0(?: 1\.0)?|Public domain)$/i.test(label)&&(!url||/^https:\/\/creativecommons\.org\/(?:licenses|publicdomain)\//i.test(url))}
+async function resolvePhoto(p){if(photoCache.has(p.file))return photoCache.get(p.file);const params=new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',titles:'File:'+p.file,prop:'imageinfo',iiprop:'url|extmetadata|mime',iiurlwidth:'1280',iiextmetadatafilter:'Artist|Credit|LicenseShortName|LicenseUrl|UsageTerms|AttributionRequired'});const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),10000);try{const r=await fetch('https://commons.wikimedia.org/w/api.php?'+params,{signal:abort.signal});if(!r.ok)throw Error('Commons unavailable');const d=await r.json(),i=d.query?.pages?.[0]?.imageinfo?.[0],m=i?.extmetadata||{};const label=textMetadata(m.LicenseShortName?.value),licenseUrl=String(m.LicenseUrl?.value||'').replace(/^http:/,'https:'),author=textMetadata(m.Artist?.value)||textMetadata(m.Credit?.value);const url=i?.thumburl||i?.url;if(!i||!/^image\/(?:jpeg|png|webp)$/.test(i.mime||'')||!/^https:\/\/upload\.wikimedia\.org\//.test(url||'')||!approvedLicense(label,licenseUrl)||(!author&&!/^(?:public domain|cc0)/i.test(label))||(/^CC BY/i.test(label)&&!licenseUrl))throw Error('Photo metadata or license not verified');const result={...p,url,author:author||'Wikimedia Commons contributor',license:label,licenseUrl:licenseUrl||'https://creativecommons.org/publicdomain/mark/1.0/'};photoCache.set(p.file,result);return result}finally{clearTimeout(timeout)}}
 
 function clean(x){return typeof x==='string'?x.trim():''}
 function getModel(d,id){
@@ -69,9 +360,9 @@ window.addEventListener('resize',fit);fit();
 function hold(message){$('#status').textContent=message;wait.hidden=false;frame.hidden=true}
 function logo(el,t){const img=el.querySelector('img'),med=el.querySelector('.medallion');let fallback=med.querySelector('span');if(!fallback){fallback=document.createElement('span');fallback.className='initials';med.append(fallback)}fallback.textContent=t.code||t.name.slice(0,3);fallback.hidden=false;img.hidden=true;img.onload=()=>{img.hidden=false;fallback.hidden=true};img.onerror=()=>{img.hidden=true;fallback.hidden=false};img.alt=t.name;const code=t.code.toUpperCase(),nhl=({LA:'LAK',NJ:'NJD',SJ:'SJS',TB:'TBL',WSH:'WSH',UTAH:'UTA'})[code]||code;const fallbackUrl=/^[A-Z]{2,4}$/.test(nhl)?'https://assets.nhle.com/logos/nhl/svg/'+nhl+'_light.svg':'';const url=fallbackUrl||t.logo;if(url&&img.getAttribute('src')===url&&img.complete&&img.naturalWidth){img.hidden=false;fallback.hidden=true}else if(url){img.src=url}else img.removeAttribute('src');el.querySelector('.teamname').textContent=t.name.toUpperCase()}
 function shrink(el,min){el.style.fontSize='';let size=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth&&size>min){size-=2;el.style.fontSize=size+'px'}}
-function setPhoto(venue){const photo=photoFor(venue),key=photo?.source||'none',caption=stage.querySelector('.demo');if(photoKey===key&&photoState==='loaded')return;if(photoKey===key&&photoState==='loading')return;photoKey=key;photoState=photo?'loading':'none';stage.style.backgroundImage='none';caption.textContent=photo?'LOADING VENUE PHOTO':'VENUE PHOTO NOT AVAILABLE';if(!photo)return;const image=new Image(),g=generation;image.onload=()=>{if(g!==generation||photoKey!==key)return;photoState='loaded';stage.style.backgroundImage='url("'+photo.url+'")';caption.textContent='';const link=document.createElement('a');link.href=photo.source;link.textContent='PHOTO: '+photo.author;link.target='_blank';link.rel='noopener noreferrer';const license=document.createElement('a');license.href=photo.licenseUrl;license.textContent=photo.license;license.target='_blank';license.rel='noopener noreferrer';caption.append(link,document.createTextNode(' · '),license,document.createTextNode(' · CROPPED / SHADED FOR DISPLAY'))};image.onerror=()=>{if(g!==generation||photoKey!==key)return;photoState='failed';caption.textContent='VENUE PHOTO UNAVAILABLE · RETRYING'};image.src=photo.url}
+function setPhoto(venue){const candidate=photoFor(venue),key=candidate?.file||'none',caption=stage.querySelector('.demo');if(photoKey===key&&photoState==='loaded')return;if(photoKey===key&&photoState==='loading')return;photoKey=key;photoState=candidate?'loading':'none';stage.style.backgroundImage='none';caption.textContent=candidate?'CHECKING VENUE PHOTO':'VENUE PHOTO NOT AVAILABLE';if(!candidate)return;const g=generation;const fail=()=>{if(g!==generation||photoKey!==key)return;photoState='failed';caption.textContent='VENUE PHOTO UNAVAILABLE · RETRYING'};resolvePhoto(candidate).then(photo=>{if(g!==generation||photoKey!==key)return;const image=new Image();image.onload=()=>{if(g!==generation||photoKey!==key)return;photoState='loaded';stage.style.backgroundImage='url("'+photo.url+'")';caption.textContent=photo.kind==='exterior'?'EXTERIOR VIEW · ':'';const link=document.createElement('a');link.href=photo.source;link.textContent='PHOTO: '+photo.author;link.target='_blank';link.rel='noopener noreferrer';const license=document.createElement('a');license.href=photo.licenseUrl;license.textContent=photo.license;license.target='_blank';license.rel='noopener noreferrer';caption.append(link,document.createTextNode(' · '),license,document.createTextNode(' · CROPPED / SHADED FOR DISPLAY'))};image.onerror=fail;image.src=photo.url}).catch(fail)}
 function draw(m){logo(stage.querySelector('.team:not(.home)'),m.away);logo(stage.querySelector('.team.home'),m.home);stage.querySelector('.venue h2').textContent=m.venue.toUpperCase();stage.querySelector('.venue .city').textContent=m.city.toUpperCase();stage.querySelector('.venue .league').textContent='NHL HOCKEY'+(m.seasonText?' • '+m.seasonText:'');stage.querySelector('.venue .status').textContent=m.status;const details=stage.querySelectorAll('.match-detail strong');[m.dateText,m.timeText,m.network].forEach((v,i)=>details[i].textContent=v.toUpperCase());setPhoto(m.venue);wait.hidden=true;frame.hidden=false;hasData=true;fit();shrink(stage.querySelector('.venue h2'),42);shrink(details[2],16)}
-async function poll(g){const expected=id;if(!expected||g!==generation)return;controller=new AbortController();const req=controller,timeout=setTimeout(()=>req.abort(),12000);try{const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event='+encodeURIComponent(expected),{signal:req.signal,cache:'no-store'});if(!r.ok)throw Error('Feed unavailable');const m=getModel(await r.json(),expected);if(g===generation&&!req.signal.aborted)draw(m)}catch(e){if(g===generation){if(!hasData)hold('Game details unavailable · retrying');else stage.querySelector('.demo').textContent='LAST VERIFIED MATCHUP · FEED RETRYING'}}finally{clearTimeout(timeout);if(controller===req)controller=null;if(g===generation)timer=setTimeout(()=>poll(g),60000)}}
+async function poll(g){const expected=id;if(!expected||g!==generation)return;controller=new AbortController();const req=controller,timeout=setTimeout(()=>req.abort(),12000);try{const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event='+encodeURIComponent(expected),{signal:req.signal,cache:'no-store'});if(!r.ok)throw Error('Feed unavailable');const m=getModel(await r.json(),expected);if(g===generation&&!req.signal.aborted)draw(m)}catch(e){if(g===generation){if(!hasData)hold('Game details unavailable · retrying');else stage.querySelector('.venue .status').textContent='LAST MATCHUP · FEED RETRYING'}}finally{clearTimeout(timeout);if(controller===req)controller=null;if(g===generation)timer=setTimeout(()=>poll(g),60000)}}
 function stop(){generation++;clearTimeout(timer);controller?.abort();controller=null;id='';hasData=false;photoKey='';photoState=''}
 function assignment(v){const next=String(v?.eventId||'');if(v?.type!=='analytics'||v.league!=='NHL'||!/^\d{5,15}$/.test(next)){stop();hold('Waiting for an NHL Analytics assignment');return}if(next===id)return;stop();id=next;hold('Loading selected NHL matchup…');poll(generation)}
 let off=null,connecting=false;
