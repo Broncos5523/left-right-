@@ -10,7 +10,7 @@ export function model(data,league,id,footballHelper=null){
  if(!leagues[league]||String(data?.header?.id)!==String(id))throw Error('Unexpected game');
  const c=data.header.competitions?.[0],teams=['away','home'].map(side=>list(c?.competitors).find(t=>t.homeAway===side));
  if(teams.some(t=>!t?.team?.id))throw Error('Missing teams');
- const team=t=>({id:String(t.team.id),name:txt(t.team.displayName),abbr:txt(t.team.abbreviation),logo:logo(t.team),score:t.score==null?'—':String(t.score)});
+ const team=t=>({id:String(t.team.id),name:txt(t.team.displayName),abbr:txt(t.team.abbreviation),nickname:txt(t.team.name),color:txt(t.team.color),alternateColor:txt(t.team.alternateColor),logo:logo(t.team),score:t.score==null?'—':String(t.score)});
  const status=c.status||data.header.status||{},phase=status.type?.state||'unknown',live=phase==='in';
  const direct=Array.isArray(data.plays)?data.plays:list(data.plays?.allPlays),drives=list(data.drives?.previous).flatMap(d=>list(d.plays)).concat(list(data.drives?.current?.plays));
  const raw=direct.length?direct:drives;
