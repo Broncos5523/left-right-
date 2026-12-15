@@ -107,16 +107,17 @@ body.team-tint-preview .stage.fieldmode .footer .latest small{background:#000}
 body.team-tint-preview .stage.fieldmode .mast .team{box-shadow:none}
 body.team-tint-preview .stage.fieldmode .mast .team strong{box-shadow:none}
 body.team-tint-preview .stage.fieldmode .footer .latest small{border-left:5px solid var(--ticker-team,var(--poss))}
-/* Dark mode: only the panel paint is translucent; foreground content is not. */
+/* Dark mode: opaque charcoal backing, subtle dual-team paint; never show field lines through panels. */
 body.team-tint-preview .stage.fieldmode .mast .team{border:0;border-bottom:2px solid var(--accent,#8796a3)}
 body.team-tint-preview .stage.fieldmode .mast .team strong{border:0}
-body.team-tint-preview .stage.fieldmode #detail{background:var(--poss-tint-50,#607c9a80);color:#fff;box-shadow:0 4px 12px #0008}
-body.team-tint-preview .stage.fieldmode #detail span.poss,
-body.team-tint-preview .stage.fieldmode #detail span.down{background:transparent;color:#fff;box-shadow:none;text-shadow:0 2px 4px #000}
-body.team-tint-preview .stage.fieldmode .footer .latest small{background:var(--ticker-tint-35,#607c9a59);color:#fff}
-body.team-tint-preview .stage.fieldmode .featured:not([data-special="true"]){background:transparent;box-shadow:0 10px 24px #0008}
-body.team-tint-preview .stage.fieldmode .featured:not([data-special="true"]) article,
-body.team-tint-preview .stage.fieldmode .featured:not([data-special="true"]) .resulttile{background:var(--result-tint-35,#607c9a59)}
+body.team-tint-preview .stage.fieldmode #detail{background:var(--dual-15,none),#101012;color:#fff;border:1px solid #505257;border-left:4px solid var(--poss);box-shadow:0 4px 12px #0008}
+body.team-tint-preview .stage.fieldmode #detail span{border-right-color:#ffffff18}
+body.team-tint-preview .stage.fieldmode #detail span.poss{background:transparent;color:#fff;box-shadow:none;text-shadow:0 2px 4px #000}
+body.team-tint-preview .stage.fieldmode #detail span.down{background:#ffffff09;color:#fff;box-shadow:none;text-shadow:0 2px 4px #000}
+body.team-tint-preview .stage.fieldmode .footer .latest small{background:var(--dual-12,none),#101012;color:#fff}
+body.team-tint-preview .stage.fieldmode .featured:not([data-special="true"]){background:var(--dual-18,none),#101012;border-color:#505257;border-top-color:var(--result-accent,var(--poss));border-top-width:3px;box-shadow:0 10px 24px #0008}
+body.team-tint-preview .stage.fieldmode .featured:not([data-special="true"]) article{background:transparent;border-right-color:#ffffff18}
+body.team-tint-preview .stage.fieldmode .featured:not([data-special="true"]) .resulttile{background:#0003;border-left-color:#ffffff25}
 body.team-tint-preview .stage.fieldmode .featured:not([data-special="true"]) article::after{background:none}
 </style></head><body>
 <div class="controls"><select id="league"><option>NFL</option><option>CFB</option><option>NBA</option><option>WNBA</option><option>CBB</option><option>MLB</option></select><input id="event" inputmode="numeric" placeholder="ESPN event ID"><button id="load">Load game</button><button id="follow">Follow Analytics</button><a href="./nhl-five-panel-review-v2.html?mode=shots">NHL shot chart review</a></div>
@@ -247,6 +248,12 @@ function resetFootballBanner(){clearTimeout(footballBannerTimer);clearTimeout(fo
 function showDrive(m){const d=m?.drive,stage=document.querySelector('.stage'),banner=$('driveCall'),root=$('featured');stage.classList.toggle('fieldmode',m?.surface==='field');banner.hidden=true;
  if(m?.surface!=='field'){clearTimeout(footballBannerTimer);clearTimeout(footballExitTimer);root.classList.remove('exiting');footballBannerKey='';return;}
  const teams=m.teams||[];teams.forEach((t,i)=>{const p=teamPalette(t,m.league),el=$(i?'home':'away').closest('.team');el.style.setProperty('--team',p.base);el.style.setProperty('--accent',p.accent);});
+ // Each side keeps both of its branding colors; gradient alpha affects paint only, not panel or content.
+ const awayPaint=teamPalette(teams[0],m.league),homePaint=teamPalette(teams[1],m.league);
+ for(const [pct,alpha] of [[12,'1f'],[15,'26'],[18,'2e']]){
+  stage.style.setProperty('--dual-'+pct,'linear-gradient(90deg,'+awayPaint.accent+alpha+' 0%,'+awayPaint.base+alpha+' 20%,transparent 48%,transparent 52%,'+homePaint.base+alpha+' 80%,'+homePaint.accent+alpha+' 100%)');
+ }
+
  const p=teamPalette(teams[d?.side],m.league);stage.style.setProperty('--poss',p.accent);stage.style.setProperty('--poss-tint-50',p.accent+'80');$('detail').dataset.direction=d?.side===1?'left':'right';
  if(!d||!m.playId||m.phase!=='in'){resetFootballBanner();return;}
  // Defensive plays stay in the regular play-by-play ticker, never on-field overlays.
