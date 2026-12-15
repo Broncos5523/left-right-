@@ -152,6 +152,30 @@ jobs:
             await page.evaluate(()=>window.dispatchEvent(new CustomEvent('man-cave-board-update',{detail:{side:'analytics',label:'GTA VI · Leonida Map',assignment:{type:'gta-map',map:'leonida'}}})));
             assert.match(await page.locator('#ccApproved main > .wall .tv.analytics .screen img').getAttribute('src'),/gta-vi-custom-landscape\.webp$/);
             await page.waitForFunction(()=>{const im=document.querySelector('#ccApproved main > .wall .tv.analytics .screen img');return im?.complete&&im.naturalWidth>0});
+            // Verify independent destinations, all remaining approved scene previews, and persisted assignments.
+            const homeScreen=key=>page.locator('#ccApproved main > .wall .tv.'+key+' .screen');
+            const sendBoard=(side,assignment)=>page.evaluate(({side,assignment})=>window.dispatchEvent(new CustomEvent('man-cave-board-update',{detail:{side,label:assignment.scene||assignment.type,assignment}})),{side,assignment});
+            const unchanged=await homeScreen('right').locator('img').getAttribute('src');
+            await sendBoard('left',{type:'upcoming'});
+            assert.match(await homeScreen('left').locator('img').getAttribute('src'),/upcoming-games-portrait\.png$/);
+            assert.equal(await homeScreen('right').locator('img').getAttribute('src'),unchanged);
+            for(const [scene,portraitPath,landscapePath] of [
+              ['xbox-and-chill','xbox-and-chill/left-wing.jpeg','xbox-and-chill/landscape-32.jpeg'],
+              ['watch-wwe','watch-wwe/left-wing.jpeg','watch-wwe/landscape-32.jpeg'],
+              ['first-amendment-audits','first-amendment-audits/left-wing.jpeg','time-to-audit.jpeg']
+            ]){
+              await sendBoard('left',{type:'scene-artwork',scene});
+              await sendBoard('analytics',{type:'scene-artwork',scene});
+              assert.ok((await homeScreen('left').locator('img').getAttribute('src')).endsWith(portraitPath));
+              assert.ok((await homeScreen('analytics').locator('img').getAttribute('src')).endsWith(landscapePath));
+              for(const key of ['left','analytics'])await page.waitForFunction(key=>{const im=document.querySelector('#ccApproved main > .wall .tv.'+key+' .screen img');return im?.complete&&im.naturalWidth>0},key);
+            }
+            await page.reload();
+            await homeScreen('left').locator('img').waitFor({state:'attached'});
+            assert.ok((await homeScreen('left').locator('img').getAttribute('src')).endsWith('first-amendment-audits/left-wing.jpeg'));
+            assert.equal(await homeScreen('right').locator('img').getAttribute('src'),unchanged);
+            assert.equal(await homeScreen('main').locator('.ccAssignmentTeam').count(),2);
+            assert.ok((await homeScreen('analytics').locator('img').getAttribute('src')).endsWith('time-to-audit.jpeg'));
             assert.deepEqual(errors,[]);
             console.log('Native staging offline navigation and original module inventory passed');
           } finally {await browser?.close();server.kill()}
