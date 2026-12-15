@@ -69,7 +69,7 @@
 .stage.fieldmode .featured article::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#ffffff12,transparent 45%);pointer-events:none}
 .stage.fieldmode .featured article img,.stage.fieldmode .featured article .jersey{width:148px;height:148px;flex:none;object-fit:contain;align-self:end;filter:drop-shadow(0 4px 5px #0009)}
 .stage.fieldmode .featured article .player-watermark{position:absolute;inset:0 0 0 auto;width:175px;height:100%;opacity:.13;background-size:contain;background-position:right center;background-repeat:no-repeat;z-index:-1;pointer-events:none}
-.stage.fieldmode .featured article strong{font:italic 900 33px var(--broadcast-font);line-height:1.05;text-transform:uppercase;letter-spacing:.2px;text-shadow:0 2px 3px #000}
+.stage.fieldmode .featured article strong{overflow-wrap:anywhere;font:italic 900 33px var(--broadcast-font);line-height:1.05;text-transform:uppercase;letter-spacing:.2px;text-shadow:0 2px 3px #000}
 .stage.fieldmode .featured article small{font:700 14px Arial;letter-spacing:1px}
 .stage.fieldmode .featured .resulttile{min-width:280px;padding:10px 24px 10px 32px;background:linear-gradient(125deg,var(--result-accent,var(--poss)),#142133 95%);clip-path:polygon(7% 0,100% 0,100% 100%,0 100%);border-left:1px solid #dbe6ef;position:relative;overflow:hidden;isolation:isolate}
 .stage.fieldmode .featured .resulttile strong{font:italic 900 36px var(--broadcast-font)!important;line-height:1;text-align:center;letter-spacing:1px}
@@ -207,13 +207,18 @@ function showDrive(m){const d=m?.drive,stage=document.querySelector('.stage'),ba
  const p=teamPalette(teams[d?.side],m.league);stage.style.setProperty('--poss',p.accent);$('detail').dataset.direction=d?.side===1?'left':'right';
  if(!d||!m.playId||m.phase!=='in'){resetFootballBanner();return;}
  const key=m.id+':'+m.playId;if(key===footballBannerKey)return;footballBannerKey=key;clearTimeout(footballBannerTimer);clearTimeout(footballExitTimer);root.classList.remove('exiting');
- showFeatured(m);
+ const featured=(m.featured||[]).slice(0,2);showFeatured({...m,featured});
  const specialLabels={'touchdown':'TOUCHDOWN','interception':'INTERCEPTION','fumble':'FUMBLE','sack':'SACK','field-goal-good':'FIELD GOAL GOOD','field-goal-missed':'FIELD GOAL MISSED','field-goal-attempt':'FIELD GOAL ATTEMPT'};
  const special=specialLabels[d.eventKind]||'',eventTeam=teams[d.eventSide],eventPalette=teamPalette(eventTeam||teams[d.side],m.league);
  stage.style.setProperty('--result-accent',eventPalette.accent);root.dataset.special=String(!!special&&d.eventKind!=='field-goal-attempt');
  Array.from(root.querySelectorAll('article')).forEach((card,i)=>{const t=teams[m.featured?.[i]?.side];if(t?.logo){const mark=el('div','player-watermark');mark.style.backgroundImage='url("'+t.logo+'")';card.append(mark)}});
  const tile=el('div','resulttile'),title=el('strong','',special||d.type.toUpperCase());tile.append(title);
- if(d.yards!=null)tile.append(el('b','',(d.yards>0?'+':'')+d.yards+' YDS'));
+ if(d.eventKind==='touchdown')tile.append(el('b','','+6 PTS'));
+ else if(d.eventKind==='field-goal-good')tile.append(el('b','','+3 PTS'));
+ else if(d.eventKind==='field-goal-missed')tile.append(el('b','','NO GOOD'));
+ else if(d.eventKind==='interception')tile.append(el('b','','PICK'));
+ else if(d.eventKind==='fumble')tile.append(el('b','','BALL LOOSE'));
+ else if(d.yards!=null&&d.eventKind!=='field-goal-attempt')tile.append(el('b','',(d.yards>0?'+':'')+d.yards+' YDS'));
  root.append(tile);root.hidden=false;
  // Retain the demo result for review. Live results clear after seven seconds.
  if(q.get('demo')!=='football')footballBannerTimer=setTimeout(()=>{root.classList.add('exiting');footballExitTimer=setTimeout(()=>{root.hidden=true;root.classList.remove('exiting')},360)},6640);
@@ -242,7 +247,7 @@ function footballDemo(pass=true){
  unfollow();stop();
  const league='NFL',id='999999',teams=[{id:'1',abbr:'NYG',name:'New York Giants',nickname:'GIANTS',color:'0B2265',alternateColor:'A71930',logo:'https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png',score:'17'},{id:'2',abbr:'DEN',name:'Denver Broncos',nickname:'BRONCOS',color:'002244',alternateColor:'FB4F14',logo:'https://a.espncdn.com/i/teamlogos/nfl/500/den.png',score:'21'}];
  const n={id:'4426338',headshot:'https://a.espncdn.com/i/headshots/nfl/players/full/4426338.png',name:'Bo Nix',jersey:'10',side:1,role:pass?'QUARTERBACK':'RUSHER'},s={id:'3128429',headshot:'https://a.espncdn.com/i/headshots/nfl/players/full/3128429.png',name:'Courtland Sutton',jersey:'14',side:1,role:'RECEIVER'};
- const demoEvents={touchdown:['touchdown','Bo Nix completes a touchdown pass to Courtland Sutton.',6],interception:['interception','Pass intercepted by the Giants.',null],fumble:['fumble','Denver fumbles the football.',null],sack:['sack','Bo Nix is sacked for a loss of 7 yards.',-7],fieldgoal:['field-goal-good','Denver makes a 48-yard field goal.',48],missedfg:['field-goal-missed','Denver misses a 48-yard field goal.',48]};
+ const demoEvents={touchdown:['touchdown','Bo Nix completes a 38-yard touchdown pass to Courtland Sutton.',38],interception:['interception','Pass intercepted by the Giants.',null],fumble:['fumble','Denver fumbles the football.',null],sack:['sack','Bo Nix is sacked for a loss of 7 yards.',-7],fieldgoal:['field-goal-good','Denver makes a 48-yard field goal.',48],missedfg:['field-goal-missed','Denver misses a 48-yard field goal.',48]};
  const sample=demoEvents[q.get('play')],spot=pass?38:33,latest=sample?sample[1]:pass?'Bo Nix completes a 12-yard pass to Courtland Sutton.':'Bo Nix scrambles for 5 yards.';
  draw({league,id,surface:'field',phase:'in',teams,clock:'Q3 · 8:42',latest,recent:[],detail:pass?'1st & 10':'2nd & 5',position:'NYG '+spot,ballSpot:{fromAwayEnd:spot},drive:{side:1,target:spot-(pass?10:5),points:[{start:57,end:50},{start:50,end:spot}],type:pass?'PASS':'RUN',yards:sample?sample[2]:pass?12:5,drivePlays:4,driveYards:37,driveTime:'2:16',eventKind:sample?sample[0]:'normal',eventSide:sample?.[0]==='interception'?0:1},featured:sample?(sample[0]==='touchdown'?[n,s]:sample[0]==='sack'?[n]:[]):pass?[n,s]:[n],playId:sample?'demo-'+sample[0]:pass?'demo-pass':'demo-run'});
  $('status').textContent='NFL · DEMO / NOT LIVE';$('disc').textContent='ILLUSTRATIVE GAME DATA · DESIGN PREVIEW ONLY';
