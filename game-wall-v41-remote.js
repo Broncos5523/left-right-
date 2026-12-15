@@ -663,7 +663,9 @@ function openLibraryBoard(boardId,pageId){
   }
   function openGlance(){
     const targets=[['left-19','Left 19″','Roku · GLANCE'],['right-19','Right 19″','Roku · GLANCE'],['apple-tv','Corner 32″','Apple TV · GLANCE']];
-    const content='<h4 class="liveDestinationHeading">Send GLANCE Zone to TVs</h4>'+boardDestinationTiles(targets,'data-glance-target',[])+'<p class="liveDestinationHelp">Only selected devices receive launch commands. The corner Apple TV must have GLANCE in its configured Home position.</p>';
+    let localIP='192.168.4.27';
+    try{const saved=localStorage.getItem('mancave.hardware.bridge.address.v1');if(saved&&/^192\.168\.\d{1,3}\.\d{1,3}$/.test(saved))localIP=saved}catch{}
+    const content='<h4 class="liveDestinationHeading">Send GLANCE Zone to TVs</h4>'+boardDestinationTiles(targets,'data-glance-target',[])+'<p class="liveDestinationHelp">Only selected devices receive launch commands. The corner Apple TV must have GLANCE in its configured Home position.</p><p class="liveDestinationHelp" id="glanceLocalFallback" hidden>The cloud hardware companion is unavailable. On the man cave Wi-Fi, use the existing authenticated <a href="http://'+localIP+':8787/" target="_blank" rel="noopener noreferrer" style="color:#63d8ff">local hardware remote</a> to launch Left GLANCE, Right GLANCE or Corner TV GLANCE manually. No automatic retry is performed.</p>';
     if(!liveModalBase('GLANCE Zone','Launch the installed GLANCE app on selected TVs.',content,'Send GLANCE Zone'))return false;
     const button=document.getElementById('liveModalSend');
     button?.addEventListener('click',async()=>{
@@ -689,7 +691,7 @@ function openLibraryBoard(boardId,pageId){
             if(receipt.status!=='accepted')throw Error(receipt.message||'Launch rejected');
             window.dispatchEvent(new CustomEvent('mancave-native-app-accepted',{detail:{device:id,name:'GLANCE'}}));
             results.push(label+': accepted');
-          }catch(e){results.push(label+': '+e.message)}
+          }catch(e){results.push(label+': '+e.message);if(/hardware bridge offline|authenticated hardware connection required|hardware account session changed/i.test(e.message)){const fallback=document.getElementById('glanceLocalFallback');if(fallback)fallback.hidden=false;}}
         }
         status.textContent=results.join(' · ')+' — playback not independently verified.';
       }catch(e){status.textContent=e.message}finally{button.disabled=false}
