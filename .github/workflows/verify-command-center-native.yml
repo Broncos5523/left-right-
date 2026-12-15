@@ -129,6 +129,7 @@ jobs:
                 assert.equal(await page.locator('#liveBridge').isVisible(),true);
               }
               if(tab==='Boards'){
+                assert.equal(await page.locator('#masterLiveSync').isVisible(),false,'Live Sync must not appear in Boards');
                 assert.equal(await page.locator('[data-board="gta-gallery"]').count(),1);
                 assert.equal(await page.locator('[data-board="gta-leonida-map"]').count(),0);
                 assert.equal(await page.locator('[data-board="glance-zone"]').count(),1);
