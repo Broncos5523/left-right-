@@ -205,6 +205,21 @@ jobs:
             assert.equal(await homeScreen('right').locator('img').getAttribute('src'),unchanged);
             assert.equal(await homeScreen('main').locator('.ccAssignmentTeam').count(),2);
             assert.ok((await homeScreen('analytics').locator('img').getAttribute('src')).endsWith('time-to-audit.jpeg'));
+            // Match the compact iPhone in-app browser: buttons must remain tappable above the tab bar.
+            await page.setViewportSize({width:390,height:600});
+            await page.evaluate(()=>{
+              document.querySelector('#modalTitle').textContent='GLANCE Zone';
+              document.querySelector('#modalBody').innerHTML='<p class="modalDesc">Launch the installed GLANCE app on selected TVs.</p><h4>Send GLANCE Zone to TVs</h4><div class="liveDestinationGrid">'+['Left 19″','Right 19″','Corner 32″'].map(n=>'<label class="liveDestinationTile"><input type="checkbox" checked><span>'+n+'</span></label>').join('')+'</div><p class="liveDestinationHelp">Only selected devices receive launch commands.</p><p>No command sent yet.</p><div class="modalActions"><button id="modalFixtureCancel">Cancel</button><button id="modalFixtureSend">Send GLANCE Zone</button></div>';
+              document.querySelector('#modalShade').classList.add('open');
+              document.querySelector('#modalFixtureSend').onclick=()=>document.querySelector('#modalFixtureSend').dataset.clicked='yes';
+            });
+            const sendFixture=page.locator('#modalFixtureSend');
+            const box=await sendFixture.boundingBox();
+            assert.ok(box&&box.y>=0&&box.y+box.height<=600,'Send action must be inside viewport');
+            assert.equal(await sendFixture.evaluate(el=>{const r=el.getBoundingClientRect();return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}),true,'Navigation must not cover Send');
+            await sendFixture.click();
+            assert.equal(await sendFixture.getAttribute('data-clicked'),'yes');
+            await page.locator('#closeModal').click();
             assert.deepEqual(errors,[]);
             console.log('Native staging offline navigation and original module inventory passed');
           } finally {await browser?.close();server.kill()}
