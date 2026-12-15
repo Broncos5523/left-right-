@@ -30,6 +30,7 @@ function logo(s,t){const el=document.createElement('div');el.className='ccAssign
 function artFor(key,a){
  const p=portrait.has(key);
  if(a.type==='scene-artwork'&&scenes[a.scene]){
+  if(!p&&a.scene==='first-amendment-audits')return './assets/scene-buttons/time-to-audit.jpeg';
   const screen=p?(key==='right'||key==='right19'?'right-wing':'left-wing'):'landscape-32';
   return './'+window.ManCaveSceneCatalog?.asset(a.scene,screen)?.path;
  }
@@ -73,6 +74,7 @@ window.addEventListener('mancave-network-command-accepted',e=>{for(const c of e.
 window.addEventListener('mancave-real-games-change',()=>{for(const k of keys)if(state[k]?.assignment?.eventId)paint(k)});
 window.addEventListener('mancave-native-app-accepted',e=>appUpdate(e.detail));
 window.addEventListener('mancave-native-scene-receipt',e=>sceneUpdate(e.detail));
+window.addEventListener('mancave-native-audit-accepted',()=>remember('main',{kind:'network',label:'YouTube'}));
 window.addEventListener('mancave-native-wall-mounted',paintAll);
 window.ManCaveNativeWall=Object.freeze({paintAll,read:()=>JSON.parse(JSON.stringify(state))});
 paintAll();
