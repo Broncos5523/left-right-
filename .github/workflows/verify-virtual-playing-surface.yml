@@ -1,0 +1,26 @@
+name: Verify virtual playing surface review
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/verify-virtual-playing-surface.yml'
+      - 'virtual-playing-surface-model-v1.mjs'
+      - 'virtual-playing-surface-review-v1.html'
+      - 'scripts/test-virtual-playing-surface-v1.mjs'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check virtual-playing-surface-model-v1.mjs
+      - run: node scripts/test-virtual-playing-surface-v1.mjs
+      - name: Check embedded receiver module syntax
+        run: |
+          node --input-type=module -e "import fs from 'node:fs'; const h=fs.readFileSync('virtual-playing-surface-review-v1.html','utf8'); const m=h.match(/<script type=\x22module\x22>([\s\S]*?)<\/script>/); if(!m) throw Error('Module not found'); fs.writeFileSync('/tmp/surface-review.mjs',m[1]);"
+          node --check /tmp/surface-review.mjs
