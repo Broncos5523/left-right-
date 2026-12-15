@@ -23,7 +23,7 @@
 <script>
 (()=>{
   'use strict';
-  const sources=Array.from({length:19},(_,i)=>'./assets/gta-vi-slideshow/'+String(i+1).padStart(2,'0')+'.jpg');
+  const sources=Array.from({length:21},(_,i)=>'./assets/gta-vi-slideshow/'+String(i+1).padStart(2,'0')+(i<19?'.jpg':'.webp'));
   const params=new URLSearchParams(location.search);
   const view=params.get('mode')==='static'?'static':'random';
   const requested=Number(params.get('photo'));

@@ -196,7 +196,7 @@ function syncFor(v){return syncTargets(v)?{...v,liveSync:syncHas?syncSaved:0}:v}
 
 const el=()=>document.getElementById('liveBridge');
 const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const descriptions={'broncos-legends':'Broncos Legends',upcoming:'Upcoming Games',live:'Live Lookin · Live Games / Results',wrestling:'Inside the Squared Circle',rotation:'League Deep Dive · 28-page rotation',team:'Team player board','gta-gallery':'GTA VI Gallery · 19 pictures',gta6:'GTA VI · Vice City showcase', 'gta-neon':'GTA VI · Neon Crew','gta-street':'GTA VI · Vice Street Crew','gta-crew':'GTA VI · Vice City Crew','gta-firefight':'GTA VI · Firefight'};
+const descriptions={'broncos-legends':'Broncos Legends',upcoming:'Upcoming Games',live:'Live Lookin · Live Games / Results',wrestling:'Inside the Squared Circle',rotation:'League Deep Dive · 28-page rotation',team:'Team player board','gta-gallery':'GTA VI Gallery · 21 pictures',gta6:'GTA VI · Vice City showcase', 'gta-neon':'GTA VI · Neon Crew','gta-street':'GTA VI · Vice Street Crew','gta-crew':'GTA VI · Vice City Crew','gta-firefight':'GTA VI · Firefight'};
 const thirdBoards=[["rotation","LEAGUE DEEP DIVE · ALL 28 AUTO ROTATION"],["wrestling","INSIDE THE SQUARED CIRCLE · WRESTLING"],["upcoming","UPCOMING GAMES"],["live","LIVE LOOKIN · LIVE / RESULTS"],["page1_nfl","Broncos · Page 1"],["page2_nfl","Broncos · Page 2"],["page3_broncos","Broncos · Page 3"],["page4_broncos","Broncos · Page 4"],["page1_nba","Celtics · Page 1"],["page2_nba","Celtics · Page 2"],["page3_celtics","Celtics · Page 3"],["page4_celtics","Celtics · Page 4"],["page1_nhl","Bruins · Page 1"],["page2_nhl","Bruins · Page 2"],["page3_bruins","Bruins · Page 3"],["page4_bruins","Bruins · Page 4"],["page1_mlb","Red Sox · Page 1"],["page2_mlb","Red Sox · Page 2"],["page3_redsox","Red Sox · Page 3"],["page4_redsox","Red Sox · Page 4"],["page1_wnba","Fever · Page 1"],["page2_wnba","Fever · Page 2"],["page3_fever","Fever · Page 3"],["page4_fever","Fever · Page 4"],["page1_cfb","Arizona Football · Page 1"],["page2_cfb","Arizona Football · Page 2"],["page3_arizona_cfb","Arizona Football · Page 3"],["page4_arizona_cfb","Arizona Football · Page 4"],["page1_cbb","Arizona Basketball · Page 1"],["page2_cbb","Arizona Basketball · Page 2"],["page3_arizona_cbb","Arizona Basketball · Page 3"],["page4_arizona_cbb","Arizona Basketball · Page 4"]];
 const thirdOptions=(choice)=>[['keep','Keep current display'],...thirdBoards].map(([value,label])=>
  '<option value="'+safe(value)+'"'+(choice===value?' selected':'')+'>'+safe(label)+'</option>').join('');
@@ -208,7 +208,7 @@ const thirdLabel=(v)=>{if(!v)return 'No Firebase assignment yet';
  if(v.type==='board')return thirdBoards.find(x=>x[0]===v.board)?.[1]||('Board '+String(v.board||'unknown'));
  return 'Other mode ('+(v.type||'unknown')+')';};
 function label(v){if(!v)return 'No Firebase assignment yet';if(v.type==='scene-artwork')return window.ManCaveSceneCatalog?.get(v.scene)?.label||'Scene artwork';return (v.type==='team'?(v.team||'Team')+' · player board':(descriptions[v.type]||'Unsupported mode'));}
-function options(mode){return [['keep','Keep current'],['upcoming','Upcoming Games'],['live','Live Lookin · Live Games / Results'],['wrestling','Inside the Squared Circle'],['rotation','League Deep Dive · All 28 Sports Pages'],['gta-gallery','GTA VI Gallery · 19 pictures']].map(x=>
+function options(mode){return [['keep','Keep current'],['upcoming','Upcoming Games'],['live','Live Lookin · Live Games / Results'],['wrestling','Inside the Squared Circle'],['rotation','League Deep Dive · All 28 Sports Pages'],['gta-gallery','GTA VI Gallery · 21 pictures']].map(x=>
  '<option value="'+x[0]+'"'+(mode===x[0]?' selected':'')+'>'+x[1]+'</option>').join('');}
 function render(){
  tdRender();nhlRender();syncRender();fxTestRender();receiverRender();const node=el();if(!node)return;
@@ -595,13 +595,13 @@ function openLibraryBoard(boardId,pageId){
  return true;
 }
 
-// GTA VI Gallery: one public board card with either a 19-photo random slideshow
+// GTA VI Gallery: one public board card with either a 21-photo random slideshow
 // (all photos once per shuffle, 7 seconds each), or a selected still image.
 (function installGtaGalleryPicker(){
   const bridge=window.ManCaveBridge;
   if(!bridge||typeof bridge.openLibraryBoard!=='function')return;
   const openOriginal=bridge.openLibraryBoard;
-  const photos=Array.from({length:19},(_,i)=>'./assets/gta-vi-slideshow/'+String(i+1).padStart(2,'0')+'.jpg');
+  const photos=Array.from({length:21},(_,i)=>'./assets/gta-vi-slideshow/'+String(i+1).padStart(2,'0')+(i<19?'.jpg':'.webp'));
   const labels=photos.map((_,i)=>i===17?'Vice City Crew':i===18?'Vice City Firefight':'Photo '+String(i+1).padStart(2,'0'));
   if(!document.getElementById('gtaGalleryPickerStyles')){
     const style=document.createElement('style');style.id='gtaGalleryPickerStyles';
@@ -628,14 +628,14 @@ function openLibraryBoard(boardId,pageId){
       '<img src="'+path+'" alt="'+labels[i]+'" loading="lazy" decoding="async"><span>'+labels[i]+'</span></button>'
     ).join('');
     const content='<div class="gtaModeChoices" role="group" aria-label="Gallery playback mode">'+
-      '<label><input type="radio" name="gtaGalleryMode" value="random" checked><span><b>Random slideshow</b><small>Every 7 seconds · all 19 before a repeat</small></span></label>'+
+      '<label><input type="radio" name="gtaGalleryMode" value="random" checked><span><b>Random slideshow</b><small>Every 7 seconds · all 21 before a repeat</small></span></label>'+
       '<label><input type="radio" name="gtaGalleryMode" value="static"><span><b>Static picture</b><small>Choose one image and leave it displayed</small></span></label></div>'+
-      '<div id="gtaPhotoChooser" class="gtaHidden"><div class="gtaPickerTitle">Choose one of 19 pictures</div>'+
+      '<div id="gtaPhotoChooser" class="gtaHidden"><div class="gtaPickerTitle">Choose one of 21 pictures</div>'+
       '<div class="gtaPickerGrid" role="group" aria-label="Pick a GTA VI wallpaper">'+tiles+'</div></div>'+
       '<h4 class="liveDestinationHeading">Send to portrait TVs</h4>'+
       boardDestinationTiles([['left','Left Wing'],['right','Right Wing']],'data-gallery-target',[])+
       '<p class="liveDestinationHelp">Only selected TVs change. The other TV and all sports boards stay as they are.</p>';
-    if(!liveModalBase('GTA VI · Gallery','19 original pictures · 7-second shuffled slideshow or a fixed picture',content,'Send gallery to TV'))return false;
+    if(!liveModalBase('GTA VI · Gallery','21 original pictures · 7-second shuffled slideshow or a fixed picture',content,'Send gallery to TV'))return false;
     let selectedPhoto=1;
     const chooser=document.getElementById('gtaPhotoChooser');
     const modes=Array.from(document.querySelectorAll('#modalBody input[name="gtaGalleryMode"]'));

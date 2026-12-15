@@ -143,6 +143,12 @@ jobs:
             assert.equal(await page.locator('.wall-games .tv.analytics .ccAssignmentTeam').count(),2);
             await page.evaluate(()=>window.dispatchEvent(new CustomEvent('mancave-native-app-accepted',{detail:{device:'left-19',name:'GLANCE'}})));
             assert.equal(await page.locator('#ccApproved .tv.left19 .screen').getAttribute('data-assignment-type'),'glance');
+            await page.evaluate(()=>{window.dispatchEvent(new CustomEvent('mancave-native-app-accepted',{detail:{device:'apple-tv',name:'GLANCE'}}));window.dispatchEvent(new CustomEvent('man-cave-board-update',{detail:{side:'left',label:'GTA VI',assignment:{type:'gta-gallery',view:'static',photo:20}}}));window.dispatchEvent(new CustomEvent('man-cave-board-update',{detail:{side:'right',label:'GTA VI',assignment:{type:'gta-gallery',view:'static',photo:21}}}));});
+            for(const [key,path] of [['left','20.webp'],['right','21.webp'],['left19','glance-zone-portrait.png'],['corner','glance-zone-landscape.png']]){
+              const img=page.locator('#ccApproved .tv.'+key+' .screen img');
+              assert.ok((await img.getAttribute('src')).endsWith(path));
+              await page.waitForFunction(({key})=>{const im=document.querySelector('#ccApproved .tv.'+key+' .screen img');return im?.complete&&im.naturalWidth>0},{key});
+            }
             assert.deepEqual(errors,[]);
             console.log('Native staging offline navigation and original module inventory passed');
           } finally {await browser?.close();server.kill()}
