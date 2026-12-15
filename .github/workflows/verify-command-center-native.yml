@@ -5,6 +5,7 @@ on:
       - 'command-center-native-staging.html'
       - 'game-wall-v41-remote.js'
       - 'custom-scenes-controller.js'
+      - 'xbox-chill-picker.mjs'
       - '.github/workflows/verify-command-center-native.yml'
   workflow_dispatch:
 jobs:
@@ -65,9 +66,17 @@ jobs:
                 assert.equal(await page.locator('#ccSubnav button[aria-pressed=true]').textContent(),'Stats Sync');
                 assert.equal(await page.locator('#masterLiveSync').isVisible(),true);
                 await page.getByRole('button',{name:'Takeover Testing',exact:true}).click();
-                assert.equal(await page.locator('#ccSubnav button').count(),6);
+                assert.equal(await page.locator('#ccSubnav button').count(),7);
                 assert.equal(await page.locator('#takeoverTestSettings').isVisible(),true);
                 assert.equal(await page.locator('#masterLiveSync').isVisible(),false);
+                await page.getByRole('button',{name:'Xbox & Chill Game',exact:true}).click();
+                await page.getByRole('button',{name:'Load installed games',exact:true}).waitFor();
+                assert.equal(await page.getByRole('button',{name:'Launch saved game now',exact:true}).isEnabled(),false);
+                await page.evaluate(async()=>{const m=await import('./xbox-chill-picker.mjs?v=20261215-chill');m.saveGame({id:'9N3D82TFF6C4',name:'Fixture Game'});});
+                await page.getByRole('button',{name:'Xbox & Chill Game',exact:true}).click();
+                await page.getByText('Xbox & Chill automatically launches: Fixture Game',{exact:true}).waitFor();
+                await page.getByRole('button',{name:'No automatic game',exact:true}).click();
+                await page.getByText('Xbox & Chill powers on without launching a game.',{exact:true}).waitFor();
               }
               if(tab==='Control'){
                 assert.equal(await page.locator('#ccSubnav button').count(),8);
