@@ -10,6 +10,44 @@ import {createStagingGamebook,leagues} from './encyclopedia-staging-gamebook.mjs
 const api=createStagingGamebook(),view=document.querySelector('#view'),status=document.querySelector('#status'),back=document.querySelector('#back');
 const names={NFL:'NFL',NBA:'NBA',NHL:'NHL',MLB:'MLB',WNBA:'WNBA',NCAAF:'NCAA Football',NCAAB:'NCAA Men’s Basketball'};
 const nflEras=[[1920,1969,'Pre-Merger'],[1970,1979,'Steel & Stars'],[1980,1989,'Montana'],[1990,1999,'Dynasty Wars'],[2000,2017,'Brady–Manning'],[2018,2023,'Mahomes'],[2024,Infinity,'Current']];
+const dataRoot='historical-data/';
+const dataCache=new Map();
+const archiveSource=new URL('./',import.meta.url);
+function archive(path){
+  if(!dataCache.has(path))dataCache.set(path,fetch(new URL(dataRoot+path,archiveSource)).then(res=>{
+    if(!res.ok)throw Error('Archive request failed: '+res.status);
+    return res.json();
+  }).catch(error=>{dataCache.delete(path);throw error}));
+  return dataCache.get(path);
+}
+const championshipFiles={NFL:['nfl-super-bowl','nfl-early'],NBA:['basketball-pro'],WNBA:['basketball-pro'],MLB:['mlb'],NHL:['stanley-cup','stanley-challenge-era'],NCAAF:['college-football']};
+function attribution(r,doc,l){
+  add(r,'p',[doc.source,doc.license,doc.yearConvention].filter(Boolean).join(' · '),'muted');
+  const list=Array.isArray(doc.sources)?doc.sources:doc.sources?.[l]??[doc.sourceUrl];
+  for(const url of [...list,doc.licenseUrl].filter(x=>typeof x==='string'&&/^https:\/\//.test(x))){
+    const p=add(r,'p'),a=add(p,'a',url===doc.licenseUrl?'Source license':'Source reference');a.href=url;a.rel='noopener noreferrer';
+  }
+}
+function limitedList(r,items,render){
+  const host=add(r,'div',null,'stack');let cap=40;
+  function more(){host.replaceChildren();for(const item of items.slice(0,cap))render(host,item);
+    if(items.length>cap)button(host,'Show more',()=>{cap+=40;more()});}
+  more();
+}
+function gridTable(r,headers,rows){
+  const t=add(add(r,'div',null,'scroll'),'table'),head=add(add(t,'thead'),'tr');
+  for(const h of headers)add(head,'th',h).scope='col';
+  const body=add(t,'tbody');for(const arr of rows){const tr=add(body,'tr');for(const v of arr)add(tr,'td',typeof v==='number'?v.toLocaleString('en-US'):show(v));}
+}
+function awardText(r,l,d,s){
+  const families={NFL:['Pro football'],MLB:['Baseball'],NBA:['Basketball players','Basketball coaches and contributors'],WNBA:[],NHL:['Hockey'],NCAAF:['College football players','College football coaches'],NCAAB:['College basketball']};
+  const q=add(r,'input');q.type='search';q.setAttribute('aria-label','Find an honoree');q.value=s.honorQuery??'';
+  const list=add(r,'div');function render(){list.replaceChildren();
+  const names=families[l]??[];const series=Object.entries(d.series??{}).filter(([name])=>names.some(n=>n.toLowerCase()===name.toLowerCase()));
+  add(r,'p','Hall of Fame inductions are not the same as annual awards. Annual award history is not connected in this preview.','muted');
+  if(!series.length){add(list,'p','No scoped induction table is connected for this league.');return;}
+  for(const [name,set] of series){title(list,name);if(l==='NBA')add(list,'p','Basketball-wide institution, not limited to NBA players.','muted');attribution(list,{...d,sourceUrl:set.sourceUrl},l);limitedList(list,[...set.rows].reverse().filter(row=>String(row.name).toLowerCase().includes(q.value.trim().toLowerCase())),(p,row)=>add(p,'div',[row.year,row.name,row.role].filter(v=>v!=null&&v!=='').join(' · ')));}} q.oninput=()=>{s.honorQuery=q.value;render()};render();
+}
 const early=[[1920,1959,'Early NFL'],[1960,1965,'NFL & AFL'],[1966,1969,'Road to the Merger']];
 const stack=[{type:'home'}];let sequence=0;
 function add(parent,tag,text,className){const e=document.createElement(tag);if(text!=null)e.textContent=String(text);if(className)e.className=className;parent.append(e);return e}
@@ -44,11 +82,82 @@ async function draw(){
       title(r,names[s.l]);const grid=add(r,'div',null,'grid');
       button(grid,'League Stats',()=>enter('stats'));button(grid,'Teams',()=>enter('teams'));
     }else if(s.type==='teams'){
-      title(r,names[s.l]+' Teams');add(r,'p','Team directories are not connected in this staging slice.');
+      title(r,names[s.l]+' Teams');
+      const entries=await archive('reference/'+s.l.toLowerCase()+'/index.json');
+      const q=add(r,'input');q.type='search';q.placeholder='Find a team';q.setAttribute('aria-label','Find a team');q.value=s.teamQuery??'';
+      const list=add(r,'div');
+      const populate=()=>{list.replaceChildren();limitedList(list,entries.filter(e=>[e[1],...(e[2]??[])].join(' ').toLowerCase().includes(q.value.trim().toLowerCase())),(p,e)=>button(p,e[1],()=>enter('team-history',{teamId:e[0],teamName:e[1]}),e[3]+'–'+e[4]));};
+      q.oninput=()=>{s.teamQuery=q.value;populate()};populate();
     }else if(s.type==='stats'){
       title(r,names[s.l]+' League Stats');const grid=add(r,'div',null,'grid');
-      for(const name of ['Record Book / All-Time Leaders','Championship History'])button(grid,name,null,'Not connected yet').disabled=true;
+      button(grid,'Record Book / All-Time Leaders',()=>enter('leaders'));button(grid,'Championship History',()=>enter('championship'));button(grid,'Awards & Honors',()=>enter('honors'));
       button(grid,'Past Seasons',()=>enter('eras'));
+    }else if(s.type==='championship'){
+      title(r,names[s.l]+' Championship History');
+      const files=championshipFiles[s.l]??[];
+      if(!files.length)add(r,'p','No championship archive is connected for this league.');
+      for(const f of files){
+        const d=await archive('championships/'+f+'.json');
+        const rows=d.leagues?.[s.l]?.rows??d.rows??[];
+        if(files.length>1)title(r,{'nfl-super-bowl':'Super Bowls','nfl-early':'Early NFL titles','stanley-cup':'Stanley Cup Finals','stanley-challenge-era':'Challenge-era Cup holders'}[f]);
+        attribution(r,d,s.l);if(d.note)add(r,'p',d.note,'muted');
+        limitedList(r,[...rows].sort((a,b)=>b.year-a.year),(p,row)=>{
+          const winner=row.winner??row.school??row.holder;
+          const result=[row.runnerUp, row.winnerScore!=null&&row.loserScore!=null?row.winnerScore+'–'+row.loserScore:row.score??row.series, row.competition??row.selectors].filter(x=>x!=null&&x!=='').join(' · ');
+          const item=add(p,'div');add(item,'strong',row.year+' · '+(winner??row.status??'Not recorded'));if(result)add(item,'p',result,'muted');
+        });
+      }
+    }else if(s.type==='honors'){
+      title(r,names[s.l]+' Awards & Honors');awardText(r,s.l,await archive('honors/expanded-halls.json'),s);
+    }else if(s.type==='leaders'){
+      title(r,names[s.l]+' Record Book');
+      add(r,'p','Imported archive coverage only. These tables are not certified all-time records.','muted');
+      const sources=(await api.catalog()).leagues[s.l].recordbook?.sources??[];
+      const choices=[...new Set(sources.flatMap(source=>source.files??[]))].filter(f=>f.startsWith(s.l+'/')&&/^[A-Z]+\/[a-z0-9-]+\.json$/.test(f));
+      if(!choices.length)add(r,'p','No verified leader table is connected for this league.');
+      const arranged=choices.sort((a,b)=>Number(!/(career|archive-total)/.test(a))-Number(!/(career|archive-total)/.test(b))||a.localeCompare(b));
+      limitedList(r,arranged,(p,f)=>button(p,f.split('/')[1].replace('.json','').replaceAll('-',' '),()=>enter('metrics',{f})));
+    }else if(s.type==='metrics'||s.type==='ranking'||s.type==='compare'||s.type==='player'){
+      const d=await archive('encyclopedia-recordbook/'+s.f);
+      const categories=Object.entries(d.categories??{}).filter(([k,v])=>Array.isArray(v.rows)&&!(s.l==='NBA'&&(/reb|rebound/i.test(k)||/rebound/i.test(v.label??''))));
+      const scoped=categories.find(([key])=>key===s.metric)?.[1];
+      if(s.type==='metrics'){
+        title(r,names[s.l]+' Leader Categories');add(r,'p',d.coverageNote,'muted');
+        if(s.l==='NBA')add(r,'p','Rebound categories withheld pending verified reconciliation.','muted');
+        const grid=add(r,'div',null,'grid');for(const [key,v] of categories)button(grid,v.label,()=>enter('ranking',{metric:key}));
+      }else if(s.type==='ranking'){
+        if(!scoped)throw Error('Category unavailable');title(r,scoped.label);add(r,'p',d.coverageNote,'muted');
+        button(r,'Compare in this table',()=>enter('compare'));
+        limitedList(r,scoped.rows,(p,row)=>{
+          const caption=[row[0],row[2],show(row[3])].join(' · ');
+          if(s.l==='NFL'&&/^00-\d{7}$/.test(String(row[1])))button(p,caption,()=>enter('player',{playerId:row[1]}));else add(p,'div',caption);
+        });
+      }else if(s.type==='compare'){
+        if(!scoped)throw Error('Category unavailable');title(r,'Compare '+scoped.label);
+        add(r,'p','Both values come from the same metric, phase and period.','muted');
+        const picks=[0,1].map(index=>{
+          const wrap=add(r,'label',index?'Second entry ':'First entry '),sel=add(wrap,'select');
+          for(const [i,row] of scoped.rows.entries()){const opt=add(sel,'option',row[2]);opt.value=String(i)}
+          sel.value=String(Math.min(index,scoped.rows.length-1));return sel;
+        });
+        const table=add(r,'div');const display=()=>{table.replaceChildren();gridTable(table,['Entry',scoped.label],picks.map(p=>scoped.rows[Number(p.value)]).filter(Boolean).map(row=>[row[2],row[3]]));};
+        for(const p of picks)p.onchange=display;display();
+      }else{
+        const id=s.playerId;if(s.l!=='NFL'||!/^00-\d{7}$/.test(id))throw Error('No linked player profile');
+        const person=(await archive('nfl/players/'+id.slice(-2)+'.json'))[id];if(!person)throw Error('Player profile unavailable');
+        title(r,person.name);add(r,'p','NFL archive, 1999 onward. Earlier missing seasons are not inferred.','muted');
+        for(const [phase,block] of Object.entries(person.sections??{})){
+          title(r,phase==='REG'?'Regular season':phase==='POST'?'Postseason':phase);
+          const keys=Object.entries(block.totals??{}).filter(([,v])=>v!=null&&v!==0).map(([k])=>k).slice(0,5);
+          summaryTable(r,keys.map(k=>[k.replaceAll('_',' '),block.totals[k]]));
+          gridTable(r,['Season','Teams',...keys.map(k=>k.replaceAll('_',' '))],(block.seasons??[]).map(row=>[row.year,row.teams?.join(', '),...keys.map(k=>row[k])]));
+        }
+      }
+    }else if(s.type==='team-history'){
+      if(!/^[A-Za-z0-9_-]+$/.test(s.teamId))throw Error('Unknown team identifier');
+      const d=await archive('reference/'+s.l.toLowerCase()+'/teams/'+s.teamId+'.json');
+      title(r,s.teamName);add(r,'p','Historical team names and league alignment from the project reference archive.','muted');
+      gridTable(r,['Year','Historical name','Conference','Division'],[...(d.seasons??[])].reverse().map(row=>[row.year,row.name,row.conference,row.division]));
     }else if(s.type==='eras'||s.type==='early'||s.type==='years'){
       const b=available(await api.catalog(),s.l), first=b.firstYear,last=b.lastYear;
       title(r,s.range?.[2]??'Past Seasons');const grid=add(r,'div',null,'grid');
