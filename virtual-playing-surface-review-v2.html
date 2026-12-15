@@ -122,6 +122,12 @@ function surface(league,m=null){const kind=leagues[league][2];svg.replaceChildre
  for(let i=0;i<2;i++){const t=m?.teams?.[i],p=teamPalette(t,m?.league),x=i?1393:12;rect(x,12,125,626,p.base);const word=(t?.nickname||t?.abbr||(i?'HOME':'AWAY')).toUpperCase();const g=add('g',{transform:'translate('+(x+62.5)+' 325) rotate('+(i?90:-90)+')'});const el=add('text',{x:0,y:0,'text-anchor':'middle','dominant-baseline':'middle','font-family':'Impact,Arial Black,Arial,sans-serif','font-weight':900,'font-style':t?.abbr==='NYG'?'normal':'italic','font-size':Math.min(85,510/Math.max(4,word.length)*1.6),fill:'#f5f4eb',stroke:p.accent,'stroke-width':3,'paint-order':'stroke','letter-spacing':3},g);el.textContent=word;}
  if(m?.drive?.target!=null&&m?.ballSpot){const from=137+m.ballSpot.fromAwayEnd*12.56,to=137+m.drive.target*12.56;add('rect',{x:Math.min(from,to),y:12,width:Math.abs(to-from),height:626,fill:'#f9d44f',opacity:.19});}
  
+ // Optional review-only night shading: no changes to the locked V6 default.
+ if(q.get('shade')==='night'&&q.get('demo')==='football'&&q.get('roomSync')!=='1'&&q.get('follow')!=='1'){
+  const shade=add('radialGradient',{id:'night-field-shade',cx:'50%',cy:'43%',r:'70%'},defs);
+  for(const [offset,opacity] of [['0%',.33],['60%',.40],['100%',.57]])add('stop',{offset,'stop-color':'#020906','stop-opacity':opacity},shade);
+  rect(12,12,1506,626,'url(#night-field-shade)').setAttribute('id','night-field-overlay');
+ }
  rect(12,12,1506,626,'url(#turf-grain)');rect(12,12,1506,626,'url(#turf-light)');
  rect(12,12,1506,626,'none','#f1f4eb',4,0);
  for(let i=0;i<=10;i++){const x=137+i*125.6;line(x,12,x,638,'#e5f1e4',i===5?4:3);
