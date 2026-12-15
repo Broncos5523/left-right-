@@ -1,0 +1,39 @@
+{
+  "searchedAt": "2026-12-15",
+  "repositories": [
+    {
+      "repository": "alexmarple/mlb-images",
+      "url": "https://github.com/alexmarple/mlb-images/tree/main/ballparks",
+      "filesInspected": 30,
+      "findings": "26 meet minimum dimensions; many interiors. Athletics image is Oakland Coliseum, not Sutter Health Park. No attributable reuse terms were found. Use for tracking down originals, not for embedding."
+    },
+    {
+      "repository": "ianiyengar/full_court_passport",
+      "url": "https://github.com/ianiyengar/full_court_passport/tree/main/app/assets/images",
+      "filesInspected": 30,
+      "findings": "All 30 arena images are exterior; excluded."
+    },
+    {
+      "repository": "lukeadair/mlb-stadiums",
+      "url": "https://github.com/lukeadair/mlb-stadiums/tree/master/public/images/parks",
+      "findings": "Additional ballpark files, some obsolete venue assignments; individual attribution or licenses not found."
+    },
+    {
+      "repository": "greerreNFL/Stadiums",
+      "url": "https://github.com/greerreNFL/Stadiums",
+      "findings": "61 satellite-image files; not in-venue perspectives."
+    },
+    {
+      "repository": "NFLScoreBot/stadiums",
+      "findings": "Venue data, no photo library."
+    },
+    {
+      "repository": "jc338/college_basketball_arenas",
+      "findings": "CSV only."
+    },
+    {
+      "repository": "AidenB22/College-Football-Stadiums",
+      "findings": "Venue scraper, no photo library."
+    }
+  ]
+}

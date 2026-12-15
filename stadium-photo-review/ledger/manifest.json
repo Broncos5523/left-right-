@@ -5,57 +5,57 @@
   "leagues": {
     "CFB": {
       "venues": 185,
-      "metadataQualified": 11,
+      "metadataQualified": 14,
       "sourceLeadOnly": 150,
-      "missing": 24,
-      "visuallyVerifiedVenues": 0,
+      "missing": 21,
+      "visuallyVerifiedVenues": 3,
       "productionApproved": 0,
-      "withCandidateRecords": 161
+      "withCandidateRecords": 164
     },
     "CBB": {
       "venues": 366,
-      "metadataQualified": 10,
+      "metadataQualified": 12,
       "sourceLeadOnly": 167,
-      "missing": 189,
-      "visuallyVerifiedVenues": 0,
+      "missing": 187,
+      "visuallyVerifiedVenues": 2,
       "productionApproved": 0,
-      "withCandidateRecords": 177
+      "withCandidateRecords": 179
     },
     "NBA": {
       "venues": 30,
-      "metadataQualified": 3,
-      "sourceLeadOnly": 8,
-      "missing": 19,
-      "visuallyVerifiedVenues": 3,
+      "metadataQualified": 7,
+      "sourceLeadOnly": 7,
+      "missing": 16,
+      "visuallyVerifiedVenues": 7,
       "productionApproved": 0,
-      "withCandidateRecords": 3
+      "withCandidateRecords": 7
     },
     "NFL": {
       "venues": 32,
-      "metadataQualified": 0,
-      "sourceLeadOnly": 10,
-      "missing": 22,
-      "visuallyVerifiedVenues": 0,
+      "metadataQualified": 4,
+      "sourceLeadOnly": 9,
+      "missing": 19,
+      "visuallyVerifiedVenues": 4,
       "productionApproved": 0,
-      "withCandidateRecords": 1
+      "withCandidateRecords": 4
     },
     "MLB": {
       "venues": 30,
-      "metadataQualified": 2,
-      "sourceLeadOnly": 5,
-      "missing": 23,
-      "visuallyVerifiedVenues": 2,
+      "metadataQualified": 5,
+      "sourceLeadOnly": 3,
+      "missing": 22,
+      "visuallyVerifiedVenues": 5,
       "productionApproved": 0,
-      "withCandidateRecords": 2
+      "withCandidateRecords": 5
     },
     "WNBA": {
       "venues": 15,
-      "metadataQualified": 0,
+      "metadataQualified": 4,
       "sourceLeadOnly": 8,
-      "missing": 7,
-      "visuallyVerifiedVenues": 0,
+      "missing": 3,
+      "visuallyVerifiedVenues": 4,
       "productionApproved": 0,
-      "withCandidateRecords": 0
+      "withCandidateRecords": 4
     },
     "NHL": {
       "venues": 32,
