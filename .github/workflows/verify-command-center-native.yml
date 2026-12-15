@@ -185,7 +185,7 @@ jobs:
             for(const [scene,portraitPath,landscapePath] of [
               ['xbox-and-chill','xbox-and-chill/left-wing.jpeg','xbox-and-chill/landscape-32.jpeg'],
               ['watch-wwe','watch-wwe/left-wing.jpeg','watch-wwe/landscape-32.jpeg'],
-              ['first-amendment-audits','first-amendment-audits/left-wing.jpeg','time-to-audit.jpeg']
+              ['first-amendment-audits','first-amendment-audits/left-wing.png','time-to-audit.jpeg']
             ]){
               await sendBoard('left',{type:'scene-artwork',scene});
               await sendBoard('analytics',{type:'scene-artwork',scene});
@@ -195,7 +195,7 @@ jobs:
             }
             await page.reload();
             await homeScreen('left').locator('img').waitFor({state:'attached'});
-            assert.ok((await homeScreen('left').locator('img').getAttribute('src')).endsWith('first-amendment-audits/left-wing.jpeg'));
+            assert.ok((await homeScreen('left').locator('img').getAttribute('src')).endsWith('first-amendment-audits/left-wing.png'));
             assert.equal(await homeScreen('right').locator('img').getAttribute('src'),unchanged);
             assert.equal(await homeScreen('main').locator('.ccAssignmentTeam').count(),2);
             assert.ok((await homeScreen('analytics').locator('img').getAttribute('src')).endsWith('time-to-audit.jpeg'));
