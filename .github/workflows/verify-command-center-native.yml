@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'command-center-native-staging.html'
+      - 'assets/control-buttons/**'
       - 'game-wall-v41-remote.js'
       - 'custom-scenes-controller.js'
       - 'xbox-chill-picker.mjs'
@@ -24,6 +25,7 @@ jobs:
         run: |
           node --input-type=module <<'JS'
           import fs from 'node:fs';
+          import crypto from 'node:crypto';
           import vm from 'node:vm';
           import assert from 'node:assert/strict';
           import {chromium} from 'playwright';
@@ -107,6 +109,14 @@ jobs:
               }
               if(tab==='Control'){
                 assert.equal(await page.locator('#ccSubnav button').count(),8);
+                await page.waitForFunction(()=>[...document.querySelectorAll('#ccSubnav .ccControlArt')].length===8&&[...document.querySelectorAll('#ccSubnav .ccControlArt')].every(b=>b.dataset.artReady==='true'&&b.querySelector('img')?.naturalWidth>0));
+                assert.deepEqual(await page.locator('#ccSubnav .ccControlArt').evaluateAll(bs=>bs.map(b=>b.getAttribute('aria-label'))),['Xfinity Remotes','Sports Networks','Soundbar','TV Controls','Roku','Onn Players','Xbox','Apple TV']);
+                const controlArtwork=[["TV Controls","tv-controls.png","de3f7aea71a76558cc1ddb0357cce1e76864c533260fcba45d3ccc1eebbd2f0b"],["Soundbar","soundbar.png","c0f27a8fb2812f870408db43f6de6816ee3d236daf4c222a5398fc25d3ef9e7c"],["Onn Players","onn-players.png","8bcef60b4a1fb58ab06824061349d115be5c13ead8c0a17624e7a34c275cbca6"],["Roku","roku.png","6c2893236f9c7f4646fda658918af3a4db99e12d17044ebc6e9c83ef0329d8eb"],["Apple TV","apple-tv.png","a46a0dfc6765a0fae993e398f3b86954bf6653d55d380f5f7b3fe1fd7e46f9a7"],["Xbox","xbox.png","e461dc343edcf76e34bff978db65114e35eeb4b69b01bfc3894e2bb69c573dc4"],["Xfinity Remotes","xfinity-remotes.png","2d74ede546f6502146c6fb287d4abf64e1db578347505f44c32f651e21b9313b"],["Sports Networks","sports-networks.webp","f6f5c026bf8447623482f6937abaf2d74dae2c0a5638f3ddbc4b083d96585dde"]];
+                for(const [label,file,hash] of controlArtwork){
+                  const button=page.locator('#ccSubnav').getByRole('button',{name:label,exact:true});
+                  assert.equal(await button.locator('img').getAttribute('src'),'./assets/control-buttons/'+file);
+                  assert.equal(crypto.createHash('sha256').update(fs.readFileSync('assets/control-buttons/'+file)).digest('hex'),hash);
+                }
                 assert.equal(await page.locator('#ccSubnav button[aria-pressed=true]').textContent(),'Xfinity Remotes');
                 await page.getByRole('button',{name:'Sports Networks',exact:true}).click();
                 assert.equal(await page.locator('.wall-networks .tv').count(),4);
