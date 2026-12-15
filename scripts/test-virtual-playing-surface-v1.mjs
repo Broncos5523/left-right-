@@ -87,3 +87,10 @@ assert.equal(footballContributors({}, {boxscore:footballBox.boxscore},t,fh),null
 assert.equal(footballContributors({},footballBox,t,fh).source,'current-drive');
 assert.equal(footballContributors({},footballBox,t,null),null);
 console.log('PASS: existing football selector, possession agreement, contributor identity and missing-data rejection');
+
+const noNFLFormation=model(fixture('in',{possession:{id:'1'},possessionText:'DEN 35'}),'NFL','123456',fh);
+assert.equal(noNFLFormation.footballPersonnel,null);
+const collegeFixture=fixture('in',{possession:{id:'1'}});
+Object.assign(collegeFixture,footballBox);
+assert.equal(model(collegeFixture,'CFB','123456',fh).footballPersonnel.offenseSide,0);
+console.log('PASS: NFL formations excluded; CFB contributor display retained');
