@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {model,basketballCards,driveDetails} from '../virtual-playing-surface-model-v2.mjs';
+const ids=['10','20'],teams=ids.map((id,i)=>({id,abbr:i?'HOM':'AWY'})),five=ids.map((t,i)=>Array.from({length:5},(_,j)=>({id:String(i*10+j+1),name:'Player '+(i*10+j+1)})));
+const blocks=five.map((f,i)=>({team:{id:ids[i]},statistics:[{labels:['FG','3PT','PTS'],athletes:f.map(p=>({athlete:{id:p.id,displayName:p.name},active:true,stats:['2-5','1-3','7']}))}]}));
+const shot=(id,teamId,playId,make=true)=>({id:playId,team:{id:teamId},participants:[{athlete:{id}}],shootingPlay:true,scoringPlay:make,text:'jump shot',coordinate:{x:25,y:4}});
+const plays=[shot('1','10','a'),shot('1','10','b',false),shot('1','10','b',false),shot('11','20','c'),shot('1','20','wrong'),{...shot('1','10','ft'),text:'makes free throw'}];
+const cards=basketballCards({boxscore:{players:blocks}},teams,five,plays);assert.equal(cards[0].length,5);assert.equal(cards[0][0].fg,'2–5');assert.equal(cards[0][0].three,'1–3');assert.equal(cards[0][0].pts,7);assert.equal(cards[0][0].shots.length,2);assert.equal(cards[1][0].shots.length,1);
+assert.equal(basketballCards({boxscore:{players:blocks}},teams,[null,five[1]],plays)[0],null);
+const d=driveDetails({possession:'10',possessionText:'AWY 20',distance:8},{drives:{current:{team:{id:'10'},plays:[{start:{yardLineText:'AWY 15'},end:{yardLineText:'AWY 20'}}]}}},teams,{type:{text:'Rush'},statYardage:5});assert.equal(d.target,28);assert.deepEqual(d.points,[{start:15,end:20}]);assert.equal(d.type,'RUN');assert.equal(d.yards,5);
+const home=driveDetails({possession:'20',possessionText:'HOM 20',distance:8},{},teams,{type:{text:'Pass Incompletion'}});assert.equal(home.target,72);assert.equal(home.type,'INCOMPLETE PASS');
+for(const league of ['NFL','CFB']){const result=model({header:{id:'123456',competitions:[{competitors:teams.map((t,i)=>({homeAway:i?'home':'away',team:{id:t.id,abbreviation:t.abbr}})),status:{type:{state:'in'}},situation:{possession:'10',possessionText:'AWY 20',distance:8}}]},plays:[]},league,'123456');assert.equal(result.footballPersonnel,null);assert.equal(result.drive.target,28);}
+console.log('Approved upper-board model fixtures passed');

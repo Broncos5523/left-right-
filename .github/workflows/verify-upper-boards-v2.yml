@@ -1,0 +1,34 @@
+name: Verify approved upper boards v2
+on:
+  push:
+    paths:
+      - 'virtual-playing-surface-model-v2.mjs'
+      - 'virtual-playing-surface-review-v2.html'
+      - 'nhl-five-panel-review-v2.html'
+      - 'nhl-five-panel-review-v2.js'
+      - 'top-right-surface-router-review-v2.html'
+      - 'tests/upper-boards-v2.mjs'
+      - '.github/workflows/verify-upper-boards-v2.yml'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check virtual-playing-surface-model-v2.mjs && node --check nhl-five-panel-review-v2.js && node tests/upper-boards-v2.mjs
+      - name: Check inline module syntax
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          for(const name of ['virtual-playing-surface-review-v2.html','top-right-surface-router-review-v2.html']){
+            const html=fs.readFileSync(name,'utf8');
+            const m=html.match(/<script type="module">([\s\S]*?)<\/script>/);
+            if(!m)throw Error('Module not found '+name);
+            fs.writeFileSync('/tmp/upper-v2.mjs',m[1]);
+            execFileSync('node',['--check','/tmp/upper-v2.mjs'],{stdio:'inherit'});
+          }
+          NODE

@@ -165,8 +165,8 @@ const norm=s=>String(s??'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const shooter=p=>String(p?.participants?.[0]?.athlete?.id||p?.participants?.[0]?.id||p?.athletesInvolved?.[0]?.id||p?.athlete?.id||p?.athleteId||'');
 const pairText=v=>/^\d+\s*[-/]\s*\d+$/.test(String(v??''))?String(v).replace(/\s*[-/]\s*/,'–'):null;
 export function basketballCards(data,teams,lineups,plays){
- const shotMap=new Map(),seen=new Set();
- for(const p of plays){const id=shooter(p),side=teams.findIndex(t=>t.id===String(p.team?.id||p.teamId||''));if(!id||p.shootingPlay!==true||typeof p.scoringPlay!=='boolean'||/free[\s-]?throw/i.test([p.type?.text,p.text].join(' ')))continue;
+ const shotMap=new Map(),seen=new Set(),owners=new Map();for(const box of list(data.boxscore?.players)){const side=teams.findIndex(t=>t.id===String(box.team?.id||''));if(side<0)continue;for(const group of list(box.statistics))for(const row of list(group.athletes)){const id=String(row.athlete?.id||'');if(id)owners.set(id,owners.has(id)&&owners.get(id)!==side?-1:side);}}
+ for(const p of plays){const id=shooter(p),teamId=String(p.team?.id||p.teamId||''),reported=teams.findIndex(t=>t.id===teamId),side=teamId?reported:(owners.get(id)??-1);if(!id||side<0||owners.get(id)!==side||p.shootingPlay!==true||typeof p.scoringPlay!=='boolean'||/free[\s-]?throw/i.test([p.type?.text,p.text].join(' ')))continue;
  const key=String(p.id??p.sequenceNumber??'');if(key&&seen.has(key))continue;if(key)seen.add(key);
  const k=side+':'+id;const a=shotMap.get(k)||[];a.push({p,key});shotMap.set(k,a);}
  return lineups.map((five,side)=>{if(!five)return null;const rows=new Map();const box=list(data.boxscore?.players).find(b=>String(b.team?.id||'')===teams[side].id);
@@ -176,7 +176,7 @@ export function basketballCards(data,teams,lineups,plays){
 export function driveDetails(situation,data,teams,latest){
  const poss=situation.possession,raw=String(poss?.team?.id??poss?.id??situation.possessionId??(typeof poss==='object'?'':poss??'')),drive=data.drives?.current,driveId=String(drive?.team?.id??''),ids=teams.map(t=>t.id),explicit=ids.includes(raw)?raw:null,owner=ids.includes(driveId)?driveId:null,side=explicit&&owner&&explicit!==owner?-1:ids.indexOf(explicit||owner);
  const spot=fieldSpot(situation.possessionText||situation.yardLineText,teams),distance=finite(situation.distance??situation.yardsToGo),target=spot&&side>=0&&distance!==null&&distance>=0&&distance<=100?Math.max(0,Math.min(100,spot.fromAwayEnd+(side===0?distance:-distance))):null;
- const type=String(latest?.type?.text||latest?.type?.abbreviation||''),yards=finite(latest?.statYardage),points=[];
+ const rawType=String(latest?.type?.text||latest?.type?.abbreviation||''),type=/sack/i.test(rawType)?'SACK':/pass/i.test(rawType)?(/incomplete/i.test(rawType)?'INCOMPLETE PASS':'PASS'):/rush|run/i.test(rawType)?'RUN':rawType,yards=finite(latest?.statYardage),points=[];
  if(side>=0&&owner===ids[side])for(const p of list(drive?.plays)){const start=fieldSpot(p.start?.yardLineText||p.start?.possessionText,teams),end=fieldSpot(p.end?.yardLineText||p.end?.possessionText,teams);if(start&&end)points.push({start:start.fromAwayEnd,end:end.fromAwayEnd});}
  return {side,target,points,type:type||'PLAY RESULT',yards};
 }
