@@ -1,0 +1,42 @@
+name: Research remaining college basketball arena photographs
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/research-college-basketball-gaps.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        conference: [ACC, America East, American, ASUN, Atlantic 10, Big 12, Big East, Big Sky, Big South, Big Ten, Big West, CAA, CUSA, Horizon, Ivy, MAC, MEAC, Metro, Missouri Valley, Mountain West, NEC, Ohio Valley, Pac-12, Patriot, SEC, Southern, Southland, Summit, Sun Belt, SWAC, UAC, West Coast]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download exact reconciled gap inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 49639845819 --repo "$GITHUB_REPOSITORY" --name consolidated-college-venue-review --dir venue-audit-output
+          gh run download 49631800916 --repo "$GITHUB_REPOSITORY" --name college-basketball-inventory --dir venue-research-output
+      - run: node --check scripts/research-college-basketball-gaps.mjs
+      - run: node scripts/research-college-basketball-gaps.mjs "$CONFERENCE"
+        env:
+          CONFERENCE: ${{ matrix.conference }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: college-basketball-gap-review-${{ matrix.conference }}
+          path: |
+            venue-research-output/*.html
+            venue-research-output/*.json
+            !venue-research-output/inventory.json
+          if-no-files-found: warn
