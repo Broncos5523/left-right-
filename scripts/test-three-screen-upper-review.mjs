@@ -48,7 +48,12 @@ try{
     revision=2;await card.waitFor({timeout:15000});assert.equal(await incoming.count(),0);assert.equal(await card.locator('.mini svg g[transform^="translate("]').count(),2);
    }
   }else if(path.startsWith('football')){
-   await f.locator('#driveCall').filter({hasText:'RUN · +5 YDS'}).waitFor();
+   await f.locator('.featured .resulttile').filter({hasText:'RUN'}).waitFor();
+   assert.equal(await f.locator('.featured .resulttile b').innerText(),'+5 YDS');
+   assert.equal(await f.locator('#driveCall').isHidden(),true);
+   assert.equal(await f.locator('#surface pattern#turf-grain').count(),1);
+   assert.equal(await f.locator('#detail .down').innerText(),'2nd & 8');
+   assert.equal(await f.locator('.footer .latest small').innerText(),'PLAY BY PLAY');
    assert.equal(await f.locator('#footballPersonnel').isHidden(),true);
    assert.ok((await f.locator('#detail').innerText()).includes('2nd & 8'));
    assert.ok((await f.locator('#featured').innerText()).includes('Player 1'));
