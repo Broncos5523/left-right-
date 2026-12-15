@@ -711,8 +711,8 @@ const boards=[
 {id:'wrestling',name:'Presents Inside the Squared Circle',short:'INSIDE THE\nSQUARED CIRCLE',sub:'MAN CAVE SPORTS BOOK PRESENTS',detail:'Wrestling board'},
 {id:'deep-dive',name:'League Deep Dive',short:'LEAGUE\nDEEP DIVE',sub:'MAN CAVE SPORTS BOOK',detail:'League standings and stats'},
 {id:'broncos-legends',name:'Broncos Legends',short:'BRONCOS LEGENDS',sub:'MAN CAVE SPORTS BOOK',detail:'50 legends · individual posters, shuffled or custom rotation'},
-{id:'gta-gallery',name:'GTA VI · Gallery',short:'GTA VI GALLERY',sub:'MAN CAVE SPECIAL SHOWCASE',detail:'21 images · random every 7 seconds or one static picture'},
-{id:'gta-leonida-map',name:'GTA VI · Leonida Map',short:'LEONIDA MAP',sub:'GTA VI LANDSCAPE',detail:'Full region map · points of interest · side legend · 32-inch TVs'},
+{id:'gta-gallery',name:'GTA VI · Gallery',short:'GTA VI GALLERY',sub:'MAN CAVE SPECIAL SHOWCASE',detail:'21 images · wing rotation or static picture · 32″ Leonida map'},
+{id:'glance-zone',name:'GLANCE Zone',short:'GLANCE ZONE',sub:'MAN CAVE SPORTS BOOK',detail:'Left 19″ · Right 19″ · Corner 32″'},
 {id:'broncos-greatest-moments',name:'Broncos Greatest Moments',short:'BRONCOS GREATEST MOMENTS',sub:'MAN CAVE SPORTS BOOK',detail:'40 historic moments · original photos · 32-inch landscape'}
 ];
 const boardBannerArtwork=Object.freeze({
@@ -722,7 +722,7 @@ const boardBannerArtwork=Object.freeze({
  'deep-dive':'./assets/gamecenter/league-deep-dive-banner.jpg',
  'broncos-legends':'./assets/gamecenter/broncos-legends-banner.png',
  'gta-gallery':'./assets/gamecenter/gta-vi-custom-landscape.webp',
- 'gta-leonida-map':'./assets/gta-vi/leonida-map-approved.png',
+ 'glance-zone':'./assets/gamecenter/glance-zone-landscape.png',
  'broncos-greatest-moments':'./assets/gamecenter/broncos-greatest-moments-banner.jpg'
 });
 const screens=[
@@ -872,7 +872,7 @@ function renderGames(){
  $('clearGameFilters')?.addEventListener('click',()=>{filter='today';leagueFilter='all';renderGames();});
  $('refreshRealGames')?.addEventListener('click',()=>window.ManCaveRealGames?.refresh?.());
 }
-function renderBoards(){$('content').innerHTML=header('Board Library','Approved sports boards, GTA showcases and Broncos history',boards.length+' BOARDS')+`<div class="boardGrid">${boards.map(b=>`<button class="boardTile" data-board="${b.id}"><div class="boardGraphic boardArtwork ${b.id.startsWith('gta-')&&b.id!=='gta-vi'?'gtaSceneArtwork':''}"><img src="${boardBannerArtwork[b.id]}" alt="${escapeHtml(b.name)} original landscape banner" loading="lazy" decoding="async"></div><div class="boardText"><div><strong>${escapeHtml(b.name)}</strong><div style="font-size:10px;color:#91a7bd;margin-top:3px">${escapeHtml(b.detail)}</div></div><span>›</span></div></button>`).join('')}</div><div class="note">Choose a banner to assign its supported displays. Leonida Map is made for the 32-inch landscape Analytics Center and can also be sent to the portrait Onn using its map-ready receiver. Other boards and assignments are unchanged.</div><div id="boardExtras"></div>`;document.querySelectorAll('[data-board]').forEach(n=>n.addEventListener('click',()=>{
+function renderBoards(){$('content').innerHTML=header('Board Library','Approved sports boards, GTA showcases and Broncos history',boards.length+' BOARDS')+`<div class="boardGrid">${boards.map(b=>`<button class="boardTile" data-board="${b.id}"><div class="boardGraphic boardArtwork ${b.id.startsWith('gta-')&&b.id!=='gta-vi'?'gtaSceneArtwork':''}"><img src="${boardBannerArtwork[b.id]}" alt="${escapeHtml(b.name)} original landscape banner" loading="lazy" decoding="async"></div><div class="boardText"><div><strong>${escapeHtml(b.name)}</strong><div style="font-size:10px;color:#91a7bd;margin-top:3px">${escapeHtml(b.detail)}</div></div><span>›</span></div></button>`).join('')}</div><div class="note">Choose a banner to assign its supported displays. GTA Gallery includes the Leonida map on the 32-inch Analytics Center. GLANCE Zone launches on selected 19-inch and corner TVs. Other boards and assignments are unchanged.</div><div id="boardExtras"></div>`;document.querySelectorAll('[data-board]').forEach(n=>n.addEventListener('click',()=>{
  const boardId=n.dataset.board;
  // All four approved Board Library banners now open real multi-target
  // Firebase assignment controls; never silently change the wall preview.
@@ -926,7 +926,7 @@ function closeModal(){$('modalShade').classList.remove('open');modalMode=null;ch
 $('closeModal').addEventListener('click',closeModal);$('modalShade').addEventListener('click',e=>{if(e.target===$('modalShade'))closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 function openAssignment(item){if(item?.type==='game'){window.ManCaveRealGames?.openAssign?.(item.id);return;}
 if(item?.type==='board'){
-  if(window.ManCaveBridge?.openLibraryBoard?.(item.id)){const target=window.CCNative?.boardTarget();if(target){const mapped={left:'left',right:'right',analytics:'analytics',portrait:'third'}[target];const started=Date.now();const timer=setInterval(()=>{const nodes=[...document.querySelectorAll('#modalBody [data-board-target],#modalBody [data-legends-target],#modalBody [data-gallery-target]')];if(nodes.length){clearInterval(timer);for(const el of nodes){const key=el.dataset.boardTarget||el.dataset.legendsTarget||el.dataset.galleryTarget;el.checked=!!mapped&&key===mapped;el.dispatchEvent(new Event('change',{bubbles:true}))}}else if(Date.now()-started>3000)clearInterval(timer)},100)}return;}
+  if(window.ManCaveBridge?.openLibraryBoard?.(item.id)){const target=window.CCNative?.boardTarget();if(target){const mapped={left:'left',right:'right',analytics:'analytics',portrait:'third',left19:'left-19',right19:'right-19',corner:'apple-tv'}[target];const started=Date.now();const timer=setInterval(()=>{const nodes=[...document.querySelectorAll('#modalBody [data-board-target],#modalBody [data-legends-target],#modalBody [data-gallery-target],#modalBody [data-glance-target]')];if(nodes.length){clearInterval(timer);for(const el of nodes){const key=el.dataset.boardTarget||el.dataset.legendsTarget||el.dataset.galleryTarget||el.dataset.glanceTarget;el.checked=!!mapped&&key===mapped;el.dispatchEvent(new Event('change',{bubbles:true}))}}else if(Date.now()-started>3000)clearInterval(timer)},100)}return;}
   toast('Live controller loading. Try again in a moment.');return;
 }
 if(!item && chosen.size && [...chosen].every(id=>['left-wing','right-wing','portrait-32','landscape-32'].includes(id))){
@@ -954,7 +954,7 @@ render();
 <script src="./game-wall-v43-wall-sync.js?v=v46-20261117"></script>
 <script src="./command-center-wall-readback.js?v=20261214-r3"></script>
 <script src="./takeover-test-v1.js?v=20261212-r7-delivery-check"></script>
-<script type="module" src="./game-wall-v41-remote.js?v=20261214-gallery21"></script>
+<script type="module" src="./game-wall-v41-remote.js?v=20261215-gallery-glance"></script>
 <script src="./game-wall-v12-tune.js" defer></script>
 <script type="module" src="./game-wall-v42-logo-lineup.js"></script>
 <script type="module" src="./game-wall-v47-streaming-cloudflare.js?v=20261214-audit-r3"></script>
