@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {leagues,normalizeLeague,assignment,model,scoringChange,shotLocation,fieldSpot,playAthletes,reportedFive} from '../virtual-playing-surface-model-v1.mjs';
+import {leagues,normalizeLeague,assignment,model,scoringChange,shotLocation,fieldSpot,playAthletes,reportedFive,baseballMatchup} from '../virtual-playing-surface-model-v1.mjs';
 const fixture=(state='in',situation={})=>({header:{id:'123456',competitions:[{competitors:[{homeAway:'home',team:{id:'2',displayName:'Home',abbreviation:'H'},score:'7'},{homeAway:'away',team:{id:'1',displayName:'Away',abbreviation:'A'},score:'0'}],status:{type:{state,shortDetail:'TEST'}},situation}]},plays:[{text:'Older play'},{text:'Latest play'}]});
 assert.equal(normalizeLeague('NCAAF'),'CFB');assert.equal(normalizeLeague('NCAAB'),'CBB');
 for(const l of Object.keys(leagues)){const m=model(fixture(),l,'123456');assert.equal(m.teams[0].id,'1');assert.equal(m.teams[1].id,'2');assert.equal(m.latest,'Latest play');assert.equal(m.surface,leagues[l][2]);assert.equal(m.position,null);assert.equal(m.baseState,null);assert.equal(model(fixture('pre'),l,'123456').latest,'Scheduled matchup');assert.throws(()=>model(fixture(),l,'999999'));assert.deepEqual(assignment({type:'analytics',eventId:'123456',league:l}),{id:'123456',league:l})}
@@ -56,3 +56,15 @@ assert.equal(reportedFive(lineupFixture(roster(10).map((a,i)=>({...a,didNotPlay:
 const dup=roster(10);dup.push({...dup[0]});
 assert.equal(reportedFive(lineupFixture(dup,roster(20)),t)[0].length,5);
 console.log('PASS: active five, incomplete and overlapping lineups, no starter fallback, duplicate-row reconciliation');
+
+const baseballData=lineupFixture(roster(10),roster(20));
+const bp=baseballMatchup({batter:{athlete:{id:'10'}},pitcher:{athlete:{id:'20'}}},baseballData,t);
+assert.equal(bp.batter.id,'10');
+assert.equal(bp.pitcher.id,'20');
+assert.equal(bp.batter.side,0);
+assert.equal(bp.pitcher.side,1);
+assert.equal(baseballMatchup({batter:{id:'10'},pitcher:{id:'11'}},baseballData,t),null);
+assert.equal(baseballMatchup({batter:{id:'10'},pitcher:{id:'999'}},baseballData,t).pitcher,null);
+assert.equal(baseballMatchup({},baseballData,t),null);
+assert.equal(baseballMatchup({batter:{id:'10'},pitcher:{id:'20'}},lineupFixture(roster(10),[...roster(20),roster(10)[0]]),t).batter,null);
+console.log('PASS: current batter and pitcher identity, missing data and conflicting-team rejection');
