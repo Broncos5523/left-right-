@@ -176,7 +176,7 @@ export function basketballCards(data,teams,lineups,plays){
 export function driveDetails(situation,data,teams,latest){
  const poss=situation.possession,raw=String(poss?.team?.id??poss?.id??situation.possessionId??(typeof poss==='object'?'':poss??'')),drive=data.drives?.current,driveId=String(drive?.team?.id??''),ids=teams.map(t=>t.id),explicit=ids.includes(raw)?raw:null,owner=ids.includes(driveId)?driveId:null,side=explicit&&owner&&explicit!==owner?-1:ids.indexOf(explicit||owner);
  const spot=fieldSpot(situation.possessionText||situation.yardLineText,teams),distance=finite(situation.distance??situation.yardsToGo),target=spot&&side>=0&&distance!==null&&distance>=0&&distance<=100?Math.max(0,Math.min(100,spot.fromAwayEnd+(side===0?distance:-distance))):null;
- const rawType=String(latest?.type?.text||latest?.type?.abbreviation||''),type=/sack/i.test(rawType)?'SACK':/pass/i.test(rawType)?(/incomplete/i.test(rawType)?'INCOMPLETE PASS':'PASS'):/rush|run/i.test(rawType)?'RUN':rawType,yards=finite(latest?.statYardage),points=[];
+ const rawType=String(latest?.type?.text||latest?.type?.abbreviation||''),type=/sack/i.test(rawType)?'SACK':/pass/i.test(rawType)?(/incomplet/i.test(rawType)?'INCOMPLETE PASS':'PASS'):/rush|run/i.test(rawType)?'RUN':rawType,yards=finite(latest?.statYardage),points=[];
  if(side>=0&&owner===ids[side])for(const p of list(drive?.plays)){const start=fieldSpot(p.start?.yardLineText||p.start?.possessionText,teams),end=fieldSpot(p.end?.yardLineText||p.end?.possessionText,teams);if(start&&end)points.push({start:start.fromAwayEnd,end:end.fromAwayEnd});}
  return {side,target,points,type:type||'PLAY RESULT',yards};
 }
