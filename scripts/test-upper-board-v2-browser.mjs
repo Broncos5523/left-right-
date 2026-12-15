@@ -51,7 +51,7 @@ try{
    assert.equal(await f.locator('.footer .latest small').innerText(),'PLAY BY PLAY');
    assert.equal(await f.locator('#footballPersonnel').isHidden(),true);
    assert.ok((await f.locator('#detail').innerText()).includes('2nd & 8'));
-   assert.ok((await f.locator('#featured').innerText()).includes('Player 1'));
+   assert.ok((await f.locator('#featured').textContent()).includes('Player 1'));
    assert.ok((await f.locator('#surface').textContent()).includes('FIRST DOWN'));
   }else if(league==='MLB'){
    assert.ok(src.includes('virtual-playing-surface-review-v1.html'));await f.locator('#latest').filter({hasText:'Fixture play'}).waitFor();
@@ -63,5 +63,8 @@ try{
  }
  await p.evaluate(()=>window.__fixtureAssignment({type:'other',eventId:'123999',league:'NFL'}));await p.locator('#waiting').waitFor();assert.equal(await p.locator('#view').isHidden(),true);
  const nh=await context.newPage();nh.on('pageerror',e=>errors.push(e.message));await nh.goto(base+'/nhl-five-panel-review-v2.html?event=123999&tv=1');await nh.locator('.board.fivepanel').waitFor();assert.equal(await nh.locator('.panel:visible').count(),5);assert.equal(await nh.locator('#shoot').isHidden(),true);
+ const demo=await context.newPage();demo.on('pageerror',e=>errors.push(e.message));await demo.goto(base+'/virtual-playing-surface-review-v2.html?demo=football&picker=1');
+ for(const [play,title] of Object.entries({pass:'PASS',run:'RUN',touchdown:'TOUCHDOWN',interception:'INTERCEPTION',sack:'SACK',fumble:'FUMBLE',fieldgoal:'FIELD GOAL GOOD',missedfg:'FIELD GOAL MISSED'})){await demo.locator('.demo-picker button[data-play="'+play+'"]').click();assert.equal(await demo.locator('.featured .resulttile strong').textContent(),title);assert.equal(await demo.locator('.demo-picker button[data-play="'+play+'"]').getAttribute('aria-pressed'),'true');}
+ console.log('PASS all eight football demo selections without navigation');
  assert.deepEqual(errors,[]);console.log('PASS all seven routing, basketball substitutions, football drive banners, NHL aspect ratio and five panels, MLB original receiver.');
 }finally{await browser.close()}
