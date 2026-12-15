@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {leagues,normalizeLeague,assignment,model,scoringChange,shotLocation,fieldSpot,playAthletes} from '../virtual-playing-surface-model-v1.mjs';
+import {leagues,normalizeLeague,assignment,model,scoringChange,shotLocation,fieldSpot,playAthletes,reportedFive} from '../virtual-playing-surface-model-v1.mjs';
 const fixture=(state='in',situation={})=>({header:{id:'123456',competitions:[{competitors:[{homeAway:'home',team:{id:'2',displayName:'Home',abbreviation:'H'},score:'7'},{homeAway:'away',team:{id:'1',displayName:'Away',abbreviation:'A'},score:'0'}],status:{type:{state,shortDetail:'TEST'}},situation}]},plays:[{text:'Older play'},{text:'Latest play'}]});
 assert.equal(normalizeLeague('NCAAF'),'CFB');assert.equal(normalizeLeague('NCAAB'),'CBB');
 for(const l of Object.keys(leagues)){const m=model(fixture(),l,'123456');assert.equal(m.teams[0].id,'1');assert.equal(m.teams[1].id,'2');assert.equal(m.latest,'Latest play');assert.equal(m.surface,leagues[l][2]);assert.equal(m.position,null);assert.equal(m.baseState,null);assert.equal(model(fixture('pre'),l,'123456').latest,'Scheduled matchup');assert.throws(()=>model(fixture(),l,'999999'));assert.deepEqual(assignment({type:'analytics',eventId:'123456',league:l}),{id:'123456',league:l})}
@@ -44,3 +44,15 @@ const ap={participants:[{athlete:{id:'10'},type:'shooter'},{athlete:{id:'10'}},{
 const ad={boxscore:{players:[{team:{id:'1'},statistics:[{athletes:[{athlete:{id:'10',displayName:'Test Player',jersey:'4',headshot:{href:'https://a.espncdn.com/test.png'}}}]}]}]}};
 assert.deepEqual(playAthletes(ap,ad,t),[{id:'10',name:'Test Player',side:0,role:'shooter',jersey:'4',headshot:'https://a.espncdn.com/test.png'}]);
 console.log('PASS: coordinate limits, free-throw exclusion, team-relative yard lines and reconciled participant identity');
+
+const roster=(base,count=5)=>Array.from({length:count},(_,i)=>({active:true,athlete:{id:String(base+i),displayName:'Fixture '+(base+i),jersey:String(i+1)}}));
+const lineupFixture=(a,b)=>({boxscore:{players:[{team:{id:'1'},statistics:[{athletes:a}]},{team:{id:'2'},statistics:[{athletes:b}]}]}});
+assert.deepEqual(reportedFive(lineupFixture(roster(10),roster(20)),t).map(v=>v.length),[5,5]);
+assert.equal(reportedFive(lineupFixture(roster(10,4),roster(20)),t)[0],null);
+assert.equal(reportedFive(lineupFixture(roster(10,6),roster(20)),t)[0],null);
+assert.deepEqual(reportedFive(lineupFixture(roster(10),roster(10)),t),[null,null]);
+assert.equal(reportedFive(lineupFixture(roster(10).map(a=>({...a,active:false,starter:true})),roster(20)),t)[0],null);
+assert.equal(reportedFive(lineupFixture(roster(10).map((a,i)=>({...a,didNotPlay:i===0})),roster(20)),t)[0],null);
+const dup=roster(10);dup.push({...dup[0]});
+assert.equal(reportedFive(lineupFixture(dup,roster(20)),t)[0].length,5);
+console.log('PASS: active five, incomplete and overlapping lineups, no starter fallback, duplicate-row reconciliation');
