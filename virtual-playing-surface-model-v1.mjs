@@ -12,18 +12,23 @@ export function model(data,league,id){
  if(teams.some(t=>!t?.team?.id))throw Error('Missing teams');
  const team=t=>({id:String(t.team.id),name:txt(t.team.displayName),abbr:txt(t.team.abbreviation),logo:logo(t.team),score:t.score==null?'—':String(t.score)});
  const status=c.status||data.header.status||{},phase=status.type?.state||'unknown',live=phase==='in';
- const direct=list(data.plays),drives=list(data.drives?.previous).flatMap(d=>list(d.plays)).concat(list(data.drives?.current?.plays));
+ const direct=Array.isArray(data.plays)?data.plays:list(data.plays?.allPlays),drives=list(data.drives?.previous).flatMap(d=>list(d.plays)).concat(list(data.drives?.current?.plays));
  const raw=direct.length?direct:drives;
  const plays=raw.filter(p=>txt(p.text));
  const latest=plays.at(-1);
  const situation=c.situation||data.situation||{};
- const result={league,surface:leagues[league][2],id:String(id),teams:teams.map(team),phase,clock:txt(status.type?.shortDetail)||txt(status.displayClock)||'—',venue:txt(data.gameInfo?.venue?.fullName||c.venue?.fullName),latest:live||phase==='post'?txt(latest?.text)||'Waiting for reported plays':'Scheduled matchup',recent:live||phase==='post'?plays.slice(-3,-1).reverse().map(p=>txt(p.text)):[],detail:'',baseState:null,counts:null,position:null,playId:latest?.id==null?null:String(latest.id),scoring:latest?.scoringPlay===true&&latest?.id!=null&&latest?.team?.id!=null?{id:String(latest.id),teamId:String(latest.team.id)}:null};
+ const result={league,surface:leagues[league][2],id:String(id),teams:teams.map(team),phase,clock:txt(status.type?.shortDetail)||txt(status.displayClock)||'—',venue:txt(data.gameInfo?.venue?.fullName||c.venue?.fullName),latest:live||phase==='post'?txt(latest?.text)||'Waiting for reported plays':'Scheduled matchup',recent:live||phase==='post'?plays.slice(-3,-1).reverse().map(p=>txt(p.text)):[],detail:'',baseState:null,counts:null,position:null,shot:null,ballSpot:null,featured:[],playId:latest?.id==null?null:String(latest.id),scoring:latest?.scoringPlay===true&&latest?.id!=null&&latest?.team?.id!=null?{id:String(latest.id),teamId:String(latest.team.id)}:null};
  if(result.surface==='field'&&live){
   result.detail=txt(situation.downDistanceText||situation.shortDownDistanceText)||'Down and distance unavailable';
   // Only reported team-relative yard line text; no invented physical orientation.
   result.position=txt(situation.possessionText||situation.yardLineText)||null;
  }
- if(result.surface==='court'&&live)result.detail='Play-by-play · no verified shot coordinates';
+ if(result.surface==='court'&&(live||phase==='post')){
+  result.shot=shotLocation(latest,result.teams);
+  result.detail=result.shot?'Latest field-goal location · team-side schematic':'Play-by-play · no coordinates for latest play';
+ }
+ if(result.surface==='field'&&live)result.ballSpot=fieldSpot(result.position,result.teams);
+ if((live||phase==='post')&&latest)result.featured=playAthletes(latest,data,result.teams);
  if(result.surface==='diamond'&&live){
   const keys=['onFirst','onSecond','onThird'];
   if(keys.every(k=>typeof situation[k]==='boolean'))result.baseState=keys.map(k=>situation[k]);
@@ -44,4 +49,39 @@ export function scoringChange(previous,next){
  if(!/^\d+$/.test(before)||!/^\d+$/.test(after)||Number(after)<=Number(before))return null;
  const other=1-i;if(previous.teams[other]?.id!==next.teams[other]?.id||previous.teams[other]?.score!==next.teams[other]?.score)return null;
  return {id:next.scoring.id,team:next.teams[i],points:Number(after)-Number(before)};
+}
+
+const finite=v=>(typeof v==='number'||typeof v==='string'&&v.trim()!=='')&&Number.isFinite(Number(v))?Number(v):null;
+export function shotLocation(p,teams){
+ if(p?.shootingPlay!==true||typeof p.scoringPlay!=='boolean'||/free[\s-]?throw/i.test([p.type?.abbreviation,p.type?.type,p.type?.text,p.text].join(' ')))return null;
+ const x=finite(p.coordinate?.x),y=finite(p.coordinate?.y),side=teams.findIndex(t=>t.id===String(p.team?.id||''));
+ if(x===null||y===null||x<0||x>50||y<0||y>47||side<0)return null;
+ return {x,y,side,made:p.scoringPlay};
+}
+export function fieldSpot(value,teams){
+ const m=String(value||'').trim().match(/^([A-Z0-9]{1,6})\s+(\d{1,2})$/i);
+ if(!m)return null;
+ const yard=Number(m[2]),matches=teams.map((t,i)=>String(t.abbr||'').toUpperCase()===m[1].toUpperCase()?i:-1).filter(i=>i>=0);
+ if(yard>50||yard<1||matches.length!==1)return null;
+ return {yard,side:matches[0],fromAwayEnd:matches[0]===0?yard:100-yard};
+}
+export function playAthletes(p,data,teams){
+ const map=new Map();
+ for(const t of list(data.boxscore?.players)){
+  const side=teams.findIndex(x=>x.id===String(t.team?.id||''));
+  if(side<0)continue;
+  for(const g of list(t.statistics))for(const row of list(g.athletes)){
+   const a=row.athlete;if(a?.id!=null)map.set(String(a.id),{a,side});
+  }
+ }
+ const seen=new Set(),out=[];
+ for(const v of list(p.participants)){
+  const id=String(v.athlete?.id||'');if(!id||seen.has(id))continue;
+  const match=map.get(id);if(!match)continue;
+  const a=match.a,name=txt(a.displayName||a.fullName||a.shortName);
+  if(!name)continue;
+  seen.add(id);out.push({id,name,side:match.side,role:txt(v.type),jersey:txt(a.jersey),headshot:[a.headshot?.href,v.athlete?.headshot?.href].find(u=>typeof u==='string'&&/^https:\/\/a\.espncdn\.com\//i.test(u))||''});
+  if(out.length===4)break;
+ }
+ return out;
 }
