@@ -6,6 +6,8 @@ on:
       - 'game-wall-v41-remote.js'
       - 'custom-scenes-controller.js'
       - 'xbox-chill-picker.mjs'
+      - 'command-center-wall-readback.js'
+      - 'game-wall-v47-games-cloudflare.js'
       - '.github/workflows/verify-command-center-native.yml'
   workflow_dispatch:
 jobs:
@@ -124,6 +126,23 @@ jobs:
             await page.locator('#ccSubnav').getByRole('button',{name:'Sports Networks',exact:true}).click();
             assert.equal(await page.locator('.wall-networks .tv').count(),4);
             assert.equal(await page.locator('#ccSubnav').isVisible(),true);
+            await page.locator('#ccApproved nav button[data-tab="Home"]').click();
+            await page.evaluate(()=>{
+              window.dispatchEvent(new CustomEvent('man-cave-board-update',{detail:{side:'left',label:'Live Lookin',assignment:{type:'live'}}}));
+              window.dispatchEvent(new CustomEvent('man-cave-board-update',{detail:{side:'right',label:'Madden 27',assignment:{type:'scene-artwork',scene:'play-madden'}}}));
+              window.dispatchEvent(new CustomEvent('man-cave-board-update',{detail:{side:'analytics',label:'NBA 2K27',assignment:{type:'scene-artwork',scene:'nba-2k27'}}}));
+            });
+            assert.match(await page.locator('#ccApproved .tv.left .screen img').getAttribute('src'),/live-lookin-portrait\.png$/);
+            assert.match(await page.locator('#ccApproved .tv.right .screen img').getAttribute('src'),/play-madden\/right-wing\.jpeg$/);
+            assert.match(await page.locator('#ccApproved .tv.analytics .screen img').getAttribute('src'),/nba-2k27\/landscape-32\.jpeg$/);
+            await page.evaluate(()=>window.dispatchEvent(new CustomEvent('mancave-game-command-accepted',{detail:{game:{eventId:'123456789',away:{name:'Away',fullName:'Away',logo:'https://a.espncdn.com/i/teamlogos/nba/500/bos.png'},home:{name:'Home',fullName:'Home',logo:'https://a.espncdn.com/i/teamlogos/nba/500/den.png'}},cable:['Center'],wings:{left:true},analytics:true}})));
+            assert.equal(await page.locator('#ccApproved .tv.main .ccAssignmentTeam').count(),2);
+            assert.equal(await page.locator('#ccApproved .tv.left .ccAssignmentTeam').count(),1);
+            assert.equal(await page.locator('#ccApproved .tv.analytics .ccAssignmentTeam').count(),2);
+            await page.locator('#ccApproved nav button[data-tab="Games"]').click();
+            assert.equal(await page.locator('.wall-games .tv.analytics .ccAssignmentTeam').count(),2);
+            await page.evaluate(()=>window.dispatchEvent(new CustomEvent('mancave-native-app-accepted',{detail:{device:'left-19',name:'GLANCE'}})));
+            assert.equal(await page.locator('#ccApproved .tv.left19 .screen').getAttribute('data-assignment-type'),'glance');
             assert.deepEqual(errors,[]);
             console.log('Native staging offline navigation and original module inventory passed');
           } finally {await browser?.close();server.kill()}
