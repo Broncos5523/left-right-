@@ -10,7 +10,7 @@
 <label>Show<select id="filter"><option value="all">All venues</option><option value="unresolved">Missing rights-checked preview</option><option value="missing">No candidate or lead</option><option value="verified">Visually verified candidates</option><option value="decided">Your review decisions</option></select></label>
 </div><p id="status" role="status"></p><button id="export">Copy review decisions</button><div id="views"></div></main>
 <script>
-const base=new URL('https://raw.githubusercontent.com/Broncos5523/left-right-/e95950317e3c4d317c76ffebee92ae3aab390301/stadium-photo-review/ledger/'), names={NFL:'NFL',NBA:'NBA',MLB:'MLB',WNBA:'WNBA',NHL:'NHL',CFB:'NCAA Football',CBB:'NCAA Men’s Basketball'};
+const base=new URL('https://raw.githubusercontent.com/Broncos5523/left-right-/adad380ca329f5b612094bc818013ceb0e409ef3/stadium-photo-review/ledger/'), names={NFL:'NFL',NBA:'NBA',MLB:'MLB',WNBA:'WNBA',NHL:'NHL',CFB:'NCAA Football',CBB:'NCAA Men’s Basketball'};
 const get=id=>document.getElementById(id),league=get('league'),conf=get('conf'),team=get('team'),filter=get('filter'),view=get('views'),status=get('status');
 const key='mcsb-photo-review-v1',safe=url=>{try{const u=new URL(url);return u.protocol==='https:'?u.href:null}catch{return null}};
 const e=(p,tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;p.append(n);return n};
