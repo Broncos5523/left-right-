@@ -30,6 +30,7 @@ function image(s,path,title,fallback){ const img=document.createElement('img');i
 function logo(s,t){const el=document.createElement('div');el.className='ccAssignmentTeam';const url=validLogo(t?.logo);if(url){const img=document.createElement('img');img.src=url;img.alt=t.name||t.fullName||'Team';img.onerror=()=>{img.remove();const b=document.createElement('b');b.textContent=t.abbr||t.name||t.fullName;el.append(b)};el.append(img)}else{const b=document.createElement('b');b.textContent=t?.abbr||t?.name||t?.fullName||'Team';el.append(b)}s.append(el)}
 function artFor(key,a){
  const p=portrait.has(key);
+ if(a.type==='live'||a.type==='live-lookin'||(a.type==='board'&&['live','live-lookin','live-games'].includes(a.board)))return base+'screen-wall-live-games.webp';
  if(a.type==='scene-artwork'&&scenes[a.scene]){
   if(!p&&a.scene==='first-amendment-audits')return './assets/scene-buttons/time-to-audit.jpeg';
   const screen=p?(key==='right'||key==='right19'?'right-wing':'left-wing'):'landscape-32';
@@ -54,7 +55,8 @@ function paint(key){for(const wall of document.querySelectorAll(ROOT)){
   if(a?.type==='team'){const team=g&&[g.away,g.home].find(t=>t?.fullName===a.team||t?.name===a.team);logo(screen,team||{name:a.team});}
   else if(g){logo(screen,g.away);const vs=document.createElement('span');vs.textContent='VS';vs.className='ccAssignmentVs';screen.append(vs);logo(screen,g.home)}
   else if(a?.away&&a?.home){logo(screen,{name:a.away});text(screen,'VS');logo(screen,{name:a.home})}else text(screen,title);
- }else if(a){const path=artFor(key,a);if(path&&!path.endsWith('undefined'))image(screen,path,title,path.includes('gta-vi-custom-landscape')?base+'gta-vi-banner.svg':/slideshow\/(20|21)\.webp$/.test(path)?'./assets/gta-vi-slideshow/'+(key==='right'?'19':'18')+'.jpg':null);else text(screen,title)}
+ }else if((a?.type==='app'||item.kind==='network')&&/^xfinity\s*stream$/i.test(title.trim())){image(screen,base+'screen-wall-xfinity-stream.jpeg',title)}
+ else if(a){const path=artFor(key,a);if(path&&!path.endsWith('undefined'))image(screen,path,title,path===base+'screen-wall-live-games.webp'?base+(portrait.has(key)?'live-lookin-portrait.png':'live-lookin-banner.jpg'):path.includes('gta-vi-custom-landscape')?base+'gta-vi-banner.svg':/slideshow\/(20|21)\.webp$/.test(path)?'./assets/gta-vi-slideshow/'+(key==='right'?'19':'18')+'.jpg':null);else text(screen,title)}
  else if(item.kind==='network'){const badge=window.ManCaveNetworkLogos?.badge?.({name:title,status:'ready'});if(badge)screen.innerHTML=badge;else text(screen,title)}
  else text(screen,title);
  }}
