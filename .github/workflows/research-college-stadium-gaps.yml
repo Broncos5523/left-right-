@@ -1,0 +1,32 @@
+name: Research remaining college football stadium photographs
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/research-college-stadium-gaps.yml'
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        conference: [ACC, Big 12, SEC, American, Conference USA, MAC, Mountain West, Pac-12, Sun Belt, Independents, Big Sky, CAA Football, Missouri Valley, SWAC]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check scripts/research-college-stadium-gaps.mjs
+      - run: node scripts/research-college-stadium-gaps.mjs "$CONFERENCE"
+        env:
+          CONFERENCE: ${{ matrix.conference }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: college-stadium-gap-review-${{ matrix.conference }}
+          path: venue-research-output/
+          if-no-files-found: warn
