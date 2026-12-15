@@ -35,6 +35,21 @@ def summarize(rows):
     for k,r in rows.items(): schools[k[:2]].append(bool(r['candidates']))
     return dict(schools=len(schools),venues=len(rows),venuesWithCandidates=sum(bool(r['candidates']) for r in rows.values()),schoolsWithAllVenueCandidates=sum(all(v) for v in schools.values()),schoolsWithAnyVenueCandidate=sum(any(v) for v in schools.values()),visualApproved=0,unresolved=[dict(conference=k[0],school=k[1],venue=k[2]) for k,r in sorted(rows.items()) if not r['candidates']])
 summary={'status':'review only','football':summarize(football),'basketball':summarize(basket),'sourceRuns':{'football':49627490963,'footballGaps':49633330399,'basketball':49631800916,'basketballGaps':49640215863},'basketballRecovered':basket_recovered}
+# TV framing audit: preserve the entire image, never stretch or crop.
+def fit_audit(rows):
+    results=[]
+    for (conf,school,venue),r in sorted(rows.items()):
+        for c in r['candidates']:
+            w,h=c.get('width'),c.get('height')
+            valid=isinstance(w,(int,float)) and isinstance(h,(int,float)) and w>0 and h>0
+            ratio=w/h if valid else None
+            scale=min(1920/w,1080/h) if valid else None
+            results.append(dict(conference=conf,school=school,venue=venue,title=c.get('title'),width=w,height=h,landscape=bool(valid and w>h),native1080=bool(valid and w>=1920 and h>=1080),ratio=round(ratio,4) if ratio else None,fullFrame16x9=bool(valid and abs(w*9-h*16)<=max(w,h)),paddingPercent=round(100*(1-(w*scale*h*scale)/(1920*1080)),1) if valid else None,source=c.get('source'),visualApproved=False))
+    return dict(candidates=len(results),landscape=sum(r['landscape'] for r in results),native1080=sum(r['native1080'] for r in results),fullFrame16x9=sum(r['fullFrame16x9'] for r in results),requiresPadding=sum(r['landscape'] and not r['fullFrame16x9'] for r in results),venuesWithLandscape=len({(r['conference'],r['school'],r['venue']) for r in results if r['landscape']}),details=results)
+tv_audit={'football':fit_audit(football),'basketball':fit_audit(basket)}
+(output/'tv-photo-framing-audit.json').write_text(json.dumps(tv_audit,indent=2))
+summary['tvFraming']={k:{a:b for a,b in v.items() if a!='details'} for k,v in tv_audit.items()}
+print('TV FRAMING '+json.dumps(summary['tvFraming']))
 (output/'summary.json').write_text(json.dumps(summary,indent=2))
 def esc(x):return html.escape(str(x or ''),quote=True)
 def safe(x):return esc(x) if isinstance(x,str) and x.startswith(('https://commons.wikimedia.org/','https://upload.wikimedia.org/')) else ''

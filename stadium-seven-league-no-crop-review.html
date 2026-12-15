@@ -1,0 +1,373 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seven-league review · Stadium Experience — multi-league receiver review</title><style>
+*{box-sizing:border-box}html,body{margin:0;background:#070a0f;color:#f8f9fc;font-family:Arial,Helvetica,sans-serif}body{padding:16px}.controls{max-width:1250px;margin:0 auto 20px}.controls h1{font-size:24px;margin:0 0 5px}.controls p{color:#b9c3ce;font-size:14px;line-height:1.5;margin:7px 0 13px}.controls button,.controls a{display:inline-block;background:#222831;border:1px solid #56616d;color:#fff;border-radius:5px;padding:12px 15px;margin:4px 4px 4px 0;font-size:15px;text-decoration:none;font-weight:bold;cursor:pointer}.controls button.active{background:#ffc72c;color:#151719;border-color:#ffc72c}.views{max-width:1250px;margin:auto}.caption{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:#b9c3ce;margin:15px 0 7px}.frame{width:100%;position:relative;overflow:hidden;background:#05070a;padding-top:56.25%;border:1px solid #414952;box-shadow:0 10px 30px #0008}.stage{width:1600px;height:900px;position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:#090c13}.tv{padding:0;overflow:hidden}.tv .controls,.tv .caption,.tv .credits{display:none}.tv .views{max-width:none}.tv .frame{position:fixed;top:0;left:0;width:100vw;height:100vh;padding:0;border:0}.tv.stadium-only #arenaFrame,.tv.arena-only #stadiumFrame{display:none}
+.stadium{background:#0a0d16 url('https://upload.wikimedia.org/wikipedia/commons/9/90/TDBanknorthGardenBeforeGame.jpg') center center/contain no-repeat}.shade{position:absolute;inset:0;background:linear-gradient(0deg,#070a11 0%,rgba(4,8,16,.8) 22%,rgba(8,13,23,.3) 54%,rgba(2,5,10,.78) 100%),linear-gradient(90deg,rgba(4,7,15,.8),transparent 38%,transparent 62%,rgba(4,7,15,.75))}.mast{position:absolute;top:40px;left:56px;right:56px;display:flex;justify-content:space-between;align-items:center;font-size:21px;letter-spacing:4px;font-weight:800;color:#e1e7ef}.gold{color:#ffc72c}.match{position:absolute;left:70px;right:70px;top:250px;display:flex;align-items:center;justify-content:space-between;text-align:center}.team{width:360px}.medallion{width:222px;height:222px;border:2px solid rgba(220,230,244,.42);border-radius:50%;background:rgba(3,7,14,.7);box-shadow:0 0 60px rgba(0,0,0,.8),inset 0 0 40px rgba(255,255,255,.06);margin:auto;display:flex;align-items:center;justify-content:center}.home .medallion{border-color:#ffc72c;box-shadow:0 0 45px #ffc72c33,inset 0 0 40px #ffc72c11}.medallion img{width:168px;height:168px;object-fit:contain}.teamname{font-size:29px;font-weight:800;letter-spacing:3px;margin-top:24px}.score{font-size:105px;font-weight:900;line-height:1.1;text-shadow:0 5px 22px #000}.venue{width:680px;text-shadow:0 4px 16px #000}.venue .league{font-size:22px;letter-spacing:6px;color:#ffda72;font-weight:bold}.venue h2{font-size:100px;letter-spacing:-3px;margin:15px 0 8px;font-weight:900;line-height:1}.venue .city{font-size:28px;letter-spacing:5px;font-weight:bold}.venue .status{display:inline-block;margin-top:38px;border-top:2px solid #ffc72c;border-bottom:2px solid #ffc72c;padding:16px 30px;background:#0a111cd9;font-size:35px;font-weight:900;letter-spacing:4px}.line{position:absolute;bottom:50px;left:265px;right:265px;background:rgba(5,9,16,.82);border-top:1px solid #97a2af77;padding:18px 36px;display:flex;justify-content:space-between;align-items:center}.line table{border-collapse:collapse;font-size:24px;min-width:600px;text-align:center}.line th,.line td{padding:5px 22px}.line th{font-size:17px;color:#9eacbb;letter-spacing:2px}.line td:first-child{text-align:left;font-weight:bold}.line .total{color:#ffc72c;font-weight:bold}.line .network{font-size:32px;letter-spacing:3px;font-weight:bold;text-align:right}.line small{display:block;font-size:15px;color:#aebbc8;letter-spacing:3px;margin-bottom:7px}
+.arena{background:radial-gradient(ellipse at center,#29333b 0,#111921 65%,#070b11 100%)}.arena .mast{top:29px;left:48px;right:48px;font-size:20px}.rinkwrap{position:absolute;left:45px;top:112px;width:1510px;height:642px;box-shadow:0 20px 42px #0009;border-radius:210px}.ice{width:100%;height:100%;display:block}.centerlogo{position:absolute;width:210px;height:210px;left:50%;top:50%;margin:-105px 0 0 -105px;object-fit:contain;opacity:.88}.arenafoot{position:absolute;bottom:36px;left:65px;right:65px;display:flex;align-items:center;justify-content:space-between;font-size:24px;font-weight:bold;letter-spacing:3px}.arenafoot span{display:inline-block}.arenafoot .tiny{font-size:17px;color:#a8b5c3;letter-spacing:2px}.arenafoot strong{font-size:39px;margin:0 20px}.projection{position:absolute;left:0;right:0;top:0;bottom:0;border-radius:210px;overflow:hidden;opacity:0;transition:opacity .5s;pointer-events:none;background:rgba(7,11,21,.62)}.projectText{position:absolute;top:50%;left:50%;width:1150px;text-align:center;transform:translate(-50%,-50%);text-shadow:0 3px 16px #000;z-index:2}.projectText strong{display:block;font-size:116px;letter-spacing:1px;font-weight:900;font-style:italic;line-height:1;color:#ffce3b;text-shadow:0 5px 0 #513b03,0 0 30px #ffc72c66}.projectText span{display:block;margin-top:17px;font-size:38px;font-weight:900;letter-spacing:8px}.beam{position:absolute;width:290px;height:690px;top:-25px;background:linear-gradient(90deg,transparent,#ffca3c80,transparent);transform:rotate(32deg);opacity:.75;animation:sweep 4s ease-in-out infinite alternate;left:0}.beam.b2{animation-delay:-2s;background:linear-gradient(90deg,transparent,#e9f5ff88,transparent)}@keyframes sweep{from{left:-260px;transform:rotate(-38deg)}to{left:1480px;transform:rotate(38deg)}}.projection .beam{display:none}.arena.goal .projection,.arena.power .projection,.arena.final .projection{opacity:1}.arena.goal .beam{display:block}.arena.goal .centerlogo{opacity:1}.arena.power .projection{background:linear-gradient(90deg,transparent 0%,#0c101a66 50%,#a17b0477 100%)}.arena.power .projectText strong{font-size:93px}.arena.intermission .projection{opacity:1;background:transparent}.arena.intermission .projectText{top:75%}.arena.intermission .projectText strong{font-size:48px;color:#fff;text-shadow:0 3px 8px #000}.arena.intermission .projectText span{font-size:20px;color:white}.arena.intermission .centerlogo{opacity:.6}.resurfacer{display:none;position:absolute;left:12%;top:24%;width:90px;height:54px;z-index:3;filter:drop-shadow(1px 5px 4px #536879aa);animation:resurface 19s linear infinite}.arena.intermission .resurfacer{display:block}@keyframes resurface{0%{left:12%;top:24%;transform:rotate(0)}35%{left:82%;top:24%;transform:rotate(0)}45%{left:84%;top:48%;transform:rotate(180deg)}80%{left:12%;top:48%;transform:rotate(180deg)}90%{left:10%;top:24%;transform:rotate(360deg)}100%{left:12%;top:24%;transform:rotate(360deg)}}.credits{font-size:12px;color:#a9b2bf;margin:16px auto;max-width:1250px;line-height:1.6}.credits a{color:#c6dafa}.stage .demo{font-size:15px;letter-spacing:3px;color:#a8b4c0;position:absolute;bottom:12px;left:0;right:0;text-align:center}.stadium.goal .status{color:#ffc72c}.stadium.goal .shade{background:linear-gradient(0deg,#070a11 0%,#060a11aa 40%,#8c620026 100%)}@media(prefers-reduced-motion:reduce){.beam,.resurfacer{animation:none}}
+
+/* Stadium matchup only; all Virtual Arena rules unchanged. */
+.stadium .match{top:260px}
+.stadium .teamname{font-size:29px;line-height:1.12}
+.stadium .team-role{font-size:17px;letter-spacing:5px;margin-top:12px;color:#b4bfcc;font-weight:bold}
+.stadium .home .team-role{color:#ffce4d}
+.stadium .venue .status{font-size:25px;letter-spacing:3px;padding:14px 18px}
+.stadium .matchup-details{left:210px;right:210px;bottom:64px;justify-content:space-around;text-align:center;padding:20px 12px;border-top:1px solid #d5ba7955;border-bottom:1px solid #d5ba792e}
+.stadium .match-detail{width:33.333%;padding:0 16px}
+.stadium .match-detail+.match-detail{border-left:1px solid #b6bdc83d}
+.stadium .match-detail strong{font-size:29px;letter-spacing:1px;white-space:nowrap;font-weight:900}
+.stadium .match-detail small{color:#d4b86e;font-size:17px;letter-spacing:3px;margin-bottom:9px}
+.stadium.goal .status{color:inherit}
+.stadium.goal .shade{background:linear-gradient(0deg,#070a11 0%,rgba(4,8,16,.8) 22%,rgba(8,13,23,.3) 54%,rgba(2,5,10,.78) 100%),linear-gradient(90deg,rgba(4,7,15,.8),transparent 38%,transparent 62%,rgba(4,7,15,.75))}
+
+/* Virtual Arena V2 — isolated visual review. No Stadium rules modified. */
+.arena .rinkwrap{left:34px;top:100px;width:1532px;height:651px}
+.arena .ice{filter:drop-shadow(0 3px 5px #0008)}
+.arena .projection{background:radial-gradient(ellipse at center,#2c230b36 5%,#050b15b0 88%)}
+.arena .projectionLogo{display:none;position:absolute;inset:0;text-align:center;pointer-events:none}
+.arena.goal .projectionLogo{display:block;animation:logoLift 7s ease-in-out both}
+.arena .projectionLogo img{width:285px;height:285px;object-fit:contain;margin-top:52px;filter:drop-shadow(0 0 30px #ffc72c88)}
+.arena.goal .projectText{top:72%;animation:rallyReveal .8s ease-out both}
+.arena.goal .projectText strong{font-size:102px}
+.arena.goal .projectText span{font-size:28px;letter-spacing:8px}
+.arena.goal .beam{width:360px;animation:arenaSweep 3.8s ease-in-out infinite alternate;will-change:transform;left:0}
+.arena.goal .beam.b2{animation-delay:-1.9s}
+@keyframes arenaSweep{from{transform:translateX(-300px) rotate(-33deg)}to{transform:translateX(1480px) rotate(33deg)}}
+@keyframes logoLift{from{opacity:0;transform:scale(.86)}15%{opacity:1;transform:scale(1)}to{opacity:1;transform:scale(1)}}
+@keyframes rallyReveal{from{opacity:0;transform:translate(-50%,-40%)}to{opacity:1;transform:translate(-50%,-50%)}}
+.arena .resurface-layer{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.arena.intermission .resurface-layer{display:block}
+.arena.intermission .projection{background:none}
+.arena.intermission .projectText{top:0;transform:translateX(-50%);padding-top:10px}
+.arena.intermission .projectText strong{font-size:29px;color:#273743;text-shadow:0 1px 2px #fff}
+.arena.intermission .projectText span{font-size:15px;color:#334b5d;text-shadow:0 1px 2px #fff;margin-top:4px;letter-spacing:4px}
+.arena.intermission .centerlogo{opacity:.88}
+@media(prefers-reduced-motion:reduce){.arena.goal .beam,.arena.goal .projectionLogo,.arena.goal .projectText{animation:none}}
+
+body.tv{margin:0;padding:0;width:100vw;height:100vh;overflow:hidden}#stadiumFrame[hidden],#wait[hidden],.medallion [hidden]{display:none!important}#wait{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#080c12;text-align:center}#wait h1{color:#ffc72c;letter-spacing:4px}#wait p{color:#a9b8c9}.stadium{background-image:none;background-size:contain!important;background-position:center!important;background-repeat:no-repeat;background-color:#080c12}.medallion .initials{font-size:50px;font-weight:900;color:#e1e7ef}.stadium .venue h2{overflow-wrap:break-word}.stadium .match-detail strong{display:block;overflow:hidden;text-overflow:ellipsis}.stadium .teamname{overflow-wrap:anywhere} .stadium .demo a{color:inherit;text-decoration:none}.stadium .demo{font-size:12px;letter-spacing:1px}</style></head><body class="tv stadium-only"><main id="wait"><h1>STADIUM EXPERIENCE</h1><p id="status">Connecting to the existing Analytics assignment…</p></main><div class="frame" id="stadiumFrame" hidden><div class="stage stadium" id="stadium"><div class="shade"></div><div class="mast"><span>MAN CAVE <b class="gold">SPORTS BOOK</b></span><span>NHL · STADIUM EXPERIENCE</span></div><div class="match"><div class="team"><div class="medallion"><img alt="" hidden></div><div class="teamname">AWAY</div><div class="team-role">AWAY</div></div><div class="venue"><div class="league">NHL HOCKEY</div><h2>VENUE</h2><div class="city">LOCATION</div><div class="status">MATCHUP</div></div><div class="team home"><div class="medallion"><img alt="" hidden></div><div class="teamname">HOME</div><div class="team-role">HOME</div></div></div><div class="line matchup-details"><div class="match-detail"><small>GAME DATE</small><strong>—</strong></div><div class="match-detail"><small>PUCK DROP</small><strong>—</strong></div><div class="match-detail"><small>BROADCAST</small><strong>—</strong></div></div><div class="demo"></div></div></div><script type="module">import {db,auth,ref,onValue,onAuthStateChanged,signInAnonymously} from "./firebase.js";
+import {findVenue} from "./stadium-venue-catalog-v1.mjs";
+const leagues={NHL:{sport:"hockey",label:"NHL HOCKEY",start:"PUCK DROP"},NBA:{sport:"basketball",label:"NBA BASKETBALL",start:"TIPOFF"},WNBA:{sport:"basketball",label:"WNBA BASKETBALL",start:"TIPOFF"},NFL:{sport:"football",label:"NFL FOOTBALL",start:"KICKOFF"},MLB:{sport:"baseball",label:"MLB BASEBALL",start:"FIRST PITCH"},CFB:{sport:"football",path:"college-football",label:"COLLEGE FOOTBALL",start:"KICKOFF"},CBB:{sport:"basketball",path:"mens-college-basketball",label:"COLLEGE BASKETBALL",start:"TIPOFF"}};
+
+// Source catalog: current NHL home venues, including historical naming aliases.
+// Candidate photographs are not displayed until Commons returns usable image and license metadata.
+const arenaPhotos=[
+ [
+  "ANA",
+  "Honda Center",
+  [
+   "Arrowhead Pond",
+   "Arrowhead Pond of Anaheim"
+  ],
+  "Honda Center interior 2021.jpg"
+ ],
+ [
+  "BOS",
+  "TD Garden",
+  [
+   "TD Banknorth Garden",
+   "FleetCenter",
+   "Fleet Center"
+  ],
+  "TDBanknorthGardenBeforeGame.jpg"
+ ],
+ [
+  "BUF",
+  "KeyBank Center",
+  [
+   "First Niagara Center",
+   "HSBC Arena",
+   "Marine Midland Arena"
+  ],
+  "Oilers at Sabres 2023.jpg"
+ ],
+ [
+  "CGY",
+  "Scotiabank Saddledome",
+  [
+   "Saddledome",
+   "Pengrowth Saddledome"
+  ],
+  "Scotiabank Saddledome Intermission.jpg"
+ ],
+ [
+  "CAR",
+  "Lenovo Center",
+  [
+   "PNC Arena",
+   "RBC Center",
+   "Raleigh Entertainment and Sports Arena"
+  ],
+  "PNC Arena.jpg"
+ ],
+ [
+  "CHI",
+  "United Center",
+  [],
+  "United Center interior.JPG"
+ ],
+ [
+  "COL",
+  "Ball Arena",
+  [
+   "Pepsi Center"
+  ],
+  "Ball Arena during a game between the Colorado Avalanche and Florida Panthers during the 2025-26 season.jpg"
+ ],
+ [
+  "CBJ",
+  "Nationwide Arena",
+  [],
+  "NationwideArena.jpg"
+ ],
+ [
+  "DAL",
+  "American Airlines Center",
+  [],
+  "American Airlines Center NHL Playoffs.jpg"
+ ],
+ [
+  "DET",
+  "Little Caesars Arena",
+  [],
+  "Interior of little Caesars arena panorama.jpg"
+ ],
+ [
+  "EDM",
+  "Rogers Place",
+  [],
+  "Philadelphia Flyers vs. Edmonton Oilers December 6, 2017.jpg"
+ ],
+ [
+  "FLA",
+  "Amerant Bank Arena",
+  [
+   "FLA Live Arena",
+   "BB&T Center",
+   "BankAtlantic Center",
+   "Bank Atlantic Center",
+   "Office Depot Center",
+   "National Car Rental Center"
+  ],
+  "FLA Live Arena before a Florida Panthers playoff game.jpg"
+ ],
+ [
+  "LAK",
+  "Crypto.com Arena",
+  [
+   "Staples Center",
+   "Crypto.com Arena (Los Angeles)"
+  ],
+  "Los Angeles Kings Game @ Staples Center.jpg"
+ ],
+ [
+  "MIN",
+  "Grand Casino Arena",
+  [
+   "Xcel Energy Center"
+  ],
+  "Xcel Energy Center - March 2020.jpg"
+ ],
+ [
+  "MTL",
+  "Bell Centre",
+  [
+   "Centre Bell",
+   "Bell Center",
+   "Molson Centre"
+  ],
+  "Bell Centre Montreal April 2016.JPG"
+ ],
+ [
+  "NSH",
+  "Bridgestone Arena",
+  [
+   "Sommet Center",
+   "Gaylord Entertainment Center",
+   "Nashville Arena"
+  ],
+  "Bridgestone Arena Predators 2017.jpg"
+ ],
+ [
+  "NJD",
+  "Prudential Center",
+  [],
+  "Prudential Center hockey rink.jpg"
+ ],
+ [
+  "NYI",
+  "UBS Arena",
+  [],
+  "UBS Arena Interior.jpg"
+ ],
+ [
+  "NYR",
+  "Madison Square Garden",
+  [],
+  "Madison Square Garden Transformation Stage 3.jpg"
+ ],
+ [
+  "OTT",
+  "Canadian Tire Centre",
+  [
+   "Canadian Tire Center",
+   "Scotiabank Place",
+   "Corel Centre",
+   "Corel Center"
+  ],
+  "Canadian Tire Centre - Interior 300 Level.JPG"
+ ],
+ [
+  "PHI",
+  "Xfinity Mobile Arena",
+  [
+   "Wells Fargo Center",
+   "Wells Fargo Center (Philadelphia)",
+   "Wachovia Center",
+   "First Union Center",
+   "CoreStates Center"
+  ],
+  "Wachoviacenterpriortoflyersgame.JPG"
+ ],
+ [
+  "PIT",
+  "PPG Paints Arena",
+  [
+   "Consol Energy Center"
+  ],
+  "PPG Paints Arena interior.jpg"
+ ],
+ [
+  "SJS",
+  "SAP Center",
+  [
+   "SAP Center at San Jose",
+   "HP Pavilion",
+   "HP Pavilion at San Jose",
+   "San Jose Arena",
+   "Compaq Center at San Jose"
+  ],
+  "Sharks Pre-game April 23, 2019.jpg"
+ ],
+ [
+  "SEA",
+  "Climate Pledge Arena",
+  [],
+  "Climate Pledge Arena in Kraken configuration - view from NW upper tier.jpg"
+ ],
+ [
+  "STL",
+  "Enterprise Center",
+  [
+   "Scottrade Center",
+   "Savvis Center",
+   "Kiel Center"
+  ],
+  "Scottrade Center interior.jpg"
+ ],
+ [
+  "TBL",
+  "Benchmark International Arena",
+  [
+   "Amalie Arena",
+   "Tampa Bay Times Forum",
+   "St. Pete Times Forum",
+   "Ice Palace"
+  ],
+  "St. Pete Times Forum interior 2007.jpg"
+ ],
+ [
+  "TOR",
+  "Scotiabank Arena",
+  [
+   "Air Canada Centre",
+   "Air Canada Center"
+  ],
+  "AirCanadaCentre hockeygame.jpg"
+ ],
+ [
+  "UTA",
+  "Delta Center",
+  [
+   "Vivint Arena",
+   "Vivint Smart Home Arena",
+   "EnergySolutions Arena",
+   "Energy Solutions Arena",
+   "Salt Lake Ice Center"
+  ],
+  "Delta Center 2023.jpg",
+  "exterior"
+ ],
+ [
+  "VAN",
+  "Rogers Arena",
+  [
+   "General Motors Place",
+   "GM Place"
+  ],
+  "Rogers Arena interior 2013.jpg"
+ ],
+ [
+  "VGK",
+  "T-Mobile Arena",
+  [
+   "T Mobile Arena"
+  ],
+  "Frozen Fury, Las Vegas (35162282886).jpg"
+ ],
+ [
+  "WSH",
+  "Capital One Arena",
+  [
+   "Verizon Center",
+   "MCI Center"
+  ],
+  "Panorama of Capital One Arena.jpg"
+ ],
+ [
+  "WPG",
+  "Canada Life Centre",
+  [
+   "Canada Life Center",
+   "Bell MTS Place",
+   "MTS Centre",
+   "MTS Center"
+  ],
+  "Winnipeg Jets first home victory celebration.jpg"
+ ]
+];
+function normalizeVenue(v){return String(v||'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ')}
+function photoFor(venue){if(league==='CFB'||league==='CBB')return null;if(league!=='NHL'){const v=findVenue(league,venue);return v?.file?{...v,kind:'sport-interior-candidate'}:null;}const normalized=normalizeVenue(venue),entry=arenaPhotos.find(row=>[row[1],...row[2]].some(a=>normalizeVenue(a)===normalized));if(!entry)return null;const [team,name,aliases,file,kind='hockey-interior-candidate']=entry;return {team,name,file,kind,source:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file.replace(/ /g,'_'))}}
+const photoCache=new Map();
+function textMetadata(value){const p=document.createElement('template');p.innerHTML=String(value||'');return (p.content.textContent||'').trim().slice(0,250)}
+function approvedLicense(label,url){return /^(?:CC BY(?:-SA)? [1-4]\.\d(?: [A-Z]{2,4})?|CC0(?: 1\.0)?|Public domain)$/i.test(label)&&(!url||/^https:\/\/creativecommons\.org\/(?:licenses|publicdomain)\//i.test(url))}
+async function resolvePhoto(p){if(photoCache.has(p.file))return photoCache.get(p.file);const params=new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',titles:'File:'+p.file,prop:'imageinfo',iiprop:'url|extmetadata|mime|size',iiurlwidth:'1920',iiextmetadatafilter:'Artist|Credit|LicenseShortName|LicenseUrl|UsageTerms|AttributionRequired'});const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),10000);try{const r=await fetch('https://commons.wikimedia.org/w/api.php?'+params,{signal:abort.signal});if(!r.ok)throw Error('Commons unavailable');const d=await r.json(),i=d.query?.pages?.[0]?.imageinfo?.[0],m=i?.extmetadata||{};const label=textMetadata(m.LicenseShortName?.value),licenseUrl=String(m.LicenseUrl?.value||'').replace(/^http:/,'https:'),author=textMetadata(m.Artist?.value)||textMetadata(m.Credit?.value);const url=i?.thumburl||i?.url;if(!i||!/^image\/(?:jpeg|png|webp)$/.test(i.mime||'')||!/^https:\/\/upload\.wikimedia\.org\//.test(url||'')||!approvedLicense(label,licenseUrl)||(!author&&!/^(?:public domain|cc0)/i.test(label))||(/^CC BY/i.test(label)&&!licenseUrl))throw Error('Photo metadata or license not verified');if(!Number.isFinite(i.width)||!Number.isFinite(i.height)||i.width<=i.height)throw Error('Landscape photo required');const result={...p,url,width:i.width,height:i.height,author:author||'Wikimedia Commons contributor',license:label,licenseUrl:licenseUrl||'https://creativecommons.org/publicdomain/mark/1.0/'};photoCache.set(p.file,result);return result}finally{clearTimeout(timeout)}}
+
+function clean(x){return typeof x==='string'?x.trim():''}
+function getModel(d,id){
+ if(String(d?.header?.id)!==id)throw Error('Wrong game');
+ const c=d.header.competitions?.[0],teams=c?.competitors||[];
+ const away=teams.find(x=>x.homeAway==='away')?.team,home=teams.find(x=>x.homeAway==='home')?.team;
+ if(!away||!home||!clean(away.displayName)||!clean(home.displayName))throw Error('Missing teams');
+ const venue=d.gameInfo?.venue||c.venue||{},v=clean(venue.fullName||venue.name),a=venue.address||{},city=[clean(a.city),clean(a.state||a.country)].filter(Boolean).join(', ');
+ const networks=[...(Array.isArray(c.broadcasts)?c.broadcasts:[]),...(Array.isArray(d.broadcasts)?d.broadcasts:[])].flatMap(b=>[...(Array.isArray(b.names)?b.names:[]),b.media?.shortName,b.media?.name,b.name]).map(clean).filter(Boolean);
+ const date=new Date(c.date||d.header?.date||''),valid=Number.isFinite(date.getTime());
+ const dateText=valid?new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',timeZone:'America/New_York'}).format(date):'DATE UNAVAILABLE';
+ const timeText=valid&&c.timeValid!==false?new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'}).format(date)+' ET':'TIME TBD';
+ const season=Number(d.header?.season?.type),seasonText=({1:'PRESEASON',2:'REGULAR SEASON',3:'PLAYOFFS'})[season]||'';
+ const team=t=>({name:clean(t.displayName),short:clean(t.shortDisplayName||t.name),code:clean(t.abbreviation),logo:[t.logo,...(Array.isArray(t.logos)?t.logos.map(x=>x.href):[])].find(u=>typeof u==='string'&&/^https:\/\/(?:a\.espncdn\.com|assets\.nhle\.com)\//i.test(u))||''});
+ return {away:team(away),home:team(home),venue:v||'VENUE UNAVAILABLE',city:city||'LOCATION UNAVAILABLE',seasonText,dateText,timeText,network:[...new Set(networks)].join(' / ')||'NETWORK TBD',tdGarden:/^td garden$/i.test(v),status:c.status?.type?.state==='post'?'FINAL MATCHUP':c.status?.type?.state==='in'?'GAME IN PROGRESS':'SCHEDULED MATCHUP'};
+}
+
+const $=s=>document.querySelector(s),stage=$('#stadium'),wait=$('#wait'),frame=$('#stadiumFrame');
+let league='',id='',generation=0,timer=0,controller=null,hasData=false,photoKey='',photoState='';
+function fit(){stage.style.transform='scale('+Math.min(innerWidth/1600,innerHeight/900)+')';stage.style.left=Math.max(0,(innerWidth-1600*Math.min(innerWidth/1600,innerHeight/900))/2)+'px';stage.style.top=Math.max(0,(innerHeight-900*Math.min(innerWidth/1600,innerHeight/900))/2)+'px'}
+window.addEventListener('resize',fit);fit();
+function hold(message){$('#status').textContent=message;wait.hidden=false;frame.hidden=true}
+function logo(el,t){const img=el.querySelector('img'),med=el.querySelector('.medallion');let fallback=med.querySelector('span');if(!fallback){fallback=document.createElement('span');fallback.className='initials';med.append(fallback)}fallback.textContent=t.code||t.name.slice(0,3);fallback.hidden=false;img.hidden=true;img.onload=()=>{img.hidden=false;fallback.hidden=true};img.onerror=()=>{img.hidden=true;fallback.hidden=false};img.alt=t.name;const code=t.code.toUpperCase(),nhl=({LA:'LAK',NJ:'NJD',SJ:'SJS',TB:'TBL',WSH:'WSH',UTAH:'UTA'})[code]||code;const fallbackUrl=/^[A-Z]{2,4}$/.test(nhl)?'https://assets.nhle.com/logos/nhl/svg/'+nhl+'_light.svg':'';const url=league==='NHL'?(fallbackUrl||t.logo):(t.logo||((league!=='CFB'&&league!=='CBB'&&/^[A-Z0-9]{1,5}$/.test(code))?'https://a.espncdn.com/i/teamlogos/'+league.toLowerCase()+'/500/'+code.toLowerCase()+'.png':''));if(url&&img.getAttribute('src')===url&&img.complete&&img.naturalWidth){img.hidden=false;fallback.hidden=true}else if(url){img.src=url}else img.removeAttribute('src');el.querySelector('.teamname').textContent=t.name.toUpperCase()}
+function shrink(el,min){el.style.fontSize='';let size=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth&&size>min){size-=2;el.style.fontSize=size+'px'}}
+function setPhoto(venue){const candidate=photoFor(venue),key=candidate?.file||'none',caption=stage.querySelector('.demo');if(photoKey===key&&photoState==='loaded')return;if(photoKey===key&&photoState==='loading')return;photoKey=key;photoState=candidate?'loading':'none';stage.style.backgroundImage='none';delete stage.dataset.photoDimensions;caption.textContent=candidate?'CHECKING VENUE PHOTO':(league==='CFB'||league==='CBB'?'COLLEGE VENUE PHOTO · REVIEW PENDING':'VENUE PHOTO NOT AVAILABLE');if(!candidate)return;const g=generation;const fail=()=>{if(g!==generation||photoKey!==key)return;photoState='failed';caption.textContent='VENUE PHOTO UNAVAILABLE · RETRYING'};resolvePhoto(candidate).then(photo=>{if(g!==generation||photoKey!==key)return;const image=new Image();image.onload=()=>{if(g!==generation||photoKey!==key)return;if(image.naturalWidth<=image.naturalHeight){fail();return}photoState='loaded';stage.dataset.photoDimensions=image.naturalWidth+'x'+image.naturalHeight;stage.style.backgroundImage='url("'+photo.url+'")';caption.textContent=photo.kind==='exterior'?'EXTERIOR VIEW · ':'VENUE ARCHIVE PHOTO · ';const link=document.createElement('a');link.href=photo.source;link.textContent='PHOTO: '+photo.author;link.target='_blank';link.rel='noopener noreferrer';const license=document.createElement('a');license.href=photo.licenseUrl;license.textContent=photo.license;license.target='_blank';license.rel='noopener noreferrer';caption.append(link,document.createTextNode(' · '),license,document.createTextNode(' · FULL PHOTO / NO CROP'))};image.onerror=fail;image.src=photo.url}).catch(fail)}
+function draw(m){logo(stage.querySelector('.team:not(.home)'),m.away);logo(stage.querySelector('.team.home'),m.home);stage.querySelector('.venue h2').textContent=m.venue.toUpperCase();stage.querySelector('.venue .city').textContent=m.city.toUpperCase();stage.querySelector('.venue .league').textContent=leagues[league].label+(m.seasonText?' • '+m.seasonText:'');stage.querySelector('.mast span:last-child').textContent=league+' · STADIUM EXPERIENCE';stage.querySelectorAll('.match-detail small')[1].textContent=leagues[league].start;stage.querySelector('.venue .status').textContent=m.status;const details=stage.querySelectorAll('.match-detail strong');[m.dateText,m.timeText,m.network].forEach((v,i)=>details[i].textContent=v.toUpperCase());setPhoto(m.venue);wait.hidden=true;frame.hidden=false;hasData=true;fit();shrink(stage.querySelector('.venue h2'),42);shrink(details[2],16)}
+async function poll(g){const expected=id,expectedLeague=league;if(!expected||g!==generation)return;controller=new AbortController();const req=controller,timeout=setTimeout(()=>req.abort(),12000);try{const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/'+leagues[expectedLeague].sport+'/'+(leagues[expectedLeague].path||expectedLeague.toLowerCase())+'/summary?event='+encodeURIComponent(expected),{signal:req.signal,cache:'no-store'});if(!r.ok)throw Error('Feed unavailable');const m=getModel(await r.json(),expected);if(g===generation&&!req.signal.aborted)draw(m)}catch(e){if(g===generation){if(!hasData)hold('Game details unavailable · retrying');else stage.querySelector('.venue .status').textContent='LAST MATCHUP · FEED RETRYING'}}finally{clearTimeout(timeout);if(controller===req)controller=null;if(g===generation)timer=setTimeout(()=>poll(g),60000)}}
+function stop(){generation++;clearTimeout(timer);controller?.abort();controller=null;id='';league='';hasData=false;photoKey='';photoState=''}
+function assignment(v){const next=String(v?.eventId||'');const rawLeague=String(v?.league||'').toUpperCase(),nextLeague=({NCAAF:'CFB',NCAAB:'CBB',NCAAM:'CBB'})[rawLeague]||rawLeague;if(v?.type!=='analytics'||!Object.hasOwn(leagues,nextLeague)||!/^\d{5,15}$/.test(next)){stop();hold('Waiting for a supported Analytics assignment');return}if(next===id&&nextLeague===league)return;stop();id=next;league=nextLeague;hold('Loading selected matchup…');poll(generation)}
+let off=null,connecting=false;
+onAuthStateChanged(auth,async user=>{if(user){off?.();off=onValue(ref(db,'screens/analytics'),snap=>assignment(snap.val()),()=>{stop();hold('Assignment unavailable')});return}if(connecting)return;connecting=true;try{await signInAnonymously(auth)}catch{hold('Receiver authentication unavailable')}finally{connecting=false}});
+window.addEventListener('pagehide',()=>{off?.();stop()});window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+</script></body></html>
