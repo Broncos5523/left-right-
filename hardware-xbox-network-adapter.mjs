@@ -22,8 +22,8 @@ export async function executeXboxCommand(key,{enabled=false,runner=exec,scene=fa
  if(!enabled)throw Error('Xbox Network control is not enabled');
  const match=/^(Launch|WakeLaunch):([a-zA-Z0-9]{8,32})$/.exec(key);
  if(key!=='Apps'&&(!match||(match[1]==='WakeLaunch'&&!scene)))throw Error('Unsupported Xbox command');
- const args=key==='Apps'?[script,'apps']:[script,match[1]==='WakeLaunch'?'wake-launch':'launch',match[2]];
- let output;try{output=await runner(process.execPath,args,{timeout:scene?150000:90000,maxBuffer:524288,windowsHide:true})}catch{throw Error('Xbox Network operation failed; inspect console before retrying')}
+ const args=key==='Apps'?[script,'apps']:[script,'wake-launch',match[2]];
+ let output;try{output=await runner(process.execPath,args,{timeout:key==='Apps'?90000:150000,maxBuffer:524288,windowsHide:true})}catch{throw Error('Xbox Network operation failed; inspect console before retrying')}
  let result;try{result=JSON.parse(output.stdout.trim())}catch{throw Error('Invalid Xbox Network response')}
  if(key==='Apps'){
  if(!Array.isArray(result)||result.some(a=>typeof a.name!=='string'||!/^[a-zA-Z0-9]{8,32}$/.test(a.productId)))throw Error('Invalid installed Xbox library');
