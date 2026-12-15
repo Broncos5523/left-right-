@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {leagues,normalizeLeague,assignment,model,scoringChange,shotLocation,fieldSpot,playAthletes,reportedFive,baseballMatchup} from '../virtual-playing-surface-model-v1.mjs';
+import {leagues,normalizeLeague,assignment,model,scoringChange,shotLocation,fieldSpot,playAthletes,reportedFive,baseballMatchup,footballContributors} from '../virtual-playing-surface-model-v1.mjs';
 const fixture=(state='in',situation={})=>({header:{id:'123456',competitions:[{competitors:[{homeAway:'home',team:{id:'2',displayName:'Home',abbreviation:'H'},score:'7'},{homeAway:'away',team:{id:'1',displayName:'Away',abbreviation:'A'},score:'0'}],status:{type:{state,shortDetail:'TEST'}},situation}]},plays:[{text:'Older play'},{text:'Latest play'}]});
 assert.equal(normalizeLeague('NCAAF'),'CFB');assert.equal(normalizeLeague('NCAAB'),'CBB');
 for(const l of Object.keys(leagues)){const m=model(fixture(),l,'123456');assert.equal(m.teams[0].id,'1');assert.equal(m.teams[1].id,'2');assert.equal(m.latest,'Latest play');assert.equal(m.surface,leagues[l][2]);assert.equal(m.position,null);assert.equal(m.baseState,null);assert.equal(model(fixture('pre'),l,'123456').latest,'Scheduled matchup');assert.throws(()=>model(fixture(),l,'999999'));assert.deepEqual(assignment({type:'analytics',eventId:'123456',league:l}),{id:'123456',league:l})}
@@ -68,3 +68,22 @@ assert.equal(baseballMatchup({batter:{id:'10'},pitcher:{id:'999'}},baseballData,
 assert.equal(baseballMatchup({},baseballData,t),null);
 assert.equal(baseballMatchup({batter:{id:'10'},pitcher:{id:'20'}},lineupFixture(roster(10),[...roster(20),roster(10)[0]]),t).batter,null);
 console.log('PASS: current batter and pitcher identity, missing data and conflicting-team rejection');
+
+const {readFileSync}=await import('node:fs');
+const {runInNewContext}=await import('node:vm');
+const sandbox={window:{}};
+runInNewContext(readFileSync(new URL('../football-personnel.js',import.meta.url),'utf8'),sandbox);
+const fh=sandbox.window.ManCaveFootballPersonnel;
+const footballBox={boxscore:{players:[
+ {team:{id:'1'},statistics:[{name:'passing',keys:['passingYards'],athletes:[{athlete:{id:'10',displayName:'Test QB',position:{abbreviation:'QB'}},stats:['120']}]}]},
+ {team:{id:'2'},statistics:[{name:'defensive',keys:['totalTackles'],athletes:[{athlete:{id:'20',displayName:'Test LB',position:{abbreviation:'LB'}},stats:['7']}]}]}
+]},drives:{current:{team:{id:'1'}}}};
+const fp=footballContributors({possession:{id:'1'}},footballBox,t,fh);
+assert.equal(fp.offenseSide,0);
+assert.equal(fp.cards[0][0].name,'Test QB');
+assert.equal(fp.cards[1][0].name,'Test LB');
+assert.equal(footballContributors({possession:{id:'2'}},footballBox,t,fh),null);
+assert.equal(footballContributors({}, {boxscore:footballBox.boxscore},t,fh),null);
+assert.equal(footballContributors({},footballBox,t,fh).source,'current-drive');
+assert.equal(footballContributors({},footballBox,t,null),null);
+console.log('PASS: existing football selector, possession agreement, contributor identity and missing-data rejection');
