@@ -56,7 +56,7 @@ try{
    assert.equal(await f.locator('.footer .latest small').innerText(),'PLAY BY PLAY');
    assert.equal(await f.locator('#footballPersonnel').isHidden(),true);
    assert.ok((await f.locator('#detail').innerText()).includes('2nd & 8'));
-   assert.ok((await f.locator('#featured').innerText()).includes('Player 1'));
+   assert.ok((await f.locator('#featured').textContent()).includes('Player 1'));
    assert.ok((await f.locator('#surface').textContent()).includes('FIRST DOWN'));
   }else if(league==='MLB'){
    assert.ok(src.includes('virtual-playing-surface-review-v1.html'));await f.locator('#latest').filter({hasText:'Fixture play'}).waitFor();
