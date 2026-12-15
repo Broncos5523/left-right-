@@ -632,10 +632,11 @@ async function openAssign(id,initialTargets){
   // This is a last-command preview, NOT a TV playback confirmation.
   const acceptedCable=tvs.filter((name,i)=>receipts[i]?.status==='fulfilled');
   const acceptedWings=wingCount>0&&receipts[tvs.length]?.status==='fulfilled';
-  if(acceptedCable.length||acceptedWings){
+  const acceptedAnalytics=sendAnalytics&&receipts[tvs.length+(wingCount?1:0)]?.status==='fulfilled';
+  if(acceptedCable.length||acceptedWings||acceptedAnalytics){
    window.dispatchEvent(new CustomEvent('mancave-game-command-accepted',{detail:{
     game,route,cable:acceptedCable,
-    wings:acceptedWings?wings:null
+    wings:acceptedWings?wings:null,analytics:acceptedAnalytics
    }}));
   }
   note.textContent=receipts.map((result,i)=>result.status==='fulfilled'?
