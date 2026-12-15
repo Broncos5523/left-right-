@@ -46,3 +46,5 @@ test('transient network status errors during wake do not launch early',async()=>
  await awaitXboxLaunchReady({clock:()=>now,sleep:async ms=>{now+=ms},readPower:async()=>{if(now<5000)throw Error('offline');return 'On'},wake:async()=>{wakes++}});
  assert.equal(now,13000);assert.equal(wakes,1);
 });
+
+test('installed game Launch uses same wake readiness path as fixed scene games',async()=>{let calls=0;const result=await executeXboxCommand('Launch:9N3D82TFF6C4',{enabled:true,runner:async(exe,args,options)=>{calls++;assert.equal(exe,process.execPath);assert.deepEqual(args.slice(1),['wake-launch','9N3D82TFF6C4']);assert.equal(options.timeout,150000);return {stdout:JSON.stringify({status:'accepted',verified:false})}}});assert.equal(calls,1);assert.equal(result.status,'accepted')});
