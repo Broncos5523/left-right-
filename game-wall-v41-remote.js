@@ -499,13 +499,13 @@ async function submitBridgeModal(patch){
 // selecting a tile never sends a command or changes another display.
 function boardDestinationTiles(targets,attribute,selected=[]){
  return '<div class="liveDestinationGrid" role="group" aria-label="Choose board TV destinations">'+
-  targets.map(([side,name])=>{
+  targets.map(([side,name,hint])=>{
    const checked=selected.includes(side);
    return '<label class="liveDestinationTile">'+
     '<input type="checkbox" '+attribute+'="'+safe(side)+'"'+(checked?' checked':'')+'>'+
     '<span class="liveDestinationTick" aria-hidden="true">✓</span>'+
     '<span class="liveDestinationTitle">'+safe(name)+'</span>'+
-    '<span class="liveDestinationHint">◯ '+(side==='third'?'Onn · portrait':'Fire TV · portrait')+'</span>'+
+    '<span class="liveDestinationHint">◯ '+safe(hint||(side==='third'?'Onn · portrait':side==='analytics'?'32″ landscape':'Fire TV · portrait'))+'</span>'+
     '</label>';
   }).join('')+'</div>';
 }
@@ -632,9 +632,9 @@ function openLibraryBoard(boardId,pageId){
       '<label><input type="radio" name="gtaGalleryMode" value="static"><span><b>Static picture</b><small>Choose one image and leave it displayed</small></span></label></div>'+
       '<div id="gtaPhotoChooser" class="gtaHidden"><div class="gtaPickerTitle">Choose one of 21 pictures</div>'+
       '<div class="gtaPickerGrid" role="group" aria-label="Pick a GTA VI wallpaper">'+tiles+'</div></div>'+
-      '<h4 class="liveDestinationHeading">Send to portrait TVs</h4>'+
-      boardDestinationTiles([['left','Left Wing'],['right','Right Wing']],'data-gallery-target',[])+
-      '<p class="liveDestinationHelp">Only selected TVs change. The other TV and all sports boards stay as they are.</p>';
+      '<h4 class="liveDestinationHeading">Send to TVs</h4>'+
+      boardDestinationTiles([['left','Left Wing','Gallery · portrait'],['right','Right Wing','Gallery · portrait'],['analytics','32″ Analytics','Leonida map · landscape']],'data-gallery-target',[])+
+      '<p class="liveDestinationHelp">Wings show the selected gallery mode; 32″ shows the Leonida map. All three selected sends rotation to both wings and map to 32″. Only selected TVs change.</p>';
     if(!liveModalBase('GTA VI · Gallery','21 original pictures · 7-second shuffled slideshow or a fixed picture',content,'Send gallery to TV'))return false;
     let selectedPhoto=1;
     const chooser=document.getElementById('gtaPhotoChooser');
@@ -651,18 +651,54 @@ function openLibraryBoard(boardId,pageId){
     }));
     document.getElementById('liveModalSend')?.addEventListener('click',()=>{
       const sides=Array.from(document.querySelectorAll('#modalBody [data-gallery-target]:checked')).map(el=>el.dataset.galleryTarget);
-      if(!sides.length){document.getElementById('liveModalStatus').textContent='Select Left Wing or Right Wing first.';return;}
-      const staticMode=document.querySelector('#modalBody input[name="gtaGalleryMode"]:checked')?.value==='static';
+      if(!sides.length){document.getElementById('liveModalStatus').textContent='Select at least one TV first.';return;}
+      const staticMode=sides.length!==3&&document.querySelector('#modalBody input[name="gtaGalleryMode"]:checked')?.value==='static';
       const now=Date.now(),patch={};
       for(const side of sides){
-        patch[side]={type:'gta-gallery',view:staticMode?'static':'random',photo:staticMode?selectedPhoto:0,seconds:7,updatedAt:now};
+        patch[side]=side==='analytics'?{type:'gta-map',map:'leonida',updatedAt:now}:{type:'gta-gallery',view:staticMode?'static':'random',photo:staticMode?selectedPhoto:0,seconds:7,updatedAt:now};
       }
       submitBridgeModal(patch);
     });
     return true;
   }
+  function openGlance(){
+    const targets=[['left-19','Left 19″','Roku · GLANCE'],['right-19','Right 19″','Roku · GLANCE'],['apple-tv','Corner 32″','Apple TV · GLANCE']];
+    const content='<h4 class="liveDestinationHeading">Send GLANCE Zone to TVs</h4>'+boardDestinationTiles(targets,'data-glance-target',[])+'<p class="liveDestinationHelp">Only selected devices receive launch commands. The corner Apple TV must have GLANCE in its configured Home position.</p>';
+    if(!liveModalBase('GLANCE Zone','Launch the installed GLANCE app on selected TVs.',content,'Send GLANCE Zone'))return false;
+    const button=document.getElementById('liveModalSend');
+    button?.addEventListener('click',async()=>{
+      const selected=[...document.querySelectorAll('#modalBody [data-glance-target]:checked')].map(el=>el.dataset.glanceTarget);
+      const status=document.getElementById('liveModalStatus');
+      if(!selected.length){status.textContent='Select at least one TV first.';return}
+      button.disabled=true;const results=[];
+      try{
+        const client=await import('./hardware-device-client.mjs?v=20261215-chill');
+        for(const id of selected){
+          const label=targets.find(t=>t[0]===id)[1];
+          status.textContent=[...results,'Sending to '+label+'…'].join(' · ');
+          try{
+            let key='Glance';
+            if(id!=='apple-tv'){
+              const apps=await client.waitForReceipt(await client.request(id,'Apps'));
+              if(apps.status!=='accepted'||!Array.isArray(apps.apps))throw Error(apps.message||'App discovery failed');
+              const app=apps.apps.find(a=>/\bglance\b/i.test(a.name||''));
+              if(!app)throw Error('GLANCE is not installed');
+              key='Launch:'+app.id;
+            }
+            const receipt=await client.waitForReceipt(await client.request(id,key),id==='apple-tv'?115000:18000);
+            if(receipt.status!=='accepted')throw Error(receipt.message||'Launch rejected');
+            window.dispatchEvent(new CustomEvent('mancave-native-app-accepted',{detail:{device:id,name:'GLANCE'}}));
+            results.push(label+': accepted');
+          }catch(e){results.push(label+': '+e.message)}
+        }
+        status.textContent=results.join(' · ')+' — playback not independently verified.';
+      }catch(e){status.textContent=e.message}finally{button.disabled=false}
+    });
+    return true;
+  }
   bridge.openLibraryBoard=function(boardId,pageId){
     if(boardId==='gta-gallery')return openPicker();
+    if(boardId==='glance-zone')return openGlance();
     return openOriginal(boardId,pageId);
   };
 })();
