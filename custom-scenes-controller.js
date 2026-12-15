@@ -1,4 +1,5 @@
 import {db,auth,ref,update,onValue,onAuthStateChanged} from './firebase.js';
+import {savedGame,launchGame} from './xbox-chill-picker.mjs?v=20261215-chill';
 const catalog=window.ManCaveSceneCatalog,sides=['left','right','analytics'],assignments={},ready=new Set(),receipts={};
 const restoreKey='mcsb-custom-scenes-previous-layout-v1';let user=null,busy=false,message='',clockOffset=0,clockReady=false,unsubs=[],restore=null,hardwareStatus='',hardwareSequence=0;
 try{const saved=JSON.parse(localStorage.getItem(restoreKey)||'null');if(validRestore(saved))restore=saved}catch{}
@@ -71,12 +72,17 @@ async function requestSceneHardware(id){
  const client=window.ManCaveHardwareScenes;
  if(!client?.request)return ' Hardware automation not connected.';
  try{
+  const game=id==='xbox-and-chill'?savedGame():null;
   const requestId=await client.request(id);
-  if(client.waitForReceipt)client.waitForReceipt(requestId).then(receipt=>{
+  if(client.waitForReceipt)client.waitForReceipt(requestId).then(async receipt=>{
    if(seq!==hardwareSequence)return;
    const steps=Array.isArray(receipt.steps)?receipt.steps:[];
    hardwareStatus=receipt.status==='rejected'?'Hardware rejected: '+(receipt.message||'Unknown reason'):'Hardware: '+steps.map(s=>s.label+' '+s.status).join(' · ')+'. '+(receipt.manual||[]).join('. ');
    render();
+   if(game&&seq===hardwareSequence&&activeScene()==='xbox-and-chill'&&steps.some(s=>s.label==='Xbox Network Power On'&&s.status==='accepted')){
+    hardwareStatus+=' Launching '+game.name+'…';render();
+    try{await launchGame(game);if(seq===hardwareSequence){hardwareStatus+=' Xbox acknowledged '+game.name+'; verify on TV.';render()}}catch(e){if(seq===hardwareSequence){hardwareStatus+=' Game launch not confirmed: '+e.message;render()}}
+   }else if(game&&seq===hardwareSequence){hardwareStatus+=' Saved game was not launched because the scene or Xbox power acknowledgment was not confirmed.';render()}
   }).catch(e=>{if(seq===hardwareSequence){hardwareStatus=e.message;render()}});
   return ' Hardware request submitted; see receipt below.';
  }catch(e){return ' Hardware request failed: '+String(e?.message||e);}
