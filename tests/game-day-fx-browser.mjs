@@ -54,7 +54,7 @@ async function context(viewport={width:1920,height:1080},initial={}){
   return route.fulfill({status:200,contentType:'application/json',body:'{"events":[]}'});
  });
  await ctx.route('**/firebase.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:firebase}));
- for(const pattern of ['**/team-board.html?*','**/analytics-32-inch-*.html?*','**/nhl-six-panel-live-review-v1.html?*','**/broncos-legends-tv.html?*','**/broncos-greatest-moments-photo.html?*'])await ctx.route(pattern,route=>route.fulfill({status:200,contentType:'text/html',body:board}));
+ for(const pattern of ['**/team-board.html?*','**/analytics-32-inch-*.html?*','**/nhl-six-panel-live-review-v1.html?*','**/nhl-five-panel-review-v2.html?*','**/broncos-legends-tv.html?*','**/broncos-greatest-moments-photo.html?*'])await ctx.route(pattern,route=>route.fulfill({status:200,contentType:'text/html',body:board}));
  return ctx;
 }
 async function until(page,condition,arg){
@@ -107,7 +107,7 @@ try{
    console.log('PASS default Cloudflare receiver: three-screen touchdown release, original boards retained, no early start or duplicates');
    const analytics=edgePages[2];
    await assign(analytics,'analytics',hockeyAssignment('analytics'));
-   await until(analytics,()=>document.getElementById('board').getAttribute('src')?.includes('nhl-six-panel-live-review-v1.html'));
+   await until(analytics,()=>document.getElementById('board').getAttribute('src')?.includes('nhl-five-panel-review-v2.html'));
    const nhlSrc=await analytics.locator('#board').getAttribute('src');
    assert.equal(new URL(nhlSrc,base+'/').searchParams.get('nhlFeed'),'cloudflare');
    assert.equal(await analytics.evaluate(()=>window.ManCaveSync.delay),10);
@@ -161,7 +161,7 @@ try{
  console.log('PASS disable: pending football effects cancel immediately and do not replay');
 
  for(let i=0;i<pages.length;i++)await assign(pages[i],['left','right','analytics'][i],hockeyAssignment(['left','right','analytics'][i]));
- await until(pages[2],()=>document.getElementById('board').getAttribute('src')?.includes('nhl-six-panel-live-review-v1.html'));
+ await until(pages[2],()=>document.getElementById('board').getAttribute('src')?.includes('nhl-five-panel-review-v2.html'));
  assert.equal(new URL(await pages[2].locator('#board').getAttribute('src'),base+'/').searchParams.has('nhlFeed'),false,'Explicit Render rollback retains legacy NHL route');
  await advance(pages,5000);
  for(const p of pages)await until(p,()=>window.ManCaveGameDayFX.getState().status==='watching');
