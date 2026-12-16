@@ -3,7 +3,7 @@ const key='mcsb-xbox-chill-game-v1';
 const valid=v=>v&&/^[a-zA-Z0-9]{8,32}$/.test(v.id)&&typeof v.name==='string'&&v.name.length>0&&v.name.length<=180;
 export function savedGame(){try{const v=JSON.parse(localStorage.getItem(key)||'null');return valid(v)?v:null}catch{return null}}
 export function saveGame(v){if(v!==null&&!valid(v))throw Error('Invalid installed game');if(v===null)localStorage.removeItem(key);else localStorage.setItem(key,JSON.stringify({id:v.id,name:v.name}));return savedGame()}
-async function command(k){const client=await import('./hardware-device-client.mjs?v=20261215-chill');const id=await client.request('xbox',k);const result=await client.waitForReceipt(id, k==='Apps'?105000:175000);if(result.status!=='accepted')throw Error(result.message||'Xbox command rejected');return result}
+async function command(k){const client=await import('./hardware-device-client.mjs?v=upper-samsung-r2');const id=await client.request('xbox',k);const result=await client.waitForReceipt(id, k==='Apps'?105000:175000);if(result.status!=='accepted')throw Error(result.message||'Xbox command rejected');return result}
 export async function launchGame(game){if(!valid(game))throw Error('No selected game');return command('Launch:'+game.id)}
 export function mountGamePicker(el){
  const p=document.createElement('p'),status=document.createElement('p'),select=document.createElement('select'),search=document.createElement('input'),load=document.createElement('button'),save=document.createElement('button'),clear=document.createElement('button'),launch=document.createElement('button');
