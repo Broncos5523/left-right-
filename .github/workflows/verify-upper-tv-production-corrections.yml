@@ -34,3 +34,5 @@ jobs:
           if [ -f test-browser-upper-tv-gateway.cjs ]; then
             CHROME_BIN="$(node -p 'require("playwright").chromium.executablePath()')" node --test test-browser-upper-tv-gateway.cjs
           fi
+      - name: Check seven-sport and approved scene forwarding through the isolated browser fixture
+        run: node --test test-upper-tv-integration-route.mjs test-upper-tv-forwarding-browser.cjs
