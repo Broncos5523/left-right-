@@ -47,3 +47,18 @@ test('local scene art verifies bytes, rejects altered and unknown artwork; valid
  assert.equal((await fetch(base+'/nhl-bundle?event='+id)).status,200);wrongGame=true;assert.equal((await fetch(base+'/nhl-bundle?event='+id)).status,502);
  }finally{await new Promise(r=>server.close(r))}
 });
+
+test('shared clock and event journal preserve original release times and reject mismatched games',async()=>{
+ const now=Date.now(),fixture={ok:true,league:'nfl',event:id,serverNow:now,snapshotValidatedAt:now,snapshots:[{seq:now,releaseAt:now+6500,summary:{header:{id}}}]};let wrong=false;const requests=[];
+ const request=async url=>{requests.push(url);return {body:Buffer.from(JSON.stringify(url.endsWith('/clock')?{serverNow:now}:wrong?{...fixture,event:'99999999'}:fixture))}};
+ const server=createServer({request,allowFootballPreview:true,accept:()=>true});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ try{const base='http://127.0.0.1:'+server.address().port;
+ assert.deepEqual(await (await fetch(base+'/shared-clock')).json(),{serverNow:now});
+ const url=base+'/shared-feed?league=nfl&event='+id+'&since=0';
+ assert.deepEqual(await (await fetch(url)).json(),fixture);
+ assert.equal(requests.at(-1),'https://man-cave-room-feed.broncos5523.workers.dev/feed/nfl/'+id+'?since=0');
+ wrong=true;assert.equal((await fetch(url)).status,502);
+ assert.equal((await fetch(base+'/shared-feed?league=other&event='+id)).status,400);
+ }finally{await new Promise(r=>server.close(r))}
+});
