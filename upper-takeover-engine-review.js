@@ -66,14 +66,18 @@ function show(record){
  try{
   const doc=frame.contentDocument;
   if(!doc?.body||identify(doc.location.href)?.key!==game.key){status='overlay-unavailable';lastFailure='Assigned iframe not ready';record.timer=setTimeout(()=>show(record),Math.min(200,duration));return;}
-  if(stop)stop();
   const kind=location.pathname.endsWith('/analytics-tv.html')?'analytics':'wing';
   const remove=g.ManCaveUpperFX.mount(document.body,kind,record.event,duration,{fixed:true,elapsedMs:Math.max(0,Date.now()-start)});
-  const overlay=doc.body.lastElementChild;
-  if(overlay?.classList.contains(game.league==='nhl'?'nhlgfx':'tdfx')){overlay.style.position='fixed';const late=Math.max(0,Date.now()-start);if(late>0)try{for(const a of overlay.getAnimations?.({subtree:true})||[])a.currentTime=late}catch{}}
+  if(typeof remove!=='function'){
+   pending.delete(record.id);clearTimeout(record.timer);
+   lastFailure='Upper takeover withheld: approved branding unavailable';
+   if(!showing)status='branding-unavailable';
+   diag('withheld',record,{detail:lastFailure});return;
+  }
+  if(stop)stop();
   for(const [key,item] of pending)if(item.at<=record.at){if(key!==record.id)diag('superseded',item,{detail:'Newer effect took precedence'});clearTimeout(item.timer);pending.delete(key)}
   showing=true;lastEvent=record.id;lastFailure='';status='celebrating';
-  if(overlay?.classList.contains(game.league==='nhl'?'nhlgfx':'tdfx')){const delta=Math.max(0,Date.now()-start);diag('mounted',record,{dueAt:(g.ManCaveTakeoverTest?.serverNow?.()??Date.now())-delta,lateMs:delta});}
+  const delta=Math.max(0,Date.now()-start);diag('mounted',record,{dueAt:(g.ManCaveTakeoverTest?.serverNow?.()??Date.now())-delta,lateMs:delta});
   let ended=false;
   const timer=setTimeout(()=>{if(!ended){ended=true;remove();showing=false;status='watching'}},duration);
   stop=()=>{if(ended)return;ended=true;clearTimeout(timer);remove();showing=false};
@@ -159,7 +163,7 @@ function processSnapshots(snapshots,selected,key,localAt,shared,wall=false){
    accepted.add(record.id);pending.set(record.id,record);diag('detected',record);schedule(record);
   }
  }
- if(!showing&&status!=='overlay-unavailable'&&status!=='expired')status='watching';
+ if(!showing&&status!=='overlay-unavailable'&&status!=='expired'&&status!=='branding-unavailable')status='watching';
 }
 const pilotBase='https://man-cave-realtime-engine.onrender.com';
 function wantsPilot(selected){return !!g.ManCaveRealtimeFeed?.eligible(selected?.league,selected?.event)}
