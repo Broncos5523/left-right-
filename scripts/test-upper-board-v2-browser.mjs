@@ -40,8 +40,9 @@ try{
    assert.ok((await card.locator('.statline').innerText()).includes('7'));
    assert.equal(await f.locator('#surface').isHidden(),true);
    if(['NBA','WNBA','NCAAB'].includes(league)){
+    const stable=f.locator('.shotcard').filter({has:f.locator('strong',{hasText:/^Player 2$/})});await stable.evaluate(e=>{e.dataset.retainedTest='yes';e.querySelector('.portrait').dataset.retainedTest='yes'});
     revision=1;const incoming=f.locator('.shotcard').filter({has:f.locator('strong',{hasText:/^Player 6$/})});await incoming.waitFor({timeout:15000});
-    assert.equal(await card.count(),0);assert.equal(await incoming.locator('.mini svg g[transform^="translate("]').count(),2);
+    assert.equal(await card.count(),0);assert.equal(await stable.getAttribute('data-retained-test'),'yes');assert.equal(await stable.locator('.portrait').getAttribute('data-retained-test'),'yes');assert.equal(await incoming.locator('.mini svg g[transform^="translate("]').count(),2);
     revision=2;await card.waitFor({timeout:15000});assert.equal(await incoming.count(),0);assert.equal(await card.locator('.mini svg g[transform^="translate("]').count(),2);
     const slot=await card.evaluate(el=>Array.from(el.parentElement.children).indexOf(el));revision=3;await f.locator('.shotcard').filter({hasText:'LINEUP UNAVAILABLE'}).first().waitFor({timeout:15000});assert.equal(await f.locator('.shotcard').count(),10);assert.equal(await f.locator('.shotcard').filter({hasText:'LINEUP UNAVAILABLE'}).count(),5);revision=2;await card.waitFor({timeout:15000});assert.equal(await card.evaluate(el=>Array.from(el.parentElement.children).indexOf(el)),slot);
    }
