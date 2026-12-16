@@ -13,6 +13,9 @@ const additionalRenderers=Object.freeze({NFL:'upper-football-dark-turf-live-revi
 const previewFiles=new Set([...Object.values(additionalRenderers),'virtual-playing-surface-model-v1.mjs','nhl-five-panel-review-v2.js','live-sync-v1.js','analytics-venue-header-v1.js','nhl-preview-xg-model.json']);
 const localModule="export async function upperSummary(league,id,{signal}={}){const r=await fetch('/summary?league='+encodeURIComponent(league)+'&event='+encodeURIComponent(id),{cache:'no-store',signal});if(!r.ok)throw Error('Local gateway HTTP '+r.status);const d=await r.json();if(String(d?.header?.id)!==String(id))throw Error('Unexpected game');return d}";
 const cache=new Map();
+const fxFiles=['live-sync-v1.js','shared-sports-sync-v1.js','touchdown-fx-v1.js','nhl-goal-fx-v1.js','upper-takeover-render-review.js','upper-takeover-engine-review.js','review-data/takeover-branding-manifest-v1.json'];
+const fxScripts=fxFiles.filter(x=>x.endsWith('.js')).map(x=>'<script src="/'+x+'"></script>').join('');
+function fxPage(){return followPage.replace('<script>var frame',fxScripts+'<script>var frame').replace('function poll(){','function syncFX(a){window.ManCaveUpperSide="top-right";window.ManCaveStaticScene=a.mode!=="sports";window.ManCaveUpperGame=a.mode==="sports"?{league:a.league.toLowerCase(),event:a.event,key:a.league.toLowerCase()+":"+a.event}:null;window.ManCaveTDConfig=a.fx?.touchdownFX||{enabled:false};window.ManCaveNHLConfig=a.fx?.nhlGoalFX||{enabled:false};if(Number.isFinite(a.fx?.liveSync)){window.ManCaveSyncSeconds=a.fx.liveSync;window.ManCaveSync?.configure(a.fx.liveSync)}["mancave-upper-assignment","mancave-td-config","mancave-nhl-fx-config","mancave-live-sync"].forEach(function(n){window.dispatchEvent(new Event(n))})}function poll(){').replace('function(a){if(a.mode','function(a){syncFX(a);if(a.mode').replace('}poll();</script>','}fetch("/review-data/takeover-branding-manifest-v1.json").then(function(r){if(!r.ok)throw Error("Branding unavailable");return r.json()}).then(function(b){window.ManCaveUpperBranding=b}).catch(function(){}).then(poll);</script>')}
 const {createHash}=require('crypto');
 const sceneIds=new Set(['gta6','play-madden','nba-2k27','xbox-and-chill','first-amendment-audits','watch-wwe']);
 function localScene(a,left,right){
@@ -70,6 +73,7 @@ async function assignment(){
   const a=JSON.parse(body.toString());
   lastAssignment=normalizeAssignment(a);
  if(process.env.UPPER_TV_LOCAL_SCENES==='1'&&lastAssignment.mode==='integrated'&&!lastAssignment.league){let left,right;if(a.type==='gta-map'){const wings=await Promise.all(['left','right'].map(k=>get(d.databaseURL+'/screens/'+k+'.json?auth='+encodeURIComponent(t))));[left,right]=wings.map(v=>JSON.parse(v.body.toString()));}lastAssignment=localScene(a,left,right)||lastAssignment;}
+  if(lastAssignment.mode==='sports'||lastAssignment.league)lastAssignment={...lastAssignment,fx:{touchdownFX:a?.touchdownFX||null,nhlGoalFX:a?.nhlGoalFX||null,liveSync:Number.isFinite(a?.liveSync)?a.liveSync:null}};
   assignmentAt=Date.now();return lastAssignment;
  })().finally(()=>{assignmentPending=null});
  return assignmentPending;
@@ -81,11 +85,11 @@ function get(url,max=12000000){return new Promise((resolve,reject)=>{const req=h
 function send(res,status,type,body){res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(body)}
 function local(req){return /^192\.168\.4\.\d{1,3}$/.test(req.socket.remoteAddress||'')}
 function defaultAccept(req){return local(req)&&req.headers.host===HOST+':'+PORT}
-function createServer({readAssignment=assignment,request=get,allowIntegrated=false,allowFootballPreview=false,allowLocalScenes=false,accept=defaultAccept}={}){
+function createServer({readAssignment=assignment,request=get,allowIntegrated=false,allowFootballPreview=false,allowLocalScenes=false,allowLocalFX=false,accept=defaultAccept}={}){
  async function handle(req,res){
  if(!accept(req)||req.method!=='GET')return send(res,403,'text/plain','Local GET only');
  const u=new URL(req.url,'http://'+HOST+':'+PORT),p=u.pathname;
- if(p==='/follow.html')return send(res,200,'text/html; charset=utf-8',followPage);
+ if(p==='/follow.html')return send(res,200,'text/html; charset=utf-8',allowLocalFX?fxPage():followPage);
  if(p==='/assignment'){const a=await readAssignment();const next=allowFootballPreview&&a.mode==='integrated'&&Object.hasOwn(additionalRenderers,a.league)?{...a,mode:'sports'}:a;return send(res,200,'application/json',JSON.stringify(next.mode==='integrated'?{...next,enabled:allowIntegrated}:next));}
  if(p==='/scene.html'||p==='/scene-art'){
   if(!allowLocalScenes)return send(res,404,'text/plain','Local scenes disabled');
@@ -132,7 +136,7 @@ function createServer({readAssignment=assignment,request=get,allowIntegrated=fal
   if(!/^image\/(png|jpeg|webp)(?:;|$)/i.test(type))throw Error('Invalid image type');return send(res,200,type,body);
  }
  const name=p.slice(1);
- if(!allowed.has(name)&&!(allowFootballPreview&&previewFiles.has(name)))return send(res,404,'text/plain','Not found');
+ if(!allowed.has(name)&&!(allowFootballPreview&&previewFiles.has(name))&&!(allowLocalFX&&fxFiles.includes(name)))return send(res,404,'text/plain','Not found');
  if(!cache.has(name)){
   const {body}=await request(root+name);let src=body.toString();
   if(name.endsWith('.html')){
@@ -143,6 +147,7 @@ function createServer({readAssignment=assignment,request=get,allowIntegrated=fal
    src=src.replace("renderRelay.replace('/game/','/espn/')+espn","'/nhl-bundle?event='+encodeURIComponent(espn)").replace("'https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event='+espn","'/summary?league=NHL&event='+encodeURIComponent(espn)");
   }
   if(name==='analytics-venue-header-v1.js')src=src.replace("'https://site.api.espn.com/apis/site/v2/sports/'+sports[league]+'/summary?event='+encodeURIComponent(id)","'/summary?league='+encodeURIComponent(league)+'&event='+encodeURIComponent(id)");
+  if(name==='shared-sports-sync-v1.js')src=src.replace("edgeRelay+'/clock'","'/shared-clock'").replace("edgeRelay+'/feed/'+league+'/'+encodeURIComponent(event)+'?since='","'/shared-feed?league='+encodeURIComponent(league)+'&event='+encodeURIComponent(event)+'&since='");
   cache.set(name,src);
  }
  return send(res,200,name.endsWith('.html')?'text/html; charset=utf-8':name.endsWith('.json')?'application/json; charset=utf-8':'application/javascript; charset=utf-8',cache.get(name));
@@ -151,9 +156,9 @@ return http.createServer((req,res)=>handle(req,res).catch(e=>{if(!res.headersSen
 }
 if(require.main===module){
  if(!process.env.UPPER_TV_REVISION){console.error('Set UPPER_TV_REVISION to the tested receiver commit.');process.exit(2);}
- const server=createServer({allowIntegrated:process.env.UPPER_TV_INTEGRATED==='1',allowFootballPreview:process.env.UPPER_TV_FOOTBALL_PREVIEW==='1',allowLocalScenes:process.env.UPPER_TV_LOCAL_SCENES==='1'});
+ const server=createServer({allowIntegrated:process.env.UPPER_TV_INTEGRATED==='1',allowFootballPreview:process.env.UPPER_TV_FOOTBALL_PREVIEW==='1',allowLocalScenes:process.env.UPPER_TV_LOCAL_SCENES==='1',allowLocalFX:process.env.UPPER_TV_LOCAL_FX==='1'});
  server.on('error',error=>{console.error(error.message);process.exitCode=1;});
  server.listen(PORT,HOST,()=>console.log('Upper TV gateway: http://'+HOST+':'+PORT+'/follow.html'));
 }
-module.exports={createServer,normalizeAssignment,localScene,followPage,HOST,PORT};
+module.exports={createServer,normalizeAssignment,localScene,followPage,fxPage,HOST,PORT};
 
