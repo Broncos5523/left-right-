@@ -54,7 +54,8 @@ function eventAge(event,summary,league){
 function diag(stage,r,extra={}){try{const e=r.event||{};g.ManCaveEventDiagnostics?.record({stage,league:game?.league,game:game?.event,event:r.id,kind:e.kind||e.special||'goal',team:e.abbr,source:e.source||transport,providerAt:r.providerAt,observedAt:r.observedAt,sequence:r.sequence,...extra})}catch{}}
 function show(record){
  if(!pending.has(record.id)||record.generation!==generation||identify()?.key!==game?.key||!settings(game.league).enabled)return;
- const fullDuration=game.league==='nhl'?(record.event.special==='hat'?10000:record.event.special==='pp'?5000:8000):8000;
+ // Upper-screen design contract: every approved takeover lasts eight seconds.
+ const fullDuration=8000;
  const delay=g.ManCaveSync?.managed?g.ManCaveSync.delay:settings(game.league).delay;
  const start=record.at+delay*1000;
  const duration=Math.min(fullDuration,Math.max(0,start+fullDuration-Date.now()));
