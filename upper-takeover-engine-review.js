@@ -74,6 +74,7 @@ function show(record){
    if(!showing)status='branding-unavailable';
    diag('withheld',record,{detail:lastFailure});return;
   }
+  g.ManCaveUpperManualFX?.cancel(); // Live effects take precedence over operator tests.
   if(stop)stop();
   for(const [key,item] of pending)if(item.at<=record.at){if(key!==record.id)diag('superseded',item,{detail:'Newer effect took precedence'});clearTimeout(item.timer);pending.delete(key)}
   showing=true;lastEvent=record.id;lastFailure='';status='celebrating';
