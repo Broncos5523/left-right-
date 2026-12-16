@@ -6,7 +6,7 @@ on:
     paths:
       - '.github/workflows/verify-consolidated-upper-production.yml'
       - 'scripts/test-consolidated-upper-production.mjs'
-      - 'upper-tv-gateway-six-sport-preview.cjs'
+      - 'upper-tv-gateway-consolidated-preview.cjs'
 permissions:
   contents: read
 jobs:
@@ -18,5 +18,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check upper-tv-gateway-six-sport-preview.cjs
+      - run: node --check upper-tv-gateway-consolidated-preview.cjs
       - run: node --test scripts/test-consolidated-upper-production.mjs
