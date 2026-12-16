@@ -4,7 +4,7 @@ export function modeKey(mode){if(!Object.hasOwn(modes,mode))throw Error('Invalid
 export function samsungProfile(config){
  if(!Array.isArray(config?.device))throw Error('Harmony configuration unavailable');
  const normalize=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');
- const rows=config.device.filter(d=>[d.label,d.model,d.deviceModel,d.name, [d.manufacturer,d.model].filter(Boolean).join(' ')].some(v=>normalize(v)==='samsung40c7000'));
+ const rows=config.device.filter(d=>[d.label,d.model,d.deviceModel,d.name, [d.manufacturer,d.model].filter(Boolean).join(' ')].some(v=>['samsung40c7000','samsungue40c7000'].includes(normalize(v))));
  if(rows.length!==1)throw Error('Expected exactly one Samsung40C7000 Harmony profile');
  const d=rows[0],id=String(d.id??'');if(!/^\d+$/.test(id))throw Error('Invalid Samsung device ID');
  const commands=new Map();
