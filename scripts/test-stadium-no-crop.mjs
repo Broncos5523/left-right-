@@ -8,7 +8,10 @@ assert.equal(legacyVenue('NHL','TD Garden','Boston, MA','BOS')?.file,'BOS.webp')
 assert.equal(legacyVenue('NBA','TD Garden','Boston, MA','BOS')?.file,'BOS.webp');
 assert.equal(legacyVenue('CBB','Gill Coliseum','Wrong City, OR','ORST'),null);
 assert.equal(legacyVenue('CBB','Neutral Tournament Arena','Corvallis, OR','ORST'),null);
-assert.equal(legacyVenue('MLB','Fenway Park','Boston, MA','BOS'),null); // Original MLB mapping lacks venue names.
+assert.equal(legacyVenue('MLB','Fenway Park','Boston, MA','BOS')?.file,'BOS.webp');
+assert.equal(legacyVenue('MLB','Minute Maid Park','Houston, TX','HOU')?.file,'HOU.webp');
+assert.equal(legacyVenue('MLB','Sutter Health Park','West Sacramento, CA','ATH'),null);
+assert.equal(legacyVenue('MLB','Tropicana Field','St. Petersburg, FL','TB'),null);
 console.log('PASS recovered approved legacy venue lookup and neutral-site safety');
 const browser=await chromium.launch({headless:true});
 const base='http://127.0.0.1:8765';
