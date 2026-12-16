@@ -1,0 +1,26 @@
+name: Verify public upper basketball Worker
+on:
+  push:
+    branches: [upper-tv-cloudflare]
+    paths: ['.github/workflows/check-upper-basketball-public.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const root='https://man-cave-upper-basketball.broncos5523.workers.dev';
+          const get=async p=>{const r=await fetch(root+p,{signal:AbortSignal.timeout(20000)});console.log(p,r.status,r.headers.get('content-type'));assert.equal(r.status,200,p);return r};
+          const h=await(await get('/health')).json();console.log(h);assert.equal(h.service,'upper-basketball');assert.equal(h.revision,'cb98fe8c334c');
+          const p=await get('/upper-tv/virtual-playing-surface-review-v2.html');assert.match(await p.text(),/upper-summary-feed\.mjs/);
+          for(const file of ['virtual-playing-surface-model-v2.mjs','football-personnel.js','upper-summary-feed.mjs'])await get('/upper-tv/'+file);
+          const d=await(await get('/upper-tv/summary/cbb/401921737')).json();assert.equal(String(d.header.id),'401921737');assert.ok(d.header.competitions.length);assert.ok(d.boxscore.players.length);console.log('PASS exact game data');
+          JS
