@@ -25,7 +25,7 @@ await context.route('**/*',async r=>{
  if(u.pathname==='/firebase.js')return r.fulfill({contentType:'application/javascript',body:firebase});
  if(u.pathname==='/hardware-device-client.mjs')return r.fulfill({contentType:'application/javascript',body:hardware});
  if(u.pathname==='/upper-ui-fixture.html')return r.fulfill({contentType:'text/html',body:'<!doctype html><html><body><div id="controls"></div></body></html>'});
- if(['/stadium-seven-league-no-crop-review.html','/top-right-surface-router-review-v2.html'].includes(u.pathname))return r.fulfill({contentType:'text/html',body:'<!doctype html><body>Offline sports-route fixture</body>'});
+ if(['/stadium-seven-league-no-crop-review.html'].includes(u.pathname))return r.fulfill({contentType:'text/html',body:'<!doctype html><body>Offline sports-route fixture</body>'});
  // Test the outer routing and actual image integrity; not the live FX network or inner sports renderers.
  if(['/shared-sports-sync-v1.js','/realtime-nfl-feed-v1.js','/core-shadow-receiver-v1.js','/upper-takeover-engine-review.js'].includes(u.pathname))return r.fulfill({contentType:'application/javascript',body:'/* isolated fixture */'});
  return r.continue();
@@ -56,6 +56,24 @@ try{
  }
  await send({analytics:{type:'gta-map',map:'leonida',updatedAt:1234},left:null,right:null});
  await Promise.all(pages.map(p=>p.waitForFunction(()=>!document.getElementById('wait').hidden&&document.getElementById('art').hidden&&document.getElementById('board').hidden)));
+ // Exercise the actual nested router separately with the fixture assignment.
+ const router=await context.newPage();router.on('pageerror',e=>errors.push(e.message));
+ await router.goto(base+'/top-right-surface-router-review-v2.html');
+ await router.waitForFunction(()=>typeof window.__upperFixture==='function');
+ for(const [league,path] of [['NFL','upper-football-dark-turf-live-review.html'],['CFB','upper-football-dark-turf-live-review.html'],['NBA','virtual-playing-surface-review-v2.html'],['WNBA','virtual-playing-surface-review-v2.html'],['CBB','virtual-playing-surface-review-v2.html'],['MLB','virtual-playing-surface-review-v1.html'],['NHL','nhl-five-panel-review-v2.html']]){
+  await router.evaluate(league=>window.__upperFixture({analytics:{type:'analytics',league,eventId:'123456789'}}),league);
+  await router.waitForFunction(path=>{const f=document.getElementById('view');return !f.hidden&&new URL(f.src).pathname.endsWith('/'+path)},path);
+  const src=new URL(await router.locator('#view').getAttribute('src'),base);
+  assert.equal(src.searchParams.get('roomSync'),'1');assert.equal(src.searchParams.get('eventId'),'123456789');
+  if(['NFL','CFB'].includes(league)){
+   const frame=router.frameLocator('#view');
+   await frame.locator('body.team-tint-preview').waitFor();
+   assert.equal(await frame.locator('#natural-turf-layer').getAttribute('opacity'),'0.25');
+   assert.equal(await frame.locator('body').evaluate(b=>getComputedStyle(b).backgroundColor),'rgb(0, 0, 0)');
+   assert.notEqual(await frame.locator('#status').textContent(),league+' · DEMO / NOT LIVE');
+  }
+ }
+ await router.close();
  assert.deepEqual(errors,[]);
  const phone=await context.newPage();await phone.setViewportSize({width:390,height:844});await phone.goto(base+'/upper-ui-fixture.html');
  await phone.evaluate(async()=>{window.__ui=await import('/upper-tv-input-ui.mjs');window.__hardwareCalls=[];localStorage.clear()});
