@@ -4716,7 +4716,8 @@
           "teamPage": "https://www.sportslogos.net/logos/list_by_team/854/Stanford-Cardinal-Logos/",
           "alternateOrMascotRows": 8,
           "result": "Checked; no qualifying distinct artwork selected in this pass."
-        }
+        },
+        "followUpAssessment": "Official guidelines reserve the block S with tree; the old tree-less version was not established as approved for current athletics review."
       }
     },
     {
@@ -8305,16 +8306,18 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/249.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Flying Worm vintage eagle",
+      "status": "source-verified-review-only",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/north-texas-mean-green-alternate-logo/"
+        "https://sportslogohistory.com/north-texas-mean-green-alternate-logo/",
+        "https://meangreensports.com/news/2013/8/12/VIDEO_North_Texas_Unveils_Uniform_For_Centennial_Celebration",
+        "https://meangreensports.com/documents/download/2023/10/16/UNT_Vintage_StyleGuide_2023_Final.pdf#page=2"
       ],
       "conference": "American",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/249/north-texas-mean-green",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -8352,6 +8355,16 @@
           "teamPage": "https://www.sportslogos.net/logos/list_by_team/782/North-Texas-Mean-Green-Logos/",
           "alternateOrMascotRows": 8,
           "result": "Checked; no qualifying distinct artwork selected in this pass."
+        },
+        "secondary": {
+          "label": "Flying Worm vintage eagle",
+          "era": "1973–82 helmet edition; revived for 2013 centennial; 2023 vintage guide",
+          "source": "https://meangreensports.com/news/2013/8/12/VIDEO_North_Texas_Unveils_Uniform_For_Centennial_Celebration",
+          "image": null,
+          "technical": "Distinct vintage eagle, not the current geometric diving eagle. Team confirms actual football use; no standalone file cleared.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false,
+          "supportingSource": "https://meangreensports.com/documents/download/2023/10/16/UNT_Vintage_StyleGuide_2023_Final.pdf#page=2"
         }
       }
     },
@@ -8362,16 +8375,18 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/242.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Rice Owl head",
+      "status": "source-verified-review-only",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/rice-owls-alternate-logo/"
+        "https://sportslogohistory.com/rice-owls-alternate-logo/",
+        "https://riceowls.com/news/2017/4/11/Rice_Athletics_Reveals_New_Branding_Identity",
+        "https://riceowls.com/documents/download/2019/4/15/FINALRice_Athletics_Compliance_Revised_2_1_19.pdf#page=1"
       ],
       "conference": "American",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/242/rice-owls",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -8409,6 +8424,16 @@
           "teamPage": "https://www.sportslogos.net/logos/list_by_team/813/Rice-Owls-Logos/",
           "alternateOrMascotRows": 25,
           "result": "Checked; no qualifying distinct artwork selected in this pass."
+        },
+        "secondary": {
+          "label": "Rice Owl head",
+          "era": "2017 athletics identity",
+          "source": "https://riceowls.com/news/2017/4/11/Rice_Athletics_Reveals_New_Branding_Identity",
+          "image": null,
+          "technical": "School identifies both owl head and body as distinct from the primary Old English R. Guide art only; no standalone file cleared.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false,
+          "supportingSource": "https://riceowls.com/documents/download/2019/4/15/FINALRice_Athletics_Compliance_Revised_2_1_19.pdf#page=1"
         }
       }
     },
@@ -8523,16 +8548,18 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2655.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "T-Wave",
+      "status": "source-verified-review-only",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/tulane-green-wave-alternate-logo/"
+        "https://sportslogohistory.com/tulane-green-wave-alternate-logo/",
+        "https://tulanegreenwave.com/sports/2017/8/25/branding-style-guide",
+        "https://www.sportslogos.net/logos/view/87736922014/Tulane-Green-Wave-Logo/2014/Primary-Logo"
       ],
       "conference": "American",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2655/tulane-green-wave",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -8570,6 +8597,16 @@
           "teamPage": "https://www.sportslogos.net/logos/list_by_team/877/Tulane-Green-Wave-Logos/",
           "alternateOrMascotRows": 4,
           "result": "Checked; no qualifying distinct artwork selected in this pass."
+        },
+        "secondary": {
+          "label": "T-Wave",
+          "era": "Official secondary since 2017",
+          "source": "https://tulanegreenwave.com/sports/2017/8/25/branding-style-guide",
+          "image": null,
+          "technical": "Named secondary in Tulane’s guide; older archive rendition is reference only. Current transparent file still to verify.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false,
+          "supportingSource": "https://www.sportslogos.net/logos/view/87736922014/Tulane-Green-Wave-Logo/2014/Primary-Logo"
         }
       }
     },
@@ -9600,7 +9637,8 @@
           "teamPage": "https://www.sportslogos.net/logos/list_by_team/636/Central-Michigan-Chippewas-Logos/",
           "alternateOrMascotRows": 0,
           "result": "Checked; no qualifying distinct artwork selected in this pass."
-        }
+        },
+        "followUpAssessment": "Current Action C and lockups repeat its primary geometry. No distinct verified athletic alternative selected."
       }
     },
     {
@@ -9922,16 +9960,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/113.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "2003-era Minuteman character",
+      "status": "research-candidate",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/massachusetts-minutemen-alternate-logo/"
+        "https://sportslogohistory.com/massachusetts-minutemen-alternate-logo/",
+        "https://umassathletics.com/news/2003/7/23/UMass_Unveils_New_Athletics_Marks"
       ],
       "conference": "MAC",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/113/massachusetts-minutemen",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -9977,6 +10016,15 @@
             "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
             "officialCrossCheck": null
           }
+        },
+        "secondary": {
+          "label": "2003-era Minuteman character",
+          "era": "Introduced in 2003; historic mark, not a current secondary claim",
+          "source": "https://umassathletics.com/news/2003/7/23/UMass_Unveils_New_Athletics_Marks",
+          "image": null,
+          "technical": "Team confirms the Minuteman as official icon, but exact alternate pose in the logo archive needs a first-party match.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -10413,7 +10461,8 @@
           "teamPage": "https://www.sportslogos.net/logos/list_by_team/828/San-Jose-State-Spartans-Logos/",
           "alternateOrMascotRows": 7,
           "result": "Checked; no qualifying distinct artwork selected in this pass."
-        }
+        },
+        "followUpAssessment": "Archive alternate wordmark lockups repeat the current Spartan helmet. No standalone distinct athletic mark confirmed."
       }
     },
     {
@@ -10423,16 +10472,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2439.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Refreshed Hey Reb! profile",
+      "status": "source-verified-review-only",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/unlv-rebels-alternate-logo/"
+        "https://sportslogohistory.com/unlv-rebels-alternate-logo/",
+        "https://unlvrebels.com/news/2017/6/28/UNLV_Introduces_Spirit_Mark_Refresh"
       ],
       "conference": "Mountain West",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2439/unlv-rebels",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -10478,6 +10528,15 @@
             "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
             "officialCrossCheck": null
           }
+        },
+        "secondary": {
+          "label": "Refreshed Hey Reb! profile",
+          "era": "2017 official spirit mark; historic artwork, not assumed current",
+          "source": "https://unlvrebels.com/news/2017/6/28/UNLV_Introduces_Spirit_Mark_Refresh",
+          "image": null,
+          "technical": "UNLV documents a distinct mascot mark versus the arched letters. Verify current permitted use before any selection.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -10906,7 +10965,8 @@
             "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
             "officialCrossCheck": null
           }
-        }
+        },
+        "followUpAssessment": "Official athletics refresh centers on the interlocked SD spear. The academic monogram is not an athletics alternate; do not substitute it."
       }
     },
     {
@@ -11348,7 +11408,8 @@
             "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
             "officialCrossCheck": null
           }
-        }
+        },
+        "followUpAssessment": "Historic secondary panther variants found; current distinct team mark not verified from school sources."
       }
     },
     {
@@ -11554,16 +11615,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/276.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Young Thundering Herd Marco",
+      "status": "source-verified-review-only",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/marshall-thundering-herd-alternate-logo/"
+        "https://sportslogohistory.com/marshall-thundering-herd-alternate-logo/",
+        "https://herdzone.com/news/2022/11/11/herd-football-hosts-app-state-in-tribute-game"
       ],
       "conference": "Sun Belt",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/276/marshall-thundering-herd",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -11598,6 +11660,15 @@
           "teamPage": "https://www.sportslogos.net/logos/list_by_team/742/Marshall-Thundering-Herd-Logos/",
           "alternateOrMascotRows": 31,
           "result": "Checked; no qualifying distinct artwork selected in this pass."
+        },
+        "secondary": {
+          "label": "Young Thundering Herd Marco",
+          "era": "1971; revived for the 2022 tribute game",
+          "source": "https://herdzone.com/news/2022/11/11/herd-football-hosts-app-state-in-tribute-game",
+          "image": null,
+          "technical": "School confirms Marco appeared on football helmets. This was commemorative use; standalone art is not yet sourced.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -11673,16 +11744,16 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/6.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Jaguar paw print",
+      "status": "research-candidate",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
         "https://sportslogohistory.com/south-alabama-jaguars-alternate-logo/"
       ],
       "conference": "Sun Belt",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/6/south-alabama-jaguars",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -11717,6 +11788,15 @@
           "teamPage": "https://www.sportslogos.net/logos/list_by_team/833/South-Alabama-Jaguars-Logos/",
           "alternateOrMascotRows": 6,
           "result": "Checked; no qualifying distinct artwork selected in this pass."
+        },
+        "secondary": {
+          "label": "Jaguar paw print",
+          "era": "Described as an alternate by the archive; verify date and approved role",
+          "source": "https://sportslogohistory.com/south-alabama-jaguars-alternate-logo/",
+          "image": null,
+          "technical": "Distinct paw symbol, not a recolor of the snarling cat. Only an archival reference; first-party branding and current file pending.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -11792,16 +11872,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2653.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Interlocking TS",
+      "status": "source-verified-review-only",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/troy-trojans-alternate-logo/"
+        "https://sportslogohistory.com/troy-trojans-alternate-logo/",
+        "https://troytrojans.com/news/2021/10/26/general-troy-athletics-launches-vintage-apparel-line-through-homefield-apparel"
       ],
       "conference": "Sun Belt",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2653/troy-trojans",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -11836,6 +11917,15 @@
           "teamPage": "https://www.sportslogos.net/logos/list_by_team/876/Troy-Trojans-Logos/",
           "alternateOrMascotRows": 6,
           "result": "Checked; no qualifying distinct artwork selected in this pass."
+        },
+        "secondary": {
+          "label": "Interlocking TS",
+          "era": "1968 national championship era; licensed vintage collection launched in 2021",
+          "source": "https://troytrojans.com/news/2021/10/26/general-troy-athletics-launches-vintage-apparel-line-through-homefield-apparel",
+          "image": null,
+          "technical": "Historic Troy State interlock, distinct from the current sword T. A merchandise license does not clear board use.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -11846,16 +11936,18 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2433.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Warhawks shark-mouth graphic",
+      "status": "source-verified-review-only",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/louisiana-monroe-warhawks-alternate-logo/"
+        "https://sportslogohistory.com/louisiana-monroe-warhawks-alternate-logo/",
+        "https://www.ulm.edu/news/2025/brand_guide_update_090425.html",
+        "https://ulmwarhawks.com/news/2022/11/3/football-ulm-returns-home-for-first-time-in-four-weeks-faces-west-division-rival-texas-state.aspx"
       ],
       "conference": "Sun Belt",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2433/ul-monroe-warhawks",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -11898,6 +11990,16 @@
             "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
             "officialCrossCheck": null
           }
+        },
+        "secondary": {
+          "label": "Warhawks shark-mouth graphic",
+          "era": "Football helmet since 2021; in current approved branding since 2025",
+          "source": "https://www.ulm.edu/news/2025/brand_guide_update_090425.html",
+          "image": null,
+          "technical": "University explicitly identifies the shark mouth as a logo, distinct from the primary interlocked ULM. Source photos only until standalone asset is checked.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false,
+          "supportingSource": "https://ulmwarhawks.com/news/2022/11/3/football-ulm-returns-home-for-first-time-in-four-weeks-faces-west-division-rival-texas-state.aspx"
         }
       }
     },
@@ -11993,16 +12095,18 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/41.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Heritage Jonathan husky",
+      "status": "research-candidate",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/uconn-huskies-alternate-logo/"
+        "https://sportslogohistory.com/uconn-huskies-alternate-logo/",
+        "https://uconnhuskies.com/news/2020/1/15/mens-basketball-uconn-to-host-husky-heritage-games",
+        "https://nil.uconnhuskies.com/person/jonathan-the-husky/"
       ],
       "conference": "Independents",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/41/uconn-huskies",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -12040,6 +12144,16 @@
           "teamPage": "https://www.sportslogos.net/logos/list_by_team/884/UConn-Huskies-Logos/",
           "alternateOrMascotRows": 7,
           "result": "Checked; no qualifying distinct artwork selected in this pass."
+        },
+        "secondary": {
+          "label": "Heritage Jonathan husky",
+          "era": "Historic mark from pre-2013 identity; heritage logos revived in 2020",
+          "source": "https://uconnhuskies.com/news/2020/1/15/mens-basketball-uconn-to-host-husky-heritage-games",
+          "image": null,
+          "technical": "Team documents throwback use. Keep separate from the modern dark Husky; exact historic rendering for the board not yet selected.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false,
+          "supportingSource": "https://nil.uconnhuskies.com/person/jonathan-the-husky/"
         }
       }
     },
@@ -12097,7 +12211,8 @@
           "teamPage": "https://www.sportslogos.net/logos/list_by_team/626/Cal-Poly-Mustangs-Logos/",
           "alternateOrMascotRows": 0,
           "result": "Checked; no qualifying distinct artwork selected in this pass."
-        }
+        },
+        "followUpAssessment": "University mascot history establishes Musty, but not an exact licensed standalone athletics drawing."
       }
     },
     {
@@ -12162,7 +12277,8 @@
             "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
             "officialCrossCheck": null
           }
-        }
+        },
+        "followUpAssessment": "University documents Swoop as a mascot; exact archive drawing and current permitted use remain unmatched."
       }
     },
     {
@@ -12552,16 +12668,18 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/253.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Earlier Thor head",
+      "status": "research-candidate",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/southern-utah-thunderbirds-alternate-logo/"
+        "https://sportslogohistory.com/southern-utah-thunderbirds-alternate-logo/",
+        "https://www.sportslogos.net/logos/view/84436762002/Southern-Utah-Thunderbirds-Logo/2001/Alternate-Logo",
+        "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/suuni.sidearmsports.com/documents/2024/7/10/SUU_Athletics_Style_Guide_2024-25.pdf#page=1"
       ],
       "conference": "Big Sky",
       "subdivision": "FCS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/253/southern-utah-thunderbirds",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -12599,6 +12717,16 @@
           "teamPage": "https://www.sportslogos.net/logos/list_by_team/844/Southern-Utah-Thunderbirds-Logos/",
           "alternateOrMascotRows": 5,
           "result": "Checked; no qualifying distinct artwork selected in this pass."
+        },
+        "secondary": {
+          "label": "Earlier Thor head",
+          "era": "2001–17 archive alternate; distinct earlier mascot drawing",
+          "source": "https://www.sportslogos.net/logos/view/84436762002/Southern-Utah-Thunderbirds-Logo/2001/Alternate-Logo",
+          "image": null,
+          "technical": "Earlier bird drawing is not a recolor of the current mark. Historic official use/clearance not confirmed independently.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false,
+          "supportingSource": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/suuni.sidearmsports.com/documents/2024/7/10/SUU_Athletics_Style_Guide_2024-25.pdf#page=1"
         }
       }
     },
@@ -12781,16 +12909,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/399.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "UAlbany letter mark",
+      "status": "source-verified-review-only",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/albany-great-danes-alternate-logo/"
+        "https://sportslogohistory.com/albany-great-danes-alternate-logo/",
+        "https://ualbanysports.com/sports/2020/10/6/ualbany-athletics-identity-standards?path=gdac"
       ],
       "conference": "CAA Football",
       "subdivision": "FCS",
       "research": {
-        "stage": "unresolved",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/399/ualbany-great-danes",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -12833,6 +12962,16 @@
             "technical": "150 × 100 archive thumbnail visually compared to project primary; display-ready original pending.",
             "officialCrossCheck": null
           }
+        },
+        "secondary": {
+          "label": "UAlbany letter mark",
+          "era": "2020 athletics identity standards secondary mark",
+          "source": "https://ualbanysports.com/sports/2020/10/6/ualbany-athletics-identity-standards?path=gdac",
+          "image": null,
+          "technical": "School names and shows the standalone letter mark. Official PNG link found; pixel dimensions and access not independently confirmed.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false,
+          "unverifiedAssetLink": "https://ualbanysports.com/images/2020/7/21/13_UAlbany_LetterMark_RGB_FullColor_ForWhite.png"
         }
       }
     },
@@ -13014,16 +13153,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2261.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Old helmet HU monogram",
+      "status": "research-candidate",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/hampton-pirates-alternate-logo/"
+        "https://sportslogohistory.com/hampton-pirates-alternate-logo/",
+        "https://www.sportslogos.net/logos/view/9gni8igr6qa0wfciodwl27896/Hampton-Pirates-Logo/2006/Alternate-Logo"
       ],
       "conference": "CAA Football",
       "subdivision": "FCS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2261/hampton-pirates",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -13069,6 +13209,15 @@
             "technical": "150 × 100 archive thumbnail visually compared to project primary; display-ready original pending.",
             "officialCrossCheck": null
           }
+        },
+        "secondary": {
+          "label": "Old helmet HU monogram",
+          "era": "2006–22 football helmet use per SportsLogos.Net; retired designation pending first-party check",
+          "source": "https://www.sportslogos.net/logos/view/9gni8igr6qa0wfciodwl27896/Hampton-Pirates-Logo/2006/Alternate-Logo",
+          "image": null,
+          "technical": "Distinct plain staggered HU without the current horned/skull lockup. Official era and usable artwork still pending.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -13562,16 +13711,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/282.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "1988 Sycamores vintage mark",
+      "status": "source-verified-review-only",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/indiana-state-sycamores-alternate-logo/"
+        "https://sportslogohistory.com/indiana-state-sycamores-alternate-logo/",
+        "https://gosycamores.com/news/2020/3/2/sycamore-athletics-unveils-refreshed-logo-and-branding"
       ],
       "conference": "Missouri Valley",
       "subdivision": "FCS",
       "research": {
-        "stage": "exception",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/282/indiana-state-sycamores",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -13617,6 +13767,15 @@
             "technical": "150 × 100 archive thumbnail visually compared to project primary; display-ready original pending.",
             "officialCrossCheck": null
           }
+        },
+        "secondary": {
+          "label": "1988 Sycamores vintage mark",
+          "era": "1988 design, explicitly retained as a vintage mark in the 2020 refresh",
+          "source": "https://gosycamores.com/news/2020/3/2/sycamore-athletics-unveils-refreshed-logo-and-branding",
+          "image": null,
+          "technical": "School documentation distinguishes the vintage state-outline mark from its refresh; baseball-only marks are excluded. Standalone file pending.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -14006,16 +14165,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2010.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Full-body Bulldogs mascot",
+      "status": "source-verified-review-only",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/alabama-am-bulldogs-alternate-logo/"
+        "https://sportslogohistory.com/alabama-am-bulldogs-alternate-logo/",
+        "https://www.aamu.edu/about/policies-procedures/_documents/authorized-trademark-use.pdf#page=1"
       ],
       "conference": "SWAC",
       "subdivision": "FCS",
       "research": {
-        "stage": "exception",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2010/alabama-am-bulldogs",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -14053,6 +14213,15 @@
           "teamPage": "https://www.sportslogos.net/logos/list_by_team/598/Alabama-AM-Bulldogs-Logos/",
           "alternateOrMascotRows": 3,
           "result": "Checked; no qualifying distinct artwork selected in this pass."
+        },
+        "secondary": {
+          "label": "Full-body Bulldogs mascot",
+          "era": "2024 university authorized trademark sheet",
+          "source": "https://www.aamu.edu/about/policies-procedures/_documents/authorized-trademark-use.pdf#page=1",
+          "image": null,
+          "technical": "Official sheet shows an illustrated full-body bulldog distinct from the primary head. Use requires approval; standalone PNG/SVG not identified.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -14162,7 +14331,8 @@
           "teamPage": "https://www.sportslogos.net/logos/list_by_team/600/Alcorn-State-Braves-Logos/",
           "alternateOrMascotRows": 4,
           "result": "Checked; no qualifying distinct artwork selected in this pass."
-        }
+        },
+        "followUpAssessment": "School trademark guidance reviewed; current alternate distinct from its primary A mark not verified."
       }
     },
     {
@@ -14370,7 +14540,8 @@
           "teamPage": "https://www.sportslogos.net/logos/list_by_team/692/Grambling-State-Tigers-Logos/",
           "alternateOrMascotRows": 1,
           "result": "Checked; no qualifying distinct artwork selected in this pass."
-        }
+        },
+        "followUpAssessment": "Located university licensing art sheet; exact distinct non-primary athletics logo still not matched."
       }
     },
     {
@@ -14555,7 +14726,8 @@
             "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
             "officialCrossCheck": null
           }
-        }
+        },
+        "followUpAssessment": "University lists mascots and licensed assets; no suitable general athletics alternate verified. Youth-club logos do not qualify."
       }
     },
     {
@@ -14688,10 +14860,10 @@
     },
     "CFB": {
       "total": 185,
-      "sourceVerified": 13,
-      "candidates": 144,
-      "unresolved": 8,
-      "exceptions": 20,
+      "sourceVerified": 23,
+      "candidates": 149,
+      "unresolved": 3,
+      "exceptions": 10,
       "officialPalettes": 2,
       "rightsCleared": 0,
       "ownerSelectedUploads": 2,
@@ -14944,5 +15116,24 @@
     "excludedDesign": "Flyers bell rendering",
     "remainingWithoutReferenceOrDecision": 25,
     "notes": "Exact files held privately. Not approved for publication or production."
+  },
+  "latestCollegeSourcePass": {
+    "asOf": "2026-12-15",
+    "schoolOrArchiveReferencesAdded": 15,
+    "firstPartyMarkIdentityConfirmed": 10,
+    "candidates": 5,
+    "withoutDistinctReference": [
+      "Stanford",
+      "Central Michigan",
+      "San Jose State",
+      "San Diego State",
+      "Georgia State",
+      "Cal Poly",
+      "Eastern Washington",
+      "Alcorn State",
+      "Grambling State",
+      "Prairie View A&M"
+    ],
+    "notes": "Verified denotes mark identity/role based on first-party documentation, not independent clearance of a standalone high-resolution asset. Historical marks identified as historical. Ten owner decisions unchanged. No board deployment."
   }
 }
