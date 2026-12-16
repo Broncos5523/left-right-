@@ -17,3 +17,5 @@ test('falls back to a fresh exact-event room snapshot when ESPN is unavailable',
  });
  assert.equal(r.status,200);assert.equal((await r.json()).header.id,'123456');
 });
+
+test('public read-only script transport supports old browsers and rejects injected callbacks',async()=>{const req=new Request(base+'/upper-tv/summary/cbb/123456?callback=__upperSummary_test');const r=await handle(req,async()=>Response.json({header:{id:'123456',competitions:[{status:{type:{state:'pre'}}}]}}));assert.equal(r.status,200);assert.match(r.headers.get('content-type'),/javascript/);assert.match(await r.text(),/^__upperSummary_test\(\{/);assert.equal((await handle(new Request(base+'/upper-tv/summary/cbb/123456?callback=alert(1)'))).status,404);assert.equal((await handle(new Request(base+'/health'))).headers.get('access-control-allow-origin'),'https://broncos5523.github.io')});

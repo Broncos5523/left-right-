@@ -22,6 +22,7 @@ await context.route('**/*',async route=>{
   const plays=basket?[shot('1','1','a'),shot('6','1','b',false),...(r===1?[shot('6','1','c')]:r===2?[shot('1','1','d',false)]:[])]:football?[{id:'run',type:{text:'Rush'},text:'Player 1 rushes for 5 yards',statYardage:5,participants:[{athlete:{id:'1'},type:{text:'Rusher'}}]}]:hockey?[{id:'1',team:{id:'1'},type:{text:'Shot On Goal'},coordinate:{x:-75,y:12},period:{number:1},clock:{displayValue:'10:00'}}]:[{id:'last',text:'Fixture play'}];
   const situation=football?{possession:'1',possessionText:'AWY 20',distance:8,downDistanceText:'2nd & 8'}:{};
   const f={header:{id,competitions:[{competitors:clubs.map((team,i)=>({homeAway:i?'home':'away',score:'1',team})),status:{type:{state:'in',shortDetail:'LIVE FIXTURE'},displayClock:'10:00'},situation}]},gameInfo:{venue:{fullName:'Fixture Arena'}},plays,boxscore:{players:blocks},drives:{current:{team:{id:'1'},plays:[{start:{yardLineText:'AWY 15'},end:{yardLineText:'AWY 20'}}]}}};
+  if(cloudSummary&&u.searchParams.has('callback'))return route.fulfill({contentType:'application/javascript',body:u.searchParams.get('callback')+'('+JSON.stringify(f)+');'});
   return route.fulfill({json:f,headers:{'access-control-allow-origin':'*'}});
  }
  return route.fulfill({status:503,headers:{'access-control-allow-origin':'*'}});
@@ -35,7 +36,7 @@ try{
   await p.waitForFunction(id=>document.querySelector('#view').src.includes('eventId='+id),id);
   const src=await p.locator('#view').getAttribute('src'),f=p.frameLocator('#view');
   if(path.startsWith('basketball')){
-   assert.equal(new URL(src,base).origin,cloud);
+   assert.equal(new URL(src,base).origin,base);
    assert.ok(src.includes('virtual-playing-surface-review-v2.html'));
    await f.locator('.shotcard').nth(9).waitFor();
    assert.equal(await f.locator('.shotcard').count(),10);
