@@ -24,12 +24,12 @@ function mount(host,kind,e,duration,options){
  const logo=side==='top-right'?(rightAllowed?alt:null):b.logo,headline=side==='top-right'?b.row?.cry:labels[type];
  if(!logo||!headline||!b.primary||!b.secondary||!/^https:\/\//.test(logo))return ()=>{};
  const doc=host.ownerDocument,root=doc.createElement('div');root.className='tv '+(side==='top-right'?'right':'left');root.style.cssText='position:fixed;inset:0;width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;z-index:100000;pointer-events:none;--primary:'+b.primary+';--secondary:'+b.secondary;
- const style=doc.createElement('style');style.textContent=css;root.append(style);
+ const shell=doc.createElement('div');shell.style.cssText='position:fixed;inset:0;z-index:100000;pointer-events:none';const shadow=shell.attachShadow({mode:'open'});const style=doc.createElement('style');style.textContent=css;shadow.append(style,root);
  root.insertAdjacentHTML('beforeend','<div class="effect"></div><div class="rail"></div><div class="branding"><img alt=""><h2></h2></div><div class="edge"></div>');
  const img=root.querySelector('img'),h=root.querySelector('h2');h.textContent=headline;h.className=headline.length>18?'xlong':headline.length>13?'long':'';img.alt='Team logo';img.src=logo;let disposed=false;
- const remove=()=>{disposed=true;root.remove()};img.onerror=remove;
+ const remove=()=>{disposed=true;shell.remove()};img.onerror=remove;
  // Effects are attached only to this isolated receiver, never the legacy wing/analytics renderer.
- setEffect(root,effects[type]||type,b);host.append(root);
+ setEffect(root,effects[type]||type,b);host.append(shell);
  const late=options?.elapsedMs||0;try{for(const a of root.getAnimations({subtree:true}))a.currentTime=late}catch{}
  return remove;
 }

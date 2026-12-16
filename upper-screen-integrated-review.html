@@ -6,9 +6,10 @@ import {route,approvedAsset,sides} from './upper-board-route-review.mjs';
 const q=new URLSearchParams(location.search),side=q.get('side'),frame=document.getElementById('board'),art=document.getElementById('art'),wait=document.getElementById('wait');
 if(!sides.includes(side))throw Error('Specify side=top-left or side=top-right');
 window.ManCaveUpperSide=side;window.ManCaveUpperReviewLogos=q.get('reviewLogos')==='1';
-let catalog={},snapshot={},ready=new Set(),unsubs=[],clock=0,key='',generation=0,timer,closed=false;
+let catalog={},snapshot={},ready=new Set(),unsubs=[],clock=0,key='',generation=0,timer,closed=false,artUrl=null;
 function notify(){for(const n of ['mancave-upper-assignment','mancave-td-config','mancave-nhl-fx-config','mancave-live-sync'])window.dispatchEvent(new Event(n))}
-function hold(msg){frame.hidden=true;art.hidden=true;wait.hidden=false;wait.textContent=msg}
+function clearArt(){art.hidden=true;art.removeAttribute('src');if(artUrl){URL.revokeObjectURL(artUrl);artUrl=null}}
+function hold(msg){frame.hidden=true;clearArt();wait.hidden=false;wait.textContent=msg}
 function stopSports(){window.ManCaveStaticScene=true;window.ManCaveUpperGame=null;notify();frame.hidden=true;frame.removeAttribute('src')}
 function draw(){
  if(closed||ready.size!==3)return;
@@ -16,15 +17,25 @@ function draw(){
  window.ManCaveTDConfig=a?.touchdownFX||null;window.ManCaveNHLConfig=a?.nhlGoalFX||null;window.ManCaveSyncSeconds=Number.isFinite(a?.liveSync)?a.liveSync:0;window.ManCaveSync?.configure(window.ManCaveSyncSeconds);
  if(next===key){notify();return}
  key=next;const g=++generation;clearTimeout(timer);
- if(r.mode==='sports'){art.hidden=true;wait.hidden=true;window.ManCaveStaticScene=false;window.ManCaveUpperGame={league:r.league.toLowerCase(),event:r.event,key:r.league.toLowerCase()+':'+r.event};frame.src='./'+r.url;frame.hidden=false;notify();return}
+ if(r.mode==='sports'){clearArt();wait.hidden=true;window.ManCaveStaticScene=false;window.ManCaveUpperGame={league:r.league.toLowerCase(),event:r.event,key:r.league.toLowerCase()+':'+r.event};frame.src='./'+r.url;frame.hidden=false;notify();return}
  stopSports();if(r.mode!=='scene'){hold('Waiting for selected game or entertainment scene');return}
  const asset=approvedAsset(catalog,r.scene,side);if(!asset){hold('Approved upper-screen artwork pending · '+r.scene);return}
- hold('Preparing approved artwork');const img=new Image();img.onload=()=>{if(g!==generation)return;if(img.naturalWidth!==asset.width||img.naturalHeight!==asset.height){hold('Artwork dimensions do not match manifest');return}timer=setTimeout(()=>{if(g!==generation)return;art.src=img.src;art.hidden=false;wait.hidden=true},Math.max(0,r.at-(Date.now()+clock)))};img.onerror=()=>{if(g===generation)hold('Approved artwork unavailable')};img.src='./'+asset.path;
+ hold('Preparing approved artwork');
+ (async()=>{let url=null;try{
+  const res=await fetch('./'+asset.path,{cache:'no-store'});if(!res.ok)throw Error('Approved artwork unavailable');
+  const blob=await res.blob();const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('');
+  if(digest!==asset.sha256)throw Error('Artwork hash does not match approved original');
+  if(g!==generation)return;
+  url=URL.createObjectURL(blob);const img=new Image();img.src=url;await img.decode();
+  if(g!==generation){URL.revokeObjectURL(url);return}
+  if(img.naturalWidth!==asset.width||img.naturalHeight!==asset.height)throw Error('Artwork dimensions do not match manifest');
+  artUrl=url;url=null;timer=setTimeout(()=>{if(g!==generation)return;art.src=artUrl;art.hidden=false;wait.hidden=true},Math.max(0,r.at-(Date.now()+clock)));
+ }catch(e){if(url)URL.revokeObjectURL(url);if(g===generation)hold(e.message)}})();
 }
 const get=async path=>{const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error(path);return r.json()};
 try{[catalog,window.ManCaveUpperBranding]=await Promise.all([get('./review-data/upper-scene-artwork-v1.json'),get('./review-data/takeover-branding-manifest-v1.json')])}catch(e){hold('Review catalog unavailable; sports remain available')}
 unsubs.push(onValue(ref(db,'.info/serverTimeOffset'),s=>{if(Number.isFinite(s.val()))clock=s.val()}));
 const offAuth=onAuthStateChanged(auth,async user=>{if(closed)return;if(!user){try{await signInAnonymously(auth)}catch{hold('Receiver authentication unavailable')}return}for(const off of unsubs.splice(1))off();ready.clear();for(const k of ['analytics','left','right'])unsubs.push(onValue(ref(db,'screens/'+k),s=>{snapshot[k]=s.val();ready.add(k);draw()},()=>{ready.delete(k);key='';generation++;clearTimeout(timer);stopSports();hold('Assignment unavailable')}))});
-window.addEventListener('pagehide',()=>{closed=true;clearTimeout(timer);offAuth();unsubs.forEach(f=>f())});
+window.addEventListener('pagehide',()=>{closed=true;clearTimeout(timer);clearArt();offAuth();unsubs.forEach(f=>f())});
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 </script></body></html>

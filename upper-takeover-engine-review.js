@@ -67,7 +67,7 @@ function show(record){
   if(!doc?.body||identify(doc.location.href)?.key!==game.key){status='overlay-unavailable';lastFailure='Assigned iframe not ready';record.timer=setTimeout(()=>show(record),Math.min(200,duration));return;}
   if(stop)stop();
   const kind=location.pathname.endsWith('/analytics-tv.html')?'analytics':'wing';
-  const remove=g.ManCaveUpperFX.mount(doc.body,kind,record.event,duration,{fixed:true,elapsedMs:Math.max(0,Date.now()-start)});
+  const remove=g.ManCaveUpperFX.mount(document.body,kind,record.event,duration,{fixed:true,elapsedMs:Math.max(0,Date.now()-start)});
   const overlay=doc.body.lastElementChild;
   if(overlay?.classList.contains(game.league==='nhl'?'nhlgfx':'tdfx')){overlay.style.position='fixed';const late=Math.max(0,Date.now()-start);if(late>0)try{for(const a of overlay.getAnimations?.({subtree:true})||[])a.currentTime=late}catch{}}
   for(const [key,item] of pending)if(item.at<=record.at){if(key!==record.id)diag('superseded',item,{detail:'Newer effect took precedence'});clearTimeout(item.timer);pending.delete(key)}
