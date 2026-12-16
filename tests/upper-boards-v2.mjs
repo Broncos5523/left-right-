@@ -21,3 +21,17 @@ for(const [kind,p] of [
  ['field-goal-attempt',{type:{text:'Field Goal'},scoringPlay:false}]
 ]){const result=driveDetails({}, {}, teams,{...p,team:{id:'20'}});assert.equal(result.eventKind,kind);assert.equal(result.eventSide,1);}
 console.log('Football broadcast special-play fixtures passed');
+
+import {upperSummary} from '../upper-summary-feed.mjs';
+const event='123456789',summary={header:{id:event,competitions:[{status:{type:{state:'in'}}}]}};
+const response=(body,ok=true)=>({ok,status:ok?200:503,json:async()=>body});
+let calls=[];
+assert.equal(await upperSummary('NBA',event,{fetcher:async url=>{calls.push(url);return response(summary)}}),summary);assert.equal(calls.length,1);
+const packet={ok:true,league:'nba',event,serverNow:200000,snapshotValidatedAt:199000,latestSeq:198000,snapshots:[{seq:198000,releaseAt:198001,summary}]};
+const via=body=>async url=>url.includes('espn.com')?response(null,false):response(body);
+assert.equal(await upperSummary('NBA',event,{fetcher:via(packet)}),summary);
+await assert.rejects(upperSummary('NBA',event,{fetcher:via({...packet,event:'987654321'})}),/Invalid shared feed/);
+await assert.rejects(upperSummary('NBA',event,{fetcher:via({...packet,snapshotValidatedAt:100000})}),/stale/);
+await assert.rejects(upperSummary('NBA',event,{fetcher:via({...packet,snapshots:[{...packet.snapshots[0],summary:{header:{id:'987654321',competitions:[{}]}}}]})}),/Invalid summary/);
+await assert.rejects(upperSummary('NBA','invalid',{fetcher:via(packet)}),/Invalid game assignment/);
+console.log('Upper summary direct and validated fallback tests passed');
