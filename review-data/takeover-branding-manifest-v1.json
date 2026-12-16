@@ -9601,16 +9601,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2117.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Vintage C",
+      "status": "source-verified-review-only",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/central-michigan-chippewas-alternate-logo/"
+        "https://sportslogohistory.com/central-michigan-chippewas-alternate-logo/",
+        "https://www.cmich.edu/news/details/central-michigan-university-launches-vintage-collection"
       ],
       "conference": "MAC",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2117/central-michigan-chippewas",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -9649,7 +9650,15 @@
           "alternateOrMascotRows": 0,
           "result": "Checked; no qualifying distinct artwork selected in this pass."
         },
-        "followUpAssessment": "Current Action C and lockups repeat its primary geometry. No distinct verified athletic alternative selected."
+        "secondary": {
+          "label": "Vintage C",
+          "era": "Design dates to the 1920s; revived in CMU’s vintage collection",
+          "source": "https://www.cmich.edu/news/details/central-michigan-university-launches-vintage-collection",
+          "image": null,
+          "technical": "CMU identifies a historic uniform mark distinct from the modern Action C. The exact standalone transparent asset is still unverified.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
+        }
       }
     },
     {
@@ -10932,16 +10941,18 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/21.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Ocelotl jaguar glyph",
+      "status": "source-verified-review-only",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/san-diego-state-aztecs-alternate-logo/"
+        "https://sportslogohistory.com/san-diego-state-aztecs-alternate-logo/",
+        "https://goaztecs.com/news/2026/09/16/aztec-football-unveils-age-of-the-jaguar-uniform-design",
+        "https://goaztecs.com/12-for-12-glyphs"
       ],
       "conference": "Pac-12",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/21/san-diego-state-aztecs",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -10988,7 +10999,16 @@
             "officialCrossCheck": null
           }
         },
-        "followUpAssessment": "Official athletics refresh centers on the interlocked SD spear. The academic monogram is not an athletics alternate; do not substitute it."
+        "secondary": {
+          "label": "Ocelotl jaguar glyph",
+          "era": "Introduced in 2025; used as a 2026 football alternate uniform and helmet mark",
+          "source": "https://goaztecs.com/news/2026/09/16/aztec-football-unveils-age-of-the-jaguar-uniform-design",
+          "image": null,
+          "technical": "First-party football release names Ocelotl as the helmet mark. Distinct from the interlocking SD spear and not a retired mascot. Standalone transparent asset not yet cleared.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false,
+          "supportingSource": "https://goaztecs.com/12-for-12-glyphs"
+        }
       }
     },
     {
@@ -14339,7 +14359,10 @@
       "status": "variant-excluded",
       "rights": "reference-only; reproduction and production use not cleared",
       "sources": [
-        "https://sportslogohistory.com/alcorn-state-braves-alternate-logo/"
+        "https://sportslogohistory.com/alcorn-state-braves-alternate-logo/",
+        "https://www.alcorn.edu/wp-content/uploads/2023/02/ASU_Graphic_Standards_Manual_122020-1.pdf#page=13",
+        "https://www.alcorn.edu/2017/09/20/alcorn-to-celebrate-25th-anniversary-opening-of-jack-spinks-marino-casem-stadium-dwight-fisher-field/",
+        "https://www.sportslogos.net/logos/list_by_team/600/Alcorn-State-Braves-Logos/"
       ],
       "conference": "SWAC",
       "subdivision": "FCS",
@@ -14383,7 +14406,17 @@
           "alternateOrMascotRows": 4,
           "result": "Checked; no qualifying distinct artwork selected in this pass."
         },
-        "followUpAssessment": "School trademark guidance reviewed; current alternate distinct from its primary A mark not verified."
+        "followUpAssessment": "Recommend primary-only for regular takeovers. School materials verify the A, its uniform variants and a 2017 stadium anniversary badge; the badge contains the primary A and was event-specific. Archive seal and recolored A marks are not distinct everyday athletics artwork. No general distinct secondary verified.",
+        "recommendedFallback": {
+          "mode": "primary-only",
+          "ownerApproved": false,
+          "reason": "No suitable distinct everyday athletics mark verified; one-off stadium anniversary badge not suitable as regular team alternate.",
+          "evidence": [
+            "https://www.alcorn.edu/wp-content/uploads/2023/02/ASU_Graphic_Standards_Manual_122020-1.pdf#page=13",
+            "https://www.alcorn.edu/2017/09/20/alcorn-to-celebrate-25th-anniversary-opening-of-jack-spinks-marino-casem-stadium-dwight-fisher-field/",
+            "https://www.sportslogos.net/logos/list_by_team/600/Alcorn-State-Braves-Logos/"
+          ]
+        }
       }
     },
     {
@@ -14731,16 +14764,18 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2504.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Vintage Panther inside Texas",
+      "status": "source-verified-review-only",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/prairie-view-am-panthers-alternate-logo/"
+        "https://sportslogohistory.com/prairie-view-am-panthers-alternate-logo/",
+        "https://www.pvamu.edu/marcomm/wp-content/uploads/sites/114/1876-Spring-2012.pdf#page=37",
+        "https://pvpanthers.com/sports/2014/7/30/MBB_0730141952.aspx"
       ],
       "conference": "SWAC",
       "subdivision": "FCS",
       "research": {
-        "stage": "exception",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2504/prairie-view-am-panthers",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -14787,7 +14822,16 @@
             "officialCrossCheck": null
           }
         },
-        "followUpAssessment": "University lists mascots and licensed assets; no suitable general athletics alternate verified. Youth-club logos do not qualify."
+        "secondary": {
+          "label": "Vintage Panther inside Texas",
+          "era": "Athletics center court treatment documented for the 2011–12 era",
+          "source": "https://www.pvamu.edu/marcomm/wp-content/uploads/sites/114/1876-Spring-2012.pdf#page=37",
+          "image": null,
+          "technical": "School magazine documents the Texas-outline Panther design used on the court. Distinct from the PV monogram, but not represented as an official current alternate. Standalone file and use still pending.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false,
+          "supportingSource": "https://pvpanthers.com/sports/2014/7/30/MBB_0730141952.aspx"
+        }
       }
     },
     {
@@ -14920,10 +14964,10 @@
     },
     "CFB": {
       "total": 185,
-      "sourceVerified": 27,
+      "sourceVerified": 30,
       "candidates": 151,
       "unresolved": 0,
-      "exceptions": 7,
+      "exceptions": 4,
       "officialPalettes": 2,
       "rightsCleared": 0,
       "ownerSelectedUploads": 2,
@@ -15189,5 +15233,19 @@
       "Prairie View A&M"
     ],
     "notes": "Verified denotes mark identity/role based on first-party documentation, not independent clearance of a standalone high-resolution asset. Historical marks identified as historical. Ten owner decisions unchanged. No board deployment."
+  },
+  "finalCollegeGapPass": {
+    "asOf": "2026-12-15",
+    "checked": 4,
+    "sourceVerifiedReviewReferencesAdded": [
+      "Central Michigan",
+      "San Diego State",
+      "Prairie View A&M"
+    ],
+    "withoutDistinctReference": [
+      "Alcorn State"
+    ],
+    "primaryOnlyRecommendation": "Alcorn State",
+    "scope": "Identity and use confirmed where noted; no standalone image files or production rights cleared."
   }
 }
