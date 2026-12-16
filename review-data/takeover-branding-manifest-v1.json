@@ -1502,14 +1502,14 @@
       "cry": "SKOL VIKINGS",
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Horned V monogram",
+      "status": "research-candidate",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
         "https://sportslogohistory.com/minnesota-vikings-alternate-logo/"
       ],
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/nfl/team/_/name/min/minnesota-vikings",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -1542,6 +1542,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/minnesota-vikings-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Horned V monogram",
+          "era": "2004–present per archive; current club usage not established",
+          "image": "https://sportslogohistory.com/wp-content/uploads/2017/12/minnesota_vikings_2004-present_a.png",
+          "source": "https://sportslogohistory.com/minnesota-vikings-alternate-logo/",
+          "technical": "Archive image visually inspected: 250×250; transparent; below high-resolution target.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -1752,14 +1762,15 @@
       "cry": "BIRD GANG",
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Rivalries Arizona outline patch",
+      "status": "research-candidate",
+      "rights": "Reference only, production not cleared.",
       "sources": [
+        "https://www.azcardinals.com/news/arizona-cardinals-unveil-rivalries-uniforms-nike-sand-copper-red-2025",
         "https://sportslogohistory.com/arizona-cardinals-alternate-logo/"
       ],
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/nfl/team/_/name/ari/arizona-cardinals",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -1792,6 +1803,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/arizona-cardinals-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Rivalries Arizona outline patch",
+          "era": "2025–26 documented uniform patch; same Cardinal head is excluded",
+          "image": null,
+          "source": "https://www.azcardinals.com/news/arizona-cardinals-unveil-rivalries-uniforms-nike-sand-copper-red-2025",
+          "technical": "The pasted archive's plain state flag is not the team-specific outline patch. Exact standalone asset unverified.",
+          "permission": "Reference only, production not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -1852,14 +1873,15 @@
       "cry": "FAITHFUL TO THE BAY",
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Quartered SF football shield",
+      "status": "research-candidate",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/san-francisco-49ers-alternate-logo/"
+        "https://sportslogohistory.com/san-francisco-49ers-alternate-logo/",
+        "https://www.49ers.com/photos/detail-photos-of-49ers-70th-anniversary-uniform-patch-16903822"
       ],
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/nfl/team/_/name/sf/san-francisco-49ers",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -1892,6 +1914,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/san-francisco-49ers-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Quartered SF football shield",
+          "era": "1965–1972 per archive; historical concept, not today's crest",
+          "image": "https://sportslogohistory.com/wp-content/uploads/2018/01/san_francisco_49ers_1965-1972_a.png",
+          "source": "https://www.49ers.com/photos/detail-photos-of-49ers-70th-anniversary-uniform-patch-16903822",
+          "technical": "Archive image visually inspected: 250×250; transparent; below high-resolution target.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -2855,14 +2887,15 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/nhl/500/nj.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Hometown Remix unringed NJ crest",
+      "status": "research-candidate",
+      "rights": "Reference only, production not cleared.",
       "sources": [
+        "https://www.nhl.com/devils/news/topic/transactions/devils-unveil-hometown-remix-jersey-blog-11-2-26",
         "https://sportslogohistory.com/new-jersey-devils-alternate-logo/"
       ],
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/nhl/team/_/name/nj/new-jersey-devils",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -2895,6 +2928,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/new-jersey-devils-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Hometown Remix unringed NJ crest",
+          "era": "Introduced November 2026; official team specifies horns and tail mark without traditional circle",
+          "image": null,
+          "source": "https://www.nhl.com/devils/news/topic/transactions/devils-unveil-hometown-remix-jersey-blog-11-2-26",
+          "technical": "The archive's 3-D pitchfork image did not match the club description accurately; no standalone file attached. Derived monogram; assess visual distinctness before approval.",
+          "permission": "Reference only, production not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -4477,16 +4520,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2567.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Dallas triple-D with mustang",
+      "status": "research-candidate",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/smu-mustangs-alternate-logo/"
+        "https://sportslogohistory.com/smu-mustangs-alternate-logo/",
+        "https://www.smu.edu/brand/logos"
       ],
       "conference": "ACC",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2567/smu-mustangs",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -4516,6 +4560,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/smu-mustangs-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Dallas triple-D with mustang",
+          "era": "2019–present per archive; SMU's official brand guide documents the co-owned Dallas mark",
+          "image": "https://sportslogohistory.com/wp-content/uploads/2021/09/smu_mustangs_2019-pres_a.png",
+          "source": "https://www.smu.edu/brand/logos",
+          "technical": "Archive image visually inspected: 250×250; transparent; below high-resolution target.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -4575,16 +4629,16 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/183.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Block SU alternate",
+      "status": "research-candidate",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
         "https://sportslogohistory.com/syracuse-orange-alternate-logo/"
       ],
       "conference": "ACC",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/183/syracuse-orange",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -4614,6 +4668,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/syracuse-orange-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Block SU alternate",
+          "era": "2015–2019 in archive; historical, not a current mark",
+          "image": "https://sportslogohistory.com/wp-content/uploads/2021/08/syracuse_orange_2015-2019_a.png",
+          "source": "https://sportslogohistory.com/syracuse-orange-alternate-logo/",
+          "technical": "Archive image visually inspected: 250×250; transparent; below high-resolution target.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -4744,16 +4808,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/154.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Walking Deacon silhouette",
+      "status": "research-candidate",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/wake-forest-demon-deacons-alternate-logo/"
+        "https://sportslogohistory.com/wake-forest-demon-deacons-alternate-logo/",
+        "https://godeacs.com/sports/2025/10/8/built-in-the-dark-brand-guidelines"
       ],
       "conference": "ACC",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/154/wake-forest-demon-deacons",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -4783,6 +4848,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/wake-forest-demon-deacons-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Walking Deacon silhouette",
+          "era": "2020–present per archive; current school guidelines require WF or Wake Forest alongside it",
+          "image": "https://sportslogohistory.com/wp-content/uploads/2019/12/wake_forest_demon_deacons_2020-pres-a.png",
+          "source": "https://godeacs.com/sports/2025/10/8/built-in-the-dark-brand-guidelines",
+          "technical": "Archive image visually inspected: 250×250; transparent; below high-resolution target.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -4853,16 +4928,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "IU state-outline spirit mark",
+      "status": "research-candidate",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/indiana-hoosiers-alternate-logo/"
+        "https://sportslogohistory.com/indiana-hoosiers-alternate-logo/",
+        "https://brand.iu.edu/iu-brand/visual-identity/logo-marks/athletics-spirit-marks.html"
       ],
       "conference": "Big Ten",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/84/indiana-hoosiers",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -4892,6 +4968,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/indiana-hoosiers-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "IU state-outline spirit mark",
+          "era": "2018–present per archive; Indiana identifies state graphics as spirit, not primary logo",
+          "image": "https://sportslogohistory.com/wp-content/uploads/2026/03/indiana_hoosiers_2018-present-a.png",
+          "source": "https://brand.iu.edu/iu-brand/visual-identity/logo-marks/athletics-spirit-marks.html",
+          "technical": "Archive image visually inspected: 250×250; transparent; below high-resolution target.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -5022,16 +5108,16 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/130.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Vintage arched U of M lettering",
+      "status": "research-candidate",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
         "https://sportslogohistory.com/michigan-wolverines-alternate-logo/"
       ],
       "conference": "Big Ten",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/130/michigan-wolverines",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -5061,6 +5147,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/michigan-wolverines-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Vintage arched U of M lettering",
+          "era": "Archive dates it 1994–present; current team usage not corroborated",
+          "image": "https://sportslogohistory.com/wp-content/uploads/2022/05/michigan_wolverines_1994-pres_a.png",
+          "source": "https://sportslogohistory.com/michigan-wolverines-alternate-logo/",
+          "technical": "Archive image visually inspected: 250×250; transparent; below high-resolution target.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -5250,17 +5346,18 @@
       "name": "Northwestern",
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/77.png",
-      "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLogo": "https://sportslogohistory.com/wp-content/uploads/2018/08/northwestern_wildcats_1981-presa.png",
+      "secondaryLabel": "N with Wildcat overlay",
+      "status": "source-verified-review-only",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/northwestern-wildcats-alternate-logo/"
+        "https://sportslogohistory.com/northwestern-wildcats-alternate-logo/",
+        "https://nusports.com/documents/download/2022/6/16/NIL_Policy_NUSports_6_1_2022.pdf#page=7"
       ],
       "conference": "Big Ten",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/77/northwestern-wildcats",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -5290,6 +5387,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/northwestern-wildcats-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "N with Wildcat overlay",
+          "era": "Registered secondary athletics mark in university guide",
+          "image": "https://sportslogohistory.com/wp-content/uploads/2018/08/northwestern_wildcats_1981-presa.png",
+          "source": "https://nusports.com/documents/download/2022/6/16/NIL_Policy_NUSports_6_1_2022.pdf#page=7",
+          "technical": "Archive image visually inspected: 250×250; transparent; below high-resolution target.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -5584,17 +5691,18 @@
       "name": "Rutgers",
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/164.png",
-      "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLogo": "https://sportslogohistory.com/wp-content/uploads/2018/09/rutgers_scarlet_knights_2016-pres_s.png",
+      "secondaryLabel": "Scarlet Knight head",
+      "status": "source-verified-review-only",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/rutgers-scarlet-knights-alternate-logo/"
+        "https://sportslogohistory.com/rutgers-scarlet-knights-alternate-logo/",
+        "https://scarletknights.com/news/2016/5/3/Rutgers_Athletics_Unveils_Consistent_Look_Across_All_Sports"
       ],
       "conference": "Big Ten",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/164/rutgers-scarlet-knights",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -5624,6 +5732,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/rutgers-scarlet-knights-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Scarlet Knight head",
+          "era": "2016–present; department rollout explicitly identifies the Knight profile as secondary",
+          "image": "https://sportslogohistory.com/wp-content/uploads/2018/09/rutgers_scarlet_knights_2016-pres_s.png",
+          "source": "https://scarletknights.com/news/2016/5/3/Rutgers_Athletics_Unveils_Consistent_Look_Across_All_Sports",
+          "technical": "Archive image visually inspected: 250×250; transparent; below high-resolution target.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -5634,16 +5752,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/26.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Bruin mascot roundel",
+      "status": "research-candidate",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/ucla-bruins-alternate-logo/"
+        "https://sportslogohistory.com/ucla-bruins-alternate-logo/",
+        "https://www.brand.ucla.edu/identity/logos-and-marks/historical-logos-and-marks"
       ],
       "conference": "Big Ten",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/26/ucla-bruins",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -5673,6 +5792,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/ucla-bruins-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Bruin mascot roundel",
+          "era": "Archive dates roundel 2004–present; UCLA documents its vintage bear marks; exact current roundel use unconfirmed",
+          "image": "https://sportslogohistory.com/wp-content/uploads/2018/03/ucla_bruins_2004-pres_a.png",
+          "source": "https://www.brand.ucla.edu/identity/logos-and-marks/historical-logos-and-marks",
+          "technical": "Archive image visually inspected: 250×250; transparent; below high-resolution target.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -5682,17 +5811,18 @@
       "name": "USC",
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/30.png",
-      "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLogo": "https://sportslogohistory.com/wp-content/uploads/2018/01/southern_california_trojans_2016-pres_s.png",
+      "secondaryLabel": "Cardinal-and-gold Trojan head",
+      "status": "source-verified-review-only",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/southern-california-trojans-alternate-logo/"
+        "https://sportslogohistory.com/southern-california-trojans-alternate-logo/",
+        "https://usctrojans.com/news/2016/4/15/USC_Athletics_Brand_And_Identity_System_Evolves"
       ],
       "conference": "Big Ten",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/30/usc-trojans",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -5722,6 +5852,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/southern-california-trojans-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Cardinal-and-gold Trojan head",
+          "era": "2016–present; Athletics identifies this as distinct from the SC primary and the helmet head",
+          "image": "https://sportslogohistory.com/wp-content/uploads/2018/01/southern_california_trojans_2016-pres_s.png",
+          "source": "https://usctrojans.com/news/2016/4/15/USC_Athletics_Brand_And_Identity_System_Evolves",
+          "technical": "Archive image visually inspected: 250×250; transparent; below high-resolution target.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -5732,16 +5872,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/264.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Side-profile Husky head",
+      "status": "research-candidate",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/washington-huskies-alternate-logo/"
+        "https://sportslogohistory.com/washington-huskies-alternate-logo/",
+        "https://gohuskies.com/sports/2001/4/18/208028222"
       ],
       "conference": "Big Ten",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/264/washington-huskies",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -5771,6 +5912,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/washington-huskies-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Side-profile Husky head",
+          "era": "2001–2011 archived styling; team documented original secondary launch",
+          "image": "https://sportslogohistory.com/wp-content/uploads/2018/01/washington-huskies-alternate-logo-2001-2011-husky-head.png",
+          "source": "https://gohuskies.com/sports/2001/4/18/208028222",
+          "technical": "Archive image visually inspected: 250×250; transparent; below high-resolution target.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -5959,17 +6110,18 @@
       "name": "Baylor",
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/239.png",
-      "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLogo": "https://baylorbears.com/images/2019/10/10/Bear_Mark_1_Color.png",
+      "secondaryLabel": "Green-and-gold Bear Head",
+      "status": "source-verified-review-only",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/baylor-bears-alternate-logo/"
+        "https://sportslogohistory.com/baylor-bears-alternate-logo/",
+        "https://baylorbears.com/sports/2018/5/17/athletics-communications"
       ],
       "conference": "Big 12",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/239/baylor-bears",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -5999,6 +6151,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/baylor-bears-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Green-and-gold Bear Head",
+          "era": "2019 identity refresh; official media page supplies this secondary Bear Head",
+          "image": "https://baylorbears.com/images/2019/10/10/Bear_Mark_1_Color.png",
+          "source": "https://baylorbears.com/sports/2018/5/17/athletics-communications",
+          "technical": "Official media download inspected: 691×750 image with transparent edges; server returned WebP despite PNG link.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -6009,16 +6171,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/252.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Cougar in BYU sailor cap",
+      "status": "research-candidate",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/byu-cougars-alternate-logo/"
+        "https://sportslogohistory.com/byu-cougars-alternate-logo/",
+        "https://newsnet.byu.edu/pdf/du20101203.pdf#page=5"
       ],
       "conference": "Big 12",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/252/byu-cougars",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -6048,6 +6211,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/byu-cougars-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Cougar in BYU sailor cap",
+          "era": "2016–present per archive; institutional sources document the cougar tradition; exact current use unconfirmed",
+          "image": "https://sportslogohistory.com/wp-content/uploads/2022/09/byu_cougars_2016-pres_a.png",
+          "source": "https://newsnet.byu.edu/pdf/du20101203.pdf#page=5",
+          "technical": "Archive image visually inspected: 250×250; transparent; below high-resolution target.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -6058,16 +6231,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2132.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Black-and-red Bearcat head",
+      "status": "research-candidate",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/cincinnati-bearcats-alternate-logo/"
+        "https://sportslogohistory.com/cincinnati-bearcats-alternate-logo/",
+        "https://magazine.uc.edu/editors_picks/recent_features/cpawlogos.html"
       ],
       "conference": "Big 12",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2132/cincinnati-bearcats",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -6097,6 +6271,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/cincinnati-bearcats-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Black-and-red Bearcat head",
+          "era": "2018–present per archive; school documents Bearcat head tradition but this exact rendering not first-party verified",
+          "image": "https://sportslogohistory.com/wp-content/uploads/2022/01/cincinnati_bearcats_2018-pres_a.png",
+          "source": "https://magazine.uc.edu/editors_picks/recent_features/cpawlogos.html",
+          "technical": "Archive image visually inspected: 250×250; transparent; below high-resolution target.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -6107,16 +6291,16 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/38.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Standalone interlocking CU",
+      "status": "research-candidate",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
         "https://sportslogohistory.com/colorado-buffaloes-alternate-logo/"
       ],
       "conference": "Big 12",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/38/colorado-buffaloes",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -6146,6 +6330,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/colorado-buffaloes-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Standalone interlocking CU",
+          "era": "2005–present per archive; lacks buffalo silhouette; current independent athletics use unconfirmed",
+          "image": "https://sportslogohistory.com/wp-content/uploads/2022/11/colorado_buffaloes_2005-pres_a.png",
+          "source": "https://sportslogohistory.com/colorado-buffaloes-alternate-logo/",
+          "technical": "Archive image visually inspected: 250×250; transparent; below high-resolution target.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -6156,16 +6350,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/248.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Red/navy oval Cougar Head",
+      "status": "research-candidate",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/houston-cougars-alternate-logo/"
+        "https://sportslogohistory.com/houston-cougars-alternate-logo/",
+        "https://uhcougars.com/news/2014/7/16/TDECU_Stadium_Turf_Design_Unveiled"
       ],
       "conference": "Big 12",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/248/houston-cougars",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -6195,6 +6390,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/houston-cougars-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Red/navy oval Cougar Head",
+          "era": "2012–2017 per archive; team documented it as secondary to UH during that era",
+          "image": "https://sportslogohistory.com/wp-content/uploads/2018/03/houston-cougars-alternate-logo-2012-2017-cougar-head.png",
+          "source": "https://uhcougars.com/news/2014/7/16/TDECU_Stadium_Turf_Design_Unveiled",
+          "technical": "Archive image visually inspected: 250×250; transparent; below high-resolution target.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -6205,16 +6410,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/66.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Cardinal head in gold swoosh",
+      "status": "research-candidate",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/iowa-state-cyclones-alternate-logo/"
+        "https://sportslogohistory.com/iowa-state-cyclones-alternate-logo/",
+        "https://cyclones.com/sports/2024/8/15/spirit-squad"
       ],
       "conference": "Big 12",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/66/iowa-state-cyclones",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -6244,6 +6450,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/iowa-state-cyclones-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Cardinal head in gold swoosh",
+          "era": "2008–present per archive; school documents Cy mascot, not exact current alternate use",
+          "image": "https://sportslogohistory.com/wp-content/uploads/2018/09/iowa_state_cyclones_2008-pres6a.png",
+          "source": "https://cyclones.com/sports/2024/8/15/spirit-squad",
+          "technical": "Archive image visually inspected: 250×250; transparent; below high-resolution target.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -6685,16 +6901,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/277.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Standing Mountaineer illustration",
+      "status": "research-candidate",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/west-virginia-mountaineers-alternate-logo/"
+        "https://sportslogohistory.com/west-virginia-mountaineers-alternate-logo/",
+        "https://trademarklicensing.wvu.edu/protected-indicia"
       ],
       "conference": "Big 12",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/277/west-virginia-mountaineers",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -6727,6 +6944,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/west-virginia-mountaineers-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Standing Mountaineer illustration",
+          "era": "Archive dates it 2002–present; WVU identifies a Mountaineer athletics mark; rights and exact file still pending",
+          "image": "https://sportslogohistory.com/wp-content/uploads/2021/07/west_virginia_mountaineers_2002-pres-a.png",
+          "source": "https://trademarklicensing.wvu.edu/protected-indicia",
+          "technical": "Archive image visually inspected: 250×250; transparent; below high-resolution target.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -7156,16 +7383,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/344.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Bully bulldog head",
+      "status": "research-candidate",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/mississippi-state-bulldogs-alternate-logo/"
+        "https://sportslogohistory.com/mississippi-state-bulldogs-alternate-logo/",
+        "https://brand.msstate.edu/identity/"
       ],
       "conference": "SEC",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/344/mississippi-state-bulldogs",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -7198,6 +7426,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/mississippi-state-bulldogs-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Bully bulldog head",
+          "era": "Archive dates it 2009–present; university documents Bulldog Head as an official spirit mark",
+          "image": "https://sportslogohistory.com/wp-content/uploads/2018/07/mississippi_state_bulldogs_2009-presa.png",
+          "source": "https://brand.msstate.edu/identity/",
+          "technical": "Archive image visually inspected: 250×250; transparent; below high-resolution target.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -7676,16 +7914,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2429.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "CLT secondary mark",
+      "status": "research-candidate",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/charlotte-49ers-alternate-logo/"
+        "https://sportslogohistory.com/charlotte-49ers-alternate-logo/",
+        "https://static.charlotte49ers.com/custompages/Stats/Women%27s%20Basketball/2021-22/2021-22CLTMediaSupplement.pdf#page=2"
       ],
       "conference": "American",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2429/charlotte-49ers",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -7715,6 +7954,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/charlotte-49ers-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "CLT secondary mark",
+          "era": "2020 rebrand; official media supplement explicitly shows the green CLT as secondary",
+          "image": "https://sportslogohistory.com/wp-content/uploads/2020/06/charlotte_49ers_2020-pres_a.png",
+          "source": "https://static.charlotte49ers.com/custompages/Stats/Women%27s%20Basketball/2021-22/2021-22CLTMediaSupplement.pdf#page=2",
+          "technical": "Archive image visually inspected: 250×250; transparent; below high-resolution target.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -7776,17 +8025,18 @@
       "name": "Florida Atlantic",
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2226.png",
-      "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLogo": "https://sportslogohistory.com/wp-content/uploads/2021/07/florida_atlantic_owls_2015-pres-a.png",
+      "secondaryLabel": "Florida silhouette with ATLANTIC",
+      "status": "source-verified-review-only",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/florida-atlantic-owls-alternate-logo/"
+        "https://sportslogohistory.com/florida-atlantic-owls-alternate-logo/",
+        "https://www.fau.edu/administration/communications/retail-licensing/order/artsheet-guide.pdf#page=2"
       ],
       "conference": "American",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2226/florida-atlantic-owls",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -7819,6 +8069,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/florida-atlantic-owls-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Florida silhouette with ATLANTIC",
+          "era": "Official art sheet depicts the state silhouette on an authorized helmet",
+          "image": "https://sportslogohistory.com/wp-content/uploads/2021/07/florida_atlantic_owls_2015-pres-a.png",
+          "source": "https://www.fau.edu/administration/communications/retail-licensing/order/artsheet-guide.pdf#page=2",
+          "technical": "Archive image visually inspected: 250×250; transparent; below high-resolution target.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -8349,16 +8609,16 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/48.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Old English D heritage mark",
+      "status": "research-candidate",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
         "https://sportslogohistory.com/delaware-blue-hens-alternate-logo/"
       ],
       "conference": "Conference USA",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/48/delaware-blue-hens",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -8391,6 +8651,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/delaware-blue-hens-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Old English D heritage mark",
+          "era": "Listed by archive as 1999–present; current use of this exact letterform is not verified",
+          "image": "https://sportslogohistory.com/wp-content/uploads/2024/04/delaware_blue_hens_1999-pres_a.png",
+          "source": "https://sportslogohistory.com/delaware-blue-hens-alternate-logo/",
+          "technical": "Archive image visually inspected: 250×250; transparent; below high-resolution target.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -8609,16 +8879,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2393.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Lightning-bolt MT without horse",
+      "status": "research-candidate",
+      "rights": "Reference link only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/middle-tennessee-blue-raiders-alternate-logo/"
+        "https://sportslogohistory.com/middle-tennessee-blue-raiders-alternate-logo/",
+        "https://goblueraiders.com/documents/download/2025/6/5/mt_athletic_brand_guide_2025.pdf#page=2"
       ],
       "conference": "Conference USA",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2393/middle-tennessee-blue-raiders",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -8651,6 +8922,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/middle-tennessee-blue-raiders-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Lightning-bolt MT without horse",
+          "era": "2015–present per archive; distinct composition from horse-head primary, exact current approved role unverified",
+          "image": "https://sportslogohistory.com/wp-content/uploads/2021/06/middle_tennessee_blue_raiders_2015-pres_s.png",
+          "source": "https://goblueraiders.com/documents/download/2025/6/5/mt_athletic_brand_guide_2025.pdf#page=2",
+          "technical": "Archive image visually inspected: 250×250; transparent; below high-resolution target.",
+          "permission": "Reference link only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -13749,9 +14030,9 @@
     "NFL": {
       "total": 32,
       "sourceVerified": 5,
-      "candidates": 22,
+      "candidates": 25,
       "unresolved": 0,
-      "exceptions": 5,
+      "exceptions": 2,
       "officialPalettes": 0,
       "rightsCleared": 0,
       "ownerSelectedUploads": 1,
@@ -13760,9 +14041,9 @@
     "NHL": {
       "total": 32,
       "sourceVerified": 2,
-      "candidates": 28,
+      "candidates": 29,
       "unresolved": 0,
-      "exceptions": 2,
+      "exceptions": 1,
       "officialPalettes": 0,
       "rightsCleared": 0,
       "ownerSelectedUploads": 1,
@@ -13770,10 +14051,10 @@
     },
     "CFB": {
       "total": 185,
-      "sourceVerified": 5,
-      "candidates": 110,
-      "unresolved": 30,
-      "exceptions": 40,
+      "sourceVerified": 10,
+      "candidates": 127,
+      "unresolved": 13,
+      "exceptions": 35,
       "officialPalettes": 2,
       "rightsCleared": 0,
       "ownerSelectedUploads": 0,
@@ -13790,5 +14071,197 @@
     "visuallyInspectedMarkCount": 13,
     "archivalCandidatesAdded": 12,
     "note": "An index match is not verification. Asset links retained for individual research; no local copies or permissions inherited. Candidates are not production-approved."
+  },
+  "latestArchiveWebsitePass": {
+    "discoverySource": "Sports Logo History, directly supplied by Jason; not the October board archive",
+    "checkedTeamPages": [
+      {
+        "league": "NFL",
+        "id": "KC",
+        "url": "https://sportslogohistory.com/kansas-city-chiefs-alternate-logo/"
+      },
+      {
+        "league": "NFL",
+        "id": "MIN",
+        "url": "https://sportslogohistory.com/minnesota-vikings-alternate-logo/"
+      },
+      {
+        "league": "NFL",
+        "id": "CAR",
+        "url": "https://sportslogohistory.com/carolina-panthers-alternate-logo/"
+      },
+      {
+        "league": "NFL",
+        "id": "ARI",
+        "url": "https://sportslogohistory.com/arizona-cardinals-alternate-logo/"
+      },
+      {
+        "league": "NFL",
+        "id": "SF",
+        "url": "https://sportslogohistory.com/san-francisco-49ers-alternate-logo/"
+      },
+      {
+        "league": "NHL",
+        "id": "NJ",
+        "url": "https://sportslogohistory.com/new-jersey-devils-alternate-logo/"
+      },
+      {
+        "league": "NHL",
+        "id": "PHI",
+        "url": "https://sportslogohistory.com/philadelphia-flyers-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "Clemson",
+        "url": "https://sportslogohistory.com/clemson-tigers-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "SMU",
+        "url": "https://sportslogohistory.com/smu-mustangs-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "Stanford",
+        "url": "https://sportslogohistory.com/stanford-cardinal-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "Syracuse",
+        "url": "https://sportslogohistory.com/syracuse-orange-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "Wake Forest",
+        "url": "https://sportslogohistory.com/wake-forest-demon-deacons-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "Indiana",
+        "url": "https://sportslogohistory.com/indiana-hoosiers-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "Michigan",
+        "url": "https://sportslogohistory.com/michigan-wolverines-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "Northwestern",
+        "url": "https://sportslogohistory.com/northwestern-wildcats-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "Rutgers",
+        "url": "https://sportslogohistory.com/rutgers-scarlet-knights-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "UCLA",
+        "url": "https://sportslogohistory.com/ucla-bruins-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "USC",
+        "url": "https://sportslogohistory.com/southern-california-trojans-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "Washington",
+        "url": "https://sportslogohistory.com/washington-huskies-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "Baylor",
+        "url": "https://sportslogohistory.com/baylor-bears-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "BYU",
+        "url": "https://sportslogohistory.com/byu-cougars-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "Cincinnati",
+        "url": "https://sportslogohistory.com/cincinnati-bearcats-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "Colorado",
+        "url": "https://sportslogohistory.com/colorado-buffaloes-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "Houston",
+        "url": "https://sportslogohistory.com/houston-cougars-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "Iowa State",
+        "url": "https://sportslogohistory.com/iowa-state-cyclones-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "West Virginia",
+        "url": "https://sportslogohistory.com/west-virginia-mountaineers-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "Mississippi State",
+        "url": "https://sportslogohistory.com/mississippi-state-bulldogs-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "Tennessee",
+        "url": "https://sportslogohistory.com/tennessee-volunteers-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "Charlotte",
+        "url": "https://sportslogohistory.com/charlotte-49ers-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "Florida Atlantic",
+        "url": "https://sportslogohistory.com/florida-atlantic-owls-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "North Texas",
+        "url": "https://sportslogohistory.com/north-texas-mean-green-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "Rice",
+        "url": "https://sportslogohistory.com/rice-owls-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "Tulane",
+        "url": "https://sportslogohistory.com/tulane-green-wave-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "Delaware",
+        "url": "https://sportslogohistory.com/delaware-blue-hens-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "Middle Tennessee",
+        "url": "https://sportslogohistory.com/middle-tennessee-blue-raiders-alternate-logo/"
+      },
+      {
+        "league": "CFB",
+        "id": "Akron",
+        "url": "https://sportslogohistory.com/akron-zips-alternate-logo/"
+      }
+    ],
+    "inspectedImageCount": 42,
+    "excludedExamples": [
+      "Philadelphia: winged P primary, chrome variant and older primary treatment do not meet distinct-mark gate.",
+      "Kansas City: archived options are historic and not accepted; no present-day distinct mark established.",
+      "New Jersey: the 3-D pitchfork graphic did not match the team-confirmed alternate crest."
+    ],
+    "rightsRule": "No image copies rehosted; archive references and first-party corroboration only."
   }
 }
