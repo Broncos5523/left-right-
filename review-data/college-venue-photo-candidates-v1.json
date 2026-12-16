@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "purpose": "Isolated college venue research. Not an approved production catalog. Require visual inspection, current venue identity, Commons metadata validation, no crop and explicit approval before enabling.",
+  "purpose": "College venue photo research and user approval ledger. Approved selections remain subject to source/license and exact venue verification before production use. Preserve no-crop presentation.",
   "entries": [
     {
       "league": "CBB",
@@ -15,7 +15,8 @@
       "license": "CC BY-SA 3.0",
       "note": "Women's basketball archive photo; inspect current court branding before approval.",
       "source": "https://commons.wikimedia.org/wiki/File:OSU_Womens_Basketball.jpg",
-      "status": "candidate-visual-review-pending"
+      "status": "user-approved-selection",
+      "productionVerification": "pending exact source image, license and venue verification"
     },
     {
       "league": "CBB",
@@ -32,7 +33,8 @@
       "license": "Public domain",
       "note": "Low resolution; seek a newer replacement before production approval.",
       "source": "https://commons.wikimedia.org/wiki/File:McKale_Center_(Upper_Deck).jpg",
-      "status": "candidate-visual-review-pending"
+      "status": "user-approved-selection",
+      "productionVerification": "pending exact source image, license and venue verification"
     },
     {
       "league": "CFB",
@@ -47,7 +49,8 @@
       "license": "CC BY-SA 4.0",
       "note": "Post-2023 renovation; game photograph.",
       "source": "https://commons.wikimedia.org/wiki/File:Reser_Stadium_viewed_from_the_South_Endzone%2C_September_16%2C_2023.jpg",
-      "status": "candidate-visual-review-pending"
+      "status": "user-approved-selection",
+      "productionVerification": "pending exact source image, license and venue verification"
     },
     {
       "league": "CFB",
@@ -60,7 +63,8 @@
       "license": "CC BY-SA 3.0",
       "note": "Historical stadium view; seek newer image.",
       "source": "https://commons.wikimedia.org/wiki/File:Arizona_Stadium_Wide_Angle.jpg",
-      "status": "candidate-visual-review-pending"
+      "status": "user-approved-selection",
+      "productionVerification": "pending exact source image, license and venue verification"
     },
     {
       "league": "CBB",
@@ -75,7 +79,8 @@
       "license": "CC0 1.0",
       "note": "Game interior, near 16:9.",
       "source": "https://commons.wikimedia.org/wiki/File:Cameron2018214.jpeg",
-      "status": "candidate-visual-review-pending"
+      "status": "user-approved-selection",
+      "productionVerification": "pending exact source image, license and venue verification"
     },
     {
       "league": "CBB",
@@ -90,7 +95,8 @@
       "license": "CC BY-SA 4.0",
       "note": "Men's game interior.",
       "source": "https://commons.wikimedia.org/wiki/File:Rupp_Arena%2C_Arkansas_at_Kentucky%2C_February_2023.jpg",
-      "status": "candidate-visual-review-pending"
+      "status": "user-approved-selection",
+      "productionVerification": "pending exact source image, license and venue verification"
     },
     {
       "league": "CBB",
@@ -107,7 +113,8 @@
       "license": "CC0 1.0",
       "note": "Low resolution; seek newer replacement.",
       "source": "https://commons.wikimedia.org/wiki/File:The-Yum-Center.jpg",
-      "status": "candidate-visual-review-pending"
+      "status": "user-approved-selection",
+      "productionVerification": "pending exact source image, license and venue verification"
     }
   ],
   "rejected": [
@@ -130,5 +137,10 @@
       "venue": "Mountain America Stadium",
       "reason": "Panorama located but field/interior composition and license still require visual verification."
     }
-  ]
+  ],
+  "coverageScope": {
+    "football": "All NCAA Division I football schools, FBS and FCS",
+    "basketball": "All NCAA Division I men's basketball schools",
+    "venuePolicy": "Resolve actual event venue, including neutral sites; never substitute a different venue. Retain archived photos and attribution; no crop."
+  }
 }
