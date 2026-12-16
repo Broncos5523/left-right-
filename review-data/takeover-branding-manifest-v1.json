@@ -848,8 +848,9 @@
         },
         "moniker": "Chiefs",
         "rally": {
-          "verified": false,
-          "source": null
+          "verified": true,
+          "source": "https://www.chiefs.com/news/chiefs-unveil-2026-limited-edition-red-thursday-flag-benefiting-ronald-mcdonald-house-kansas-city",
+          "notes": "Official team release uses Chiefs Kingdom; verified as team fan moniker."
         },
         "colors": {
           "primary": "#e31837",
@@ -868,7 +869,13 @@
             "label": "Kansas City Chiefs Alternate Logo 1967 - 1969",
             "reason": "Retired caricature; excluded from takeover review candidates. Keep looking for current suitable branding."
           }
-        ]
+        ],
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/162/Kansas-City-Chiefs-Logos/",
+          "alternateOrMascotRows": 2,
+          "result": "Vintage mascot artwork excluded; helmet drawing repeats the primary arrowhead.",
+          "teamSource": "https://www.chiefs.com/news/chiefs-unveil-2026-limited-edition-red-thursday-flag-benefiting-ronald-mcdonald-house-kansas-city"
+        }
       }
     },
     {
@@ -1652,6 +1659,12 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/carolina-panthers-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/174/Carolina-Panthers-Logos/",
+          "alternateOrMascotRows": 11,
+          "result": "Primary head plus wordmark lockups are not a second mark. Standalone facial-detail illustration listed by the archive is unverified.",
+          "teamSource": "https://www.panthers.com/news/panthers-introduce-refined-logo-6879729%26lang%3Den"
         }
       }
     },
@@ -3229,6 +3242,12 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/philadelphia-flyers-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/22/Philadelphia-Flyers-Logos/",
+          "alternateOrMascotRows": 3,
+          "result": "Archive alternates repeat the winged P in new colors, outlines or finishes; no distinct mark verified.",
+          "teamSource": "https://www.nhl.com/news/greatest-uniforms-1967-82-flyers-294360758"
         }
       }
     },
@@ -3983,16 +4002,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/228.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Orange athletic C",
+      "status": "research-candidate",
+      "rights": "Reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/clemson-tigers-alternate-logo/"
+        "https://sportslogohistory.com/clemson-tigers-alternate-logo/",
+        "https://www.sportslogos.net/logos/view/64334251977/Clemson-Tigers-Logo/1977/Alternate-Logo"
       ],
       "conference": "ACC",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/228/clemson-tigers",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -4025,6 +4045,21 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/clemson-tigers-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/643/Clemson-Tigers-Logos/",
+          "alternateOrMascotRows": 15,
+          "result": "Distinct reference to review; authority, rights and usable file format may still need verification."
+        },
+        "secondary": {
+          "label": "Orange athletic C",
+          "era": "1977 - present per archive; verify",
+          "image": "https://content.sportslogos.net/logos/30/643/full/3425_clemson_tigers-alternate-1977.png",
+          "source": "https://www.sportslogos.net/logos/view/64334251977/Clemson-Tigers-Logo/1977/Alternate-Logo",
+          "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
+          "officialCrossCheck": "https://clemsontigers.com/styleguide",
+          "permission": "Reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -4619,6 +4654,11 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/stanford-cardinal-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/854/Stanford-Cardinal-Logos/",
+          "alternateOrMascotRows": 8,
+          "result": "Checked; no qualifying distinct artwork selected in this pass."
         }
       }
     },
@@ -7654,16 +7694,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2633.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Smokey mascot mark",
+      "status": "research-candidate",
+      "rights": "Reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/tennessee-volunteers-alternate-logo/"
+        "https://sportslogohistory.com/tennessee-volunteers-alternate-logo/",
+        "https://tennessee.edu/about/divisions/communications/licensing/utk-licensing/"
       ],
       "conference": "SEC",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2633/tennessee-volunteers",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -7696,6 +7737,20 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/tennessee-volunteers-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/861/Tennessee-Volunteers-Logos/",
+          "alternateOrMascotRows": 0,
+          "result": "Distinct reference to review; authority, rights and usable file format may still need verification."
+        },
+        "secondary": {
+          "label": "Smokey mascot mark",
+          "era": "Current university licensing sheet",
+          "image": null,
+          "source": "https://tennessee.edu/about/divisions/communications/licensing/utk-licensing/",
+          "technical": "University links a separate Smokey art sheet. Standalone artwork and file format pending.",
+          "permission": "Reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -8235,6 +8290,11 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/north-texas-mean-green-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/782/North-Texas-Mean-Green-Logos/",
+          "alternateOrMascotRows": 8,
+          "result": "Checked; no qualifying distinct artwork selected in this pass."
         }
       }
     },
@@ -8287,6 +8347,11 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/rice-owls-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/813/Rice-Owls-Logos/",
+          "alternateOrMascotRows": 25,
+          "result": "Checked; no qualifying distinct artwork selected in this pass."
         }
       }
     },
@@ -8443,6 +8508,11 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/tulane-green-wave-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/877/Tulane-Green-Wave-Logos/",
+          "alternateOrMascotRows": 4,
+          "result": "Checked; no qualifying distinct artwork selected in this pass."
         }
       }
     },
@@ -9192,6 +9262,19 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/akron-zips-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/596/Akron-Zips-Logos/",
+          "alternateOrMascotRows": 10,
+          "result": "Distinct historical reference only; not counted without evidence of current or approved throwback use.",
+          "historicalOrRestrictedReference": {
+            "label": "Akron Zips Alternate Logo (2015 - 2021)",
+            "era": "2015 - 2021",
+            "image": "https://content.sportslogos.net/logos/30/596/full/akron_zips_logo_alternate_20152611.png",
+            "source": "https://www.sportslogos.net/logos/view/59661152014/Akron-Zips-Logo/2015/Alternate-Logo",
+            "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
+            "officialCrossCheck": null
+          }
         }
       }
     },
@@ -9202,16 +9285,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2050.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Charlie Cardinal head",
+      "status": "research-candidate",
+      "rights": "Reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/ball-state-cardinals-alternate-logo/"
+        "https://sportslogohistory.com/ball-state-cardinals-alternate-logo/",
+        "https://www.sportslogos.net/logos/view/61224202015/Ball-State-Cardinals-Logo/2015/Mascot-Logo"
       ],
       "conference": "MAC",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2050/ball-state-cardinals",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -9244,6 +9328,21 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/ball-state-cardinals-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/612/Ball-State-Cardinals-Logos/",
+          "alternateOrMascotRows": 5,
+          "result": "Distinct reference to review; authority, rights and usable file format may still need verification."
+        },
+        "secondary": {
+          "label": "Charlie Cardinal head",
+          "era": "2015 - present per archive; verify",
+          "image": "https://content.sportslogos.net/logos/30/612/full/ball_state_cardinals_logo_mascot_2015_sportslogosnet-2420.png",
+          "source": "https://www.sportslogos.net/logos/view/61224202015/Ball-State-Cardinals-Logo/2015/Mascot-Logo",
+          "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
+          "officialCrossCheck": "https://www.bsu.edu/-/media/www/departmentalcontent/businessaux/pdfs/ball-state-trademarks-and-logos-one-sheet_.pdf#page=1",
+          "permission": "Reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -9254,16 +9353,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/189.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Freddie Falcon full-body mascot",
+      "status": "research-candidate",
+      "rights": "Reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/bowling-green-falcons-alternate-logo/"
+        "https://sportslogohistory.com/bowling-green-falcons-alternate-logo/",
+        "https://www.sportslogos.net/logos/view/62012602006/Bowling-Green-Falcons-Logo/2014/Mascot-Logo"
       ],
       "conference": "MAC",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/189/bowling-green-falcons",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -9296,6 +9396,21 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/bowling-green-falcons-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/620/Bowling-Green-Falcons-Logos/",
+          "alternateOrMascotRows": 2,
+          "result": "Distinct reference to review; authority, rights and usable file format may still need verification."
+        },
+        "secondary": {
+          "label": "Freddie Falcon full-body mascot",
+          "era": "2014 - present per archive; verify",
+          "image": "https://content.sportslogos.net/logos/30/620/full/bowling_green_falcons_logo_mascot_20147338.png",
+          "source": "https://www.sportslogos.net/logos/view/62012602006/Bowling-Green-Falcons-Logo/2014/Mascot-Logo",
+          "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
+          "officialCrossCheck": null,
+          "permission": "Reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -9400,6 +9515,11 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/central-michigan-chippewas-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/636/Central-Michigan-Chippewas-Logos/",
+          "alternateOrMascotRows": 0,
+          "result": "Checked; no qualifying distinct artwork selected in this pass."
         }
       }
     },
@@ -9764,6 +9884,19 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/massachusetts-minutemen-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/887/Massachusetts-Minutemen-Logos/",
+          "alternateOrMascotRows": 2,
+          "result": "Distinct historical reference only; not counted without evidence of current or approved throwback use.",
+          "historicalOrRestrictedReference": {
+            "label": "Massachusetts Minutemen Mascot Logo (2003 - 2021)",
+            "era": "2003 - 2021",
+            "image": "https://content.sportslogos.net/logos/32/887/full/4713_massachusetts_minutemen-mascot-2003.png",
+            "source": "https://www.sportslogos.net/logos/view/88747132003/Massachusetts-Minutemen-Logo/2003/Mascot-Logo",
+            "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
+            "officialCrossCheck": null
+          }
         }
       }
     },
@@ -9878,16 +10011,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/62.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Classic Rainbow helmet stripe",
+      "status": "research-candidate",
+      "rights": "Reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/hawaii-warriors-alternate-logo/"
+        "https://sportslogohistory.com/hawaii-warriors-alternate-logo/",
+        "https://hawaiiathletics.com/news/2020/4/22/football-helmet-bracket-pick-your-favorite-uh-helmet"
       ],
       "conference": "Mountain West",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/62/hawaii-rainbow-warriors",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -9920,6 +10054,20 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/hawaii-warriors-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/696/Hawaii-Warriors-Logos/",
+          "alternateOrMascotRows": 0,
+          "result": "Distinct reference to review; authority, rights and usable file format may still need verification."
+        },
+        "secondary": {
+          "label": "Classic Rainbow helmet stripe",
+          "era": "1982–1998; revived 2014–2015",
+          "image": null,
+          "source": "https://hawaiiathletics.com/news/2020/4/22/football-helmet-bracket-pick-your-favorite-uh-helmet",
+          "technical": "University documents distinct throwback helmet artwork; clean standalone mark not located.",
+          "permission": "Reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -10180,6 +10328,11 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/san-jose-state-spartans-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/828/San-Jose-State-Spartans-Logos/",
+          "alternateOrMascotRows": 7,
+          "result": "Checked; no qualifying distinct artwork selected in this pass."
         }
       }
     },
@@ -10232,6 +10385,19 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/unlv-rebels-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/888/UNLV-Rebels-Logos/",
+          "alternateOrMascotRows": 6,
+          "result": "Distinct historical reference only; not counted without evidence of current or approved throwback use.",
+          "historicalOrRestrictedReference": {
+            "label": "UNLV Rebels Alternate Logo (2017 - 2018)",
+            "era": "2017 - 2018",
+            "image": "https://content.sportslogos.net/logos/35/888/full/unlv_rebels_logo_alternate_2017_sportslogosnet-8189.png",
+            "source": "https://www.sportslogos.net/logos/view/88881892017/UNLV-Rebels-Logo/2017/Alternate-Logo",
+            "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
+            "officialCrossCheck": null
+          }
         }
       }
     },
@@ -10398,16 +10564,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/36.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Sailor Aggie Ram",
+      "status": "research-candidate",
+      "rights": "Reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/colorado-state-rams-alternate-logo/"
+        "https://sportslogohistory.com/colorado-state-rams-alternate-logo/",
+        "https://csurams.com/documents/download/2025/1/31/ColoradoState_CV_06-03-24_26_.pdf#page=1"
       ],
       "conference": "Pac-12",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/36/colorado-state-rams",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -10440,6 +10607,20 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/colorado-state-rams-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/648/Colorado-State-Rams-Logos/",
+          "alternateOrMascotRows": 2,
+          "result": "Distinct reference to review; authority, rights and usable file format may still need verification."
+        },
+        "secondary": {
+          "label": "Sailor Aggie Ram",
+          "era": "Historic mark documented in official College Vault",
+          "image": null,
+          "source": "https://csurams.com/documents/download/2025/1/31/ColoradoState_CV_06-03-24_26_.pdf#page=1",
+          "technical": "Official archive art sheet; standalone artwork, current use, and display rights pending.",
+          "permission": "Reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -10544,6 +10725,19 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/oregon-state-beavers-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/798/Oregon-State-Beavers-Logos/",
+          "alternateOrMascotRows": 8,
+          "result": "Junior mascot illustration; not accepted as the standard alternate for game takeovers.",
+          "historicalOrRestrictedReference": {
+            "label": "Junior Benny mascot",
+            "era": "2015 - present per archive; verify",
+            "image": "https://content.sportslogos.net/logos/33/798/full/oregon_state_beavers_logo_mascot_20153348.png",
+            "source": "https://www.sportslogos.net/logos/view/79818372013/Oregon-State-Beavers-Logo/2015/Mascot-Logo",
+            "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
+            "officialCrossCheck": "https://communications.oregonstate.edu/trademark-licensing/guidelines/beaver-logo"
+          }
         }
       }
     },
@@ -10596,6 +10790,19 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/san-diego-state-aztecs-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/826/San-Diego-State-Aztecs-Logos/",
+          "alternateOrMascotRows": 2,
+          "result": "Distinct historical reference only; not counted without evidence of current or approved throwback use.",
+          "historicalOrRestrictedReference": {
+            "label": "San Diego State Aztecs Alternate Logo (1997 - 2002)",
+            "era": "1997 - 2002",
+            "image": "https://content.sportslogos.net/logos/34/826/full/san_diego_state_aztecs_logo_alternate_19975335.png",
+            "source": "https://www.sportslogos.net/logos/view/82614691997/San-Diego-State-Aztecs-Logo/1997/Alternate-Logo",
+            "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
+            "officialCrossCheck": null
+          }
         }
       }
     },
@@ -10710,16 +10917,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/265.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Butch T. Cougar full-body mascot",
+      "status": "research-candidate",
+      "rights": "Reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/washington-state-cougars-alternate-logo/"
+        "https://sportslogohistory.com/washington-state-cougars-alternate-logo/",
+        "https://www.sportslogos.net/logos/view/90515542003/Washington-State-Cougars-Logo/2003/Mascot-Logo"
       ],
       "conference": "Pac-12",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/265/washington-state-cougars",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -10752,6 +10960,21 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/washington-state-cougars-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/905/Washington-State-Cougars-Logos/",
+          "alternateOrMascotRows": 5,
+          "result": "Distinct reference to review; authority, rights and usable file format may still need verification."
+        },
+        "secondary": {
+          "label": "Butch T. Cougar full-body mascot",
+          "era": "2003 - present per archive; verify",
+          "image": "https://content.sportslogos.net/logos/35/905/full/1554_washington_state_cougars-mascot-2003.png",
+          "source": "https://www.sportslogos.net/logos/view/90515542003/Washington-State-Cougars-Logo/2003/Mascot-Logo",
+          "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
+          "officialCrossCheck": null,
+          "permission": "Reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -11009,6 +11232,19 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/georgia-state-panthers-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/689/Georgia-State-Panthers-Logos/",
+          "alternateOrMascotRows": 3,
+          "result": "Distinct historical reference only; not counted without evidence of current or approved throwback use.",
+          "historicalOrRestrictedReference": {
+            "label": "Georgia State Panthers Alternate Logo (2002 - 2009)",
+            "era": "2002 - 2009",
+            "image": "https://content.sportslogos.net/logos/31/689/full/georgia_state_panthers_logo_alternate_20028333.png",
+            "source": "https://www.sportslogos.net/logos/view/68921662002/Georgia-State-Panthers-Logo/2002/Alternate-Logo",
+            "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
+            "officialCrossCheck": null
+          }
         }
       }
     },
@@ -11018,17 +11254,19 @@
       "name": "James Madison",
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/256.png",
-      "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLogo": "https://content.sportslogos.net/logos/32/717/full/james_madison_dukes_logo_alternate_2017_sportslogosnet-5267.png",
+      "secondaryLabel": "Duke Dog with JMU lockup",
+      "status": "source-verified-review-only",
+      "rights": "Reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/james-madison-dukes-alternate-logo/"
+        "https://sportslogohistory.com/james-madison-dukes-alternate-logo/",
+        "https://jmusports.com/documents/download/2023/7/12/JMU_AthIdentity_Guide.pdf#page=11",
+        "https://www.sportslogos.net/logos/view/71752672017/James-Madison-Dukes-Logo/2017/Alternate-Logo"
       ],
       "conference": "Sun Belt",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/256/james-madison-dukes",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -11058,6 +11296,22 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/james-madison-dukes-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/717/James-Madison-Dukes-Logos/",
+          "alternateOrMascotRows": 2,
+          "result": "Distinct mark matched to university source for review; not a licensed production asset."
+        },
+        "secondary": {
+          "label": "Duke Dog with JMU lockup",
+          "era": "2017 athletics identity; Duke Dog named a secondary mark in JMU’s identity guide",
+          "image": "https://content.sportslogos.net/logos/32/717/full/james_madison_dukes_logo_alternate_2017_sportslogosnet-5267.png",
+          "source": "https://jmusports.com/documents/download/2023/7/12/JMU_AthIdentity_Guide.pdf#page=11",
+          "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed. No production-quality file verified.",
+          "officialCrossCheck": "https://jmusports.com/documents/download/2023/7/12/JMU_AthIdentity_Guide.pdf#page=11",
+          "archiveSource": "https://www.sportslogos.net/logos/view/71752672017/James-Madison-Dukes-Logo/2017/Alternate-Logo",
+          "permission": "Reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -11068,16 +11322,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/309.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Ragin’ Cajuns fleur-de-lis roundel",
+      "status": "research-candidate",
+      "rights": "Reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/louisiana-ragin-cajuns-alternate-logo/"
+        "https://sportslogohistory.com/louisiana-ragin-cajuns-alternate-logo/",
+        "https://www.sportslogos.net/logos/view/73281192018/Louisiana-Ragin-Cajuns-Logo/2018/Alternate-Logo"
       ],
       "conference": "Sun Belt",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/309/louisiana-ragin-cajuns",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -11107,6 +11362,21 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/louisiana-ragin-cajuns-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/732/Louisiana-Ragin-Cajuns-Logos/",
+          "alternateOrMascotRows": 15,
+          "result": "Distinct reference to review; authority, rights and usable file format may still need verification."
+        },
+        "secondary": {
+          "label": "Ragin’ Cajuns fleur-de-lis roundel",
+          "era": "2018 - present per archive; verify",
+          "image": "https://content.sportslogos.net/logos/32/732/full/louisiana_ragin_cajuns_logo_alternate_2018_sportslogosnet-8119.png",
+          "source": "https://www.sportslogos.net/logos/view/73281192018/Louisiana-Ragin-Cajuns-Logo/2018/Alternate-Logo",
+          "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
+          "officialCrossCheck": "https://ocm.louisiana.edu/sites/communicationsandmarketing/files/University-of-Louisiana-Lafayette-Brand-Guide.pdf#page=11",
+          "permission": "Reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -11117,16 +11387,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2348.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Bulldog head separate from the State-T",
+      "status": "research-candidate",
+      "rights": "Reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/louisiana-tech-bulldogs-alternate-logo/"
+        "https://sportslogohistory.com/louisiana-tech-bulldogs-alternate-logo/",
+        "https://latechsports.com/news/2008/6/18/Tech_Reveals_New_Athletics_Logos"
       ],
       "conference": "Sun Belt",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2348/louisiana-tech-bulldogs",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -11156,6 +11427,20 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/louisiana-tech-bulldogs-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/731/Louisiana-Tech-Bulldogs-Logos/",
+          "alternateOrMascotRows": 7,
+          "result": "Distinct reference to review; authority, rights and usable file format may still need verification."
+        },
+        "secondary": {
+          "label": "Bulldog head separate from the State-T",
+          "era": "Official 2008 brand rollout; 2021 art sheet for cross-check",
+          "image": null,
+          "source": "https://latechsports.com/news/2008/6/18/Tech_Reveals_New_Athletics_Logos",
+          "technical": "University release documents a distinct bulldog identity. Standalone artwork and current approved styling pending.",
+          "permission": "Reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -11205,6 +11490,11 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/marshall-thundering-herd-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/742/Marshall-Thundering-Herd-Logos/",
+          "alternateOrMascotRows": 31,
+          "result": "Checked; no qualifying distinct artwork selected in this pass."
         }
       }
     },
@@ -11215,16 +11505,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/295.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Big Blue mascot in motion",
+      "status": "research-candidate",
+      "rights": "Reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/old-dominion-monarchs-alternate-logo/"
+        "https://sportslogohistory.com/old-dominion-monarchs-alternate-logo/",
+        "https://www.sportslogos.net/logos/view/79549432016/Old-Dominion-Monarchs-Logo/2016/Mascot-Logo"
       ],
       "conference": "Sun Belt",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/295/old-dominion-monarchs",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -11254,6 +11545,21 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/old-dominion-monarchs-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/795/Old-Dominion-Monarchs-Logos/",
+          "alternateOrMascotRows": 12,
+          "result": "Distinct reference to review; authority, rights and usable file format may still need verification."
+        },
+        "secondary": {
+          "label": "Big Blue mascot in motion",
+          "era": "2016 - present per archive; verify",
+          "image": "https://content.sportslogos.net/logos/33/795/full/old_dominion_monarchs_logo_mascot_2016_sportslogosnet-4943.png",
+          "source": "https://www.sportslogos.net/logos/view/79549432016/Old-Dominion-Monarchs-Logo/2016/Mascot-Logo",
+          "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
+          "officialCrossCheck": "https://www.odu.edu/licensing/faq",
+          "permission": "Reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -11303,6 +11609,11 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/south-alabama-jaguars-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/833/South-Alabama-Jaguars-Logos/",
+          "alternateOrMascotRows": 6,
+          "result": "Checked; no qualifying distinct artwork selected in this pass."
         }
       }
     },
@@ -11313,16 +11624,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2572.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Seymour full-body mascot",
+      "status": "research-candidate",
+      "rights": "Reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/southern-miss-golden-eagles-alternate-logo/"
+        "https://sportslogohistory.com/southern-miss-golden-eagles-alternate-logo/",
+        "https://www.sportslogos.net/logos/view/84361892003/Southern-Miss-Golden-Eagles-Logo/2003/Mascot-Logo"
       ],
       "conference": "Sun Belt",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2572/southern-miss-golden-eagles",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -11352,6 +11664,21 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/southern-miss-golden-eagles-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/843/Southern-Miss-Golden-Eagles-Logos/",
+          "alternateOrMascotRows": 4,
+          "result": "Distinct reference to review; authority, rights and usable file format may still need verification."
+        },
+        "secondary": {
+          "label": "Seymour full-body mascot",
+          "era": "2003 - present per archive; verify",
+          "image": "https://content.sportslogos.net/logos/34/843/full/6189_southern_miss_golden_eagles-mascot-2003.png",
+          "source": "https://www.sportslogos.net/logos/view/84361892003/Southern-Miss-Golden-Eagles-Logo/2003/Mascot-Logo",
+          "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
+          "officialCrossCheck": null,
+          "permission": "Reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -11401,6 +11728,11 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/troy-trojans-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/876/Troy-Trojans-Logos/",
+          "alternateOrMascotRows": 6,
+          "result": "Checked; no qualifying distinct artwork selected in this pass."
         }
       }
     },
@@ -11450,6 +11782,19 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/louisiana-monroe-warhawks-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/733/Louisiana-Monroe-Warhawks-Logos/",
+          "alternateOrMascotRows": 8,
+          "result": "Distinct historical reference only; not counted without evidence of current or approved throwback use.",
+          "historicalOrRestrictedReference": {
+            "label": "Louisiana-Monroe Warhawks Mascot Logo (2006 - 2010)",
+            "era": "2006 - 2010",
+            "image": "https://content.sportslogos.net/logos/32/733/full/2775_louisiana-monroe_warhawks-misc-2006.png",
+            "source": "https://www.sportslogos.net/logos/view/73327752006/Louisiana-Monroe-Warhawks-Logo/2006/Mascot-Logo",
+            "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
+            "officialCrossCheck": null
+          }
         }
       }
     },
@@ -11587,6 +11932,11 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/uconn-huskies-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/884/UConn-Huskies-Logos/",
+          "alternateOrMascotRows": 7,
+          "result": "Checked; no qualifying distinct artwork selected in this pass."
         }
       }
     },
@@ -11639,6 +11989,11 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/cal-poly-mustangs-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/626/Cal-Poly-Mustangs-Logos/",
+          "alternateOrMascotRows": 0,
+          "result": "Checked; no qualifying distinct artwork selected in this pass."
         }
       }
     },
@@ -11691,6 +12046,19 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/eastern-washington-eagles-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/670/Eastern-Washington-Eagles-Logos/",
+          "alternateOrMascotRows": 1,
+          "result": "Distinct historical reference only; not counted without evidence of current or approved throwback use.",
+          "historicalOrRestrictedReference": {
+            "label": "Eastern Washington Eagles Mascot Logo (2005 - 2023)",
+            "era": "2005 - 2023",
+            "image": "https://content.sportslogos.net/logos/31/670/full/eastern_washington_eagles_logo_misc_2000sportslogosnet1562.png",
+            "source": "https://www.sportslogos.net/logos/view/67096712000/Eastern-Washington-Eagles-Logo/2005/Mascot-Logo",
+            "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
+            "officialCrossCheck": null
+          }
         }
       }
     },
@@ -11909,16 +12277,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2464.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Louie the Lumberjack full-body mascot",
+      "status": "research-candidate",
+      "rights": "Reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/northern-arizona-lumberjacks-alternate-logo/"
+        "https://sportslogohistory.com/northern-arizona-lumberjacks-alternate-logo/",
+        "https://www.sportslogos.net/logos/view/78418542020/Northern-Arizona-Lumberjacks-Logo/2020/Mascot-Logo"
       ],
       "conference": "Big Sky",
       "subdivision": "FCS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2464/northern-arizona-lumberjacks",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -11951,6 +12320,21 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/northern-arizona-lumberjacks-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/784/Northern-Arizona-Lumberjacks-Logos/",
+          "alternateOrMascotRows": 19,
+          "result": "Distinct reference to review; authority, rights and usable file format may still need verification."
+        },
+        "secondary": {
+          "label": "Louie the Lumberjack full-body mascot",
+          "era": "2020 - present per archive; verify",
+          "image": "https://content.sportslogos.net/logos/33/784/thumbs/78418542020.gif",
+          "source": "https://www.sportslogos.net/logos/view/78418542020/Northern-Arizona-Lumberjacks-Logo/2020/Mascot-Logo",
+          "technical": "150 × 100 archive thumbnail visually compared to project primary; display-ready original pending.",
+          "officialCrossCheck": "https://nauathletics.com/news/2014/4/25/4_25_2014_283.aspx",
+          "permission": "Reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -12107,6 +12491,11 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/southern-utah-thunderbirds-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/844/Southern-Utah-Thunderbirds-Logos/",
+          "alternateOrMascotRows": 5,
+          "result": "Checked; no qualifying distinct artwork selected in this pass."
         }
       }
     },
@@ -12117,16 +12506,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/302.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Gunrock mascot",
+      "status": "research-candidate",
+      "rights": "Reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/uc-davis-aggies-alternate-logo/"
+        "https://sportslogohistory.com/uc-davis-aggies-alternate-logo/",
+        "https://www.sportslogos.net/logos/view/183153922022/California-Davis-Aggies-Logo/2022/Mascot-Logo"
       ],
       "conference": "Big Sky",
       "subdivision": "FCS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/302/uc-davis-aggies",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -12159,6 +12549,21 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/uc-davis-aggies-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/1831/California-Davis-Aggies-Logos/",
+          "alternateOrMascotRows": 5,
+          "result": "Distinct reference to review; authority, rights and usable file format may still need verification."
+        },
+        "secondary": {
+          "label": "Gunrock mascot",
+          "era": "2022 - present per archive; verify",
+          "image": "https://content.sportslogos.net/logos/30/1831/thumbs/183153922022.gif",
+          "source": "https://www.sportslogos.net/logos/view/183153922022/California-Davis-Aggies-Logo/2022/Mascot-Logo",
+          "technical": "150 × 100 archive thumbnail visually compared to project primary; display-ready original pending.",
+          "officialCrossCheck": "https://ucdavisaggies.com/sports/2023/1/4/branding?path=saac",
+          "permission": "Reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -12312,6 +12717,19 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/albany-great-danes-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/818/Albany-Great-Danes-Logos/",
+          "alternateOrMascotRows": 5,
+          "result": "Distinct alternate reference, but vault/historical status and current suitability need university confirmation.",
+          "historicalOrRestrictedReference": {
+            "label": "Vault A with UAlbany banner",
+            "era": "2020 - present per archive; verify",
+            "image": "https://content.sportslogos.net/logos/30/818/thumbs/81875422020.gif",
+            "source": "https://www.sportslogos.net/logos/view/81875422020/Albany-Great-Danes-Logo/2020/Alternate-Logo",
+            "technical": "150 × 100 archive thumbnail visually compared to project primary; display-ready original pending.",
+            "officialCrossCheck": null
+          }
         }
       }
     },
@@ -12425,17 +12843,18 @@
       "name": "Elon",
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2210.png",
-      "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLogo": "https://eloncdn.blob.core.windows.net/eu3/sites/1805/2026/08/Elon_head_3c_cmyk.jpeg",
+      "secondaryLabel": "Phoenix mascot head",
+      "status": "source-verified-review-only",
+      "rights": "Reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/elon-phoenix-alternate-logo/"
+        "https://sportslogohistory.com/elon-phoenix-alternate-logo/",
+        "https://www.elon.edu/u/university-communications/brand/guide/athletics/"
       ],
       "conference": "CAA Football",
       "subdivision": "FCS",
       "research": {
-        "stage": "exception",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2210/elon-phoenix",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -12468,6 +12887,20 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/elon-phoenix-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/671/Elon-Phoenix-Logos/",
+          "alternateOrMascotRows": 3,
+          "result": "Distinct mark matched to university source for review; not a licensed production asset."
+        },
+        "secondary": {
+          "label": "Phoenix mascot head",
+          "era": "2026 identity guide",
+          "image": "https://eloncdn.blob.core.windows.net/eu3/sites/1805/2026/08/Elon_head_3c_cmyk.jpeg",
+          "source": "https://www.elon.edu/u/university-communications/brand/guide/athletics/",
+          "technical": "First-party JPEG reference, visually distinct from the block E. A transparent production SVG/PNG is not confirmed.",
+          "permission": "Reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -12520,6 +12953,19 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/hampton-pirates-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/693/Hampton-Pirates-Logos/",
+          "alternateOrMascotRows": 1,
+          "result": "Distinct historical reference only; not counted without evidence of current or approved throwback use.",
+          "historicalOrRestrictedReference": {
+            "label": "Hampton Pirates Alternate Logo (2012 - 2025)",
+            "era": "2012 - 2025",
+            "image": "https://content.sportslogos.net/logos/31/693/thumbs/hampton-pirates-alternate-logo-2012-9737-thumb.png",
+            "source": "https://www.sportslogos.net/logos/view/69316472007/Hampton-Pirates-Logo/2012/Alternate-Logo",
+            "technical": "150 × 100 archive thumbnail visually compared to project primary; display-ready original pending.",
+            "officialCrossCheck": null
+          }
         }
       }
     },
@@ -12841,16 +13287,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2619.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Interlocking SB",
+      "status": "research-candidate",
+      "rights": "Reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/stony-brook-seawolves-alternate-logo/"
+        "https://sportslogohistory.com/stony-brook-seawolves-alternate-logo/",
+        "https://www.sportslogos.net/logos/view/85810062008/Stony-Brook-Seawolves-Logo/2008/Alternate-Logo"
       ],
       "conference": "CAA Football",
       "subdivision": "FCS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2619/stony-brook-seawolves",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -12883,6 +13330,21 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/stony-brook-seawolves-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/858/Stony-Brook-Seawolves-Logos/",
+          "alternateOrMascotRows": 19,
+          "result": "Distinct reference to review; authority, rights and usable file format may still need verification."
+        },
+        "secondary": {
+          "label": "Interlocking SB",
+          "era": "2008 - present per archive; verify",
+          "image": "https://content.sportslogos.net/logos/34/858/thumbs/85810062008.gif",
+          "source": "https://www.sportslogos.net/logos/view/85810062008/Stony-Brook-Seawolves-Logo/2008/Alternate-Logo",
+          "technical": "150 × 100 archive thumbnail visually compared to project primary; display-ready original pending.",
+          "officialCrossCheck": null,
+          "permission": "Reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -13039,6 +13501,19 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/indiana-state-sycamores-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/710/Indiana-State-Sycamores-Logos/",
+          "alternateOrMascotRows": 9,
+          "result": "Distinct historical reference only; not counted without evidence of current or approved throwback use.",
+          "historicalOrRestrictedReference": {
+            "label": "Indiana State Sycamores Mascot Logo (2013 - 2020)",
+            "era": "2013 - 2020",
+            "image": "https://content.sportslogos.net/logos/32/710/thumbs/6901.gif",
+            "source": "https://www.sportslogos.net/logos/view/6901/Indiana-State-Sycamores-Logo/2013/Mascot-Logo",
+            "technical": "150 × 100 archive thumbnail visually compared to project primary; display-ready original pending.",
+            "officialCrossCheck": null
+          }
         }
       }
     },
@@ -13100,17 +13575,18 @@
       "name": "North Dakota",
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/155.png",
-      "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLogo": "https://campus.und.edu/brand/_files/images/logos/logosystem-athleticsecondary-2026-600x150.webp",
+      "secondaryLabel": "Fighting Hawk head without the ND ligature",
+      "status": "source-verified-review-only",
+      "rights": "Reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/north-dakota-fighting-hawks-alternate-logo/"
+        "https://sportslogohistory.com/north-dakota-fighting-hawks-alternate-logo/",
+        "https://campus.und.edu/brand/brand-assets/logo-system.html"
       ],
       "conference": "Missouri Valley",
       "subdivision": "FCS",
       "research": {
-        "stage": "exception",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/155/north-dakota-fighting-hawks",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -13143,6 +13619,20 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/north-dakota-fighting-hawks-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/2607/North-Dakota-Fighting-Hawks-Logos/",
+          "alternateOrMascotRows": 18,
+          "result": "Distinct mark matched to university source for review; not a licensed production asset."
+        },
+        "secondary": {
+          "label": "Fighting Hawk head without the ND ligature",
+          "era": "Current university branding",
+          "image": "https://campus.und.edu/brand/_files/images/logos/logosystem-athleticsecondary-2026-600x150.webp",
+          "source": "https://campus.und.edu/brand/brand-assets/logo-system.html",
+          "technical": "Official guide shows the secondary Hawk Head alongside a separate UND mark. No standalone file verified; licensing approval required.",
+          "permission": "Reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -13455,6 +13945,11 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/alabama-am-bulldogs-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/598/Alabama-AM-Bulldogs-Logos/",
+          "alternateOrMascotRows": 3,
+          "result": "Checked; no qualifying distinct artwork selected in this pass."
         }
       }
     },
@@ -13559,6 +14054,11 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/alcorn-state-braves-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/600/Alcorn-State-Braves-Logos/",
+          "alternateOrMascotRows": 4,
+          "result": "Checked; no qualifying distinct artwork selected in this pass."
         }
       }
     },
@@ -13762,6 +14262,11 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/grambling-state-tigers-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/692/Grambling-State-Tigers-Logos/",
+          "alternateOrMascotRows": 1,
+          "result": "Checked; no qualifying distinct artwork selected in this pass."
         }
       }
     },
@@ -13772,16 +14277,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2296.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Leaping tiger illustration",
+      "status": "research-candidate",
+      "rights": "Reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/jackson-state-tigers-alternate-logo/"
+        "https://sportslogohistory.com/jackson-state-tigers-alternate-logo/",
+        "https://www.sportslogos.net/logos/view/71446432011/Jackson-State-Tigers-Logo/2006/Alternate-Logo"
       ],
       "conference": "SWAC",
       "subdivision": "FCS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2296/jackson-state-tigers",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -13814,6 +14320,21 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/jackson-state-tigers-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/714/Jackson-State-Tigers-Logos/",
+          "alternateOrMascotRows": 2,
+          "result": "Distinct reference to review; authority, rights and usable file format may still need verification."
+        },
+        "secondary": {
+          "label": "Leaping tiger illustration",
+          "era": "2006 - present per archive; verify",
+          "image": "https://content.sportslogos.net/logos/32/714/full/4643_jackson_state_tigers-alternate-2011.png",
+          "source": "https://www.sportslogos.net/logos/view/71446432011/Jackson-State-Tigers-Logo/2006/Alternate-Logo",
+          "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
+          "officialCrossCheck": "https://www.jsums.edu/contractual/jsu-licensed-vendors/licensing-faqs/",
+          "permission": "Reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -13918,6 +14439,19 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/prairie-view-am-panthers-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "sportsLogosNet": {
+          "teamPage": "https://www.sportslogos.net/logos/list_by_team/806/Prairie-View-AM-Panthers-Logos/",
+          "alternateOrMascotRows": 1,
+          "result": "Distinct historical reference only; not counted without evidence of current or approved throwback use.",
+          "historicalOrRestrictedReference": {
+            "label": "Prairie View A&M Panthers Alternate Logo (2011 - 2015)",
+            "era": "2011 - 2015",
+            "image": "https://content.sportslogos.net/logos/33/806/full/9243_prairie_view_a&m_panthers-alternate-2011.png",
+            "source": "https://www.sportslogos.net/logos/view/80692432011/Prairie-View-AM-Panthers-Logo/2011/Alternate-Logo",
+            "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
+            "officialCrossCheck": null
+          }
         }
       }
     },
@@ -14051,10 +14585,10 @@
     },
     "CFB": {
       "total": 185,
-      "sourceVerified": 10,
-      "candidates": 127,
-      "unresolved": 13,
-      "exceptions": 35,
+      "sourceVerified": 13,
+      "candidates": 142,
+      "unresolved": 8,
+      "exceptions": 22,
       "officialPalettes": 2,
       "rightsCleared": 0,
       "ownerSelectedUploads": 0,
@@ -14263,5 +14797,14 @@
       "New Jersey: the 3-D pitchfork graphic did not match the team-confirmed alternate crest."
     ],
     "rightsRule": "No image copies rehosted; archive references and first-party corroboration only."
+  },
+  "sportsLogosNetCrossCheck": {
+    "asOf": "2026-12-15",
+    "source": "https://www.sportslogos.net/",
+    "teamPagesChecked": 48,
+    "candidatesAdded": 15,
+    "identityVerifiedReferencesAdded": 3,
+    "distinctReferenceStillMissing": 30,
+    "notes": "Matched gap rows to SportsLogos.Net team pages; thumbnails compared against the existing team primaries. Historical or unsuitable variants kept only as research notes. No rights-clearance or deployment."
   }
 }
