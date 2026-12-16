@@ -4672,16 +4672,18 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/24.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Vintage helmet block S without tree",
+      "status": "research-candidate",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/stanford-cardinal-alternate-logo/"
+        "https://sportslogohistory.com/stanford-cardinal-alternate-logo/",
+        "https://stanford_ftp.sidearmsports.com/custompages/old_site/pdf/m-footbl/2005guide182-208.pdf#page=25",
+        "https://identity.stanford.edu/visual-identity/stanford-logos/"
       ],
       "conference": "ACC",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/24/stanford-cardinal",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -4717,7 +4719,16 @@
           "alternateOrMascotRows": 8,
           "result": "Checked; no qualifying distinct artwork selected in this pass."
         },
-        "followUpAssessment": "Official guidelines reserve the block S with tree; the old tree-less version was not established as approved for current athletics review."
+        "secondary": {
+          "label": "Vintage helmet block S without tree",
+          "era": "Historical football design documented in the 2005 media guide",
+          "source": "https://stanford_ftp.sidearmsports.com/custompages/old_site/pdf/m-footbl/2005guide182-208.pdf#page=25",
+          "image": null,
+          "technical": "Historical reference only. The current brand standards use a block S with tree; no current approval, and no standalone asset verified.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false,
+          "supportingSource": "https://identity.stanford.edu/visual-identity/stanford-logos/"
+        }
       }
     },
     {
@@ -10414,16 +10425,18 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/23.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "1948 Gruff Spartan",
+      "status": "source-verified-review-only",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/san-jose-state-spartans-alternate-logo/"
+        "https://sportslogohistory.com/san-jose-state-spartans-alternate-logo/",
+        "https://sjsuspartans.com/news/2019/08/25/spartans-open-season-hosting-northern-colorado",
+        "https://news.sportslogos.net/2019/08/28/2019-20-college-football-uniform-season-preview/college/"
       ],
       "conference": "Mountain West",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/23/san-jose-state-spartans",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -10462,7 +10475,16 @@
           "alternateOrMascotRows": 7,
           "result": "Checked; no qualifying distinct artwork selected in this pass."
         },
-        "followUpAssessment": "Archive alternate wordmark lockups repeat the current Spartan helmet. No standalone distinct athletic mark confirmed."
+        "secondary": {
+          "label": "1948 Gruff Spartan",
+          "era": "1948 helmet decal revived for Retro Night in 2019",
+          "source": "https://sjsuspartans.com/news/2019/08/25/spartans-open-season-hosting-northern-colorado",
+          "image": null,
+          "technical": "Team confirms actual throwback use. Use only authentic blue/gold SJSU version, not Michigan State’s rendering; file rights pending.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false,
+          "supportingSource": "https://news.sportslogos.net/2019/08/28/2019-20-college-football-uniform-season-preview/college/"
+        }
       }
     },
     {
@@ -11356,16 +11378,18 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2247.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Slanted GSU football letters",
+      "status": "source-verified-review-only",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/georgia-state-panthers-alternate-logo/"
+        "https://sportslogohistory.com/georgia-state-panthers-alternate-logo/",
+        "https://georgiastatesports.com/news/2010/8/31/204971676.aspx",
+        "https://www.sportslogos.net/logos/view/eooyxzoe9if27wuecxnd0hf1a/Georgia-State-Panthers-Logo/2012/Wordmark-Logo"
       ],
       "conference": "Sun Belt",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2247/georgia-state-panthers",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -11409,7 +11433,16 @@
             "officialCrossCheck": null
           }
         },
-        "followUpAssessment": "Historic secondary panther variants found; current distinct team mark not verified from school sources."
+        "secondary": {
+          "label": "Slanted GSU football letters",
+          "era": "Inaugural 2010 helmet design and announced Homecoming throwback use in 2013",
+          "source": "https://georgiastatesports.com/news/2010/8/31/204971676.aspx",
+          "image": null,
+          "technical": "School documents GSU helmet lettering separately from the modern panther head. Current high-resolution asset and licensing not cleared.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false,
+          "supportingSource": "https://www.sportslogos.net/logos/view/eooyxzoe9if27wuecxnd0hf1a/Georgia-State-Panthers-Logo/2012/Wordmark-Logo"
+        }
       }
     },
     {
@@ -12164,16 +12197,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/13.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Musty the Mustang mark",
+      "status": "research-candidate",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/cal-poly-mustangs-alternate-logo/"
+        "https://sportslogohistory.com/cal-poly-mustangs-alternate-logo/",
+        "https://clubs.calpoly.edu/calpoly-branding"
       ],
       "conference": "Big Sky",
       "subdivision": "FCS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/13/cal-poly-mustangs",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -12212,7 +12246,15 @@
           "alternateOrMascotRows": 0,
           "result": "Checked; no qualifying distinct artwork selected in this pass."
         },
-        "followUpAssessment": "University mascot history establishes Musty, but not an exact licensed standalone athletics drawing."
+        "secondary": {
+          "label": "Musty the Mustang mark",
+          "era": "Listed by current university trademarks guidance",
+          "source": "https://clubs.calpoly.edu/calpoly-branding",
+          "image": null,
+          "technical": "University identifies a separate Musty logo. Exact approved drawing and standalone pixels still need verification.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
+        }
       }
     },
     {
@@ -12222,16 +12264,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/331.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Early Eagle illustration",
+      "status": "source-verified-review-only",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/eastern-washington-eagles-alternate-logo/"
+        "https://sportslogohistory.com/eastern-washington-eagles-alternate-logo/",
+        "https://www.ewu.edu/magazine/news/walk-through-the-decades/"
       ],
       "conference": "Big Sky",
       "subdivision": "FCS",
       "research": {
-        "stage": "exception",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/331/eastern-washington-eagles",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -12278,7 +12321,15 @@
             "officialCrossCheck": null
           }
         },
-        "followUpAssessment": "University documents Swoop as a mascot; exact archive drawing and current permitted use remain unmatched."
+        "secondary": {
+          "label": "Early Eagle illustration",
+          "era": "1970s/early Eagles era per university archives; exact year not assigned",
+          "source": "https://www.ewu.edu/magazine/news/walk-through-the-decades/",
+          "image": null,
+          "technical": "University archives label the early eagle artwork. Not a candidate for use as current branding unless explicitly approved. Standalone file pending.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
+        }
       }
     },
     {
@@ -14496,16 +14547,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2755.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Roaring tiger head",
+      "status": "source-verified-review-only",
+      "rights": "Review reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/grambling-state-tigers-alternate-logo/"
+        "https://sportslogohistory.com/grambling-state-tigers-alternate-logo/",
+        "https://gram.edu/aboutus/administration/advancement/licensing/docs/grambling%20logo%20sheet.pdf#page=1"
       ],
       "conference": "SWAC",
       "subdivision": "FCS",
       "research": {
-        "stage": "unresolved",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2755/grambling-tigers",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -14541,7 +14593,15 @@
           "alternateOrMascotRows": 1,
           "result": "Checked; no qualifying distinct artwork selected in this pass."
         },
-        "followUpAssessment": "Located university licensing art sheet; exact distinct non-primary athletics logo still not matched."
+        "secondary": {
+          "label": "Roaring tiger head",
+          "era": "University trademark art sheet; also used in 2024–era institutional materials",
+          "source": "https://gram.edu/aboutus/administration/advancement/licensing/docs/grambling%20logo%20sheet.pdf#page=1",
+          "image": null,
+          "technical": "University art sheet items 5–6 show the distinct logo, not the oval G. Standalone transparent file still pending.",
+          "permission": "Review reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
+        }
       }
     },
     {
@@ -14860,10 +14920,10 @@
     },
     "CFB": {
       "total": 185,
-      "sourceVerified": 23,
-      "candidates": 149,
-      "unresolved": 3,
-      "exceptions": 10,
+      "sourceVerified": 27,
+      "candidates": 151,
+      "unresolved": 0,
+      "exceptions": 7,
       "officialPalettes": 2,
       "rightsCleared": 0,
       "ownerSelectedUploads": 2,
@@ -15119,19 +15179,13 @@
   },
   "latestCollegeSourcePass": {
     "asOf": "2026-12-15",
-    "schoolOrArchiveReferencesAdded": 15,
-    "firstPartyMarkIdentityConfirmed": 10,
-    "candidates": 5,
+    "schoolOrArchiveReferencesAdded": 21,
+    "firstPartyMarkIdentityConfirmed": 14,
+    "candidates": 7,
     "withoutDistinctReference": [
-      "Stanford",
       "Central Michigan",
-      "San Jose State",
       "San Diego State",
-      "Georgia State",
-      "Cal Poly",
-      "Eastern Washington",
       "Alcorn State",
-      "Grambling State",
       "Prairie View A&M"
     ],
     "notes": "Verified denotes mark identity/role based on first-party documentation, not independent clearance of a standalone high-resolution asset. Historical marks identified as historical. Ten owner decisions unchanged. No board deployment."
