@@ -22,7 +22,7 @@ function mount(host,kind,e,duration,options){
  const alt=b.row?.secondaryLogo,review=g.ManCaveUpperReviewLogos===true;
  const rightAllowed=b.row?.cry&&alt&&alt!==b.row.primaryLogo&&(b.row.status==='production-approved'&&b.row.rights==='approved'||review&&b.row.status==='image-inspected-review-only');
  const logo=side==='top-right'?(rightAllowed?alt:null):b.logo,headline=side==='top-right'?b.row?.cry:labels[type];
- if(!logo||!headline||!b.primary||!b.secondary||!/^https:\/\//.test(logo))return ()=>{};
+ if(!logo||!headline||!b.primary||!b.secondary||!/^https:\/\//.test(logo))return null;
  const doc=host.ownerDocument,root=doc.createElement('div');root.className='tv '+(side==='top-right'?'right':'left');root.style.cssText='position:fixed;inset:0;width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;z-index:100000;pointer-events:none;--primary:'+b.primary+';--secondary:'+b.secondary;
  const shell=doc.createElement('div');shell.style.cssText='position:fixed;inset:0;z-index:100000;pointer-events:none';const shadow=shell.attachShadow({mode:'open'});const style=doc.createElement('style');style.textContent=css;shadow.append(style,root);
  root.insertAdjacentHTML('beforeend','<div class="effect"></div><div class="rail"></div><div class="branding"><img alt=""><h2></h2></div><div class="edge"></div>');
