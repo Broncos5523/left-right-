@@ -32,3 +32,13 @@ test('upper takeover engine uses a single eight-second event window',()=>{
  assert.equal((source.match(/\bconst fullDuration\s*=/g)||[]).length,1);
  assert.match(source,/Math\.min\(fullDuration,Math\.max\(0,start\+fullDuration-Date\.now\(\)\)\)/);
 });
+
+import {runInNewContext} from 'node:vm';
+test('unapproved secondary logo never reports a successful upper-right mount',()=>{
+ const window={ManCaveUpperSide:'top-right',ManCaveUpperGame:{league:'nfl'},ManCaveUpperBranding:{teams:[{league:'NFL',id:'DEN',cry:'BRONCOS COUNTRY',primaryLogo:'https://example.test/primary.png',secondaryLogo:'https://example.test/secondary.png',status:'image-inspected-review-only'}]},ManCaveTouchdownFX:{teams:{DEN:['Denver','FB4F14','002244']}}};
+ runInNewContext(readFileSync(new URL('../upper-takeover-render-review.js',import.meta.url),'utf8'),{window});
+ assert.equal(window.ManCaveUpperFX.mount({},'wing',{abbr:'DEN',logo:'https://example.test/primary.png',kind:'touchdown'},8000,{}),null);
+ const engine=readFileSync(new URL('../upper-takeover-engine-review.js',import.meta.url),'utf8');
+ assert.ok(engine.indexOf("if(typeof remove!=='function')")<engine.indexOf('showing=true;lastEvent=record.id'));
+ assert.match(engine,/diag\('withheld',record/);
+});
