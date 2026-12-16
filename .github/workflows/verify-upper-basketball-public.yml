@@ -1,0 +1,49 @@
+name: Verify public upper basketball transport
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/verify-upper-basketball-public.yml'
+      - 'upper-summary-feed.mjs'
+      - 'cloudflare/upper-tv/worker.mjs'
+      - 'scripts/test-upper-summary-transport.mjs'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run transport regression tests
+        run: node --test scripts/test-upper-summary-transport.mjs
+      - name: Probe public deployments and exact event
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          const cloud='https://man-cave-upper-basketball.broncos5523.workers.dev';
+          const pages='https://broncos5523.github.io/left-right-';
+          const id='401921737',cb='__upperSummary_probe';
+          const route=cloud+'/upper-tv/summary/cbb/'+id;
+          let failures=0;
+          async function probe(label,url,check,headers={}){
+            try {
+              const r=await fetch(url,{signal:AbortSignal.timeout(20000),headers,cache:'no-store'});
+              const body=await r.text();
+              console.log(label+': HTTP '+r.status+'; type='+r.headers.get('content-type')+'; CORS='+r.headers.get('access-control-allow-origin'));
+              if(!r.ok) throw Error('HTTP '+r.status+' '+body.slice(0,240));
+              check(body,r);
+              console.log(label+': PASS');
+            } catch(e){failures++;console.error(label+': '+e.message+' '+(e.cause?.code||''));}
+          }
+          function validate(d){if(String(d?.header?.id)!==id||!d?.header?.competitions?.length)throw Error('Wrong or missing event: '+JSON.stringify(d).slice(0,240));}
+          await probe('Worker health',cloud+'/health',b=>{if(JSON.parse(b).ok!==true)throw Error('Unhealthy worker')});
+          await probe('Worker JSON',route,(b,r)=>{validate(JSON.parse(b));if(r.headers.get('access-control-allow-origin')!=='https://broncos5523.github.io')throw Error('Missing expected CORS header')},{Origin:'https://broncos5523.github.io'});
+          await probe('Worker script',route+'?callback='+cb,b=>{if(!b.startsWith(cb+'(')||!b.endsWith(');'))throw Error('Script transport not deployed');validate(JSON.parse(b.slice(cb.length+1,-2)))});
+          await probe('Direct ESPN', 'https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event='+id,b=>validate(JSON.parse(b)));
+          await probe('GitHub Pages loader',pages+'/upper-summary-feed.mjs?verify='+Date.now(),b=>{if(!b.includes('worker JSON: ')||!b.includes('Shared feed stale'))throw Error('Revised loader not deployed')});
+          process.exitCode=failures?1:0;
+          JS
