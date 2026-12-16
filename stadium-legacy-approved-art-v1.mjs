@@ -1975,11 +1975,15 @@ export const legacyVenues=[
   "league": "MLB",
   "team": "Arizona Diamondbacks",
   "abbr": "ARI",
-  "venue": null,
+  "venue": "Chase Field",
   "city": null,
   "file": "ARI.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/ARI.webp",
-  "blob": "b5a100b1ef4a7ad61bbf2389d6173fad283f47fd"
+  "blob": "b5a100b1ef4a7ad61bbf2389d6173fad283f47fd",
+  "aliases": [
+   "Bank One Ballpark"
+  ],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
@@ -1995,241 +1999,312 @@ export const legacyVenues=[
   "league": "MLB",
   "team": "Atlanta Braves",
   "abbr": "ATL",
-  "venue": null,
+  "venue": "Truist Park",
   "city": null,
   "file": "ATL.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/ATL.webp",
-  "blob": "85d2fa6a1b8735ec6d6f74f55144ada81155ca63"
+  "blob": "85d2fa6a1b8735ec6d6f74f55144ada81155ca63",
+  "aliases": [
+   "SunTrust Park"
+  ],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "Baltimore Orioles",
   "abbr": "BAL",
-  "venue": null,
+  "venue": "Oriole Park at Camden Yards",
   "city": null,
   "file": "BAL.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/BAL.webp",
-  "blob": "ab38e8c9c5c2d77071f1fcf33ba315718c9d7384"
+  "blob": "ab38e8c9c5c2d77071f1fcf33ba315718c9d7384",
+  "aliases": [
+   "Camden Yards"
+  ],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "Boston Red Sox",
   "abbr": "BOS",
-  "venue": null,
+  "venue": "Fenway Park",
   "city": null,
   "file": "BOS.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/BOS.webp",
-  "blob": "70ba11d0518cf0da8f002f9766397624bbe33337"
+  "blob": "70ba11d0518cf0da8f002f9766397624bbe33337",
+  "aliases": [],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "Chicago Cubs",
   "abbr": "CHC",
-  "venue": null,
+  "venue": "Wrigley Field",
   "city": null,
   "file": "CHC.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/CHC.webp",
-  "blob": "52588688e2131f44189701c16f7d0cf06f5ba8d6"
+  "blob": "52588688e2131f44189701c16f7d0cf06f5ba8d6",
+  "aliases": [],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "Chicago White Sox",
   "abbr": "CHW",
-  "venue": null,
+  "venue": "Rate Field",
   "city": null,
   "file": "CHW.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/CHW.webp",
-  "blob": "6cae1ab2944ea7989ca27eb226da95f4705dc489"
+  "blob": "6cae1ab2944ea7989ca27eb226da95f4705dc489",
+  "aliases": [
+   "Guaranteed Rate Field",
+   "U.S. Cellular Field"
+  ],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "Cincinnati Reds",
   "abbr": "CIN",
-  "venue": null,
+  "venue": "Great American Ball Park",
   "city": null,
   "file": "CIN.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/CIN.webp",
-  "blob": "a2037174c8160e069065a13ce481807c4d180cc1"
+  "blob": "a2037174c8160e069065a13ce481807c4d180cc1",
+  "aliases": [],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "Cleveland Guardians",
   "abbr": "CLE",
-  "venue": null,
+  "venue": "Progressive Field",
   "city": null,
   "file": "CLE.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/CLE.webp",
-  "blob": "073d704d1d63bf25e32067bb3fd43e960a3c2c3b"
+  "blob": "073d704d1d63bf25e32067bb3fd43e960a3c2c3b",
+  "aliases": [
+   "Jacobs Field"
+  ],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "Colorado Rockies",
   "abbr": "COL",
-  "venue": null,
+  "venue": "Coors Field",
   "city": null,
   "file": "COL.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/COL.webp",
-  "blob": "bdb4ccaf45753dc34fe629b254d0a0d32bda3d4c"
+  "blob": "bdb4ccaf45753dc34fe629b254d0a0d32bda3d4c",
+  "aliases": [],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "Detroit Tigers",
   "abbr": "DET",
-  "venue": null,
+  "venue": "Comerica Park",
   "city": null,
   "file": "DET.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/DET.webp",
-  "blob": "fcd69946b7bc124fc4118d75d30057536a76e92a"
+  "blob": "fcd69946b7bc124fc4118d75d30057536a76e92a",
+  "aliases": [],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "Houston Astros",
   "abbr": "HOU",
-  "venue": null,
+  "venue": "Daikin Park",
   "city": null,
   "file": "HOU.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/HOU.webp",
-  "blob": "233bc15102872d0eaa3c82736b1f9a31931ca5fd"
+  "blob": "233bc15102872d0eaa3c82736b1f9a31931ca5fd",
+  "aliases": [
+   "Minute Maid Park",
+   "Enron Field"
+  ],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "Kansas City Royals",
   "abbr": "KC",
-  "venue": null,
+  "venue": "Kauffman Stadium",
   "city": null,
   "file": "KC.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/KC.webp",
-  "blob": "3410045109466067de1a3a8ee661b99520c70216"
+  "blob": "3410045109466067de1a3a8ee661b99520c70216",
+  "aliases": [],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "Los Angeles Angels",
   "abbr": "LAA",
-  "venue": null,
+  "venue": "Angel Stadium",
   "city": null,
   "file": "LAA.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/LAA.webp",
-  "blob": "69720208ca6bb50eb45f74b11f77414839e1183e"
+  "blob": "69720208ca6bb50eb45f74b11f77414839e1183e",
+  "aliases": [
+   "Angel Stadium of Anaheim"
+  ],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "Los Angeles Dodgers",
   "abbr": "LAD",
-  "venue": null,
+  "venue": "Dodger Stadium",
   "city": null,
   "file": "LAD.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/LAD.webp",
-  "blob": "53f77260a5940b0b00c053bd8ec90e42058793a7"
+  "blob": "53f77260a5940b0b00c053bd8ec90e42058793a7",
+  "aliases": [],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "Miami Marlins",
   "abbr": "MIA",
-  "venue": null,
+  "venue": "loanDepot park",
   "city": null,
   "file": "MIA.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/MIA.webp",
-  "blob": "819eaef32c27be82ff23a80defa01b4392906bed"
+  "blob": "819eaef32c27be82ff23a80defa01b4392906bed",
+  "aliases": [
+   "Marlins Park"
+  ],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "Milwaukee Brewers",
   "abbr": "MIL",
-  "venue": null,
+  "venue": "American Family Field",
   "city": null,
   "file": "MIL.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/MIL.webp",
-  "blob": "861dd2559bfb7d287147d739c848255e246ba962"
+  "blob": "861dd2559bfb7d287147d739c848255e246ba962",
+  "aliases": [
+   "Miller Park"
+  ],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "Minnesota Twins",
   "abbr": "MIN",
-  "venue": null,
+  "venue": "Target Field",
   "city": null,
   "file": "MIN.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/MIN.webp",
-  "blob": "a5031701eba4fd3aab2251e0532272d5c4a2224e"
+  "blob": "a5031701eba4fd3aab2251e0532272d5c4a2224e",
+  "aliases": [],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "New York Mets",
   "abbr": "NYM",
-  "venue": null,
+  "venue": "Citi Field",
   "city": null,
   "file": "NYM.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/NYM.webp",
-  "blob": "dabbe7cbdfa29d094ad1b2e152b27828307299d3"
+  "blob": "dabbe7cbdfa29d094ad1b2e152b27828307299d3",
+  "aliases": [],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "New York Yankees",
   "abbr": "NYY",
-  "venue": null,
+  "venue": "Yankee Stadium",
   "city": null,
   "file": "NYY.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/NYY.webp",
-  "blob": "f280d887e5e863ad4a8fb0e0030d1d71bf7793ae"
+  "blob": "f280d887e5e863ad4a8fb0e0030d1d71bf7793ae",
+  "aliases": [],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "Philadelphia Phillies",
   "abbr": "PHI",
-  "venue": null,
+  "venue": "Citizens Bank Park",
   "city": null,
   "file": "PHI.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/PHI.webp",
-  "blob": "bc1dcce3cd1c328a571a452b1ad2ffa1b7a17a86"
+  "blob": "bc1dcce3cd1c328a571a452b1ad2ffa1b7a17a86",
+  "aliases": [],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "Pittsburgh Pirates",
   "abbr": "PIT",
-  "venue": null,
+  "venue": "PNC Park",
   "city": null,
   "file": "PIT.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/PIT.webp",
-  "blob": "f97a7c33a98a70ef8d4adaf34bc1c4ebdc172853"
+  "blob": "f97a7c33a98a70ef8d4adaf34bc1c4ebdc172853",
+  "aliases": [],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "San Diego Padres",
   "abbr": "SD",
-  "venue": null,
+  "venue": "Petco Park",
   "city": null,
   "file": "SD.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/SD.webp",
-  "blob": "85497b717e069abffd9acc7137f761fad08fb611"
+  "blob": "85497b717e069abffd9acc7137f761fad08fb611",
+  "aliases": [],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "San Francisco Giants",
   "abbr": "SF",
-  "venue": null,
+  "venue": "Oracle Park",
   "city": null,
   "file": "SF.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/SF.webp",
-  "blob": "865314828a9689d89bbcba674b249e9f4f03173e"
+  "blob": "865314828a9689d89bbcba674b249e9f4f03173e",
+  "aliases": [
+   "AT&T Park",
+   "Pacific Bell Park"
+  ],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "Seattle Mariners",
   "abbr": "SEA",
-  "venue": null,
+  "venue": "T-Mobile Park",
   "city": null,
   "file": "SEA.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/SEA.webp",
-  "blob": "e8376b2006eb3d438a2605f81b2a3111f38fd293"
+  "blob": "e8376b2006eb3d438a2605f81b2a3111f38fd293",
+  "aliases": [
+   "Safeco Field"
+  ],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "St. Louis Cardinals",
   "abbr": "STL",
-  "venue": null,
+  "venue": "Busch Stadium",
   "city": null,
   "file": "STL.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/STL.webp",
-  "blob": "6045bf62b563550458d8f986142640bce9ff75cc"
+  "blob": "6045bf62b563550458d8f986142640bce9ff75cc",
+  "aliases": [],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
@@ -2245,31 +2320,39 @@ export const legacyVenues=[
   "league": "MLB",
   "team": "Texas Rangers",
   "abbr": "TEX",
-  "venue": null,
+  "venue": "Globe Life Field",
   "city": null,
   "file": "TEX.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/TEX.webp",
-  "blob": "c71b27f57ab40bde372fb988577935f38a83ff34"
+  "blob": "c71b27f57ab40bde372fb988577935f38a83ff34",
+  "aliases": [],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "Toronto Blue Jays",
   "abbr": "TOR",
-  "venue": null,
+  "venue": "Rogers Centre",
   "city": null,
   "file": "TOR.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/TOR.webp",
-  "blob": "5dcddb59896d0f706d0a23d5ad95b9ccc63dc96e"
+  "blob": "5dcddb59896d0f706d0a23d5ad95b9ccc63dc96e",
+  "aliases": [
+   "SkyDome"
+  ],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "MLB",
   "team": "Washington Nationals",
   "abbr": "WSH",
-  "venue": null,
+  "venue": "Nationals Park",
   "city": null,
   "file": "WSH.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/WSH.webp",
-  "blob": "b63bac4a11965d76eb2f335e75469d1e84850af8"
+  "blob": "b63bac4a11965d76eb2f335e75469d1e84850af8",
+  "aliases": [],
+  "venueEvidence": "existing team-to-ballpark catalog crosswalk; legacy artwork team approval, not independent photo verification"
  },
  {
   "league": "NBA",
@@ -2893,4 +2976,4 @@ export const legacyVenues=[
  }
 ];
 const norm=s=>String(s||'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
-export function legacyVenue(league,venue,city,abbr){if(!norm(venue))return null;const hits=legacyVenues.filter(x=>x.league===league&&x.venue&&norm(x.venue)===norm(venue)&&(!city||!x.city||norm(x.city)===norm(city)));if(!hits.length)return null;const match=hits.find(x=>norm(x.abbr)===norm(abbr));const unique=hits.length===1?hits[0]:match;return unique?{...unique,kind:'legacy-artwork',url:'https://raw.githubusercontent.com/Broncos5523/Live-Game-Field-/'+legacyRevision+'/'+unique.path}:null;}
+export function legacyVenue(league,venue,city,abbr){if(!norm(venue))return null;const hits=legacyVenues.filter(x=>x.league===league&&x.venue&&[x.venue,...(x.aliases||[])].some(v=>norm(v)===norm(venue))&&(!city||!x.city||norm(x.city)===norm(city)));if(!hits.length)return null;const match=hits.find(x=>norm(x.abbr)===norm(abbr));const unique=hits.length===1?hits[0]:match;return unique?{...unique,kind:'legacy-artwork',url:'https://raw.githubusercontent.com/Broncos5523/Live-Game-Field-/'+legacyRevision+'/'+unique.path}:null;}
