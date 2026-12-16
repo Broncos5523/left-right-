@@ -13,5 +13,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check h.mjs && node --check custom-scenes-controller.js && node --check upper-tv-input-ui.mjs
+      - run: node --check h.mjs && node --check custom-scenes-controller.js && node --check upper-tv-input-ui.mjs && node --check game-wall-v47-games-cloudflare.js
       - run: node --test tests/upper-tv-input.test.mjs
