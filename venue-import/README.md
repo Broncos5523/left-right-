@@ -1,0 +1,1 @@
+Upload the two exact CFB_recovery_1.zip and CFB_recovery_2.zip files into this folder on cfb-venue-recovery. The isolated workflow checks the SHA-256 of both archives, matches the 86 approved filenames, and imports without changing image bytes. Utah State remains excluded. Main is not changed until the validated recovery is reviewed and merged.\n

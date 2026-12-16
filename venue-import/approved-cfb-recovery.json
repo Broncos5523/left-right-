@@ -1,0 +1,870 @@
+{
+  "approved_count": 86,
+  "excluded": "USU.webp",
+  "packages": {
+    "CFB_recovery_1.zip": "50f447528f31096710a2cd27e7ad43b21e51f5e792bed78d78ada2e5c6c48f29",
+    "CFB_recovery_2.zip": "d15d75ef8e04792e519848b069d8e645627705d2d3d0a7baf6da46b77283aa48"
+  },
+  "records": [
+    {
+      "league": "CFB",
+      "team": "Boston College",
+      "abbr": "BC",
+      "venue": "Alumni Stadium",
+      "city": "Chestnut Hill, MA",
+      "file": "BC.webp",
+      "path": "assets/stadium-approved/legacy/CFB/BC.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "California",
+      "abbr": "CAL",
+      "venue": "California Memorial Stadium",
+      "city": "Berkeley, CA",
+      "file": "CAL.webp",
+      "path": "assets/stadium-approved/legacy/CFB/CAL.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Clemson",
+      "abbr": "CLEM",
+      "venue": "Memorial Stadium",
+      "city": "Clemson, SC",
+      "file": "CLEM.webp",
+      "path": "assets/stadium-approved/legacy/CFB/CLEM.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Duke",
+      "abbr": "DUKE",
+      "venue": "Wallace Wade Stadium",
+      "city": "Durham, NC",
+      "file": "DUKE.webp",
+      "path": "assets/stadium-approved/legacy/CFB/DUKE.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Florida State",
+      "abbr": "FSU",
+      "venue": "Doak S. Campbell Stadium",
+      "city": "Tallahassee, FL",
+      "file": "FSU.webp",
+      "path": "assets/stadium-approved/legacy/CFB/FSU.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Georgia Tech",
+      "abbr": "GT",
+      "venue": "Bobby Dodd Stadium at Hyundai Field",
+      "city": "Atlanta, GA",
+      "file": "GT.webp",
+      "path": "assets/stadium-approved/legacy/CFB/GT.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Louisville",
+      "abbr": "LOU",
+      "venue": "L&N Federal Credit Union Stadium",
+      "city": "Louisville, KY",
+      "file": "LOU.webp",
+      "path": "assets/stadium-approved/legacy/CFB/LOU.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Miami",
+      "abbr": "MIA",
+      "venue": "Hard Rock Stadium",
+      "city": "Miami Gardens, FL",
+      "file": "MIA.webp",
+      "path": "assets/stadium-approved/legacy/CFB/MIA.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "NC State",
+      "abbr": "NCST",
+      "venue": "Carter-Finley Stadium",
+      "city": "Raleigh, NC",
+      "file": "NCST.webp",
+      "path": "assets/stadium-approved/legacy/CFB/NCST.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "North Carolina",
+      "abbr": "UNC",
+      "venue": "Kenan Memorial Stadium",
+      "city": "Chapel Hill, NC",
+      "file": "UNC.webp",
+      "path": "assets/stadium-approved/legacy/CFB/UNC.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Pitt",
+      "abbr": "PITT",
+      "venue": "Acrisure Stadium",
+      "city": "Pittsburgh, PA",
+      "file": "PITT.webp",
+      "path": "assets/stadium-approved/legacy/CFB/PITT.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "SMU",
+      "abbr": "SMU",
+      "venue": "Gerald J. Ford Stadium",
+      "city": "Dallas, TX",
+      "file": "SMU.webp",
+      "path": "assets/stadium-approved/legacy/CFB/SMU.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Stanford",
+      "abbr": "STAN",
+      "venue": "Stanford Stadium",
+      "city": "Stanford, CA",
+      "file": "STAN.webp",
+      "path": "assets/stadium-approved/legacy/CFB/STAN.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Syracuse",
+      "abbr": "SYR",
+      "venue": "JMA Wireless Dome",
+      "city": "Syracuse, NY",
+      "file": "SYR.webp",
+      "path": "assets/stadium-approved/legacy/CFB/SYR.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Virginia",
+      "abbr": "UVA",
+      "venue": "Scott Stadium",
+      "city": "Charlottesville, VA",
+      "file": "UVA.webp",
+      "path": "assets/stadium-approved/legacy/CFB/UVA.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Virginia Tech",
+      "abbr": "VT",
+      "venue": "Lane Stadium",
+      "city": "Blacksburg, VA",
+      "file": "VT.webp",
+      "path": "assets/stadium-approved/legacy/CFB/VT.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Wake Forest",
+      "abbr": "WAKE",
+      "venue": "Allegacy Federal Credit Union Stadium",
+      "city": "Winston-Salem, NC",
+      "file": "WAKE.webp",
+      "path": "assets/stadium-approved/legacy/CFB/WAKE.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Arizona",
+      "abbr": "ARIZ",
+      "venue": "Arizona Stadium",
+      "city": "Tucson, AZ",
+      "file": "ARIZ.webp",
+      "path": "assets/stadium-approved/legacy/CFB/ARIZ.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Arizona State",
+      "abbr": "ASU",
+      "venue": "Mountain America Stadium",
+      "city": "Tempe, AZ",
+      "file": "ASU.webp",
+      "path": "assets/stadium-approved/legacy/CFB/ASU.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Baylor",
+      "abbr": "BAY",
+      "venue": "McLane Stadium",
+      "city": "Waco, TX",
+      "file": "BAY.webp",
+      "path": "assets/stadium-approved/legacy/CFB/BAY.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "BYU",
+      "abbr": "BYU",
+      "venue": "LaVell Edwards Stadium",
+      "city": "Provo, UT",
+      "file": "BYU.webp",
+      "path": "assets/stadium-approved/legacy/CFB/BYU.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Cincinnati",
+      "abbr": "CIN",
+      "venue": "Nippert Stadium",
+      "city": "Cincinnati, OH",
+      "file": "CIN.webp",
+      "path": "assets/stadium-approved/legacy/CFB/CIN.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Colorado",
+      "abbr": "COLO",
+      "venue": "Folsom Field",
+      "city": "Boulder, CO",
+      "file": "COLO.webp",
+      "path": "assets/stadium-approved/legacy/CFB/COLO.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Houston",
+      "abbr": "HOU",
+      "venue": "TDECU Stadium",
+      "city": "Houston, TX",
+      "file": "HOU.webp",
+      "path": "assets/stadium-approved/legacy/CFB/HOU.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Iowa State",
+      "abbr": "ISU",
+      "venue": "Jack Trice Stadium",
+      "city": "Ames, IA",
+      "file": "ISU.webp",
+      "path": "assets/stadium-approved/legacy/CFB/ISU.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Kansas",
+      "abbr": "KU",
+      "venue": "David Booth Kansas Memorial Stadium",
+      "city": "Lawrence, KS",
+      "file": "KU.webp",
+      "path": "assets/stadium-approved/legacy/CFB/KU.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Kansas State",
+      "abbr": "KSU",
+      "venue": "Bill Snyder Family Stadium",
+      "city": "Manhattan, KS",
+      "file": "KSU.webp",
+      "path": "assets/stadium-approved/legacy/CFB/KSU.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Oklahoma State",
+      "abbr": "OKST",
+      "venue": "Boone Pickens Stadium",
+      "city": "Stillwater, OK",
+      "file": "OKST.webp",
+      "path": "assets/stadium-approved/legacy/CFB/OKST.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "TCU",
+      "abbr": "TCU",
+      "venue": "Amon G. Carter Stadium",
+      "city": "Fort Worth, TX",
+      "file": "TCU.webp",
+      "path": "assets/stadium-approved/legacy/CFB/TCU.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Texas Tech",
+      "abbr": "TTU",
+      "venue": "Jones AT&T Stadium",
+      "city": "Lubbock, TX",
+      "file": "TTU.webp",
+      "path": "assets/stadium-approved/legacy/CFB/TTU.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "UCF",
+      "abbr": "UCF",
+      "venue": "FBC Mortgage Stadium",
+      "city": "Orlando, FL",
+      "file": "UCF.webp",
+      "path": "assets/stadium-approved/legacy/CFB/UCF.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "West Virginia",
+      "abbr": "WVU",
+      "venue": "Milan Puskar Stadium",
+      "city": "Morgantown, WV",
+      "file": "WVU.webp",
+      "path": "assets/stadium-approved/legacy/CFB/WVU.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Alabama",
+      "abbr": "ALA",
+      "venue": "Bryant-Denny Stadium",
+      "city": "Tuscaloosa, AL",
+      "file": "ALA.webp",
+      "path": "assets/stadium-approved/legacy/CFB/ALA.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Arkansas",
+      "abbr": "ARK",
+      "venue": "Donald W. Reynolds Razorback Stadium",
+      "city": "Fayetteville, AR",
+      "file": "ARK.webp",
+      "path": "assets/stadium-approved/legacy/CFB/ARK.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Auburn",
+      "abbr": "AUB",
+      "venue": "Jordan-Hare Stadium",
+      "city": "Auburn, AL",
+      "file": "AUB.webp",
+      "path": "assets/stadium-approved/legacy/CFB/AUB.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Florida",
+      "abbr": "FLA",
+      "venue": "Ben Hill Griffin Stadium",
+      "city": "Gainesville, FL",
+      "file": "FLA.webp",
+      "path": "assets/stadium-approved/legacy/CFB/FLA.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Georgia",
+      "abbr": "UGA",
+      "venue": "Sanford Stadium",
+      "city": "Athens, GA",
+      "file": "UGA.webp",
+      "path": "assets/stadium-approved/legacy/CFB/UGA.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Kentucky",
+      "abbr": "UK",
+      "venue": "Kroger Field",
+      "city": "Lexington, KY",
+      "file": "UK.webp",
+      "path": "assets/stadium-approved/legacy/CFB/UK.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "LSU",
+      "abbr": "LSU",
+      "venue": "Tiger Stadium",
+      "city": "Baton Rouge, LA",
+      "file": "LSU.webp",
+      "path": "assets/stadium-approved/legacy/CFB/LSU.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Mississippi State",
+      "abbr": "MSST",
+      "venue": "Davis Wade Stadium",
+      "city": "Starkville, MS",
+      "file": "MSST.webp",
+      "path": "assets/stadium-approved/legacy/CFB/MSST.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Missouri",
+      "abbr": "MIZ",
+      "venue": "Faurot Field",
+      "city": "Columbia, MO",
+      "file": "MIZ.webp",
+      "path": "assets/stadium-approved/legacy/CFB/MIZ.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Oklahoma",
+      "abbr": "OU",
+      "venue": "Gaylord Family Oklahoma Memorial Stadium",
+      "city": "Norman, OK",
+      "file": "OU.webp",
+      "path": "assets/stadium-approved/legacy/CFB/OU.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Ole Miss",
+      "abbr": "MISS",
+      "venue": "Vaught-Hemingway Stadium",
+      "city": "Oxford, MS",
+      "file": "MISS.webp",
+      "path": "assets/stadium-approved/legacy/CFB/MISS.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "South Carolina",
+      "abbr": "SC",
+      "venue": "Williams-Brice Stadium",
+      "city": "Columbia, SC",
+      "file": "SC.webp",
+      "path": "assets/stadium-approved/legacy/CFB/SC.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Tennessee",
+      "abbr": "TENN",
+      "venue": "Neyland Stadium",
+      "city": "Knoxville, TN",
+      "file": "TENN.webp",
+      "path": "assets/stadium-approved/legacy/CFB/TENN.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Texas",
+      "abbr": "TEX",
+      "venue": "Darrell K Royal-Texas Memorial Stadium",
+      "city": "Austin, TX",
+      "file": "TEX.webp",
+      "path": "assets/stadium-approved/legacy/CFB/TEX.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Texas A&M",
+      "abbr": "TA&M",
+      "venue": "Kyle Field",
+      "city": "College Station, TX",
+      "file": "TA&M.webp",
+      "path": "assets/stadium-approved/legacy/CFB/TA&M.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Vanderbilt",
+      "abbr": "VAN",
+      "venue": "FirstBank Stadium",
+      "city": "Nashville, TN",
+      "file": "VAN.webp",
+      "path": "assets/stadium-approved/legacy/CFB/VAN.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Illinois",
+      "abbr": "ILL",
+      "venue": "Memorial Stadium",
+      "city": "Champaign, IL",
+      "file": "ILL.webp",
+      "path": "assets/stadium-approved/legacy/CFB/ILL.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Indiana",
+      "abbr": "IND",
+      "venue": "Memorial Stadium",
+      "city": "Bloomington, IN",
+      "file": "IND.webp",
+      "path": "assets/stadium-approved/legacy/CFB/IND.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Iowa",
+      "abbr": "IOWA",
+      "venue": "Kinnick Stadium",
+      "city": "Iowa City, IA",
+      "file": "IOWA.webp",
+      "path": "assets/stadium-approved/legacy/CFB/IOWA.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Maryland",
+      "abbr": "MD",
+      "venue": "SECU Stadium",
+      "city": "College Park, MD",
+      "file": "MD.webp",
+      "path": "assets/stadium-approved/legacy/CFB/MD.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Michigan",
+      "abbr": "MICH",
+      "venue": "Michigan Stadium",
+      "city": "Ann Arbor, MI",
+      "file": "MICH.webp",
+      "path": "assets/stadium-approved/legacy/CFB/MICH.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Michigan State",
+      "abbr": "MSU",
+      "venue": "Spartan Stadium",
+      "city": "East Lansing, MI",
+      "file": "MSU.webp",
+      "path": "assets/stadium-approved/legacy/CFB/MSU.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Minnesota",
+      "abbr": "MINN",
+      "venue": "Huntington Bank Stadium",
+      "city": "Minneapolis, MN",
+      "file": "MINN.webp",
+      "path": "assets/stadium-approved/legacy/CFB/MINN.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Nebraska",
+      "abbr": "NEB",
+      "venue": "Memorial Stadium",
+      "city": "Lincoln, NE",
+      "file": "NEB.webp",
+      "path": "assets/stadium-approved/legacy/CFB/NEB.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Northwestern",
+      "abbr": "NU",
+      "venue": "Northwestern Medicine Field at Martin Stadium",
+      "city": "Evanston, IL",
+      "file": "NU.webp",
+      "path": "assets/stadium-approved/legacy/CFB/NU.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Ohio State",
+      "abbr": "OSU",
+      "venue": "Ohio Stadium",
+      "city": "Columbus, OH",
+      "file": "OSU.webp",
+      "path": "assets/stadium-approved/legacy/CFB/OSU.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Oregon",
+      "abbr": "ORE",
+      "venue": "Autzen Stadium",
+      "city": "Eugene, OR",
+      "file": "ORE.webp",
+      "path": "assets/stadium-approved/legacy/CFB/ORE.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Penn State",
+      "abbr": "PSU",
+      "venue": "Beaver Stadium",
+      "city": "University Park, PA",
+      "file": "PSU.webp",
+      "path": "assets/stadium-approved/legacy/CFB/PSU.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Purdue",
+      "abbr": "PUR",
+      "venue": "Ross-Ade Stadium",
+      "city": "West Lafayette, IN",
+      "file": "PUR.webp",
+      "path": "assets/stadium-approved/legacy/CFB/PUR.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Rutgers",
+      "abbr": "RUTG",
+      "venue": "SHI Stadium",
+      "city": "Piscataway, NJ",
+      "file": "RUTG.webp",
+      "path": "assets/stadium-approved/legacy/CFB/RUTG.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "UCLA",
+      "abbr": "UCLA",
+      "venue": "Rose Bowl Stadium",
+      "city": "Pasadena, CA",
+      "file": "UCLA.webp",
+      "path": "assets/stadium-approved/legacy/CFB/UCLA.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "USC",
+      "abbr": "USC",
+      "venue": "Los Angeles Memorial Coliseum",
+      "city": "Los Angeles, CA",
+      "file": "USC.webp",
+      "path": "assets/stadium-approved/legacy/CFB/USC.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Washington",
+      "abbr": "WASH",
+      "venue": "Husky Stadium",
+      "city": "Seattle, WA",
+      "file": "WASH.webp",
+      "path": "assets/stadium-approved/legacy/CFB/WASH.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Wisconsin",
+      "abbr": "WIS",
+      "venue": "Camp Randall Stadium",
+      "city": "Madison, WI",
+      "file": "WIS.webp",
+      "path": "assets/stadium-approved/legacy/CFB/WIS.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Boise State",
+      "abbr": "BOIS",
+      "venue": "Albertsons Stadium",
+      "city": "Boise, ID",
+      "file": "BOIS.webp",
+      "path": "assets/stadium-approved/legacy/CFB/BOIS.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Colorado State",
+      "abbr": "CSU",
+      "venue": "Canvas Stadium",
+      "city": "Fort Collins, CO",
+      "file": "CSU.webp",
+      "path": "assets/stadium-approved/legacy/CFB/CSU.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Fresno State",
+      "abbr": "FRES",
+      "venue": "Valley Children’s Stadium",
+      "city": "Fresno, CA",
+      "file": "FRES.webp",
+      "path": "assets/stadium-approved/legacy/CFB/FRES.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Oregon State",
+      "abbr": "ORST",
+      "venue": "Reser Stadium",
+      "city": "Corvallis, OR",
+      "file": "ORST.webp",
+      "path": "assets/stadium-approved/legacy/CFB/ORST.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "San Diego State",
+      "abbr": "SDSU",
+      "venue": "Snapdragon Stadium",
+      "city": "San Diego, CA",
+      "file": "SDSU.webp",
+      "path": "assets/stadium-approved/legacy/CFB/SDSU.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Texas State",
+      "abbr": "TXST",
+      "venue": "UFCU Stadium",
+      "city": "San Marcos, TX",
+      "file": "TXST.webp",
+      "path": "assets/stadium-approved/legacy/CFB/TXST.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Washington State",
+      "abbr": "WSU",
+      "venue": "Gesa Field at Martin Stadium",
+      "city": "Pullman, WA",
+      "file": "WSU.webp",
+      "path": "assets/stadium-approved/legacy/CFB/WSU.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "UAB",
+      "abbr": "UAB",
+      "venue": "Protective Stadium",
+      "city": "Birmingham, AL",
+      "file": "UAB.webp",
+      "path": "assets/stadium-approved/legacy/CFB/UAB.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Army",
+      "abbr": "ARMY",
+      "venue": "Michie Stadium",
+      "city": "West Point, NY",
+      "file": "ARMY.webp",
+      "path": "assets/stadium-approved/legacy/CFB/ARMY.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Charlotte",
+      "abbr": "CLT",
+      "venue": "Jerry Richardson Stadium",
+      "city": "Charlotte, NC",
+      "file": "CLT.webp",
+      "path": "assets/stadium-approved/legacy/CFB/CLT.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "East Carolina",
+      "abbr": "ECU",
+      "venue": "Dowdy-Ficklen Stadium",
+      "city": "Greenville, NC",
+      "file": "ECU.webp",
+      "path": "assets/stadium-approved/legacy/CFB/ECU.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Florida Atlantic",
+      "abbr": "FAU",
+      "venue": "Flagler Credit Union Stadium",
+      "city": "Boca Raton, FL",
+      "file": "FAU.webp",
+      "path": "assets/stadium-approved/legacy/CFB/FAU.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Memphis",
+      "abbr": "MEM",
+      "venue": "Simmons Bank Liberty Stadium",
+      "city": "Memphis, TN",
+      "file": "MEM.webp",
+      "path": "assets/stadium-approved/legacy/CFB/MEM.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Navy",
+      "abbr": "NAVY",
+      "venue": "Navy-Marine Corps Memorial Stadium",
+      "city": "Annapolis, MD",
+      "file": "NAVY.webp",
+      "path": "assets/stadium-approved/legacy/CFB/NAVY.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "North Texas",
+      "abbr": "UNT",
+      "venue": "DATCU Stadium",
+      "city": "Denton, TX",
+      "file": "UNT.webp",
+      "path": "assets/stadium-approved/legacy/CFB/UNT.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Rice",
+      "abbr": "RICE",
+      "venue": "Rice Stadium",
+      "city": "Houston, TX",
+      "file": "RICE.webp",
+      "path": "assets/stadium-approved/legacy/CFB/RICE.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "South Florida",
+      "abbr": "USF",
+      "venue": "Raymond James Stadium",
+      "city": "Tampa, FL",
+      "file": "USF.webp",
+      "path": "assets/stadium-approved/legacy/CFB/USF.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Temple",
+      "abbr": "TEM",
+      "venue": "Lincoln Financial Field",
+      "city": "Philadelphia, PA",
+      "file": "TEM.webp",
+      "path": "assets/stadium-approved/legacy/CFB/TEM.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Tulane",
+      "abbr": "TULN",
+      "venue": "Yulman Stadium",
+      "city": "New Orleans, LA",
+      "file": "TULN.webp",
+      "path": "assets/stadium-approved/legacy/CFB/TULN.webp",
+      "localArtwork": true
+    },
+    {
+      "league": "CFB",
+      "team": "Tulsa",
+      "abbr": "TLSA",
+      "venue": "H.A. Chapman Stadium",
+      "city": "Tulsa, OK",
+      "file": "TLSA.webp",
+      "path": "assets/stadium-approved/legacy/CFB/TLSA.webp",
+      "localArtwork": true
+    }
+  ]
+}
