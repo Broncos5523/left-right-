@@ -202,6 +202,36 @@ class Handler(BaseHTTPRequestHandler):
             STREAM_SLOTS.release()
     def do_GET(self):
         u=urlsplit(self.path)
+        # Dedicated read-only upper basketball receiver; existing routes unchanged.
+        upper_summary=re.fullmatch(r"/upper-tv/summary/(nba|cbb|wnba)/(\d{5,15})",u.path)
+        if upper_summary:
+            try:
+                packet=shared_snapshot(upper_summary[1],upper_summary[2])
+                summary=packet["summary"]
+                if str((summary.get("header") or {}).get("id"))!=upper_summary[2] or not (summary.get("header") or {}).get("competitions"):raise ValueError("invalid game")
+                return self.reply(summary)
+            except Exception as e:
+                print("Upper TV summary",type(e).__name__,flush=True)
+                return self.reply({"error":"Selected game feed unavailable"},503)
+        upper_files={
+            "/upper-tv/virtual-playing-surface-review-v2.html":("virtual-playing-surface-review-v2.html","text/html; charset=utf-8"),
+            "/upper-tv/virtual-playing-surface-model-v2.mjs":("virtual-playing-surface-model-v2.mjs","text/javascript; charset=utf-8"),
+            "/upper-tv/football-personnel.js":("football-personnel.js","text/javascript; charset=utf-8"),
+            "/upper-tv/upper-summary-feed.mjs":("upper-summary-feed.mjs","text/javascript; charset=utf-8"),
+        }
+        if u.path in upper_files:
+            filename,ctype=upper_files[u.path]
+            raw=(Path(__file__).resolve().parents[1]/"upper-tv-cloud"/filename).read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type",ctype)
+            self.send_header("Content-Length",str(len(raw)))
+            self.send_header("Cache-Control","no-store")
+            self.send_header("X-Content-Type-Options","nosniff")
+            self.send_header("Content-Security-Policy","frame-ancestors https://broncos5523.github.io 'self'")
+            self.end_headers()
+            try:self.wfile.write(raw)
+            except (BrokenPipeError,ConnectionResetError):pass
+            return
         if u.path=="/health":return self.reply({"ok":True,"service":"nhl-preview-only"})
         if u.path in ("/realtime/v1/dashboard","/realtime/v1/client.js"):
             filename,ctype=("realtime-sync-intelligence-preview.html","text/html; charset=utf-8") if u.path.endswith("/dashboard") else ("realtime-shadow-client-v1.js","application/javascript; charset=utf-8")
