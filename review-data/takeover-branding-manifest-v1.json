@@ -756,18 +756,19 @@
       "name": "Denver Broncos",
       "cry": "BRONCOS COUNTRY",
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png",
-      "secondaryLogo": null,
+      "secondaryLogo": "https://www.gridirontrivia.com/_media/assets/110c82bc46eef08182014c7c6aa14b44899ba5cc10ab20932ff57710753d4b11.png",
       "secondaryLabel": "Classic Denver D throwback",
-      "status": "research-candidate",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "status": "source-verified-review-only",
+      "rights": "Reference only; publication and production use not cleared. No copies rehosted.",
       "sources": [
         "https://www.denverbroncos.com/uniforms/throwback",
+        "https://www.gridirontrivia.com/nfl/logos/denver-broncos",
         "https://www.denverbroncos.com/uniforms/history",
         "https://sportslogohistory.com/denver-broncos-alternate-logo/"
       ],
       "candidateUrl": "https://static.clubs.nfl.com/image/upload/f_auto/broncos/kqfhi8wu6y2zuumyiye1",
       "research": {
-        "stage": "candidate",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/nfl/team/_/name/den/denver-broncos",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -798,23 +799,19 @@
         },
         "secondary": {
           "label": "Classic Denver D throwback",
-          "era": "1968–1996; revived in 2024 for throwback uniform",
-          "image": "https://static.clubs.nfl.com/image/upload/f_auto/broncos/kqfhi8wu6y2zuumyiye1",
+          "era": "1968-era D; revived on current throwback helmet from 2024",
+          "image": "https://www.gridirontrivia.com/_media/assets/110c82bc46eef08182014c7c6aa14b44899ba5cc10ab20932ff57710753d4b11.png",
           "source": "https://www.denverbroncos.com/uniforms/throwback",
-          "technical": "Backdrop graphic, not a standalone transparent asset",
-          "allowReferencePreview": true,
-          "permission": "not granted or verified",
-          "nativeSize": [
-            1362,
-            600
-          ],
-          "transparent": false
+          "technical": "Visually matched the horse-in-D shape to the official throwback; standalone 1466×1500 PNG with alpha. Image comes from a third-party logo archive.",
+          "permission": "Reference only; publication and production use not cleared. No copies rehosted.",
+          "allowReferencePreview": false
         },
         "archiveIndex": {
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/denver-broncos-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
-        }
+        },
+        "exception": null
       }
     },
     {
@@ -938,14 +935,15 @@
       "cry": "BOLT UP",
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Original Chargers horse-and-bolt shield",
+      "status": "research-candidate",
+      "rights": "Reference only; publication and production use not cleared. No copies rehosted.",
       "sources": [
+        "https://www.chargers.com/news/chargers-set-to-debut-a-memorable-stubhub-experience-151106",
         "https://sportslogohistory.com/los-angeles-chargers-alternate-logo/"
       ],
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/nfl/team/_/name/lac/los-angeles-chargers",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -978,6 +976,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/los-angeles-chargers-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Original Chargers horse-and-bolt shield",
+          "era": "Introduced in 1960; team documented heritage reuse in 2017; current use not established",
+          "image": null,
+          "source": "https://www.chargers.com/news/chargers-set-to-debut-a-memorable-stubhub-experience-151106",
+          "technical": "Historical mark identity confirmed by club; standalone and present-day use still unverified.",
+          "permission": "Reference only; publication and production use not cleared. No copies rehosted.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -4121,16 +4129,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/59.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Buzz mascot mark",
+      "status": "research-candidate",
+      "rights": "Reference only; publication and production use not cleared. No copies rehosted.",
       "sources": [
+        "https://brand.gatech.edu/our-look/spirit-marks",
         "https://sportslogohistory.com/georgia-tech-yellow-jackets-alternate-logo/"
       ],
       "conference": "ACC",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/59/georgia-tech-yellow-jackets",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -4163,6 +4172,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/georgia-tech-yellow-jackets-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Buzz mascot mark",
+          "era": "Current official spirit trademark, distinct from GT",
+          "image": "https://brand.gatech.edu/sites/default/files/inline-images/EX-Buzz-Trademark-01_0.png",
+          "source": "https://brand.gatech.edu/our-look/spirit-marks",
+          "technical": "Inspected official 1250×1876 PNG, opaque.",
+          "permission": "Reference only; publication and production use not cleared. No copies rehosted.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -4277,16 +4296,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/152.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Strutting Wolf",
+      "status": "research-candidate",
+      "rights": "Reference only; publication and production use not cleared. No copies rehosted.",
       "sources": [
+        "https://brand.ncsu.edu/designing-for-nc-state/logos-and-marks/",
         "https://sportslogohistory.com/north-carolina-state-wolfpack-alternate-logo/"
       ],
       "conference": "ACC",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/152/nc-state-wolfpack",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -4316,6 +4336,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/north-carolina-state-wolfpack-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Strutting Wolf",
+          "era": "Official spirit/heritage mark, distinct from principal Wolf Head",
+          "image": "https://brand.ncsu.edu/wp-content/uploads/sites/584/2026/01/strutting-wolf-1024x576.jpg",
+          "source": "https://brand.ncsu.edu/designing-for-nc-state/logos-and-marks/",
+          "technical": "Inspected official 1024×576 JPEG brand sample; no transparency; school notes express written permission required for historical marks.",
+          "permission": "Reference only; publication and production use not cleared. No copies rehosted.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -4326,16 +4356,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/153.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Rameses ram head",
+      "status": "research-candidate",
+      "rights": "Reference only; publication and production use not cleared. No copies rehosted.",
       "sources": [
+        "https://goheels.com/api/v2/Documents/download?fileLocation=https%3A%2F%2Fs3.us-east-2.amazonaws.com%2Fsidearm.nextgen.sites%2Func.sidearmsports.com%2Fdocuments%2F2015%2F4%2F20%2FCarolinaAthletics_BrandingGuidelines-Final.pdf%3Ftimestamp%3D20170523102810#page=38",
         "https://sportslogohistory.com/north-carolina-tar-heels-alternate-logo/"
       ],
       "conference": "ACC",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/153/north-carolina-tar-heels",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -4365,6 +4396,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/north-carolina-tar-heels-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Rameses ram head",
+          "era": "Documented athletics secondary identity, distinct from interlocking NC",
+          "image": null,
+          "source": "https://goheels.com/api/v2/Documents/download?fileLocation=https%3A%2F%2Fs3.us-east-2.amazonaws.com%2Fsidearm.nextgen.sites%2Func.sidearmsports.com%2Fdocuments%2F2015%2F4%2F20%2FCarolinaAthletics_BrandingGuidelines-Final.pdf%3Ftimestamp%3D20170523102810#page=38",
+          "technical": "The official brand guide depicts the ram head and Strutting Ram; exact standalone file still needed.",
+          "permission": "Reference only; publication and production use not cleared. No copies rehosted.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -4375,16 +4416,18 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/221.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Panther Head",
+      "status": "research-candidate",
+      "rights": "Reference only; publication and production use not cleared. No copies rehosted.",
       "sources": [
+        "https://pittsburghpanthers.com/documents/download/2023/11/28/Pitt_Brand_Guide_-_Master_Brand_web.pdf#page=5",
+        "https://pittsburghpanthers.com/news/2019/4/8/general-logo-feature-panther-head",
         "https://sportslogohistory.com/pittsburgh-panthers-alternate-logo/"
       ],
       "conference": "ACC",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/221/pittsburgh-panthers",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -4414,6 +4457,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/pittsburgh-panthers-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Panther Head",
+          "era": "Modern athletics identity introduced in 2019; secondary to Script Pitt",
+          "image": null,
+          "source": "https://pittsburghpanthers.com/documents/download/2023/11/28/Pitt_Brand_Guide_-_Master_Brand_web.pdf#page=5",
+          "technical": "Official athletics guide depicts the identity; standalone transparent file still needed.",
+          "permission": "Reference only; publication and production use not cleared. No copies rehosted.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -4571,16 +4624,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/258.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Cavalier Shield",
+      "status": "research-candidate",
+      "rights": "Reference only; publication and production use not cleared. No copies rehosted.",
       "sources": [
+        "https://brand.virginia.edu/design-assets/athletics",
         "https://sportslogohistory.com/virginia-cavaliers-alternate-logo/"
       ],
       "conference": "ACC",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/258/virginia-cavaliers",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -4610,6 +4664,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/virginia-cavaliers-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Cavalier Shield",
+          "era": "Current athletics secondary logo per official identity guide",
+          "image": "https://brand.virginia.edu/sites/uva_brand/files/2026-07/37_Ath_800x800.png",
+          "source": "https://brand.virginia.edu/design-assets/athletics",
+          "technical": "Inspected official 800×800 brand example; opaque background and orange frame; not standalone.",
+          "permission": "Reference only; publication and production use not cleared. No copies rehosted.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -4620,16 +4684,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/259.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Football HokieBird",
+      "status": "research-candidate",
+      "rights": "Reference only; publication and production use not cleared. No copies rehosted.",
       "sources": [
+        "https://hokiesports.com/the-virginia-tech-gameday-experience-2026",
         "https://sportslogohistory.com/virginia-tech-hokies-alternate-logo/"
       ],
       "conference": "ACC",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/259/virginia-tech-hokies",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -4659,6 +4724,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/virginia-tech-hokies-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Football HokieBird",
+          "era": "Football edition announced by the athletic department for 2026",
+          "image": null,
+          "source": "https://hokiesports.com/the-virginia-tech-gameday-experience-2026",
+          "technical": "Distinct from the VT; exact football edition file not yet verified.",
+          "permission": "Reference only; publication and production use not cleared. No copies rehosted.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -4717,17 +4792,18 @@
       "name": "Illinois",
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/356.png",
-      "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLogo": "https://brand.illinois.edu/wp-content/uploads/2024/02/fightingillinishield-1.png",
+      "secondaryLabel": "Fighting Illini Victory Shield",
+      "status": "source-verified-review-only",
+      "rights": "Reference only; publication and production use not cleared. No copies rehosted.",
       "sources": [
+        "https://brand.illinois.edu/visual-identity/logo",
         "https://sportslogohistory.com/illinois-fighting-illini-alternate-logo/"
       ],
       "conference": "Big Ten",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/356/illinois-fighting-illini",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -4757,6 +4833,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/illinois-fighting-illini-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Fighting Illini Victory Shield",
+          "era": "Currently documented as the intercollegiate athletics shield",
+          "image": "https://brand.illinois.edu/wp-content/uploads/2024/02/fightingillinishield-1.png",
+          "source": "https://brand.illinois.edu/visual-identity/logo",
+          "technical": "Official 364×376 standalone PNG with alpha; visually checked. Low resolution compared with TV target.",
+          "permission": "Reference only; publication and production use not cleared. No copies rehosted.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -4816,16 +4902,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2294.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Football Herky",
+      "status": "research-candidate",
+      "rights": "Reference only; publication and production use not cleared. No copies rehosted.",
       "sources": [
+        "https://licensing.uiowa.edu/traditions",
         "https://sportslogohistory.com/iowa-hawkeyes-alternate-logo/"
       ],
       "conference": "Big Ten",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2294/iowa-hawkeyes",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -4855,6 +4942,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/iowa-hawkeyes-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Football Herky",
+          "era": "Registered heritage mascot mark, distinct from Tigerhawk",
+          "image": "https://licensing.uiowa.edu/sites/licensing.uiowa.edu/files/2021-02/herky_600px.jpg",
+          "source": "https://licensing.uiowa.edu/traditions",
+          "technical": "Inspected official 600×387 JPEG, black-and-white football Herky on white.",
+          "permission": "Reference only; publication and production use not cleared. No copies rehosted.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -4865,16 +4962,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/120.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Muscle Testudo",
+      "status": "research-candidate",
+      "rights": "Reference only; publication and production use not cleared. No copies rehosted.",
       "sources": [
+        "https://brand.umd.edu/trademarks-licensing/maryland-trademarks",
         "https://sportslogohistory.com/maryland-terrapins-alternate-logo/"
       ],
       "conference": "Big Ten",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/120/maryland-terrapins",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -4904,6 +5002,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/maryland-terrapins-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Muscle Testudo",
+          "era": "Maryland identifies it as a current mascot mark distinct from the M",
+          "image": null,
+          "source": "https://brand.umd.edu/trademarks-licensing/maryland-trademarks",
+          "technical": "School documents mark in its trademark sheet; standalone file still needed.",
+          "permission": "Reference only; publication and production use not cleared. No copies rehosted.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -4963,16 +5071,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/127.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Gruff Sparty",
+      "status": "research-candidate",
+      "rights": "Reference only; publication and production use not cleared. No copies rehosted.",
       "sources": [
+        "https://arts.msu.edu/story/gruff-sparty-the-lore-and-mystery-behind-the-logo/",
         "https://sportslogohistory.com/michigan-state-spartans-alternate-logo/"
       ],
       "conference": "Big Ten",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/127/michigan-state-spartans",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -5002,6 +5111,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/michigan-state-spartans-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Gruff Sparty",
+          "era": "University-documented licensed heritage trademark",
+          "image": "https://www.nudgeprinting.com/cdn/shop/files/Michigan_State_Gruff_Sparty_Vintage_Logo.png?v=1724529198&width=1000",
+          "source": "https://arts.msu.edu/story/gruff-sparty-the-lore-and-mystery-behind-the-logo/",
+          "technical": "Inspected vendor JPEG, 500×500 opaque; authoritative standalone file not verified.",
+          "permission": "Reference only; publication and production use not cleared. No copies rehosted.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -5012,16 +5131,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/135.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Goldy Gopher mascot",
+      "status": "research-candidate",
+      "rights": "Reference only; publication and production use not cleared. No copies rehosted.",
       "sources": [
+        "https://umarcomm.umn.edu/resources/logo-download",
         "https://sportslogohistory.com/minnesota-golden-gophers-alternate-logo/"
       ],
       "conference": "Big Ten",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/135/minnesota-golden-gophers",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -5051,6 +5171,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/minnesota-golden-gophers-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Goldy Gopher mascot",
+          "era": "Official Running, Leaning and Face variants; Block M is distinct",
+          "image": null,
+          "source": "https://umarcomm.umn.edu/resources/logo-download",
+          "technical": "Official page shows a watermarked example only; clean standalone file not confirmed.",
+          "permission": "Reference only; publication and production use not cleared. No copies rehosted.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -5061,16 +5191,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/158.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Updated Herbie Husker",
+      "status": "research-candidate",
+      "rights": "Reference only; publication and production use not cleared. No copies rehosted.",
       "sources": [
+        "https://huskers.com/news/2023/04/17/nebraska-athletics-unveils-updated-herbie-husker",
         "https://sportslogohistory.com/nebraska-cornhuskers-alternate-logo/"
       ],
       "conference": "Big Ten",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/158/nebraska-cornhuskers",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -5100,6 +5231,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/nebraska-cornhuskers-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Updated Herbie Husker",
+          "era": "Official mascot mark refreshed in April 2023",
+          "image": null,
+          "source": "https://huskers.com/news/2023/04/17/nebraska-athletics-unveils-updated-herbie-husker",
+          "technical": "Distinct from the block N; current standalone mark file not yet inspected.",
+          "permission": "Reference only; publication and production use not cleared. No copies rehosted.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -5241,16 +5382,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Full-color Duck mascot mark",
+      "status": "research-candidate",
+      "rights": "Reference only; publication and production use not cleared. No copies rehosted.",
       "sources": [
+        "https://communications.uoregon.edu/uo-trademarks",
         "https://sportslogohistory.com/oregon-ducks-alternate-logo/"
       ],
       "conference": "Big Ten",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2483/oregon-ducks",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -5280,6 +5422,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/oregon-ducks-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Full-color Duck mascot mark",
+          "era": "Current mascot mark; distinct from the Oregon O",
+          "image": "https://communications.uoregon.edu/sites/default/files/styles/custom_xl/public/2023-08/mascot-mark-fullcolor-718%401x.jpg?itok=wsHq7L_U",
+          "source": "https://communications.uoregon.edu/uo-trademarks",
+          "technical": "Inspected official 819×718 JPEG on white; no alpha. Use limitations documented by university.",
+          "permission": "Reference only; publication and production use not cleared. No copies rehosted.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -5371,17 +5523,19 @@
       "name": "Purdue",
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2509.png",
-      "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLogo": "https://content.sportslogos.net/logos/33/809/full/purdue_boilermakers_logo_mascot_2023_sportslogosnet-2378.png",
+      "secondaryLabel": "Updated Purdue Pete",
+      "status": "source-verified-review-only",
+      "rights": "Reference only; publication and production use not cleared. No copies rehosted.",
       "sources": [
+        "https://purduesports.com/news/2023/08/08/updated-purdue-pete-logo-unveiled",
+        "https://www.sportslogos.net/logos/list_by_team/809/Purdue_Boilermakers/",
         "https://sportslogohistory.com/purdue-boilermakers-alternate-logo/"
       ],
       "conference": "Big Ten",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2509/purdue-boilermakers",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -5411,6 +5565,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/purdue-boilermakers-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Updated Purdue Pete",
+          "era": "2023; athletics explicitly calls it a secondary look",
+          "image": "https://content.sportslogos.net/logos/33/809/full/purdue_boilermakers_logo_mascot_2023_sportslogosnet-2378.png",
+          "source": "https://purduesports.com/news/2023/08/08/updated-purdue-pete-logo-unveiled",
+          "technical": "833×901 standalone PNG with alpha, visually inspected; source image is third-party.",
+          "permission": "Reference only; publication and production use not cleared. No copies rehosted.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -5617,16 +5781,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/275.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "unsearched",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Walking Bucky Badger",
+      "status": "research-candidate",
+      "rights": "Reference only; publication and production use not cleared. No copies rehosted.",
       "sources": [
+        "https://brand.wisc.edu/visual-identity/logos/",
         "https://sportslogohistory.com/wisconsin-badgers-alternate-logo/"
       ],
       "conference": "Big Ten",
       "subdivision": "FBS",
       "research": {
-        "stage": "unresolved",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/275/wisconsin-badgers",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -5656,6 +5821,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/wisconsin-badgers-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Walking Bucky Badger",
+          "era": "Current athletics mascot identity, distinct from Motion W",
+          "image": "https://brand.wisc.edu/content/uploads/2026/05/bucky.png",
+          "source": "https://brand.wisc.edu/visual-identity/logos/",
+          "technical": "Inspected official 325×300 web sample; opaque and too small for TV target.",
+          "permission": "Reference only; publication and production use not cleared. No copies rehosted.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -6562,16 +6737,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Elephant-head Crimson Tide mark",
+      "status": "research-candidate",
+      "rights": "Reference only; publication and production use not cleared. No copies rehosted.",
       "sources": [
+        "https://rolltide.com/documents/download/2018/6/28/alabama-logos.pdf#page=1",
         "https://sportslogohistory.com/alabama-crimson-tide-alternate-logo/"
       ],
       "conference": "SEC",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/333/alabama-crimson-tide",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -6604,6 +6780,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/alabama-crimson-tide-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Elephant-head Crimson Tide mark",
+          "era": "Official athletics mark sheet labels the elephant design under secondary marks",
+          "image": null,
+          "source": "https://rolltide.com/documents/download/2018/6/28/alabama-logos.pdf#page=1",
+          "technical": "Distinct from script A; official PDF reference only, not a standalone PNG.",
+          "permission": "Reference only; publication and production use not cleared. No copies rehosted.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -6666,16 +6852,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Tiger Eyes",
+      "status": "research-candidate",
+      "rights": "Reference only; publication and production use not cleared. No copies rehosted.",
       "sources": [
+        "https://licensing.auburn.edu/brand-elements/",
         "https://sportslogohistory.com/auburn-tigers-alternate-logo/"
       ],
       "conference": "SEC",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2/auburn-tigers",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -6708,6 +6895,16 @@
           "name": "Sports Logo History",
           "url": "https://sportslogohistory.com/auburn-tigers-alternate-logo/",
           "status": "team page matched; individual marks not all verified"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Tiger Eyes",
+          "era": "Current secondary spirit mark in Auburn's brand inventory",
+          "image": "https://licensing.auburn.edu/wp-content/uploads/2020/02/Standard6.jpg",
+          "source": "https://licensing.auburn.edu/brand-elements/",
+          "technical": "Inspected official 500×500 JPEG on white; not transparent.",
+          "permission": "Reference only; publication and production use not cleared. No copies rehosted.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -13551,10 +13748,10 @@
   "researchCounts": {
     "NFL": {
       "total": 32,
-      "sourceVerified": 4,
+      "sourceVerified": 5,
       "candidates": 22,
       "unresolved": 0,
-      "exceptions": 6,
+      "exceptions": 5,
       "officialPalettes": 0,
       "rightsCleared": 0,
       "ownerSelectedUploads": 1,
@@ -13573,10 +13770,10 @@
     },
     "CFB": {
       "total": 185,
-      "sourceVerified": 3,
-      "candidates": 95,
-      "unresolved": 44,
-      "exceptions": 43,
+      "sourceVerified": 5,
+      "candidates": 110,
+      "unresolved": 30,
+      "exceptions": 40,
       "officialPalettes": 2,
       "rightsCleared": 0,
       "ownerSelectedUploads": 0,
