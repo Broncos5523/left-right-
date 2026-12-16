@@ -1,0 +1,36 @@
+name: Verify upper-TV production corrections
+on:
+  push:
+    branches: [upper-tv-production-corrections]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated Chromium test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/upper-tv-test" --no-save --package-lock=false playwright@1.62.1
+          "$RUNNER_TEMP/upper-tv-test/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/upper-tv-test/node_modules" >> "$GITHUB_ENV"
+      - name: Check actual basketball receiver with synthetic feeds and recorded ESPN facts
+        run: node --test tests/upper-basketball-production.test.mjs
+      - name: Check existing locked upper route and artwork contracts
+        run: |
+          for file in tests/upper-board-route-review.test.mjs tests/upper-tv-input.test.mjs; do
+            if [ -f "$file" ]; then node --test "$file"; fi
+          done
+      - name: Check optional consolidated gateway with mock upstreams
+        run: |
+          if [ -f test-upper-tv-gateway.cjs ]; then
+            node --test test-upper-tv-gateway.cjs test-install-upper-tv-gateway.cjs
+          fi
+          if [ -f test-browser-upper-tv-gateway.cjs ]; then
+            CHROME_BIN="$(node -p 'require("playwright").chromium.executablePath()')" node --test test-browser-upper-tv-gateway.cjs
+          fi
