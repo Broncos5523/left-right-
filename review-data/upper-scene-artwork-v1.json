@@ -3,10 +3,22 @@
   "scenes": {
     "gta6": {
       "top-left": {
-        "status": "pending"
+        "status": "approved",
+        "path": "assets/scenes/gta6/upper-left.png",
+        "width": 1672,
+        "height": 941,
+        "sha256": "be6d832549de385649f3d750171fe920506164b958dbe80154b8b7da7acf609e",
+        "sourceFilename": "GTA-Vice-City-Top-Left.png",
+        "bytes": 2094948
       },
       "top-right": {
-        "status": "pending"
+        "status": "approved",
+        "path": "assets/scenes/gta6/upper-right.png",
+        "width": 1672,
+        "height": 941,
+        "sha256": "5a784802246ac87e5a922a828cbba5f8842658a2e404faf9c8c83491172c3a91",
+        "sourceFilename": "GTA-VI-Top-Right.png",
+        "bytes": 2921333
       }
     },
     "play-madden": {
@@ -35,10 +47,22 @@
     },
     "first-amendment-audits": {
       "top-left": {
-        "status": "pending"
+        "status": "approved",
+        "path": "assets/scenes/first-amendment-audits/upper-left.png",
+        "width": 1672,
+        "height": 941,
+        "sha256": "6dab7b44719da61ed36c404cfb23ceff56ac690bbf72312d65ffcaa6572d6ee4",
+        "sourceFilename": "Time-to-Audit-Top-Left.png",
+        "bytes": 2594628
       },
       "top-right": {
-        "status": "pending"
+        "status": "approved",
+        "path": "assets/scenes/first-amendment-audits/upper-right.png",
+        "width": 1672,
+        "height": 941,
+        "sha256": "aa09e7385cd2289a4f740ed10389c258062381831a1af52e892a9f4244978645",
+        "sourceFilename": "Time-to-Audit-Top-Right.png",
+        "bytes": 2429432
       }
     },
     "watch-wwe": {
