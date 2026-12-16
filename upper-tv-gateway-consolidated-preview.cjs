@@ -110,6 +110,16 @@ function createServer({readAssignment=assignment,request=get,allowIntegrated=fal
    return send(res,200,'application/json',body)}catch(e){}
   }return send(res,502,'text/plain','Validated NHL bundle unavailable');
  }
+ if(p==='/shared-clock'||p==='/shared-feed'){
+  if(!allowFootballPreview)return send(res,404,'text/plain','Preview disabled');
+  const base='https://man-cave-room-feed.broncos5523.workers.dev';
+  if(p==='/shared-clock'){const {body}=await request(base+'/clock');const d=JSON.parse(body.toString());if(!Number.isFinite(d.serverNow))return send(res,502,'text/plain','Invalid shared clock');return send(res,200,'application/json',body);}
+  const league=u.searchParams.get('league'),id=u.searchParams.get('event'),since=u.searchParams.get('since')||'0';
+  if(!['nfl','cfb','nba','cbb','wnba','nhl','mlb'].includes(league)||!/^\d{5,15}$/.test(id||'')||!/^\d{1,16}$/.test(since))return send(res,400,'text/plain','Invalid shared game');
+  const {body}=await request(base+'/feed/'+league+'/'+id+'?since='+since);const d=JSON.parse(body.toString());
+  if(d.ok!==true||d.league!==league||String(d.event)!==id||!Number.isFinite(d.serverNow)||!Number.isFinite(d.snapshotValidatedAt)||!Array.isArray(d.snapshots)||!d.snapshots.every(s=>Number.isFinite(s.seq)&&Number.isFinite(s.releaseAt)&&s.releaseAt>=s.seq&&String(s.summary?.header?.id)===id))return send(res,502,'text/plain','Invalid shared feed');
+  return send(res,200,'application/json',body);
+ }
  if(p==='/summary'){
   const league=u.searchParams.get('league'),id=u.searchParams.get('event');
   const sportRoute=Object.hasOwn(routes,league)?routes[league]:allowFootballPreview&&Object.hasOwn(footballPreviewRoutes,league)?footballPreviewRoutes[league]:null;
