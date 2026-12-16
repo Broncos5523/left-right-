@@ -1,5 +1,15 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
+import {legacyVenue,legacyVenues,legacyRevision} from '../stadium-legacy-approved-art-v1.mjs';
+assert.match(legacyRevision,/^[a-f0-9]{40}$/);
+assert.equal(legacyVenues.length,289);
+assert.equal(legacyVenue('CBB','Gill Coliseum','Corvallis, OR','ORST')?.file,'ORST.webp');
+assert.equal(legacyVenue('NHL','TD Garden','Boston, MA','BOS')?.file,'BOS.webp');
+assert.equal(legacyVenue('NBA','TD Garden','Boston, MA','BOS')?.file,'BOS.webp');
+assert.equal(legacyVenue('CBB','Gill Coliseum','Wrong City, OR','ORST'),null);
+assert.equal(legacyVenue('CBB','Neutral Tournament Arena','Corvallis, OR','ORST'),null);
+assert.equal(legacyVenue('MLB','Fenway Park','Boston, MA','BOS'),null); // Original MLB mapping lacks venue names.
+console.log('PASS recovered approved legacy venue lookup and neutral-site safety');
 const browser=await chromium.launch({headless:true});
 const base='http://127.0.0.1:8765';
 const mockFirebase='export const db={},auth={},ref=(db,path)=>path;export const signInAnonymously=async()=>{};export const onAuthStateChanged=(auth,cb)=>{queueMicrotask(()=>cb({uid:"fixture-only"}));return()=>{}};export function onValue(path,cb){window.__fixtureAssignment=v=>cb({val:()=>v});return()=>{}}';
