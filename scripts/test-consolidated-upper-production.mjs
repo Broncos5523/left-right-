@@ -74,3 +74,18 @@ test('FX opt-in wrapper preserves approved renderer and uses controller-driven s
  assert.ok(!followPage.includes('upper-takeover-engine-review.js'));
  for(const m of page.matchAll(/<script>([\s\S]*?)<\/script>/g))assert.doesNotThrow(()=>new Function(m[1]));
 });
+
+test('temporary primary-logo policy preserves rally cries and does not invent missing slogans',async()=>{
+ const source=await readFile(new URL('../upper-takeover-render-review.js',import.meta.url),'utf8');
+ const window={};new Function('window',source)(window);
+ const select=window.ManCaveUpperFX.selectBranding;
+ const manifest=JSON.parse(await readFile(new URL('../review-data/takeover-branding-manifest-v1.json',import.meta.url),'utf8'));
+ for(const row of manifest.teams){
+  const b={row,logo:row.primaryLogo};
+  const right=select('top-right',b,'touchdown',{abbr:row.id});
+  assert.equal(right.logo,row.primaryLogo);assert.equal(right.headline,row.cry||row.name);
+  assert.equal(select('top-left',b,'touchdown',{}).headline,'TOUCHDOWN');
+ }
+ const logo='https://a.espncdn.com/i/teamlogos/nfl/500/den.png';
+ assert.deepEqual(select('top-right',{logo},'touchdown',{abbr:'DEN'}),{logo,headline:'DEN'});
+});
