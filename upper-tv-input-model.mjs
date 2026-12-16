@@ -24,3 +24,8 @@ export async function sendSamsungInput(key,{enabled=false,readConfig,send}={}){
  if(result?.accepted!==true)throw Error('No Samsung Harmony acknowledgment');
  return {accepted:true,verified:false};
 }
+
+export function gameInputPlan(mode,cable,analytics){
+ if(mode!==''&&!Object.hasOwn(modes,mode))throw Error('Invalid upper TV input');
+ return {cable:[...cable].filter(name=>mode!=='boards'||!['Top Left','Top Right'].includes(name)),analytics:!!analytics||mode==='boards',input:mode};
+}
