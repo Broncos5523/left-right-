@@ -1,6 +1,6 @@
 import {db,auth,ref,update,onValue,onAuthStateChanged} from './firebase.js';
 import {chooseUpperInput,switchUpperInput} from './upper-tv-input-ui.mjs';
-import {savedGame,launchGame} from './xbox-chill-picker.mjs?v=20261215-chill';
+import {savedGame,launchGame} from './xbox-chill-picker.mjs?v=upper-samsung-r2';
 const catalog=window.ManCaveSceneCatalog,sides=['left','right','analytics'],assignments={},ready=new Set(),receipts={};
 const restoreKey='mcsb-custom-scenes-previous-layout-v1';let user=null,busy=false,message='',clockOffset=0,clockReady=false,unsubs=[],restore=null,hardwareStatus='',hardwareSequence=0;
 try{const saved=JSON.parse(localStorage.getItem(restoreKey)||'null');if(validRestore(saved))restore=saved}catch{}
