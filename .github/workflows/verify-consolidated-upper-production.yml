@@ -1,0 +1,22 @@
+name: Verify consolidated upper production candidate
+on:
+  workflow_dispatch:
+  push:
+    branches: [upper-lan-shot-chart-clarity]
+    paths:
+      - '.github/workflows/verify-consolidated-upper-production.yml'
+      - 'scripts/test-consolidated-upper-production.mjs'
+      - 'upper-tv-gateway-six-sport-preview.cjs'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check upper-tv-gateway-six-sport-preview.cjs
+      - run: node --test scripts/test-consolidated-upper-production.mjs
