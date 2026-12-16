@@ -1,0 +1,33 @@
+name: Verify legacy Fire Stick script transport
+on:
+  push:
+    branches: [upper-tv-cloudflare]
+    paths: ['.github/workflows/check-upper-basketball-legacy.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 559e5ee9827d5c56e949e9cf0db4e5f676b7da95
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test cloudflare/upper-tv/worker.test.mjs
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const root='https://man-cave-upper-basketball.broncos5523.workers.dev';
+          const url=root+'/upper-tv/summary/cbb/401921737?callback=__upperSummary_test';
+          const r=await fetch(url,{signal:AbortSignal.timeout(20000)});
+          console.log('Legacy script',r.status,r.headers.get('content-type'));
+          assert.equal(r.status,200);assert.match(r.headers.get('content-type'),/javascript/);
+          const raw=await r.text();assert.match(raw,/^__upperSummary_test\(/);
+          const d=JSON.parse(raw.slice('__upperSummary_test('.length,-2));
+          assert.equal(String(d.header.id),'401921737');assert.ok(d.boxscore.players.length);
+          console.log('PASS public exact-event legacy script');
+          JS
