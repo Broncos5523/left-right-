@@ -34,7 +34,7 @@ test('local scene art verifies bytes, rejects altered and unknown artwork; valid
  const fixture={espnId:id,nhlId:'2026020498',source:'nhl-official',observedAt:Date.now(),play:{id:'2026020498',plays:[]},box:{id:'2026020498',playerByGameStats:{}},rail:{teamGameStats:[]}};
  const request=async url=>{
  if(url.includes('/nhl-official/')||url.includes('/espn/'))return {body:Buffer.from(JSON.stringify({...fixture,espnId:wrongGame?'99999999':id}))};
- const path=url.split('/').slice(5).join('/');
+ const path=new URL(url).pathname.split('/').slice(4).join('/');
  const body=await readFile(new URL('../'+path,import.meta.url));
  return {body:corrupt&&path.includes('upper-right.')?Buffer.from('altered'):body};
  };
