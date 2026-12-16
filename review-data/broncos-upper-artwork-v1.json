@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "artwork": [
+    {
+      "id": "broncos-country",
+      "status": "staged",
+      "assignment": "unassigned",
+      "path": "assets/scenes/broncos-artwork/broncos-country.png",
+      "sourceFilename": "Broncos-Country.png",
+      "bytes": 1929097,
+      "sha256": "b37a026b45e9c879826e6fda9d2388e21a56283adee8cd170f710c10e8c5a08f"
+    },
+    {
+      "id": "mile-high-magic",
+      "status": "source-verified-transfer-pending",
+      "assignment": "unassigned",
+      "sourceFilename": "Mile-High-Magic.png",
+      "bytes": 3182891,
+      "sha256": "dd6ce797349f83fe279c5caed3e4da73bdc00978864217527c97471f32719f60"
+    }
+  ]
+}
