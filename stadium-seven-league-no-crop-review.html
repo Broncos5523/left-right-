@@ -385,7 +385,7 @@ function setPhoto(venue,city,abbr){
   if(!current())return;const image=new Image();
   image.onload=()=>{if(!current())return;if(image.naturalWidth<=image.naturalHeight){fail();return}
    photoState='loaded';stage.dataset.artworkKind='archive-photo';stage.dataset.photoDimensions=image.naturalWidth+'x'+image.naturalHeight;stage.style.backgroundImage='url("'+photo.url+'")';
-   if(photo.kind==='legacy-artwork'){stage.dataset.artworkKind='legacy-artwork';caption.textContent='APPROVED LEGACY VENUE ARTWORK · ILLUSTRATION · FULL IMAGE / NO CROP';return}
+   if(photo.kind==='legacy-artwork'){stage.dataset.artworkKind='legacy-artwork';caption.textContent=photo.archiveHomeArt?'APPROVED ARCHIVE TEAM ARTWORK · MAY DEPICT FORMER VENUE · NO CROP':'APPROVED LEGACY VENUE ARTWORK · ILLUSTRATION · FULL IMAGE / NO CROP';return}
    caption.textContent=photo.kind==='approved-archive-interior'?'VENUE ARCHIVE PHOTO · JAN 2006 · ':'VENUE ARCHIVE PHOTO · ';
    const link=document.createElement('a');link.href=photo.source;link.textContent='PHOTO: '+photo.author;link.target='_blank';link.rel='noopener noreferrer';
    const license=document.createElement('a');license.href=photo.licenseUrl;license.textContent=photo.license;license.target='_blank';license.rel='noopener noreferrer';
