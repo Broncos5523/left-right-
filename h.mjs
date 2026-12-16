@@ -2,6 +2,8 @@
 // Configure on the device, not in this repository:
 // HARMONY_IP=... HARMONY_ID=... HARMONY_DEVICE=... node harmony-bridge.mjs
 import http from 'node:http';
+import {readHarmonyConfig} from './hardware-xbox-power-discovery.mjs';
+import {sendSamsungInput} from './upper-tv-input-model.mjs';
 import { execFile } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { readFileSync,writeFileSync,renameSync } from 'node:fs';
@@ -229,9 +231,19 @@ const page="<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta
 function json(res,status,data){res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data));}
 http.createServer(async(req,res)=>{
   if(req.method==='GET' && req.url==='/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Frame-Options':'DENY'});return res.end(page);}
-  if(req.method!=='POST'||!['/command','/wings/status','/wings/restore','/wings/mode','/onn/status','/onn/launch','/onn/port','/tcl','/roku','/apple/glance'].includes(req.url))return json(res,404,{error:'Not found'});
+  if(req.method!=='POST'||!['/command','/wings/status','/wings/restore','/wings/mode','/onn/status','/onn/launch','/onn/port','/tcl','/roku','/apple/glance','/upper-samsung/input'].includes(req.url))return json(res,404,{error:'Not found'});
   if(req.headers.authorization!=='Bearer '+token)return json(res,401,{error:'Invalid session code'});
   if(req.headers.origin && req.headers.origin!=='http://'+req.headers.host)return json(res,403,{error:'Cross-origin request denied'});
+  if(req.url==='/upper-samsung/input'){
+    if(req.socket.remoteAddress!=='127.0.0.1'&&req.socket.remoteAddress!=='::1'&&req.socket.remoteAddress!=='::ffff:127.0.0.1')return json(res,403,{error:'Loopback only'});
+    if(busy)return json(res,429,{error:'Harmony command in progress'});
+    busy=true;
+    try{let body='';for await(const chunk of req){body+=chunk;if(body.length>1024)return json(res,413,{error:'Request too large'});}
+      const v=JSON.parse(body);if(!v||Object.keys(v).join(',')!=='command')return json(res,400,{error:'Invalid upper TV request'});
+      const result=await sendSamsungInput(v.command,{enabled:process.env.HARMONY_UPPER_TVS_ENABLED==='1',readConfig:()=>readHarmonyConfig({ip,hub}),send:command});
+      return json(res,200,result);
+    }catch(e){return json(res,502,{error:e.message})}finally{busy=false}
+  }
   if(req.url==='/apple/glance'){
     if(busy)return json(res,429,{error:'Harmony command in progress'});
     busy=true;
