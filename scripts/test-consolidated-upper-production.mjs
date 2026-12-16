@@ -89,3 +89,12 @@ test('temporary primary-logo policy preserves rally cries and does not invent mi
  const logo='https://a.espncdn.com/i/teamlogos/nfl/500/den.png';
  assert.deepEqual(select('top-right',{logo},'touchdown',{abbr:'DEN'}),{logo,headline:'DEN'});
 });
+
+test('local receiver carries controller manual test adapter and invokes it after board selection',()=>{
+ const page=fxPage();
+ for(const path of ['takeover-test-v1.js','upper-takeover-test-review.js'])assert.ok(page.includes('src="/'+path+'"'));
+ assert.ok(page.includes('window.ManCaveUpperCurrentAssignment=a.assignment||null'));
+ assert.ok(page.includes('window.ManCaveUpperManualFX.receive(window.ManCaveUpperCurrentAssignment)'));
+ assert.ok(page.includes('window.ManCaveUpperManualFX?.cancel()'));
+ for(const m of page.matchAll(/<script>([\s\S]*?)<\/script>/g))assert.doesNotThrow(()=>new Function(m[1]));
+});
