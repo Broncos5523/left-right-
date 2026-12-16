@@ -42,3 +42,21 @@ test('unapproved secondary logo never reports a successful upper-right mount',()
  assert.ok(engine.indexOf("if(typeof remove!=='function')")<engine.indexOf('showing=true;lastEvent=record.id'));
  assert.match(engine,/diag\('withheld',record/);
 });
+
+test('upper manual test uses existing assignment, silent eight-second overlay and live priority',async()=>{
+ const source=readFileSync(new URL('../upper-takeover-test-review.js',import.meta.url),'utf8');
+ const clock=1700000000000,callbacks=new Map(),mounts=[],badges=[];let seq=0,busy=false,removed=0;
+ const body={append(b){badges.push(b)}},document={body,getElementById:()=>({hidden:false}),createElement:()=>({style:{},remove(){removed++}})};
+ const window={ManCaveUpperGame:{league:'nhl',event:'123456789'},ManCaveTakeoverTest:{assignmentKey:v=>String(v?.eventId),supports:(l,e)=>l==='nhl'&&['goal','pp','hat'].includes(e),serverNow:()=>clock,label:(l,e)=>e},ManCaveGameDayFX:{getState:()=>({showing:busy})},ManCaveUpperFX:{mount:(host,k,e,d,o)=>{mounts.push({e,d,o});return ()=>removed++}},addEventListener(){}};
+ runInNewContext(source,{window,document,Date:{now:()=>clock},setTimeout:(fn,ms)=>{const id=++seq;callbacks.set(id,{fn,ms});return id},clearTimeout:id=>callbacks.delete(id)});
+ const adapter=window.ManCaveUpperManualFX;
+ const command=(id,eventId='123456789')=>({type:'analytics',eventId:'123456789',fxTest:{id,league:'nhl',effect:'hat',eventId,at:clock,expires:clock+20000}});
+ const fire=()=>{const [id,record]=callbacks.entries().next().value;callbacks.delete(id);record.fn()};
+ await adapter.receive(command('invalid-test','987654321'));assert.equal(callbacks.size,0);
+ await adapter.receive(command('valid-test-1'));assert.equal(adapter.testReceipt().stage,'scheduled');fire();
+ assert.equal(mounts.length,1);assert.equal(mounts[0].e.special,'hat');assert.equal(mounts[0].d,8000);assert.match(badges[0].textContent,/TEST ONLY/);
+ assert.equal(adapter.testReceipt().stage,'mounted');adapter.cancel();assert.equal(removed,2);assert.equal(callbacks.size,0);
+ busy=true;await adapter.receive(command('valid-test-2'));fire();assert.equal(adapter.testReceipt().stage,'live-busy');assert.equal(mounts.length,1);
+ busy=false;window.ManCaveUpperFX.mount=()=>null;await adapter.receive(command('valid-test-3'));fire();assert.equal(adapter.testReceipt().stage,'branding-unavailable');
+ window.ManCaveStaticScene=true;await adapter.receive(command('valid-test-4'));assert.equal(callbacks.size,0);
+});
