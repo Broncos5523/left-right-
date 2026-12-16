@@ -78,7 +78,7 @@ async function handle(req,res){
   const {body}=await get(root+name);let src=body.toString();
   if(name.endsWith('.html')){
    src=src.replace('function image(id,url){','function localImage(u){return typeof u==="string"&&u.indexOf("https://a.espncdn.com/i/")===0?u.replace("https://a.espncdn.com","/espn-image"):u;}\nfunction image(id,url){')
-   .replace('el.src=url','el.src=localImage(url)').split('img.src=photo').join('img.src=localImage(photo)');
+   .replace('function image(id,url){','function image(id,url){url=localImage(url);').split('img.src=photo').join('img.src=localImage(photo)');
   }
   cache.set(name,src);
  }
