@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "purpose": "Isolated college venue research. Not an approved production catalog. Require visual inspection, current venue identity, Commons metadata validation, no crop and explicit approval before enabling.",
+  "entries": [
+    {
+      "league": "CBB",
+      "team": "Oregon State",
+      "venue": "Gill Coliseum",
+      "aliases": [],
+      "file": "OSU Womens Basketball.jpg",
+      "year": 2006,
+      "width": 2048,
+      "height": 1536,
+      "author": "Elwood j blues",
+      "license": "CC BY-SA 3.0",
+      "note": "Women's basketball archive photo; inspect current court branding before approval.",
+      "source": "https://commons.wikimedia.org/wiki/File:OSU_Womens_Basketball.jpg",
+      "status": "candidate-visual-review-pending"
+    },
+    {
+      "league": "CBB",
+      "team": "Arizona",
+      "venue": "McKale Center",
+      "aliases": [
+        "McKale Memorial Center"
+      ],
+      "file": "McKale Center (Upper Deck).jpg",
+      "year": 2007,
+      "width": 604,
+      "height": 452,
+      "author": "Oscar",
+      "license": "Public domain",
+      "note": "Low resolution; seek a newer replacement before production approval.",
+      "source": "https://commons.wikimedia.org/wiki/File:McKale_Center_(Upper_Deck).jpg",
+      "status": "candidate-visual-review-pending"
+    },
+    {
+      "league": "CFB",
+      "team": "Oregon State",
+      "venue": "Reser Stadium",
+      "aliases": [],
+      "file": "Reser Stadium viewed from the South Endzone, September 16, 2023.jpg",
+      "year": 2023,
+      "width": 3864,
+      "height": 1928,
+      "author": "Thomasg86",
+      "license": "CC BY-SA 4.0",
+      "note": "Post-2023 renovation; game photograph.",
+      "source": "https://commons.wikimedia.org/wiki/File:Reser_Stadium_viewed_from_the_South_Endzone%2C_September_16%2C_2023.jpg",
+      "status": "candidate-visual-review-pending"
+    },
+    {
+      "league": "CFB",
+      "team": "Arizona",
+      "venue": "Arizona Stadium",
+      "aliases": [],
+      "file": "Arizona Stadium Wide Angle.jpg",
+      "year": 2011,
+      "author": "Wcarlisle4",
+      "license": "CC BY-SA 3.0",
+      "note": "Historical stadium view; seek newer image.",
+      "source": "https://commons.wikimedia.org/wiki/File:Arizona_Stadium_Wide_Angle.jpg",
+      "status": "candidate-visual-review-pending"
+    },
+    {
+      "league": "CBB",
+      "team": "Duke",
+      "venue": "Cameron Indoor Stadium",
+      "aliases": [],
+      "file": "Cameron2018214.jpeg",
+      "year": 2018,
+      "width": 6732,
+      "height": 3964,
+      "author": "Nolanwebb",
+      "license": "CC0 1.0",
+      "note": "Game interior, near 16:9.",
+      "source": "https://commons.wikimedia.org/wiki/File:Cameron2018214.jpeg",
+      "status": "candidate-visual-review-pending"
+    },
+    {
+      "league": "CBB",
+      "team": "Kentucky",
+      "venue": "Rupp Arena",
+      "aliases": [],
+      "file": "Rupp Arena, Arkansas at Kentucky, February 2023.jpg",
+      "year": 2023,
+      "width": 4032,
+      "height": 3024,
+      "author": "PCN02WPS",
+      "license": "CC BY-SA 4.0",
+      "note": "Men's game interior.",
+      "source": "https://commons.wikimedia.org/wiki/File:Rupp_Arena%2C_Arkansas_at_Kentucky%2C_February_2023.jpg",
+      "status": "candidate-visual-review-pending"
+    },
+    {
+      "league": "CBB",
+      "team": "Louisville",
+      "venue": "KFC Yum! Center",
+      "aliases": [
+        "KFC Yum Center"
+      ],
+      "file": "The-Yum-Center.jpg",
+      "year": 2011,
+      "width": 600,
+      "height": 450,
+      "author": "Acdixon",
+      "license": "CC0 1.0",
+      "note": "Low resolution; seek newer replacement.",
+      "source": "https://commons.wikimedia.org/wiki/File:The-Yum-Center.jpg",
+      "status": "candidate-visual-review-pending"
+    }
+  ],
+  "rejected": [
+    {
+      "venue": "Matthew Knight Arena",
+      "file": "Matthew Knight Arena interior.jpg",
+      "reason": "Portrait 1936×2592; incompatible with full-photo landscape design."
+    }
+  ],
+  "unresolved": [
+    {
+      "venue": "Gill Coliseum",
+      "reason": "Newer high-resolution game interior preferred."
+    },
+    {
+      "venue": "Desert Financial Arena",
+      "reason": "Interior landscape photo not yet verified."
+    },
+    {
+      "venue": "Mountain America Stadium",
+      "reason": "Panorama located but field/interior composition and license still require visual verification."
+    }
+  ]
+}
