@@ -15,13 +15,16 @@
       "name": "Buffalo Bills",
       "cry": "BILLS MAFIA",
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
-      "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
+      "secondaryLogo": "https://upload.wikimedia.org/wikipedia/commons/7/77/Buffalo_Bills_classic_logo.svg",
+      "secondaryLabel": "Standing Buffalo throwback",
+      "status": "source-verified-review-only",
       "rights": "reference-only; reproduction and production use not cleared",
-      "sources": [],
+      "sources": [
+        "https://www.buffalobills.com/news/bills-announce-return-of-standing-buffalo-throwback-uniforms-for-week-6-at-falcons",
+        "https://commons.wikimedia.org/wiki/File:Buffalo_Bills_classic_logo.svg"
+      ],
       "research": {
-        "stage": "exception",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/nfl/team/_/name/buf/buffalo-bills",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -35,7 +38,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -49,7 +52,17 @@
           "accent": "#d50a0a",
           "status": "provider; verify with official palette",
           "source": "https://www.espn.com/nfl/team/_/name/buf/buffalo-bills"
-        }
+        },
+        "secondary": {
+          "label": "Standing Buffalo throwback",
+          "era": "Historic red Standing Buffalo; team confirmed uniform revival in 2025",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/7/77/Buffalo_Bills_classic_logo.svg",
+          "source": "https://www.buffalobills.com/news/bills-announce-return-of-standing-buffalo-throwback-uniforms-for-week-6-at-falcons",
+          "technical": "Standalone vector; transparent; red bison artwork verified",
+          "allowReferencePreview": true,
+          "permission": "Wikimedia file marked public domain in the U.S.; league/team trademarks still apply. Not cleared for production."
+        },
+        "exception": null
       }
     },
     {
@@ -59,12 +72,17 @@
       "cry": "FINS UP",
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
+      "secondaryLabel": "Helmeted Dolphin throwback",
+      "status": "research-candidate",
       "rights": "reference-only; reproduction and production use not cleared",
-      "sources": [],
+      "sources": [
+        "https://www.miamidolphins.com/news/uniforms-historically-modern",
+        "https://www.miamidolphins.com/news/1972-miami-dolphins-the-perfect-season-50th-anniversary",
+        "https://www.footylogos.com/logos/miami-dolphins#variant-miami-dolphins-helmeted-dolphin-throwback",
+        "https://www.footylogos.com/logo-usage-right"
+      ],
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/nfl/team/_/name/mia/miami-dolphins",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -78,7 +96,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -92,7 +110,17 @@
           "accent": "#fc4c02",
           "status": "provider; verify with official palette",
           "source": "https://www.espn.com/nfl/team/_/name/mia/miami-dolphins"
-        }
+        },
+        "secondary": {
+          "label": "Helmeted Dolphin throwback",
+          "era": "Historical helmeted-dolphin crest, revived on throwback uniforms; exact source rendition era not independently matched",
+          "image": "https://www.footylogos.com/sports-assets/variants/miami-dolphins/miami-dolphins-helmeted-dolphin-throwback-logo-footylogos.png",
+          "source": "https://www.footylogos.com/logos/miami-dolphins#variant-miami-dolphins-helmeted-dolphin-throwback",
+          "technical": "Inspected 1500 × 1500 transparent PNG reference; external database rendition; linked only",
+          "allowReferencePreview": false,
+          "permission": "FootyLogos identifies the mark as third-party and expressly does not grant copyright or trademark permission."
+        },
+        "exception": null
       }
     },
     {
@@ -123,7 +151,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -363,7 +391,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -524,7 +552,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -614,7 +642,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -671,7 +699,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -714,7 +742,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -758,7 +786,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -801,7 +829,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -844,7 +872,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -887,7 +915,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -1016,7 +1044,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -1059,7 +1087,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -1102,7 +1130,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -1188,7 +1216,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -1317,7 +1345,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -1403,7 +1431,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -1448,7 +1476,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -1778,7 +1806,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -1994,7 +2022,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -2048,7 +2076,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -2102,7 +2130,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -2251,7 +2279,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -2294,7 +2322,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -2447,7 +2475,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -2553,7 +2581,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -2599,7 +2627,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -2750,7 +2778,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -2847,7 +2875,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -3261,7 +3289,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -3396,7 +3424,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -5079,7 +5107,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -5412,7 +5440,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -5457,7 +5485,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -5547,7 +5575,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -5772,7 +5800,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -5997,7 +6025,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -6309,7 +6337,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -6444,7 +6472,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -6489,7 +6517,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -6624,7 +6652,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -6804,7 +6832,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -7029,7 +7057,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -7254,7 +7282,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -7299,7 +7327,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -7344,7 +7372,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -7434,7 +7462,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -7749,7 +7777,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -7884,7 +7912,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -8109,7 +8137,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -8154,7 +8182,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -8334,7 +8362,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -8424,7 +8452,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -8469,7 +8497,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -8604,7 +8632,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -9294,7 +9322,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -9339,7 +9367,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -9384,7 +9412,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -9609,7 +9637,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -9744,7 +9772,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -9789,7 +9817,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -10056,7 +10084,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -10101,7 +10129,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -10416,7 +10444,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -10551,7 +10579,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -10641,7 +10669,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -10911,7 +10939,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -11001,7 +11029,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -11136,7 +11164,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -11223,7 +11251,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -11313,7 +11341,7 @@
             4096
           ],
           "transparent": true,
-          "shapeError": 0.0,
+          "shapeError": 0,
           "distinct": false,
           "label": "Provider-labeled alternate; official role and era not yet confirmed"
         },
@@ -11424,10 +11452,10 @@
   "researchCounts": {
     "NFL": {
       "total": 32,
-      "sourceVerified": 3,
-      "candidates": 13,
+      "sourceVerified": 4,
+      "candidates": 14,
       "unresolved": 0,
-      "exceptions": 16,
+      "exceptions": 14,
       "officialPalettes": 0,
       "rightsCleared": 0
     },
