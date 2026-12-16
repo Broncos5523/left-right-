@@ -484,7 +484,7 @@ async function openAssign(id,initialTargets){
  await Promise.all([checkPairing(),game.league==='NFL'&&isSundayAfternoonNFL(game)?
   loadNflCoverage(eastern(game.start).date):Promise.resolve()]);
  const route=routeFor(game),selectedTVs=new Set(),selectedWings=new Set();
- let swapWings=false,analyticsFollow=false;try{analyticsFollow=localStorage.getItem('mancave-analytics-follow')==='1'}catch(e){}let analyticsSelected=analyticsFollow;if(Array.isArray(initialTargets)){const cable={topl:'Top Left',topr:'Top Right',main:'Center',side:'Side'};for(const key of initialTargets){if(Object.hasOwn(cable,key)&&state.paired.has(cable[key]))selectedTVs.add(cable[key]);if(key==='left'||key==='right')selectedWings.add(key)}analyticsSelected=initialTargets.includes('analytics');}
+ let swapWings=false,analyticsFollow=false,upperMode='';try{analyticsFollow=localStorage.getItem('mancave-analytics-follow')==='1'}catch(e){}let analyticsSelected=analyticsFollow;if(Array.isArray(initialTargets)){const cable={topl:'Top Left',topr:'Top Right',main:'Center',side:'Side'};for(const key of initialTargets){if(Object.hasOwn(cable,key)&&state.paired.has(cable[key]))selectedTVs.add(cable[key]);if(key==='left'||key==='right')selectedWings.add(key)}analyticsSelected=initialTargets.includes('analytics');}
  const canDelay=false; // Master Live Sync replaces separate per-game delay.
  const allowedDelays=[0,15,30,45,60,90,120];
  let savedDelay=30;
@@ -510,6 +510,9 @@ async function openAssign(id,initialTargets){
   '<div class="realTvHeading">Choose one or more cable TVs</div>'+
   '<div class="realTvGrid" role="group" aria-label="Choose Xfinity televisions">'+tvButtons+'</div>'+
   networkVisual+networkNote+
+  '<section class="realWingPanel" aria-label="Upper TV input"><div class="realWingTop"><div><strong>TOP LEFT &amp; TOP RIGHT TVs</strong><small>Both Samsung inputs switch together</small></div></div>'+
+  '<div class="realWingGrid" role="group" aria-label="Upper TV input"><button type="button" class="realWingChoice" data-upper-input="cable" aria-pressed="false"><strong>Keep Cable</strong><small>HDMI 1</small></button><button type="button" class="realWingChoice" data-upper-input="boards" aria-pressed="false"><strong>Display Boards</strong><small>HDMI 3</small></button></div>'+
+  '<p class="realWingHelp" id="realUpperInputHelp">Optional: choose a source, or leave both unselected to keep the current inputs.</p></section>'+
   '<section class="realWingPanel" aria-label="Wing player boards">'+
    '<div class="realWingTop"><div><strong>WING GAME BOARDS</strong><small>Send this matchup to your portrait Fire TVs</small></div>'+
    '<button type="button" class="realWingBoth" id="realWingBoth">Select Both</button></div>'+
@@ -536,7 +539,8 @@ async function openAssign(id,initialTargets){
  const repaint=()=>{
   const wingStatus=status();
   modal.querySelectorAll('[data-real-tv]').forEach(el=>{
-   const chosen=selectedTVs.has(el.dataset.realTv);
+   const chosen=selectedTVs.has(el.dataset.realTv),upper=['Top Left','Top Right'].includes(el.dataset.realTv);
+   el.disabled=!state.paired.has(el.dataset.realTv)||state.busy||(upper&&upperMode==='boards');
    el.classList.toggle('selected',chosen);el.setAttribute('aria-pressed',String(chosen));
   });
   modal.querySelectorAll('[data-real-wing]').forEach(el=>{
@@ -557,23 +561,31 @@ async function openAssign(id,initialTargets){
    document.getElementById('closeModal')?.click();
    document.querySelector('[data-nav="settings"]')?.click();
   });
-  const analyticsButton=document.getElementById('realAnalyticsChoice');if(analyticsButton){analyticsButton.classList.toggle('selected',analyticsSelected);analyticsButton.setAttribute('aria-pressed',String(analyticsSelected));}
+  const effectiveAnalytics=analyticsSelected||upperMode==='boards';
+  modal.querySelectorAll('[data-upper-input]').forEach(el=>{const chosen=upperMode===el.dataset.upperInput;el.disabled=state.busy;el.classList.toggle('selected',chosen);el.setAttribute('aria-pressed',String(chosen))});
+  const upperHelp=document.getElementById('realUpperInputHelp');if(upperHelp)upperHelp.textContent=upperMode==='boards'?'The selected game is sent to the shared Analytics assignment before both upper TVs switch to HDMI 3. Upper cable tuning is not selected.':upperMode==='cable'?'Both upper TVs switch to HDMI 1. Select the cable TVs above to tune this game.':'Optional: choose a source, or leave both unselected to keep the current inputs.';
+  const analyticsButton=document.getElementById('realAnalyticsChoice');if(analyticsButton){analyticsButton.disabled=upperMode==='boards'||state.busy;analyticsButton.classList.toggle('selected',effectiveAnalytics);analyticsButton.setAttribute('aria-pressed',String(effectiveAnalytics));}
   const cableCount=selectedTVs.size,wingCount=selectedWings.size;
   const noRoute=cableCount>0&&route.status!=='ready';
-  const noFirebase=(wingCount>0||analyticsSelected)&&!wingStatus.connected;
-  button.disabled=state.busy||wingStatus.busy||(!cableCount&&!wingCount&&!analyticsSelected)||noRoute||noFirebase;
+  const noFirebase=(wingCount>0||effectiveAnalytics)&&!wingStatus.connected;
+  button.disabled=state.busy||wingStatus.busy||(!cableCount&&!wingCount&&!effectiveAnalytics)||noRoute||noFirebase;
   if(noRoute)button.textContent='No confirmed cable broadcast';
   else if(noFirebase)button.textContent='Connect board TVs first';
-  else if(!cableCount&&!wingCount&&!analyticsSelected)button.textContent='Choose TV destinations';
+  else if(!cableCount&&!wingCount&&!effectiveAnalytics)button.textContent='Choose TV destinations';
   else button.textContent='Send to '+[
    cableCount?cableCount+' cable TV'+(cableCount===1?'':'s'):'',
-   wingCount?wingCount+' wing'+(wingCount===1?'':'s'):'',analyticsSelected?'Analytics Center':''
+   wingCount?wingCount+' wing'+(wingCount===1?'':'s'):'',effectiveAnalytics?'Analytics Center':'',upperMode==='boards'?'Upper Boards':upperMode==='cable'?'Upper HDMI 1':''
   ].filter(Boolean).join(' + ');
  };
  modal.querySelectorAll('[data-real-tv]').forEach(el=>el.addEventListener('click',()=>{
   const name=el.dataset.realTv;if(!state.paired.has(name)||state.busy)return;
   if(selectedTVs.has(name))selectedTVs.delete(name);else selectedTVs.add(name);
   state.selectedTV=name;repaint();
+ }));
+ modal.querySelectorAll('[data-upper-input]').forEach(el=>el.addEventListener('click',()=>{
+  if(state.busy)return;const mode=el.dataset.upperInput;upperMode=upperMode===mode?'':mode;
+  if(upperMode==='boards'){selectedTVs.delete('Top Left');selectedTVs.delete('Top Right')}
+  repaint();
  }));
  modal.querySelectorAll('[data-real-wing]').forEach(el=>el.addEventListener('click',()=>{
   const wing=el.dataset.realWing;if(state.busy)return;
@@ -601,7 +613,7 @@ async function openAssign(id,initialTargets){
  button.onclick=async()=>{
   if(state.busy)return;
   const tvs=[...selectedTVs],wings={left:selectedWings.has('left'),right:selectedWings.has('right'),swap:swapWings,broadcastDelay:canDelay?broadcastDelay:0};
-  const wingCount=Number(wings.left)+Number(wings.right),sendAnalytics=analyticsSelected;
+  const wingCount=Number(wings.left)+Number(wings.right),sendAnalytics=analyticsSelected||upperMode==='boards',sendUpper=upperMode;
   const wingConnection=status();
   if(!tvs.length&&!wingCount&&!sendAnalytics)return;
   if(tvs.length&&route.status!=='ready'){note.textContent='No verified broadcast for the cable TVs. Deselect them to send only board TVs.';return;}
@@ -639,10 +651,15 @@ async function openAssign(id,initialTargets){
     wings:acceptedWings?wings:null,analytics:acceptedAnalytics
    }}));
   }
+  let upperReceipt='';
+  if(sendUpper){if(sendUpper==='boards'&&!acceptedAnalytics)upperReceipt=' · ✕ Upper HDMI 3 not sent: shared game assignment failed.';
+   else try{const {switchUpperInput}=await import('./upper-tv-input-ui.mjs');upperReceipt=' · ✓ '+await switchUpperInput(sendUpper)}
+   catch(error){upperReceipt=' · ✕ Upper input not confirmed: '+String(error.message||error)}
+  }
   note.textContent=receipts.map((result,i)=>result.status==='fulfilled'?
    '✓ '+tasks[i].target+' — '+result.value:
    '✕ '+tasks[i].target+' — '+(result.reason?.message||'Request failed')).join(' · ')+
-   (route.app==='youtube'&&tvs.length?' · Select the game inside YouTube Sunday Ticket.':'');
+   (route.app==='youtube'&&tvs.length?' · Select the game inside YouTube Sunday Ticket.':'')+upperReceipt;
   state.busy=false;repaint();
  };
  repaint();
