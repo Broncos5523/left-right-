@@ -10,13 +10,13 @@ try{
   await context.route('**/*',async route=>{
    const u=new URL(route.request().url());
    if(u.origin===base){if(u.pathname.endsWith('/firebase.js'))return route.fulfill({contentType:'application/javascript',body:mockFirebase});return route.continue()}
-   if(u.hostname==='site.api.espn.com'){const id=u.searchParams.get('event');return route.fulfill({json:{header:{id,competitions:[{date:'2026-12-15T21:00:00Z',competitors:[{homeAway:'away',team:{id:'1',displayName:'Montreal Canadiens',abbreviation:'MTL'}},{homeAway:'home',team:{id:'2',displayName:'Boston Bruins',abbreviation:'BOS'}}],status:{type:{state:'in'}}}]},gameInfo:{venue:{fullName:'TD Garden',address:{city:'Boston',state:'MA'}}}},headers:{'access-control-allow-origin':'*'}})}
+   if(u.hostname==='site.api.espn.com'){const id=u.searchParams.get('event');return route.fulfill({json:{header:{id,competitions:[{date:'2026-12-15T21:00:00Z',competitors:[{homeAway:'away',team:{id:'1',displayName:'Arizona State Sun Devils',abbreviation:'ASU'}},{homeAway:'home',team:{id:'2',displayName:'Oregon State Beavers',abbreviation:'ORST'}}],status:{type:{state:'in'}}}]},gameInfo:{venue:{fullName:'Gill Coliseum',address:{city:'Corvallis',state:'OR'}}}},headers:{'access-control-allow-origin':'*'}})}
    if(u.hostname==='commons.wikimedia.org')return route.fulfill({json:{query:{pages:[{imageinfo:[{width:w,height:h,mime:'image/png',url:'https://upload.wikimedia.org/fixture.png',extmetadata:{LicenseShortName:{value:'CC0 1.0'},LicenseUrl:{value:'https://creativecommons.org/publicdomain/zero/1.0/'},Artist:{value:'Fixture'}}}]}]}},headers:{'access-control-allow-origin':'*'}});
    if(u.hostname==='upload.wikimedia.org')return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'"><rect width="100%" height="100%" fill="teal"/><rect x="0" y="0" width="15" height="15" fill="red"/></svg>'});
    return route.abort();
   });
   await p.goto(base+'/stadium-seven-league-no-crop-review.html');await p.waitForFunction(()=>typeof window.__fixtureAssignment==='function');
-  await p.evaluate(()=>window.__fixtureAssignment({type:'analytics',eventId:'123456',league:'NHL'}));
+  await p.evaluate(()=>window.__fixtureAssignment({type:'analytics',eventId:'123456',league:'CBB'}));
   if(w>h){
    await p.waitForFunction(()=>document.querySelector('#stadium').dataset.photoDimensions);
    for(const viewport of [{width:1920,height:1080},{width:3840,height:2160},{width:390,height:844}]){
@@ -26,7 +26,7 @@ try{
     const v=await p.locator('#stadium').evaluate(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return {size:s.backgroundSize,position:s.backgroundPosition,repeat:s.backgroundRepeat,dim:el.dataset.photoDimensions,ratio:r.width/r.height,w:r.width,h:r.height}});
     assert.equal(v.size,'contain');assert.equal(v.position,'50% 50%');assert.equal(v.repeat,'no-repeat');assert.equal(v.dim,w+'x'+h);assert.ok(Math.abs(v.ratio-16/9)<.001);assert.ok(v.w<=viewport.width+.1&&v.h<=viewport.height+.1,JSON.stringify({v,viewport}));
    }
-  }else{await p.locator('.demo').filter({hasText:'VENUE PHOTO UNAVAILABLE'}).waitFor();assert.equal(await p.locator('#stadium').evaluate(el=>getComputedStyle(el).backgroundImage),'none');}
+  }else{await p.locator('.demo').filter({hasText:'VENUE PHOTO UNAVAILABLE'}).waitFor();await p.waitForFunction(()=>document.querySelector('#stadium').dataset.artworkKind==='generic');assert.match(await p.locator('#stadium').evaluate(el=>getComputedStyle(el).backgroundImage),/CBB-generic-venue\.png/);}
   assert.deepEqual(errors,[]);console.log('PASS photo '+w+'x'+h+' full-frame policy');await context.close();
  }
 }finally{await browser.close()}
