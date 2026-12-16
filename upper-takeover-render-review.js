@@ -17,11 +17,14 @@ function identifyBrand(e,league){
  const primary=hex(league==='cfb'?e.identity?.primary:data?.[1]),secondary=hex(league==='cfb'?e.identity?.secondary:data?.[2]);
  return {row,primary,secondary,league:league==='nhl'?'nhl':'football',logo:e.logo};
 }
+function selectBranding(side,b,type,e){
+ if(side!=='top-right')return {logo:b.logo,headline:labels[type]};
+ return {logo:b.row?.primaryLogo||b.logo,headline:b.row?.cry||b.row?.name||String(e.abbr||'').toUpperCase()};
+}
 function mount(host,kind,e,duration,options){
  const side=g.ManCaveUpperSide,league=g.ManCaveUpperGame?.league,b=identifyBrand(e,league),type=league==='nhl'?(e.special==='pp'||e.special==='hat'?e.special:'goal'):e.kind||'touchdown';
- const alt=b.row?.secondaryLogo,review=g.ManCaveUpperReviewLogos===true;
- const rightAllowed=b.row?.cry&&alt&&alt!==b.row.primaryLogo&&(b.row.status==='production-approved'&&b.row.rights==='approved'||review&&b.row.status==='image-inspected-review-only');
- const logo=side==='top-right'?(rightAllowed?alt:null):b.logo,headline=side==='top-right'?b.row?.cry:labels[type];
+ // Temporary user-approved primary-logo policy until alternate inventory is complete.
+ const {logo,headline}=selectBranding(side,b,type,e);
  if(!logo||!headline||!b.primary||!b.secondary||!/^https:\/\//.test(logo))return null;
  const doc=host.ownerDocument,root=doc.createElement('div');root.className='tv '+(side==='top-right'?'right':'left');root.style.cssText='position:fixed;inset:0;width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;z-index:100000;pointer-events:none;--primary:'+b.primary+';--secondary:'+b.secondary;
  const shell=doc.createElement('div');shell.style.cssText='position:fixed;inset:0;z-index:100000;pointer-events:none';const shadow=shell.attachShadow({mode:'open'});const style=doc.createElement('style');style.textContent=css;shadow.append(style,root);
@@ -33,5 +36,5 @@ function mount(host,kind,e,duration,options){
  const late=options?.elapsedMs||0;try{for(const a of root.getAnimations({subtree:true}))a.currentTime=late}catch{}
  return remove;
 }
-g.ManCaveUpperFX={mount};
+g.ManCaveUpperFX={mount,selectBranding};
 })(window);
