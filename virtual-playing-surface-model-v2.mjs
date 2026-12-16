@@ -15,7 +15,7 @@ export function model(data,league,id,footballHelper=null){
  const direct=Array.isArray(data.plays)?data.plays:list(data.plays?.allPlays),drives=list(data.drives?.previous).flatMap(d=>list(d.plays)).concat(list(data.drives?.current?.plays));
  const raw=direct.length?direct:drives;
  const plays=raw.filter(p=>txt(p.text));
- const latest=plays.at(-1);
+ const latest=plays[plays.length-1];
  const situation=c.situation||data.situation||{};
  const result={league,surface:leagues[league][2],id:String(id),teams:teams.map(team),phase,clock:txt(status.type?.shortDetail)||txt(status.displayClock)||'—',venue:txt(data.gameInfo?.venue?.fullName||c.venue?.fullName),latest:live||phase==='post'?txt(latest?.text)||'Waiting for reported plays':'Scheduled matchup',recent:live||phase==='post'?plays.slice(-3,-1).reverse().map(p=>txt(p.text)):[],detail:'',baseState:null,counts:null,position:null,shot:null,ballSpot:null,featured:[],lineups:[null,null],baseballPersonnel:null,footballPersonnel:null,playId:latest?.id==null?null:String(latest.id),scoring:latest?.scoringPlay===true&&latest?.id!=null&&latest?.team?.id!=null?{id:String(latest.id),teamId:String(latest.team.id)}:null};
  if(result.surface==='field'&&live){
