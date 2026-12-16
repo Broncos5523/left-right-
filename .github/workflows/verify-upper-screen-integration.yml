@@ -1,0 +1,19 @@
+name: Verify isolated upper screen integration
+on:
+  push:
+    branches: [upper-screen-production-preview]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check upper-takeover-render-review.js
+          node --check upper-takeover-engine-review.js
+          node --test tests/upper-board-route-review.test.mjs
