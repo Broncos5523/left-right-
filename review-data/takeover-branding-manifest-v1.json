@@ -821,14 +821,14 @@
       "cry": "CHIEFS KINGDOM",
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Kansas City interlocking KC without the arrowhead",
+      "status": "owner-selected-review-reference",
+      "rights": "Private review only. Not cleared for publication or production.",
       "sources": [
         "https://sportslogohistory.com/kansas-city-chiefs-alternate-logo/"
       ],
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/nfl/team/_/name/kc/kansas-city-chiefs",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -879,6 +879,19 @@
         "referenceAssessment": {
           "result": "Lettering matches the interlocking KC within the arrowhead; no team source verified this cropped/outside-arrowhead presentation as a standalone alternate.",
           "source": "https://www.chiefs.com/news/tradition-tradition-13442512"
+        },
+        "selection": {
+          "status": "owner-selected",
+          "mode": "private-upload",
+          "key": "chiefs-standalone-kc"
+        },
+        "secondary": {
+          "label": "Kansas City interlocking KC without the arrowhead",
+          "era": "Exact upload selected by Jason; review only.",
+          "image": null,
+          "allowReferencePreview": false,
+          "technical": "Owner art reference; official standalone status unverified.",
+          "permission": "Private review only. Not cleared for publication or production."
         }
       }
     },
@@ -1623,9 +1636,9 @@
       "cry": "KEEP POUNDING",
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png",
       "secondaryLogo": null,
-      "secondaryLabel": "Full-body panther, historical alternate",
-      "status": "research-candidate",
-      "rights": "Reference only; reproduction and production use not cleared.",
+      "secondaryLabel": "Carolina full-body pouncing panther, black and blue",
+      "status": "owner-selected-review-reference",
+      "rights": "Private review only. Not cleared for publication or production.",
       "sources": [
         "https://sportslogohistory.com/carolina-panthers-alternate-logo/",
         "https://sportslogos.net/logos/view/343/Carolina-Panthers-Logo/1995/Alternate-Logo"
@@ -1672,6 +1685,14 @@
           "teamSource": "https://www.panthers.com/news/panthers-introduce-refined-logo-6879729%26lang%3Den"
         },
         "secondary": {
+          "label": "Carolina full-body pouncing panther, black and blue",
+          "era": "Exact upload selected by Jason; review only.",
+          "image": null,
+          "allowReferencePreview": false,
+          "technical": "Owner art reference; exact official status unverified. Not the archival walking panther.",
+          "permission": "Private review only. Not cleared for publication or production."
+        },
+        "independentReferenceBeforeSelection": {
           "label": "Full-body panther, historical alternate",
           "era": "1995–2011 according to logo archive",
           "source": "https://sportslogos.net/logos/view/343/Carolina-Panthers-Logo/1995/Alternate-Logo",
@@ -1679,6 +1700,11 @@
           "technical": "Archive documents a distinct walking-panther mark. The pouncing design supplied for reference is not confirmed as that same mark or as official.",
           "permission": "Reference only; reproduction and production use not cleared.",
           "allowReferencePreview": false
+        },
+        "selection": {
+          "status": "owner-selected",
+          "mode": "private-upload",
+          "key": "panthers-pouncing-panther"
         }
       }
     },
@@ -3215,14 +3241,14 @@
       "cry": null,
       "primaryLogo": "https://assets.nhle.com/logos/nhl/svg/PHI_light.svg",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Philadelphia winged F, not the Liberty Bell",
+      "status": "owner-selected-review-reference",
+      "rights": "Private review only. Not cleared for publication or production.",
       "sources": [
         "https://sportslogohistory.com/philadelphia-flyers-alternate-logo/"
       ],
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://api-web.nhle.com/v1/standings/now",
         "primaryProvenance": "official NHL feed",
         "partner": {
@@ -3266,6 +3292,19 @@
         "referenceAssessment": {
           "result": "Winged-F rendering not verified as a distinct official logo. Liberty Bell rendering excluded at user direction; do not suggest it as the selected alternate.",
           "source": "https://www.nhl.com/news/greatest-uniforms-1967-82-flyers-294360758"
+        },
+        "selection": {
+          "status": "owner-selected",
+          "mode": "private-upload",
+          "key": "flyers-winged-f"
+        },
+        "secondary": {
+          "label": "Philadelphia winged F, not the Liberty Bell",
+          "era": "Exact upload selected by Jason; review only.",
+          "image": null,
+          "allowReferencePreview": false,
+          "technical": "Owner art reference; official status unverified. JPEG has white background and shadow.",
+          "permission": "Private review only. Not cleared for publication or production."
         }
       }
     },
@@ -9238,9 +9277,9 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2006.png",
       "secondaryLogo": null,
-      "secondaryLabel": "Standalone Z",
-      "status": "source-verified-review-only",
-      "rights": "Reference only; reproduction and production use not cleared.",
+      "secondaryLabel": "Standalone Akron Z, navy with gold and white trim",
+      "status": "owner-selected-review-reference",
+      "rights": "Private review only. Not cleared for publication or production.",
       "sources": [
         "https://sportslogohistory.com/akron-zips-alternate-logo/",
         "https://gozips.com/documents/download/2018/6/19/Brand_Guide_2018_digital.pdf#page=5"
@@ -9248,7 +9287,7 @@
       "conference": "MAC",
       "subdivision": "FBS",
       "research": {
-        "stage": "verified",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2006/akron-zips",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -9296,6 +9335,14 @@
           }
         },
         "secondary": {
+          "label": "Standalone Akron Z, navy with gold and white trim",
+          "era": "Exact upload selected by Jason; review only.",
+          "image": null,
+          "allowReferencePreview": false,
+          "technical": "Verified historical mark; exact rendition not licensed.",
+          "permission": "Private review only. Not cleared for publication or production."
+        },
+        "independentReferenceBeforeSelection": {
           "label": "Standalone Z",
           "era": "Former primary, introduced in 2015; replaced by the stylized A in 2022",
           "source": "https://gozips.com/documents/download/2018/6/19/Brand_Guide_2018_digital.pdf#page=5",
@@ -9303,6 +9350,11 @@
           "technical": "Official Akron brand guide documents the distinct historic Z. Not verified as a current alternate. Standalone transparent source and permissions still pending.",
           "permission": "Reference only; reproduction and production use not cleared.",
           "allowReferencePreview": false
+        },
+        "selection": {
+          "status": "owner-selected",
+          "mode": "private-upload",
+          "key": "akron-standalone-z"
         }
       }
     },
@@ -10711,9 +10763,9 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/204.png",
       "secondaryLogo": null,
-      "secondaryLabel": "Retro Benny Beaver",
-      "status": "source-verified-review-only",
-      "rights": "Reference only; reproduction and production use not cleared.",
+      "secondaryLabel": "Vintage Benny Beaver, orange OSU cap",
+      "status": "owner-selected-review-reference",
+      "rights": "Private review only. Not cleared for publication or production.",
       "sources": [
         "https://sportslogohistory.com/oregon-state-beavers-alternate-logo/",
         "https://communications.oregonstate.edu/trademark-licensing/guidelines/college-vault"
@@ -10721,7 +10773,7 @@
       "conference": "Pac-12",
       "subdivision": "FBS",
       "research": {
-        "stage": "verified",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/204/oregon-state-beavers",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -10769,6 +10821,14 @@
           }
         },
         "secondary": {
+          "label": "Vintage Benny Beaver, orange OSU cap",
+          "era": "Exact upload selected by Jason; review only.",
+          "image": null,
+          "allowReferencePreview": false,
+          "technical": "Verified historical mark; exact rendition not licensed.",
+          "permission": "Private review only. Not cleared for publication or production."
+        },
+        "independentReferenceBeforeSelection": {
           "label": "Retro Benny Beaver",
           "era": "Vintage mark, approved in 1951; official College Vault",
           "source": "https://communications.oregonstate.edu/trademark-licensing/guidelines/college-vault",
@@ -10776,6 +10836,11 @@
           "technical": "University identifies the design in its licensing archive. Exact production file and permissions not confirmed.",
           "permission": "Reference only; reproduction and production use not cleared.",
           "allowReferencePreview": false
+        },
+        "selection": {
+          "status": "owner-selected",
+          "mode": "private-upload",
+          "key": "oregon-state-vintage-benny"
         }
       }
     },
@@ -14602,34 +14667,34 @@
     "NFL": {
       "total": 32,
       "sourceVerified": 5,
-      "candidates": 26,
+      "candidates": 27,
       "unresolved": 0,
-      "exceptions": 1,
+      "exceptions": 0,
       "officialPalettes": 0,
       "rightsCleared": 0,
-      "ownerSelectedUploads": 1,
+      "ownerSelectedUploads": 3,
       "ownerSelectedPrimaryOnly": 0
     },
     "NHL": {
       "total": 32,
       "sourceVerified": 2,
-      "candidates": 29,
+      "candidates": 30,
       "unresolved": 0,
-      "exceptions": 1,
+      "exceptions": 0,
       "officialPalettes": 0,
       "rightsCleared": 0,
-      "ownerSelectedUploads": 1,
+      "ownerSelectedUploads": 2,
       "ownerSelectedPrimaryOnly": 0
     },
     "CFB": {
       "total": 185,
-      "sourceVerified": 15,
-      "candidates": 142,
+      "sourceVerified": 13,
+      "candidates": 144,
       "unresolved": 8,
       "exceptions": 20,
       "officialPalettes": 2,
       "rightsCleared": 0,
-      "ownerSelectedUploads": 0,
+      "ownerSelectedUploads": 2,
       "ownerSelectedPrimaryOnly": 3
     }
   },
@@ -14851,5 +14916,33 @@
     "archivalCandidates": 1,
     "stillMissingSuitableReference": 27,
     "notes": "No uploaded files were copied into the repository. Philadelphia bell rendering excluded; alternate campaign logo not selected."
+  },
+  "latestOwnerSelection": {
+    "asOf": "2026-12-15",
+    "lockedPrivateReferences": [
+      {
+        "league": "CFB",
+        "id": "Oregon State"
+      },
+      {
+        "league": "CFB",
+        "id": "Akron"
+      },
+      {
+        "league": "NHL",
+        "id": "PHI"
+      },
+      {
+        "league": "NFL",
+        "id": "KC"
+      },
+      {
+        "league": "NFL",
+        "id": "CAR"
+      }
+    ],
+    "excludedDesign": "Flyers bell rendering",
+    "remainingWithoutReferenceOrDecision": 25,
+    "notes": "Exact files held privately. Not approved for publication or production."
   }
 }
