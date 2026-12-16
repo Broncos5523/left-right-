@@ -881,12 +881,12 @@
       "cry": "RAIDER NATION",
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Raiders helmet artwork",
+      "status": "owner-selected-review-reference",
+      "rights": "Owner supplied; private review only. Production and publication rights not verified.",
       "sources": [],
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/nfl/team/_/name/lv/las-vegas-raiders",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -915,7 +915,20 @@
           "status": "provider; verify with official palette",
           "source": "https://www.espn.com/nfl/team/_/name/lv/las-vegas-raiders"
         },
-        "exception": "No qualifying current alternate independently verified; do not treat colorway or commemorative patch as a secondary mark."
+        "exception": null,
+        "secondary": {
+          "label": "Raiders helmet artwork",
+          "era": "Era of helmet artwork not independently established",
+          "image": null,
+          "allowReferencePreview": false,
+          "technical": "Owner PNG; helmet is a presentation of the existing primary shield, not a distinct official secondary mark.",
+          "permission": "Private review only. Not cleared for publication or production."
+        },
+        "selection": {
+          "status": "owner-selected",
+          "mode": "private-upload",
+          "key": "raiders-helmet"
+        }
       }
     },
     {
@@ -2777,12 +2790,12 @@
       "cry": null,
       "primaryLogo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Vintage CAC maple-leaf crest",
+      "status": "owner-selected-review-reference",
+      "rights": "Owner supplied; private review only. Production and publication rights not verified.",
       "sources": [],
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://api-web.nhle.com/v1/standings/now",
         "primaryProvenance": "official NHL feed",
         "partner": {
@@ -2810,6 +2823,20 @@
           "accent": "#013a81",
           "status": "provider; verify with official palette",
           "source": "https://api-web.nhle.com/v1/standings/now"
+        },
+        "exception": null,
+        "secondary": {
+          "label": "Vintage CAC maple-leaf crest",
+          "era": "Historic crest; not represented as a current alternate",
+          "image": null,
+          "allowReferencePreview": false,
+          "technical": "Owner PNG; standalone historic crest reference.",
+          "permission": "Private review only. Not cleared for publication or production."
+        },
+        "selection": {
+          "status": "owner-selected",
+          "mode": "private-upload",
+          "key": "canadiens-maple-leaf"
         }
       }
     },
@@ -12182,13 +12209,13 @@
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2448.png",
       "secondaryLogo": null,
       "secondaryLabel": null,
-      "status": "provider-candidate",
+      "status": "owner-selected-primary-only",
       "rights": "reference-only; reproduction and production use not cleared",
       "sources": [],
       "conference": "CAA Football",
       "subdivision": "FCS",
       "research": {
-        "stage": "candidate",
+        "stage": "exception",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2448/north-carolina-at-aggies",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -12216,6 +12243,12 @@
           "accent": "#004684",
           "status": "provider; verify with official palette",
           "source": "https://www.espn.com/college-football/team/_/id/2448/north-carolina-at-aggies"
+        },
+        "secondary": null,
+        "exception": "Owner requested primary logo only; no alternate image is selected.",
+        "selection": {
+          "status": "owner-selected",
+          "mode": "primary-only"
         }
       }
     },
@@ -13059,13 +13092,13 @@
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2029.png",
       "secondaryLogo": null,
       "secondaryLabel": null,
-      "status": "provider-candidate",
+      "status": "owner-selected-primary-only",
       "rights": "reference-only; reproduction and production use not cleared",
       "sources": [],
       "conference": "SWAC",
       "subdivision": "FCS",
       "research": {
-        "stage": "candidate",
+        "stage": "exception",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2029/arkansas-pine-bluff-golden-lions",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -13093,6 +13126,12 @@
           "accent": "#eaaa00",
           "status": "provider; verify with official palette",
           "source": "https://www.espn.com/college-football/team/_/id/2029/arkansas-pine-bluff-golden-lions"
+        },
+        "secondary": null,
+        "exception": "Owner requested primary logo only; no alternate image is selected.",
+        "selection": {
+          "status": "owner-selected",
+          "mode": "primary-only"
         }
       }
     },
@@ -13156,7 +13195,7 @@
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/50.png",
       "secondaryLogo": null,
       "secondaryLabel": null,
-      "status": "variant-excluded",
+      "status": "owner-selected-primary-only",
       "rights": "reference-only; reproduction and production use not cleared",
       "sources": [],
       "conference": "SWAC",
@@ -13190,6 +13229,12 @@
           "accent": "#00843d",
           "status": "provider; verify with official palette",
           "source": "https://www.espn.com/college-football/team/_/id/50/florida-am-rattlers"
+        },
+        "secondary": null,
+        "exception": "Owner requested primary logo only; no alternate image is selected.",
+        "selection": {
+          "status": "owner-selected",
+          "mode": "primary-only"
         }
       }
     },
@@ -13507,29 +13552,35 @@
     "NFL": {
       "total": 32,
       "sourceVerified": 4,
-      "candidates": 21,
+      "candidates": 22,
       "unresolved": 0,
-      "exceptions": 7,
+      "exceptions": 6,
       "officialPalettes": 0,
-      "rightsCleared": 0
+      "rightsCleared": 0,
+      "ownerSelectedUploads": 1,
+      "ownerSelectedPrimaryOnly": 0
     },
     "NHL": {
       "total": 32,
       "sourceVerified": 2,
-      "candidates": 27,
+      "candidates": 28,
       "unresolved": 0,
-      "exceptions": 3,
+      "exceptions": 2,
       "officialPalettes": 0,
-      "rightsCleared": 0
+      "rightsCleared": 0,
+      "ownerSelectedUploads": 1,
+      "ownerSelectedPrimaryOnly": 0
     },
     "CFB": {
       "total": 185,
       "sourceVerified": 3,
-      "candidates": 97,
+      "candidates": 95,
       "unresolved": 44,
-      "exceptions": 41,
+      "exceptions": 43,
       "officialPalettes": 2,
-      "rightsCleared": 0
+      "rightsCleared": 0,
+      "ownerSelectedUploads": 0,
+      "ownerSelectedPrimaryOnly": 3
     }
   },
   "archiveDiscovery": {
