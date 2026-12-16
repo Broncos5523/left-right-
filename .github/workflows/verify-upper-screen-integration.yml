@@ -20,3 +20,10 @@ jobs:
           node --check upper-tv-input-ui.mjs
           node --check custom-scenes-controller.js
           node --test tests/upper-board-route-review.test.mjs tests/upper-tv-input.test.mjs
+      - name: Verify paired scene displays and input dialog offline
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8878 --bind 127.0.0.1 >/tmp/upper-review.log 2>&1 &
+          for i in {1..20}; do curl --silent --fail http://127.0.0.1:8878/upper-screen-integrated-review.html >/dev/null && break; sleep 1; done
+          node tests/upper-scene-browser-review.mjs
