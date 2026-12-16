@@ -1,5 +1,5 @@
 import {db,auth,ref,set,onValue,onAuthStateChanged} from './firebase.js';
-import {makeDeviceRequest,isLocalDeviceCommand,isXboxCommand} from './hardware-device-protocol.mjs?v=20261214-xbox-games';
+import {makeDeviceRequest,isLocalDeviceCommand,isXboxCommand} from './hardware-device-protocol.mjs?v=upper-samsung-r2';
 import {awaitHardwareReady} from './hardware-client-readiness.mjs?v=20261214-ready';
 let heartbeatUid=null,heartbeat=null,offset=null,connected=false,unsubscribe=()=>{},busy=false;
 onValue(ref(db,'.info/serverTimeOffset'),s=>{offset=Number.isFinite(s.val())?s.val():null},()=>{offset=null});
