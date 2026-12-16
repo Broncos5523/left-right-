@@ -18,7 +18,7 @@ export function chooseUpperInput(scene){
  });
 }
 export async function switchUpperInput(mode){
- const client=await import('./hardware-device-client.mjs?v=upper-samsung-r1');
+ const client=await import('./hardware-device-client.mjs?v=upper-samsung-r2');
  const id=await client.request('upper-samsung',modeKey(mode));
  const receipt=await client.waitForReceipt(id);
  if(receipt?.status!=='accepted')throw Error(receipt?.message||'Samsung input command rejected');
