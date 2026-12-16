@@ -24,3 +24,11 @@ test('all 12 approved slots match the checked-in artwork bytes and dimensions',(
  }
  assert.equal(paths.size,12);
 });
+
+// Guard the isolated receiver's approved timing contract, independent of legacy boards.
+test('upper takeover engine uses a single eight-second event window',()=>{
+ const source=readFileSync(new URL('../upper-takeover-engine-review.js',import.meta.url),'utf8');
+ assert.match(source,/const fullDuration=8000;/);
+ assert.equal((source.match(/\bconst fullDuration\s*=/g)||[]).length,1);
+ assert.match(source,/Math\.min\(fullDuration,Math\.max\(0,start\+fullDuration-Date\.now\(\)\)\)/);
+});
