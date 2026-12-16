@@ -150,7 +150,7 @@ function surface(league,m=null){const kind=leagues[league][2];svg.replaceChildre
  $('call').textContent=kind==='field'?'VIRTUAL FIELD':kind==='court'?'VIRTUAL COURT':'VIRTUAL DIAMOND';$('centerLogo').hidden=kind==='diamond'||!m?.teams?.[1]?.logo;
 }
 function fit(){const f=document.querySelector('.frame'),s=document.querySelector('.stage'),z=Math.min(f.clientWidth/1600,f.clientHeight/900);s.style.transform='scale('+z+')';s.style.left=(f.clientWidth-1600*z)/2+'px';s.style.top=(f.clientHeight-900*z)/2+'px'}
-function image(id,url){const el=$(id);el.hidden=!url;if(url){el.onerror=()=>el.hidden=true;el.src=url}else el.removeAttribute('src')}
+function image(id,url){const el=$(id);el.hidden=!url;if(url){el.onerror=()=>el.hidden=true;if(el.getAttribute('src')!==url)el.src=url}else el.removeAttribute('src')}
 function showFeatured(m){const root=$('featured');root.replaceChildren();for(const a of m?.featured||[]){const item=document.createElement('article'),fall=document.createElement('span');fall.className='jersey';fall.textContent=a.jersey||'—';item.append(fall);const photo=a.headshot||((m.league==='NFL'||m.league==='CFB')&&/^\d+$/.test(a.id)?'https://a.espncdn.com/i/headshots/'+(m.league==='NFL'?'nfl':'college-football')+'/players/full/'+a.id+'.png':'');if(photo){const img=document.createElement('img');img.alt='';img.hidden=true;img.onload=()=>{fall.hidden=true;img.hidden=false};img.onerror=()=>{fall.hidden=false;img.hidden=true};img.src=photo;item.append(img)}const text=document.createElement('div'),name=document.createElement('strong'),role=document.createElement('small');name.textContent=a.name;role.textContent=(m.teams[a.side].abbr||'')+' · '+(a.role||'PLAY PARTICIPANT');text.append(name,role);item.append(text);root.append(item)}root.hidden=!root.childElementCount}
 
 const val=x=>x===null||x===undefined||x===''?null:Number.isFinite(Number(x))?Number(x):null;
@@ -205,16 +205,33 @@ function plot(shots,lastKey){
 function shotPlot(shots,lastKey,unique,fg){let s=plot(shots,lastKey).split('nbaChartGreenGlow').join('green'+unique).split('nbaChartRedGlow').join('red'+unique);if(!shots.length&&typeof fg==='string'&&/[–-]0$/.test(fg))s=s.replace('SHOT LOCATIONS UNAVAILABLE','NO FIELD GOAL ATTEMPTS');return s}
 const el=(tag,cls,value)=>{const d=document.createElement(tag);if(cls)d.className=cls;if(value!=null)d.textContent=value;return d};
 function showFive(m){
- const root=$('five'),stage=document.querySelector('.stage');root.replaceChildren();root.hidden=m?.surface!=='court';stage.classList.toggle('shotmode',!root.hidden);if(root.hidden)return;
+ const root=$('five'),stage=document.querySelector('.stage');root.hidden=m?.surface!=='court';stage.classList.toggle('shotmode',!root.hidden);if(root.hidden){root.replaceChildren();return}
+ // Keep mounted rows and player cards; replacing image nodes on every poll causes visible flicker on older TVs.
+ if(root.children.length!==2){root.replaceChildren();for(let side=0;side<2;side++){const row=el('section','shotrow');row.append(el('h2'),el('div','shotgrid'));root.append(row)}}
  for(let side=0;side<2;side++){
-  const row=el('section','shotrow'),team=m.teams[side];row.append(el('h2','', (team.name||team.abbr||'TEAM').toUpperCase()+' · '+(side?'HOME':'AWAY')+(m.lineupBasis==='starters'?' · STARTERS (FINAL)':'')));const grid=el('div','shotgrid');row.append(grid);root.append(row);
-  const fresh=m.shotCards?.[side],old=previousModel?.id===m.id&&previousModel?.league===m.league?previousModel.shotCards?.[side]:null;if(!fresh){for(let i=0;i<5;i++){const card=el('article','shotcard'),head=el('div','playerhead');head.append(el('div','portrait','—'),el('strong','',m.phase==='in'?'LINEUP UNAVAILABLE':m.phase==='post'?'STARTERS UNAVAILABLE':'AWAITING LIVE LINEUP'));card.append(head);const chart=el('div','mini');chart.innerHTML=shotPlot([],null,side+'_'+i,null);card.append(chart);const stats=el('div','statline');for(const label of ['FG','3PT','PTS']){const cell=el('span','','—');cell.append(el('small','',label));stats.append(cell)}card.append(stats);grid.append(card)}continue;}
-  const ordered=Array(5).fill(null);for(let i=0;i<cardSlots[side].length;i++){const p=fresh.find(v=>v.id===cardSlots[side][i]);if(p)ordered[i]=p;}
-  const extras=fresh.filter(p=>!ordered.some(v=>v?.id===p.id));for(let i=0;i<5;i++)if(!ordered[i])ordered[i]=extras.shift();cardSlots[side]=ordered.map(p=>p.id);
-  ordered.forEach((p,i)=>{const card=el('article','shotcard'),head=el('div','playerhead'),face=el('div','portrait',p.jersey||'—');const photo=p.headshot||(/^\d+$/.test(p.id)?'https://a.espncdn.com/i/headshots/'+({NBA:'nba',WNBA:'wnba',CBB:'mens-college-basketball'}[m.league])+'/players/full/'+p.id+'.png':'');if(photo){const img=el('img');img.alt='';img.onload=()=>face.replaceChildren(img);img.src=photo;}head.append(face,el('strong','',p.name));card.append(head);
-  const prior=old?.find(v=>v.id===p.id),last=p.shots[p.shots.length-1],fired=!!(prior&&last&&last.key&&last.key!==prior.shots[prior.shots.length-1]?.key);if(old&&!prior)card.classList.add('incoming');if(fired){card.classList.add('fired');card.style.setProperty('--shot-color',make(last.p)?'#37ff8e':'#ff405c');}
-  const chart=el('div','mini');chart.innerHTML=shotPlot(p.shots,fired?last.key:null,side+'_'+i,p.fg);card.append(chart);const stats=el('div','statline');for(const [label,value] of [['FG',p.fg],['3PT',p.three],['PTS',p.pts]]){const cell=el('span','',value??'—');cell.append(el('small','',label));stats.append(cell);}card.append(stats);grid.append(card);});
+  const row=root.children[side],team=m.teams[side],grid=row.children[1],title=(team.name||team.abbr||'TEAM').toUpperCase()+' · '+(side?'HOME':'AWAY')+(m.lineupBasis==='starters'?' · STARTERS (FINAL)':'');if(row.children[0].textContent!==title)row.children[0].textContent=title;
+  const fresh=m.shotCards?.[side],old=previousModel?.id===m.id&&previousModel?.league===m.league?previousModel.shotCards?.[side]:null;
+  const ordered=Array(5).fill(null);
+  if(fresh){for(let i=0;i<cardSlots[side].length;i++){const p=fresh.find(v=>v.id===cardSlots[side][i]);if(p)ordered[i]=p;}
+   const extras=fresh.filter(p=>!ordered.some(v=>v?.id===p.id));for(let i=0;i<5;i++)if(!ordered[i])ordered[i]=extras.shift()||null;cardSlots[side]=ordered.map(p=>p?.id||'');}
+  ordered.forEach((p,i)=>{
+   const name=p?p.name:m.phase==='in'?'LINEUP UNAVAILABLE':m.phase==='post'?'STARTERS UNAVAILABLE':'AWAITING LIVE LINEUP';
+   const photo=p?(p.headshot||(/^\d+$/.test(p.id)?'https://a.espncdn.com/i/headshots/'+({NBA:'nba',WNBA:'wnba',CBB:'mens-college-basketball'}[m.league])+'/players/full/'+p.id+'.png':'')):'';
+   const identity=JSON.stringify([m.league,m.id||'',p?.id||'',photo,name,p?.jersey||'']);
+   let card=grid.children[i];const changed=!card||card.dataset.identity!==identity;
+   if(changed){
+    const next=el('article','shotcard'),head=el('div','playerhead'),face=el('div','portrait',p?.jersey||'—');next.dataset.identity=identity;
+    if(photo){const img=el('img');img.alt='';img.onload=()=>face.replaceChildren(img);img.src=photo;}head.append(face,el('strong','',name));next.append(head,el('div','mini'),el('div','statline'));
+    if(card)grid.replaceChild(next,card);else grid.append(next);card=next;
+    if(p&&old&&!old.some(v=>v.id===p.id))card.classList.add('incoming');
+   }
+   const prior=p&&old?.find(v=>v.id===p.id),shots=p?.shots||[],last=shots[shots.length-1],fired=!!(prior&&last&&last.key&&last.key!==prior.shots[prior.shots.length-1]?.key);
+   if(fired){card.classList.remove('fired');void card.offsetWidth;card.classList.add('fired');card.style.setProperty('--shot-color',make(last.p)?'#37ff8e':'#ff405c');}else card.classList.remove('fired');
+   const chart=card.children[1],markup=shotPlot(shots,fired?last.key:null,side+'_'+i,p?.fg);if(chart.dataset.markup!==markup){chart.innerHTML=markup;chart.dataset.markup=markup;}
+   const stats=card.children[2],values=[p?.fg??'—',p?.three??'—',p?.pts??'—'],statKey=JSON.stringify(values);if(stats.dataset.values!==statKey){stats.replaceChildren();['FG','3PT','PTS'].forEach((label,j)=>{const cell=el('span','',values[j]);cell.append(el('small','',label));stats.append(cell)});stats.dataset.values=statKey;}
+  });
  }}
+
 let cardSlots=[[],[]];
 let footballBannerKey='',footballBannerTimer=0,footballExitTimer=0;
 function resetFootballBanner(){clearTimeout(footballBannerTimer);clearTimeout(footballExitTimer);$('featured').classList.remove('exiting');footballBannerKey='';$('featured').replaceChildren();$('featured').hidden=true;}
