@@ -16,4 +16,7 @@ jobs:
       - run: |
           node --check upper-takeover-render-review.js
           node --check upper-takeover-engine-review.js
-          node --test tests/upper-board-route-review.test.mjs
+          node --check h.mjs
+          node --check upper-tv-input-ui.mjs
+          node --check custom-scenes-controller.js
+          node --test tests/upper-board-route-review.test.mjs tests/upper-tv-input.test.mjs

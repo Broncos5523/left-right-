@@ -1,4 +1,5 @@
 import {db,auth,ref,update,onValue,onAuthStateChanged} from './firebase.js';
+import {chooseUpperInput,switchUpperInput} from './upper-tv-input-ui.mjs';
 import {savedGame,launchGame} from './xbox-chill-picker.mjs?v=20261215-chill';
 const catalog=window.ManCaveSceneCatalog,sides=['left','right','analytics'],assignments={},ready=new Set(),receipts={};
 const restoreKey='mcsb-custom-scenes-previous-layout-v1';let user=null,busy=false,message='',clockOffset=0,clockReady=false,unsubs=[],restore=null,hardwareStatus='',hardwareSequence=0;
@@ -30,7 +31,13 @@ function preloadScene(scene){return Promise.all(Object.values(scene.assets).map(
 function restoreAssignment(v,now){if(v===null)return null;if(!allowed.has(v?.type))throw Error('Previous layout contains an unsupported board.');const {fxTest,receiverRefresh,...clean}=v;return {...clean,updatedAt:now}}
 async function selectScene(id){
  if(!canSend())return;
- if(id==='gta6'){await selectGta();return;}
+ const mode=await chooseUpperInput(id);if(!mode||!canSend())return;
+ return runScene(id,mode);
+}
+async function upperInput(mode){try{return ' '+await switchUpperInput(mode)}catch(e){return ' Upper TV input not confirmed: '+String(e.message||e)}}
+async function runScene(id,mode){
+ if(!canSend())return;
+ if(id==='gta6'){await selectGta(mode);return;}
  const scene=catalog.get(id);if(!scene)return;
  busy=true;message='Preparing '+scene.label+'…';render();
  try{
@@ -46,10 +53,10 @@ async function selectScene(id){
   // selected three players whose reported code does not yet support scenes.
   for(const side of upgrade)patch[side].receiverRefresh={id:'refresh-'+transitionId,at:now,expires:now+90000};
   await update(ref(db,'screens'),patch);
-  message=scene.label+' sent to all three displays.';message+=await requestSceneHardware(id);if(id==='first-amendment-audits'){try{if(!window.XfinityStreaming?.launchAuditYouTube)throw Error('Main Xfinity launcher unavailable');await window.XfinityStreaming.launchAuditYouTube();window.dispatchEvent(new CustomEvent('mancave-native-audit-accepted'));message+=' Main Xfinity box accepted YouTube launch; TV input and playback unverified.';}catch(e){message+=' Main Xfinity YouTube not confirmed: '+e.message;}}try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(false);}catch(e){message+=' FX not changed: '+e.message;}
+  message=scene.label+' sent to all three displays.';message+=await requestSceneHardware(id);message+=await upperInput(mode);if(id==='first-amendment-audits'){try{if(!window.XfinityStreaming?.launchAuditYouTube)throw Error('Main Xfinity launcher unavailable');await window.XfinityStreaming.launchAuditYouTube();window.dispatchEvent(new CustomEvent('mancave-native-audit-accepted'));message+=' Main Xfinity box accepted YouTube launch; TV input and playback unverified.';}catch(e){message+=' Main Xfinity YouTube not confirmed: '+e.message;}}try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(false);}catch(e){message+=' FX not changed: '+e.message;}
  }catch(e){message=String(e?.message||e)}finally{busy=false;render()}
 }
-async function selectGta(){
+async function selectGta(mode){
  if(!canSend())return;
  busy=true;message='Preparing GTA VI…';render();
  try{
@@ -60,7 +67,7 @@ async function selectGta(){
   }
   const now=Math.round(Date.now()+clockOffset);
   await update(ref(db,'screens'),{left:{type:'gta-gallery',view:'random',seconds:7,updatedAt:now},right:{type:'gta-gallery',view:'random',seconds:7,updatedAt:now},analytics:{type:'gta-map',map:'leonida',updatedAt:now}});
-  message='GTA VI 21-photo slideshow sent to both wings and Leonida map to the 32″ Analytics Center. Cable assignments unchanged.';message+=await requestSceneHardware('gta6');try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(false);}catch(e){message+=' FX not changed: '+e.message;}
+  message='GTA VI 21-photo slideshow sent to both wings and Leonida map to the 32″ Analytics Center. Cable assignments unchanged.';message+=await requestSceneHardware('gta6');message+=await upperInput(mode);try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(false);}catch(e){message+=' FX not changed: '+e.message;}
  }catch(e){message=String(e?.message||e)}finally{busy=false;render()}
 }
 async function restoreLayout(){
@@ -102,7 +109,7 @@ function sportsRoomPatch(now){
  return patch;
 }
 async function activateSportsRoom(nfl){
- if(busy)return;
+ if(busy)return;const mode=await chooseUpperInput(nfl?'nfl-game-day':'game-time');if(!mode||busy)return;
  const bridge=window.ManCaveBridge;
  document.querySelector('[data-nav="games"]')?.click();
  if(nfl)document.querySelector('[data-league="NFL"]')?.click();
@@ -113,7 +120,7 @@ async function activateSportsRoom(nfl){
   if(!user||user.isAnonymous||ready.size!==3||!clockReady)throw Error('Display assignments not ready; reconnect before restoring sports boards.');
   const patch=sportsRoomPatch(Math.round(Date.now()+clockOffset));
   if(Object.keys(patch).length)await update(ref(db,'screens'),patch);
-  message='28-page portrait rotation sent. Sports displays restored; select your games manually.';message+=await requestSceneHardware(nfl?'nfl-game-day':'game-time');try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(true);}catch(e){message+=' FX not changed: '+e.message;}
+  message='28-page portrait rotation sent. Sports displays restored; select your games manually.';message+=await requestSceneHardware(nfl?'nfl-game-day':'game-time');message+=await upperInput(mode);try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(true);}catch(e){message+=' FX not changed: '+e.message;}
  }catch(e){message='Games opened; portrait setup failed: '+String(e?.message||e)}
  finally{busy=false;render();}
 }

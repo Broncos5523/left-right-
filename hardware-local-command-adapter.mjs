@@ -2,6 +2,7 @@
 // No browser access, new Harmony commands, arbitrary URLs or stored credentials.
 const soundbarKeys=Object.freeze(['PowerOn','PowerOff','VolumeDown','VolumeUp','Mute','InputHdmi2','InputHdmi3','InputBluetooth']);
 export function localCommandRoute(device,key){
+ if(device==='upper-samsung'&&['InputHdmi1','InputHdmi3'].includes(key))return {path:'/upper-samsung/input',body:{command:key},timeout:18000};
  if(device==='soundbar'&&soundbarKeys.includes(key))return {path:'/command',body:{command:key},timeout:8000};
  if(device==='apple-tv'&&key==='Glance')return {path:'/apple/glance',body:{},timeout:100000};
  if(['onn-server','onn-portrait'].includes(device)&&['Status','RestoreBoard'].includes(key))return {path:key==='Status'?'/onn/status':'/onn/launch',body:{device:device==='onn-server'?'server':'portrait'},timeout:35000};
@@ -13,6 +14,7 @@ export async function executeLocalCommand(device,key,{token=process.env.HARMONY_
  const response=await fetcher('http://127.0.0.1:8787'+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(timeout)});
  if(!response.ok)throw Error('Local Harmony bridge rejected command (HTTP '+response.status+')');
  const result=await response.json();
+ if(device==='upper-samsung'){if(result?.accepted!==true||result.verified!==false)throw Error('Invalid upper Samsung acknowledgment');return {status:'accepted',verified:false,message:'Harmony acknowledged upper Samsung input; physical inputs unverified'}}
  if(device==='soundbar'&&result?.accepted!==true)throw Error('No Harmony acknowledgment');
  if(device==='apple-tv'&&(typeof result?.message!=='string'||result.verified!==false))throw Error('Invalid GLANCE acknowledgment');
  if(['onn-server','onn-portrait'].includes(device)){
