@@ -45,8 +45,9 @@
         },
         "moniker": "Bills",
         "rally": {
-          "verified": false,
-          "source": null
+          "verified": true,
+          "source": "https://www.buffalobills.com/game-day/game-entertainment",
+          "type": "fan moniker"
         },
         "colors": {
           "primary": "#00338d",
@@ -74,7 +75,13 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.buffalobills.com/news/they-re-back-bills-announce-return-of-red-helmets-and-standing-buffalo-throwback-uniforms-for-2025-season",
+            "note": "Team corroborates the red Standing Buffalo on its 2025 throwback helmet."
+          }
+        ]
       }
     },
     {
@@ -115,8 +122,9 @@
         },
         "moniker": "Dolphins",
         "rally": {
-          "verified": false,
-          "source": null
+          "verified": true,
+          "source": "https://www.miamidolphins.com/news/fins-weekly-fins-up-bear-down",
+          "type": "team slogan"
         },
         "colors": {
           "primary": "#008e97",
@@ -144,7 +152,13 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://shop.miamidolphins.com/miami-dolphins-riddell-throwback-collection-1972-speed-full-size-authentic-helmet/p-26812958406259%2Bz-96-3719381893",
+            "note": "Team store's 1972 throwback helmet corroborates the era, not the exact selected file."
+          }
+        ]
       }
     },
     {
@@ -182,8 +196,9 @@
         },
         "moniker": "Patriots",
         "rally": {
-          "verified": false,
-          "source": null
+          "verified": true,
+          "source": "https://www.patriots.com/fans/downloads-social-profile",
+          "type": "club slogan, not documented here as a chant"
         },
         "colors": {
           "primary": "#002a5c",
@@ -210,7 +225,21 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.patriots.com/press-room/history-logo-uniform",
+            "note": "Snapping Pat Patriot adopted as the official logo in 1961 and replaced in 1993."
+          },
+          {
+            "url": "https://www.patriots.com/news/patriots-announce-throwback-games-for-2023-season",
+            "note": "Revived throwback follows the 1984–1992 uniform."
+          },
+          {
+            "url": "https://www.patriots.com/fans/downloads-social-profile",
+            "note": "Club offers the exact reference as a white-background social profile photo, not a transparent board asset."
+          }
+        ]
       }
     },
     {
@@ -247,8 +276,9 @@
         },
         "moniker": "Jets",
         "rally": {
-          "verified": false,
-          "source": null
+          "verified": true,
+          "source": "https://www.newyorkjets.com/news/chant-after-me-fireman-ed-is-back-back-back-2514272",
+          "type": "documented fan chant"
         },
         "colors": {
           "primary": "#115740",
@@ -266,7 +296,17 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.newyorkjets.com/news/jets-launch-new-uniforms-legacy-collection-2024",
+            "note": "Club confirms a 2024 secondary suite but does not match the ESPN rendition to a specific mark."
+          },
+          {
+            "url": "https://www.newyorkjets.com/faqs/",
+            "note": "Club limits promotional team-logo use to partners; no deployment permission established."
+          }
+        ]
       }
     },
     {
@@ -16900,5 +16940,13 @@
       "Rights clearance for production",
       "No production publication, controller writes, or TV changes"
     ]
+  },
+  "latestFirstPartyProvenancePass": {
+    "asOf": "2026-12-16",
+    "scope": "NFL / AFC East",
+    "rallyReferencesVerified": 4,
+    "selectedAssetsReplaced": 0,
+    "newStandaloneAssetsCleared": 0,
+    "notes": "First-party corroboration only; mark and asset completion counts unchanged."
   }
 }
