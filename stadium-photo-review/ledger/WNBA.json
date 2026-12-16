@@ -48,19 +48,45 @@
     "venue": "Wintrust Arena",
     "aliases": [],
     "conference": null,
-    "candidates": [],
-    "sourceLeads": [
+    "candidates": [
       {
+        "id": "commons:chicago-sky-game-at-wintrust-arena-jpg",
         "title": "Chicago Sky game at Wintrust Arena.jpg",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicago_Sky_game_at_Wintrust_Arena.jpg",
-        "status": "source-lead"
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/Chicago_Sky_game_at_Wintrust_Arena.jpg",
+        "width": 4284,
+        "height": 2626,
+        "photographer": "WOWyerrr",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "aspectRatio": 1.6314,
+        "captureDateSource": "2024-06-04",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 8.2,
+          "notes": "Source and indexed image show Sky court and packed stands during a home game. Full-court framing still needs direct visual review."
+        },
+        "usageRestrictions": "CC0 declaration on source. Retain credit and full frame; review only.",
+        "venueVerification": "source-verified; full-frame visual review pending",
+        "playingSurfaceVerification": "basketball configuration documented; full-court framing pending",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "metadata-qualified",
+        "imageRole": "alternate"
       }
     ],
-    "status": "source-lead",
+    "sourceLeads": [],
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "source-lead"
+      },
+      {
+        "type": "checked original photo source, license and dimensions",
+        "result": "metadata-qualified; visual framing pending",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicago_Sky_game_at_Wintrust_Arena.jpg"
       }
     ],
     "sport": "basketball"
@@ -200,6 +226,11 @@
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "checked original photo source, license and dimensions",
+        "result": "CC0, Sarah Stierch, 4032 × 3024, exact August 31 2025 matchup; source description does not confirm a broad playing-surface view, so remains lead only.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Indiana_Fever_at_Golden_State_Valkyries_-_August_2025_-_Sarah_Stierch_01.jpg"
       }
     ],
     "sport": "basketball"
@@ -566,19 +597,76 @@
     "venue": "Climate Pledge Arena",
     "aliases": [],
     "conference": null,
-    "candidates": [],
-    "sourceLeads": [
+    "candidates": [
       {
+        "id": "commons:seattle-storm-vs-atlanta-dream-at-climate-pledge-arena-july-2022-02-jpg",
+        "title": "Seattle Storm vs Atlanta Dream at Climate Pledge Arena (July 2022) - 02.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seattle_Storm_vs_Atlanta_Dream_at_Climate_Pledge_Arena_(July_2022)_-_02.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Seattle_Storm_vs_Atlanta_Dream_at_Climate_Pledge_Arena_(July_2022)_-_02.jpg",
+        "width": 4912,
+        "height": 3264,
+        "photographer": "SounderBruce",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "aspectRatio": 1.5049,
+        "captureDateSource": "2022-07-24",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 15.3,
+          "notes": "Indexed image shows Storm center logo and multiple seating tiers during the named WNBA game. Check both baskets, foreground and current branding."
+        },
+        "usageRestrictions": "Credit SounderBruce, link to source and CC BY-SA 4.0, indicate any changes. Keep image unchanged; contain on 16:9; review only.",
+        "venueVerification": "source-verified; full-frame visual review pending",
+        "playingSurfaceVerification": "basketball configuration documented; full-court framing pending",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "metadata-qualified",
+        "imageRole": "alternate"
+      },
+      {
+        "id": "commons:seattle-storm-vs-atlanta-dream-at-climate-pledge-arena-july-2022-01-jpg",
         "title": "Seattle Storm vs Atlanta Dream at Climate Pledge Arena (July 2022) - 01.jpg",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seattle_Storm_vs_Atlanta_Dream_at_Climate_Pledge_Arena_%28July_2022%29_-_01.jpg",
-        "status": "source-lead"
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seattle_Storm_vs_Atlanta_Dream_at_Climate_Pledge_Arena_(July_2022)_-_01.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Seattle_Storm_vs_Atlanta_Dream_at_Climate_Pledge_Arena_(July_2022)_-_01.jpg",
+        "width": 4884,
+        "height": 3220,
+        "photographer": "SounderBruce",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "aspectRatio": 1.5168,
+        "captureDateSource": "2022-07-24",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 14.7,
+          "notes": "Same Seattle home game as frame 02, taken at a different time. Source identifies venue and event; full-court framing and current branding pending."
+        },
+        "usageRestrictions": "Credit SounderBruce, link to source and CC BY-SA 4.0, indicate any changes. Keep image unchanged; contain on 16:9; review only.",
+        "venueVerification": "source-verified; full-frame visual review pending",
+        "playingSurfaceVerification": "basketball configuration documented; full-court framing pending",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "metadata-qualified",
+        "imageRole": "alternate"
       }
     ],
-    "status": "source-lead",
+    "sourceLeads": [],
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "source-lead"
+      },
+      {
+        "type": "checked original photo source, license and dimensions",
+        "result": "metadata-qualified; visual framing pending",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seattle_Storm_vs_Atlanta_Dream_at_Climate_Pledge_Arena_(July_2022)_-_02.jpg"
+      },
+      {
+        "type": "checked original photo source, license and dimensions",
+        "result": "metadata-qualified; visual framing pending",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seattle_Storm_vs_Atlanta_Dream_at_Climate_Pledge_Arena_(July_2022)_-_01.jpg"
       }
     ],
     "sport": "basketball"
