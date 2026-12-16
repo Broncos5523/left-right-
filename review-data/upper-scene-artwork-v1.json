@@ -23,26 +23,56 @@
     },
     "play-madden": {
       "top-left": {
-        "status": "pending"
+        "status": "approved",
+        "path": "assets/scenes/play-madden/upper-left.jpg",
+        "width": 1536,
+        "height": 864,
+        "sha256": "65e2e616bf04b8bf0d1daf2d1454637f17bbe4b1dd840145cf69ffe8b02756dd",
+        "sourceFilename": "madden-l.jpg"
       },
       "top-right": {
-        "status": "pending"
+        "status": "approved",
+        "path": "assets/scenes/play-madden/upper-right.jpg",
+        "width": 1536,
+        "height": 864,
+        "sha256": "4308e01f44a4c8a014b6f1ff65bc799e28137930cae568c4e7aa768f9eec6470",
+        "sourceFilename": "madden-r.jpg"
       }
     },
     "nba-2k27": {
       "top-left": {
-        "status": "pending"
+        "status": "approved",
+        "path": "assets/scenes/nba-2k27/upper-left.jpg",
+        "width": 1536,
+        "height": 864,
+        "sha256": "336c0be76c35ae6adb9fee7f7ebb60ccf6db40ffbebeb3ab3662bcccaea5df88",
+        "sourceFilename": "2k-l.jpg"
       },
       "top-right": {
-        "status": "pending"
+        "status": "approved",
+        "path": "assets/scenes/nba-2k27/upper-right.jpg",
+        "width": 1536,
+        "height": 864,
+        "sha256": "22d9bfbf5b115125601d697baf58870afce079316b39c3c86d84ebe8617ddc76",
+        "sourceFilename": "2k-r.jpg"
       }
     },
     "xbox-and-chill": {
       "top-left": {
-        "status": "pending"
+        "status": "approved",
+        "path": "assets/scenes/xbox-and-chill/upper-left.png",
+        "width": 1672,
+        "height": 941,
+        "sha256": "243c32215f697c72c0d024ba12aa7c5cd109eacf926b61a9d69e1eefd94ea99c",
+        "sourceFilename": "Xbox-Chill-Top-Left.png"
       },
       "top-right": {
-        "status": "pending"
+        "status": "approved",
+        "path": "assets/scenes/xbox-and-chill/upper-right.png",
+        "width": 1672,
+        "height": 941,
+        "sha256": "5179c2d3feec51a433e6479faff70a9e7c2c444347edf07f2535a73be37d8800",
+        "sourceFilename": "Xbox-Chill-Top-Right.png"
       }
     },
     "first-amendment-audits": {
@@ -67,10 +97,20 @@
     },
     "watch-wwe": {
       "top-left": {
-        "status": "pending"
+        "status": "approved",
+        "path": "assets/scenes/watch-wwe/upper-left.png",
+        "width": 1672,
+        "height": 941,
+        "sha256": "554744f6b59a3c3c31dc80045b447cf60d39a749566a2a775e1c19db54465756",
+        "sourceFilename": "Inside-Top-Left-v2.png"
       },
       "top-right": {
-        "status": "pending"
+        "status": "approved",
+        "path": "assets/scenes/watch-wwe/upper-right.png",
+        "width": 1672,
+        "height": 941,
+        "sha256": "ec0f334d162ef44fb18716ed41d36b5e74b3842fa7c8df5495240da338544f82",
+        "sourceFilename": "The-Squared-Circle-Top-Right-Roman-Punk-Penta.png"
       }
     }
   }

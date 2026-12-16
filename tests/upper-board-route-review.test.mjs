@@ -2,3 +2,25 @@ import test from 'node:test';import assert from 'node:assert/strict';import {rou
 test('seven leagues restore exact existing review routes',()=>{for(const league of ['NFL','NCAAF','NHL','NBA','WNBA','NCAAB','MLB'])for(const side of sides){const r=route({type:'analytics',league,eventId:'123456789'},null,null,side);assert.equal(r.mode,'sports');assert.equal(r.url,side==='top-left'?'stadium-seven-league-no-crop-review.html':'top-right-surface-router-review-v2.html')}});
 test('five static scenes and paired GTA assignments',()=>{for(const scene of scenes.filter(x=>x!=='gta6'))for(const side of sides)assert.equal(route({type:'scene-artwork',scene,screen:'landscape-32',transitionId:'scene-123456789',transitionAt:1000},null,null,side).scene,scene);const map={type:'gta-map',map:'leonida',updatedAt:1000},wing={type:'gta-gallery',view:'random',updatedAt:1000};assert.equal(route(map,wing,wing,'top-left').scene,'gta6');assert.equal(route(map,wing,{...wing,updatedAt:999},'top-left').mode,'wait')});
 test('pending, wrong-side, non-landscape and wrong hash assets rejected',()=>{const scene='play-madden',side='top-left',a={status:'approved',path:'assets/scenes/play-madden/upper-left.png',width:1920,height:1080,sha256:'a'.repeat(64)},cat=v=>({scenes:{[scene]:{[side]:v}}});assert.equal(approvedAsset(cat(a),scene,side),a);for(const v of [{...a,status:'pending'},{...a,height:1920},{...a,path:'assets/scenes/play-madden/upper-right.png'},{...a,sha256:'bad'}])assert.equal(approvedAsset(cat(v),scene,side),null)});
+
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+function fileDimensions(b){
+ if(b.subarray(0,8).toString('hex')==='89504e470d0a1a0a')return [b.readUInt32BE(16),b.readUInt32BE(20)];
+ assert.equal(b.readUInt16BE(0),0xffd8);
+ for(let i=2;i+8<b.length;){
+  assert.equal(b[i],0xff);const marker=b[i+1],len=b.readUInt16BE(i+2);
+  if([0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf].includes(marker))return [b.readUInt16BE(i+7),b.readUInt16BE(i+5)];
+  if(marker===0xda||len<2)break;i+=len+2;
+ }
+ assert.fail('Missing JPEG frame dimensions');
+}
+test('all 12 approved slots match the checked-in artwork bytes and dimensions',()=>{
+ const catalog=JSON.parse(readFileSync(new URL('../review-data/upper-scene-artwork-v1.json',import.meta.url),'utf8'));const paths=new Set();
+ for(const scene of scenes)for(const side of sides){
+  const a=approvedAsset(catalog,scene,side);assert.ok(a,scene+' '+side);assert.ok(!paths.has(a.path),a.path);paths.add(a.path);
+  const b=readFileSync(new URL('../'+a.path,import.meta.url));assert.equal(createHash('sha256').update(b).digest('hex'),a.sha256,a.path);
+  assert.deepEqual(fileDimensions(b),[a.width,a.height],a.path);
+ }
+ assert.equal(paths.size,12);
+});
