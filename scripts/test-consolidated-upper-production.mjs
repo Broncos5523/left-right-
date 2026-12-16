@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {route,approvedAsset,scenes,sides} from '../upper-board-route-review.mjs';
 const require=createRequire(import.meta.url);
-const {createServer,normalizeAssignment,localScene}=require('../upper-tv-gateway-consolidated-preview.cjs');
+const {createServer,normalizeAssignment,localScene,fxPage,followPage}=require('../upper-tv-gateway-consolidated-preview.cjs');
 const catalog=JSON.parse(await readFile(new URL('../review-data/upper-scene-artwork-v1.json',import.meta.url),'utf8'));
 const id='401921737',sports=['NFL','CFB','NBA','CBB','WNBA','NHL','MLB'];
 for(const league of sports)for(const side of sides)test('route '+league+' '+side,()=>{const r=route({type:'analytics',league,eventId:id},null,null,side);assert.equal(r.mode,'sports');assert.equal(r.event,id);assert.equal(r.league,league)});
@@ -61,4 +61,16 @@ test('shared clock and event journal preserve original release times and reject 
  wrong=true;assert.equal((await fetch(url)).status,502);
  assert.equal((await fetch(base+'/shared-feed?league=other&event='+id)).status,400);
  }finally{await new Promise(r=>server.close(r))}
+});
+
+test('FX opt-in wrapper preserves approved renderer and uses controller-driven settings',()=>{
+ const page=fxPage();assert.notEqual(page,followPage);
+ for(const path of ['live-sync-v1.js','shared-sports-sync-v1.js','touchdown-fx-v1.js','nhl-goal-fx-v1.js','upper-takeover-render-review.js','upper-takeover-engine-review.js'])assert.ok(page.includes('src="/'+path+'"'));
+ assert.ok(page.includes('syncFX(a);if(a.mode'));
+ assert.ok(page.includes('window.ManCaveStaticScene=a.mode!=="sports"'));
+ assert.ok(page.includes('window.ManCaveSync?.configure(a.fx.liveSync)'));
+ assert.ok(page.includes('virtual-playing-surface-review-v2.html'));
+ assert.ok(page.includes('review-data/takeover-branding-manifest-v1.json'));
+ assert.ok(!followPage.includes('upper-takeover-engine-review.js'));
+ for(const m of page.matchAll(/<script>([\s\S]*?)<\/script>/g))assert.doesNotThrow(()=>new Function(m[1]));
 });
