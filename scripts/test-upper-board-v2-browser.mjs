@@ -31,6 +31,7 @@ try{
   await p.waitForFunction(id=>document.querySelector('#view').src.includes('eventId='+id),id);
   const src=await p.locator('#view').getAttribute('src'),f=p.frameLocator('#view');
   if(path.startsWith('basketball')){
+   assert.ok(src.includes('virtual-playing-surface-review-v2.html'));
    await f.locator('.shotcard').nth(9).waitFor();
    assert.equal(await f.locator('.shotcard').count(),10);
    const card=f.locator('.shotcard').filter({has:f.locator('strong',{hasText:/^Player 1$/})});
@@ -45,10 +46,13 @@ try{
     const slot=await card.evaluate(el=>Array.from(el.parentElement.children).indexOf(el));revision=3;await f.locator('.shotcard').filter({hasText:'LINEUP UNAVAILABLE'}).first().waitFor({timeout:15000});assert.equal(await f.locator('.shotcard').count(),10);assert.equal(await f.locator('.shotcard').filter({hasText:'LINEUP UNAVAILABLE'}).count(),5);revision=2;await card.waitFor({timeout:15000});assert.equal(await card.evaluate(el=>Array.from(el.parentElement.children).indexOf(el)),slot);
    }
   }else if(path.startsWith('football')){
+   assert.ok(src.includes('upper-football-dark-turf-live-review.html'));
    await f.locator('.featured .resulttile').filter({hasText:'RUN'}).waitFor();
    assert.equal(await f.locator('.featured .resulttile b').innerText(),'+5 YDS');
    assert.equal(await f.locator('#driveCall').isHidden(),true);
    assert.equal(await f.locator('#surface pattern#turf-grain').count(),1);
+   assert.equal(await f.locator('#natural-turf-layer').getAttribute('opacity'),'0.25');
+   assert.equal(await f.locator('body').evaluate(b=>getComputedStyle(b).backgroundColor),'rgb(0, 0, 0)');
    assert.equal(await f.locator('#detail .down').innerText(),'2nd & 8');
    assert.equal(await f.locator('.footer .latest small').innerText(),'PLAY BY PLAY');
    assert.equal(await f.locator('#footballPersonnel').isHidden(),true);
@@ -58,7 +62,7 @@ try{
   }else if(league==='MLB'){
    assert.ok(src.includes('virtual-playing-surface-review-v1.html'));await f.locator('#latest').filter({hasText:'Fixture play'}).waitFor();
   }else{
-   assert.ok(src.includes('mode=shots'));await f.locator('#status').filter({hasText:'LIVE'}).waitFor({timeout:20000});assert.equal(await f.locator('.board.shotonly .panel:visible').count(),1);
+   assert.ok(src.includes('nhl-five-panel-review-v2.html'));assert.ok(src.includes('mode=shots'));await f.locator('#status').filter({hasText:'LIVE'}).waitFor({timeout:20000});assert.equal(await f.locator('.board.shotonly .panel:visible').count(),1);
    const rink=f.locator('#shoot > rect[width="564"]').first();await rink.waitFor();assert.equal(await rink.getAttribute('height'),String(564*85/200));
   }
   console.log('PASS '+league);
@@ -66,6 +70,8 @@ try{
  await p.evaluate(()=>window.__fixtureAssignment({type:'other',eventId:'123999',league:'NFL'}));await p.locator('#waiting').waitFor();assert.equal(await p.locator('#view').isHidden(),true);
  for(const league of ['NBA','WNBA','CBB']){const failed=await context.newPage();failed.on('pageerror',e=>errors.push(e.message));await failed.goto(base+'/virtual-playing-surface-review-v2.html?screen=tv&league='+league+'&eventId=999991');await failed.locator('#status').filter({hasText:'FEED UNAVAILABLE'}).waitFor();assert.equal(await failed.locator('.shotcard').count(),10);assert.equal(await failed.locator('#surface').isHidden(),true);assert.equal(await failed.locator('.shotcard .mini svg rect[fill="#020204"]').count(),10);assert.equal(await failed.locator('.shotcard .mini svg g[transform^="translate("]').count(),0);await failed.close()}
  console.log('PASS all three basketball layouts retain ten empty panels during feed failure');
+ for(const league of ['NFL','CFB']){const failed=await context.newPage();failed.on('pageerror',e=>errors.push(e.message));await failed.goto(base+'/upper-football-dark-turf-live-review.html?screen=tv&league='+league+'&eventId=999991');await failed.locator('#status').filter({hasText:'FEED UNAVAILABLE'}).waitFor();assert.equal(await failed.locator('#natural-turf-layer').getAttribute('opacity'),'0.25');assert.equal(await failed.locator('body').evaluate(b=>getComputedStyle(b).backgroundColor),'rgb(0, 0, 0)');await failed.close()}
+ console.log('PASS both football leagues retain locked dark turf during feed failure');
  const nh=await context.newPage();nh.on('pageerror',e=>errors.push(e.message));await nh.goto(base+'/nhl-five-panel-review-v2.html?event=123999&tv=1');await nh.locator('.board.fivepanel').waitFor();assert.equal(await nh.locator('.panel:visible').count(),5);assert.equal(await nh.locator('#shoot').isHidden(),true);
  for(const league of ['NBA','WNBA','CBB']){const b=await context.newPage();b.on('pageerror',e=>errors.push(e.message));await b.goto(base+'/virtual-playing-surface-review-v2.html?demo=basketball&league='+league+'&screen=tv');await b.locator('.shotcard').nth(9).waitFor();assert.equal(await b.locator('.shotcard').count(),10);assert.match(await b.locator('#status').textContent(),/DEMO \/ NOT LIVE/);await b.close();}
  for(const mode of ['shots','panels']){const h=await context.newPage();h.on('pageerror',e=>errors.push(e.message));await h.goto(base+'/nhl-five-panel-review-v2.html?demo=1&mode='+mode+'&tv=1');await h.locator('#status').filter({hasText:'DEMO / NOT LIVE'}).waitFor();assert.equal(await h.locator('.panel:visible').count(),mode==='shots'?1:5);if(mode==='shots')assert.equal(await h.locator('#shoot rect[width="564"]').first().getAttribute('height'),String(564*85/200));await h.close();}
