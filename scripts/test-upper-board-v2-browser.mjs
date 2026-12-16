@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
+import cloudAssets from '../cloudflare/upper-tv/assets.mjs';
+const cloud='https://man-cave-upper-basketball.broncos5523.workers.dev';
 const browser=await chromium.launch({headless:true});
 const context=await browser.newContext({viewport:{width:1920,height:1080}});
 const base='http://127.0.0.1:8765',errors=[];
@@ -9,9 +11,11 @@ const mockFirebase='export const db={},auth={},ref=(db,path)=>path;export const 
 const shot=(id,teamId,playId,make=true)=>({id:playId,team:{id:teamId},participants:[{athlete:{id}}],shootingPlay:true,scoringPlay:make,pointsAttempted:2,scoreValue:make?2:0,text:'two-point jump shot',coordinate:{x:25,y:4}});
 await context.route('**/*',async route=>{
  const u=new URL(route.request().url());
+ const cloudSummary=u.origin===cloud&&/^\/upper-tv\/summary\/(nba|cbb|wnba)\/\d+$/.test(u.pathname);
+ if(u.origin===cloud&&!cloudSummary){const name=u.pathname.slice('/upper-tv/'.length);if(Object.hasOwn(cloudAssets,name))return route.fulfill({contentType:name.endsWith('.html')?'text/html':'text/javascript',body:cloudAssets[name]});return route.fulfill({status:404});}
  if(u.origin===base){if(u.pathname.endsWith('/firebase.js'))return route.fulfill({contentType:'application/javascript',body:mockFirebase});return route.continue();}
- if(u.hostname==='site.api.espn.com'){
-  const id=u.searchParams.get('event'),path=u.pathname.split('/sports/')[1]?.split('/summary')[0],basket=path?.startsWith('basketball'),football=path?.startsWith('football'),hockey=path==='hockey/nhl',r=revision;
+ if(u.hostname==='site.api.espn.com'||cloudSummary){
+  const id=cloudSummary?u.pathname.split('/').at(-1):u.searchParams.get('event'),path=cloudSummary?'basketball/'+u.pathname.split('/').at(-2):u.pathname.split('/sports/')[1]?.split('/summary')[0],basket=path?.startsWith('basketball'),football=path?.startsWith('football'),hockey=path==='hockey/nhl',r=revision;
   if(id==='999991')return route.fulfill({status:503,headers:{'access-control-allow-origin':'*'}});
   const clubs=[{id:'1',displayName:'Fixture Away',abbreviation:hockey?'BOS':'AWY'},{id:'2',displayName:'Fixture Home',abbreviation:hockey?'MTL':'HME'}];
   const blocks=clubs.map((t,i)=>({team:t,statistics:[{keys:['fieldGoalsMade','threePointFieldGoalsMade','points'],labels:['FG','3PT','PTS'],athletes:Array.from({length:6},(_,j)=>({athlete:{id:String(i*10+j+1),displayName:'Player '+(i*10+j+1),jersey:String(j+1)},active:i===0&&r===3?j<4:i===0&&r===1?j>0:j<5,stats:['2-5','1-3','7']}))}]}));
@@ -31,6 +35,7 @@ try{
   await p.waitForFunction(id=>document.querySelector('#view').src.includes('eventId='+id),id);
   const src=await p.locator('#view').getAttribute('src'),f=p.frameLocator('#view');
   if(path.startsWith('basketball')){
+   assert.equal(new URL(src,base).origin,cloud);
    assert.ok(src.includes('virtual-playing-surface-review-v2.html'));
    await f.locator('.shotcard').nth(9).waitFor();
    assert.equal(await f.locator('.shotcard').count(),10);
@@ -44,7 +49,7 @@ try{
     revision=1;const incoming=f.locator('.shotcard').filter({has:f.locator('strong',{hasText:/^Player 6$/})});await incoming.waitFor({timeout:15000});
     assert.equal(await card.count(),0);assert.equal(await stable.getAttribute('data-retained-test'),'yes');assert.equal(await stable.locator('.portrait').getAttribute('data-retained-test'),'yes');assert.equal(await incoming.locator('.mini svg g.shot-dot[data-points="2"]').count(),2);
     revision=2;await card.waitFor({timeout:15000});assert.equal(await incoming.count(),0);assert.equal(await card.locator('.mini svg g.shot-dot[data-points="2"]').count(),2);
-    const slot=await card.evaluate(el=>Array.from(el.parentElement.children).indexOf(el));revision=3;await f.locator('.shotcard').filter({hasText:'LINEUP UNAVAILABLE'}).first().waitFor({timeout:15000});assert.equal(await f.locator('.shotcard').count(),10);assert.equal(await f.locator('.shotcard').filter({hasText:'LINEUP UNAVAILABLE'}).count(),5);revision=2;await card.waitFor({timeout:15000});assert.equal(await card.evaluate(el=>Array.from(el.parentElement.children).indexOf(el)),slot);
+    const slot=await card.evaluate(el=>Array.from(el.parentElement.children).indexOf(el));revision=3;const poll=()=>p.waitForResponse(r=>r.url().startsWith(cloud+'/upper-tv/summary/')&&r.ok(),{timeout:15000});await poll();await poll();assert.equal(await f.locator('.shotcard').count(),10);assert.equal(await card.count(),1);assert.equal(await f.locator('.shotcard').filter({hasText:'LINEUP UNAVAILABLE'}).count(),0);revision=2;await poll();await card.waitFor({timeout:15000});assert.equal(await card.evaluate(el=>Array.from(el.parentElement.children).indexOf(el)),slot);
    }
   }else if(path.startsWith('football')){
    assert.ok(src.includes('upper-football-dark-turf-live-review.html'));

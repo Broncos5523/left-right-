@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
+import cloudAssets from '../cloudflare/upper-tv/assets.mjs';
+const cloud='https://man-cave-upper-basketball.broncos5523.workers.dev';
 const browser=await chromium.launch({headless:true});
 const context=await browser.newContext({viewport:{width:1920,height:1080}});
 const base='http://127.0.0.1:8765',errors=[];
@@ -10,9 +12,11 @@ const mockFirebase='export const db={},auth={},ref=(db,path)=>path;export const 
 const shot=(id,teamId,playId,make=true)=>({id:playId,team:{id:teamId},participants:[{athlete:{id}}],shootingPlay:true,scoringPlay:make,pointsAttempted:2,scoreValue:make?2:0,text:'two-point jump shot',coordinate:{x:25,y:4}});
 await context.route('**/*',async route=>{
  const u=new URL(route.request().url());
+ const cloudSummary=u.origin===cloud&&/^\/upper-tv\/summary\/(nba|cbb|wnba)\/\d+$/.test(u.pathname);
+ if(u.origin===cloud&&!cloudSummary){const name=u.pathname.slice('/upper-tv/'.length);if(Object.hasOwn(cloudAssets,name))return route.fulfill({contentType:name.endsWith('.html')?'text/html':'text/javascript',body:cloudAssets[name]});return route.fulfill({status:404});}
  if(u.origin===base){if(u.pathname.endsWith('/firebase.js'))return route.fulfill({contentType:'application/javascript',body:mockFirebase});if(Object.values(analyticsRoutes).filter(n=>n!=='nhl-five-panel-review-v2.html').some(n=>u.pathname.endsWith('/'+n)))return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Existing analytics route fixture</title><p id="existing">Existing analytics route fixture</p>'});return route.continue();}
- if(u.hostname==='site.api.espn.com'){
-  const id=u.searchParams.get('event'),path=u.pathname.split('/sports/')[1]?.split('/summary')[0],basket=path?.startsWith('basketball'),football=path?.startsWith('football'),hockey=path==='hockey/nhl',r=revision;
+ if(u.hostname==='site.api.espn.com'||cloudSummary){
+  const id=cloudSummary?u.pathname.split('/').at(-1):u.searchParams.get('event'),path=cloudSummary?'basketball/'+u.pathname.split('/').at(-2):u.pathname.split('/sports/')[1]?.split('/summary')[0],basket=path?.startsWith('basketball'),football=path?.startsWith('football'),hockey=path==='hockey/nhl',r=revision;
   const clubs=[{id:'1',displayName:'Fixture Away',abbreviation:hockey?'BOS':'AWY'},{id:'2',displayName:'Fixture Home',abbreviation:hockey?'MTL':'HME'}];
   const blocks=clubs.map((t,i)=>({team:t,statistics:[{keys:['fieldGoalsMade','threePointFieldGoalsMade','points'],labels:['FG','3PT','PTS'],athletes:Array.from({length:6},(_,j)=>({athlete:{id:String(i*10+j+1),displayName:'Player '+(i*10+j+1),jersey:String(j+1)},active:i===0&&r===1?j>0:j<5,stats:['2-5','1-3','7']}))}]}));
   const plays=basket?[shot('1','1','a'),shot('6','1','b',false),...(r===1?[shot('6','1','c')]:r===2?[shot('1','1','d',false)]:[])]:football?[{id:'run',type:{text:'Rush'},text:'Player 1 rushes for 5 yards',statYardage:5,participants:[{athlete:{id:'1'},type:{text:'Rusher'}}]}]:hockey?[{id:'1',team:{id:'1'},type:{text:'Shot On Goal'},coordinate:{x:-75,y:12},period:{number:1},clock:{displayValue:'10:00'}}]:[{id:'last',text:'Fixture play'}];
@@ -35,6 +39,7 @@ try{
   await p.waitForFunction(id=>document.querySelector('#view').src.includes('eventId='+id),id);
   const src=await p.locator('#view').getAttribute('src'),f=p.frameLocator('#view');
   if(path.startsWith('basketball')){
+   assert.equal(new URL(src,base).origin,cloud);
    await f.locator('.shotcard').nth(9).waitFor();
    assert.equal(await f.locator('.shotcard').count(),10);
    const card=f.locator('.shotcard').filter({has:f.locator('strong',{hasText:/^Player 1$/})});
