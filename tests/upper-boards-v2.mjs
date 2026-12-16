@@ -35,3 +35,10 @@ await assert.rejects(upperSummary('NBA',event,{fetcher:via({...packet,snapshotVa
 await assert.rejects(upperSummary('NBA',event,{fetcher:via({...packet,snapshots:[{...packet.snapshots[0],summary:{header:{id:'987654321',competitions:[{}]}}}]})}),/Invalid summary/);
 await assert.rejects(upperSummary('NBA','invalid',{fetcher:via(packet)}),/Invalid game assignment/);
 console.log('Upper summary direct and validated fallback tests passed');
+
+const finalBlocks=blocks.map(b=>({...b,statistics:b.statistics.map(g=>({...g,athletes:g.athletes.map(p=>({...p,active:false,starter:true}))}))}));
+const finalSummary={header:{id:'123456',competitions:[{competitors:teams.map((t,i)=>({homeAway:i?'home':'away',team:{id:t.id,abbreviation:t.abbr}})),status:{type:{state:'post'}}}]},plays,boxscore:{players:finalBlocks}};
+const finalModel=model(finalSummary,'CBB','123456');assert.equal(finalModel.lineupBasis,'starters');assert.equal(finalModel.shotCards[0].length,5);assert.equal(finalModel.shotCards[0][0].shots.length,2);assert.equal(finalModel.shotCards[0][0].pts,7);
+const liveModel=model({...finalSummary,header:{...finalSummary.header,competitions:[{...finalSummary.header.competitions[0],status:{type:{state:'in'}}}]}},'CBB','123456');assert.equal(liveModel.lineupBasis,'active');assert.equal(liveModel.shotCards[0],null);
+const missingModel=model({...finalSummary,boxscore:{players:blocks}},'CBB','123456');assert.equal(missingModel.shotCards[0],null);
+console.log('Final starters are verified, never substituted for active live players');
