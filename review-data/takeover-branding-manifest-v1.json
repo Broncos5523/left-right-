@@ -14355,9 +14355,9 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2016.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Alcorn State University seal (private review)",
+      "status": "owner-selected-review-reference",
+      "rights": "Private review reference only; authorized institutional use required. Not cleared for publication or production.",
       "sources": [
         "https://sportslogohistory.com/alcorn-state-braves-alternate-logo/",
         "https://www.alcorn.edu/wp-content/uploads/2023/02/ASU_Graphic_Standards_Manual_122020-1.pdf#page=13",
@@ -14369,7 +14369,7 @@
       "conference": "SWAC",
       "subdivision": "FCS",
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2016/alcorn-state-braves",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -14417,13 +14417,28 @@
             "https://www.alcorn.edu/wp-content/uploads/2023/02/ASU_Graphic_Standards_Manual_122020-1.pdf#page=13",
             "https://www.alcorn.edu/2017/09/20/alcorn-to-celebrate-25th-anniversary-opening-of-jack-spinks-marino-casem-stadium-dwight-fisher-field/",
             "https://www.sportslogos.net/logos/list_by_team/600/Alcorn-State-Braves-Logos/"
-          ]
+          ],
+          "appliesTo": "production only if no authorized reviewed art"
         },
         "sealAssessment": {
-          "status": "official-seal-excluded-from-athletics-library",
+          "status": "official-seal-owner-selected-private-review-only",
           "source": "https://www.alcorn.edu/wp-content/uploads/2025/07/Alcorn-Style-Guide-2025.pdf#page=9",
           "archive": "https://www.sportslogos.net/logos/view/7293/Alcorn-State-Braves-Logo/1971/Alternate-Logo",
-          "notes": "Scalloped border distinguishes the institutional seal. SportsLogos.Net lists the seal as an alternate; the university guide reserves it for official university documents and the Office of the President, with Marketing and Communication authorization. Keep the primary A recommendation; do not publish or deploy the seal."
+          "notes": "Institutional seal, not official athletics secondary. Alcorn requires authorization for use. Jason selected the exact upload for private review; do not publish or deploy the seal."
+        },
+        "selection": {
+          "status": "owner-selected",
+          "mode": "private-upload",
+          "key": "alcorn-state-university-seal"
+        },
+        "secondary": {
+          "label": "Alcorn State University seal",
+          "era": "Current institutional seal; not an athletics secondary",
+          "image": null,
+          "source": "https://www.alcorn.edu/wp-content/uploads/2025/07/Alcorn-Style-Guide-2025.pdf#page=9",
+          "allowReferencePreview": false,
+          "technical": "Exact owner-supplied 822 × 821 PNG preserved privately. No public image copy or source pointer in the repository.",
+          "permission": "Private review reference only; authorized institutional use required. Not cleared for publication or production."
         }
       }
     },
@@ -14973,12 +14988,12 @@
     "CFB": {
       "total": 185,
       "sourceVerified": 30,
-      "candidates": 151,
+      "candidates": 152,
       "unresolved": 0,
-      "exceptions": 4,
+      "exceptions": 3,
       "officialPalettes": 2,
       "rightsCleared": 0,
-      "ownerSelectedUploads": 2,
+      "ownerSelectedUploads": 3,
       "ownerSelectedPrimaryOnly": 3
     }
   },
@@ -15255,5 +15270,11 @@
     ],
     "primaryOnlyRecommendation": "Alcorn State",
     "scope": "Identity and use confirmed where noted; no standalone image files or production rights cleared."
+  },
+  "latestAlcornSelection": {
+    "asOf": "2026-12-15",
+    "choice": "Official university seal, privately supplied and selected for review",
+    "remainingWithoutReferenceOrDecision": 0,
+    "notes": "Official institutional seal, not a verified athletic alternate. No production or publication approval."
   }
 }
