@@ -17,7 +17,7 @@ function draw(){
  window.ManCaveTDConfig=a?.touchdownFX||null;window.ManCaveNHLConfig=a?.nhlGoalFX||null;window.ManCaveSyncSeconds=Number.isFinite(a?.liveSync)?a.liveSync:0;window.ManCaveSync?.configure(window.ManCaveSyncSeconds);
  if(next===key){notify();window.ManCaveUpperManualFX?.receive(a);return}
  key=next;const g=++generation;clearTimeout(timer);
- if(r.mode==='sports'){clearArt();wait.hidden=true;window.ManCaveStaticScene=false;window.ManCaveUpperGame={league:r.league.toLowerCase(),event:r.event,key:r.league.toLowerCase()+':'+r.event};frame.src='./'+r.url+'?v='+(side==='top-left'?'8aa020a-legacy-art':'1e4a74b');frame.hidden=false;notify();window.ManCaveUpperManualFX?.receive(a);return}
+ if(r.mode==='sports'){clearArt();wait.hidden=true;window.ManCaveStaticScene=false;window.ManCaveUpperGame={league:r.league.toLowerCase(),event:r.event,key:r.league.toLowerCase()+':'+r.event};frame.src='./'+r.url+'?v='+(side==='top-left'?'8aa020a-legacy-art':'e1d6594-basketball');frame.hidden=false;notify();window.ManCaveUpperManualFX?.receive(a);return}
  stopSports();if(r.mode!=='scene'){hold('Waiting for selected game or entertainment scene');return}
  const asset=approvedAsset(catalog,r.scene,side);if(!asset){hold('Approved upper-screen artwork pending · '+r.scene);return}
  hold('Preparing approved artwork');

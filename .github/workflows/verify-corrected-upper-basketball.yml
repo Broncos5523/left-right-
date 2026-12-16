@@ -1,0 +1,24 @@
+name: Verify corrected basketball upper board
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'virtual-playing-surface-model-v2.mjs'
+      - 'virtual-playing-surface-review-v2.html'
+      - 'tests/upper-basketball-production.test.mjs'
+      - '.github/workflows/verify-corrected-upper-basketball.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  basketball:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.62.1
+      - run: npx playwright install chromium
+      - run: node --test tests/upper-basketball-production.test.mjs
