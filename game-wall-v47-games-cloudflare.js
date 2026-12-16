@@ -1,5 +1,6 @@
 // V41 · Reflect only successful cable/wing send receipts in Screen Wall preview; no UI redesign.
 import {auth,onAuthStateChanged} from './firebase.js';
+import {gameInputPlan} from './upper-tv-input-model.mjs?v=upper-samsung-r2';
 (()=>{
 'use strict';
 const LEAGUES=[['NFL','football/nfl'],['NBA','basketball/nba'],['NHL','hockey/nhl'],
@@ -561,7 +562,7 @@ async function openAssign(id,initialTargets){
    document.getElementById('closeModal')?.click();
    document.querySelector('[data-nav="settings"]')?.click();
   });
-  const effectiveAnalytics=analyticsSelected||upperMode==='boards';
+  const effectiveAnalytics=gameInputPlan(upperMode,selectedTVs,analyticsSelected).analytics;
   modal.querySelectorAll('[data-upper-input]').forEach(el=>{const chosen=upperMode===el.dataset.upperInput;el.disabled=state.busy;el.classList.toggle('selected',chosen);el.setAttribute('aria-pressed',String(chosen))});
   const upperHelp=document.getElementById('realUpperInputHelp');if(upperHelp)upperHelp.textContent=upperMode==='boards'?'The selected game is sent to the shared Analytics assignment before both upper TVs switch to HDMI 3. Upper cable tuning is not selected.':upperMode==='cable'?'Both upper TVs switch to HDMI 1. Select the cable TVs above to tune this game.':'Optional: choose a source, or leave both unselected to keep the current inputs.';
   const analyticsButton=document.getElementById('realAnalyticsChoice');if(analyticsButton){analyticsButton.disabled=upperMode==='boards'||state.busy;analyticsButton.classList.toggle('selected',effectiveAnalytics);analyticsButton.setAttribute('aria-pressed',String(effectiveAnalytics));}
@@ -584,7 +585,7 @@ async function openAssign(id,initialTargets){
  }));
  modal.querySelectorAll('[data-upper-input]').forEach(el=>el.addEventListener('click',()=>{
   if(state.busy)return;const mode=el.dataset.upperInput;upperMode=upperMode===mode?'':mode;
-  if(upperMode==='boards'){selectedTVs.delete('Top Left');selectedTVs.delete('Top Right')}
+  const plan=gameInputPlan(upperMode,selectedTVs,analyticsSelected);selectedTVs.clear();for(const name of plan.cable)selectedTVs.add(name);
   repaint();
  }));
  modal.querySelectorAll('[data-real-wing]').forEach(el=>el.addEventListener('click',()=>{
@@ -612,8 +613,8 @@ async function openAssign(id,initialTargets){
   document.getElementById('realGameCancel').onclick=()=>document.getElementById('modalShade').classList.remove('open');
  button.onclick=async()=>{
   if(state.busy)return;
-  const tvs=[...selectedTVs],wings={left:selectedWings.has('left'),right:selectedWings.has('right'),swap:swapWings,broadcastDelay:canDelay?broadcastDelay:0};
-  const wingCount=Number(wings.left)+Number(wings.right),sendAnalytics=analyticsSelected||upperMode==='boards',sendUpper=upperMode;
+  const inputPlan=gameInputPlan(upperMode,selectedTVs,analyticsSelected),tvs=inputPlan.cable,wings={left:selectedWings.has('left'),right:selectedWings.has('right'),swap:swapWings,broadcastDelay:canDelay?broadcastDelay:0};
+  const wingCount=Number(wings.left)+Number(wings.right),sendAnalytics=inputPlan.analytics,sendUpper=inputPlan.input;
   const wingConnection=status();
   if(!tvs.length&&!wingCount&&!sendAnalytics)return;
   if(tvs.length&&route.status!=='ready'){note.textContent='No verified broadcast for the cable TVs. Deselect them to send only board TVs.';return;}
