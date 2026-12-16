@@ -1,0 +1,17 @@
+name: Verify upper HDMI controller
+on:
+  push:
+    branches: [upper-hdmi-controller-integration]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check h.mjs && node --check custom-scenes-controller.js && node --check upper-tv-input-ui.mjs
+      - run: node --test tests/upper-tv-input.test.mjs
