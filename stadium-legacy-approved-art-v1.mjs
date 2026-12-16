@@ -1993,7 +1993,15 @@ export const legacyVenues=[
   "city": null,
   "file": "ATH.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/ATH.webp",
-  "blob": "4e54f568df44451602ad990d4af76d7f3fbfd850"
+  "blob": "4e54f568df44451602ad990d4af76d7f3fbfd850",
+  "archiveHomeVenues": [
+   "Oakland Coliseum",
+   "Oakland-Alameda County Coliseum",
+   "RingCentral Coliseum",
+   "Sutter Health Park",
+   "Raley Field"
+  ],
+  "venueEvidence": "User authorized original team artwork even for changed home venues; exact depicted stadium remains unverified."
  },
  {
   "league": "MLB",
@@ -2314,7 +2322,13 @@ export const legacyVenues=[
   "city": null,
   "file": "TB.webp",
   "path": "landscape-preview-v1/assets/venues/MLB/TB.webp",
-  "blob": "e0e8ae9a72e694cdc1fd29787c99736abadf0415"
+  "blob": "e0e8ae9a72e694cdc1fd29787c99736abadf0415",
+  "archiveHomeVenues": [
+   "Tropicana Field",
+   "George M. Steinbrenner Field",
+   "Steinbrenner Field"
+  ],
+  "venueEvidence": "User authorized original team artwork even for changed home venues; exact depicted stadium remains unverified."
  },
  {
   "league": "MLB",
@@ -2976,4 +2990,4 @@ export const legacyVenues=[
  }
 ];
 const norm=s=>String(s||'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
-export function legacyVenue(league,venue,city,abbr){if(!norm(venue))return null;const hits=legacyVenues.filter(x=>x.league===league&&x.venue&&[x.venue,...(x.aliases||[])].some(v=>norm(v)===norm(venue))&&(!city||!x.city||norm(x.city)===norm(city)));if(!hits.length)return null;const match=hits.find(x=>norm(x.abbr)===norm(abbr));const unique=hits.length===1?hits[0]:match;return unique?{...unique,kind:'legacy-artwork',url:'https://raw.githubusercontent.com/Broncos5523/Live-Game-Field-/'+legacyRevision+'/'+unique.path}:null;}
+export function legacyVenue(league,venue,city,abbr){if(!norm(venue))return null;const hits=legacyVenues.filter(x=>x.league===league&&x.venue&&[x.venue,...(x.aliases||[])].some(v=>norm(v)===norm(venue))&&(!city||!x.city||norm(x.city)===norm(city)));if(!hits.length){const archived=legacyVenues.find(x=>x.league===league&&norm(x.abbr)===norm(abbr)&&x.archiveHomeVenues?.some(v=>norm(v)===norm(venue)));return archived?{...archived,kind:'legacy-artwork',archiveHomeArt:true,url:'https://raw.githubusercontent.com/Broncos5523/Live-Game-Field-/'+legacyRevision+'/'+archived.path}:null;}const match=hits.find(x=>norm(x.abbr)===norm(abbr));const unique=hits.length===1?hits[0]:match;return unique?{...unique,kind:'legacy-artwork',url:'https://raw.githubusercontent.com/Broncos5523/Live-Game-Field-/'+legacyRevision+'/'+unique.path}:null;}
