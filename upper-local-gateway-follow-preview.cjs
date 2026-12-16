@@ -2,7 +2,7 @@
 'use strict';
 const http=require('http'),https=require('https');
 const HOST='192.168.4.27',PORT=8794;
-const revision='2153ec68d0270de98c3deaefb793d5d4219ce5a3';
+const revision='cb75561900f984c082c8b4d5ebb737bb878bdf70';
 const root='https://raw.githubusercontent.com/Broncos5523/left-right-/'+revision+'/';
 const routes={NBA:'basketball/nba',WNBA:'basketball/wnba',CBB:'basketball/mens-college-basketball'};
 const allowed=new Set(['virtual-playing-surface-review-v2.html','virtual-playing-surface-model-v2.mjs','football-personnel.js']);
