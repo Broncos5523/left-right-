@@ -7,7 +7,7 @@ const analyticsRoutes={NFL:'analytics-32-inch-football-v5-live.html',NCAAF:'anal
 const paths={NFL:'football/nfl',NCAAF:'football/college-football',NBA:'basketball/nba',WNBA:'basketball/wnba',NCAAB:'basketball/mens-college-basketball',MLB:'baseball/mlb',NHL:'hockey/nhl'};
 let revision=0;
 const mockFirebase='export const db={},auth={},ref=(db,path)=>path;export const signInAnonymously=async()=>{};export const onAuthStateChanged=(auth,cb)=>{queueMicrotask(()=>cb({uid:"fixture-only"}));return()=>{}};export function onValue(path,cb){if(path!=="screens/analytics")throw Error("Unexpected DB path");window.__fixtureAssignment=v=>cb({val:()=>v});return()=>{delete window.__fixtureAssignment}};';
-const shot=(id,teamId,playId,make=true)=>({id:playId,team:{id:teamId},participants:[{athlete:{id}}],shootingPlay:true,scoringPlay:make,text:'jump shot',coordinate:{x:25,y:4}});
+const shot=(id,teamId,playId,make=true)=>({id:playId,team:{id:teamId},participants:[{athlete:{id}}],shootingPlay:true,scoringPlay:make,pointsAttempted:2,scoreValue:make?2:0,text:'two-point jump shot',coordinate:{x:25,y:4}});
 await context.route('**/*',async route=>{
  const u=new URL(route.request().url());
  if(u.origin===base){if(u.pathname.endsWith('/firebase.js'))return route.fulfill({contentType:'application/javascript',body:mockFirebase});if(Object.values(analyticsRoutes).filter(n=>n!=='nhl-five-panel-review-v2.html').some(n=>u.pathname.endsWith('/'+n)))return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Existing analytics route fixture</title><p id="existing">Existing analytics route fixture</p>'});return route.continue();}
@@ -44,8 +44,8 @@ try{
    assert.equal(await f.locator('#surface').isHidden(),true);
    if(league==='NBA'){
     revision=1;const incoming=f.locator('.shotcard').filter({has:f.locator('strong',{hasText:/^Player 6$/})});await incoming.waitFor({timeout:15000});
-    assert.equal(await card.count(),0);assert.equal(await incoming.locator('.mini svg g[transform^="translate("]').count(),2);
-    revision=2;await card.waitFor({timeout:15000});assert.equal(await incoming.count(),0);assert.equal(await card.locator('.mini svg g[transform^="translate("]').count(),2);
+    assert.equal(await card.count(),0);assert.equal(await incoming.locator('.mini svg g.shot-dot[data-points="2"]').count(),2);
+    revision=2;await card.waitFor({timeout:15000});assert.equal(await incoming.count(),0);assert.equal(await card.locator('.mini svg g.shot-dot[data-points="2"]').count(),2);
    }
   }else if(path.startsWith('football')){
    await f.locator('.featured .resulttile').filter({hasText:'RUN'}).waitFor();

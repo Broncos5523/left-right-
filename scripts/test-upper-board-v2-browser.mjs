@@ -6,7 +6,7 @@ const base='http://127.0.0.1:8765',errors=[];
 const paths={NFL:'football/nfl',NCAAF:'football/college-football',NBA:'basketball/nba',WNBA:'basketball/wnba',NCAAB:'basketball/mens-college-basketball',MLB:'baseball/mlb',NHL:'hockey/nhl'};
 let revision=0;
 const mockFirebase='export const db={},auth={},ref=(db,path)=>path;export const signInAnonymously=async()=>{};export const onAuthStateChanged=(auth,cb)=>{queueMicrotask(()=>cb({uid:"fixture-only"}));return()=>{}};export function onValue(path,cb){if(path!=="screens/analytics")throw Error("Unexpected DB path");window.__fixtureAssignment=v=>cb({val:()=>v});return()=>{delete window.__fixtureAssignment}};';
-const shot=(id,teamId,playId,make=true)=>({id:playId,team:{id:teamId},participants:[{athlete:{id}}],shootingPlay:true,scoringPlay:make,text:'jump shot',coordinate:{x:25,y:4}});
+const shot=(id,teamId,playId,make=true)=>({id:playId,team:{id:teamId},participants:[{athlete:{id}}],shootingPlay:true,scoringPlay:make,pointsAttempted:2,scoreValue:make?2:0,text:'two-point jump shot',coordinate:{x:25,y:4}});
 await context.route('**/*',async route=>{
  const u=new URL(route.request().url());
  if(u.origin===base){if(u.pathname.endsWith('/firebase.js'))return route.fulfill({contentType:'application/javascript',body:mockFirebase});return route.continue();}
@@ -42,8 +42,8 @@ try{
    if(['NBA','WNBA','NCAAB'].includes(league)){
     const stable=f.locator('.shotcard').filter({has:f.locator('strong',{hasText:/^Player 2$/})});await stable.evaluate(e=>{e.dataset.retainedTest='yes';e.querySelector('.portrait').dataset.retainedTest='yes'});
     revision=1;const incoming=f.locator('.shotcard').filter({has:f.locator('strong',{hasText:/^Player 6$/})});await incoming.waitFor({timeout:15000});
-    assert.equal(await card.count(),0);assert.equal(await stable.getAttribute('data-retained-test'),'yes');assert.equal(await stable.locator('.portrait').getAttribute('data-retained-test'),'yes');assert.equal(await incoming.locator('.mini svg g[transform^="translate("]').count(),2);
-    revision=2;await card.waitFor({timeout:15000});assert.equal(await incoming.count(),0);assert.equal(await card.locator('.mini svg g[transform^="translate("]').count(),2);
+    assert.equal(await card.count(),0);assert.equal(await stable.getAttribute('data-retained-test'),'yes');assert.equal(await stable.locator('.portrait').getAttribute('data-retained-test'),'yes');assert.equal(await incoming.locator('.mini svg g.shot-dot[data-points="2"]').count(),2);
+    revision=2;await card.waitFor({timeout:15000});assert.equal(await incoming.count(),0);assert.equal(await card.locator('.mini svg g.shot-dot[data-points="2"]').count(),2);
     const slot=await card.evaluate(el=>Array.from(el.parentElement.children).indexOf(el));revision=3;await f.locator('.shotcard').filter({hasText:'LINEUP UNAVAILABLE'}).first().waitFor({timeout:15000});assert.equal(await f.locator('.shotcard').count(),10);assert.equal(await f.locator('.shotcard').filter({hasText:'LINEUP UNAVAILABLE'}).count(),5);revision=2;await card.waitFor({timeout:15000});assert.equal(await card.evaluate(el=>Array.from(el.parentElement.children).indexOf(el)),slot);
    }
   }else if(path.startsWith('football')){
@@ -69,7 +69,7 @@ try{
   console.log('PASS '+league);
  }
  await p.evaluate(()=>window.__fixtureAssignment({type:'other',eventId:'123999',league:'NFL'}));await p.locator('#waiting').waitFor();assert.equal(await p.locator('#view').isHidden(),true);
- for(const league of ['NBA','WNBA','CBB']){const failed=await context.newPage();failed.on('pageerror',e=>errors.push(e.message));await failed.goto(base+'/virtual-playing-surface-review-v2.html?screen=tv&league='+league+'&eventId=999991');await failed.locator('#status').filter({hasText:'FEED UNAVAILABLE'}).waitFor();assert.equal(await failed.locator('.shotcard').count(),10);assert.equal(await failed.locator('#surface').isHidden(),true);assert.equal(await failed.locator('.shotcard .mini svg rect[fill="#020204"]').count(),10);assert.equal(await failed.locator('.shotcard .mini svg g[transform^="translate("]').count(),0);await failed.close()}
+ for(const league of ['NBA','WNBA','CBB']){const failed=await context.newPage();failed.on('pageerror',e=>errors.push(e.message));await failed.goto(base+'/virtual-playing-surface-review-v2.html?screen=tv&league='+league+'&eventId=999991');await failed.locator('#status').filter({hasText:'FEED UNAVAILABLE'}).waitFor();assert.equal(await failed.locator('.shotcard').count(),10);assert.equal(await failed.locator('#surface').isHidden(),true);assert.equal(await failed.locator('.shotcard .mini svg rect[fill="#000000"]').count(),10);assert.equal(await failed.locator('.shotcard .mini svg g.shot-dot[data-points="2"]').count(),0);await failed.close()}
  console.log('PASS all three basketball layouts retain ten empty panels during feed failure');
  for(const league of ['NFL','CFB']){const failed=await context.newPage();failed.on('pageerror',e=>errors.push(e.message));await failed.goto(base+'/upper-football-dark-turf-live-review.html?screen=tv&league='+league+'&eventId=999991');await failed.locator('#status').filter({hasText:'FEED UNAVAILABLE'}).waitFor();assert.equal(await failed.locator('#natural-turf-layer').getAttribute('opacity'),'0.25');assert.equal(await failed.locator('body').evaluate(b=>getComputedStyle(b).backgroundColor),'rgb(0, 0, 0)');await failed.close()}
  console.log('PASS both football leagues retain locked dark turf during feed failure');
