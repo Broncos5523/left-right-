@@ -198,9 +198,9 @@ export function driveDetails(situation,data,teams,latest){
 // Match the existing inset's aspect and viewBox; draw the arc with the same scales
 // used for provider points. NCAA and WNBA have the same radius, different corners.
 const chartRules=Object.freeze({
- NBA:{radius:23.75,corner:22},
- WNBA:{radius:22+1.75/12,corner:22},
- CBB:{radius:22+1.75/12,corner:21+7.875/12}
+ NBA:{radius:23.75,corner:22,lane:16},
+ WNBA:{radius:22+1.75/12,corner:22,lane:16},
+ CBB:{radius:22+1.75/12,corner:21+7.875/12,lane:12}
 });
 const chartScaleX=5.2,chartScaleY=4.25,chartRimX=160,chartRimY=169,baselineFeet=-5.25;
 const px=x=>chartRimX+(x-25)*chartScaleX,py=y=>chartRimY-y*chartScaleY;
@@ -209,7 +209,8 @@ export function basketballCourt(league){
  const r=chartRules[league];if(!r)return null;
  const depth=Math.sqrt(r.radius*r.radius-r.corner*r.corner),edgeY=svgNum(py(baselineFeet)),joinY=svgNum(py(depth));
  const left=svgNum(px(25-r.corner)),right=svgNum(px(25+r.corner));
- return {radius:r.radius,corner:r.corner,depth,baselineY:edgeY,
+ const freeThrowY=svgNum(py(13.75)),leftLane=svgNum(px(25-r.lane/2)),rightLane=svgNum(px(25+r.lane/2)),circleLeft=svgNum(px(19)),circleRight=svgNum(px(31));
+ return {radius:r.radius,corner:r.corner,depth,baselineY:edgeY,freeThrowY,leftLane,rightLane,circleLeft,circleRight,circleRX:svgNum(6*chartScaleX),circleRY:svgNum(6*chartScaleY),sidelineLeft:svgNum(px(0)),sidelineRight:svgNum(px(50)),restrictedLeft:svgNum(px(21)),restrictedRight:svgNum(px(29)),restrictedRX:svgNum(4*chartScaleX),restrictedRY:svgNum(4*chartScaleY),rimRX:svgNum(.75*chartScaleX),rimRY:svgNum(.75*chartScaleY),backboardY:svgNum(py(-1.25)),backboardLeft:svgNum(px(22)),backboardRight:svgNum(px(28)),
   arc:'M'+left+' '+edgeY+' V'+joinY+' A'+svgNum(r.radius*chartScaleX)+' '+svgNum(r.radius*chartScaleY)+' 0 0 1 '+right+' '+joinY+' V'+edgeY};
 }
 export function basketballAttempt(p){
@@ -234,7 +235,8 @@ export function projectBasketballAttempt(p,league){
  const x=finite(p.coordinate?.x??p.coordinateX),y=finite(p.coordinate?.y??p.coordinateY);
  if(x===null||y===null||x<0||x>50||y<baselineFeet||y>34)return {points,point:null,reason:'location-unavailable'};
  const lateral=Math.abs(x-25);
- const outside=(y<=court.depth?lateral-court.corner:Math.hypot(lateral,y)-court.radius)>0;
+ const clearance=y<=court.depth?lateral-court.corner:Math.hypot(lateral,y)-court.radius;
+ const outside=clearance>0;
  if((points===3)!==outside)return {points,point:null,reason:'location-conflict'};
- return {points,point:{x:px(x),y:py(y)},reason:null};
+ return {points,point:{x:px(x),y:py(y)},clearance,reason:null};
 }
