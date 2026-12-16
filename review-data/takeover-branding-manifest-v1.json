@@ -875,6 +875,10 @@
           "alternateOrMascotRows": 2,
           "result": "Vintage mascot artwork excluded; helmet drawing repeats the primary arrowhead.",
           "teamSource": "https://www.chiefs.com/news/chiefs-unveil-2026-limited-edition-red-thursday-flag-benefiting-ronald-mcdonald-house-kansas-city"
+        },
+        "referenceAssessment": {
+          "result": "Lettering matches the interlocking KC within the arrowhead; no team source verified this cropped/outside-arrowhead presentation as a standalone alternate.",
+          "source": "https://www.chiefs.com/news/tradition-tradition-13442512"
         }
       }
     },
@@ -1619,14 +1623,15 @@
       "cry": "KEEP POUNDING",
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Full-body panther, historical alternate",
+      "status": "research-candidate",
+      "rights": "Reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/carolina-panthers-alternate-logo/"
+        "https://sportslogohistory.com/carolina-panthers-alternate-logo/",
+        "https://sportslogos.net/logos/view/343/Carolina-Panthers-Logo/1995/Alternate-Logo"
       ],
       "research": {
-        "stage": "exception",
+        "stage": "candidate",
         "primarySource": "https://www.espn.com/nfl/team/_/name/car/carolina-panthers",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -1665,6 +1670,15 @@
           "alternateOrMascotRows": 11,
           "result": "Primary head plus wordmark lockups are not a second mark. Standalone facial-detail illustration listed by the archive is unverified.",
           "teamSource": "https://www.panthers.com/news/panthers-introduce-refined-logo-6879729%26lang%3Den"
+        },
+        "secondary": {
+          "label": "Full-body panther, historical alternate",
+          "era": "1995–2011 according to logo archive",
+          "source": "https://sportslogos.net/logos/view/343/Carolina-Panthers-Logo/1995/Alternate-Logo",
+          "image": null,
+          "technical": "Archive documents a distinct walking-panther mark. The pouncing design supplied for reference is not confirmed as that same mark or as official.",
+          "permission": "Reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -3248,6 +3262,10 @@
           "alternateOrMascotRows": 3,
           "result": "Archive alternates repeat the winged P in new colors, outlines or finishes; no distinct mark verified.",
           "teamSource": "https://www.nhl.com/news/greatest-uniforms-1967-82-flyers-294360758"
+        },
+        "referenceAssessment": {
+          "result": "Winged-F rendering not verified as a distinct official logo. Liberty Bell rendering excluded at user direction; do not suggest it as the selected alternate.",
+          "source": "https://www.nhl.com/news/greatest-uniforms-1967-82-flyers-294360758"
         }
       }
     },
@@ -9220,16 +9238,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2006.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Standalone Z",
+      "status": "source-verified-review-only",
+      "rights": "Reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/akron-zips-alternate-logo/"
+        "https://sportslogohistory.com/akron-zips-alternate-logo/",
+        "https://gozips.com/documents/download/2018/6/19/Brand_Guide_2018_digital.pdf#page=5"
       ],
       "conference": "MAC",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/2006/akron-zips",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -9275,6 +9294,15 @@
             "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
             "officialCrossCheck": null
           }
+        },
+        "secondary": {
+          "label": "Standalone Z",
+          "era": "Former primary, introduced in 2015; replaced by the stylized A in 2022",
+          "source": "https://gozips.com/documents/download/2018/6/19/Brand_Guide_2018_digital.pdf#page=5",
+          "image": null,
+          "technical": "Official Akron brand guide documents the distinct historic Z. Not verified as a current alternate. Standalone transparent source and permissions still pending.",
+          "permission": "Reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -10683,16 +10711,17 @@
       "cry": null,
       "primaryLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/204.png",
       "secondaryLogo": null,
-      "secondaryLabel": null,
-      "status": "variant-excluded",
-      "rights": "reference-only; reproduction and production use not cleared",
+      "secondaryLabel": "Retro Benny Beaver",
+      "status": "source-verified-review-only",
+      "rights": "Reference only; reproduction and production use not cleared.",
       "sources": [
-        "https://sportslogohistory.com/oregon-state-beavers-alternate-logo/"
+        "https://sportslogohistory.com/oregon-state-beavers-alternate-logo/",
+        "https://communications.oregonstate.edu/trademark-licensing/guidelines/college-vault"
       ],
       "conference": "Pac-12",
       "subdivision": "FBS",
       "research": {
-        "stage": "exception",
+        "stage": "verified",
         "primarySource": "https://www.espn.com/college-football/team/_/id/204/oregon-state-beavers",
         "primaryProvenance": "ESPN provider listing; official team source pending",
         "partner": {
@@ -10738,6 +10767,15 @@
             "technical": "150 × 100 thumbnail visually compared to the project primary; archive lists a separate larger PNG. Original pixels and transparency not confirmed.",
             "officialCrossCheck": "https://communications.oregonstate.edu/trademark-licensing/guidelines/beaver-logo"
           }
+        },
+        "secondary": {
+          "label": "Retro Benny Beaver",
+          "era": "Vintage mark, approved in 1951; official College Vault",
+          "source": "https://communications.oregonstate.edu/trademark-licensing/guidelines/college-vault",
+          "image": "https://communications.oregonstate.edu/sites/communications.oregonstate.edu/files/vintagebenny_v2.png",
+          "technical": "University identifies the design in its licensing archive. Exact production file and permissions not confirmed.",
+          "permission": "Reference only; reproduction and production use not cleared.",
+          "allowReferencePreview": false
         }
       }
     },
@@ -14564,9 +14602,9 @@
     "NFL": {
       "total": 32,
       "sourceVerified": 5,
-      "candidates": 25,
+      "candidates": 26,
       "unresolved": 0,
-      "exceptions": 2,
+      "exceptions": 1,
       "officialPalettes": 0,
       "rightsCleared": 0,
       "ownerSelectedUploads": 1,
@@ -14585,10 +14623,10 @@
     },
     "CFB": {
       "total": 185,
-      "sourceVerified": 13,
+      "sourceVerified": 15,
       "candidates": 142,
       "unresolved": 8,
-      "exceptions": 22,
+      "exceptions": 20,
       "officialPalettes": 2,
       "rightsCleared": 0,
       "ownerSelectedUploads": 0,
@@ -14806,5 +14844,12 @@
     "identityVerifiedReferencesAdded": 3,
     "distinctReferenceStillMissing": 30,
     "notes": "Matched gap rows to SportsLogos.Net team pages; thumbnails compared against the existing team primaries. Historical or unsuitable variants kept only as research notes. No rights-clearance or deployment."
+  },
+  "latestSubmittedReferencePass": {
+    "asOf": "2026-12-15",
+    "sourceVerifiedHistoricalMarks": 2,
+    "archivalCandidates": 1,
+    "stillMissingSuitableReference": 27,
+    "notes": "No uploaded files were copied into the repository. Philadelphia bell rendering excluded; alternate campaign logo not selected."
   }
 }
