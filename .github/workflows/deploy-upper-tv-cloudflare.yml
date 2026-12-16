@@ -1,0 +1,45 @@
+name: Deploy isolated upper basketball Worker
+on:
+  push:
+    branches: [upper-tv-cloudflare]
+    paths: ['cloudflare/upper-tv/**','.github/workflows/deploy-upper-tv-cloudflare.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: upper-tv-cloudflare
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: cloudflare/upper-tv
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test worker.test.mjs
+      - run: npx --yes wrangler@4.173.1 deploy --dry-run --outdir "$RUNNER_TEMP/upper-tv-bundle"
+      - name: Deploy isolated Worker using existing authorization
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Cloudflare repository authorization unavailable; no deployment performed."
+            exit 1
+          fi
+          npx --yes wrangler@4.173.1 deploy
+      - name: Verify deployed receiver
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const base='https://man-cave-upper-basketball.broncos5523.workers.dev';
+          const r=await fetch(base+'/health');assert.equal(r.status,200);assert.equal((await r.json()).revision,'cb98fe8c334c');
+          const p=await fetch(base+'/upper-tv/virtual-playing-surface-review-v2.html');assert.equal(p.status,200);assert.match(await p.text(),/upper-summary-feed\.mjs/);
+          const d=await fetch(base+'/upper-tv/summary/cbb/401921737');assert.equal(d.status,200);assert.equal(String((await d.json()).header.id),'401921737');
+          console.log('PASS deployed receiver and exact ESPN event');
+          JS
