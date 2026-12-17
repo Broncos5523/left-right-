@@ -98,3 +98,18 @@ test('local receiver carries controller manual test adapter and invokes it after
  assert.ok(page.includes('window.ManCaveUpperManualFX?.cancel()'));
  for(const m of page.matchAll(/<script>([\s\S]*?)<\/script>/g))assert.doesNotThrow(()=>new Function(m[1]));
 });
+
+test('football midfield image uses LAN proxy with old SVG compatibility and failure fallback',async()=>{
+ const src=await readFile(new URL('../upper-football-dark-turf-live-review.html',import.meta.url),'utf8');
+ const server=createServer({allowFootballPreview:true,accept:()=>true,request:async()=>({body:Buffer.from(src)})});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ try{
+ const res=await fetch('http://127.0.0.1:'+server.address().port+'/upper-football-dark-turf-live-review.html');
+ assert.equal(res.status,200);const html=await res.text();
+ assert.ok(html.includes('function localImage(u)'));
+ assert.ok(html.includes('localImage(team.logo)'));
+ assert.ok(html.includes("setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',url)"));
+ assert.ok(html.includes("mark.addEventListener('error'"));
+ assert.ok(html.includes("visibility:'hidden'"));
+ }finally{await new Promise(r=>server.close(r))}
+});
