@@ -343,8 +343,9 @@
         },
         "moniker": "Ravens",
         "rally": {
-          "verified": false,
-          "source": null
+          "verified": true,
+          "source": "https://www.baltimoreravens.com/fans/sweepstakes/",
+          "type": "fan moniker"
         },
         "colors": {
           "primary": "#29126f",
@@ -362,7 +363,18 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "firstPartyAlternateLeads": [
+          {
+            "label": "2026 Darkness front-facing raven",
+            "era": "2026 Darkness alternate helmet; distinguish from the 2024–25 Purple Rising rendition",
+            "source": "https://www.baltimoreravens.com/news/ravens-uniforms-puple-rising-darkness-falls-theme-games-gate-giveaways-2026",
+            "archive": "https://www.sportslogos.net/logos/view/15386532026/Baltimore-Ravens-Logo/2026/Helmet-",
+            "fileStatus": "Official identity corroborated. Helmet render, not an isolated transparent logo. Rights unverified.",
+            "reviewOnly": true,
+            "selected": false
+          }
+        ]
       }
     },
     {
@@ -400,8 +412,9 @@
         },
         "moniker": "Bengals",
         "rally": {
-          "verified": false,
-          "source": null
+          "verified": true,
+          "source": "https://www.bengals.com/traditions/ruler-of-the-jungle",
+          "type": "pregame chant"
         },
         "colors": {
           "primary": "#fb4f14",
@@ -433,7 +446,13 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.bengals.com/news/no-sapp-but-changes-still-running-727151",
+            "note": "Existing roaring tiger asset is already source-matched against club material. No new asset or reuse permission was found in this pass."
+          }
+        ]
       }
     },
     {
@@ -470,8 +489,9 @@
         },
         "moniker": "Browns",
         "rally": {
-          "verified": false,
-          "source": null
+          "verified": true,
+          "source": "https://www.clevelandbrowns.com/fans/dawg-pound-xl",
+          "type": "fan moniker and historic stadium section"
         },
         "colors": {
           "primary": "#472a08",
@@ -489,7 +509,17 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "firstPartyAlternateLeads": [
+          {
+            "label": "Bullmastiff Dawg",
+            "era": "Official 2023 addition, distinct from the later Dawg Pound XL anniversary artwork",
+            "source": "https://www.clevelandbrowns.com/news/browns-unveil-new-dawg-logo",
+            "fileStatus": "Official identity corroborated; team announcement is a reference, not a verified standalone file or grant of use.",
+            "reviewOnly": true,
+            "selected": false
+          }
+        ]
       }
     },
     {
@@ -526,8 +556,9 @@
         },
         "moniker": "Steelers",
         "rally": {
-          "verified": false,
-          "source": null
+          "verified": true,
+          "source": "https://www.steelers.com/news/steelers-fans-are-ready-for-game-day-20249508",
+          "type": "fan chant"
         },
         "colors": {
           "primary": "#000000",
@@ -575,6 +606,16 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.steelers.com/news/asked-and-answered-nov-24",
+            "note": "Club confirms the steelworker kicking a ball from an I-beam, a different historical design. Do not use this to certify the selected crane-suspended football artwork."
+          }
+        ],
+        "exactArchiveCrossCheck": {
+          "url": "https://sportslogos.net/logos/view/15633941954/Pittsburgh-Steelers-Logo/1954/Alternate-Logo",
+          "status": "corroborated by a second archive, not a rights holder"
         }
       }
     },
@@ -16942,11 +16983,29 @@
     ]
   },
   "latestFirstPartyProvenancePass": {
-    "asOf": "2026-12-16",
-    "scope": "NFL / AFC East",
+    "asOf": "2026-12-17",
+    "scope": "NFL / AFC North",
     "rallyReferencesVerified": 4,
+    "officialAlternateIdentitiesFound": 2,
     "selectedAssetsReplaced": 0,
-    "newStandaloneAssetsCleared": 0,
-    "notes": "First-party corroboration only; mark and asset completion counts unchanged."
-  }
+    "newStandaloneAssetsCleared": 0
+  },
+  "firstPartyProvenanceBatches": [
+    {
+      "asOf": "2026-12-16",
+      "scope": "NFL / AFC East",
+      "rallyReferencesVerified": 4,
+      "selectedAssetsReplaced": 0,
+      "newStandaloneAssetsCleared": 0,
+      "notes": "First-party corroboration only; mark and asset completion counts unchanged."
+    },
+    {
+      "asOf": "2026-12-17",
+      "scope": "NFL / AFC North",
+      "rallyReferencesVerified": 4,
+      "officialAlternateIdentitiesFound": 2,
+      "selectedAssetsReplaced": 0,
+      "newStandaloneAssetsCleared": 0
+    }
+  ]
 }
