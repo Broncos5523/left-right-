@@ -167,7 +167,15 @@ function surface(league,m=null){const kind=leagues[league][2];svg.replaceChildre
  if(i>0&&i<10){const n=String(Math.min(i,10-i)*10);for(const y of [106,544]){label(x,y,n,35,teamTintPreview?'#a8b3ad':'#fff');if(i!==5){const dx=i<5?-37:37,sign=i<5?-1:1;add('path',{d:'M'+(x+dx+sign*12)+' '+y+' L'+(x+dx-sign*3)+' '+(y-8)+' L'+(x+dx-sign*3)+' '+(y+8)+' Z',fill:teamTintPreview?'#a8b3ad':'#eaf2e6'});}}}}
  for(let i=1;i<100;i++){let x=137+i*12.56;for(const y of [37,278,366,603])line(x,y,x,y+10,teamTintPreview?'#687773':'#dfebde',2)}
  // Keep paint above field lines, not above live ball and down markers.
- if(m?.teams?.[1]?.logo)add('image',{id:'paintedMidfieldLogo',href:m.teams[1].logo,x:610,y:170,width:310,height:310,preserveAspectRatio:'xMidYMid meet',opacity:1});
+ if(m?.teams?.[1]?.logo){
+  const team=m.teams[1],url=typeof localImage==='function'?localImage(team.logo):team.logo;
+  const fallback=team.abbr?label(765,325,team.abbr,76,'#dce9de'):null;
+  const mark=add('image',{id:'paintedMidfieldLogo',x:610,y:170,width:310,height:310,preserveAspectRatio:'xMidYMid meet',opacity:1,visibility:'hidden'});
+  mark.addEventListener('load',()=>{mark.setAttribute('visibility','visible');if(fallback)fallback.setAttribute('visibility','hidden')});
+  mark.addEventListener('error',()=>{mark.setAttribute('visibility','hidden');if(fallback)fallback.setAttribute('visibility','visible')});
+  mark.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',url);
+  mark.setAttribute('href',url);
+ }
  else if(m?.teams?.[1]?.abbr)label(765,325,m.teams[1].abbr,76,'#dce9de');
  if(!teamTintPreview)rect(12,12,1506,626,'url(#stadium-light)');
  }
