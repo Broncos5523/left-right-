@@ -98,20 +98,45 @@
     "venue": "M&T Bank Stadium",
     "aliases": [],
     "conference": null,
-    "candidates": [],
-    "sourceLeads": [
+    "candidates": [
       {
+        "id": "commons:m-t-bank-stadium-jpg",
         "title": "M&T Bank Stadium.jpg",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%26T_Bank_Stadium.jpg",
-        "status": "source-lead",
-        "quality": "Bengals at Ravens, 2021"
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/M%26T_Bank_Stadium.jpg",
+        "width": 4032,
+        "height": 3024,
+        "photographer": "Mrgoggins90",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "aspectRatio": 1.3333,
+        "captureDateSource": "2021-10-24",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 25,
+          "notes": "Bengals at Ravens; dated in-game option. Full-field framing pending. Near end-zone and right end-zone edges are clipped, and spectators intrude at bottom. Correct Ravens markings, in-game field and seating are visible; framing exception."
+        },
+        "usageRestrictions": "Keep unchanged and contained. Credit photographer, link original file page and license, indicate any changes. Review only.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see documented framing and event caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate"
       }
     ],
-    "status": "source-lead",
+    "sourceLeads": [],
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "original source, dimensions, license, attribution and full-frame visual review",
+        "result": "visually verified with documented framing/era checks",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%26T_Bank_Stadium.jpg"
       }
     ],
     "sport": "football"
@@ -193,20 +218,45 @@
       "Paul Brown Stadium"
     ],
     "conference": null,
-    "candidates": [],
-    "sourceLeads": [
+    "candidates": [
       {
+        "id": "commons:paul-brown-stadium-interior-2017-jpg",
         "title": "Paul Brown Stadium interior 2017.jpg",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Brown_Stadium_interior_2017.jpg",
-        "status": "source-lead",
-        "quality": "Former stadium name"
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Paul_Brown_Stadium_interior_2017.jpg",
+        "width": 6478,
+        "height": 3766,
+        "photographer": "JonRidinger",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "aspectRatio": 1.7201,
+        "captureDateSource": "2017-06-16",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 3.2,
+          "notes": "Historic Paycor Stadium interior under its former name; no in-game context confirmed. Complete Bengals field and both end zones, unobstructed upper-bowl view. Empty stadium with 2017 branding; historical alternate."
+        },
+        "usageRestrictions": "Keep unchanged and contained. Credit photographer, link original file page and license, indicate any changes. Review only.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see documented framing and event caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate"
       }
     ],
-    "status": "source-lead",
+    "sourceLeads": [],
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "original source, dimensions, license, attribution and full-frame visual review",
+        "result": "visually verified with documented framing/era checks",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Brown_Stadium_interior_2017.jpg"
       }
     ],
     "sport": "football"
@@ -298,19 +348,46 @@
       "Broncos Stadium at Mile High"
     ],
     "conference": null,
-    "candidates": [],
-    "sourceLeads": [
+    "candidates": [
       {
+        "id": "commons:empowerfieldatmilehigh-2026-sea-den-jpg",
         "title": "EmpowerFieldAtMileHigh 2026 SEA@DEN.jpg",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:EmpowerFieldAtMileHigh_2026_SEA%40DEN.jpg",
-        "status": "source-lead"
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/EmpowerFieldAtMileHigh_2026_SEA%40DEN.jpg",
+        "width": 4032,
+        "height": 3024,
+        "photographer": "MhcL947",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "aspectRatio": 1.3333,
+        "captureDateSource": "2026-10-15",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 25,
+          "notes": "Section 519 at Seattle at Denver. Matchup and venue corroborated by the official Broncos game center. Elevated night-game view with both Broncos end zones, midfield, scoreboard and full seating bowl. Foreground spectators touch lower edge; retain entire 4:3 image with pillarboxing."
+        },
+        "usageRestrictions": "Keep unchanged and contained. Credit photographer, link original file page and license, indicate any changes. Review only.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see documented framing and event caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "preferred",
+        "venueEvidenceUrl": "https://www.denverbroncos.com/game-day/2026/reg/seahawks-at-broncos"
       }
     ],
-    "status": "source-lead",
+    "sourceLeads": [],
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "source-lead"
+      },
+      {
+        "type": "original source, dimensions, license, attribution and full-frame visual review",
+        "result": "visually verified with documented framing/era checks",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:EmpowerFieldAtMileHigh_2026_SEA%40DEN.jpg"
       }
     ],
     "sport": "football"
@@ -761,8 +838,16 @@
       {
         "title": "MetLife Stadium (Giants-Patriots).jpg",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:MetLife_Stadium_(Giants-Patriots).jpg",
-        "status": "source-lead",
-        "quality": "Football game; shared venue, historic Giants branding"
+        "status": "rejected-framing",
+        "details": {
+          "width": 3264,
+          "height": 2448,
+          "photographer": "MjaMes1408",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "captureDateSource": "2012-01-08",
+          "notes": "Source filename misidentifies opponent. Original description/date and NFL game book point to Atlanta at the Giants. Historical Giants configuration; not a Jets stand-in. Only about half the field and one end zone are visible. Reject for the full-field display."
+        }
       }
     ],
     "status": "source-lead",
@@ -770,6 +855,11 @@
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "original source, dimensions, license, attribution and full-frame visual review",
+        "result": "rejected framing",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:MetLife_Stadium_(Giants-Patriots).jpg"
       }
     ],
     "sport": "football"
@@ -785,10 +875,24 @@
     "candidates": [],
     "sourceLeads": [
       {
-        "title": "MetLife Stadium (Giants-Patriots).jpg",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:MetLife_Stadium_(Giants-Patriots).jpg",
+        "title": "Jets-Cowboys Pregame.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jets-Cowboys_Pregame.jpg",
+        "status": "rejected-framing",
+        "details": {
+          "width": 4320,
+          "height": 2432,
+          "photographer": "A. Smith",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "captureDateSource": "2011-09-11",
+          "notes": "Historical Jets home pregame tribute, not in-game. Confirm that field markings remain visible around the tribute. A giant flag covers nearly the entire playing surface. Reject for the field-view requirement."
+        }
+      },
+      {
+        "title": "2026 Jets media guide: MetLife Stadium interior",
+        "sourceUrl": "https://static.clubs.nfl.com/image/upload/jets/cepvglqn4d7rhx9uhcrb#page=19",
         "status": "source-lead",
-        "quality": "Football game; shared venue, historic Giants branding"
+        "usageRestrictions": "Rights not verified; reference only."
       }
     ],
     "status": "source-lead",
@@ -796,6 +900,11 @@
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "original source, dimensions, license, attribution and full-frame visual review",
+        "result": "rejected framing",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jets-Cowboys_Pregame.jpg"
       }
     ],
     "sport": "football"
@@ -829,20 +938,45 @@
       "Heinz Field"
     ],
     "conference": null,
-    "candidates": [],
-    "sourceLeads": [
+    "candidates": [
       {
+        "id": "commons:heinz-field-panorama-jpg",
         "title": "Heinz Field Panorama.JPG",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heinz_Field_Panorama.JPG",
-        "status": "source-lead",
-        "quality": "Steelers game, former name"
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Heinz_Field_Panorama.JPG",
+        "width": 7280,
+        "height": 2111,
+        "photographer": "Tyrol5",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "aspectRatio": 3.4486,
+        "captureDateSource": "2014-12-21",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 48.4,
+          "notes": "Postgame Chiefs at Steelers. Historical former name and unusually wide panorama; substantial vertical padding. Both end zones and seating visible in postgame panorama. Foreground spectators overlap the near boundary; roughly 48% of the 16:9 frame will be vertical padding."
+        },
+        "usageRestrictions": "Keep unchanged and contained. Credit photographer, link original file page and license, indicate any changes. Review only.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see documented framing and event caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate"
       }
     ],
-    "status": "source-lead",
+    "sourceLeads": [],
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "original source, dimensions, license, attribution and full-frame visual review",
+        "result": "visually verified with documented framing/era checks",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heinz_Field_Panorama.JPG"
       }
     ],
     "sport": "football"
