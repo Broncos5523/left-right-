@@ -654,8 +654,10 @@
         },
         "moniker": "Texans",
         "rally": {
-          "verified": false,
-          "source": null
+          "verified": true,
+          "source": "https://www.houstontexans.com/video/swarm",
+          "type": "gameday call-and-response",
+          "note": "Fans respond SWAAAARM to the stadium call TEXANS; approved SWARM wording unchanged."
         },
         "colors": {
           "primary": "#021018",
@@ -687,7 +689,13 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.houstontexans.com/news/houston-texans-launch-rivalries-uniform",
+            "note": "Retains 2024 blackletter H identity for the 2026 Rivalries uniform in a distinct white rendition; not a replacement or a separate logo identity. Release names H-Town Blue and Battle Red."
+          }
+        ]
       }
     },
     {
@@ -725,8 +733,9 @@
         },
         "moniker": "Colts",
         "rally": {
-          "verified": false,
-          "source": null
+          "verified": true,
+          "source": "https://www.colts.com/news/colts-reveal-anvil-strike-rivalries-uniform-for-september-27-game-vs-houston-texans-alternate-helmet-2026-nfl-season-tickets-sweepstakes",
+          "type": "official rallying cry"
         },
         "colors": {
           "primary": "#003b75",
@@ -758,7 +767,24 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "officialPalette": {
+          "source": "https://www.colts.com/team/brand/",
+          "verified": true,
+          "colors": {
+            "Speed Blue": "#013369",
+            "White": "#FFFFFF",
+            "Facemask Gray": "#A5ACAF",
+            "Anvil Black": "#1D252C"
+          },
+          "note": "Research metadata only. Official Speed Blue differs from provider hex; approved design values unchanged."
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://static.clubs.nfl.com/image/private/f_auto/colts/xumeqjdth2qprzaoetei",
+            "note": "First-party Indiana C graphic linked by official brand guide, reference only. Standalone source transparency and reuse not established; existing approved preview unchanged."
+          }
+        ]
       }
     },
     {
@@ -795,8 +821,9 @@
         },
         "moniker": "Jaguars",
         "rally": {
-          "verified": false,
-          "source": null
+          "verified": true,
+          "source": "https://www.jaguars.com/news/jaguars-101-14148667",
+          "type": "documented stadium chant"
         },
         "colors": {
           "primary": "#007487",
@@ -844,7 +871,17 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "firstPartyAlternateLeads": [
+          {
+            "label": "Prowler sleeve jaguar",
+            "era": "2024 throwback revival of the 1995–2008 uniform era",
+            "source": "https://www.jaguars.com/throwback-uniforms",
+            "officialIdentityConfirmed": true,
+            "technical": "Running cat embroidered on the sleeve; distinct from the shield-bearing archive reference and does not verify that selected artwork. No standalone transparent file verified.",
+            "permission": "Team source link only; reuse not established."
+          }
+        ]
       }
     },
     {
@@ -881,8 +918,9 @@
         },
         "moniker": "Titans",
         "rally": {
-          "verified": false,
-          "source": null
+          "verified": true,
+          "source": "https://www.tennesseetitans.com/fans/titan-up-fridays",
+          "type": "fan campaign slogan"
         },
         "colors": {
           "primary": "#4495d2",
@@ -900,7 +938,29 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "officialPalette": {
+          "source": "https://www.tennesseetitans.com/news/titans-unveil-new-uniforms-logo-to-represent-the-next-chapter-of-franchise-history",
+          "verified": true,
+          "colorsNamed": [
+            "Titans blue",
+            "white",
+            "red",
+            "navy"
+          ],
+          "note": "2026 release names the colors; no hex values inferred; existing approved display unchanged."
+        },
+        "firstPartyAlternateLeads": [
+          {
+            "label": "The Football (TN/NT and three stars)",
+            "era": "2026 identity unveiled March 12",
+            "source": "https://www.tennesseetitans.com/news/titans-unveil-new-uniforms-logo-to-represent-the-next-chapter-of-franchise-history",
+            "brandGuide": "https://www.tennesseetitans.com/brand/",
+            "officialIdentityConfirmed": true,
+            "technical": "Club describes a football outline with TN or Nashville NT and three stars. Brand guide provides a secondary-logo graphic, not a verified standalone transparent PNG/SVG. Existing provider rendition is not assumed to match. Former flame primary and sword belong to the previous identity.",
+            "permission": "Team source links only; no reuse permission verified."
+          }
+        ]
       }
     },
     {
@@ -16983,12 +17043,13 @@
     ]
   },
   "latestFirstPartyProvenancePass": {
-    "asOf": "2026-12-17",
-    "scope": "NFL / AFC North",
+    "asOf": "2026-12-18",
+    "scope": "NFL / AFC South",
     "rallyReferencesVerified": 4,
     "officialAlternateIdentitiesFound": 2,
     "selectedAssetsReplaced": 0,
-    "newStandaloneAssetsCleared": 0
+    "newStandaloneAssetsCleared": 0,
+    "notes": "Current Tennessee football alternate and Jacksonville throwback sleeve cat identified as separate research leads. Colts exact official hex palette and Tennessee named palette recorded; approved art and counts unchanged."
   },
   "firstPartyProvenanceBatches": [
     {
@@ -17006,6 +17067,15 @@
       "officialAlternateIdentitiesFound": 2,
       "selectedAssetsReplaced": 0,
       "newStandaloneAssetsCleared": 0
+    },
+    {
+      "asOf": "2026-12-18",
+      "scope": "NFL / AFC South",
+      "rallyReferencesVerified": 4,
+      "officialAlternateIdentitiesFound": 2,
+      "selectedAssetsReplaced": 0,
+      "newStandaloneAssetsCleared": 0,
+      "notes": "Current Tennessee football alternate and Jacksonville throwback sleeve cat identified as separate research leads. Colts exact official hex palette and Tennessee named palette recorded; approved art and counts unchanged."
     }
   ]
 }
