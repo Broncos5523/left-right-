@@ -20,7 +20,7 @@ function archive(path){
   }).catch(error=>{dataCache.delete(path);throw error}));
   return dataCache.get(path);
 }
-const championshipFiles={NFL:['nfl-super-bowl','nfl-early'],NBA:['basketball-pro'],WNBA:['basketball-pro'],MLB:['mlb'],NHL:['stanley-cup','stanley-challenge-era'],NCAAF:['college-football']};
+const championshipFiles={NFL:['nfl-super-bowl','nfl-early'],NBA:['basketball-pro'],WNBA:['basketball-pro'],MLB:['mlb'],NHL:['stanley-cup','stanley-challenge-era'],NCAAF:['college-football'],NCAAB:['ncaa-men']};
 function attribution(r,doc,l){
   add(r,'p',[doc.source,doc.license,doc.yearConvention].filter(Boolean).join(' · '),'muted');
   const list=Array.isArray(doc.sources)?doc.sources:doc.sources?.[l]??[doc.sourceUrl];
