@@ -47,8 +47,8 @@ try{
   await page.waitForSelector('#modalShade.open #liveModalSend',{timeout:5000});
   const checks=page.locator('#modalBody [data-board-target]');
   assert.deepEqual(await checks.evaluateAll(nodes=>nodes.map(n=>n.dataset.boardTarget)),
-   ['left','right','third'],'Each Board Library banner must offer all three physical TVs');
-  assert.equal(await page.locator('#modalBody .liveDestinationTile').count(),3,
+   board==='wrestling'?['left','right','third','top-left','top-right']:['left','right','third'],'Each board offers its supported TVs');
+  assert.equal(await page.locator('#modalBody .liveDestinationTile').count(),board==='wrestling'?5:3,
    'Expected large TV destination tiles instead of a dropdown');
   assert.equal(await page.locator('#modalBody select').count(),0,
    'Board Library destination screen selection must be all tiles');
@@ -69,8 +69,7 @@ try{
  }
  // An individual-screen send must not disturb the other two TVs.
  await page.locator('[data-board="wrestling"]').click();
- // The 32-inch Onn is now preselected by design; deselect it when the
- // user explicitly wants ONLY the right wing.
+ // Confirm that only the right wing receives this assignment.
  await page.locator('#modalBody [data-board-target="third"]').uncheck();
  await page.locator('#modalBody [data-board-target="right"]').check();
  await page.locator('#liveModalSend').click();
