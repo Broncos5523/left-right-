@@ -1,0 +1,293 @@
+{
+  "schema": "mcsb.nba.early-documentary-game.v1",
+  "seasonEndingYear": 1947,
+  "league": "BAA",
+  "date": "1946-11-02",
+  "phase": "REG",
+  "officialGameId": "0024600005",
+  "away": "WSC",
+  "home": "DTF",
+  "teams": [
+    {
+      "code": "WSC",
+      "name": "Washington Capitols",
+      "score": 50,
+      "quarters": [
+        21,
+        4,
+        12,
+        13
+      ],
+      "totals": {
+        "pts": 50,
+        "fgm": 18,
+        "ftm": 14
+      }
+    },
+    {
+      "code": "DTF",
+      "name": "Detroit Falcons",
+      "score": 33,
+      "quarters": [
+        9,
+        10,
+        10,
+        4
+      ],
+      "totals": {
+        "pts": 33,
+        "fgm": 10,
+        "ftm": 13
+      }
+    }
+  ],
+  "rows": [
+    {
+      "name": "Fred Scolari",
+      "team": "WSC",
+      "archiveNameMatchCandidates": [],
+      "stats": {
+        "pts": 14,
+        "fgm": 6,
+        "ftm": 2
+      }
+    },
+    {
+      "name": "Bob Feerick",
+      "team": "WSC",
+      "archiveNameMatchCandidates": [
+        "76698"
+      ],
+      "stats": {
+        "pts": 14,
+        "fgm": 5,
+        "ftm": 4
+      }
+    },
+    {
+      "name": "Bones McKinney",
+      "team": "WSC",
+      "archiveNameMatchCandidates": [],
+      "stats": {
+        "pts": 11,
+        "fgm": 3,
+        "ftm": 5
+      }
+    },
+    {
+      "name": "Johnny Norlander",
+      "team": "WSC",
+      "archiveNameMatchCandidates": [
+        "77728"
+      ],
+      "stats": {
+        "pts": 5,
+        "fgm": 2,
+        "ftm": 1
+      }
+    },
+    {
+      "name": "John Mahnken",
+      "team": "WSC",
+      "archiveNameMatchCandidates": [
+        "77443"
+      ],
+      "stats": {
+        "pts": 4,
+        "fgm": 2,
+        "ftm": 0
+      }
+    },
+    {
+      "name": "Irv Torgoff",
+      "team": "WSC",
+      "archiveNameMatchCandidates": [
+        "78357"
+      ],
+      "stats": {
+        "pts": 1,
+        "fgm": 0,
+        "ftm": 1
+      }
+    },
+    {
+      "name": "Ben Goldfaden",
+      "team": "WSC",
+      "archiveNameMatchCandidates": [
+        "76829"
+      ],
+      "stats": {
+        "pts": 1,
+        "fgm": 0,
+        "ftm": 1
+      }
+    },
+    {
+      "name": "Stan Miasek",
+      "team": "DTF",
+      "archiveNameMatchCandidates": [
+        "77587"
+      ],
+      "stats": {
+        "pts": 9,
+        "fgm": 3,
+        "ftm": 3
+      }
+    },
+    {
+      "name": "Grady Lewis",
+      "team": "DTF",
+      "archiveNameMatchCandidates": [
+        "77381"
+      ],
+      "stats": {
+        "pts": 6,
+        "fgm": 2,
+        "ftm": 2
+      }
+    },
+    {
+      "name": "Chet Aubuchon",
+      "team": "DTF",
+      "archiveNameMatchCandidates": [
+        "76071"
+      ],
+      "stats": {
+        "pts": 5,
+        "fgm": 1,
+        "ftm": 3
+      }
+    },
+    {
+      "name": "Ariel Maughan",
+      "team": "DTF",
+      "archiveNameMatchCandidates": [
+        "77485"
+      ],
+      "stats": {
+        "pts": 5,
+        "fgm": 1,
+        "ftm": 3
+      }
+    },
+    {
+      "name": "Milt Schoon",
+      "team": "DTF",
+      "archiveNameMatchCandidates": [
+        "78089"
+      ],
+      "stats": {
+        "pts": 2,
+        "fgm": 1,
+        "ftm": 0
+      }
+    },
+    {
+      "name": "John Janisch",
+      "team": "DTF",
+      "archiveNameMatchCandidates": [
+        "77120"
+      ],
+      "stats": {
+        "pts": 2,
+        "fgm": 1,
+        "ftm": 0
+      }
+    },
+    {
+      "name": "Bob Dille",
+      "team": "DTF",
+      "archiveNameMatchCandidates": [
+        "76570"
+      ],
+      "stats": {
+        "pts": 2,
+        "fgm": 1,
+        "ftm": 0
+      }
+    },
+    {
+      "name": "Harold Brown",
+      "team": "DTF",
+      "archiveNameMatchCandidates": [
+        "76275"
+      ],
+      "stats": {
+        "pts": 1,
+        "fgm": 0,
+        "ftm": 1
+      }
+    },
+    {
+      "name": "Henry Pearcy",
+      "team": "DTF",
+      "archiveNameMatchCandidates": [
+        "77826"
+      ],
+      "stats": {
+        "pts": 1,
+        "fgm": 0,
+        "ftm": 1
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://craftednba.com/box-scores/874128",
+      "fields": [
+        "pts",
+        "fgm",
+        "ftm"
+      ]
+    },
+    {
+      "url": "https://www.statmuse.com/nba/game/11-1-1946-was-at-det-3",
+      "fields": [
+        "player points",
+        "team fgm",
+        "team ftm",
+        "quarter scores"
+      ]
+    },
+    {
+      "url": "https://www.nba.com/game/was-vs-def-0024600005/box-score",
+      "fields": [
+        "game identifier"
+      ]
+    },
+    {
+      "url": "https://www.landofbasketball.com/results/1946_1947_scores_full.htm",
+      "fields": [
+        "date",
+        "final score"
+      ]
+    }
+  ],
+  "baseline": {
+    "path": "historical-data/nba-gamebook/seasons/1947/11.json",
+    "blobSha": "4ca2590bba8dc5d84759a3a48abbb377cc21feb1",
+    "gameAbsentById": true
+  },
+  "playerIndexBlobSha": "f1d5c2c9ba1e6aa65df05695ae97023f8e495181",
+  "unresolvedParticipation": [
+    {
+      "name": "Al Negratti",
+      "team": "WSC",
+      "reason": "CraftedNBA DNP, StatMuse zero-point row; actual participation not established"
+    }
+  ],
+  "validation": {
+    "playerRows": 16,
+    "numericPlayerValues": 48,
+    "scoringIdentitiesPassed": 16,
+    "teamCountingChecksPassed": 6,
+    "quarterTotalChecksPassed": 2,
+    "exactNameCandidates": 14
+  },
+  "notes": [
+    "Use November 2 from schedule and StatMuse narrative; StatMuse game-info date says November 1.",
+    "Unknown attempts, fouls, assists and minutes omitted. Sources may share upstream records.",
+    "No canonical career identity assertion, source rights review and staged schedule crosswalk pending."
+  ],
+  "productionPromotionAllowed": false
+}

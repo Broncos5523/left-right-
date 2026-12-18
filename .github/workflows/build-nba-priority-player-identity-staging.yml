@@ -1,0 +1,63 @@
+name: Corroborate NBA recovered player identities
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-nba-priority-player-identity-staging.py
+      - .github/workflows/build-nba-priority-player-identity-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-nba-priority-player-identity-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-game-crosswalk-staging
+          run-id: 48928392920
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-game-crosswalk-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-cross-source-coverage-audit
+          run-id: 48927832430
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-cross-source-coverage-audit
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-missing-player-games-staging
+          run-id: 48928732210
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-missing-player-games-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-season-stats-staging
+          run-id: 48923217393
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-season-stats-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-priority-recovery-staging
+          run-id: 48929952003
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-priority-recovery-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-priority-missing-team-recovery-staging
+          run-id: 48930306684
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-priority-missing-team-recovery-staging
+      - run: python3 scripts/build-nba-priority-player-identity-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-priority-player-identity-staging
+          path: nba-priority-player-identity-staging/
+          if-no-files-found: error

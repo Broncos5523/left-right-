@@ -1,0 +1,30 @@
+name: Probe historical NCAA basketball box-score recovery
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/probe-ncaab-historical-boxscores.py
+      - .github/workflows/probe-ncaab-historical-boxscores.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/probe-ncaab-historical-boxscores.py
+            historical-data/ncaab-gamebook/manifest.json
+            historical-data/ncaab-gamebook/seasons
+      - name: Inventory historical gaps and sample available summaries
+        run: python3 scripts/probe-ncaab-historical-boxscores.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ncaab-historical-probe
+          path: ncaab-historical-probe/
+          if-no-files-found: error

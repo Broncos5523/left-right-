@@ -1,0 +1,29 @@
+name: Audit NCAA football source boxscore fields
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths: [.github/workflows/audit-ncaaf-boxscore-fields.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect actual source field names and historical benchmark rows
+        run: |
+          python3 - <<'PY'
+          import csv,io,urllib.request,collections,json
+          base="https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_player_box/player_box_"
+          for y in (2005,2015,2025):
+              with urllib.request.urlopen(base+str(y)+".csv",timeout=120) as f:
+                  reader=csv.DictReader(io.TextIOWrapper(f,encoding="utf-8-sig"))
+                  print("YEAR",y,"HEADERS",json.dumps(reader.fieldnames),flush=True)
+                  examples={}
+                  for r in reader:
+                      cat=r.get("category")
+                      if cat not in examples:examples[cat]={k:v for k,v in r.items() if v not in ("","NA",None)}
+                      if r.get("game_id")=="260040030" and r.get("athlete_id")=="135107":print("VINCE_YOUNG",json.dumps({k:v for k,v in r.items() if v not in ("","NA",None)}),flush=True)
+                  print("EXAMPLES",json.dumps(examples),flush=True)
+          PY

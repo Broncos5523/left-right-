@@ -1,0 +1,52 @@
+name: Validate complete NCAA consensus All-America staging
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - historical-staging/ncaab-early-allamerica.json
+      - historical-staging/ncaab-allamerica-*.json
+      - .github/workflows/validate-ncaab-allamerica-complete.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: historical-staging
+      - run: |
+          python3 - <<'PY'
+          import json,collections,pathlib
+          root=pathlib.Path("historical-staging")
+          files=[("ncaab-early-allamerica.json",1905,1928,240),("ncaab-allamerica-1929-1956.json",1929,1956,254),("ncaab-allamerica-1957-1983.json",1957,1983,291),("ncaab-allamerica-1984-2026.json",1984,2026,456)]
+          rows=[]
+          for name,first,last,count in files:
+              d=json.loads((root/name).read_text())
+              assert d["productionPromotionAllowed"] is False
+              assert len(d["rows"])==count and {r["year"] for r in d["rows"]}==set(range(first,last+1)),name
+              rows.extend(d["rows"])
+          assert len(rows)==1241
+          assert len({(r["year"],r["recipient"],r["school"]) for r in rows})==1241
+          assert all(r["recipient"] and r["school"] and (r["teamTier"] is None if r["year"]<1939 else r["teamTier"] in (1,2)) for r in rows)
+          by=collections.Counter(r["year"] for r in rows)
+          assert set(by)==set(range(1905,2027))
+          modern=[11,11,11,10,11,11,12,10,10,12,11,10,11,10,10,10,12,10,10,10,10,11,12,10,11,11,11,12,10,10,11,11,11,10,10,10,10,10,11,10,10,10,11]
+          assert [by[y] for y in range(1984,2027)]==modern
+          assert all({r["teamTier"] for r in rows if r["year"]==y}=={1,2} for y in range(1939,2027))
+          for y,n,t in [(1984,"Michael Jordan",1),(1998,"Mike Bibby",1),(2008,"Stephen Curry",2),(2009,"Stephen Curry",1),(2026,"Braden Smith",1)]:
+              assert any(r["year"]==y and r["recipient"]==n and r["teamTier"]==t for r in rows)
+          out=pathlib.Path("ncaab-allamerica-complete")
+          out.mkdir(exist_ok=True)
+          report={"league":"NCAAB","id":"consensus-all-america","firstYear":1905,"lastYear":2026,"source":"https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf","productionPromotionAllowed":False,"verificationMethod":"Source transcription and structural validation; not independent source re-verification. Publication review required.","seasons":len(by),"annualCounts":dict(sorted(by.items())),"rows":sorted(rows,key=lambda r:(r["year"],r["teamTier"] or 0,r["recipient"]))}
+          (out/"all-america.json").write_text(json.dumps(report,ensure_ascii=False,separators=(",",":"))+"\n")
+          print("ALLAMERICA_COMPLETE",json.dumps({"rows":len(rows),"seasons":len(by),"firstYear":1905,"lastYear":2026,"validation":"structural only","productionPromotionAllowed":False}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ncaab-allamerica-complete
+          path: ncaab-allamerica-complete/
+          if-no-files-found: error

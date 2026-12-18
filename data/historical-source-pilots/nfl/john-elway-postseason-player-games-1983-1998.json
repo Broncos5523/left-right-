@@ -1,0 +1,1046 @@
+{
+  "schema": "mcsb.nfl.historical-player-game-pilot.v1",
+  "retrieved": "2026-12-12",
+  "status": "source_review_staging",
+  "productionIntegrated": false,
+  "officialRecordEligible": false,
+  "notes": [
+    "Selected factual passing and sack statistics from linked public game log. Reuse review pending; source totals cross-check internal consistency, not independent certification. No game records overwritten. Historical opponent labels retained for Oilers and Los Angeles Raiders. January games remain in prior season. No player start or home/away inference.",
+    "Rushing and receiving observations joined to existing player-game records by exact date. Rushing season totals cross-checked against Pro Football Archives; career receiving totals also agree. No target values inferred. Reuse rights and identity gates unchanged."
+  ],
+  "sources": {
+    "gameLog": "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+    "careerTotals": "https://www.statmuse.com/nfl/player/john-elway-5944/career-stats",
+    "rushingReceivingGameLog": "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing",
+    "seasonRushingCrosscheck": "https://www.profootballarchives.com/playoffs/e/elwa00200.html"
+  },
+  "counts": {
+    "existingGameIdsMatched": 22,
+    "playerGameRows": 22,
+    "numericValues": 286,
+    "careerChecksMatched": 13,
+    "completeBoxscoresAdded": 0,
+    "newGameResultsAdded": 0,
+    "seasonRushingChecksMatched": 30
+  },
+  "records": [
+    {
+      "gameId": "early-1983-12-24-SEA-DEN",
+      "season": 1983,
+      "date": "1983-12-24",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "SEA",
+      "sourceOpponent": "SEA",
+      "opponentHistoricalIdentity": null,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1983.json",
+      "scheduleBlobSha": "9f3a41daa5a354574f6b4f8e15d0ddb3670f7f19",
+      "localResearchId": "john-elway",
+      "canonicalPlayerId": null,
+      "stats": {
+        "completions": 10,
+        "attempts": 15,
+        "passing_yards": 123,
+        "passing_tds": 0,
+        "passing_interceptions": 1,
+        "sacks_taken": 0,
+        "sack_yards_lost": 0,
+        "carries": 3,
+        "rushing_yards": 16,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
+      ]
+    },
+    {
+      "gameId": "early-1984-12-30-DEN-PIT",
+      "season": 1984,
+      "date": "1984-12-30",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "PIT",
+      "sourceOpponent": "PIT",
+      "opponentHistoricalIdentity": null,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1984.json",
+      "scheduleBlobSha": "b74e845c53236ef0f7dd1e8f786272b60f39b0f9",
+      "localResearchId": "john-elway",
+      "canonicalPlayerId": null,
+      "stats": {
+        "completions": 19,
+        "attempts": 37,
+        "passing_yards": 184,
+        "passing_tds": 2,
+        "passing_interceptions": 2,
+        "sacks_taken": 4,
+        "sack_yards_lost": 37,
+        "carries": 4,
+        "rushing_yards": 16,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
+      ]
+    },
+    {
+      "gameId": "early-1987-01-04-DEN-NE",
+      "season": 1986,
+      "date": "1987-01-04",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "NE",
+      "sourceOpponent": "NE",
+      "opponentHistoricalIdentity": null,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1986.json",
+      "scheduleBlobSha": "25af492ebb1333181f3d3423b9e3b4857b88d0f8",
+      "localResearchId": "john-elway",
+      "canonicalPlayerId": null,
+      "stats": {
+        "completions": 13,
+        "attempts": 32,
+        "passing_yards": 257,
+        "passing_tds": 1,
+        "passing_interceptions": 2,
+        "sacks_taken": 1,
+        "sack_yards_lost": 4,
+        "carries": 5,
+        "rushing_yards": 18,
+        "rushing_tds": 1,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
+      ]
+    },
+    {
+      "gameId": "early-1987-01-11-CLE-DEN",
+      "season": 1986,
+      "date": "1987-01-11",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "CLE",
+      "sourceOpponent": "CLE",
+      "opponentHistoricalIdentity": null,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1986.json",
+      "scheduleBlobSha": "25af492ebb1333181f3d3423b9e3b4857b88d0f8",
+      "localResearchId": "john-elway",
+      "canonicalPlayerId": null,
+      "stats": {
+        "completions": 22,
+        "attempts": 38,
+        "passing_yards": 244,
+        "passing_tds": 1,
+        "passing_interceptions": 1,
+        "sacks_taken": 2,
+        "sack_yards_lost": 19,
+        "carries": 4,
+        "rushing_yards": 56,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
+      ]
+    },
+    {
+      "gameId": "early-1987-01-25-NYG-DEN",
+      "season": 1986,
+      "date": "1987-01-25",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "NYG",
+      "sourceOpponent": "NYG",
+      "opponentHistoricalIdentity": null,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1986.json",
+      "scheduleBlobSha": "25af492ebb1333181f3d3423b9e3b4857b88d0f8",
+      "localResearchId": "john-elway",
+      "canonicalPlayerId": null,
+      "stats": {
+        "completions": 22,
+        "attempts": 37,
+        "passing_yards": 304,
+        "passing_tds": 1,
+        "passing_interceptions": 1,
+        "sacks_taken": 3,
+        "sack_yards_lost": 26,
+        "carries": 6,
+        "rushing_yards": 27,
+        "rushing_tds": 1,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
+      ]
+    },
+    {
+      "gameId": "early-1988-01-10-DEN-TEN",
+      "season": 1987,
+      "date": "1988-01-10",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "TEN",
+      "sourceOpponent": "HOU",
+      "opponentHistoricalIdentity": "Houston Oilers",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1987.json",
+      "scheduleBlobSha": "01dda08f699b2caeb77cf9f3fd820b9f94025928",
+      "localResearchId": "john-elway",
+      "canonicalPlayerId": null,
+      "stats": {
+        "completions": 14,
+        "attempts": 25,
+        "passing_yards": 259,
+        "passing_tds": 2,
+        "passing_interceptions": 1,
+        "sacks_taken": 1,
+        "sack_yards_lost": 4,
+        "carries": 4,
+        "rushing_yards": 8,
+        "rushing_tds": 1,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
+      ]
+    },
+    {
+      "gameId": "early-1988-01-17-DEN-CLE",
+      "season": 1987,
+      "date": "1988-01-17",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "CLE",
+      "sourceOpponent": "CLE",
+      "opponentHistoricalIdentity": null,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1987.json",
+      "scheduleBlobSha": "01dda08f699b2caeb77cf9f3fd820b9f94025928",
+      "localResearchId": "john-elway",
+      "canonicalPlayerId": null,
+      "stats": {
+        "completions": 14,
+        "attempts": 26,
+        "passing_yards": 281,
+        "passing_tds": 3,
+        "passing_interceptions": 1,
+        "sacks_taken": 2,
+        "sack_yards_lost": 25,
+        "carries": 11,
+        "rushing_yards": 36,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
+      ]
+    },
+    {
+      "gameId": "early-1988-01-31-WSH-DEN",
+      "season": 1987,
+      "date": "1988-01-31",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "WSH",
+      "sourceOpponent": "WAS",
+      "opponentHistoricalIdentity": null,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1987.json",
+      "scheduleBlobSha": "01dda08f699b2caeb77cf9f3fd820b9f94025928",
+      "localResearchId": "john-elway",
+      "canonicalPlayerId": null,
+      "stats": {
+        "completions": 14,
+        "attempts": 38,
+        "passing_yards": 257,
+        "passing_tds": 1,
+        "passing_interceptions": 3,
+        "sacks_taken": 5,
+        "sack_yards_lost": 50,
+        "carries": 3,
+        "rushing_yards": 32,
+        "rushing_tds": 0,
+        "receptions": 1,
+        "receiving_yards": 23,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
+      ]
+    },
+    {
+      "gameId": "early-1990-01-07-DEN-PIT",
+      "season": 1989,
+      "date": "1990-01-07",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "PIT",
+      "sourceOpponent": "PIT",
+      "opponentHistoricalIdentity": null,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1989.json",
+      "scheduleBlobSha": "e793e7373a5499463222ffa938ec5a8028371eca",
+      "localResearchId": "john-elway",
+      "canonicalPlayerId": null,
+      "stats": {
+        "completions": 12,
+        "attempts": 20,
+        "passing_yards": 239,
+        "passing_tds": 1,
+        "passing_interceptions": 1,
+        "sacks_taken": 1,
+        "sack_yards_lost": 13,
+        "carries": 7,
+        "rushing_yards": 44,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
+      ]
+    },
+    {
+      "gameId": "early-1990-01-14-DEN-CLE",
+      "season": 1989,
+      "date": "1990-01-14",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "CLE",
+      "sourceOpponent": "CLE",
+      "opponentHistoricalIdentity": null,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1989.json",
+      "scheduleBlobSha": "e793e7373a5499463222ffa938ec5a8028371eca",
+      "localResearchId": "john-elway",
+      "canonicalPlayerId": null,
+      "stats": {
+        "completions": 20,
+        "attempts": 36,
+        "passing_yards": 385,
+        "passing_tds": 3,
+        "passing_interceptions": 0,
+        "sacks_taken": 1,
+        "sack_yards_lost": 8,
+        "carries": 5,
+        "rushing_yards": 39,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
+      ]
+    },
+    {
+      "gameId": "early-1990-01-28-SF-DEN",
+      "season": 1989,
+      "date": "1990-01-28",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "SF",
+      "sourceOpponent": "SF",
+      "opponentHistoricalIdentity": null,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1989.json",
+      "scheduleBlobSha": "e793e7373a5499463222ffa938ec5a8028371eca",
+      "localResearchId": "john-elway",
+      "canonicalPlayerId": null,
+      "stats": {
+        "completions": 10,
+        "attempts": 26,
+        "passing_yards": 108,
+        "passing_tds": 0,
+        "passing_interceptions": 2,
+        "sacks_taken": 4,
+        "sack_yards_lost": 30,
+        "carries": 4,
+        "rushing_yards": 8,
+        "rushing_tds": 1,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
+      ]
+    },
+    {
+      "gameId": "early-1992-01-04-DEN-TEN",
+      "season": 1991,
+      "date": "1992-01-04",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "TEN",
+      "sourceOpponent": "HOU",
+      "opponentHistoricalIdentity": "Houston Oilers",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1991.json",
+      "scheduleBlobSha": "e3b79ca807800bbc3e6196626bf63cc09004f98d",
+      "localResearchId": "john-elway",
+      "canonicalPlayerId": null,
+      "stats": {
+        "completions": 19,
+        "attempts": 33,
+        "passing_yards": 257,
+        "passing_tds": 1,
+        "passing_interceptions": 1,
+        "sacks_taken": 0,
+        "sack_yards_lost": 0,
+        "carries": 6,
+        "rushing_yards": 39,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
+      ]
+    },
+    {
+      "gameId": "early-1992-01-12-BUF-DEN",
+      "season": 1991,
+      "date": "1992-01-12",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "BUF",
+      "sourceOpponent": "BUF",
+      "opponentHistoricalIdentity": null,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1991.json",
+      "scheduleBlobSha": "e3b79ca807800bbc3e6196626bf63cc09004f98d",
+      "localResearchId": "john-elway",
+      "canonicalPlayerId": null,
+      "stats": {
+        "completions": 11,
+        "attempts": 21,
+        "passing_yards": 121,
+        "passing_tds": 0,
+        "passing_interceptions": 1,
+        "sacks_taken": 3,
+        "sack_yards_lost": 24,
+        "carries": 4,
+        "rushing_yards": 10,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
+      ]
+    },
+    {
+      "gameId": "early-1994-01-09-OAK-DEN",
+      "season": 1993,
+      "date": "1994-01-09",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "OAK",
+      "sourceOpponent": "RAI",
+      "opponentHistoricalIdentity": "Los Angeles Raiders",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1993.json",
+      "scheduleBlobSha": "403e79f0b8935f0187bdd1676b36b79c0b089339",
+      "localResearchId": "john-elway",
+      "canonicalPlayerId": null,
+      "stats": {
+        "completions": 29,
+        "attempts": 47,
+        "passing_yards": 302,
+        "passing_tds": 3,
+        "passing_interceptions": 1,
+        "sacks_taken": 1,
+        "sack_yards_lost": 5,
+        "carries": 5,
+        "rushing_yards": 23,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
+      ]
+    },
+    {
+      "gameId": "early-1997-01-04-DEN-JAX",
+      "season": 1996,
+      "date": "1997-01-04",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "JAX",
+      "sourceOpponent": "JAX",
+      "opponentHistoricalIdentity": null,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1996.json",
+      "scheduleBlobSha": "e562b571e14ef744f0bb7ca44688d5b26fe2b97d",
+      "localResearchId": "john-elway",
+      "canonicalPlayerId": null,
+      "stats": {
+        "completions": 25,
+        "attempts": 38,
+        "passing_yards": 226,
+        "passing_tds": 2,
+        "passing_interceptions": 0,
+        "sacks_taken": 1,
+        "sack_yards_lost": 1,
+        "carries": 5,
+        "rushing_yards": 30,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
+      ]
+    },
+    {
+      "gameId": "early-1997-12-27-DEN-JAX",
+      "season": 1997,
+      "date": "1997-12-27",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "JAX",
+      "sourceOpponent": "JAX",
+      "opponentHistoricalIdentity": null,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1997.json",
+      "scheduleBlobSha": "beccccd222d72b3afb920b76bcba9259460cca19",
+      "localResearchId": "john-elway",
+      "canonicalPlayerId": null,
+      "stats": {
+        "completions": 16,
+        "attempts": 24,
+        "passing_yards": 223,
+        "passing_tds": 1,
+        "passing_interceptions": 0,
+        "sacks_taken": 3,
+        "sack_yards_lost": 22,
+        "carries": 1,
+        "rushing_yards": 0,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
+      ]
+    },
+    {
+      "gameId": "early-1998-01-04-KC-DEN",
+      "season": 1997,
+      "date": "1998-01-04",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "KC",
+      "sourceOpponent": "KC",
+      "opponentHistoricalIdentity": null,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1997.json",
+      "scheduleBlobSha": "beccccd222d72b3afb920b76bcba9259460cca19",
+      "localResearchId": "john-elway",
+      "canonicalPlayerId": null,
+      "stats": {
+        "completions": 10,
+        "attempts": 19,
+        "passing_yards": 170,
+        "passing_tds": 0,
+        "passing_interceptions": 0,
+        "sacks_taken": 1,
+        "sack_yards_lost": 7,
+        "carries": 1,
+        "rushing_yards": -1,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
+      ]
+    },
+    {
+      "gameId": "early-1998-01-11-PIT-DEN",
+      "season": 1997,
+      "date": "1998-01-11",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "PIT",
+      "sourceOpponent": "PIT",
+      "opponentHistoricalIdentity": null,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1997.json",
+      "scheduleBlobSha": "beccccd222d72b3afb920b76bcba9259460cca19",
+      "localResearchId": "john-elway",
+      "canonicalPlayerId": null,
+      "stats": {
+        "completions": 18,
+        "attempts": 31,
+        "passing_yards": 210,
+        "passing_tds": 2,
+        "passing_interceptions": 1,
+        "sacks_taken": 2,
+        "sack_yards_lost": 15,
+        "carries": 2,
+        "rushing_yards": 9,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
+      ]
+    },
+    {
+      "gameId": "early-1998-01-25-GB-DEN",
+      "season": 1997,
+      "date": "1998-01-25",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "GB",
+      "sourceOpponent": "GB",
+      "opponentHistoricalIdentity": null,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1997.json",
+      "scheduleBlobSha": "beccccd222d72b3afb920b76bcba9259460cca19",
+      "localResearchId": "john-elway",
+      "canonicalPlayerId": null,
+      "stats": {
+        "completions": 12,
+        "attempts": 22,
+        "passing_yards": 123,
+        "passing_tds": 0,
+        "passing_interceptions": 1,
+        "sacks_taken": 0,
+        "sack_yards_lost": 0,
+        "carries": 5,
+        "rushing_yards": 17,
+        "rushing_tds": 1,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
+      ]
+    },
+    {
+      "gameId": "early-1999-01-09-DEN-MIA",
+      "season": 1998,
+      "date": "1999-01-09",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "MIA",
+      "sourceOpponent": "MIA",
+      "opponentHistoricalIdentity": null,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1998.json",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "localResearchId": "john-elway",
+      "canonicalPlayerId": null,
+      "stats": {
+        "completions": 14,
+        "attempts": 23,
+        "passing_yards": 182,
+        "passing_tds": 1,
+        "passing_interceptions": 0,
+        "sacks_taken": 1,
+        "sack_yards_lost": 8,
+        "carries": 3,
+        "rushing_yards": 19,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
+      ]
+    },
+    {
+      "gameId": "early-1999-01-17-DEN-NYJ",
+      "season": 1998,
+      "date": "1999-01-17",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "NYJ",
+      "sourceOpponent": "NYJ",
+      "opponentHistoricalIdentity": null,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1998.json",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "localResearchId": "john-elway",
+      "canonicalPlayerId": null,
+      "stats": {
+        "completions": 13,
+        "attempts": 34,
+        "passing_yards": 173,
+        "passing_tds": 1,
+        "passing_interceptions": 0,
+        "sacks_taken": 3,
+        "sack_yards_lost": 20,
+        "carries": 3,
+        "rushing_yards": 13,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
+      ]
+    },
+    {
+      "gameId": "early-1999-01-31-DEN-ATL",
+      "season": 1998,
+      "date": "1999-01-31",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "ATL",
+      "sourceOpponent": "ATL",
+      "opponentHistoricalIdentity": null,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1998.json",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "localResearchId": "john-elway",
+      "canonicalPlayerId": null,
+      "stats": {
+        "completions": 18,
+        "attempts": 29,
+        "passing_yards": 336,
+        "passing_tds": 1,
+        "passing_interceptions": 1,
+        "sacks_taken": 0,
+        "sack_yards_lost": 0,
+        "carries": 3,
+        "rushing_yards": 2,
+        "rushing_tds": 1,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/all-of-john-elways-playoff-games",
+        "https://www.statmuse.com/nfl/ask/john-elway-playoff-record-rushing"
+      ]
+    }
+  ],
+  "careerChecks": [
+    {
+      "metric": "completions",
+      "observedSum": 355,
+      "published": 355,
+      "match": true
+    },
+    {
+      "metric": "attempts",
+      "observedSum": 651,
+      "published": 651,
+      "match": true
+    },
+    {
+      "metric": "passing_yards",
+      "observedSum": 4964,
+      "published": 4964,
+      "match": true
+    },
+    {
+      "metric": "passing_tds",
+      "observedSum": 27,
+      "published": 27,
+      "match": true
+    },
+    {
+      "metric": "passing_interceptions",
+      "observedSum": 21,
+      "published": 21,
+      "match": true
+    },
+    {
+      "metric": "sacks_taken",
+      "observedSum": 39,
+      "published": 39,
+      "match": true
+    },
+    {
+      "metric": "sack_yards_lost",
+      "observedSum": 318,
+      "published": 318,
+      "match": true
+    },
+    {
+      "metric": "carries",
+      "observedSum": 94,
+      "published": 94,
+      "match": true
+    },
+    {
+      "metric": "rushing_yards",
+      "observedSum": 461,
+      "published": 461,
+      "match": true
+    },
+    {
+      "metric": "rushing_tds",
+      "observedSum": 6,
+      "published": 6,
+      "match": true
+    },
+    {
+      "metric": "receptions",
+      "observedSum": 1,
+      "published": 1,
+      "match": true
+    },
+    {
+      "metric": "receiving_yards",
+      "observedSum": 23,
+      "published": 23,
+      "match": true
+    },
+    {
+      "metric": "receiving_tds",
+      "observedSum": 0,
+      "published": 0,
+      "match": true
+    }
+  ],
+  "seasonRushingChecks": [
+    {
+      "season": 1983,
+      "metric": "carries",
+      "observedSum": 3,
+      "published": 3,
+      "match": true
+    },
+    {
+      "season": 1983,
+      "metric": "rushing_yards",
+      "observedSum": 16,
+      "published": 16,
+      "match": true
+    },
+    {
+      "season": 1983,
+      "metric": "rushing_tds",
+      "observedSum": 0,
+      "published": 0,
+      "match": true
+    },
+    {
+      "season": 1984,
+      "metric": "carries",
+      "observedSum": 4,
+      "published": 4,
+      "match": true
+    },
+    {
+      "season": 1984,
+      "metric": "rushing_yards",
+      "observedSum": 16,
+      "published": 16,
+      "match": true
+    },
+    {
+      "season": 1984,
+      "metric": "rushing_tds",
+      "observedSum": 0,
+      "published": 0,
+      "match": true
+    },
+    {
+      "season": 1986,
+      "metric": "carries",
+      "observedSum": 15,
+      "published": 15,
+      "match": true
+    },
+    {
+      "season": 1986,
+      "metric": "rushing_yards",
+      "observedSum": 101,
+      "published": 101,
+      "match": true
+    },
+    {
+      "season": 1986,
+      "metric": "rushing_tds",
+      "observedSum": 2,
+      "published": 2,
+      "match": true
+    },
+    {
+      "season": 1987,
+      "metric": "carries",
+      "observedSum": 18,
+      "published": 18,
+      "match": true
+    },
+    {
+      "season": 1987,
+      "metric": "rushing_yards",
+      "observedSum": 76,
+      "published": 76,
+      "match": true
+    },
+    {
+      "season": 1987,
+      "metric": "rushing_tds",
+      "observedSum": 1,
+      "published": 1,
+      "match": true
+    },
+    {
+      "season": 1989,
+      "metric": "carries",
+      "observedSum": 16,
+      "published": 16,
+      "match": true
+    },
+    {
+      "season": 1989,
+      "metric": "rushing_yards",
+      "observedSum": 91,
+      "published": 91,
+      "match": true
+    },
+    {
+      "season": 1989,
+      "metric": "rushing_tds",
+      "observedSum": 1,
+      "published": 1,
+      "match": true
+    },
+    {
+      "season": 1991,
+      "metric": "carries",
+      "observedSum": 10,
+      "published": 10,
+      "match": true
+    },
+    {
+      "season": 1991,
+      "metric": "rushing_yards",
+      "observedSum": 49,
+      "published": 49,
+      "match": true
+    },
+    {
+      "season": 1991,
+      "metric": "rushing_tds",
+      "observedSum": 0,
+      "published": 0,
+      "match": true
+    },
+    {
+      "season": 1993,
+      "metric": "carries",
+      "observedSum": 5,
+      "published": 5,
+      "match": true
+    },
+    {
+      "season": 1993,
+      "metric": "rushing_yards",
+      "observedSum": 23,
+      "published": 23,
+      "match": true
+    },
+    {
+      "season": 1993,
+      "metric": "rushing_tds",
+      "observedSum": 0,
+      "published": 0,
+      "match": true
+    },
+    {
+      "season": 1996,
+      "metric": "carries",
+      "observedSum": 5,
+      "published": 5,
+      "match": true
+    },
+    {
+      "season": 1996,
+      "metric": "rushing_yards",
+      "observedSum": 30,
+      "published": 30,
+      "match": true
+    },
+    {
+      "season": 1996,
+      "metric": "rushing_tds",
+      "observedSum": 0,
+      "published": 0,
+      "match": true
+    },
+    {
+      "season": 1997,
+      "metric": "carries",
+      "observedSum": 9,
+      "published": 9,
+      "match": true
+    },
+    {
+      "season": 1997,
+      "metric": "rushing_yards",
+      "observedSum": 25,
+      "published": 25,
+      "match": true
+    },
+    {
+      "season": 1997,
+      "metric": "rushing_tds",
+      "observedSum": 1,
+      "published": 1,
+      "match": true
+    },
+    {
+      "season": 1998,
+      "metric": "carries",
+      "observedSum": 9,
+      "published": 9,
+      "match": true
+    },
+    {
+      "season": 1998,
+      "metric": "rushing_yards",
+      "observedSum": 34,
+      "published": 34,
+      "match": true
+    },
+    {
+      "season": 1998,
+      "metric": "rushing_tds",
+      "observedSum": 1,
+      "published": 1,
+      "match": true
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+name: Consolidate NHL regular seasons through 1972 and playoffs through 1984
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-nhl-consolidated-through-1972-regular-1984-playoffs-staging.py
+      - .github/workflows/build-nhl-consolidated-through-1972-regular-1984-playoffs-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-nhl-consolidated-through-1972-regular-1984-playoffs-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-fifty-plus-1967-1984-playoffs-career-staging
+          run-id: 49035415798
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-fifty-plus-1967-1984-playoffs-career-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1967-regular-normalization-staging
+          run-id: 49014014741
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1967-regular-normalization-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1968-regular-normalization-staging
+          run-id: 49021487318
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1968-regular-normalization-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1969-regular-normalization-staging
+          run-id: 49025508620
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1969-regular-normalization-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1970-regular-normalization-staging
+          run-id: 49027889621
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1970-regular-normalization-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1971-regular-normalization-staging
+          run-id: 49034438299
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1971-regular-normalization-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1967-game-staging
+          run-id: 49002296668
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1967-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1968-index-playoffs-game-staging
+          run-id: 49008993377
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1968-index-playoffs-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1969-index-playoffs-game-staging
+          run-id: 49021295125
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1969-index-playoffs-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1970-1974-index-goalie-playoffs-game-staging
+          run-id: 49022356604
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1970-1974-index-goalie-playoffs-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1972-regular-normalization-staging
+          run-id: 49035703006
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1972-regular-normalization-staging
+      - run: python3 scripts/build-nhl-consolidated-through-1972-regular-1984-playoffs-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-consolidated-through-1972-regular-1984-playoffs-staging
+          path: nhl-consolidated-through-1972-regular-1984-playoffs-staging/
+          if-no-files-found: error

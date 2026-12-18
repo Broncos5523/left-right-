@@ -1,0 +1,33 @@
+name: Audit historical football player identities
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-nfl-early-player-identity-staging.py
+      - .github/workflows/build-nfl-early-player-identity-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-nfl-early-player-identity-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nfl-early-rosters-staging
+          run-id: 48931481357
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nfl-early-rosters-staging
+      - run: python3 scripts/build-nfl-early-player-identity-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nfl-early-player-identity-staging
+          path: nfl-early-player-identity-staging/
+          if-no-files-found: error

@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "testedCommit": "95e48e3637c8ed798f7ffb9c9d712d952dd72326",
+  "productionDeploymentAllowed": false,
+  "productionModified": false,
+  "developmentWorkflows": [
+    {
+      "name": "Historical encyclopedia validation and production gates",
+      "runId": 48690738997,
+      "conclusion": "success",
+      "url": "https://github.com/Broncos5523/left-right-/actions/runs/48690738997"
+    },
+    {
+      "name": "National Association acquisition",
+      "runId": 48690738818,
+      "conclusion": "success",
+      "url": "https://github.com/Broncos5523/left-right-/actions/runs/48690738818"
+    },
+    {
+      "name": "Historical Retrosheet transaction acquisition",
+      "runId": 48690739003,
+      "conclusion": "success",
+      "url": "https://github.com/Broncos5523/left-right-/actions/runs/48690739003"
+    },
+    {
+      "name": "NBA derived leaderboard rebuild",
+      "runId": 48690739029,
+      "conclusion": "success",
+      "url": "https://github.com/Broncos5523/left-right-/actions/runs/48690739029"
+    }
+  ],
+  "observedValidationLog": {
+    "historicalSourceAcceptance": "source_integrity_blocked",
+    "productionDeploymentAllowed": false
+  },
+  "nbaRebuild": {
+    "sourceGameRecords": 71638,
+    "playerSourceRows": 1440058,
+    "knownChecks": {
+      "Jordan_69": 69,
+      "Kobe_81": 81,
+      "Kobe_2005_06_points": 2832,
+      "Curry_2015_16_threes": 402
+    },
+    "artifactId": 16477355110,
+    "artifactBytes": 16536147,
+    "artifactSha256": "0fadc2828b6008dae1d42b4c94642b659e6b84015ddc68a253339449c8e9ecde",
+    "productionIntegrated": false,
+    "includedPlayerRows": 1426547,
+    "includedGames": 69059,
+    "generatedMetricFiles": 2905,
+    "careerQuarantinedRowsByPhase": {
+      "REG": 75308,
+      "POST": 4145
+    },
+    "careerQuarantinedMetricSlots": {
+      "REG": {
+        "reb": 75308,
+        "oreb": 75308,
+        "dreb": 75308
+      },
+      "POST": {
+        "reb": 4145,
+        "oreb": 4145,
+        "dreb": 4145
+      }
+    },
+    "quarantinePolicy": "Disputed rebound groups excluded from future rebuilt rebound totals; unrelated metrics and raw rows retained. Phase-specific counts are not multiplied by separate season/team outputs.",
+    "evidence": "Downloaded completed workflow artifact; inspected manifest and six phase/metric career JSON outputs."
+  },
+  "gatedDatabaseArtifact": {
+    "artifactId": 16476438731,
+    "artifactBytes": 36549384,
+    "artifactSha256": "fb48df28f8c8e6a214f35523bd0a1884761917eb4b3a675b13fb2022ef1dcbe7"
+  },
+  "policy": "Actual completed workflow results and logs were inspected. Successful development workflows and rebuilt artifacts do not establish production integration or historical completeness."
+}

@@ -1,0 +1,38 @@
+{
+  "sources": [
+    {
+      "path": "data/historical-source-pilots/cfb/howell-repole-missing-games.json",
+      "source": "https://github.com/DrewHoo/repole-errata/blob/main/missing-games.json",
+      "sourceBlobSha": "e9c769f377e169b8343b611e4f9cd5cae5213853",
+      "records": 38,
+      "license": "CC0-1.0",
+      "attribution": "Drew Hoover / Putting Up Numbers, https://puttingupnumbers.com/cfb/data/",
+      "status": "source_observations_pending_identity_and_duplicate_audit",
+      "commit": "8964636c1fb47c86344cf645a4cee35ad8a7df12"
+    },
+    {
+      "path": "data/historical-source-pilots/cfb/extra-games.json",
+      "source": "https://github.com/DrewHoo/cfb-streak-king/blob/main/data/ref/extra-games.json",
+      "sourceBlobSha": "7fe366c5aa6d6545a57c3dae984a87ff74e47b72",
+      "records": 41,
+      "license": "CC BY 4.0 (published dataset only)",
+      "attribution": "Drew Hoover / Putting Up Numbers, https://puttingupnumbers.com/cfb/data/",
+      "status": "source_observations_pending_identity_and_duplicate_audit",
+      "commit": "bd7f51a4fb65817b55577d45e7b264d3ac5554fd"
+    },
+    {
+      "path": "data/historical-source-pilots/cfb/repole-corrections.json",
+      "source": "https://github.com/DrewHoo/cfb-streak-king/blob/main/data/ref/repole-errata.json",
+      "sourceBlobSha": "1263cb8a8f9a3632181212c2c9a659c22f9f9e61",
+      "records": 79,
+      "license": "CC BY 4.0 (published dataset only)",
+      "attribution": "Drew Hoover / Putting Up Numbers, https://puttingupnumbers.com/cfb/data/",
+      "status": "source_observations_pending_identity_and_duplicate_audit",
+      "commit": "bbcb1e71fb26650f389e199519151feb08ea1cf7"
+    }
+  ],
+  "sourceRecords": 158,
+  "uniqueNewGames": null,
+  "productionPromotionAllowed": false,
+  "policy": "Candidate game corrections and additional game evidence; do not sum as new games; retain original source and license, separate verified records and uncertainties. Credit Putting Up Numbers, puttingupnumbers.com/cfb/data/, CC BY 4.0 for published CC BY datasets."
+}

@@ -1,0 +1,36 @@
+name: Validate early NCAA All-America staging
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - historical-staging/ncaab-early-allamerica.json
+      - .github/workflows/validate-ncaab-early-allamerica.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: historical-staging/ncaab-early-allamerica.json
+          sparse-checkout-cone-mode: false
+      - run: |
+          python3 - <<'PY'
+          import collections,json,pathlib
+          d=json.loads(pathlib.Path("historical-staging/ncaab-early-allamerica.json").read_text())
+          rows=d["rows"]
+          assert d["productionPromotionAllowed"] is False
+          assert collections.Counter(r["year"] for r in rows)=={y:10 for y in range(1905,1929)}
+          assert len({(r["year"],r["recipient"],r["school"]) for r in rows})==240
+          assert all(r["recipient"] and r["school"] and r["teamTier"] is None and r["sourcePage"]==(2 if r["year"]<=1920 else 3) for r in rows)
+          print("EARLY_ALLAMERICA_MANUAL_STAGING",json.dumps({"rows":len(rows),"seasons":24,"firstYear":1905,"lastYear":1928,"productionPromotionAllowed":False,"validation":"structural only"}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ncaab-early-allamerica-manual-staging
+          path: historical-staging/ncaab-early-allamerica.json
+          if-no-files-found: error

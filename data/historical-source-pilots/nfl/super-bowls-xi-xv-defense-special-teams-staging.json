@@ -1,0 +1,2146 @@
+{
+  "schema": "mcsb.nfl.historical-superbowl-defense-special-teams-pilot.v1",
+  "status": "source_review_staging",
+  "officialRecordEligible": false,
+  "productionIntegrated": false,
+  "notes": [
+    "Source-linked numerical observations transcribed from published box scores and scoring summaries, not certified official stats. Pre-1982 sacks retrospective. Missing kicking attempts, tackles and forced fumbles omitted. Player identity and cross-file deduplication pending; no production changes. Internal reconciliation checks compare source team totals."
+  ],
+  "games": [
+    {
+      "gameId": "early-1977-01-09-OAK-MIN",
+      "superBowl": 11,
+      "season": 1976,
+      "date": "1977-01-09",
+      "phase": "POST",
+      "sourceUrl": "https://www.profootballarchives.com/nflboxscores1/1976nfl203.html",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1976.json",
+      "scheduleBlobSha": "262744a7bbfc3ffdcc24d1f48532e9325581d304",
+      "players": [
+        {
+          "name": "Willie Brown",
+          "team": "OAK",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 75,
+            "interception_return_long": 75,
+            "interception_return_tds": 1
+          },
+          "categories": [
+            "i"
+          ]
+        },
+        {
+          "name": "Willie Hall",
+          "team": "OAK",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 16,
+            "interception_return_long": 16,
+            "interception_return_tds": 0
+          },
+          "categories": [
+            "i"
+          ]
+        },
+        {
+          "name": "Ray Guy",
+          "team": "OAK",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punts": 4,
+            "punting_yards": 162,
+            "punting_long": 51,
+            "punting_touchbacks": 0,
+            "punts_inside_20": 1,
+            "punts_blocked": 1
+          },
+          "categories": [
+            "p"
+          ]
+        },
+        {
+          "name": "Neal Colzie",
+          "team": "OAK",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punt_returns": 4,
+            "punt_return_yards": 43,
+            "punt_return_long": 25,
+            "punt_return_tds": 0,
+            "punt_return_fair_catches": 0
+          },
+          "categories": [
+            "r"
+          ]
+        },
+        {
+          "name": "Carl Garrett",
+          "team": "OAK",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 2,
+            "kickoff_return_yards": 47,
+            "kickoff_return_long": 24,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "k"
+          ]
+        },
+        {
+          "name": "Phil Villapiano",
+          "team": "OAK",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 4
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Errol Mann",
+          "team": "OAK",
+          "canonicalPlayerId": null,
+          "stats": {
+            "field_goals_made": 2,
+            "extra_points_made": 2,
+            "field_goal_long": 40
+          },
+          "categories": [
+            "f"
+          ]
+        },
+        {
+          "name": "Neil Clabo",
+          "team": "MIN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punts": 7,
+            "punting_yards": 265,
+            "punting_long": 46,
+            "punting_touchbacks": 0,
+            "punts_inside_20": 2,
+            "punts_blocked": 0
+          },
+          "categories": [
+            "p"
+          ]
+        },
+        {
+          "name": "Lenny Willis",
+          "team": "MIN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punt_returns": 3,
+            "punt_return_yards": 14,
+            "punt_return_long": 8,
+            "punt_return_tds": 0,
+            "punt_return_fair_catches": 0,
+            "kickoff_returns": 3,
+            "kickoff_return_yards": 57,
+            "kickoff_return_long": 20,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "r",
+            "k"
+          ]
+        },
+        {
+          "name": "Sammy White",
+          "team": "MIN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 4,
+            "kickoff_return_yards": 79,
+            "kickoff_return_long": 26,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "k"
+          ]
+        },
+        {
+          "name": "Alan Page",
+          "team": "MIN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 11
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Doug Sutherland",
+          "team": "MIN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 6
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Fred Cox",
+          "team": "MIN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "field_goals_made": 0,
+            "extra_points_made": 2
+          },
+          "categories": [
+            "f"
+          ]
+        }
+      ],
+      "teams": [
+        {
+          "team": "OAK",
+          "archiveTeamCode": "OAK",
+          "stats": {
+            "defensive_interceptions": 2,
+            "interception_return_yards": 91,
+            "punts": 5,
+            "punting_yards": 162,
+            "punt_returns": 4,
+            "punt_return_yards": 43,
+            "kickoff_returns": 2,
+            "kickoff_return_yards": 47,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 4
+          }
+        },
+        {
+          "team": "MIN",
+          "archiveTeamCode": "MIN",
+          "stats": {
+            "defensive_interceptions": 0,
+            "interception_return_yards": 0,
+            "punts": 7,
+            "punting_yards": 265,
+            "punt_returns": 3,
+            "punt_return_yards": 14,
+            "kickoff_returns": 7,
+            "kickoff_return_yards": 136,
+            "defensive_sacks": 2,
+            "defensive_sack_yards": 17
+          }
+        }
+      ],
+      "checks": [
+        {
+          "team": "OAK",
+          "metric": "defensive_interceptions",
+          "playerSum": 2,
+          "teamTotal": 2,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "interception_return_yards",
+          "playerSum": 91,
+          "teamTotal": 91,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "punts",
+          "playerSum": 4,
+          "teamTotal": 5,
+          "blockedPuntAdjustment": 1,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "punting_yards",
+          "playerSum": 162,
+          "teamTotal": 162,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "punt_returns",
+          "playerSum": 4,
+          "teamTotal": 4,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "punt_return_yards",
+          "playerSum": 43,
+          "teamTotal": 43,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "kickoff_returns",
+          "playerSum": 2,
+          "teamTotal": 2,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "kickoff_return_yards",
+          "playerSum": 47,
+          "teamTotal": 47,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "defensive_sacks",
+          "playerSum": 1,
+          "teamTotal": 1,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "defensive_sack_yards",
+          "playerSum": 4,
+          "teamTotal": 4,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "defensive_interceptions",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "interception_return_yards",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "punts",
+          "playerSum": 7,
+          "teamTotal": 7,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "punting_yards",
+          "playerSum": 265,
+          "teamTotal": 265,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "punt_returns",
+          "playerSum": 3,
+          "teamTotal": 3,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "punt_return_yards",
+          "playerSum": 14,
+          "teamTotal": 14,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "kickoff_returns",
+          "playerSum": 7,
+          "teamTotal": 7,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "kickoff_return_yards",
+          "playerSum": 136,
+          "teamTotal": 136,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "defensive_sacks",
+          "playerSum": 2,
+          "teamTotal": 2,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "defensive_sack_yards",
+          "playerSum": 17,
+          "teamTotal": 17,
+          "match": true
+        }
+      ],
+      "reviewFlags": [
+        "Source scoring summary erroneously names Efren Herrera on missed PATs and omits Minnesota's final touchdown. Successful kicking counts cross-checked against https://unvis.it/en.wikipedia.org/wiki/Super_Bowl_XI . No missed attempts imported.",
+        "Oakland source reports four credited player punts and five team punts; one blocked-punt adjustment used for reconciliation."
+      ]
+    },
+    {
+      "gameId": "early-1978-01-15-DEN-DAL",
+      "superBowl": 12,
+      "season": 1977,
+      "date": "1978-01-15",
+      "phase": "POST",
+      "sourceUrl": "https://www.profootballarchives.com/nflboxscores1/1977nfl203.html",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1977.json",
+      "scheduleBlobSha": "b98b2d2dc208c67e12e6b452f95c75d7ee0db837",
+      "players": [
+        {
+          "name": "Mark Washington",
+          "team": "DAL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 27,
+            "interception_return_long": 27,
+            "interception_return_tds": 0
+          },
+          "categories": [
+            "i"
+          ]
+        },
+        {
+          "name": "Aaron Kyle",
+          "team": "DAL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 19,
+            "interception_return_long": 19,
+            "interception_return_tds": 0
+          },
+          "categories": [
+            "i"
+          ]
+        },
+        {
+          "name": "Benny Barnes",
+          "team": "DAL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 0,
+            "interception_return_long": 0,
+            "interception_return_tds": 0
+          },
+          "categories": [
+            "i"
+          ]
+        },
+        {
+          "name": "Randy Hughes",
+          "team": "DAL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 0,
+            "interception_return_long": 0,
+            "interception_return_tds": 0
+          },
+          "categories": [
+            "i"
+          ]
+        },
+        {
+          "name": "Danny White",
+          "team": "DAL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punts": 5,
+            "punting_yards": 208,
+            "punting_long": 53,
+            "punting_touchbacks": 0,
+            "punts_inside_20": 0,
+            "punts_blocked": 0
+          },
+          "categories": [
+            "p"
+          ]
+        },
+        {
+          "name": "Tony Hill",
+          "team": "DAL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punt_returns": 1,
+            "punt_return_yards": 0,
+            "punt_return_long": 0,
+            "punt_return_tds": 0,
+            "punt_return_fair_catches": 1
+          },
+          "categories": [
+            "r"
+          ]
+        },
+        {
+          "name": "Butch Johnson",
+          "team": "DAL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 2,
+            "kickoff_return_yards": 29,
+            "kickoff_return_long": 15,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "k"
+          ]
+        },
+        {
+          "name": "Larry Brinson",
+          "team": "DAL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 1,
+            "kickoff_return_yards": 22,
+            "kickoff_return_long": 22,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "k"
+          ]
+        },
+        {
+          "name": "Harvey Martin",
+          "team": "DAL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 2,
+            "defensive_sack_yards": 10
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Randy White",
+          "team": "DAL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 11
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "D.D. Lewis",
+          "team": "DAL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 5
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Efren Herrera",
+          "team": "DAL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "field_goals_made": 2,
+            "extra_points_made": 3,
+            "field_goal_long": 43
+          },
+          "categories": [
+            "f"
+          ]
+        },
+        {
+          "name": "Bucky Dilts",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punts": 4,
+            "punting_yards": 153,
+            "punting_long": 46,
+            "punting_touchbacks": 1,
+            "punts_inside_20": 1,
+            "punts_blocked": 0
+          },
+          "categories": [
+            "p"
+          ]
+        },
+        {
+          "name": "Rick Upchurch",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punt_returns": 3,
+            "punt_return_yards": 22,
+            "punt_return_long": 8,
+            "punt_return_tds": 0,
+            "punt_return_fair_catches": 0,
+            "kickoff_returns": 3,
+            "kickoff_return_yards": 94,
+            "kickoff_return_long": 67,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "r",
+            "k"
+          ]
+        },
+        {
+          "name": "John Schultz",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punt_returns": 1,
+            "punt_return_yards": 0,
+            "punt_return_long": 0,
+            "punt_return_tds": 0,
+            "punt_return_fair_catches": 0,
+            "kickoff_returns": 2,
+            "kickoff_return_yards": 62,
+            "kickoff_return_long": 37,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "r",
+            "k"
+          ]
+        },
+        {
+          "name": "Jim Jensen",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 1,
+            "kickoff_return_yards": 17,
+            "kickoff_return_long": 17,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "k"
+          ]
+        },
+        {
+          "name": "Lyle Alzado",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 2,
+            "defensive_sack_yards": 16
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Rubin Carter",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 2,
+            "defensive_sack_yards": 10
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Tom Jackson",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 9
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Jim Turner",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "field_goals_made": 1,
+            "extra_points_made": 1,
+            "field_goal_long": 47
+          },
+          "categories": [
+            "f"
+          ]
+        }
+      ],
+      "teams": [
+        {
+          "team": "DAL",
+          "archiveTeamCode": "DAL",
+          "stats": {
+            "defensive_interceptions": 4,
+            "interception_return_yards": 46,
+            "punts": 5,
+            "punting_yards": 208,
+            "punt_returns": 1,
+            "punt_return_yards": 0,
+            "kickoff_returns": 3,
+            "kickoff_return_yards": 51,
+            "defensive_sacks": 4,
+            "defensive_sack_yards": 26
+          }
+        },
+        {
+          "team": "DEN",
+          "archiveTeamCode": "DEN",
+          "stats": {
+            "defensive_interceptions": 0,
+            "interception_return_yards": 0,
+            "punts": 4,
+            "punting_yards": 153,
+            "punt_returns": 4,
+            "punt_return_yards": 22,
+            "kickoff_returns": 6,
+            "kickoff_return_yards": 173,
+            "defensive_sacks": 5,
+            "defensive_sack_yards": 35
+          }
+        }
+      ],
+      "checks": [
+        {
+          "team": "DAL",
+          "metric": "defensive_interceptions",
+          "playerSum": 4,
+          "teamTotal": 4,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "interception_return_yards",
+          "playerSum": 46,
+          "teamTotal": 46,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "punts",
+          "playerSum": 5,
+          "teamTotal": 5,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "punting_yards",
+          "playerSum": 208,
+          "teamTotal": 208,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "punt_returns",
+          "playerSum": 1,
+          "teamTotal": 1,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "punt_return_yards",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "kickoff_returns",
+          "playerSum": 3,
+          "teamTotal": 3,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "kickoff_return_yards",
+          "playerSum": 51,
+          "teamTotal": 51,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "defensive_sacks",
+          "playerSum": 4,
+          "teamTotal": 4,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "defensive_sack_yards",
+          "playerSum": 26,
+          "teamTotal": 26,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "defensive_interceptions",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "interception_return_yards",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "punts",
+          "playerSum": 4,
+          "teamTotal": 4,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "punting_yards",
+          "playerSum": 153,
+          "teamTotal": 153,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "punt_returns",
+          "playerSum": 4,
+          "teamTotal": 4,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "punt_return_yards",
+          "playerSum": 22,
+          "teamTotal": 22,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "kickoff_returns",
+          "playerSum": 6,
+          "teamTotal": 6,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "kickoff_return_yards",
+          "playerSum": 173,
+          "teamTotal": 173,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "defensive_sacks",
+          "playerSum": 5,
+          "teamTotal": 5,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "defensive_sack_yards",
+          "playerSum": 35,
+          "teamTotal": 35,
+          "match": true
+        }
+      ],
+      "reviewFlags": []
+    },
+    {
+      "gameId": "early-1979-01-21-PIT-DAL",
+      "superBowl": 13,
+      "season": 1978,
+      "date": "1979-01-21",
+      "phase": "POST",
+      "sourceUrl": "https://www.profootballarchives.com/nflboxscores1/1978nfl233.html",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1978.json",
+      "scheduleBlobSha": "17888f50ddba3aa2fffb3ebc12c6021ecf2d4ca3",
+      "players": [
+        {
+          "name": "Mel Blount",
+          "team": "PIT",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 13,
+            "interception_return_long": 13,
+            "interception_return_tds": 0
+          },
+          "categories": [
+            "i"
+          ]
+        },
+        {
+          "name": "Craig Colquitt",
+          "team": "PIT",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punts": 3,
+            "punting_yards": 129,
+            "punting_long": 52,
+            "punting_touchbacks": 0,
+            "punts_inside_20": 1,
+            "punts_blocked": 0
+          },
+          "categories": [
+            "p"
+          ]
+        },
+        {
+          "name": "Theo Bell",
+          "team": "PIT",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punt_returns": 4,
+            "punt_return_yards": 27,
+            "punt_return_long": 12,
+            "punt_return_tds": 0,
+            "punt_return_fair_catches": 0
+          },
+          "categories": [
+            "r"
+          ]
+        },
+        {
+          "name": "Larry Anderson",
+          "team": "PIT",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 3,
+            "kickoff_return_yards": 45,
+            "kickoff_return_long": 24,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "k"
+          ]
+        },
+        {
+          "name": "Steve Furness",
+          "team": "PIT",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 12
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Joe Greene",
+          "team": "PIT",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 11
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "L.C. Greenwood",
+          "team": "PIT",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 11
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Dwight White",
+          "team": "PIT",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 10
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "John Banaszak",
+          "team": "PIT",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 8
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Roy Gerela",
+          "team": "PIT",
+          "canonicalPlayerId": null,
+          "stats": {
+            "field_goals_made": 0,
+            "extra_points_made": 5
+          },
+          "categories": [
+            "f"
+          ]
+        },
+        {
+          "name": "D.D. Lewis",
+          "team": "DAL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 21,
+            "interception_return_long": 21,
+            "interception_return_tds": 0
+          },
+          "categories": [
+            "i"
+          ]
+        },
+        {
+          "name": "Danny White",
+          "team": "DAL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punts": 5,
+            "punting_yards": 198,
+            "punting_long": 50,
+            "punting_touchbacks": 0,
+            "punts_inside_20": 1,
+            "punts_blocked": 0
+          },
+          "categories": [
+            "p"
+          ]
+        },
+        {
+          "name": "Butch Johnson",
+          "team": "DAL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punt_returns": 2,
+            "punt_return_yards": 33,
+            "punt_return_long": 21,
+            "punt_return_tds": 0,
+            "punt_return_fair_catches": 1,
+            "kickoff_returns": 3,
+            "kickoff_return_yards": 63,
+            "kickoff_return_long": 23,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "r",
+            "k"
+          ]
+        },
+        {
+          "name": "Larry Brinson",
+          "team": "DAL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 2,
+            "kickoff_return_yards": 41,
+            "kickoff_return_long": 25,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "k"
+          ]
+        },
+        {
+          "name": "Randy White",
+          "team": "DAL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 1,
+            "kickoff_return_yards": 0,
+            "kickoff_return_long": 0,
+            "kickoff_return_tds": 0,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 3
+          },
+          "categories": [
+            "k",
+            "s"
+          ]
+        },
+        {
+          "name": "Mike Hegman",
+          "team": "DAL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 11,
+            "fumble_return_yards": 37,
+            "fumble_return_tds": 1
+          },
+          "categories": [
+            "s",
+            "fr"
+          ]
+        },
+        {
+          "name": "Thomas Henderson",
+          "team": "DAL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 11
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Harvey Martin",
+          "team": "DAL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 2
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Rafael Septien",
+          "team": "DAL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "field_goals_made": 1,
+            "extra_points_made": 4,
+            "field_goal_long": 27
+          },
+          "categories": [
+            "f"
+          ]
+        }
+      ],
+      "teams": [
+        {
+          "team": "PIT",
+          "archiveTeamCode": "PIT",
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 13,
+            "punts": 3,
+            "punting_yards": 129,
+            "punt_returns": 4,
+            "punt_return_yards": 27,
+            "kickoff_returns": 3,
+            "kickoff_return_yards": 45,
+            "defensive_sacks": 5,
+            "defensive_sack_yards": 52
+          }
+        },
+        {
+          "team": "DAL",
+          "archiveTeamCode": "DAL",
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 21,
+            "punts": 5,
+            "punting_yards": 198,
+            "punt_returns": 2,
+            "punt_return_yards": 33,
+            "kickoff_returns": 6,
+            "kickoff_return_yards": 104,
+            "defensive_sacks": 4,
+            "defensive_sack_yards": 27
+          }
+        }
+      ],
+      "checks": [
+        {
+          "team": "PIT",
+          "metric": "defensive_interceptions",
+          "playerSum": 1,
+          "teamTotal": 1,
+          "match": true
+        },
+        {
+          "team": "PIT",
+          "metric": "interception_return_yards",
+          "playerSum": 13,
+          "teamTotal": 13,
+          "match": true
+        },
+        {
+          "team": "PIT",
+          "metric": "punts",
+          "playerSum": 3,
+          "teamTotal": 3,
+          "match": true
+        },
+        {
+          "team": "PIT",
+          "metric": "punting_yards",
+          "playerSum": 129,
+          "teamTotal": 129,
+          "match": true
+        },
+        {
+          "team": "PIT",
+          "metric": "punt_returns",
+          "playerSum": 4,
+          "teamTotal": 4,
+          "match": true
+        },
+        {
+          "team": "PIT",
+          "metric": "punt_return_yards",
+          "playerSum": 27,
+          "teamTotal": 27,
+          "match": true
+        },
+        {
+          "team": "PIT",
+          "metric": "kickoff_returns",
+          "playerSum": 3,
+          "teamTotal": 3,
+          "match": true
+        },
+        {
+          "team": "PIT",
+          "metric": "kickoff_return_yards",
+          "playerSum": 45,
+          "teamTotal": 45,
+          "match": true
+        },
+        {
+          "team": "PIT",
+          "metric": "defensive_sacks",
+          "playerSum": 5,
+          "teamTotal": 5,
+          "match": true
+        },
+        {
+          "team": "PIT",
+          "metric": "defensive_sack_yards",
+          "playerSum": 52,
+          "teamTotal": 52,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "defensive_interceptions",
+          "playerSum": 1,
+          "teamTotal": 1,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "interception_return_yards",
+          "playerSum": 21,
+          "teamTotal": 21,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "punts",
+          "playerSum": 5,
+          "teamTotal": 5,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "punting_yards",
+          "playerSum": 198,
+          "teamTotal": 198,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "punt_returns",
+          "playerSum": 2,
+          "teamTotal": 2,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "punt_return_yards",
+          "playerSum": 33,
+          "teamTotal": 33,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "kickoff_returns",
+          "playerSum": 6,
+          "teamTotal": 6,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "kickoff_return_yards",
+          "playerSum": 104,
+          "teamTotal": 104,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "defensive_sacks",
+          "playerSum": 4,
+          "teamTotal": 4,
+          "match": true
+        },
+        {
+          "team": "DAL",
+          "metric": "defensive_sack_yards",
+          "playerSum": 27,
+          "teamTotal": 27,
+          "match": true
+        }
+      ],
+      "reviewFlags": []
+    },
+    {
+      "gameId": "early-1980-01-20-LAR-PIT",
+      "superBowl": 14,
+      "season": 1979,
+      "date": "1980-01-20",
+      "phase": "POST",
+      "sourceUrl": "https://www.profootballarchives.com/nflboxscores1/1979nfl233.html",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1979.json",
+      "scheduleBlobSha": "3e48d180605d83f87608e3aee31733e8d2628606",
+      "players": [
+        {
+          "name": "Dave Elmendorf",
+          "team": "LAR",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 10,
+            "interception_return_long": 10,
+            "interception_return_tds": 0
+          },
+          "categories": [
+            "i"
+          ]
+        },
+        {
+          "name": "Eddie Brown",
+          "team": "LAR",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 6,
+            "interception_return_long": 6,
+            "interception_return_tds": 0,
+            "punt_returns": 1,
+            "punt_return_yards": 4,
+            "punt_return_long": 4,
+            "punt_return_tds": 0,
+            "punt_return_fair_catches": 0
+          },
+          "categories": [
+            "i",
+            "r"
+          ]
+        },
+        {
+          "name": "Rod Perry",
+          "team": "LAR",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": -1,
+            "interception_return_long": -1,
+            "interception_return_tds": 0
+          },
+          "categories": [
+            "i"
+          ]
+        },
+        {
+          "name": "Pat Thomas",
+          "team": "LAR",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 0,
+            "interception_return_yards": 6,
+            "interception_return_tds": 0
+          },
+          "categories": [
+            "i"
+          ]
+        },
+        {
+          "name": "Ken Clark",
+          "team": "LAR",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punts": 5,
+            "punting_yards": 220,
+            "punting_long": 59,
+            "punting_touchbacks": 0,
+            "punts_inside_20": 0,
+            "punts_blocked": 0
+          },
+          "categories": [
+            "p"
+          ]
+        },
+        {
+          "name": "Eddie Hill",
+          "team": "LAR",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 3,
+            "kickoff_return_yards": 47,
+            "kickoff_return_long": 27,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "k"
+          ]
+        },
+        {
+          "name": "Jim Jodat",
+          "team": "LAR",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 2,
+            "kickoff_return_yards": 32,
+            "kickoff_return_long": 16,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "k"
+          ]
+        },
+        {
+          "name": "George Andrews",
+          "team": "LAR",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 1,
+            "kickoff_return_yards": 0,
+            "kickoff_return_long": 0,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "k"
+          ]
+        },
+        {
+          "name": "Frank Corral",
+          "team": "LAR",
+          "canonicalPlayerId": null,
+          "stats": {
+            "field_goals_made": 2,
+            "extra_points_made": 1,
+            "field_goal_long": 45
+          },
+          "categories": [
+            "f"
+          ]
+        },
+        {
+          "name": "Jack Lambert",
+          "team": "PIT",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 16,
+            "interception_return_long": 16,
+            "interception_return_tds": 0
+          },
+          "categories": [
+            "i"
+          ]
+        },
+        {
+          "name": "Craig Colquitt",
+          "team": "PIT",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punts": 2,
+            "punting_yards": 85,
+            "punting_long": 50,
+            "punting_touchbacks": 1,
+            "punts_inside_20": 1,
+            "punts_blocked": 0
+          },
+          "categories": [
+            "p"
+          ]
+        },
+        {
+          "name": "Theo Bell",
+          "team": "PIT",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punt_returns": 2,
+            "punt_return_yards": 17,
+            "punt_return_long": 11,
+            "punt_return_tds": 0,
+            "punt_return_fair_catches": 0
+          },
+          "categories": [
+            "r"
+          ]
+        },
+        {
+          "name": "Jim Smith",
+          "team": "PIT",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punt_returns": 2,
+            "punt_return_yards": 14,
+            "punt_return_long": 7,
+            "punt_return_tds": 0,
+            "punt_return_fair_catches": 0
+          },
+          "categories": [
+            "r"
+          ]
+        },
+        {
+          "name": "Larry Anderson",
+          "team": "PIT",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 5,
+            "kickoff_return_yards": 162,
+            "kickoff_return_long": 45,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "k"
+          ]
+        },
+        {
+          "name": "John Banaszak",
+          "team": "PIT",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 14
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Robin Cole",
+          "team": "PIT",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 10
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "J.T. Thomas",
+          "team": "PIT",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 10
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Steve Furness",
+          "team": "PIT",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 8
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Matt Bahr",
+          "team": "PIT",
+          "canonicalPlayerId": null,
+          "stats": {
+            "field_goals_made": 1,
+            "extra_points_made": 4,
+            "field_goal_long": 41
+          },
+          "categories": [
+            "f"
+          ]
+        }
+      ],
+      "teams": [
+        {
+          "team": "LAR",
+          "archiveTeamCode": "LAR",
+          "stats": {
+            "defensive_interceptions": 3,
+            "interception_return_yards": 21,
+            "punts": 5,
+            "punting_yards": 220,
+            "punt_returns": 1,
+            "punt_return_yards": 4,
+            "kickoff_returns": 6,
+            "kickoff_return_yards": 79,
+            "defensive_sacks": 0,
+            "defensive_sack_yards": 0
+          }
+        },
+        {
+          "team": "PIT",
+          "archiveTeamCode": "PIT",
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 16,
+            "punts": 2,
+            "punting_yards": 85,
+            "punt_returns": 4,
+            "punt_return_yards": 31,
+            "kickoff_returns": 5,
+            "kickoff_return_yards": 162,
+            "defensive_sacks": 4,
+            "defensive_sack_yards": 42
+          }
+        }
+      ],
+      "checks": [
+        {
+          "team": "LAR",
+          "metric": "defensive_interceptions",
+          "playerSum": 3,
+          "teamTotal": 3,
+          "match": true
+        },
+        {
+          "team": "LAR",
+          "metric": "interception_return_yards",
+          "playerSum": 21,
+          "teamTotal": 21,
+          "match": true
+        },
+        {
+          "team": "LAR",
+          "metric": "punts",
+          "playerSum": 5,
+          "teamTotal": 5,
+          "match": true
+        },
+        {
+          "team": "LAR",
+          "metric": "punting_yards",
+          "playerSum": 220,
+          "teamTotal": 220,
+          "match": true
+        },
+        {
+          "team": "LAR",
+          "metric": "punt_returns",
+          "playerSum": 1,
+          "teamTotal": 1,
+          "match": true
+        },
+        {
+          "team": "LAR",
+          "metric": "punt_return_yards",
+          "playerSum": 4,
+          "teamTotal": 4,
+          "match": true
+        },
+        {
+          "team": "LAR",
+          "metric": "kickoff_returns",
+          "playerSum": 6,
+          "teamTotal": 6,
+          "match": true
+        },
+        {
+          "team": "LAR",
+          "metric": "kickoff_return_yards",
+          "playerSum": 79,
+          "teamTotal": 79,
+          "match": true
+        },
+        {
+          "team": "LAR",
+          "metric": "defensive_sacks",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "LAR",
+          "metric": "defensive_sack_yards",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "PIT",
+          "metric": "defensive_interceptions",
+          "playerSum": 1,
+          "teamTotal": 1,
+          "match": true
+        },
+        {
+          "team": "PIT",
+          "metric": "interception_return_yards",
+          "playerSum": 16,
+          "teamTotal": 16,
+          "match": true
+        },
+        {
+          "team": "PIT",
+          "metric": "punts",
+          "playerSum": 2,
+          "teamTotal": 2,
+          "match": true
+        },
+        {
+          "team": "PIT",
+          "metric": "punting_yards",
+          "playerSum": 85,
+          "teamTotal": 85,
+          "match": true
+        },
+        {
+          "team": "PIT",
+          "metric": "punt_returns",
+          "playerSum": 4,
+          "teamTotal": 4,
+          "match": true
+        },
+        {
+          "team": "PIT",
+          "metric": "punt_return_yards",
+          "playerSum": 31,
+          "teamTotal": 31,
+          "match": true
+        },
+        {
+          "team": "PIT",
+          "metric": "kickoff_returns",
+          "playerSum": 5,
+          "teamTotal": 5,
+          "match": true
+        },
+        {
+          "team": "PIT",
+          "metric": "kickoff_return_yards",
+          "playerSum": 162,
+          "teamTotal": 162,
+          "match": true
+        },
+        {
+          "team": "PIT",
+          "metric": "defensive_sacks",
+          "playerSum": 4,
+          "teamTotal": 4,
+          "match": true
+        },
+        {
+          "team": "PIT",
+          "metric": "defensive_sack_yards",
+          "playerSum": 42,
+          "teamTotal": 42,
+          "match": true
+        }
+      ],
+      "reviewFlags": [
+        "Pat Thomas received six interception-return lateral yards with zero credited interceptions. Longest ordinary interception return omitted for Thomas."
+      ]
+    },
+    {
+      "gameId": "early-1981-01-25-OAK-PHI",
+      "superBowl": 15,
+      "season": 1980,
+      "date": "1981-01-25",
+      "phase": "POST",
+      "sourceUrl": "https://www.profootballarchives.com/nflboxscores1/1980nfl233.html",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1980.json",
+      "scheduleBlobSha": "7a002e805d80d0314def3f34caf3d267218f02bb",
+      "players": [
+        {
+          "name": "Rod Martin",
+          "team": "OAK",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 3,
+            "interception_return_yards": 44,
+            "interception_return_long": 25,
+            "interception_return_tds": 0
+          },
+          "categories": [
+            "i"
+          ]
+        },
+        {
+          "name": "Ray Guy",
+          "team": "OAK",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punts": 3,
+            "punting_yards": 126,
+            "punting_long": 44,
+            "punting_touchbacks": 0,
+            "punts_inside_20": 1,
+            "punts_blocked": 0
+          },
+          "categories": [
+            "p"
+          ]
+        },
+        {
+          "name": "Ira Matthews",
+          "team": "OAK",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punt_returns": 2,
+            "punt_return_yards": 1,
+            "punt_return_long": 2,
+            "punt_return_tds": 0,
+            "punt_return_fair_catches": 1,
+            "kickoff_returns": 2,
+            "kickoff_return_yards": 29,
+            "kickoff_return_long": 21,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "r",
+            "k"
+          ]
+        },
+        {
+          "name": "Keith Moody",
+          "team": "OAK",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 1,
+            "kickoff_return_yards": 19,
+            "kickoff_return_long": 19,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "k"
+          ]
+        },
+        {
+          "name": "Chris Bahr",
+          "team": "OAK",
+          "canonicalPlayerId": null,
+          "stats": {
+            "field_goals_made": 2,
+            "extra_points_made": 3,
+            "field_goal_long": 46
+          },
+          "categories": [
+            "f"
+          ]
+        },
+        {
+          "name": "Max Runager",
+          "team": "PHI",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punts": 3,
+            "punting_yards": 110,
+            "punting_long": 46,
+            "punting_touchbacks": 0,
+            "punts_inside_20": 1,
+            "punts_blocked": 0
+          },
+          "categories": [
+            "p"
+          ]
+        },
+        {
+          "name": "John Sciarra",
+          "team": "PHI",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punt_returns": 2,
+            "punt_return_yards": 18,
+            "punt_return_long": 12,
+            "punt_return_tds": 0,
+            "punt_return_fair_catches": 0
+          },
+          "categories": [
+            "r"
+          ]
+        },
+        {
+          "name": "Wally Henry",
+          "team": "PHI",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punt_returns": 1,
+            "punt_return_yards": 2,
+            "punt_return_long": 2,
+            "punt_return_tds": 0,
+            "punt_return_fair_catches": 0
+          },
+          "categories": [
+            "r"
+          ]
+        },
+        {
+          "name": "Billy Campfield",
+          "team": "PHI",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 5,
+            "kickoff_return_yards": 87,
+            "kickoff_return_long": 21,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "k"
+          ]
+        },
+        {
+          "name": "Perry Harrington",
+          "team": "PHI",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 1,
+            "kickoff_return_yards": 0,
+            "kickoff_return_long": 0,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "k"
+          ]
+        },
+        {
+          "name": "Charlie Johnson",
+          "team": "PHI",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 1
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Tony Franklin",
+          "team": "PHI",
+          "canonicalPlayerId": null,
+          "stats": {
+            "field_goals_made": 1,
+            "extra_points_made": 1,
+            "field_goal_long": 30
+          },
+          "categories": [
+            "f"
+          ]
+        }
+      ],
+      "teams": [
+        {
+          "team": "OAK",
+          "archiveTeamCode": "OAK",
+          "stats": {
+            "defensive_interceptions": 3,
+            "interception_return_yards": 44,
+            "punts": 3,
+            "punting_yards": 126,
+            "punt_returns": 2,
+            "punt_return_yards": 1,
+            "kickoff_returns": 3,
+            "kickoff_return_yards": 48,
+            "defensive_sacks": 0,
+            "defensive_sack_yards": 0
+          }
+        },
+        {
+          "team": "PHI",
+          "archiveTeamCode": "PHI",
+          "stats": {
+            "defensive_interceptions": 0,
+            "interception_return_yards": 0,
+            "punts": 3,
+            "punting_yards": 110,
+            "punt_returns": 3,
+            "punt_return_yards": 20,
+            "kickoff_returns": 6,
+            "kickoff_return_yards": 87,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 1
+          }
+        }
+      ],
+      "checks": [
+        {
+          "team": "OAK",
+          "metric": "defensive_interceptions",
+          "playerSum": 3,
+          "teamTotal": 3,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "interception_return_yards",
+          "playerSum": 44,
+          "teamTotal": 44,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "punts",
+          "playerSum": 3,
+          "teamTotal": 3,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "punting_yards",
+          "playerSum": 126,
+          "teamTotal": 126,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "punt_returns",
+          "playerSum": 2,
+          "teamTotal": 2,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "punt_return_yards",
+          "playerSum": 1,
+          "teamTotal": 1,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "kickoff_returns",
+          "playerSum": 3,
+          "teamTotal": 3,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "kickoff_return_yards",
+          "playerSum": 48,
+          "teamTotal": 48,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "defensive_sacks",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "OAK",
+          "metric": "defensive_sack_yards",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "PHI",
+          "metric": "defensive_interceptions",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "PHI",
+          "metric": "interception_return_yards",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "PHI",
+          "metric": "punts",
+          "playerSum": 3,
+          "teamTotal": 3,
+          "match": true
+        },
+        {
+          "team": "PHI",
+          "metric": "punting_yards",
+          "playerSum": 110,
+          "teamTotal": 110,
+          "match": true
+        },
+        {
+          "team": "PHI",
+          "metric": "punt_returns",
+          "playerSum": 3,
+          "teamTotal": 3,
+          "match": true
+        },
+        {
+          "team": "PHI",
+          "metric": "punt_return_yards",
+          "playerSum": 20,
+          "teamTotal": 20,
+          "match": true
+        },
+        {
+          "team": "PHI",
+          "metric": "kickoff_returns",
+          "playerSum": 6,
+          "teamTotal": 6,
+          "match": true
+        },
+        {
+          "team": "PHI",
+          "metric": "kickoff_return_yards",
+          "playerSum": 87,
+          "teamTotal": 87,
+          "match": true
+        },
+        {
+          "team": "PHI",
+          "metric": "defensive_sacks",
+          "playerSum": 1,
+          "teamTotal": 1,
+          "match": true
+        },
+        {
+          "team": "PHI",
+          "metric": "defensive_sack_yards",
+          "playerSum": 1,
+          "teamTotal": 1,
+          "match": true
+        }
+      ],
+      "reviewFlags": []
+    }
+  ],
+  "counts": {
+    "games": 5,
+    "playerGameObservations": 83,
+    "playerValues": 336,
+    "teamGameObservations": 10,
+    "teamValues": 100,
+    "checksPassed": 100,
+    "checksFailed": 0,
+    "completeBoxscoresAdded": 0
+  }
+}

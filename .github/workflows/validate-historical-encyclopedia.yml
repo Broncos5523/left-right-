@@ -1,0 +1,76 @@
+name: Validate historical encyclopedia and production gates
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - 'scripts/*historical*'
+      - 'scripts/*reconstruction*'
+      - 'scripts/*documentary*'
+      - 'scripts/audit-encyclopedia-coverage.py'
+      - 'database/**'
+      - 'tests/test_*.py'
+      - 'tests/fixtures/historical-reconstruction*'
+      - 'historical-data/documentary-release/**'
+      - 'historical-data/metric-registry.json'
+      - 'encyclopedia-documentary.mjs'
+      - '.github/workflows/validate-historical-encyclopedia.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: historical-encyclopedia-validation-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  historical-validation:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /tests/
+            /database/
+            /docs/
+            /historical-data/encyclopedia-catalog.json
+            /historical-data/**/manifest.json
+            /historical-data/metric-registry.json
+            /historical-data/observation-import-report.json
+            /historical-data/documentary-release/
+            /encyclopedia-documentary.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate source observations, exact solver and isolated estimates
+        run: python scripts/run-historical-encyclopedia-validation.py --build-database
+      - name: Publish explicit development and production gate status
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          path=pathlib.Path('encyclopedia-verification/validation-summary.json')
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as output:
+              if path.exists():
+                  data=json.loads(path.read_text())
+                  output.write('Historical source acceptance: **'+data['historicalSourceAcceptance']+'**\n\n')
+                  output.write('Production deployment allowed: **False**. This workflow does not deploy.\n\n')
+                  output.write('\n'.join('- '+issue for issue in data['blockingIssues'])+'\n')
+              else:
+                  output.write('Validation failed before producing its consolidated report. Production deployment remains blocked.\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historical-encyclopedia-validation-and-gated-database
+          path: |
+            encyclopedia-verification/*.json
+            encyclopedia-verification/*.md
+            encyclopedia-verification/*.jsonl
+            encyclopedia-verification/*.zip
+          retention-days: 30
+          if-no-files-found: error

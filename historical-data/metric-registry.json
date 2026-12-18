@@ -1,0 +1,476 @@
+{
+  "schemaVersion": 1,
+  "coverage": "bootstrap_exact_integer_identities_only",
+  "completeMetricCatalog": false,
+  "ecosystems": {
+    "NFL": "football",
+    "NCAAF": "football",
+    "NBA": "basketball",
+    "WNBA": "basketball",
+    "NCAAB": "basketball",
+    "NHL": "hockey",
+    "MLB": "baseball"
+  },
+  "metrics": {
+    "basketball": {
+      "points": {
+        "definition": "basketball.scoring_points",
+        "label": "Points",
+        "unit": "points",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player",
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "field_goals_made": {
+        "definition": "basketball.field_goals_made_including_threes",
+        "label": "Field goals made",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player",
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "three_pointers_made": {
+        "definition": "basketball.three_point_field_goals_made",
+        "label": "Three-point field goals made",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player",
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "free_throws_made": {
+        "definition": "basketball.one_point_free_throws_made",
+        "label": "Free throws made",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player",
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "offensive_rebounds": {
+        "definition": "basketball.player_offensive_rebounds",
+        "label": "Player offensive rebounds",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "defensive_rebounds": {
+        "definition": "basketball.player_defensive_rebounds",
+        "label": "Player defensive rebounds",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "rebounds": {
+        "definition": "basketball.player_total_rebounds",
+        "label": "Player total rebounds",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player"
+        ],
+        "tracking_era": "source_attestation_required"
+      }
+    },
+    "hockey": {
+      "goals": {
+        "definition": "hockey.player_goals_excluding_shootout",
+        "label": "Player goals",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "assists": {
+        "definition": "hockey.player_assists_excluding_shootout",
+        "label": "Player assists",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "points": {
+        "definition": "hockey.player_scoring_points",
+        "label": "Player scoring points",
+        "unit": "points",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "shots_against": {
+        "definition": "hockey.goalie_shots_against_excluding_shootout_and_empty_net",
+        "label": "Goalie shots against",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "goalie"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "saves": {
+        "definition": "hockey.goalie_saves_excluding_shootout",
+        "label": "Goalie saves",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "goalie"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "goals_against": {
+        "definition": "hockey.goalie_goals_against_excluding_shootout_and_empty_net",
+        "label": "Goalie goals against",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "goalie"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "plus_minus": {
+        "definition": "hockey.player_plus_minus",
+        "label": "Plus-minus",
+        "unit": "goals",
+        "lower": null,
+        "aggregation": "sum",
+        "entities": [
+          "player"
+        ],
+        "tracking_era": "source_attestation_required"
+      }
+    },
+    "football": {
+      "passing_yards": {
+        "definition": "football.scope_defined_passing_yards",
+        "label": "Passing yards",
+        "unit": "yards",
+        "lower": null,
+        "aggregation": "sum",
+        "entities": [
+          "player",
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "rushing_yards": {
+        "definition": "football.scope_defined_rushing_yards",
+        "label": "Rushing yards",
+        "unit": "yards",
+        "lower": null,
+        "aggregation": "sum",
+        "entities": [
+          "player",
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "total_offense": {
+        "definition": "football.scope_defined_total_offense_yards",
+        "label": "Total offense",
+        "unit": "yards",
+        "lower": null,
+        "aggregation": "sum",
+        "entities": [
+          "player",
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "points": {
+        "definition": "football.team_scoring_points",
+        "label": "Team points",
+        "unit": "points",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "touchdowns": {
+        "definition": "football.team_total_touchdowns",
+        "label": "Total team touchdowns",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "field_goals_made": {
+        "definition": "football.field_goals_made",
+        "label": "Field goals made",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player",
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "extra_points_made": {
+        "definition": "football.extra_point_kicks_made",
+        "label": "Extra point kicks made",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player",
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "two_point_conversions": {
+        "definition": "football.team_two_point_conversions",
+        "label": "Two-point conversions",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "safeties": {
+        "definition": "football.team_safeties_scored",
+        "label": "Safeties scored",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "one_point_safeties": {
+        "definition": "football.team_one_point_safeties_scored",
+        "label": "One-point safeties",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "defensive_conversions": {
+        "definition": "football.team_defensive_conversion_returns_scored",
+        "label": "Defensive conversion returns",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "total_kicking_points": {
+        "definition": "football.player_field_goal_and_pat_points",
+        "label": "Kicking points",
+        "unit": "points",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player"
+        ],
+        "tracking_era": "source_attestation_required"
+      }
+    },
+    "baseball": {
+      "plate_appearances": {
+        "definition": "baseball.completed_plate_appearances",
+        "label": "Plate appearances",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player",
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "at_bats": {
+        "definition": "baseball.at_bats",
+        "label": "At bats",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player",
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "walks": {
+        "definition": "baseball.walks_including_intentional",
+        "label": "Walks including intentional",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player",
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "hit_by_pitch": {
+        "definition": "baseball.batter_hit_by_pitch",
+        "label": "Hit by pitch",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player",
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "sacrifice_hits": {
+        "definition": "baseball.sacrifice_hits_excluding_sacrifice_flies",
+        "label": "Sacrifice hits excluding sacrifice flies",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player",
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "sacrifice_flies": {
+        "definition": "baseball.sacrifice_flies_excluding_sacrifice_hits",
+        "label": "Sacrifice flies",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player",
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "interference": {
+        "definition": "baseball.interference_reaches_without_at_bat",
+        "label": "Interference reaches without at bat",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player",
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "hits": {
+        "definition": "baseball.hits_excluding_walks_and_errors",
+        "label": "Hits",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player",
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "singles": {
+        "definition": "baseball.one_base_hits_excluding_walks",
+        "label": "Singles",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player",
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "doubles": {
+        "definition": "baseball.two_base_hits",
+        "label": "Doubles",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player",
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "triples": {
+        "definition": "baseball.three_base_hits",
+        "label": "Triples",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player",
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "home_runs": {
+        "definition": "baseball.home_runs",
+        "label": "Home runs",
+        "unit": "count",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player",
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      },
+      "total_bases": {
+        "definition": "baseball.total_bases_on_hits_excluding_walks",
+        "label": "Total bases",
+        "unit": "bases",
+        "lower": 0,
+        "aggregation": "sum",
+        "entities": [
+          "player",
+          "team"
+        ],
+        "tracking_era": "source_attestation_required"
+      }
+    }
+  },
+  "trackingNote": "No introduction/discontinuation years inferred. Each historical input must attest matching definitions and applicable rules; absent fields remain unavailable."
+}

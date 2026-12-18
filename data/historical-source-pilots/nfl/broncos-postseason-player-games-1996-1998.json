@@ -1,0 +1,362 @@
+{
+  "schema": "mcsb.nfl.historical-player-game-pilot.v1",
+  "retrieved": "2026-12-12",
+  "status": "source_review_staging",
+  "productionIntegrated": false,
+  "officialRecordEligible": false,
+  "notes": [
+    "Selected factual statistics; original source terms and reuse review pending. No game records overwritten or added. All matches exact date, season, phase and team pair. Only player rows, not complete game boxes. Canonical player IDs still pending.",
+    "The January 1999 games belong to season 1998. No home/away inference for neutral games. Receiving-yard discrepancy retained, not silently resolved. Career checks measure consistency with the named source, not independent verification."
+  ],
+  "sources": {
+    "tdLog": "https://www.statmuse.com/nfl/ask/terrell-davis-playoff-game-log",
+    "td1997": "https://www.nfl.com/players/terrell-davis/stats/logs/1997/",
+    "tdCareer": "https://www.statmuse.com/nfl/ask/terell-davis-playoff-stats",
+    "tdHof": "https://www.profootballhof.com/players/terrell-davis",
+    "sharpe1997": "https://www.nfl.com/players/shannon-sharpe/stats/logs/1997/"
+  },
+  "counts": {
+    "existingGameIdsMatched": 8,
+    "playerGameRows": 12,
+    "numericValues": 60,
+    "careerChecksMatched": 6,
+    "completeBoxscoresAdded": 0,
+    "newGameResultsAdded": 0
+  },
+  "records": [
+    {
+      "gameId": "early-1997-01-04-DEN-JAX",
+      "season": 1996,
+      "date": "1997-01-04",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "JAX",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1996.json",
+      "scheduleBlobSha": "e562b571e14ef744f0bb7ca44688d5b26fe2b97d",
+      "localResearchId": "terrell-davis",
+      "canonicalPlayerId": null,
+      "stats": {
+        "carries": 14,
+        "rushing_yards": 91,
+        "rushing_tds": 1,
+        "receptions": 7,
+        "receiving_yards": 24,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/terrell-davis-playoff-game-log"
+      ],
+      "fieldReviewFlags": {
+        "receiving_yards": "Other historical summaries disagree; retain source-specific 24 pending primary gamebook review."
+      }
+    },
+    {
+      "gameId": "early-1997-12-27-DEN-JAX",
+      "season": 1997,
+      "date": "1997-12-27",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "JAX",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1997.json",
+      "scheduleBlobSha": "beccccd222d72b3afb920b76bcba9259460cca19",
+      "localResearchId": "terrell-davis",
+      "canonicalPlayerId": null,
+      "stats": {
+        "carries": 31,
+        "rushing_yards": 184,
+        "rushing_tds": 2,
+        "receptions": 4,
+        "receiving_yards": 11,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/terrell-davis-playoff-game-log",
+        "https://www.nfl.com/players/terrell-davis/stats/logs/1997/"
+      ],
+      "fieldReviewFlags": {}
+    },
+    {
+      "gameId": "early-1998-01-04-KC-DEN",
+      "season": 1997,
+      "date": "1998-01-04",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "KC",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1997.json",
+      "scheduleBlobSha": "beccccd222d72b3afb920b76bcba9259460cca19",
+      "localResearchId": "terrell-davis",
+      "canonicalPlayerId": null,
+      "stats": {
+        "carries": 25,
+        "rushing_yards": 101,
+        "rushing_tds": 2,
+        "receptions": 1,
+        "receiving_yards": 17,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/terrell-davis-playoff-game-log",
+        "https://www.nfl.com/players/terrell-davis/stats/logs/1997/"
+      ],
+      "fieldReviewFlags": {}
+    },
+    {
+      "gameId": "early-1998-01-11-PIT-DEN",
+      "season": 1997,
+      "date": "1998-01-11",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "PIT",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1997.json",
+      "scheduleBlobSha": "beccccd222d72b3afb920b76bcba9259460cca19",
+      "localResearchId": "terrell-davis",
+      "canonicalPlayerId": null,
+      "stats": {
+        "carries": 26,
+        "rushing_yards": 139,
+        "rushing_tds": 1,
+        "receptions": 1,
+        "receiving_yards": 2,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/terrell-davis-playoff-game-log",
+        "https://www.nfl.com/players/terrell-davis/stats/logs/1997/"
+      ],
+      "fieldReviewFlags": {}
+    },
+    {
+      "gameId": "early-1998-01-25-GB-DEN",
+      "season": 1997,
+      "date": "1998-01-25",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "GB",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1997.json",
+      "scheduleBlobSha": "beccccd222d72b3afb920b76bcba9259460cca19",
+      "localResearchId": "terrell-davis",
+      "canonicalPlayerId": null,
+      "stats": {
+        "carries": 30,
+        "rushing_yards": 157,
+        "rushing_tds": 3,
+        "receptions": 2,
+        "receiving_yards": 8,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/terrell-davis-playoff-game-log",
+        "https://www.nfl.com/players/terrell-davis/stats/logs/1997/"
+      ],
+      "fieldReviewFlags": {}
+    },
+    {
+      "gameId": "early-1999-01-09-DEN-MIA",
+      "season": 1998,
+      "date": "1999-01-09",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "MIA",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1998.json",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "localResearchId": "terrell-davis",
+      "canonicalPlayerId": null,
+      "stats": {
+        "carries": 21,
+        "rushing_yards": 199,
+        "rushing_tds": 2,
+        "receptions": 1,
+        "receiving_yards": 7,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/terrell-davis-playoff-game-log"
+      ],
+      "fieldReviewFlags": {}
+    },
+    {
+      "gameId": "early-1999-01-17-DEN-NYJ",
+      "season": 1998,
+      "date": "1999-01-17",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "NYJ",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1998.json",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "localResearchId": "terrell-davis",
+      "canonicalPlayerId": null,
+      "stats": {
+        "carries": 32,
+        "rushing_yards": 167,
+        "rushing_tds": 1,
+        "receptions": 1,
+        "receiving_yards": 12,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/terrell-davis-playoff-game-log"
+      ],
+      "fieldReviewFlags": {}
+    },
+    {
+      "gameId": "early-1999-01-31-DEN-ATL",
+      "season": 1998,
+      "date": "1999-01-31",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "ATL",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1998.json",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "localResearchId": "terrell-davis",
+      "canonicalPlayerId": null,
+      "stats": {
+        "carries": 25,
+        "rushing_yards": 102,
+        "rushing_tds": 0,
+        "receptions": 2,
+        "receiving_yards": 50,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.statmuse.com/nfl/ask/terrell-davis-playoff-game-log"
+      ],
+      "fieldReviewFlags": {}
+    },
+    {
+      "gameId": "early-1997-12-27-DEN-JAX",
+      "season": 1997,
+      "date": "1997-12-27",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "JAX",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1997.json",
+      "scheduleBlobSha": "beccccd222d72b3afb920b76bcba9259460cca19",
+      "localResearchId": "shannon-sharpe",
+      "canonicalPlayerId": null,
+      "stats": {
+        "receptions": 2,
+        "receiving_yards": 29,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.nfl.com/players/shannon-sharpe/stats/logs/1997/"
+      ]
+    },
+    {
+      "gameId": "early-1998-01-04-KC-DEN",
+      "season": 1997,
+      "date": "1998-01-04",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "KC",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1997.json",
+      "scheduleBlobSha": "beccccd222d72b3afb920b76bcba9259460cca19",
+      "localResearchId": "shannon-sharpe",
+      "canonicalPlayerId": null,
+      "stats": {
+        "receptions": 2,
+        "receiving_yards": 33,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.nfl.com/players/shannon-sharpe/stats/logs/1997/"
+      ]
+    },
+    {
+      "gameId": "early-1998-01-11-PIT-DEN",
+      "season": 1997,
+      "date": "1998-01-11",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "PIT",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1997.json",
+      "scheduleBlobSha": "beccccd222d72b3afb920b76bcba9259460cca19",
+      "localResearchId": "shannon-sharpe",
+      "canonicalPlayerId": null,
+      "stats": {
+        "receptions": 3,
+        "receiving_yards": 49,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.nfl.com/players/shannon-sharpe/stats/logs/1997/"
+      ]
+    },
+    {
+      "gameId": "early-1998-01-25-GB-DEN",
+      "season": 1997,
+      "date": "1998-01-25",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "GB",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1997.json",
+      "scheduleBlobSha": "beccccd222d72b3afb920b76bcba9259460cca19",
+      "localResearchId": "shannon-sharpe",
+      "canonicalPlayerId": null,
+      "stats": {
+        "receptions": 5,
+        "receiving_yards": 38,
+        "receiving_tds": 0
+      },
+      "sourceUrls": [
+        "https://www.nfl.com/players/shannon-sharpe/stats/logs/1997/"
+      ]
+    }
+  ],
+  "terrellDavisCareer": {
+    "scope": "all eight postseason games",
+    "totals": {
+      "carries": 204,
+      "rushing_yards": 1140,
+      "rushing_tds": 12,
+      "receptions": 19,
+      "receiving_yards": 131,
+      "receiving_tds": 0
+    },
+    "checks": [
+      {
+        "metric": "carries",
+        "sum": 204,
+        "published": 204,
+        "match": true
+      },
+      {
+        "metric": "rushing_yards",
+        "sum": 1140,
+        "published": 1140,
+        "match": true
+      },
+      {
+        "metric": "rushing_tds",
+        "sum": 12,
+        "published": 12,
+        "match": true
+      },
+      {
+        "metric": "receptions",
+        "sum": 19,
+        "published": 19,
+        "match": true
+      },
+      {
+        "metric": "receiving_yards",
+        "sum": 131,
+        "published": 131,
+        "match": true
+      },
+      {
+        "metric": "receiving_tds",
+        "sum": 0,
+        "published": 0,
+        "match": true
+      }
+    ],
+    "source": "https://www.statmuse.com/nfl/ask/terell-davis-playoff-stats"
+  },
+  "shannonSharpe1997": {
+    "games": 4,
+    "receptions": 12,
+    "receiving_yards": 149,
+    "receiving_tds": 0
+  }
+}

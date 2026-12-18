@@ -1,0 +1,29 @@
+name: Stage NCAA men's Wooden awards
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-ncaab-wooden-awards-staging.py
+      - .github/workflows/build-ncaab-wooden-awards-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/build-ncaab-wooden-awards-staging.py
+            scripts/build-ncaab-usbwa-awards-staging.py
+            scripts/build-ncaab-championship-staging.py
+          sparse-checkout-cone-mode: false
+      - run: python3 scripts/build-ncaab-wooden-awards-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ncaab-wooden-awards-staging
+          path: ncaab-wooden-awards-staging/
+          if-no-files-found: error

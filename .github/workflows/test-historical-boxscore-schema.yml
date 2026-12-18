@@ -1,0 +1,25 @@
+name: Verify canonical historical box-score schema
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - database/historical-boxscores.sql
+      - scripts/test-historical-boxscore-schema.py
+      - .github/workflows/test-historical-boxscore-schema.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  schema:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install local analytical database engine
+        run: python -m pip install duckdb==1.4.4
+      - name: Validate schema and actual game-level calculations
+        run: python scripts/test-historical-boxscore-schema.py

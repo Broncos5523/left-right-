@@ -1,0 +1,545 @@
+{
+  "schema": "mcsb.nba.early-documentary-game-batch.v1",
+  "seasonEndingYear": 1947,
+  "league": "BAA",
+  "phase": "REG",
+  "baseline": {
+    "path": "historical-data/nba-gamebook/seasons/1947/11.json",
+    "blobSha": "4ca2590bba8dc5d84759a3a48abbb377cc21feb1",
+    "noArchiveGameOnEitherDate": true
+  },
+  "playerIndexBlobSha": "f1d5c2c9ba1e6aa65df05695ae97023f8e495181",
+  "games": [
+    {
+      "date": "1946-11-04",
+      "away": "WSC",
+      "home": "PIT",
+      "awayScore": 71,
+      "homeScore": 56,
+      "source": "https://www.statmuse.com/nba/game/11-4-1946-was-at-pit-7",
+      "scoreReference": "https://www.landofbasketball.com/results_by_team/1946_1947_capitols.htm",
+      "sourceGameId": "statmuse:7",
+      "rows": [
+        {
+          "name": "Bob Feerick",
+          "team": "WSC",
+          "archiveNameMatchCandidates": [
+            "76698"
+          ],
+          "stats": {
+            "pts": 14
+          }
+        },
+        {
+          "name": "Ben Goldfaden",
+          "team": "WSC",
+          "archiveNameMatchCandidates": [
+            "76829"
+          ],
+          "stats": {
+            "pts": 1
+          }
+        },
+        {
+          "name": "John Mahnken",
+          "team": "WSC",
+          "archiveNameMatchCandidates": [
+            "77443"
+          ],
+          "stats": {
+            "pts": 10
+          }
+        },
+        {
+          "name": "Bones McKinney",
+          "team": "WSC",
+          "archiveNameMatchCandidates": [],
+          "stats": {
+            "pts": 13
+          }
+        },
+        {
+          "name": "Al Negratti",
+          "team": "WSC",
+          "archiveNameMatchCandidates": [
+            "77698"
+          ],
+          "stats": {
+            "pts": 4
+          }
+        },
+        {
+          "name": "Johnny Norlander",
+          "team": "WSC",
+          "archiveNameMatchCandidates": [
+            "77728"
+          ],
+          "stats": {
+            "pts": 11
+          }
+        },
+        {
+          "name": "B. O'Grady",
+          "team": "WSC",
+          "archiveNameMatchCandidates": [],
+          "stats": {
+            "pts": 3
+          }
+        },
+        {
+          "name": "Fred Scolari",
+          "team": "WSC",
+          "archiveNameMatchCandidates": [],
+          "stats": {
+            "pts": 7
+          }
+        },
+        {
+          "name": "Irv Torgoff",
+          "team": "WSC",
+          "archiveNameMatchCandidates": [
+            "78357"
+          ],
+          "stats": {
+            "pts": 8
+          }
+        },
+        {
+          "name": "John Abramovic",
+          "team": "PIT",
+          "archiveNameMatchCandidates": [
+            "76007"
+          ],
+          "stats": {
+            "pts": 22
+          }
+        },
+        {
+          "name": "Moe Becker",
+          "team": "PIT",
+          "archiveNameMatchCandidates": [
+            "76137"
+          ],
+          "stats": {
+            "pts": 11
+          }
+        },
+        {
+          "name": "Michael Bytzura",
+          "team": "PIT",
+          "archiveNameMatchCandidates": [],
+          "stats": {
+            "pts": 5
+          }
+        },
+        {
+          "name": "Ed Melvin",
+          "team": "PIT",
+          "archiveNameMatchCandidates": [
+            "77577"
+          ],
+          "stats": {
+            "pts": 11
+          }
+        },
+        {
+          "name": "Walt Miller",
+          "team": "PIT",
+          "archiveNameMatchCandidates": [
+            "77604"
+          ],
+          "stats": {
+            "pts": 4
+          }
+        },
+        {
+          "name": "Harry Zeller",
+          "team": "PIT",
+          "archiveNameMatchCandidates": [],
+          "stats": {
+            "pts": 3
+          }
+        }
+      ],
+      "notes": [
+        "Source page game summary uses Nov 4, game-info section uses Nov 3. Schedule corroborates Nov 4. No NBA ID inferred. Only positive-point player observations retained; six zero-point source rows have unverified participation. No shooting totals inferred from points alone."
+      ],
+      "teamSums": {
+        "WSC": {
+          "pts": 71
+        },
+        "PIT": {
+          "pts": 56
+        }
+      }
+    },
+    {
+      "date": "1946-11-05",
+      "away": "CHS",
+      "home": "BOS",
+      "awayScore": 57,
+      "homeScore": 55,
+      "source": "https://www.statmuse.com/nba/game/11-5-1946-chi-at-bos-8",
+      "scoreReference": "https://www.basketball-reference.com/leagues/BAA_1947_games.html",
+      "sourceGameId": "statmuse:8",
+      "quarters": {
+        "CHS": [
+          15,
+          12,
+          19,
+          11
+        ],
+        "BOS": [
+          13,
+          20,
+          13,
+          9
+        ]
+      },
+      "rows": [
+        {
+          "name": "Bill Davis",
+          "team": "CHS",
+          "archiveNameMatchCandidates": [
+            "76538"
+          ],
+          "stats": {
+            "pts": 3,
+            "ftm": 1,
+            "fta": 6,
+            "pf": 1,
+            "fgm": 1
+          },
+          "derivedFields": [
+            "fgm"
+          ]
+        },
+        {
+          "name": "Bob Duffy",
+          "team": "CHS",
+          "archiveNameMatchCandidates": [
+            "76609",
+            "76610"
+          ],
+          "stats": {
+            "pts": 2,
+            "ftm": 0,
+            "fta": 0,
+            "pf": 1,
+            "fgm": 1
+          },
+          "derivedFields": [
+            "fgm"
+          ]
+        },
+        {
+          "name": "Chuck Gilmur",
+          "team": "CHS",
+          "archiveNameMatchCandidates": [
+            "76818"
+          ],
+          "stats": {
+            "pts": 0,
+            "ftm": 0,
+            "fta": 0,
+            "pf": 1,
+            "fgm": 0
+          },
+          "derivedFields": [
+            "fgm"
+          ]
+        },
+        {
+          "name": "Chick Halbert",
+          "team": "CHS",
+          "archiveNameMatchCandidates": [],
+          "stats": {
+            "pts": 9,
+            "ftm": 3,
+            "fta": 6,
+            "pf": 2,
+            "fgm": 3
+          },
+          "derivedFields": [
+            "fgm"
+          ]
+        },
+        {
+          "name": "Tony Jaros",
+          "team": "CHS",
+          "archiveNameMatchCandidates": [
+            "77123"
+          ],
+          "stats": {
+            "pts": 4,
+            "ftm": 2,
+            "fta": 2,
+            "pf": 2,
+            "fgm": 1
+          },
+          "derivedFields": [
+            "fgm"
+          ]
+        },
+        {
+          "name": "Wilbert Kautz",
+          "team": "CHS",
+          "archiveNameMatchCandidates": [
+            "77228"
+          ],
+          "stats": {
+            "pts": 2,
+            "ftm": 0,
+            "fta": 1,
+            "pf": 0,
+            "fgm": 1
+          },
+          "derivedFields": [
+            "fgm"
+          ]
+        },
+        {
+          "name": "Doyle Parrack",
+          "team": "CHS",
+          "archiveNameMatchCandidates": [
+            "77803"
+          ],
+          "stats": {
+            "pts": 3,
+            "ftm": 1,
+            "fta": 2,
+            "pf": 1,
+            "fgm": 1
+          },
+          "derivedFields": [
+            "fgm"
+          ]
+        },
+        {
+          "name": "Mickey Rottner",
+          "team": "CHS",
+          "archiveNameMatchCandidates": [
+            "78024"
+          ],
+          "stats": {
+            "pts": 6,
+            "ftm": 0,
+            "fta": 2,
+            "pf": 3,
+            "fgm": 3
+          },
+          "derivedFields": [
+            "fgm"
+          ]
+        },
+        {
+          "name": "Max Zaslofsky",
+          "team": "CHS",
+          "archiveNameMatchCandidates": [
+            "78638"
+          ],
+          "stats": {
+            "pts": 28,
+            "ftm": 2,
+            "fta": 4,
+            "pf": 3,
+            "fgm": 13
+          },
+          "derivedFields": [
+            "fgm"
+          ]
+        },
+        {
+          "name": "Al Brightman",
+          "team": "BOS",
+          "archiveNameMatchCandidates": [
+            "76254"
+          ],
+          "stats": {
+            "pts": 0,
+            "ftm": 0,
+            "fta": 0,
+            "pf": 1,
+            "fgm": 0
+          },
+          "derivedFields": [
+            "fgm"
+          ]
+        },
+        {
+          "name": "Chuck Connors",
+          "team": "BOS",
+          "archiveNameMatchCandidates": [
+            "76432"
+          ],
+          "stats": {
+            "pts": 8,
+            "ftm": 4,
+            "fta": 6,
+            "pf": 0,
+            "fgm": 2
+          },
+          "derivedFields": [
+            "fgm"
+          ]
+        },
+        {
+          "name": "Warren Fenley",
+          "team": "BOS",
+          "archiveNameMatchCandidates": [],
+          "stats": {
+            "pts": 5,
+            "ftm": 1,
+            "fta": 1,
+            "pf": 4,
+            "fgm": 2
+          },
+          "derivedFields": [
+            "fgm"
+          ]
+        },
+        {
+          "name": "Wyndol Gray",
+          "team": "BOS",
+          "archiveNameMatchCandidates": [
+            "76863"
+          ],
+          "stats": {
+            "pts": 12,
+            "ftm": 0,
+            "fta": 2,
+            "pf": 4,
+            "fgm": 6
+          },
+          "derivedFields": [
+            "fgm"
+          ]
+        },
+        {
+          "name": "Tony Kappen",
+          "team": "BOS",
+          "archiveNameMatchCandidates": [
+            "77222"
+          ],
+          "stats": {
+            "pts": 3,
+            "ftm": 1,
+            "fta": 1,
+            "pf": 1,
+            "fgm": 1
+          },
+          "derivedFields": [
+            "fgm"
+          ]
+        },
+        {
+          "name": "Johnny Simmons",
+          "team": "BOS",
+          "archiveNameMatchCandidates": [
+            "78154"
+          ],
+          "stats": {
+            "pts": 13,
+            "ftm": 1,
+            "fta": 2,
+            "pf": 0,
+            "fgm": 6
+          },
+          "derivedFields": [
+            "fgm"
+          ]
+        },
+        {
+          "name": "Art Spector",
+          "team": "BOS",
+          "archiveNameMatchCandidates": [
+            "78226"
+          ],
+          "stats": {
+            "pts": 4,
+            "ftm": 0,
+            "fta": 0,
+            "pf": 4,
+            "fgm": 2
+          },
+          "derivedFields": [
+            "fgm"
+          ]
+        },
+        {
+          "name": "Virgil Vaughn",
+          "team": "BOS",
+          "archiveNameMatchCandidates": [
+            "78411"
+          ],
+          "stats": {
+            "pts": 4,
+            "ftm": 2,
+            "fta": 2,
+            "pf": 1,
+            "fgm": 1
+          },
+          "derivedFields": [
+            "fgm"
+          ]
+        },
+        {
+          "name": "Red Wallace",
+          "team": "BOS",
+          "archiveNameMatchCandidates": [],
+          "stats": {
+            "pts": 6,
+            "ftm": 0,
+            "fta": 3,
+            "pf": 2,
+            "fgm": 3
+          },
+          "derivedFields": [
+            "fgm"
+          ]
+        }
+      ],
+      "notes": [
+        "Source summary uses Nov 5, game-info section Nov 4. Schedule corroborates Nov 5. No NBA ID inferred. Zero-point rows with positive fouls retained; zero-only lines held out. Field goals made derived uniquely from points and made free throws under pre-three-point rules; derivation labeled."
+      ],
+      "teamSums": {
+        "CHS": {
+          "pts": 57,
+          "ftm": 9,
+          "fta": 23,
+          "pf": 14,
+          "fgm": 24
+        },
+        "BOS": {
+          "pts": 55,
+          "ftm": 9,
+          "fta": 17,
+          "pf": 17,
+          "fgm": 23
+        }
+      }
+    }
+  ],
+  "validation": {
+    "games": 2,
+    "playerRows": 33,
+    "directNumericPlayerValues": 87,
+    "derivedNumericPlayerValues": 18,
+    "scoreChecks": 4,
+    "quarterChecks": 2,
+    "nov5TeamReportedControls": {
+      "CHS": {
+        "ftm": 9,
+        "fta": 23,
+        "pf": 14
+      },
+      "BOS": {
+        "ftm": 9,
+        "fta": 17,
+        "pf": 17
+      }
+    }
+  },
+  "productionPromotionAllowed": false,
+  "policy": "Partial documentary observations; source ID and name matches are not canonical; missing fields unknown; source rights and early schedule overlap review before promotion."
+}

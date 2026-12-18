@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "classification": "dual_official_school_boxscore_agreement_partial_team_facts",
+  "season": 2020,
+  "gameIdentitySource": "verified-spring-2021-results.json",
+  "sources": {
+    "ncaaf-doc-2021-02-21-nmsu-tarleton": [
+      "https://nmstatesports.com/sports/football/stats/2020-21/tarleton-state/boxscore/10063",
+      "https://tarletonsports.com/sports/football/stats/2020/new-mexico-state-university/boxscore/5502"
+    ],
+    "ncaaf-doc-2021-03-07-nmsu-dixie": [
+      "https://nmstatesports.com/sports/football/stats/2020-21/dixie-state/boxscore/10064",
+      "https://utahtechtrailblazers.com/sports/football/stats/2020/new-mexico-state/boxscore/7778"
+    ]
+  },
+  "rows": [
+    {
+      "candidateId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "stats": {
+        "points": 43,
+        "firstDowns": null,
+        "rushAttempts": 50,
+        "rushYards": 249,
+        "rushTD": 3,
+        "passCompletions": 15,
+        "passAttempts": 29,
+        "passYards": 252,
+        "passTD": 2,
+        "interceptionsThrown": 0,
+        "totalYards": 501,
+        "plays": 79,
+        "fumbles": 0,
+        "fumblesLost": 0,
+        "penalties": 6,
+        "penaltyYards": 50,
+        "punts": 7,
+        "puntYards": 280,
+        "sacks": 2,
+        "sackYards": 16,
+        "fieldGoalsMade": 2,
+        "fieldGoalsAttempted": 3,
+        "extraPointsMade": 5,
+        "extraPointsAttempted": 5,
+        "thirdDownMade": 5,
+        "thirdDownAttempts": 16,
+        "fourthDownMade": 0,
+        "fourthDownAttempts": 1,
+        "possessionSeconds": 2140
+      }
+    },
+    {
+      "candidateId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "stats": {
+        "points": 17,
+        "firstDowns": null,
+        "rushAttempts": 27,
+        "rushYards": 54,
+        "rushTD": 0,
+        "passCompletions": 17,
+        "passAttempts": 31,
+        "passYards": 187,
+        "passTD": 1,
+        "interceptionsThrown": 3,
+        "totalYards": 241,
+        "plays": 58,
+        "fumbles": 1,
+        "fumblesLost": 0,
+        "penalties": 12,
+        "penaltyYards": 121,
+        "punts": 7,
+        "puntYards": 312,
+        "sacks": 2,
+        "sackYards": 12,
+        "fieldGoalsMade": 1,
+        "fieldGoalsAttempted": 1,
+        "extraPointsMade": 2,
+        "extraPointsAttempted": 2,
+        "thirdDownMade": 2,
+        "thirdDownAttempts": null,
+        "fourthDownMade": 0,
+        "fourthDownAttempts": 1,
+        "possessionSeconds": null
+      }
+    },
+    {
+      "candidateId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "stats": {
+        "points": 29,
+        "firstDowns": 19,
+        "rushAttempts": 21,
+        "rushYards": 110,
+        "rushTD": 2,
+        "passCompletions": 26,
+        "passAttempts": 38,
+        "passYards": 373,
+        "passTD": 2,
+        "interceptionsThrown": 0,
+        "totalYards": 483,
+        "plays": 59,
+        "fumbles": 2,
+        "fumblesLost": 1,
+        "penalties": 5,
+        "penaltyYards": 56,
+        "punts": 7,
+        "puntYards": 257,
+        "sacks": 1,
+        "sackYards": 4,
+        "fieldGoalsMade": 0,
+        "fieldGoalsAttempted": 1,
+        "extraPointsMade": 3,
+        "extraPointsAttempted": 3,
+        "thirdDownMade": 5,
+        "thirdDownAttempts": 14,
+        "fourthDownMade": 0,
+        "fourthDownAttempts": 0,
+        "possessionSeconds": 1482
+      }
+    },
+    {
+      "candidateId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "stats": {
+        "points": 36,
+        "firstDowns": 33,
+        "rushAttempts": 51,
+        "rushYards": 329,
+        "rushTD": 3,
+        "passCompletions": 25,
+        "passAttempts": 37,
+        "passYards": 232,
+        "passTD": 1,
+        "interceptionsThrown": 0,
+        "totalYards": 561,
+        "plays": 88,
+        "fumbles": 1,
+        "fumblesLost": 0,
+        "penalties": 7,
+        "penaltyYards": 41,
+        "punts": 3,
+        "puntYards": 135,
+        "sacks": 2,
+        "sackYards": 9,
+        "fieldGoalsMade": 3,
+        "fieldGoalsAttempted": 3,
+        "extraPointsMade": 3,
+        "extraPointsAttempted": 3,
+        "thirdDownMade": 5,
+        "thirdDownAttempts": 14,
+        "fourthDownMade": 1,
+        "fourthDownAttempts": 3,
+        "possessionSeconds": 2118
+      }
+    }
+  ],
+  "conflicts": [
+    {
+      "candidateId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "field": "firstDowns",
+      "team": "Tarleton State",
+      "sourceValues": [
+        24,
+        25
+      ]
+    },
+    {
+      "candidateId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "field": "firstDowns",
+      "team": "New Mexico State",
+      "sourceValues": [
+        14,
+        15
+      ]
+    },
+    {
+      "candidateId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "field": "thirdDownAttempts",
+      "team": "New Mexico State",
+      "sourceValues": [
+        11,
+        10
+      ]
+    },
+    {
+      "candidateId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "field": "possessionSeconds",
+      "team": "New Mexico State",
+      "sourceValues": [
+        1460,
+        1345
+      ]
+    },
+    {
+      "candidateId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "field": "attendance",
+      "sourceValues": [
+        0,
+        1
+      ]
+    }
+  ],
+  "validation": {
+    "teamRows": 4,
+    "nonNullValues": 112,
+    "offensiveYardAndPlaySums": "passed"
+  },
+  "productionPromotionAllowed": false,
+  "playerRowsImported": 0,
+  "policy": "Selected factual numeric observations only; unresolved differences are null, not zero. Source links retained. Candidate IDs need canonical matching across archives; no production or player totals changed."
+}

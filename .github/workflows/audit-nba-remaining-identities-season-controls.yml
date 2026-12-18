@@ -1,0 +1,123 @@
+name: Reconcile remaining NBA identities against season controls
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths: [.github/workflows/audit-nba-remaining-identities-season-controls.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: historical-data/nba
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-unresolved-player-identity-staging
+          run-id: 48930822776
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: unresolved
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-priority-player-identity-staging
+          run-id: 48930493039
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: previous
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-espn-box-history-staging
+          run-id: 48923059872
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: espn
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyarrow==19.0.1
+      - name: Compare unresolved observations to season controls
+        run: |
+          python - <<'PY'
+          import collections as C,csv,gzip,json,pathlib as P,unicodedata as U,hashlib
+          import pyarrow.parquet as pq
+          def read(p):
+              with gzip.open(p,'rt',encoding='utf-8',newline='') as f: yield from csv.DictReader(f)
+          def norm(s): return ''.join(c for c in U.normalize('NFKD',str(s or '')).casefold() if c.isalnum())
+          def num(s):
+              if s is None or s=='': return None
+              v=float(s)
+              return int(v) if v.is_integer() and v>=0 else None
+          def sha(p):
+              h=hashlib.sha256()
+              with open(p,'rb') as f:
+                  for b in iter(lambda:f.read(1048576),b''): h.update(b)
+              return h.hexdigest()
+          fields={'points':'pts','assists':'ast','rebounds':'reb','offRebounds':'oreb','defRebounds':'dreb','steals':'stl','blocks':'blk','turnovers':'tov','fouls':'pf','fgMade':'fgm','fgAttempts':'fga','threeMade':'fg3m','threeAttempts':'fg3a','ftMade':'ftm','ftAttempts':'fta'}
+          root=P.Path('historical-data/nba'); out=P.Path('nba-remaining-identity-review');out.mkdir(exist_ok=True)
+          prior=json.loads(P.Path('unresolved/manifest.json').read_text())
+          assert prior['counts']['unresolvedRows']==645 and prior['remainingUnresolvedSourceIds']==60
+          observations=C.defaultdict(list); reserved=C.defaultdict(set); keys=set()
+          for z in read('unresolved/identity-reconciled-supplements.csv.gz'):
+              e=z['espnAthleteId']; key=(z['nbaGameId'],e);assert key not in keys;keys.add(key)
+              if z['identityStatus']=='unresolved_identity': observations[e].append(z)
+              elif z['nbaPersonIdCandidate']: reserved[z['nbaPersonIdCandidate']].add(e)
+          for z in read('previous/player-identity-audit.csv.gz'):
+              if z['status']=='corroborated_candidate':reserved[z['nbaPersonIdCandidate']].add(z['espnAthleteId'])
+          assert len(observations)==60 and sum(map(len,observations.values()))==645
+          names=C.defaultdict(set); name_seasons=C.defaultdict(set)
+          raw=json.loads(P.Path('espn/manifest.json').read_text())
+          for asset in raw['assets']:
+              if asset['dataset']!='player_box':continue
+              p=P.Path('espn')/f"player_box_{asset['season']}.parquet"
+              assert sha(p)==asset['sha256']
+              pf=pq.ParquetFile(p);cols=[k for k in ('athlete_display_name','athlete_full_name','athlete_name') if k in pf.schema_arrow.names]
+              if not cols:continue
+              for b in pf.iter_batches(columns=['athlete_id',*cols]):
+                  for z in b.to_pylist():
+                      e=str(num(z['athlete_id']))
+                      if e not in observations:continue
+                      for k in cols:
+                          if norm(z[k]):names[e].add(str(z[k]));name_seasons[(e,norm(z[k]))].add(int(asset['season']))
+          players={}; byname=C.defaultdict(set)
+          for p in sorted((root/'players').glob('*.json')):
+              for pid,record in json.loads(p.read_text()).items():
+                  assert pid not in players;players[pid]=record;byname[norm(record['name'])].add(pid)
+          report=[]; counts=C.Counter(); candidate_reverse=C.defaultdict(set)
+          for e,rows in sorted(observations.items()):
+              groups=C.defaultdict(list)
+              for z in rows:groups[(int(z['season']),'regularseason' if z['sourceSeasonType']=='2' else 'playoffs',z['nbaTeamId'])].append(z)
+              ids=set().union(*(byname[norm(n)] for n in names[e])) if names[e] else set()
+              matches=[]
+              for pid in sorted(ids):
+                  controls=players[pid]['seasons']; evidence=[]; eligible=True; exact_all=True
+                  for (year,phase,team),rs in sorted(groups.items()):
+                      opts=[s for s in controls if s['year']==year and s['type']==phase and str(s.get('teamId'))==team and s.get('teamCount')==1]
+                      if len(opts)!=1:
+                          eligible=False;exact_all=False;evidence.append({'year':year,'phase':phase,'team':team,'status':'no_unique_single_team_control'});continue
+                      s=opts[0]['stats']; actual={k:sum(num(r.get(k)) or 0 for r in rs) for k in fields}
+                      complete=all(num(r.get(k)) is not None for k in fields for r in rs)
+                      gp=num(s.get('gp')); bounds=complete and gp is not None and len(rs)<=gp and all(num(s.get(v)) is not None and actual[k]<=num(s[v]) for k,v in fields.items())
+                      exact=bounds and len(rs)==gp and all(actual[k]==num(s[v]) for k,v in fields.items())
+                      eligible=eligible and bounds;exact_all=exact_all and exact
+                      evidence.append({'year':year,'phase':phase,'team':team,'supplementRows':len(rs),'controlGames':gp,'allCountingMetricsWithinControl':bounds,'exactSeasonTotals':exact})
+                  matches.append({'nbaPersonIdCandidate':pid,'nbaName':players[pid]['name'],'reservedByOtherSourceIds':sorted(reserved.get(pid,set())-{e}),'teamSeasonBoundsPass':eligible,'exactAllGroupTotals':exact_all,'evidence':evidence})
+              qualifying=[m for m in matches if m['teamSeasonBoundsPass'] and not m['reservedByOtherSourceIds']]
+              status='unique_exact_season_review' if len(qualifying)==1 and qualifying[0]['exactAllGroupTotals'] else 'unique_name_team_season_review' if len(qualifying)==1 else 'ambiguous_or_unmatched_review'
+              if len(qualifying)==1:candidate_reverse[qualifying[0]['nbaPersonIdCandidate']].add(e)
+              report.append({'espnAthleteId':e,'names':sorted(names[e]),'playerRows':len(rows),'candidateMatches':matches,'status':status,'candidateId':qualifying[0]['nbaPersonIdCandidate'] if len(qualifying)==1 else None})
+          for row in report:
+              if row['candidateId'] and len(candidate_reverse[row['candidateId']])>1:row['status']='competing_source_ids_review'
+              counts[row['status']]+=1
+          result={'inputRun':48930822776,'sourceIds':len(report),'playerRows':645,'statusCounts':dict(counts),'productionPromotionAllowed':False,'policy':'Exact normalized source names, exact single-team season/phase controls and counting bounds only; all matches are review candidates, never auto-promoted. Multi-team seasons and competing identities withheld. No missing values converted into accepted facts.','review':report}
+          (out/'review.json').write_text(json.dumps(result,indent=2)+'\n')
+          print('NBA_REMAINING_IDENTITY_REVIEW',json.dumps({k:v for k,v in result.items() if k!='review'}))
+          for row in report:print('NBA_IDENTITY_CANDIDATE',json.dumps(row))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-remaining-identity-review
+          path: nba-remaining-identity-review/
+          if-no-files-found: error

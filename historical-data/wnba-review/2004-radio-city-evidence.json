@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "gameId": "espn:240805096",
+  "date": "2004-08-05",
+  "phase": "SPECIAL",
+  "venue": "Radio City Music Hall",
+  "home": "Team WNBA",
+  "away": "Team USA",
+  "homeScore": 58,
+  "awayScore": 74,
+  "status": "partial_documentary_evidence",
+  "productionPromotionAllowed": false,
+  "countsInCareerTotals": false,
+  "sources": {
+    "league": "https://www.wnba.com/news/wnba-history-timeline-2012/1000",
+    "usc": "https://usctrojans.com/news/2004/8/6/Lisa_Leslie_Leads_Team_USA_Against_All_Stars",
+    "ap": "https://www.spokesman.com/stories/2004/aug/06/olympians-easily-defeat-wnba-team-in-all-star-game/",
+    "roster": "https://letter.acrossthetimeline.com/archive/classic-wnba-monday-august-5-2004-the-game-at/",
+    "ct": "https://www.ctinsider.com/news/article/Team-U-S-A-does-a-number-on-All-Stars-12134240.php"
+  },
+  "teams": [
+    {
+      "teamId": "97",
+      "team": "Team USA",
+      "stats": {
+        "pts": 74,
+        "fgm": 30,
+        "fga": 80,
+        "fg3m": 5,
+        "fg3a": 19,
+        "reb": 62,
+        "tov": 28
+      },
+      "source": "ap"
+    },
+    {
+      "teamId": "96",
+      "team": "Team WNBA",
+      "stats": {
+        "pts": 58,
+        "fgm": 21,
+        "fga": 72,
+        "fg3m": 1,
+        "fg3a": 20,
+        "reb": 30
+      },
+      "source": "ap"
+    }
+  ],
+  "rosters": {
+    "96": {
+      "names": [
+        "Nikki Teasley",
+        "Anna DeForge",
+        "Nykesha Sales",
+        "Cheryl Ford",
+        "Taj McWilliams-Franklin",
+        "Becky Hammon",
+        "Lindsay Whalen",
+        "Deanna Nolan",
+        "Allison Feaster",
+        "Mwadi Mabika",
+        "Natalie Williams"
+      ],
+      "unavailable": []
+    },
+    "97": {
+      "names": [
+        "Dawn Staley",
+        "Shannon Johnson",
+        "Tamika Catchings",
+        "Tina Thompson",
+        "Lisa Leslie",
+        "Sue Bird",
+        "Diana Taurasi",
+        "Swin Cash",
+        "Ruth Riley",
+        "Yolanda Griffith"
+      ],
+      "unavailable": [
+        "DeLisha Milton-Jones",
+        "Katie Smith",
+        "Sheryl Swoopes"
+      ]
+    }
+  },
+  "playerEvidence": [
+    {
+      "teamId": "97",
+      "name": "Lisa Leslie",
+      "stats": {
+        "pts": 15,
+        "reb": 12
+      },
+      "sources": [
+        "usc",
+        "ap"
+      ]
+    },
+    {
+      "teamId": "97",
+      "name": "Tamika Catchings",
+      "stats": {
+        "pts": 12,
+        "reb": 11
+      },
+      "sources": [
+        "usc",
+        "ap"
+      ]
+    },
+    {
+      "teamId": "97",
+      "name": "Yolanda Griffith",
+      "stats": {
+        "pts": 11,
+        "reb": 15,
+        "oreb": 11
+      },
+      "sources": [
+        "usc",
+        "ap"
+      ]
+    },
+    {
+      "teamId": "97",
+      "name": "Tina Thompson",
+      "stats": {
+        "pts": 11
+      },
+      "sources": [
+        "usc",
+        "ap"
+      ]
+    },
+    {
+      "teamId": "97",
+      "name": "Dawn Staley",
+      "stats": {
+        "pts": 0
+      },
+      "sources": [
+        "ct"
+      ]
+    },
+    {
+      "teamId": "96",
+      "name": "Mwadi Mabika",
+      "stats": {
+        "pts": 11
+      },
+      "sources": [
+        "ap"
+      ]
+    },
+    {
+      "teamId": "96",
+      "name": "Cheryl Ford",
+      "stats": {
+        "pts": 10
+      },
+      "sources": [
+        "ap"
+      ]
+    }
+  ],
+  "policy": "Roster names are not proof of individual participation. Only explicitly reported statistical fields included. Omitted fields unknown, not zero. Team free throws and unreported individual scoring not inferred. Separate from selected game boxes and career totals; requires complete source or independently audited play-by-play before promotion."
+}

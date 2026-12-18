@@ -1,0 +1,38 @@
+name: Calculate historical college basketball season statistics
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-ncaab-season-stats-staging.py
+      - .github/workflows/build-ncaab-season-stats-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-ncaab-season-stats-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ncaab-espn-box-history-staging
+          run-id: 48920899242
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ncaab-espn-box-history-staging
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyarrow==19.0.1
+      - run: python scripts/build-ncaab-season-stats-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ncaab-season-stats-staging
+          path: ncaab-season-stats-staging/
+          compression-level: 0
+          if-no-files-found: error

@@ -1,0 +1,98 @@
+name: Package first fifty NHL seasons query database
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-nhl-first-fifty-query-staging.py
+      - .github/workflows/build-nhl-first-fifty-query-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/build-nhl-first-fifty-query-staging.py
+            scripts/query-nhl-history-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-first-fifty-career-staging
+          run-id: 49002291271
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-first-fifty-career-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-inaugural-game-staging
+          run-id: 48932239556
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-inaugural-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1922-1926-game-staging
+          run-id: 48976329533
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1922-1926-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1927-1931-game-staging
+          run-id: 48976843481
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1927-1931-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1932-1936-game-staging
+          run-id: 48987982506
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1932-1936-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1937-1941-game-staging
+          run-id: 48995701758
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1937-1941-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1942-1946-game-staging
+          run-id: 48996614447
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1942-1946-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1947-1951-game-staging
+          run-id: 48997621472
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1947-1951-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1952-1956-game-staging
+          run-id: 48998554927
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1952-1956-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1957-1961-game-staging
+          run-id: 48999880000
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1957-1961-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1962-1966-game-staging
+          run-id: 49001036863
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1962-1966-game-staging
+      - run: python3 scripts/build-nhl-first-fifty-query-staging.py
+      - run: python3 scripts/query-nhl-history-staging.py --db nhl-first-fifty-query-staging/nhl-first-fifty.sqlite3 --self-test
+      - run: python3 scripts/query-nhl-history-staging.py --db nhl-first-fifty-query-staging/nhl-first-fifty.sqlite3 --request '{"operation":"leaders","seasonStart":1966,"limit":10}' > /tmp/nhl-1966-leaders.json
+      - run: python3 -c "import json; r=json.load(open('/tmp/nhl-1966-leaders.json')); assert r['lastSeasonStart']==1966 and len(r['data'])==10; print('NHL_DYNAMIC_COVERAGE_OK',r['firstSeasonStart'],r['lastSeasonStart'])"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-first-fifty-query-staging
+          path: nhl-first-fifty-query-staging/
+          if-no-files-found: error

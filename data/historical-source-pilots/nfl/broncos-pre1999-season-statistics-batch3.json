@@ -1,0 +1,1775 @@
+{
+  "schema": "mcsb.nfl.player-season-research.v1",
+  "retrieved": "2026-12-12",
+  "phase": "REG",
+  "status": "documentary_season_staging",
+  "productionIntegrated": false,
+  "officialRecordEligible": false,
+  "notes": [
+    "Selected factual numeric observations from NFL.com individual career tables, not full tables or source prose. Reuse review pending.",
+    "Blank source values remain null; observed sums with missing seasons do not certify completeness. Team-season grain; Morton 1974 has two team stints. STL_CARD and HOU_OIL are local historical identifiers pending canonical mapping.",
+    "NFL site uses current franchise labels for Johnson's St. Louis Cardinals and Houston Oilers seasons. Pre-1982 sacks not inferred. Jackson's published NFL.com sack total is for recorded official-era seasons, not retrospective career sacks.",
+    "Wright 1976 source anomaly: 0 interceptions and 32 interception yards retained for review; do not publish this field as reconciled. No missing value imputation."
+  ],
+  "sourceDiscrepancies": [
+    {
+      "player": "Louis Wright",
+      "season": 1976,
+      "reason": "source reports zero interceptions and 32 interception yards",
+      "status": "unresolved"
+    },
+    {
+      "player": "Louis Wright",
+      "reason": "career and summary defensive tackle totals differ; omitted tackles in this batch",
+      "summaryUrl": "https://www.nfl.com/players/louis-wright/stats/"
+    }
+  ],
+  "counts": {
+    "players": 7,
+    "seasonRows": 94,
+    "metricObservations": 535,
+    "careerTotalChecks": 47,
+    "matched": 47,
+    "gameBoxscoresAdded": 0
+  },
+  "players": [
+    {
+      "localResearchId": "craig-morton",
+      "name": "Craig Morton",
+      "position": "QB",
+      "canonicalPlayerId": null,
+      "sourceUrl": "https://www.nfl.com/players/craig-morton/stats/career",
+      "seasonRows": [
+        {
+          "season": 1965,
+          "team": "DAL",
+          "league": "NFL",
+          "stats": {
+            "games": 4,
+            "attempts": 34,
+            "completions": 17,
+            "passing_yards": 173,
+            "passing_tds": 2,
+            "passing_interceptions": 4,
+            "sacks_taken": 10,
+            "sack_yards_lost": 68
+          }
+        },
+        {
+          "season": 1966,
+          "team": "DAL",
+          "league": "NFL",
+          "stats": {
+            "games": 6,
+            "attempts": 27,
+            "completions": 13,
+            "passing_yards": 225,
+            "passing_tds": 3,
+            "passing_interceptions": 1,
+            "sacks_taken": 1,
+            "sack_yards_lost": 8
+          }
+        },
+        {
+          "season": 1967,
+          "team": "DAL",
+          "league": "NFL",
+          "stats": {
+            "games": 10,
+            "attempts": 137,
+            "completions": 69,
+            "passing_yards": 978,
+            "passing_tds": 10,
+            "passing_interceptions": 10,
+            "sacks_taken": 17,
+            "sack_yards_lost": 125
+          }
+        },
+        {
+          "season": 1968,
+          "team": "DAL",
+          "league": "NFL",
+          "stats": {
+            "games": 13,
+            "attempts": 85,
+            "completions": 44,
+            "passing_yards": 752,
+            "passing_tds": 4,
+            "passing_interceptions": 6,
+            "sacks_taken": 4,
+            "sack_yards_lost": 39
+          }
+        },
+        {
+          "season": 1969,
+          "team": "DAL",
+          "league": "NFL",
+          "stats": {
+            "games": 13,
+            "attempts": 302,
+            "completions": 162,
+            "passing_yards": 2619,
+            "passing_tds": 21,
+            "passing_interceptions": 15,
+            "sacks_taken": 30,
+            "sack_yards_lost": 246
+          }
+        },
+        {
+          "season": 1970,
+          "team": "DAL",
+          "league": "NFL",
+          "stats": {
+            "games": 12,
+            "attempts": 207,
+            "completions": 102,
+            "passing_yards": 1819,
+            "passing_tds": 15,
+            "passing_interceptions": 7,
+            "sacks_taken": 20,
+            "sack_yards_lost": 166
+          }
+        },
+        {
+          "season": 1971,
+          "team": "DAL",
+          "league": "NFL",
+          "stats": {
+            "games": 10,
+            "attempts": 143,
+            "completions": 78,
+            "passing_yards": 1131,
+            "passing_tds": 7,
+            "passing_interceptions": 8,
+            "sacks_taken": 9,
+            "sack_yards_lost": 76
+          }
+        },
+        {
+          "season": 1972,
+          "team": "DAL",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "attempts": 339,
+            "completions": 185,
+            "passing_yards": 2396,
+            "passing_tds": 15,
+            "passing_interceptions": 21,
+            "sacks_taken": 23,
+            "sack_yards_lost": 179
+          }
+        },
+        {
+          "season": 1973,
+          "team": "DAL",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "attempts": 32,
+            "completions": 13,
+            "passing_yards": 174,
+            "passing_tds": 3,
+            "passing_interceptions": 1,
+            "sacks_taken": 0,
+            "sack_yards_lost": 0
+          }
+        },
+        {
+          "season": 1974,
+          "team": "DAL",
+          "league": "NFL",
+          "stats": {
+            "games": 6,
+            "attempts": 2,
+            "completions": 2,
+            "passing_yards": 12,
+            "passing_tds": 0,
+            "passing_interceptions": 0,
+            "sacks_taken": 0,
+            "sack_yards_lost": 0
+          }
+        },
+        {
+          "season": 1974,
+          "team": "NYG",
+          "league": "NFL",
+          "stats": {
+            "games": 8,
+            "attempts": 237,
+            "completions": 122,
+            "passing_yards": 1510,
+            "passing_tds": 9,
+            "passing_interceptions": 13,
+            "sacks_taken": 13,
+            "sack_yards_lost": 97
+          }
+        },
+        {
+          "season": 1975,
+          "team": "NYG",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "attempts": 363,
+            "completions": 186,
+            "passing_yards": 2359,
+            "passing_tds": 11,
+            "passing_interceptions": 16,
+            "sacks_taken": 47,
+            "sack_yards_lost": 331
+          }
+        },
+        {
+          "season": 1976,
+          "team": "NYG",
+          "league": "NFL",
+          "stats": {
+            "games": 12,
+            "attempts": 284,
+            "completions": 153,
+            "passing_yards": 1865,
+            "passing_tds": 9,
+            "passing_interceptions": 20,
+            "sacks_taken": 39,
+            "sack_yards_lost": 285
+          }
+        },
+        {
+          "season": 1977,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "attempts": 254,
+            "completions": 131,
+            "passing_yards": 1929,
+            "passing_tds": 14,
+            "passing_interceptions": 8,
+            "sacks_taken": 43,
+            "sack_yards_lost": 338
+          }
+        },
+        {
+          "season": 1978,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "attempts": 267,
+            "completions": 146,
+            "passing_yards": 1802,
+            "passing_tds": 11,
+            "passing_interceptions": 8,
+            "sacks_taken": 36,
+            "sack_yards_lost": 238
+          }
+        },
+        {
+          "season": 1979,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "attempts": 370,
+            "completions": 204,
+            "passing_yards": 2626,
+            "passing_tds": 16,
+            "passing_interceptions": 19,
+            "sacks_taken": 30,
+            "sack_yards_lost": 241
+          }
+        },
+        {
+          "season": 1980,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 12,
+            "attempts": 301,
+            "completions": 183,
+            "passing_yards": 2150,
+            "passing_tds": 12,
+            "passing_interceptions": 13,
+            "sacks_taken": 26,
+            "sack_yards_lost": 190
+          }
+        },
+        {
+          "season": 1981,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 15,
+            "attempts": 376,
+            "completions": 225,
+            "passing_yards": 3195,
+            "passing_tds": 21,
+            "passing_interceptions": 14,
+            "sacks_taken": 54,
+            "sack_yards_lost": 394
+          }
+        },
+        {
+          "season": 1982,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 3,
+            "attempts": 26,
+            "completions": 18,
+            "passing_yards": 193,
+            "passing_tds": 0,
+            "passing_interceptions": 3,
+            "sacks_taken": 3,
+            "sack_yards_lost": 19
+          }
+        }
+      ],
+      "careerChecks": [
+        {
+          "metric": "games",
+          "published": 208,
+          "observedSum": 208,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "attempts",
+          "published": 3786,
+          "observedSum": 3786,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "completions",
+          "published": 2053,
+          "observedSum": 2053,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "passing_yards",
+          "published": 27908,
+          "observedSum": 27908,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "passing_tds",
+          "published": 183,
+          "observedSum": 183,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "passing_interceptions",
+          "published": 187,
+          "observedSum": 187,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "sacks_taken",
+          "published": 405,
+          "observedSum": 405,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "sack_yards_lost",
+          "published": 3040,
+          "observedSum": 3040,
+          "missingSeasons": 0,
+          "match": true
+        }
+      ],
+      "careerPublished": {
+        "games": 208,
+        "attempts": 3786,
+        "completions": 2053,
+        "passing_yards": 27908,
+        "passing_tds": 183,
+        "passing_interceptions": 187,
+        "sacks_taken": 405,
+        "sack_yards_lost": 3040
+      }
+    },
+    {
+      "localResearchId": "charley-johnson",
+      "name": "Charley Johnson",
+      "position": "QB",
+      "canonicalPlayerId": null,
+      "sourceUrl": "https://www.nfl.com/players/charley-johnson/stats/career",
+      "seasonRows": [
+        {
+          "season": 1961,
+          "team": "STL_CARD",
+          "league": "NFL",
+          "stats": {
+            "games": 4,
+            "attempts": 13,
+            "completions": 5,
+            "passing_yards": 51,
+            "passing_tds": 0,
+            "passing_interceptions": 2
+          }
+        },
+        {
+          "season": 1962,
+          "team": "STL_CARD",
+          "league": "NFL",
+          "stats": {
+            "games": 11,
+            "attempts": 308,
+            "completions": 150,
+            "passing_yards": 2440,
+            "passing_tds": 16,
+            "passing_interceptions": 20
+          }
+        },
+        {
+          "season": 1963,
+          "team": "STL_CARD",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "attempts": 423,
+            "completions": 222,
+            "passing_yards": 3280,
+            "passing_tds": 28,
+            "passing_interceptions": 21
+          }
+        },
+        {
+          "season": 1964,
+          "team": "STL_CARD",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "attempts": 420,
+            "completions": 223,
+            "passing_yards": 3045,
+            "passing_tds": 21,
+            "passing_interceptions": 24
+          }
+        },
+        {
+          "season": 1965,
+          "team": "STL_CARD",
+          "league": "NFL",
+          "stats": {
+            "games": 11,
+            "attempts": 322,
+            "completions": 155,
+            "passing_yards": 2439,
+            "passing_tds": 18,
+            "passing_interceptions": 15
+          }
+        },
+        {
+          "season": 1966,
+          "team": "STL_CARD",
+          "league": "NFL",
+          "stats": {
+            "games": 9,
+            "attempts": 205,
+            "completions": 103,
+            "passing_yards": 1334,
+            "passing_tds": 10,
+            "passing_interceptions": 11
+          }
+        },
+        {
+          "season": 1967,
+          "team": "STL_CARD",
+          "league": "NFL",
+          "stats": {
+            "games": 5,
+            "attempts": 29,
+            "completions": 12,
+            "passing_yards": 162,
+            "passing_tds": 1,
+            "passing_interceptions": 3
+          }
+        },
+        {
+          "season": 1968,
+          "team": "STL_CARD",
+          "league": "NFL",
+          "stats": {
+            "games": 7,
+            "attempts": 67,
+            "completions": 29,
+            "passing_yards": 330,
+            "passing_tds": 1,
+            "passing_interceptions": 1
+          }
+        },
+        {
+          "season": 1969,
+          "team": "STL_CARD",
+          "league": "NFL",
+          "stats": {
+            "games": 12,
+            "attempts": 260,
+            "completions": 131,
+            "passing_yards": 1847,
+            "passing_tds": 13,
+            "passing_interceptions": 13
+          }
+        },
+        {
+          "season": 1970,
+          "team": "HOU_OIL",
+          "league": "NFL",
+          "stats": {
+            "games": 10,
+            "attempts": 281,
+            "completions": 144,
+            "passing_yards": 1652,
+            "passing_tds": 7,
+            "passing_interceptions": 12
+          }
+        },
+        {
+          "season": 1971,
+          "team": "HOU_OIL",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "attempts": 94,
+            "completions": 46,
+            "passing_yards": 592,
+            "passing_tds": 3,
+            "passing_interceptions": 7
+          }
+        },
+        {
+          "season": 1972,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 12,
+            "attempts": 238,
+            "completions": 132,
+            "passing_yards": 1783,
+            "passing_tds": 14,
+            "passing_interceptions": 14
+          }
+        },
+        {
+          "season": 1973,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "attempts": 346,
+            "completions": 184,
+            "passing_yards": 2465,
+            "passing_tds": 20,
+            "passing_interceptions": 17
+          }
+        },
+        {
+          "season": 1974,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "attempts": 244,
+            "completions": 136,
+            "passing_yards": 1969,
+            "passing_tds": 13,
+            "passing_interceptions": 9
+          }
+        },
+        {
+          "season": 1975,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "attempts": 142,
+            "completions": 65,
+            "passing_yards": 1021,
+            "passing_tds": 5,
+            "passing_interceptions": 12
+          }
+        }
+      ],
+      "careerChecks": [
+        {
+          "metric": "games",
+          "published": 165,
+          "observedSum": 165,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "attempts",
+          "published": 3392,
+          "observedSum": 3392,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "completions",
+          "published": 1737,
+          "observedSum": 1737,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "passing_yards",
+          "published": 24410,
+          "observedSum": 24410,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "passing_tds",
+          "published": 170,
+          "observedSum": 170,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "passing_interceptions",
+          "published": 181,
+          "observedSum": 181,
+          "missingSeasons": 0,
+          "match": true
+        }
+      ],
+      "careerPublished": {
+        "games": 165,
+        "attempts": 3392,
+        "completions": 1737,
+        "passing_yards": 24410,
+        "passing_tds": 170,
+        "passing_interceptions": 181
+      }
+    },
+    {
+      "localResearchId": "karl-mecklenburg",
+      "name": "Karl Mecklenburg",
+      "position": "LB",
+      "canonicalPlayerId": null,
+      "sourceUrl": "https://www.nfl.com/players/karl-mecklenburg/stats/career",
+      "seasonRows": [
+        {
+          "season": 1983,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "def_sacks": 2,
+            "def_interceptions": null,
+            "def_interception_yards": null,
+            "def_interception_tds": null,
+            "def_safeties": 0
+          }
+        },
+        {
+          "season": 1984,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "def_sacks": 7,
+            "def_interceptions": 2,
+            "def_interception_yards": 105,
+            "def_interception_tds": 0,
+            "def_safeties": 0
+          }
+        },
+        {
+          "season": 1985,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "def_sacks": 13,
+            "def_interceptions": null,
+            "def_interception_yards": null,
+            "def_interception_tds": null,
+            "def_safeties": 0
+          }
+        },
+        {
+          "season": 1986,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "def_sacks": 9.5,
+            "def_interceptions": null,
+            "def_interception_yards": null,
+            "def_interception_tds": null,
+            "def_safeties": 0
+          }
+        },
+        {
+          "season": 1987,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 12,
+            "def_sacks": 7,
+            "def_interceptions": 3,
+            "def_interception_yards": 23,
+            "def_interception_tds": 0,
+            "def_safeties": 0
+          }
+        },
+        {
+          "season": 1988,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 9,
+            "def_sacks": 2,
+            "def_interceptions": null,
+            "def_interception_yards": null,
+            "def_interception_tds": null,
+            "def_safeties": 0
+          }
+        },
+        {
+          "season": 1989,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 15,
+            "def_sacks": 7.5,
+            "def_interceptions": null,
+            "def_interception_yards": null,
+            "def_interception_tds": null,
+            "def_safeties": 0
+          }
+        },
+        {
+          "season": 1990,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "def_sacks": 5,
+            "def_interceptions": null,
+            "def_interception_yards": null,
+            "def_interception_tds": null,
+            "def_safeties": 1
+          }
+        },
+        {
+          "season": 1991,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "def_sacks": 9,
+            "def_interceptions": null,
+            "def_interception_yards": null,
+            "def_interception_tds": null,
+            "def_safeties": 0
+          }
+        },
+        {
+          "season": 1992,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "def_sacks": 7.5,
+            "def_interceptions": null,
+            "def_interception_yards": null,
+            "def_interception_tds": null,
+            "def_safeties": 0
+          }
+        },
+        {
+          "season": 1993,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "def_sacks": 9,
+            "def_interceptions": null,
+            "def_interception_yards": null,
+            "def_interception_tds": null,
+            "def_safeties": 0
+          }
+        },
+        {
+          "season": 1994,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "def_sacks": 1.5,
+            "def_interceptions": null,
+            "def_interception_yards": null,
+            "def_interception_tds": null,
+            "def_safeties": 0
+          }
+        }
+      ],
+      "careerChecks": [
+        {
+          "metric": "games",
+          "published": 180,
+          "observedSum": 180,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "def_sacks",
+          "published": 80,
+          "observedSum": 80,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "def_interceptions",
+          "published": 5,
+          "observedSum": 5,
+          "missingSeasons": 10,
+          "match": true
+        },
+        {
+          "metric": "def_interception_yards",
+          "published": 128,
+          "observedSum": 128,
+          "missingSeasons": 10,
+          "match": true
+        },
+        {
+          "metric": "def_interception_tds",
+          "published": 0,
+          "observedSum": 0,
+          "missingSeasons": 10,
+          "match": true
+        },
+        {
+          "metric": "def_safeties",
+          "published": 1,
+          "observedSum": 1,
+          "missingSeasons": 0,
+          "match": true
+        }
+      ],
+      "careerPublished": {
+        "games": 180,
+        "def_sacks": 80,
+        "def_interceptions": 5,
+        "def_interception_yards": 128,
+        "def_interception_tds": 0,
+        "def_safeties": 1
+      }
+    },
+    {
+      "localResearchId": "tom-jackson",
+      "name": "Tom Jackson",
+      "position": "LB",
+      "canonicalPlayerId": null,
+      "sourceUrl": "https://www.nfl.com/players/tom-jackson/stats/career",
+      "seasonRows": [
+        {
+          "season": 1973,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 8,
+            "def_interceptions": null,
+            "def_interception_tds": null,
+            "def_interception_yards": null,
+            "def_sacks": null
+          }
+        },
+        {
+          "season": 1974,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 13,
+            "def_interceptions": 1,
+            "def_interception_tds": 0,
+            "def_interception_yards": 39,
+            "def_sacks": null
+          }
+        },
+        {
+          "season": 1975,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "def_interceptions": 2,
+            "def_interception_tds": 0,
+            "def_interception_yards": 0,
+            "def_sacks": null
+          }
+        },
+        {
+          "season": 1976,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "def_interceptions": 7,
+            "def_interception_tds": 1,
+            "def_interception_yards": 136,
+            "def_sacks": null
+          }
+        },
+        {
+          "season": 1977,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 13,
+            "def_interceptions": 4,
+            "def_interception_tds": 1,
+            "def_interception_yards": 95,
+            "def_sacks": null
+          }
+        },
+        {
+          "season": 1978,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "def_interceptions": 3,
+            "def_interception_tds": 1,
+            "def_interception_yards": 28,
+            "def_sacks": null
+          }
+        },
+        {
+          "season": 1979,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 13,
+            "def_interceptions": 1,
+            "def_interception_tds": 0,
+            "def_interception_yards": 34,
+            "def_sacks": null
+          }
+        },
+        {
+          "season": 1980,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "def_interceptions": null,
+            "def_interception_tds": null,
+            "def_interception_yards": null,
+            "def_sacks": null
+          }
+        },
+        {
+          "season": 1981,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "def_interceptions": null,
+            "def_interception_tds": null,
+            "def_interception_yards": null,
+            "def_sacks": null
+          }
+        },
+        {
+          "season": 1982,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 9,
+            "def_interceptions": 1,
+            "def_interception_tds": 0,
+            "def_interception_yards": 8,
+            "def_sacks": 1
+          }
+        },
+        {
+          "season": 1983,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 15,
+            "def_interceptions": 1,
+            "def_interception_tds": 0,
+            "def_interception_yards": 0,
+            "def_sacks": 5.5
+          }
+        },
+        {
+          "season": 1984,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "def_interceptions": null,
+            "def_interception_tds": null,
+            "def_interception_yards": null,
+            "def_sacks": 6
+          }
+        },
+        {
+          "season": 1985,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 12,
+            "def_interceptions": null,
+            "def_interception_tds": null,
+            "def_interception_yards": null,
+            "def_sacks": 0
+          }
+        },
+        {
+          "season": 1986,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "def_interceptions": null,
+            "def_interception_tds": null,
+            "def_interception_yards": null,
+            "def_sacks": 0.5
+          }
+        }
+      ],
+      "careerChecks": [
+        {
+          "metric": "games",
+          "published": 191,
+          "observedSum": 191,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "def_interceptions",
+          "published": 20,
+          "observedSum": 20,
+          "missingSeasons": 6,
+          "match": true
+        },
+        {
+          "metric": "def_interception_tds",
+          "published": 3,
+          "observedSum": 3,
+          "missingSeasons": 6,
+          "match": true
+        },
+        {
+          "metric": "def_interception_yards",
+          "published": 340,
+          "observedSum": 340,
+          "missingSeasons": 6,
+          "match": true
+        },
+        {
+          "metric": "def_sacks",
+          "published": 13,
+          "observedSum": 13,
+          "missingSeasons": 9,
+          "match": true
+        }
+      ],
+      "careerPublished": {
+        "games": 191,
+        "def_interceptions": 20,
+        "def_interception_tds": 3,
+        "def_interception_yards": 340,
+        "def_sacks": 13
+      }
+    },
+    {
+      "localResearchId": "louis-wright",
+      "name": "Louis Wright",
+      "position": "DB",
+      "canonicalPlayerId": null,
+      "sourceUrl": "https://www.nfl.com/players/louis-wright/stats/career",
+      "seasonRows": [
+        {
+          "season": 1975,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 11,
+            "def_interceptions": 2,
+            "def_interception_tds": 0,
+            "def_interception_yards": 9,
+            "games_started": 11
+          }
+        },
+        {
+          "season": 1976,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "def_interceptions": 0,
+            "def_interception_tds": 0,
+            "def_interception_yards": 32,
+            "games_started": 14
+          }
+        },
+        {
+          "season": 1977,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "def_interceptions": 3,
+            "def_interception_tds": 1,
+            "def_interception_yards": 128,
+            "games_started": 14
+          }
+        },
+        {
+          "season": 1978,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "def_interceptions": 2,
+            "def_interception_tds": 0,
+            "def_interception_yards": 2,
+            "games_started": 16
+          }
+        },
+        {
+          "season": 1979,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "def_interceptions": 2,
+            "def_interception_tds": 0,
+            "def_interception_yards": 20,
+            "games_started": 16
+          }
+        },
+        {
+          "season": 1980,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 15,
+            "def_interceptions": null,
+            "def_interception_tds": null,
+            "def_interception_yards": null,
+            "games_started": 15
+          }
+        },
+        {
+          "season": 1981,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 8,
+            "def_interceptions": null,
+            "def_interception_tds": null,
+            "def_interception_yards": null,
+            "games_started": 8
+          }
+        },
+        {
+          "season": 1982,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 9,
+            "def_interceptions": 2,
+            "def_interception_tds": 0,
+            "def_interception_yards": 18,
+            "games_started": 9
+          }
+        },
+        {
+          "season": 1983,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "def_interceptions": 6,
+            "def_interception_tds": 0,
+            "def_interception_yards": 50,
+            "games_started": 16
+          }
+        },
+        {
+          "season": 1984,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "def_interceptions": 1,
+            "def_interception_tds": 0,
+            "def_interception_yards": 1,
+            "games_started": 15
+          }
+        },
+        {
+          "season": 1985,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 15,
+            "def_interceptions": 5,
+            "def_interception_tds": 0,
+            "def_interception_yards": 44,
+            "games_started": 15
+          }
+        },
+        {
+          "season": 1986,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "def_interceptions": 3,
+            "def_interception_tds": 0,
+            "def_interception_yards": 56,
+            "games_started": 16
+          }
+        }
+      ],
+      "careerChecks": [
+        {
+          "metric": "games",
+          "published": 166,
+          "observedSum": 166,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "def_interceptions",
+          "published": 26,
+          "observedSum": 26,
+          "missingSeasons": 2,
+          "match": true
+        },
+        {
+          "metric": "def_interception_tds",
+          "published": 1,
+          "observedSum": 1,
+          "missingSeasons": 2,
+          "match": true
+        },
+        {
+          "metric": "def_interception_yards",
+          "published": 360,
+          "observedSum": 360,
+          "missingSeasons": 2,
+          "match": true
+        },
+        {
+          "metric": "games_started",
+          "published": 165,
+          "observedSum": 165,
+          "missingSeasons": 0,
+          "match": true
+        }
+      ],
+      "careerPublished": {
+        "games": 166,
+        "def_interceptions": 26,
+        "def_interception_tds": 1,
+        "def_interception_yards": 360,
+        "games_started": 165
+      }
+    },
+    {
+      "localResearchId": "bill-thompson",
+      "name": "Billy Thompson",
+      "position": "DB",
+      "canonicalPlayerId": null,
+      "sourceUrl": "https://www.nfl.com/players/bill-thompson/stats/career",
+      "seasonRows": [
+        {
+          "season": 1969,
+          "team": "DEN",
+          "league": "AFL",
+          "stats": {
+            "games": 14,
+            "def_interceptions": 3,
+            "def_interception_tds": 1,
+            "def_interception_yards": 92
+          }
+        },
+        {
+          "season": 1970,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 9,
+            "def_interceptions": 2,
+            "def_interception_tds": 0,
+            "def_interception_yards": 65
+          }
+        },
+        {
+          "season": 1971,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "def_interceptions": 5,
+            "def_interception_tds": 0,
+            "def_interception_yards": 83
+          }
+        },
+        {
+          "season": 1972,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 8,
+            "def_interceptions": 1,
+            "def_interception_tds": 0,
+            "def_interception_yards": 4
+          }
+        },
+        {
+          "season": 1973,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "def_interceptions": 3,
+            "def_interception_tds": 1,
+            "def_interception_yards": 96
+          }
+        },
+        {
+          "season": 1974,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "def_interceptions": 5,
+            "def_interception_tds": 1,
+            "def_interception_yards": 105
+          }
+        },
+        {
+          "season": 1975,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "def_interceptions": 2,
+            "def_interception_tds": 0,
+            "def_interception_yards": 97
+          }
+        },
+        {
+          "season": 1976,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "def_interceptions": null,
+            "def_interception_tds": null,
+            "def_interception_yards": null
+          }
+        },
+        {
+          "season": 1977,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "def_interceptions": 5,
+            "def_interception_tds": 0,
+            "def_interception_yards": 122
+          }
+        },
+        {
+          "season": 1978,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "def_interceptions": 4,
+            "def_interception_tds": 0,
+            "def_interception_yards": 0
+          }
+        },
+        {
+          "season": 1979,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "def_interceptions": 4,
+            "def_interception_tds": 0,
+            "def_interception_yards": 57
+          }
+        },
+        {
+          "season": 1980,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "def_interceptions": 2,
+            "def_interception_tds": 0,
+            "def_interception_yards": 49
+          }
+        },
+        {
+          "season": 1981,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "def_interceptions": 4,
+            "def_interception_tds": 0,
+            "def_interception_yards": 14
+          }
+        }
+      ],
+      "careerChecks": [
+        {
+          "metric": "games",
+          "published": 179,
+          "observedSum": 179,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "def_interceptions",
+          "published": 40,
+          "observedSum": 40,
+          "missingSeasons": 1,
+          "match": true
+        },
+        {
+          "metric": "def_interception_tds",
+          "published": 3,
+          "observedSum": 3,
+          "missingSeasons": 1,
+          "match": true
+        },
+        {
+          "metric": "def_interception_yards",
+          "published": 784,
+          "observedSum": 784,
+          "missingSeasons": 1,
+          "match": true
+        }
+      ],
+      "careerPublished": {
+        "games": 179,
+        "def_interceptions": 40,
+        "def_interception_tds": 3,
+        "def_interception_yards": 784
+      }
+    },
+    {
+      "localResearchId": "rick-upchurch",
+      "name": "Rick Upchurch",
+      "position": "WR",
+      "canonicalPlayerId": null,
+      "sourceUrl": "https://www.nfl.com/players/rick-upchurch/stats/career",
+      "seasonRows": [
+        {
+          "season": 1975,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "receptions": 18,
+            "receiving_yards": 436,
+            "receiving_tds": 2,
+            "carries": 16,
+            "rushing_yards": 97,
+            "rushing_tds": 1,
+            "punt_returns": 27,
+            "punt_return_yards": 312,
+            "punt_return_tds": 0,
+            "kickoff_returns": 40,
+            "kickoff_return_yards": 1084,
+            "kickoff_return_tds": 0
+          }
+        },
+        {
+          "season": 1976,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 13,
+            "receptions": 12,
+            "receiving_yards": 340,
+            "receiving_tds": 1,
+            "carries": 6,
+            "rushing_yards": 71,
+            "rushing_tds": 1,
+            "punt_returns": 39,
+            "punt_return_yards": 536,
+            "punt_return_tds": 4,
+            "kickoff_returns": 22,
+            "kickoff_return_yards": 514,
+            "kickoff_return_tds": 0
+          }
+        },
+        {
+          "season": 1977,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 14,
+            "receptions": 12,
+            "receiving_yards": 245,
+            "receiving_tds": 2,
+            "carries": 1,
+            "rushing_yards": 19,
+            "rushing_tds": 1,
+            "punt_returns": 51,
+            "punt_return_yards": 653,
+            "punt_return_tds": 1,
+            "kickoff_returns": 20,
+            "kickoff_return_yards": 456,
+            "kickoff_return_tds": 0
+          }
+        },
+        {
+          "season": 1978,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 12,
+            "receptions": 17,
+            "receiving_yards": 210,
+            "receiving_tds": 1,
+            "carries": 5,
+            "rushing_yards": 31,
+            "rushing_tds": 0,
+            "punt_returns": 36,
+            "punt_return_yards": 493,
+            "punt_return_tds": 1,
+            "kickoff_returns": 8,
+            "kickoff_return_yards": 222,
+            "kickoff_return_tds": 0
+          }
+        },
+        {
+          "season": 1979,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "receptions": 64,
+            "receiving_yards": 937,
+            "receiving_tds": 7,
+            "carries": 3,
+            "rushing_yards": 17,
+            "rushing_tds": 0,
+            "punt_returns": 30,
+            "punt_return_yards": 304,
+            "punt_return_tds": 0,
+            "kickoff_returns": 5,
+            "kickoff_return_yards": 79,
+            "kickoff_return_tds": 0
+          }
+        },
+        {
+          "season": 1980,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 16,
+            "receptions": 46,
+            "receiving_yards": 605,
+            "receiving_tds": 3,
+            "carries": 5,
+            "rushing_yards": 49,
+            "rushing_tds": 0,
+            "punt_returns": 37,
+            "punt_return_yards": 353,
+            "punt_return_tds": 0,
+            "kickoff_returns": null,
+            "kickoff_return_yards": null,
+            "kickoff_return_tds": null
+          }
+        },
+        {
+          "season": 1981,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 13,
+            "receptions": 32,
+            "receiving_yards": 550,
+            "receiving_tds": 3,
+            "carries": 5,
+            "rushing_yards": 56,
+            "rushing_tds": 0,
+            "punt_returns": 9,
+            "punt_return_yards": 63,
+            "punt_return_tds": 0,
+            "kickoff_returns": null,
+            "kickoff_return_yards": null,
+            "kickoff_return_tds": null
+          }
+        },
+        {
+          "season": 1982,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 9,
+            "receptions": 26,
+            "receiving_yards": 407,
+            "receiving_tds": 3,
+            "carries": 2,
+            "rushing_yards": -10,
+            "rushing_tds": 0,
+            "punt_returns": 15,
+            "punt_return_yards": 242,
+            "punt_return_tds": 2,
+            "kickoff_returns": null,
+            "kickoff_return_yards": null,
+            "kickoff_return_tds": null
+          }
+        },
+        {
+          "season": 1983,
+          "team": "DEN",
+          "league": "NFL",
+          "stats": {
+            "games": 12,
+            "receptions": 40,
+            "receiving_yards": 639,
+            "receiving_tds": 2,
+            "carries": 6,
+            "rushing_yards": 19,
+            "rushing_tds": 0,
+            "punt_returns": 4,
+            "punt_return_yards": 52,
+            "punt_return_tds": 0,
+            "kickoff_returns": null,
+            "kickoff_return_yards": null,
+            "kickoff_return_tds": null
+          }
+        }
+      ],
+      "careerChecks": [
+        {
+          "metric": "games",
+          "published": 119,
+          "observedSum": 119,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "receptions",
+          "published": 267,
+          "observedSum": 267,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "published": 4369,
+          "observedSum": 4369,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "published": 24,
+          "observedSum": 24,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "carries",
+          "published": 49,
+          "observedSum": 49,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "rushing_yards",
+          "published": 349,
+          "observedSum": 349,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "rushing_tds",
+          "published": 3,
+          "observedSum": 3,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "punt_returns",
+          "published": 248,
+          "observedSum": 248,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "punt_return_yards",
+          "published": 3008,
+          "observedSum": 3008,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "punt_return_tds",
+          "published": 8,
+          "observedSum": 8,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "kickoff_returns",
+          "published": 95,
+          "observedSum": 95,
+          "missingSeasons": 4,
+          "match": true
+        },
+        {
+          "metric": "kickoff_return_yards",
+          "published": 2355,
+          "observedSum": 2355,
+          "missingSeasons": 4,
+          "match": true
+        },
+        {
+          "metric": "kickoff_return_tds",
+          "published": 0,
+          "observedSum": 0,
+          "missingSeasons": 4,
+          "match": true
+        }
+      ],
+      "careerPublished": {
+        "games": 119,
+        "receptions": 267,
+        "receiving_yards": 4369,
+        "receiving_tds": 24,
+        "carries": 49,
+        "rushing_yards": 349,
+        "rushing_tds": 3,
+        "punt_returns": 248,
+        "punt_return_yards": 3008,
+        "punt_return_tds": 8,
+        "kickoff_returns": 95,
+        "kickoff_return_yards": 2355,
+        "kickoff_return_tds": 0
+      }
+    }
+  ]
+}

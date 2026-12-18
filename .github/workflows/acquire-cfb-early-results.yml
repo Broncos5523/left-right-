@@ -1,0 +1,25 @@
+name: Acquire early historical college football results
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/acquire-cfb-early-results.py
+      - .github/workflows/acquire-cfb-early-results.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - run: python3 scripts/acquire-cfb-early-results.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cfb-early-results
+          path: cfb-early-results/
+          if-no-files-found: error

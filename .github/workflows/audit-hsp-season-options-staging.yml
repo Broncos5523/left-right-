@@ -1,0 +1,56 @@
+name: Inspect exact HSP playoff season option labels offline
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths: [".github/workflows/audit-hsp-season-options-staging.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: hsp-source-pilot
+          run-id: 49043454937
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: source
+      - run: |
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          from html.parser import HTMLParser
+          p=pathlib.Path("source");m=json.loads((p/"manifest.json").read_text())
+          a=m["assets"][0];b=(p/a["file"]).read_bytes();assert hashlib.sha256(b).hexdigest()==a["sha256"]
+          class Parser(HTMLParser):
+              def __init__(self):super().__init__();self.forms=[];self.form=None;self.select=None;self.option=None
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=="form":self.form={"attributes":a,"selects":[]};self.forms.append(self.form);self.select=None
+                  if tag=="select" and self.form is not None:self.select={"attributes":a,"options":[]};self.form["selects"].append(self.select)
+                  if tag=="option" and self.select is not None:
+                      self.option={"attributes":a,"label":""};self.select["options"].append(self.option)
+              def handle_data(self,data):
+                  if self.option is not None:self.option["label"]+=data
+              def handle_endtag(self,tag):
+                  if tag=="option":self.option=None
+                  if tag=="select":self.select=None;self.option=None
+                  if tag=="form":self.form=None;self.select=None;self.option=None
+          parser=Parser();parser.feed(b.decode(errors="replace"))
+          out=pathlib.Path("options");out.mkdir()
+          for f in parser.forms:
+              for sel in f["selects"]:
+                  for o in sel["options"]:o["label"]=" ".join(o["label"].split())
+          (out/"manifest.json").write_text(json.dumps({"forms":parser.forms,"sourceRun":49043454937},indent=2))
+          for f in parser.forms:
+              for sel in f["selects"]:
+                  print("HSP_OPTIONS",json.dumps({"form":f["attributes"],"select":sel["attributes"],"count":len(sel["options"]),"examples":sel["options"][:6],"1987":[o for o in sel["options"] if any(x in json.dumps(o) for x in ("1987","87-88","1988"))]}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hsp-season-options
+          path: options/
+          if-no-files-found: error

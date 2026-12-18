@@ -1,0 +1,33 @@
+name: Calculate historical baseball game outcomes
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-mlb-game-decisions-staging.py
+      - .github/workflows/build-mlb-game-decisions-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-mlb-game-decisions-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: mlb-retrosheet-daily-staging
+          run-id: 48923912823
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: mlb-retrosheet-daily-staging
+      - run: python3 scripts/build-mlb-game-decisions-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mlb-game-decisions-staging
+          path: mlb-game-decisions-staging/
+          if-no-files-found: error

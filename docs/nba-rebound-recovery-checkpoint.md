@@ -1,0 +1,9 @@
+# NBA rebound source coverage and recovery checkpoint
+
+The complete archived player-row audit (run 48694520771, artifact 16478176629) inspected 1,440,058 rows: 1,172,277 internally consistent rebound identities, 185,524 rows before official component tracking, 82,218 positive-total/zero-components contradictions, and 39 other contradictions. No one-null exact candidate was found. These are all source rows, unlike the earlier leaderboard audit's accepted-game subset (79,453 disputed rows).
+
+The ending years 1974–1983 account for 82,114 of the 82,257 contradictions. The pattern suggests unrecorded components represented by zeros, but the arithmetic alone does not prove whether a total or component is wrong. Preserve raw observations and all quarantine rules.
+
+Independent documentary lead: Sports Reference's detailed data coverage announcement (https://www.sports-reference.com/blog/2019/02/detailed-data-coverage-maps-added-to-basketball-reference/) reports substantially more complete boxes beginning 1983–84. Its 2026 historical discoveries announcement (https://www.sports-reference.com/blog/2026/03/several-dozen-newly-discovered-unofficial-totals-added-to-basketball-reference/) identifies contemporary newspaper reports and the 1973–74 official introduction of offensive/defensive rebounds. These are research leads, not permission to extract or redistribute their databases. Earlier unofficial statistics require separate scope and provenance.
+
+Next: seek permitted contemporary documentary sources or independent season-level totals; match canonical player, team, season, phase and game identity before reviewing any repair. Existing Eoin Moore-derived season totals are not independent evidence for Eoin Moore-derived game observations. NBA Stats totals in the unified archive are preferred for later seasons, not a demonstrated independent source for 1974–1983. No disputed value is changed or promoted.

@@ -1,0 +1,593 @@
+{
+  "schema": "mcsb.nba.early-documentary-game-batch.v1",
+  "seasonEndingYear": 1947,
+  "league": "BAA",
+  "date": "1946-11-02",
+  "phase": "REG",
+  "baseline": {
+    "path": "historical-data/nba-gamebook/seasons/1947/11.json",
+    "blobSha": "4ca2590bba8dc5d84759a3a48abbb377cc21feb1"
+  },
+  "playerIndexBlobSha": "f1d5c2c9ba1e6aa65df05695ae97023f8e495181",
+  "games": [
+    {
+      "id": "0024600002",
+      "away": "BOS",
+      "home": "PRO",
+      "scores": [
+        53,
+        59
+      ],
+      "quarters": [
+        [
+          10,
+          16,
+          14,
+          13
+        ],
+        [
+          14,
+          12,
+          18,
+          15
+        ]
+      ],
+      "fields": [
+        "pts",
+        "fgm",
+        "ftm"
+      ],
+      "sources": [
+        "https://craftednba.com/box-scores/874126",
+        "https://www.statmuse.com/nba/game/11-2-1946-bos-at-pro-4",
+        "https://www.nba.com/game/0024600002"
+      ],
+      "notes": [
+        "CraftedNBA header incorrectly displays Providence 45; its player totals and StatMuse final are 59. StatMuse lists Mel Hirsch with zero points; CraftedNBA says did not play. Participation withheld."
+      ],
+      "rows": [
+        {
+          "name": "Red Wallace",
+          "team": "BOS",
+          "archiveNameMatchCandidates": [],
+          "stats": {
+            "pts": 9,
+            "fgm": 4,
+            "ftm": 1
+          }
+        },
+        {
+          "name": "Virgil Vaughn",
+          "team": "BOS",
+          "archiveNameMatchCandidates": [
+            "78411"
+          ],
+          "stats": {
+            "pts": 8,
+            "fgm": 3,
+            "ftm": 2
+          }
+        },
+        {
+          "name": "Warren Fenley",
+          "team": "BOS",
+          "archiveNameMatchCandidates": [],
+          "stats": {
+            "pts": 8,
+            "fgm": 3,
+            "ftm": 2
+          }
+        },
+        {
+          "name": "Chuck Connors",
+          "team": "BOS",
+          "archiveNameMatchCandidates": [
+            "76432"
+          ],
+          "stats": {
+            "pts": 7,
+            "fgm": 3,
+            "ftm": 1
+          }
+        },
+        {
+          "name": "Connie Simmons",
+          "team": "BOS",
+          "archiveNameMatchCandidates": [
+            "78153"
+          ],
+          "stats": {
+            "pts": 6,
+            "fgm": 3,
+            "ftm": 0
+          }
+        },
+        {
+          "name": "Wyndol Gray",
+          "team": "BOS",
+          "archiveNameMatchCandidates": [
+            "76863"
+          ],
+          "stats": {
+            "pts": 5,
+            "fgm": 2,
+            "ftm": 1
+          }
+        },
+        {
+          "name": "Johnny Simmons",
+          "team": "BOS",
+          "archiveNameMatchCandidates": [
+            "78154"
+          ],
+          "stats": {
+            "pts": 4,
+            "fgm": 1,
+            "ftm": 2
+          }
+        },
+        {
+          "name": "Al Brightman",
+          "team": "BOS",
+          "archiveNameMatchCandidates": [
+            "76254"
+          ],
+          "stats": {
+            "pts": 2,
+            "fgm": 1,
+            "ftm": 0
+          }
+        },
+        {
+          "name": "Art Spector",
+          "team": "BOS",
+          "archiveNameMatchCandidates": [
+            "78226"
+          ],
+          "stats": {
+            "pts": 2,
+            "fgm": 1,
+            "ftm": 0
+          }
+        },
+        {
+          "name": "Tony Kappen",
+          "team": "BOS",
+          "archiveNameMatchCandidates": [
+            "77222"
+          ],
+          "stats": {
+            "pts": 2,
+            "fgm": 0,
+            "ftm": 2
+          }
+        },
+        {
+          "name": "Dino Martin",
+          "team": "PRO",
+          "archiveNameMatchCandidates": [],
+          "stats": {
+            "pts": 18,
+            "fgm": 7,
+            "ftm": 4
+          }
+        },
+        {
+          "name": "Earl Shannon",
+          "team": "PRO",
+          "archiveNameMatchCandidates": [
+            "78123"
+          ],
+          "stats": {
+            "pts": 15,
+            "fgm": 6,
+            "ftm": 3
+          }
+        },
+        {
+          "name": "Tom Callahan",
+          "team": "PRO",
+          "archiveNameMatchCandidates": [
+            "76333"
+          ],
+          "stats": {
+            "pts": 7,
+            "fgm": 2,
+            "ftm": 3
+          }
+        },
+        {
+          "name": "George Mearns",
+          "team": "PRO",
+          "archiveNameMatchCandidates": [
+            "77568"
+          ],
+          "stats": {
+            "pts": 7,
+            "fgm": 2,
+            "ftm": 3
+          }
+        },
+        {
+          "name": "Ernie Calverley",
+          "team": "PRO",
+          "archiveNameMatchCandidates": [
+            "76335"
+          ],
+          "stats": {
+            "pts": 5,
+            "fgm": 2,
+            "ftm": 1
+          }
+        },
+        {
+          "name": "Pop Goodwin",
+          "team": "PRO",
+          "archiveNameMatchCandidates": [],
+          "stats": {
+            "pts": 5,
+            "fgm": 1,
+            "ftm": 3
+          }
+        },
+        {
+          "name": "Bob Shea",
+          "team": "PRO",
+          "archiveNameMatchCandidates": [
+            "78130"
+          ],
+          "stats": {
+            "pts": 2,
+            "fgm": 1,
+            "ftm": 0
+          }
+        }
+      ],
+      "teamPlayerSums": {
+        "BOS": {
+          "pts": 53,
+          "fgm": 21,
+          "ftm": 11
+        },
+        "PRO": {
+          "pts": 59,
+          "fgm": 21,
+          "ftm": 17
+        }
+      }
+    },
+    {
+      "id": "0024600003",
+      "away": "PIT",
+      "home": "STB",
+      "scores": [
+        51,
+        56
+      ],
+      "quarters": [
+        [
+          5,
+          15,
+          17,
+          14
+        ],
+        [
+          16,
+          16,
+          18,
+          6
+        ]
+      ],
+      "fields": [
+        "pts",
+        "fgm",
+        "fga",
+        "ftm",
+        "pf"
+      ],
+      "sources": [
+        "https://craftednba.com/box-scores/874127",
+        "https://www.statmuse.com/nba/game/11-2-1946-pit-at-stl-5",
+        "https://www.nba.com/game/pit-vs-bom-0024600003/box-score"
+      ],
+      "notes": [
+        "Stan Noszka listed as DNP by CraftedNBA and with one foul by StatMuse. Excluded pending review. Deb Smith and Aubrey Davis listed with zero rows by StatMuse and DNP by CraftedNBA; participation not inferred. FTA not documented except Mihalik; no general zero assumptions."
+      ],
+      "rows": [
+        {
+          "name": "Harry Zeller",
+          "team": "PIT",
+          "archiveNameMatchCandidates": [],
+          "stats": {
+            "pts": 10,
+            "fgm": 2,
+            "fga": 6,
+            "ftm": 6,
+            "pf": 2
+          }
+        },
+        {
+          "name": "John Abramovic",
+          "team": "PIT",
+          "archiveNameMatchCandidates": [
+            "76007"
+          ],
+          "stats": {
+            "pts": 8,
+            "fgm": 2,
+            "fga": 13,
+            "ftm": 4,
+            "pf": 4
+          }
+        },
+        {
+          "name": "Press Maravich",
+          "team": "PIT",
+          "archiveNameMatchCandidates": [],
+          "stats": {
+            "pts": 8,
+            "fgm": 4,
+            "fga": 17,
+            "ftm": 0,
+            "pf": 3
+          }
+        },
+        {
+          "name": "John Mills",
+          "team": "PIT",
+          "archiveNameMatchCandidates": [
+            "77606"
+          ],
+          "stats": {
+            "pts": 6,
+            "fgm": 2,
+            "fga": 6,
+            "ftm": 2,
+            "pf": 4
+          }
+        },
+        {
+          "name": "Moe Becker",
+          "team": "PIT",
+          "archiveNameMatchCandidates": [
+            "76137"
+          ],
+          "stats": {
+            "pts": 5,
+            "fgm": 2,
+            "fga": 13,
+            "ftm": 1,
+            "pf": 3
+          }
+        },
+        {
+          "name": "Nat Frankel",
+          "team": "PIT",
+          "archiveNameMatchCandidates": [
+            "76749"
+          ],
+          "stats": {
+            "pts": 5,
+            "fgm": 0,
+            "fga": 6,
+            "ftm": 5,
+            "pf": 0
+          }
+        },
+        {
+          "name": "Red Mihalik",
+          "team": "PIT",
+          "archiveNameMatchCandidates": [],
+          "stats": {
+            "pts": 4,
+            "fgm": 2,
+            "fga": 3,
+            "ftm": 0,
+            "pf": 3
+          }
+        },
+        {
+          "name": "Walt Miller",
+          "team": "PIT",
+          "archiveNameMatchCandidates": [
+            "77604"
+          ],
+          "stats": {
+            "pts": 3,
+            "fgm": 1,
+            "fga": 1,
+            "ftm": 1,
+            "pf": 2
+          }
+        },
+        {
+          "name": "Michael Bytzura",
+          "team": "PIT",
+          "archiveNameMatchCandidates": [],
+          "stats": {
+            "pts": 2,
+            "fgm": 1,
+            "fga": 6,
+            "ftm": 0,
+            "pf": 0
+          }
+        },
+        {
+          "name": "Ed Melvin",
+          "team": "PIT",
+          "archiveNameMatchCandidates": [
+            "77577"
+          ],
+          "stats": {
+            "pts": 0,
+            "fgm": 0,
+            "fga": 1,
+            "ftm": 0,
+            "pf": 3
+          }
+        },
+        {
+          "name": "Don Putman",
+          "team": "STB",
+          "archiveNameMatchCandidates": [
+            "77891"
+          ],
+          "stats": {
+            "pts": 12,
+            "fgm": 5,
+            "fga": 13,
+            "ftm": 2,
+            "pf": 0
+          }
+        },
+        {
+          "name": "John Logan",
+          "team": "STB",
+          "archiveNameMatchCandidates": [],
+          "stats": {
+            "pts": 12,
+            "fgm": 4,
+            "fga": 9,
+            "ftm": 4,
+            "pf": 5
+          }
+        },
+        {
+          "name": "John Barr",
+          "team": "STB",
+          "archiveNameMatchCandidates": [
+            "76111"
+          ],
+          "stats": {
+            "pts": 10,
+            "fgm": 4,
+            "fga": 10,
+            "ftm": 2,
+            "pf": 5
+          }
+        },
+        {
+          "name": "Fred Jacobs",
+          "team": "STB",
+          "archiveNameMatchCandidates": [],
+          "stats": {
+            "pts": 10,
+            "fgm": 4,
+            "fga": 6,
+            "ftm": 2,
+            "pf": 3
+          }
+        },
+        {
+          "name": "Don Martin",
+          "team": "STB",
+          "archiveNameMatchCandidates": [
+            "77473"
+          ],
+          "stats": {
+            "pts": 7,
+            "fgm": 2,
+            "fga": 4,
+            "ftm": 3,
+            "pf": 2
+          }
+        },
+        {
+          "name": "Cecil Hankins",
+          "team": "STB",
+          "archiveNameMatchCandidates": [
+            "76935"
+          ],
+          "stats": {
+            "pts": 3,
+            "fgm": 1,
+            "fga": 5,
+            "ftm": 1,
+            "pf": 0
+          }
+        },
+        {
+          "name": "George Munroe",
+          "team": "STB",
+          "archiveNameMatchCandidates": [
+            "77665"
+          ],
+          "stats": {
+            "pts": 1,
+            "fgm": 0,
+            "fga": 3,
+            "ftm": 1,
+            "pf": 0
+          }
+        },
+        {
+          "name": "Giff Roux",
+          "team": "STB",
+          "archiveNameMatchCandidates": [
+            "78026"
+          ],
+          "stats": {
+            "pts": 1,
+            "fgm": 0,
+            "fga": 2,
+            "ftm": 1,
+            "pf": 0
+          }
+        },
+        {
+          "name": "Herschel Baltimore",
+          "team": "STB",
+          "archiveNameMatchCandidates": [
+            "76092"
+          ],
+          "stats": {
+            "pts": 0,
+            "fgm": 0,
+            "fga": 2,
+            "ftm": 0,
+            "pf": 2
+          }
+        },
+        {
+          "name": "Bob Doll",
+          "team": "STB",
+          "archiveNameMatchCandidates": [
+            "76582"
+          ],
+          "stats": {
+            "pts": 0,
+            "fgm": 0,
+            "fga": 5,
+            "ftm": 0,
+            "pf": 4
+          }
+        }
+      ],
+      "teamPlayerSums": {
+        "PIT": {
+          "pts": 51,
+          "fgm": 16,
+          "fga": 72,
+          "ftm": 19,
+          "pf": 24
+        },
+        "STB": {
+          "pts": 56,
+          "fgm": 20,
+          "fga": 59,
+          "ftm": 16,
+          "pf": 21
+        }
+      }
+    }
+  ],
+  "validation": {
+    "games": 2,
+    "playerRows": 37,
+    "numericPlayerValues": 151,
+    "scoreChecks": 4,
+    "quarterSumChecks": 4
+  },
+  "productionPromotionAllowed": false,
+  "policy": "Source-native team labels and exact normalized archive name candidates only; no canonical ID claims. Both games absent from original month by ID; reconcile with staged schedule before any union. No source independence or reuse clearance claimed; missing metrics stay unknown."
+}

@@ -1,0 +1,725 @@
+{
+  "schema": 1,
+  "season": 2020,
+  "classification": "dual_official_school_boxscore_agreement_offense",
+  "gameIdentitySource": "verified-spring-2021-results.json",
+  "teamTotalsSource": "verified-spring-2021-team-facts.json",
+  "sources": {
+    "ncaaf-doc-2021-02-21-nmsu-tarleton": [
+      "https://nmstatesports.com/sports/football/stats/2020-21/tarleton-state/boxscore/10063",
+      "https://tarletonsports.com/sports/football/stats/2020/new-mexico-state-university/boxscore/5502"
+    ],
+    "ncaaf-doc-2021-03-07-nmsu-dixie": [
+      "https://nmstatesports.com/sports/football/stats/2020-21/dixie-state/boxscore/10064",
+      "https://utahtechtrailblazers.com/sports/football/stats/2020/new-mexico-state/boxscore/7778"
+    ]
+  },
+  "rows": [
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Cameron Burston",
+      "canonicalPlayerId": null,
+      "stats": {
+        "pass": {
+          "completions": 15,
+          "attempts": 29,
+          "yards": 252,
+          "touchdowns": 2,
+          "interceptions": 0,
+          "long": 86,
+          "sacksTaken": 2
+        },
+        "rush": {
+          "attempts": 4,
+          "gain": 91,
+          "loss": 12,
+          "yards": 79,
+          "touchdowns": 2,
+          "long": 70
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Derrel Kelley III",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rush": {
+          "attempts": 10,
+          "gain": 60,
+          "loss": 0,
+          "yards": 60,
+          "touchdowns": 0,
+          "long": 13
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Ryheem Skinner",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rush": {
+          "attempts": 17,
+          "gain": 65,
+          "loss": 10,
+          "yards": 55,
+          "touchdowns": 0,
+          "long": 18
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Deangelo Rosemond",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rush": {
+          "attempts": 14,
+          "gain": 51,
+          "loss": 2,
+          "yards": 49,
+          "touchdowns": 1,
+          "long": 14
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Braelon Bridges",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rush": {
+          "attempts": 1,
+          "gain": 6,
+          "loss": 0,
+          "yards": 6,
+          "touchdowns": 0,
+          "long": 6
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Bowie Franks",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rush": {
+          "attempts": 4,
+          "gain": 2,
+          "loss": 2,
+          "yards": 0,
+          "touchdowns": 0,
+          "long": 2
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Gabe Douglas",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 7,
+          "yards": 190,
+          "touchdowns": 2,
+          "long": 86
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Antwoine Ware",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 3,
+          "yards": 33,
+          "touchdowns": 0,
+          "long": 22
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Darius Cooper",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 1,
+          "yards": 11,
+          "touchdowns": 0,
+          "long": 11
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "J.F. Thomas",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 1,
+          "yards": 10,
+          "touchdowns": 0,
+          "long": 10
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Dray Roberson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 3,
+          "yards": 8,
+          "touchdowns": 0,
+          "long": 5
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Jonah Johnson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "pass": {
+          "completions": 17,
+          "attempts": 31,
+          "yards": 187,
+          "touchdowns": 1,
+          "interceptions": 3,
+          "long": 34,
+          "sacksTaken": 2
+        },
+        "rush": {
+          "attempts": 8,
+          "gain": 27,
+          "loss": 16,
+          "yards": 11,
+          "touchdowns": 0,
+          "long": 11
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Juwaun Price",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rush": {
+          "attempts": 14,
+          "gain": 57,
+          "loss": 26,
+          "yards": 31,
+          "touchdowns": 0,
+          "long": 10
+        },
+        "rec": {
+          "receptions": 2,
+          "yards": -1,
+          "touchdowns": 0,
+          "long": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Eli Anderson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rush": {
+          "attempts": 5,
+          "gain": 12,
+          "loss": 0,
+          "yards": 12,
+          "touchdowns": 0,
+          "long": 4
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Terrell Warner",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 5,
+          "yards": 77,
+          "touchdowns": 0,
+          "long": 34
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Robert Downs III",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 5,
+          "yards": 53,
+          "touchdowns": 1,
+          "long": 27
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Cole Harrity",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 3,
+          "yards": 31,
+          "touchdowns": 0,
+          "long": 16
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Andre Bodison",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 1,
+          "yards": 22,
+          "touchdowns": 0,
+          "long": 22
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Isaiah Garcia-Castaneda",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 1,
+          "yards": 5,
+          "touchdowns": 0,
+          "long": 5
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Kody Wilstead",
+      "canonicalPlayerId": null,
+      "stats": {
+        "pass": {
+          "completions": 26,
+          "attempts": 38,
+          "yards": 373,
+          "touchdowns": 2,
+          "interceptions": 0,
+          "long": 75,
+          "sacksTaken": 2
+        },
+        "rush": {
+          "attempts": 10,
+          "gain": 39,
+          "loss": 10,
+          "yards": 29,
+          "touchdowns": 1,
+          "long": 17
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Quali Conley",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rush": {
+          "attempts": 11,
+          "gain": 84,
+          "loss": 3,
+          "yards": 81,
+          "touchdowns": 1,
+          "long": 43
+        },
+        "rec": {
+          "receptions": 4,
+          "yards": 98,
+          "touchdowns": 1,
+          "long": 75
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Jalen Powell",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 6,
+          "yards": 104,
+          "touchdowns": 1,
+          "long": 65
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Malcolm Ross-Turner",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 4,
+          "yards": 61,
+          "touchdowns": 0,
+          "long": 33
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Deven Osborne",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 4,
+          "yards": 53,
+          "touchdowns": 0,
+          "long": 24
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Chase Hess",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 4,
+          "yards": 49,
+          "touchdowns": 0,
+          "long": 19
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "David Fisher",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 1,
+          "yards": 13,
+          "touchdowns": 0,
+          "long": 13
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Emoni Karriem-Lewis",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 1,
+          "yards": 0,
+          "touchdowns": 0,
+          "long": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Nick Floyd",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 2,
+          "yards": -5,
+          "touchdowns": 0,
+          "long": 1
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Jonah Johnson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "pass": {
+          "completions": 19,
+          "attempts": 29,
+          "yards": 171,
+          "touchdowns": 0,
+          "interceptions": 0,
+          "long": 23,
+          "sacksTaken": 1
+        },
+        "rush": {
+          "attempts": 11,
+          "gain": 64,
+          "loss": 11,
+          "yards": 53,
+          "touchdowns": 2,
+          "long": 18
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Weston Eget",
+      "canonicalPlayerId": null,
+      "stats": {
+        "pass": {
+          "completions": 6,
+          "attempts": 8,
+          "yards": 61,
+          "touchdowns": 1,
+          "interceptions": 0,
+          "long": 20,
+          "sacksTaken": 0
+        },
+        "rush": {
+          "attempts": 5,
+          "gain": 28,
+          "loss": 2,
+          "yards": 26,
+          "touchdowns": 0,
+          "long": 21
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Juwaun Price",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rush": {
+          "attempts": 19,
+          "gain": 172,
+          "loss": 7,
+          "yards": 165,
+          "touchdowns": 1,
+          "long": 67
+        },
+        "rec": {
+          "receptions": 3,
+          "yards": 8,
+          "touchdowns": 0,
+          "long": 10
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Alex Escobar",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rush": {
+          "attempts": 14,
+          "gain": 83,
+          "loss": 2,
+          "yards": 81,
+          "touchdowns": 0,
+          "long": 27
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Larenzo McMillan",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rush": {
+          "attempts": 2,
+          "gain": 4,
+          "loss": 0,
+          "yards": 4,
+          "touchdowns": 0,
+          "long": 3
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Isaiah Garcia-Castaneda",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 4,
+          "yards": 56,
+          "touchdowns": 0,
+          "long": 23
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Andre Bodison",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 4,
+          "yards": 36,
+          "touchdowns": 1,
+          "long": 20
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Cole Harrity",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 3,
+          "yards": 36,
+          "touchdowns": 0,
+          "long": 18
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Terrell Warner",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 3,
+          "yards": 28,
+          "touchdowns": 0,
+          "long": 14
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Lawrence Dixon",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 4,
+          "yards": 28,
+          "touchdowns": 0,
+          "long": 11
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Jared Wyatt",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 3,
+          "yards": 26,
+          "touchdowns": 0,
+          "long": 11
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Sol Rascon",
+      "canonicalPlayerId": null,
+      "stats": {
+        "rec": {
+          "receptions": 1,
+          "yards": 14,
+          "touchdowns": 0,
+          "long": 14
+        }
+      }
+    }
+  ],
+  "validation": [
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "passingTotalsMatch": true,
+      "rushingTotalsMatch": true,
+      "receivingTotalsMatch": true,
+      "rows": 11
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "passingTotalsMatch": true,
+      "rushingTotalsMatch": true,
+      "receivingTotalsMatch": true,
+      "rows": 8
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "passingTotalsMatch": true,
+      "rushingTotalsMatch": true,
+      "receivingTotalsMatch": true,
+      "rows": 9
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "passingTotalsMatch": true,
+      "rushingTotalsMatch": true,
+      "receivingTotalsMatch": true,
+      "rows": 12
+    }
+  ],
+  "playerGameRows": 40,
+  "categoryRows": 48,
+  "numericValues": 239,
+  "coverage": {
+    "passing": "matched all listed passing participants",
+    "rushing": "matched rows with attempts; explicit zero-attempt source-only rows excluded",
+    "receiving": "matched rows with receptions; zero-reception source-only rows excluded",
+    "defense": "not imported",
+    "specialTeams": "not imported"
+  },
+  "identityNotes": [
+    "Juwaun Price appears as Juwuan in one source",
+    "Larenzo McMillan appears truncated in opposing box score",
+    "Isaiah Garcia-Castaneda and Robert Downs III also appear truncated in opposing box scores"
+  ],
+  "productionPromotionAllowed": false,
+  "policy": "Selected factual numeric observations; no implied zeros for absent categories. Canonical game and player identity reconciliation required before production use."
+}

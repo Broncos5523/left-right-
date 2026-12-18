@@ -1,0 +1,36 @@
+name: Audit NBA and BAA early game identity candidates
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/audit-nba-early-schedule.py
+      - .github/workflows/audit-nba-early-schedule.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/audit-nba-early-schedule.py
+            historical-data/nba-gamebook/manifest.json
+            historical-data/nba-gamebook/seasons/1947
+            historical-data/nba-gamebook/seasons/1948
+            historical-data/nba-gamebook/seasons/1949
+            historical-data/nba-gamebook/seasons/1950
+            historical-data/nba-gamebook/seasons/1951
+            historical-data/nba-gamebook/seasons/1952
+            historical-data/nba-gamebook/seasons/1953
+            historical-data/nba-gamebook/seasons/1954
+      - run: python3 scripts/audit-nba-early-schedule.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nba-early-schedule-audit
+          path: nba-early-schedule-audit/
+          if-no-files-found: error

@@ -1,0 +1,31 @@
+name: Stage NFL historical team game statistics
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-nfl-team-game-staging.py
+      - .github/workflows/build-nfl-team-game-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-nfl-team-game-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyarrow==19.0.1
+      - run: python scripts/build-nfl-team-game-staging.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nfl-team-game-staging
+          path: nfl-team-game-staging/
+          if-no-files-found: error

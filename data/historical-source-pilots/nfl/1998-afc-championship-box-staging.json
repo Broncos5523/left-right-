@@ -1,0 +1,854 @@
+{
+  "schema": "mcsb.nfl.historical-postseason-box-staging.v1",
+  "status": "source_review_staging",
+  "officialRecordEligible": false,
+  "productionIntegrated": false,
+  "notes": [
+    "Selected numeric facts from directly inspected box-score tables, not a full box score. No source prose copied. Previously staged player lines may overlap. No canonical IDs inferred. Tackles, kicking attempts and other missing categories not inferred. Denver team punt count includes one blocked punt excluded from individual punt count. Source reuse review pending."
+  ],
+  "counts": {
+    "games": 1,
+    "playerRows": 27,
+    "playerValues": 154,
+    "teamValues": 52,
+    "checksPassed": 52
+  },
+  "games": [
+    {
+      "gameId": "early-1999-01-17-DEN-NYJ",
+      "season": 1998,
+      "date": "1999-01-17",
+      "phase": "POST",
+      "round": "AFC Championship",
+      "sourceUrl": "https://profootballarchives.com/nflboxscores2/1998nfl249.html",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "players": [
+        {
+          "team": "NYJ",
+          "name": "Curtis Martin",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 13,
+            "rushing_yards": 14,
+            "rushing_long": 4,
+            "rushing_tds": 1,
+            "receptions": 4,
+            "receiving_yards": 39,
+            "receiving_long": 27,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "DEN",
+          "name": "Terrell Davis",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 32,
+            "rushing_yards": 167,
+            "rushing_long": 31,
+            "rushing_tds": 1,
+            "receptions": 1,
+            "receiving_yards": 12,
+            "receiving_long": 12,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "DEN",
+          "name": "John Elway",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 3,
+            "rushing_yards": 13,
+            "rushing_long": 9,
+            "rushing_tds": 0,
+            "attempts": 34,
+            "completions": 13,
+            "passing_interceptions": 0,
+            "passing_yards": 173,
+            "passing_long": 47,
+            "passing_tds": 1,
+            "sacks_taken": 3,
+            "sack_yards_lost": 20,
+            "passer_rating": 65
+          }
+        },
+        {
+          "team": "DEN",
+          "name": "Derek Loville",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 2,
+            "rushing_yards": 7,
+            "rushing_long": 4,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "team": "DEN",
+          "name": "Tom Rouen",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": -9,
+            "rushing_long": -9,
+            "rushing_tds": 0,
+            "punts": 7,
+            "punting_yards": 317,
+            "punting_long": 59,
+            "punting_touchbacks": 0,
+            "punts_inside_20": 3,
+            "punts_blocked": 1
+          }
+        },
+        {
+          "team": "NYJ",
+          "name": "Vinny Testaverde",
+          "canonicalPlayerId": null,
+          "stats": {
+            "attempts": 52,
+            "completions": 31,
+            "passing_interceptions": 2,
+            "passing_yards": 356,
+            "passing_long": 28,
+            "passing_tds": 0,
+            "sacks_taken": 0,
+            "sack_yards_lost": 0,
+            "passer_rating": 64.3
+          }
+        },
+        {
+          "team": "NYJ",
+          "name": "Wayne Chrebet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 8,
+            "receiving_yards": 121,
+            "receiving_long": 28,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "NYJ",
+          "name": "Keyshawn Johnson",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 7,
+            "receiving_yards": 73,
+            "receiving_long": 25,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "NYJ",
+          "name": "Dedric Ward",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 61,
+            "receiving_long": 26,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "NYJ",
+          "name": "Keith Byars",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 33,
+            "receiving_long": 19,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "NYJ",
+          "name": "Kyle Brady",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 11,
+            "receiving_long": 8,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "NYJ",
+          "name": "Alex Van Dyke",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 16,
+            "receiving_long": 16,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "NYJ",
+          "name": "Dave Meggett",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 2,
+            "receiving_long": 2,
+            "receiving_tds": 0,
+            "punt_returns": 3,
+            "punt_return_fair_catches": 0,
+            "punt_return_yards": 43,
+            "punt_return_long": 33,
+            "punt_return_tds": 0,
+            "kickoff_returns": 3,
+            "kickoff_return_fair_catches": 0,
+            "kickoff_return_yards": 32,
+            "kickoff_return_long": 16,
+            "kickoff_return_tds": 0
+          }
+        },
+        {
+          "team": "DEN",
+          "name": "Ed McCaffrey",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 66,
+            "receiving_long": 47,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "DEN",
+          "name": "Rod Smith",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 37,
+            "receiving_long": 15,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "DEN",
+          "name": "Byron Chamberlain",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 26,
+            "receiving_long": 13,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "DEN",
+          "name": "Shannon Sharpe",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 14,
+            "receiving_long": 8,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "DEN",
+          "name": "Howard Griffith",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 11,
+            "receiving_long": 11,
+            "receiving_tds": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "name": "Dwayne Carswell",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 7,
+            "receiving_long": 7,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "DEN",
+          "name": "Darrien Gordon",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 2,
+            "interception_return_yards": 48,
+            "interception_return_long": 30,
+            "interception_return_tds": 0,
+            "punt_returns": 5,
+            "punt_return_fair_catches": 0,
+            "punt_return_yards": 79,
+            "punt_return_long": 36,
+            "punt_return_tds": 0
+          }
+        },
+        {
+          "team": "NYJ",
+          "name": "John Kidd",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punts": 7,
+            "punting_yards": 335,
+            "punting_long": 53,
+            "punting_touchbacks": 0,
+            "punts_inside_20": 3,
+            "punts_blocked": 0
+          }
+        },
+        {
+          "team": "NYJ",
+          "name": "John Hall",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoffs": 2,
+            "kickoff_yards": 137,
+            "kickoff_touchbacks": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "name": "Jason Elam",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoffs": 6,
+            "kickoff_yards": 341,
+            "kickoff_touchbacks": 1
+          }
+        },
+        {
+          "team": "NYJ",
+          "name": "Bobby Hamilton",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 1,
+            "kickoff_return_fair_catches": 0,
+            "kickoff_return_yards": 14,
+            "kickoff_return_long": 14,
+            "kickoff_return_tds": 0
+          }
+        },
+        {
+          "team": "NYJ",
+          "name": "James Farrior",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 1,
+            "kickoff_return_fair_catches": 0,
+            "kickoff_return_yards": 0,
+            "kickoff_return_long": 0,
+            "kickoff_return_tds": 0,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 3
+          }
+        },
+        {
+          "team": "DEN",
+          "name": "Vaughn Hebron",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 1,
+            "kickoff_return_fair_catches": 0,
+            "kickoff_return_yards": 28,
+            "kickoff_return_long": 28,
+            "kickoff_return_tds": 0
+          }
+        },
+        {
+          "team": "NYJ",
+          "name": "Chad Cascadden",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 2,
+            "defensive_sack_yards": 17
+          }
+        }
+      ],
+      "teams": [
+        {
+          "team": "NYJ",
+          "stats": {
+            "carries": 13,
+            "rushing_yards": 14,
+            "rushing_tds": 1,
+            "attempts": 52,
+            "completions": 31,
+            "passing_yards": 356,
+            "passing_interceptions": 2,
+            "passing_tds": 0,
+            "sacks_taken": 0,
+            "sack_yards_lost": 0,
+            "receptions": 31,
+            "receiving_yards": 356,
+            "receiving_tds": 0,
+            "defensive_interceptions": 0,
+            "interception_return_yards": 0,
+            "punts": 7,
+            "punting_yards": 335,
+            "punt_returns": 3,
+            "punt_return_yards": 43,
+            "kickoffs": 2,
+            "kickoff_yards": 137,
+            "kickoff_touchbacks": 1,
+            "kickoff_returns": 5,
+            "kickoff_return_yards": 46,
+            "defensive_sacks": 3,
+            "defensive_sack_yards": 20
+          }
+        },
+        {
+          "team": "DEN",
+          "stats": {
+            "carries": 38,
+            "rushing_yards": 178,
+            "rushing_tds": 1,
+            "attempts": 34,
+            "completions": 13,
+            "passing_yards": 173,
+            "passing_interceptions": 0,
+            "passing_tds": 1,
+            "sacks_taken": 3,
+            "sack_yards_lost": 20,
+            "receptions": 13,
+            "receiving_yards": 173,
+            "receiving_tds": 1,
+            "defensive_interceptions": 2,
+            "interception_return_yards": 48,
+            "punts": 8,
+            "punting_yards": 317,
+            "punt_returns": 5,
+            "punt_return_yards": 79,
+            "kickoffs": 6,
+            "kickoff_yards": 341,
+            "kickoff_touchbacks": 1,
+            "kickoff_returns": 1,
+            "kickoff_return_yards": 28,
+            "defensive_sacks": 0,
+            "defensive_sack_yards": 0
+          }
+        }
+      ],
+      "checks": [
+        {
+          "team": "NYJ",
+          "metric": "carries",
+          "expected": 13,
+          "observed": 13,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "rushing_yards",
+          "expected": 14,
+          "observed": 14,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "rushing_tds",
+          "expected": 1,
+          "observed": 1,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "attempts",
+          "expected": 52,
+          "observed": 52,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "completions",
+          "expected": 31,
+          "observed": 31,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "passing_yards",
+          "expected": 356,
+          "observed": 356,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "passing_interceptions",
+          "expected": 2,
+          "observed": 2,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "passing_tds",
+          "expected": 0,
+          "observed": 0,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "sacks_taken",
+          "expected": 0,
+          "observed": 0,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "sack_yards_lost",
+          "expected": 0,
+          "observed": 0,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "receptions",
+          "expected": 31,
+          "observed": 31,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "receiving_yards",
+          "expected": 356,
+          "observed": 356,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "receiving_tds",
+          "expected": 0,
+          "observed": 0,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "defensive_interceptions",
+          "expected": 0,
+          "observed": 0,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "interception_return_yards",
+          "expected": 0,
+          "observed": 0,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "punts",
+          "expected": 7,
+          "observed": 7,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "punting_yards",
+          "expected": 335,
+          "observed": 335,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "punt_returns",
+          "expected": 3,
+          "observed": 3,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "punt_return_yards",
+          "expected": 43,
+          "observed": 43,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "kickoffs",
+          "expected": 2,
+          "observed": 2,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "kickoff_yards",
+          "expected": 137,
+          "observed": 137,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "kickoff_touchbacks",
+          "expected": 1,
+          "observed": 1,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "kickoff_returns",
+          "expected": 5,
+          "observed": 5,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "kickoff_return_yards",
+          "expected": 46,
+          "observed": 46,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "defensive_sacks",
+          "expected": 3,
+          "observed": 3,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "defensive_sack_yards",
+          "expected": 20,
+          "observed": 20,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "carries",
+          "expected": 38,
+          "observed": 38,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "rushing_yards",
+          "expected": 178,
+          "observed": 178,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "rushing_tds",
+          "expected": 1,
+          "observed": 1,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "attempts",
+          "expected": 34,
+          "observed": 34,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "completions",
+          "expected": 13,
+          "observed": 13,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "passing_yards",
+          "expected": 173,
+          "observed": 173,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "passing_interceptions",
+          "expected": 0,
+          "observed": 0,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "passing_tds",
+          "expected": 1,
+          "observed": 1,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "sacks_taken",
+          "expected": 3,
+          "observed": 3,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "sack_yards_lost",
+          "expected": 20,
+          "observed": 20,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "receptions",
+          "expected": 13,
+          "observed": 13,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "receiving_yards",
+          "expected": 173,
+          "observed": 173,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "receiving_tds",
+          "expected": 1,
+          "observed": 1,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "defensive_interceptions",
+          "expected": 2,
+          "observed": 2,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "interception_return_yards",
+          "expected": 48,
+          "observed": 48,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "punts",
+          "expected": 8,
+          "observed": 7,
+          "adjustment": 1,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "punting_yards",
+          "expected": 317,
+          "observed": 317,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "punt_returns",
+          "expected": 5,
+          "observed": 5,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "punt_return_yards",
+          "expected": 79,
+          "observed": 79,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "kickoffs",
+          "expected": 6,
+          "observed": 6,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "kickoff_yards",
+          "expected": 341,
+          "observed": 341,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "kickoff_touchbacks",
+          "expected": 1,
+          "observed": 1,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "kickoff_returns",
+          "expected": 1,
+          "observed": 1,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "kickoff_return_yards",
+          "expected": 28,
+          "observed": 28,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "defensive_sacks",
+          "expected": 0,
+          "observed": 0,
+          "adjustment": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "defensive_sack_yards",
+          "expected": 0,
+          "observed": 0,
+          "adjustment": 0,
+          "match": true
+        }
+      ]
+    }
+  ]
+}

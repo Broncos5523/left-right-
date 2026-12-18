@@ -1,0 +1,2094 @@
+{
+  "schema": "mcsb.nfl.historical-postseason-box-staging.v1",
+  "status": "source_review_staging",
+  "officialRecordEligible": false,
+  "productionIntegrated": false,
+  "notes": [
+    "Selected individual passing, rushing and receiving numeric facts from inspected pages. No source prose copied. No missing stats inferred; player identity and reuse review pending. Archive pages 245 and 246 have mismatched score or team-total sections; those sections excluded. Arithmetic reconciliation does not certify accuracy."
+  ],
+  "counts": {
+    "games": 5,
+    "playerRows": 85,
+    "playerValues": 506,
+    "teamValues": 78,
+    "checksPassed": 108,
+    "checksFailed": 0
+  },
+  "games": [
+    {
+      "gameId": "early-1999-01-09-ATL-SF",
+      "season": 1998,
+      "date": "1999-01-09",
+      "phase": "POST",
+      "round": "NFC Divisional",
+      "sourceUrl": "https://www.profootballarchives.com/nflboxscores2/1998nfl245.html",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "players": [
+        {
+          "team": "SF",
+          "name": "Steve Young",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 6,
+            "rushing_yards": 28,
+            "rushing_long": 8,
+            "rushing_tds": 1,
+            "attempts": 37,
+            "completions": 23,
+            "passing_interceptions": 3,
+            "passing_yards": 289,
+            "passing_long": 38,
+            "passing_tds": 1,
+            "sacks_taken": 1,
+            "sack_yards_lost": 1,
+            "passer_rating": 61.7
+          }
+        },
+        {
+          "team": "SF",
+          "name": "Terry Kirby",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 9,
+            "rushing_yards": 22,
+            "rushing_long": 6,
+            "rushing_tds": 0,
+            "receptions": 2,
+            "receiving_yards": 7,
+            "receiving_long": 4,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "SF",
+          "name": "Garrison Hearst",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 7,
+            "rushing_long": 7,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "team": "SF",
+          "name": "Marc Edwards",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 3,
+            "rushing_yards": 4,
+            "rushing_long": 4,
+            "rushing_tds": 0,
+            "receptions": 2,
+            "receiving_yards": 3,
+            "receiving_long": 2,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "SF",
+          "name": "Chuck Levy",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": -6,
+            "rushing_long": -6,
+            "rushing_tds": 0,
+            "receptions": 2,
+            "receiving_yards": 58,
+            "receiving_long": 34,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "SF",
+          "name": "Terrell Owens",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 8,
+            "receiving_yards": 73,
+            "receiving_long": 20,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "SF",
+          "name": "J.J. Stokes",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 76,
+            "receiving_long": 33,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "SF",
+          "name": "Jerry Rice",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 63,
+            "receiving_long": 38,
+            "receiving_tds": 1
+          }
+        },
+        {
+          "team": "SF",
+          "name": "Greg Clark",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 9,
+            "receiving_long": 9,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "ATL",
+          "name": "Jamal Anderson",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 29,
+            "rushing_yards": 113,
+            "rushing_long": 34,
+            "rushing_tds": 2,
+            "receptions": 1,
+            "receiving_yards": 10,
+            "receiving_long": 10,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "ATL",
+          "name": "Gary Downs",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 16,
+            "rushing_long": 16,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "team": "ATL",
+          "name": "Chris Chandler",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 3,
+            "rushing_yards": 7,
+            "rushing_long": 4,
+            "rushing_tds": 0,
+            "attempts": 19,
+            "completions": 13,
+            "passing_interceptions": 1,
+            "passing_yards": 169,
+            "passing_long": 22,
+            "passing_tds": 0,
+            "sacks_taken": 2,
+            "sack_yards_lost": 16,
+            "passer_rating": 74.2
+          }
+        },
+        {
+          "team": "ATL",
+          "name": "Terance Mathis",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 71,
+            "receiving_long": 19,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "ATL",
+          "name": "Tony Martin",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 63,
+            "receiving_long": 20,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "ATL",
+          "name": "Brian Kozlowski",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 3,
+            "receiving_long": 2,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "ATL",
+          "name": "Ronnie Harris",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 22,
+            "receiving_long": 22,
+            "receiving_tds": 0
+          }
+        }
+      ],
+      "teams": [
+        {
+          "team": "SF",
+          "stats": {},
+          "origin": "source_totals_excluded"
+        },
+        {
+          "team": "ATL",
+          "stats": {},
+          "origin": "source_totals_excluded"
+        }
+      ],
+      "checks": [
+        {
+          "team": "SF",
+          "metric": "completions_vs_receptions",
+          "expected": 23,
+          "actual": 23,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "passing_yards_vs_receiving_yards",
+          "expected": 289,
+          "actual": 289,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "passing_tds_vs_receiving_tds",
+          "expected": 1,
+          "actual": 1,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "completions_vs_receptions",
+          "expected": 13,
+          "actual": 13,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "passing_yards_vs_receiving_yards",
+          "expected": 169,
+          "actual": 169,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "passing_tds_vs_receiving_tds",
+          "expected": 0,
+          "actual": 0,
+          "match": true
+        }
+      ],
+      "reviewFlags": [
+        "Source pages have mismatched quarter-score tables; Denver/Miami also contains team totals from another matchup. Printed team totals excluded for both games. Correctly labeled individual rows retained as provisional; independent verification required."
+      ]
+    },
+    {
+      "gameId": "early-1999-01-09-DEN-MIA",
+      "season": 1998,
+      "date": "1999-01-09",
+      "phase": "POST",
+      "round": "AFC Divisional",
+      "sourceUrl": "https://www.profootballarchives.com/nflboxscores2/1998nfl246.html",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "players": [
+        {
+          "team": "MIA",
+          "name": "Bernie Parmalee",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 7,
+            "rushing_yards": 14,
+            "rushing_long": 12,
+            "rushing_tds": 0,
+            "receptions": 5,
+            "receiving_yards": 24,
+            "receiving_long": 9,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "MIA",
+          "name": "Karim Abdul-Jabbar",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 3,
+            "rushing_yards": 5,
+            "rushing_long": 3,
+            "rushing_tds": 0,
+            "receptions": 1,
+            "receiving_yards": 5,
+            "receiving_long": 5,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "MIA",
+          "name": "Damon Huard",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 2,
+            "rushing_yards": -2,
+            "rushing_long": -1,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "team": "MIA",
+          "name": "Stanley Pritchett",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": -3,
+            "rushing_long": -3,
+            "rushing_tds": 0,
+            "receptions": 3,
+            "receiving_yards": 23,
+            "receiving_long": 12,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "MIA",
+          "name": "Dan Marino",
+          "canonicalPlayerId": null,
+          "stats": {
+            "attempts": 37,
+            "completions": 26,
+            "passing_interceptions": 2,
+            "passing_yards": 243,
+            "passing_long": 23,
+            "passing_tds": 0,
+            "sacks_taken": 1,
+            "sack_yards_lost": 5,
+            "passer_rating": 65.5
+          }
+        },
+        {
+          "team": "MIA",
+          "name": "O.J. McDuffie",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 9,
+            "receiving_yards": 118,
+            "receiving_long": 23,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "MIA",
+          "name": "Oronde Gadsden",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 36,
+            "receiving_long": 14,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "MIA",
+          "name": "Lamar Thomas",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 31,
+            "receiving_long": 17,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "MIA",
+          "name": "Nate Jacquet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 6,
+            "receiving_long": 6,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "DEN",
+          "name": "Terrell Davis",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 21,
+            "rushing_yards": 199,
+            "rushing_long": 62,
+            "rushing_tds": 2,
+            "receptions": 1,
+            "receiving_yards": 7,
+            "receiving_long": 7,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "DEN",
+          "name": "Derek Loville",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 8,
+            "rushing_yards": 34,
+            "rushing_long": 11,
+            "rushing_tds": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "name": "John Elway",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 3,
+            "rushing_yards": 19,
+            "rushing_long": 11,
+            "rushing_tds": 0,
+            "attempts": 23,
+            "completions": 14,
+            "passing_interceptions": 0,
+            "passing_yards": 182,
+            "passing_long": 33,
+            "passing_tds": 1,
+            "sacks_taken": 1,
+            "sack_yards_lost": 8,
+            "passer_rating": 100.3
+          }
+        },
+        {
+          "team": "DEN",
+          "name": "Bubby Brister",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 6,
+            "rushing_yards": -2,
+            "rushing_long": 2,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "team": "DEN",
+          "name": "Shannon Sharpe",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 38,
+            "receiving_long": 10,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "DEN",
+          "name": "Rod Smith",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 71,
+            "receiving_long": 28,
+            "receiving_tds": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "name": "Ed McCaffrey",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 52,
+            "receiving_long": 33,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "DEN",
+          "name": "Howard Griffith",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 14,
+            "receiving_long": 14,
+            "receiving_tds": 0
+          }
+        }
+      ],
+      "teams": [
+        {
+          "team": "MIA",
+          "stats": {},
+          "origin": "source_totals_excluded"
+        },
+        {
+          "team": "DEN",
+          "stats": {},
+          "origin": "source_totals_excluded"
+        }
+      ],
+      "checks": [
+        {
+          "team": "MIA",
+          "metric": "completions_vs_receptions",
+          "expected": 26,
+          "actual": 26,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "passing_yards_vs_receiving_yards",
+          "expected": 243,
+          "actual": 243,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "passing_tds_vs_receiving_tds",
+          "expected": 0,
+          "actual": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "completions_vs_receptions",
+          "expected": 14,
+          "actual": 14,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "passing_yards_vs_receiving_yards",
+          "expected": 182,
+          "actual": 182,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "passing_tds_vs_receiving_tds",
+          "expected": 1,
+          "actual": 1,
+          "match": true
+        }
+      ],
+      "reviewFlags": [
+        "Source pages have mismatched quarter-score tables; Denver/Miami also contains team totals from another matchup. Printed team totals excluded for both games. Correctly labeled individual rows retained as provisional; independent verification required."
+      ]
+    },
+    {
+      "gameId": "early-1999-01-10-NYJ-JAX",
+      "season": 1998,
+      "date": "1999-01-10",
+      "phase": "POST",
+      "round": "AFC Divisional",
+      "sourceUrl": "https://www.profootballarchives.com/nflboxscores2/1998nfl247.html",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "players": [
+        {
+          "team": "JAX",
+          "name": "Fred Taylor",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 20,
+            "rushing_yards": 86,
+            "rushing_long": 29,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "team": "JAX",
+          "name": "Mark Brunell",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 2,
+            "rushing_yards": 9,
+            "rushing_long": 7,
+            "rushing_tds": 0,
+            "attempts": 31,
+            "completions": 12,
+            "passing_interceptions": 3,
+            "passing_yards": 156,
+            "passing_long": 52,
+            "passing_tds": 3,
+            "sacks_taken": 0,
+            "sack_yards_lost": 0,
+            "passer_rating": 48
+          }
+        },
+        {
+          "team": "JAX",
+          "name": "Jimmy Smith",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 104,
+            "receiving_long": 52,
+            "receiving_tds": 2
+          }
+        },
+        {
+          "team": "JAX",
+          "name": "Keenan McCardell",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 32,
+            "receiving_long": 10,
+            "receiving_tds": 1
+          }
+        },
+        {
+          "team": "JAX",
+          "name": "Pete Mitchell",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 13,
+            "receiving_long": 7,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "JAX",
+          "name": "Tavian Banks",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 7,
+            "receiving_long": 7,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "NYJ",
+          "name": "Curtis Martin",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 36,
+            "rushing_yards": 124,
+            "rushing_long": 15,
+            "rushing_tds": 2,
+            "receptions": 6,
+            "receiving_yards": 58,
+            "receiving_long": 17,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "NYJ",
+          "name": "Keyshawn Johnson",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 2,
+            "rushing_yards": 28,
+            "rushing_long": 18,
+            "rushing_tds": 1,
+            "receptions": 9,
+            "receiving_yards": 121,
+            "receiving_long": 23,
+            "receiving_tds": 1
+          }
+        },
+        {
+          "team": "NYJ",
+          "name": "Vinny Testaverde",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": -1,
+            "rushing_long": -1,
+            "rushing_tds": 0,
+            "attempts": 36,
+            "completions": 24,
+            "passing_interceptions": 1,
+            "passing_yards": 284,
+            "passing_long": 23,
+            "passing_tds": 1,
+            "sacks_taken": 2,
+            "sack_yards_lost": 6,
+            "passer_rating": 88.2
+          }
+        },
+        {
+          "team": "NYJ",
+          "name": "Wayne Chrebet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 45,
+            "receiving_long": 16,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "NYJ",
+          "name": "Keith Byars",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 11,
+            "receiving_long": 8,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "NYJ",
+          "name": "Dedric Ward",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 18,
+            "receiving_long": 18,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "NYJ",
+          "name": "Kyle Brady",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 17,
+            "receiving_long": 17,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "NYJ",
+          "name": "Dave Meggett",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 14,
+            "receiving_long": 14,
+            "receiving_tds": 0
+          }
+        }
+      ],
+      "teams": [
+        {
+          "team": "JAX",
+          "stats": {
+            "carries": 22,
+            "rushing_yards": 95,
+            "rushing_tds": 0,
+            "attempts": 31,
+            "completions": 12,
+            "passing_interceptions": 3,
+            "passing_yards": 156,
+            "passing_tds": 3,
+            "sacks_taken": 0,
+            "sack_yards_lost": 0,
+            "receptions": 12,
+            "receiving_yards": 156,
+            "receiving_tds": 3
+          },
+          "origin": "printed_source_totals"
+        },
+        {
+          "team": "NYJ",
+          "stats": {
+            "carries": 39,
+            "rushing_yards": 151,
+            "rushing_tds": 3,
+            "attempts": 36,
+            "completions": 24,
+            "passing_interceptions": 1,
+            "passing_yards": 284,
+            "passing_tds": 1,
+            "sacks_taken": 2,
+            "sack_yards_lost": 6,
+            "receptions": 24,
+            "receiving_yards": 284,
+            "receiving_tds": 1
+          },
+          "origin": "printed_source_totals"
+        }
+      ],
+      "checks": [
+        {
+          "team": "JAX",
+          "metric": "carries",
+          "expected": 22,
+          "actual": 22,
+          "match": true
+        },
+        {
+          "team": "JAX",
+          "metric": "rushing_yards",
+          "expected": 95,
+          "actual": 95,
+          "match": true
+        },
+        {
+          "team": "JAX",
+          "metric": "rushing_tds",
+          "expected": 0,
+          "actual": 0,
+          "match": true
+        },
+        {
+          "team": "JAX",
+          "metric": "attempts",
+          "expected": 31,
+          "actual": 31,
+          "match": true
+        },
+        {
+          "team": "JAX",
+          "metric": "completions",
+          "expected": 12,
+          "actual": 12,
+          "match": true
+        },
+        {
+          "team": "JAX",
+          "metric": "passing_interceptions",
+          "expected": 3,
+          "actual": 3,
+          "match": true
+        },
+        {
+          "team": "JAX",
+          "metric": "passing_yards",
+          "expected": 156,
+          "actual": 156,
+          "match": true
+        },
+        {
+          "team": "JAX",
+          "metric": "passing_tds",
+          "expected": 3,
+          "actual": 3,
+          "match": true
+        },
+        {
+          "team": "JAX",
+          "metric": "sacks_taken",
+          "expected": 0,
+          "actual": 0,
+          "match": true
+        },
+        {
+          "team": "JAX",
+          "metric": "sack_yards_lost",
+          "expected": 0,
+          "actual": 0,
+          "match": true
+        },
+        {
+          "team": "JAX",
+          "metric": "receptions",
+          "expected": 12,
+          "actual": 12,
+          "match": true
+        },
+        {
+          "team": "JAX",
+          "metric": "receiving_yards",
+          "expected": 156,
+          "actual": 156,
+          "match": true
+        },
+        {
+          "team": "JAX",
+          "metric": "receiving_tds",
+          "expected": 3,
+          "actual": 3,
+          "match": true
+        },
+        {
+          "team": "JAX",
+          "metric": "completions_vs_receptions",
+          "expected": 12,
+          "actual": 12,
+          "match": true
+        },
+        {
+          "team": "JAX",
+          "metric": "passing_yards_vs_receiving_yards",
+          "expected": 156,
+          "actual": 156,
+          "match": true
+        },
+        {
+          "team": "JAX",
+          "metric": "passing_tds_vs_receiving_tds",
+          "expected": 3,
+          "actual": 3,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "carries",
+          "expected": 39,
+          "actual": 39,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "rushing_yards",
+          "expected": 151,
+          "actual": 151,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "rushing_tds",
+          "expected": 3,
+          "actual": 3,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "attempts",
+          "expected": 36,
+          "actual": 36,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "completions",
+          "expected": 24,
+          "actual": 24,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "passing_interceptions",
+          "expected": 1,
+          "actual": 1,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "passing_yards",
+          "expected": 284,
+          "actual": 284,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "passing_tds",
+          "expected": 1,
+          "actual": 1,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "sacks_taken",
+          "expected": 2,
+          "actual": 2,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "sack_yards_lost",
+          "expected": 6,
+          "actual": 6,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "receptions",
+          "expected": 24,
+          "actual": 24,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "receiving_yards",
+          "expected": 284,
+          "actual": 284,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "receiving_tds",
+          "expected": 1,
+          "actual": 1,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "completions_vs_receptions",
+          "expected": 24,
+          "actual": 24,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "passing_yards_vs_receiving_yards",
+          "expected": 284,
+          "actual": 284,
+          "match": true
+        },
+        {
+          "team": "NYJ",
+          "metric": "passing_tds_vs_receiving_tds",
+          "expected": 1,
+          "actual": 1,
+          "match": true
+        }
+      ],
+      "reviewFlags": []
+    },
+    {
+      "gameId": "early-1999-01-10-MIN-ARI",
+      "season": 1998,
+      "date": "1999-01-10",
+      "phase": "POST",
+      "round": "NFC Divisional",
+      "sourceUrl": "https://www.profootballarchives.com/nflboxscores2/1998nfl248.html",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "players": [
+        {
+          "team": "ARI",
+          "name": "Adrian Murrell",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 15,
+            "rushing_yards": 62,
+            "rushing_long": 14,
+            "rushing_tds": 0,
+            "receptions": 3,
+            "receiving_yards": 52,
+            "receiving_long": 39,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "ARI",
+          "name": "Jake Plummer",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 4,
+            "rushing_yards": 9,
+            "rushing_long": 5,
+            "rushing_tds": 0,
+            "attempts": 41,
+            "completions": 23,
+            "passing_interceptions": 2,
+            "passing_yards": 242,
+            "passing_long": 39,
+            "passing_tds": 0,
+            "sacks_taken": 0,
+            "sack_yards_lost": 0,
+            "passer_rating": 53.1
+          }
+        },
+        {
+          "team": "ARI",
+          "name": "Mario Bates",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 4,
+            "rushing_yards": 3,
+            "rushing_long": 1,
+            "rushing_tds": 3
+          }
+        },
+        {
+          "team": "ARI",
+          "name": "Rob Moore",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 6,
+            "receiving_yards": 91,
+            "receiving_long": 23,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "ARI",
+          "name": "Larry Centers",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 6,
+            "receiving_yards": 45,
+            "receiving_long": 11,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "ARI",
+          "name": "Frank Sanders",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 30,
+            "receiving_long": 12,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "ARI",
+          "name": "Eric Metcalf",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 9,
+            "receiving_long": 5,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "ARI",
+          "name": "Chris Gedney",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 8,
+            "receiving_long": 8,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "ARI",
+          "name": "Johnny McWilliams",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 7,
+            "receiving_long": 7,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "MIN",
+          "name": "Robert Smith",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 19,
+            "rushing_yards": 124,
+            "rushing_long": 27,
+            "rushing_tds": 0,
+            "receptions": 2,
+            "receiving_yards": 14,
+            "receiving_long": 12,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "MIN",
+          "name": "Leroy Hoard",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 11,
+            "rushing_yards": 44,
+            "rushing_long": 11,
+            "rushing_tds": 2,
+            "receptions": 1,
+            "receiving_yards": 16,
+            "receiving_long": 16,
+            "receiving_tds": 1
+          }
+        },
+        {
+          "team": "MIN",
+          "name": "David Palmer",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 2,
+            "rushing_yards": 13,
+            "rushing_long": 8,
+            "rushing_tds": 0,
+            "attempts": 1,
+            "completions": 0,
+            "passing_interceptions": 0,
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "sacks_taken": 0,
+            "sack_yards_lost": 0,
+            "passer_rating": 39.6,
+            "receptions": 2,
+            "receiving_yards": 29,
+            "receiving_long": 21,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "MIN",
+          "name": "Randall Cunningham",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 3,
+            "rushing_yards": 6,
+            "rushing_long": 4,
+            "rushing_tds": 0,
+            "attempts": 27,
+            "completions": 17,
+            "passing_interceptions": 1,
+            "passing_yards": 236,
+            "passing_long": 45,
+            "passing_tds": 3,
+            "sacks_taken": 1,
+            "sack_yards_lost": 8,
+            "passer_rating": 112.6
+          }
+        },
+        {
+          "team": "MIN",
+          "name": "Chuck Evans",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 1,
+            "rushing_long": 1,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "team": "MIN",
+          "name": "Cris Carter",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 82,
+            "receiving_long": 45,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "MIN",
+          "name": "Randy Moss",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 73,
+            "receiving_long": 45,
+            "receiving_tds": 1
+          }
+        },
+        {
+          "team": "MIN",
+          "name": "Andrew Glover",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 22,
+            "receiving_long": 15,
+            "receiving_tds": 1
+          }
+        }
+      ],
+      "teams": [
+        {
+          "team": "ARI",
+          "stats": {
+            "carries": 23,
+            "rushing_yards": 74,
+            "rushing_tds": 3,
+            "attempts": 41,
+            "completions": 23,
+            "passing_interceptions": 2,
+            "passing_yards": 242,
+            "passing_tds": 0,
+            "sacks_taken": 0,
+            "sack_yards_lost": 0,
+            "receptions": 23,
+            "receiving_yards": 242,
+            "receiving_tds": 0
+          },
+          "origin": "printed_source_totals"
+        },
+        {
+          "team": "MIN",
+          "stats": {
+            "carries": 36,
+            "rushing_yards": 188,
+            "rushing_tds": 2,
+            "attempts": 28,
+            "completions": 17,
+            "passing_interceptions": 1,
+            "passing_yards": 236,
+            "passing_tds": 3,
+            "sacks_taken": 1,
+            "sack_yards_lost": 8,
+            "receptions": 17,
+            "receiving_yards": 236,
+            "receiving_tds": 3
+          },
+          "origin": "printed_source_totals"
+        }
+      ],
+      "checks": [
+        {
+          "team": "ARI",
+          "metric": "carries",
+          "expected": 23,
+          "actual": 23,
+          "match": true
+        },
+        {
+          "team": "ARI",
+          "metric": "rushing_yards",
+          "expected": 74,
+          "actual": 74,
+          "match": true
+        },
+        {
+          "team": "ARI",
+          "metric": "rushing_tds",
+          "expected": 3,
+          "actual": 3,
+          "match": true
+        },
+        {
+          "team": "ARI",
+          "metric": "attempts",
+          "expected": 41,
+          "actual": 41,
+          "match": true
+        },
+        {
+          "team": "ARI",
+          "metric": "completions",
+          "expected": 23,
+          "actual": 23,
+          "match": true
+        },
+        {
+          "team": "ARI",
+          "metric": "passing_interceptions",
+          "expected": 2,
+          "actual": 2,
+          "match": true
+        },
+        {
+          "team": "ARI",
+          "metric": "passing_yards",
+          "expected": 242,
+          "actual": 242,
+          "match": true
+        },
+        {
+          "team": "ARI",
+          "metric": "passing_tds",
+          "expected": 0,
+          "actual": 0,
+          "match": true
+        },
+        {
+          "team": "ARI",
+          "metric": "sacks_taken",
+          "expected": 0,
+          "actual": 0,
+          "match": true
+        },
+        {
+          "team": "ARI",
+          "metric": "sack_yards_lost",
+          "expected": 0,
+          "actual": 0,
+          "match": true
+        },
+        {
+          "team": "ARI",
+          "metric": "receptions",
+          "expected": 23,
+          "actual": 23,
+          "match": true
+        },
+        {
+          "team": "ARI",
+          "metric": "receiving_yards",
+          "expected": 242,
+          "actual": 242,
+          "match": true
+        },
+        {
+          "team": "ARI",
+          "metric": "receiving_tds",
+          "expected": 0,
+          "actual": 0,
+          "match": true
+        },
+        {
+          "team": "ARI",
+          "metric": "completions_vs_receptions",
+          "expected": 23,
+          "actual": 23,
+          "match": true
+        },
+        {
+          "team": "ARI",
+          "metric": "passing_yards_vs_receiving_yards",
+          "expected": 242,
+          "actual": 242,
+          "match": true
+        },
+        {
+          "team": "ARI",
+          "metric": "passing_tds_vs_receiving_tds",
+          "expected": 0,
+          "actual": 0,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "carries",
+          "expected": 36,
+          "actual": 36,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "rushing_yards",
+          "expected": 188,
+          "actual": 188,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "rushing_tds",
+          "expected": 2,
+          "actual": 2,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "attempts",
+          "expected": 28,
+          "actual": 28,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "completions",
+          "expected": 17,
+          "actual": 17,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "passing_interceptions",
+          "expected": 1,
+          "actual": 1,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "passing_yards",
+          "expected": 236,
+          "actual": 236,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "passing_tds",
+          "expected": 3,
+          "actual": 3,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "sacks_taken",
+          "expected": 1,
+          "actual": 1,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "sack_yards_lost",
+          "expected": 8,
+          "actual": 8,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "receptions",
+          "expected": 17,
+          "actual": 17,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "receiving_yards",
+          "expected": 236,
+          "actual": 236,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "receiving_tds",
+          "expected": 3,
+          "actual": 3,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "completions_vs_receptions",
+          "expected": 17,
+          "actual": 17,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "passing_yards_vs_receiving_yards",
+          "expected": 236,
+          "actual": 236,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "passing_tds_vs_receiving_tds",
+          "expected": 3,
+          "actual": 3,
+          "match": true
+        }
+      ],
+      "reviewFlags": []
+    },
+    {
+      "gameId": "early-1999-01-17-MIN-ATL",
+      "season": 1998,
+      "date": "1999-01-17",
+      "phase": "POST",
+      "round": "NFC Championship",
+      "sourceUrl": "https://www.profootballarchives.com/nflboxscores2/1998nfl250.html",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "players": [
+        {
+          "team": "ATL",
+          "name": "Jamal Anderson",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 23,
+            "rushing_yards": 67,
+            "rushing_long": 11,
+            "rushing_tds": 0,
+            "receptions": 6,
+            "receiving_yards": 33,
+            "receiving_long": 11,
+            "receiving_tds": 1
+          }
+        },
+        {
+          "team": "ATL",
+          "name": "Tim Dwight",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 3,
+            "rushing_yards": 28,
+            "rushing_long": 21,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "team": "ATL",
+          "name": "Chris Chandler",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 2,
+            "rushing_yards": 15,
+            "rushing_long": 9,
+            "rushing_tds": 0,
+            "attempts": 43,
+            "completions": 27,
+            "passing_interceptions": 0,
+            "passing_yards": 340,
+            "passing_long": 70,
+            "passing_tds": 3,
+            "sacks_taken": 3,
+            "sack_yards_lost": 23,
+            "passer_rating": 110.6
+          }
+        },
+        {
+          "team": "ATL",
+          "name": "Ken Oxendine",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 0,
+            "rushing_long": 0,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "team": "ATL",
+          "name": "Terance Mathis",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 6,
+            "receiving_yards": 73,
+            "receiving_long": 19,
+            "receiving_tds": 2
+          }
+        },
+        {
+          "team": "ATL",
+          "name": "Tony Martin",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 129,
+            "receiving_long": 70,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "ATL",
+          "name": "O.J. Santiago",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 54,
+            "receiving_long": 26,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "ATL",
+          "name": "Brian Kozlowski",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 11,
+            "receiving_long": 5,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "ATL",
+          "name": "Harold Green",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 9,
+            "receiving_long": 8,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "ATL",
+          "name": "Ronnie Harris",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 29,
+            "receiving_long": 29,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "ATL",
+          "name": "Ed Smith",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 2,
+            "receiving_long": 2,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "MIN",
+          "name": "Robert Smith",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 21,
+            "rushing_yards": 71,
+            "rushing_long": 16,
+            "rushing_tds": 0,
+            "receptions": 1,
+            "receiving_yards": -1,
+            "receiving_long": -1,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "MIN",
+          "name": "Randall Cunningham",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 6,
+            "rushing_yards": 13,
+            "rushing_long": 7,
+            "rushing_tds": 1,
+            "attempts": 48,
+            "completions": 29,
+            "passing_interceptions": 0,
+            "passing_yards": 266,
+            "passing_long": 31,
+            "passing_tds": 2,
+            "sacks_taken": 3,
+            "sack_yards_lost": 12,
+            "passer_rating": 89.4
+          }
+        },
+        {
+          "team": "MIN",
+          "name": "Leroy Hoard",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 6,
+            "rushing_yards": 10,
+            "rushing_long": 5,
+            "rushing_tds": 0,
+            "receptions": 3,
+            "receiving_yards": 23,
+            "receiving_long": 11,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "MIN",
+          "name": "Chuck Evans",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 8,
+            "rushing_long": 8,
+            "rushing_tds": 0,
+            "receptions": 1,
+            "receiving_yards": 8,
+            "receiving_long": 8,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "MIN",
+          "name": "Randy Moss",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 6,
+            "receiving_yards": 75,
+            "receiving_long": 31,
+            "receiving_tds": 1
+          }
+        },
+        {
+          "team": "MIN",
+          "name": "Cris Carter",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 6,
+            "receiving_yards": 67,
+            "receiving_long": 17,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "MIN",
+          "name": "Matt Hatchette",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 34,
+            "receiving_long": 14,
+            "receiving_tds": 1
+          }
+        },
+        {
+          "team": "MIN",
+          "name": "Andrew Glover",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 34,
+            "receiving_long": 11,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "MIN",
+          "name": "Greg DeLong",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 17,
+            "receiving_long": 11,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "team": "MIN",
+          "name": "David Palmer",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 9,
+            "receiving_long": 9,
+            "receiving_tds": 0
+          }
+        }
+      ],
+      "teams": [
+        {
+          "team": "ATL",
+          "stats": {
+            "carries": 29,
+            "rushing_yards": 110,
+            "rushing_tds": 0,
+            "attempts": 43,
+            "completions": 27,
+            "passing_interceptions": 0,
+            "passing_yards": 340,
+            "passing_tds": 3,
+            "sacks_taken": 3,
+            "sack_yards_lost": 23,
+            "receptions": 27,
+            "receiving_yards": 340,
+            "receiving_tds": 3
+          },
+          "origin": "printed_source_totals"
+        },
+        {
+          "team": "MIN",
+          "stats": {
+            "carries": 34,
+            "rushing_yards": 102,
+            "rushing_tds": 1,
+            "attempts": 48,
+            "completions": 29,
+            "passing_interceptions": 0,
+            "passing_yards": 266,
+            "passing_tds": 2,
+            "sacks_taken": 3,
+            "sack_yards_lost": 12,
+            "receptions": 29,
+            "receiving_yards": 266,
+            "receiving_tds": 2
+          },
+          "origin": "printed_source_totals"
+        }
+      ],
+      "checks": [
+        {
+          "team": "ATL",
+          "metric": "carries",
+          "expected": 29,
+          "actual": 29,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "rushing_yards",
+          "expected": 110,
+          "actual": 110,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "rushing_tds",
+          "expected": 0,
+          "actual": 0,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "attempts",
+          "expected": 43,
+          "actual": 43,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "completions",
+          "expected": 27,
+          "actual": 27,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "passing_interceptions",
+          "expected": 0,
+          "actual": 0,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "passing_yards",
+          "expected": 340,
+          "actual": 340,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "passing_tds",
+          "expected": 3,
+          "actual": 3,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "sacks_taken",
+          "expected": 3,
+          "actual": 3,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "sack_yards_lost",
+          "expected": 23,
+          "actual": 23,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "receptions",
+          "expected": 27,
+          "actual": 27,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "receiving_yards",
+          "expected": 340,
+          "actual": 340,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "receiving_tds",
+          "expected": 3,
+          "actual": 3,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "completions_vs_receptions",
+          "expected": 27,
+          "actual": 27,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "passing_yards_vs_receiving_yards",
+          "expected": 340,
+          "actual": 340,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "passing_tds_vs_receiving_tds",
+          "expected": 3,
+          "actual": 3,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "carries",
+          "expected": 34,
+          "actual": 34,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "rushing_yards",
+          "expected": 102,
+          "actual": 102,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "rushing_tds",
+          "expected": 1,
+          "actual": 1,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "attempts",
+          "expected": 48,
+          "actual": 48,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "completions",
+          "expected": 29,
+          "actual": 29,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "passing_interceptions",
+          "expected": 0,
+          "actual": 0,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "passing_yards",
+          "expected": 266,
+          "actual": 266,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "passing_tds",
+          "expected": 2,
+          "actual": 2,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "sacks_taken",
+          "expected": 3,
+          "actual": 3,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "sack_yards_lost",
+          "expected": 12,
+          "actual": 12,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "receptions",
+          "expected": 29,
+          "actual": 29,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "receiving_yards",
+          "expected": 266,
+          "actual": 266,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "receiving_tds",
+          "expected": 2,
+          "actual": 2,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "completions_vs_receptions",
+          "expected": 29,
+          "actual": 29,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "passing_yards_vs_receiving_yards",
+          "expected": 266,
+          "actual": 266,
+          "match": true
+        },
+        {
+          "team": "MIN",
+          "metric": "passing_tds_vs_receiving_tds",
+          "expected": 2,
+          "actual": 2,
+          "match": true
+        }
+      ],
+      "reviewFlags": []
+    }
+  ]
+}

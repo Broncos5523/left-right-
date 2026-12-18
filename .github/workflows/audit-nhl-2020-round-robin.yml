@@ -1,0 +1,38 @@
+name: Audit omitted NHL 2020 postseason games
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/audit-nhl-2020-round-robin.py
+      - .github/workflows/audit-nhl-2020-round-robin.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/audit-nhl-2020-round-robin.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-box-history-staging
+          run-id: 48924407384
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-box-history-staging
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyarrow==19.0.1
+      - run: python scripts/audit-nhl-2020-round-robin.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhl-2020-schedule-audit
+          path: nhl-2020-schedule-audit/
+          if-no-files-found: error

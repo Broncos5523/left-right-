@@ -1,0 +1,23 @@
+name: Verify expanded MLB batting pitching and fielding
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-mlb-expanded-leaderboards.py
+      - .github/workflows/verify-mlb-expanded-leaderboards.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compute:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Calculate expanded MLB player metric records
+        run: python3 scripts/build-mlb-expanded-leaderboards.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mlb-expanded-leaderboards
+          path: mlb-expanded-leaderboards/

@@ -1,0 +1,63 @@
+name: Audit remaining NBA supplemental player identities
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/audit-nba-unresolved-player-identities.py
+      - .github/workflows/audit-nba-unresolved-player-identities.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/audit-nba-unresolved-player-identities.py
+            scripts/build-nba-priority-player-identity-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-game-crosswalk-staging
+          run-id: 48928392920
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-game-crosswalk-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-missing-player-games-staging
+          run-id: 48928732210
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-missing-player-games-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-season-stats-staging
+          run-id: 48923217393
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-season-stats-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-priority-player-identity-staging
+          run-id: 48930493039
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-priority-player-identity-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-espn-box-history-staging
+          run-id: 48923059872
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-espn-box-history-staging
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyarrow==19.0.1
+      - run: python scripts/audit-nba-unresolved-player-identities.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-unresolved-player-identity-staging
+          path: nba-unresolved-player-identity-staging/
+          if-no-files-found: error

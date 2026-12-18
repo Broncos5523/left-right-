@@ -1,0 +1,1733 @@
+{
+  "schema": "mcsb.nfl.primary-gamebook-reconciliation.v1",
+  "status": "source_review_staging",
+  "gameId": "early-1995-01-29-SF-LAC",
+  "superBowl": 29,
+  "season": 1994,
+  "date": "1995-01-29",
+  "source": {
+    "url": "https://football-austria.com/wp-content/uploads/2021/02/SB29.pdf",
+    "pages": [
+      1,
+      2,
+      3,
+      10
+    ],
+    "document": "NFL revised gamebook",
+    "rightsReviewPending": true
+  },
+  "priorStaging": {
+    "path": "data/historical-source-pilots/nfl/super-bowls-xxvi-xxx-defense-special-teams-staging.json",
+    "sha": "0d9ee6c04cd5629ef218f7ccdbda7b89913f8688"
+  },
+  "notes": [
+    "Selected numeric factual observations directly read from scanned pages; no source prose or document reproduced. Player labels are source abbreviations; not canonical identity links. Zero values in selected defensive columns reflect explicit table zeros. Counts are observations, not incremental unique stats. Original staging unchanged; conflicting values require reconciliation. No publication or certification."
+  ],
+  "players": [
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "D.Gibson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 9,
+        "assisted_tackles": 2,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "J.Seau",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 9,
+        "assisted_tackles": 2,
+        "defensive_sacks": 1,
+        "defensive_sack_yards": 4,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "D.Gordon",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 5,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 1,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0,
+        "punt_returns": 3,
+        "punt_return_yards": 1,
+        "punt_return_long": 1,
+        "punt_return_tds": 0,
+        "punt_return_fair_catches": 2
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10,
+        "punt_returns": 2,
+        "punt_return_yards": 2,
+        "punt_return_long": 2,
+        "punt_return_tds": 2,
+        "punt_return_fair_catches": 2
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "C.Mims",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 5,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "D.Griggs",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 3,
+        "assisted_tackles": 2,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 1,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "D.Carrington",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 4,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "D.Harper",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 3,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 1,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "R.Johnson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 2,
+        "assisted_tackles": 0,
+        "defensive_sacks": 2,
+        "defensive_sack_yards": 11,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "S.Lee",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 2,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "S.Richard",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 1,
+        "assisted_tackles": 1,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 1,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "W.Clark",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 1,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "R.Davis",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 1,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "L.O'Neal",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 1,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 1,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "S.Vanhorse",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 1,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "E.Bieniemy",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 0,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 1,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "L.Bush",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 0,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 1,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "E.Castle",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 0,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 1,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "R.Harmon",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 0,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 1
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "R.Harrison",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 0,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 1,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "S.Hendrickson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 0,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 1,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "D.Miller",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 0,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 1,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "S.Mitchell",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 0,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 1,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "A.Pupunu",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 0,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 1
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "T.McDonald",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 8,
+        "assisted_tackles": 1,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 2,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "K.Norton",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 5,
+        "assisted_tackles": 2,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "E.Davis",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 6,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 1,
+        "passes_defended": 3,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0,
+        "interception_return_yards": 0,
+        "interception_return_long": 0,
+        "interception_return_tds": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10,
+        "interception_return_yards": 2,
+        "interception_return_long": 2,
+        "interception_return_tds": 2
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "T.Drakeford",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 4,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 2,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "D.Brown",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 3,
+        "assisted_tackles": 1,
+        "defensive_sacks": 0.5,
+        "defensive_sack_yards": 4.5,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "G.Plummer",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 2,
+        "assisted_tackles": 2,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "D.Sanders",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 2,
+        "assisted_tackles": 2,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 1,
+        "passes_defended": 2,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0,
+        "interception_return_yards": 15,
+        "interception_return_long": 15,
+        "interception_return_tds": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10,
+        "interception_return_yards": 2,
+        "interception_return_long": 2,
+        "interception_return_tds": 2
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "B.Young",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 3,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "T.Cook",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 2,
+        "assisted_tackles": 1,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 1,
+        "passes_defended": 1,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 1,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0,
+        "interception_return_yards": 1,
+        "interception_return_long": 1,
+        "interception_return_tds": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10,
+        "interception_return_yards": 2,
+        "interception_return_long": 2,
+        "interception_return_tds": 2
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "R.Jackson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 2,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "D.Stubblefield",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 2,
+        "assisted_tackles": 0,
+        "defensive_sacks": 1,
+        "defensive_sack_yards": 9,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "D.Hall",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 1,
+        "assisted_tackles": 1,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 1,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "M.Hanks",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 1,
+        "assisted_tackles": 1,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 2,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "T.Harris",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 1,
+        "assisted_tackles": 1,
+        "defensive_sacks": 0.5,
+        "defensive_sack_yards": 4.5,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "C.Mann",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 1,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "L.Woodall",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 0,
+        "assisted_tackles": 1,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 0,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "A.Goss",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 0,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 1,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "D.Jordan",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 0,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 1,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "D.Loville",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 0,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 1,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "K.Mitchell",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 0,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 1,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "R.Tamm",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 0,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 1,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "A.Walker",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 0,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 2,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "T.Wilson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "tackles": 0,
+        "assisted_tackles": 0,
+        "defensive_sacks": 0,
+        "defensive_sack_yards": 0,
+        "defensive_interceptions": 0,
+        "passes_defended": 0,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 1,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0
+      },
+      "metricPages": {
+        "tackles": 10,
+        "assisted_tackles": 10,
+        "defensive_sacks": 10,
+        "defensive_sack_yards": 10,
+        "defensive_interceptions": 10,
+        "passes_defended": 10,
+        "forced_fumbles": 10,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 10,
+        "miscellaneous_tackles": 10
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "B.Wagner",
+      "canonicalPlayerId": null,
+      "stats": {
+        "punts": 4,
+        "punting_yards": 195,
+        "punting_long": 55,
+        "punting_touchbacks": 0,
+        "punts_inside_20": 0
+      },
+      "metricPages": {
+        "punts": 2,
+        "punting_yards": 2,
+        "punting_long": 2,
+        "punting_touchbacks": 2,
+        "punts_inside_20": 2
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "K.Wilmsmeyer",
+      "canonicalPlayerId": null,
+      "stats": {
+        "punts": 5,
+        "punting_yards": 199,
+        "punting_long": 46,
+        "punting_touchbacks": 0,
+        "punts_inside_20": 2
+      },
+      "metricPages": {
+        "punts": 2,
+        "punting_yards": 2,
+        "punting_long": 2,
+        "punting_touchbacks": 2,
+        "punts_inside_20": 2
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "D.Carter",
+      "canonicalPlayerId": null,
+      "stats": {
+        "punt_returns": 2,
+        "punt_return_yards": 12,
+        "punt_return_long": 11,
+        "punt_return_tds": 0,
+        "punt_return_fair_catches": 0,
+        "kickoff_returns": 4,
+        "kickoff_return_yards": 48,
+        "kickoff_return_long": 18,
+        "kickoff_return_tds": 0
+      },
+      "metricPages": {
+        "punt_returns": 2,
+        "punt_return_yards": 2,
+        "punt_return_long": 2,
+        "punt_return_tds": 2,
+        "punt_return_fair_catches": 2,
+        "kickoff_returns": 2,
+        "kickoff_return_yards": 2,
+        "kickoff_return_long": 2,
+        "kickoff_return_tds": 2
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "A.Coleman",
+      "canonicalPlayerId": null,
+      "stats": {
+        "kickoff_returns": 8,
+        "kickoff_return_yards": 242,
+        "kickoff_return_long": 98,
+        "kickoff_return_tds": 1
+      },
+      "metricPages": {
+        "kickoff_returns": 2,
+        "kickoff_return_yards": 2,
+        "kickoff_return_long": 2,
+        "kickoff_return_tds": 2
+      }
+    },
+    {
+      "team": "SD",
+      "sourcePlayerLabel": "J.Carney",
+      "canonicalPlayerId": null,
+      "stats": {
+        "field_goals_attempted": 1,
+        "field_goals_made": 1,
+        "field_goal_long": 31,
+        "extra_points_attempted": 1,
+        "extra_points_made": 1
+      },
+      "metricPages": {
+        "field_goals_attempted": 1,
+        "field_goals_made": 1,
+        "field_goal_long": 1,
+        "extra_points_attempted": 1,
+        "extra_points_made": 1
+      }
+    },
+    {
+      "team": "SF",
+      "sourcePlayerLabel": "D.Brien",
+      "canonicalPlayerId": null,
+      "stats": {
+        "field_goals_attempted": 1,
+        "field_goals_made": 0,
+        "extra_points_attempted": 7,
+        "extra_points_made": 7
+      },
+      "metricPages": {
+        "field_goals_attempted": 1,
+        "field_goals_made": 1,
+        "extra_points_attempted": 1,
+        "extra_points_made": 1
+      }
+    }
+  ],
+  "teamStats": [
+    {
+      "team": "SD",
+      "stats": {
+        "tackles": 47,
+        "assisted_tackles": 7,
+        "defensive_sacks": 3,
+        "defensive_sack_yards": 15,
+        "defensive_interceptions": 0,
+        "passes_defended": 4,
+        "forced_fumbles": 1,
+        "special_teams_tackles": 6,
+        "special_teams_blocks": 1,
+        "miscellaneous_tackles": 2,
+        "punts": 4,
+        "punting_yards": 195,
+        "kickoff_return_yards": 242,
+        "kickoff_returns": 8,
+        "field_goals_attempted": 1,
+        "field_goals_made": 1,
+        "extra_points_attempted": 1,
+        "extra_points_made": 1
+      }
+    },
+    {
+      "team": "SF",
+      "stats": {
+        "tackles": 43,
+        "assisted_tackles": 13,
+        "defensive_sacks": 2,
+        "defensive_sack_yards": 18,
+        "defensive_interceptions": 3,
+        "passes_defended": 12,
+        "forced_fumbles": 0,
+        "special_teams_tackles": 10,
+        "special_teams_blocks": 0,
+        "miscellaneous_tackles": 0,
+        "punts": 5,
+        "punting_yards": 199,
+        "kickoff_return_yards": 48,
+        "kickoff_returns": 4,
+        "field_goals_attempted": 1,
+        "field_goals_made": 0,
+        "extra_points_attempted": 7,
+        "extra_points_made": 7
+      }
+    }
+  ],
+  "checks": [
+    {
+      "team": "SD",
+      "metric": "tackles",
+      "actual": 47,
+      "expected": 47,
+      "match": true
+    },
+    {
+      "team": "SD",
+      "metric": "assisted_tackles",
+      "actual": 7,
+      "expected": 7,
+      "match": true
+    },
+    {
+      "team": "SD",
+      "metric": "defensive_sacks",
+      "actual": 3,
+      "expected": 3,
+      "match": true
+    },
+    {
+      "team": "SD",
+      "metric": "defensive_sack_yards",
+      "actual": 15,
+      "expected": 15,
+      "match": true
+    },
+    {
+      "team": "SD",
+      "metric": "defensive_interceptions",
+      "actual": 0,
+      "expected": 0,
+      "match": true
+    },
+    {
+      "team": "SD",
+      "metric": "passes_defended",
+      "actual": 4,
+      "expected": 4,
+      "match": true
+    },
+    {
+      "team": "SD",
+      "metric": "forced_fumbles",
+      "actual": 1,
+      "expected": 1,
+      "match": true
+    },
+    {
+      "team": "SD",
+      "metric": "special_teams_tackles",
+      "actual": 6,
+      "expected": 6,
+      "match": true
+    },
+    {
+      "team": "SD",
+      "metric": "special_teams_blocks",
+      "actual": 1,
+      "expected": 1,
+      "match": true
+    },
+    {
+      "team": "SD",
+      "metric": "miscellaneous_tackles",
+      "actual": 2,
+      "expected": 2,
+      "match": true
+    },
+    {
+      "team": "SF",
+      "metric": "tackles",
+      "actual": 43,
+      "expected": 43,
+      "match": true
+    },
+    {
+      "team": "SF",
+      "metric": "assisted_tackles",
+      "actual": 13,
+      "expected": 13,
+      "match": true
+    },
+    {
+      "team": "SF",
+      "metric": "defensive_sacks",
+      "actual": 2,
+      "expected": 2,
+      "match": true
+    },
+    {
+      "team": "SF",
+      "metric": "defensive_sack_yards",
+      "actual": 18,
+      "expected": 18,
+      "match": true
+    },
+    {
+      "team": "SF",
+      "metric": "defensive_interceptions",
+      "actual": 3,
+      "expected": 3,
+      "match": true
+    },
+    {
+      "team": "SF",
+      "metric": "passes_defended",
+      "actual": 12,
+      "expected": 12,
+      "match": true
+    },
+    {
+      "team": "SF",
+      "metric": "forced_fumbles",
+      "actual": 0,
+      "expected": 0,
+      "match": true
+    },
+    {
+      "team": "SF",
+      "metric": "special_teams_tackles",
+      "actual": 10,
+      "expected": 10,
+      "match": true
+    },
+    {
+      "team": "SF",
+      "metric": "special_teams_blocks",
+      "actual": 0,
+      "expected": 0,
+      "match": true
+    },
+    {
+      "team": "SF",
+      "metric": "miscellaneous_tackles",
+      "actual": 0,
+      "expected": 0,
+      "match": true
+    }
+  ],
+  "corrections": [
+    {
+      "team": "SD",
+      "player": "Andre Coleman",
+      "metric": "kickoff_return_yards",
+      "previous": 244,
+      "gamebook": 242,
+      "page": 2
+    },
+    {
+      "team": "SD",
+      "metric": "kickoff_return_yards",
+      "previous": 244,
+      "gamebook": 242,
+      "page": 3
+    },
+    {
+      "team": "SD",
+      "player": "Raylee Johnson",
+      "metric": "defensive_sacks",
+      "previous": 2,
+      "gamebook": 2,
+      "page": 10,
+      "note": "Confirm sack count; add 11 sack yards."
+    }
+  ],
+  "counts": {
+    "games": 1,
+    "defensiveTablePlayerRows": 46,
+    "playerObservations": 52,
+    "playerNumericValues": 506,
+    "teamNumericValues": 36,
+    "defensiveChecksPassed": 20,
+    "certifiedCompleteBoxes": 0
+  }
+}

@@ -1,0 +1,27 @@
+name: Audit early NHL game-level data availability
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/audit-nhl-early-game-api.py
+      - .github/workflows/audit-nhl-early-game-api.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/audit-nhl-early-game-api.py
+          sparse-checkout-cone-mode: false
+      - run: python3 scripts/audit-nhl-early-game-api.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhl-early-game-api-pilot
+          path: nhl-early-game-api-pilot/
+          if-no-files-found: error
