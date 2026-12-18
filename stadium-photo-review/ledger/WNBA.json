@@ -65,15 +65,17 @@
           "landscape": true,
           "native1080": true,
           "paddingPercent": 8.2,
-          "notes": "Source and indexed image show Sky court and packed stands during a home game. Full-court framing still needs direct visual review."
+          "notes": "Elevated behind-basket game view framed by crowded stands. Both ends visible, but near basket support blocks much of the center axis and spectators fill the lower foreground. Keep as alternate; prefer a sideline angle."
         },
         "usageRestrictions": "CC0 declaration on source. Retain credit and full frame; review only.",
-        "venueVerification": "source-verified; full-frame visual review pending",
-        "playingSurfaceVerification": "basketball configuration documented; full-court framing pending",
+        "venueVerification": "visually verified against full source frame and corroborating league/team records",
+        "playingSurfaceVerification": "Sky-branded playing surface and Liberty matchup scoreboard confirmed; partial playing-surface obstruction",
         "reviewStatus": "unreviewed",
         "productionApproved": false,
-        "status": "metadata-qualified",
-        "imageRole": "alternate"
+        "status": "visually-verified",
+        "imageRole": "alternate",
+        "eventSourceUrl": "https://sky.wnba.com/news/chicago-sky-announces-2024-schedule",
+        "visualReviewDate": "2026-12-18"
       }
     ],
     "sourceLeads": [],
@@ -86,6 +88,12 @@
       {
         "type": "checked original photo source, license and dimensions",
         "result": "metadata-qualified; visual framing pending",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicago_Sky_game_at_Wintrust_Arena.jpg"
+      },
+      {
+        "type": "full-frame original visual and native-dimension check",
+        "date": "2026-12-18",
+        "result": "Elevated behind-basket game view framed by crowded stands. Both ends visible, but near basket support blocks much of the center axis and spectators fill the lower foreground. Keep as alternate; prefer a sideline angle.",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicago_Sky_game_at_Wintrust_Arena.jpg"
       }
     ],
@@ -212,16 +220,38 @@
     "venue": "Chase Center",
     "aliases": [],
     "conference": null,
-    "candidates": [],
-    "sourceLeads": [
+    "candidates": [
       {
+        "id": "commons:indiana-fever-at-golden-state-valkyries-august-2025-sarah-stierch-01",
         "title": "Indiana Fever at Golden State Valkyries - August 2025 - Sarah Stierch 01.jpg",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Indiana_Fever_at_Golden_State_Valkyries_-_August_2025_-_Sarah_Stierch_01.jpg",
-        "status": "source-lead",
-        "quality": "Actual WNBA game, CC0; confirm wide view"
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Indiana_Fever_at_Golden_State_Valkyries_-_August_2025_-_Sarah_Stierch_01.jpg",
+        "width": 4032,
+        "height": 3024,
+        "photographer": "Sarah Stierch (Missvain)",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "aspectRatio": 1.3333,
+        "captureDateSource": "2025-08-31",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 25,
+          "notes": "Elevated pregame corner wide shot: full Valkyries court, both baskets, Chase Center scoreboard and arena bowl. Pregame seats are partly empty; 4:3 needs 25% total horizontal padding."
+        },
+        "usageRestrictions": "CC0 declaration on original source. Retain credit, source and full frame; review only.",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "venueVerification": "visually verified against full source frame and corroborating league/team records",
+        "playingSurfaceVerification": "Full Valkyries-branded court and both baskets confirmed in home-game setup before tipoff",
+        "imageRole": "preferred",
+        "eventSourceUrl": "https://www.wnba.com/game/ind-vs-gsv-1022500257",
+        "visualReviewDate": "2026-12-18"
       }
     ],
-    "status": "source-lead",
+    "sourceLeads": [],
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
@@ -230,6 +260,12 @@
       {
         "type": "checked original photo source, license and dimensions",
         "result": "CC0, Sarah Stierch, 4032 × 3024, exact August 31 2025 matchup; source description does not confirm a broad playing-surface view, so remains lead only.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Indiana_Fever_at_Golden_State_Valkyries_-_August_2025_-_Sarah_Stierch_01.jpg"
+      },
+      {
+        "type": "full-frame original visual and native-dimension check",
+        "date": "2026-12-18",
+        "result": "Elevated pregame corner wide shot: full Valkyries court, both baskets, Chase Center scoreboard and arena bowl. Pregame seats are partly empty; 4:3 needs 25% total horizontal padding.",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Indiana_Fever_at_Golden_State_Valkyries_-_August_2025_-_Sarah_Stierch_01.jpg"
       }
     ],
@@ -614,15 +650,17 @@
           "landscape": true,
           "native1080": true,
           "paddingPercent": 15.3,
-          "notes": "Indexed image shows Storm center logo and multiple seating tiers during the named WNBA game. Check both baskets, foreground and current branding."
+          "notes": "Lower end-corner view during a game stoppage. Both baskets visible, but near basket support, standing spectators and game boards dominate the frame; 2022 Storm configuration."
         },
         "usageRestrictions": "Credit SounderBruce, link to source and CC BY-SA 4.0, indicate any changes. Keep image unchanged; contain on 16:9; review only.",
-        "venueVerification": "source-verified; full-frame visual review pending",
-        "playingSurfaceVerification": "basketball configuration documented; full-court framing pending",
+        "venueVerification": "visually verified against full source frame and corroborating league/team records",
+        "playingSurfaceVerification": "Both baskets and Storm floor confirmed; near-side/foreground obstruction",
         "reviewStatus": "unreviewed",
         "productionApproved": false,
-        "status": "metadata-qualified",
-        "imageRole": "alternate"
+        "status": "visually-verified",
+        "imageRole": "alternate",
+        "eventSourceUrl": "https://www.wnba.com/game/atl-vs-sea-1022200167",
+        "visualReviewDate": "2026-12-18"
       },
       {
         "id": "commons:seattle-storm-vs-atlanta-dream-at-climate-pledge-arena-july-2022-01-jpg",
@@ -640,15 +678,17 @@
           "landscape": true,
           "native1080": true,
           "paddingPercent": 14.7,
-          "notes": "Same Seattle home game as frame 02, taken at a different time. Source identifies venue and event; full-court framing and current branding pending."
+          "notes": "Wide diagonal in-game view with both baskets, Storm center mark and surrounding seating. Mild dark foreground and upper overhang; 2022 branding; retain full image with padding."
         },
         "usageRestrictions": "Credit SounderBruce, link to source and CC BY-SA 4.0, indicate any changes. Keep image unchanged; contain on 16:9; review only.",
-        "venueVerification": "source-verified; full-frame visual review pending",
-        "playingSurfaceVerification": "basketball configuration documented; full-court framing pending",
+        "venueVerification": "visually verified against full source frame and corroborating league/team records",
+        "playingSurfaceVerification": "Full court, both baskets and Storm branding confirmed in 2022 game configuration",
         "reviewStatus": "unreviewed",
         "productionApproved": false,
-        "status": "metadata-qualified",
-        "imageRole": "alternate"
+        "status": "visually-verified",
+        "imageRole": "preferred",
+        "eventSourceUrl": "https://www.wnba.com/game/atl-vs-sea-1022200167",
+        "visualReviewDate": "2026-12-18"
       }
     ],
     "sourceLeads": [],
@@ -666,6 +706,18 @@
       {
         "type": "checked original photo source, license and dimensions",
         "result": "metadata-qualified; visual framing pending",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seattle_Storm_vs_Atlanta_Dream_at_Climate_Pledge_Arena_(July_2022)_-_01.jpg"
+      },
+      {
+        "type": "full-frame original visual and native-dimension check",
+        "date": "2026-12-18",
+        "result": "Lower end-corner view during a game stoppage. Both baskets visible, but near basket support, standing spectators and game boards dominate the frame; 2022 Storm configuration.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seattle_Storm_vs_Atlanta_Dream_at_Climate_Pledge_Arena_(July_2022)_-_02.jpg"
+      },
+      {
+        "type": "full-frame original visual and native-dimension check",
+        "date": "2026-12-18",
+        "result": "Wide diagonal in-game view with both baskets, Storm center mark and surrounding seating. Mild dark foreground and upper overhang; 2022 branding; retain full image with padding.",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seattle_Storm_vs_Atlanta_Dream_at_Climate_Pledge_Arena_(July_2022)_-_01.jpg"
       }
     ],
