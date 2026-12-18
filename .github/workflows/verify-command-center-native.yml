@@ -46,19 +46,25 @@ jobs:
           for(const f of ['game-wall-v41-remote.js','custom-scenes-controller.js']){const s=fs.readFileSync(f,'utf8');fs.writeFileSync('/tmp/cc-module.mjs',s);assert.equal((await import('node:child_process')).spawnSync('node',['--check','/tmp/cc-module.mjs']).status,0,f+' syntax');}
           // Exercise actual GTA picker callback in isolation; no Firebase or hardware writes.
           const source=fs.readFileSync('game-wall-v41-remote.js','utf8');
-          const picker=source.slice(source.indexOf('(function installGtaGalleryPicker'),source.indexOf('// Broncos Legends uses'));
+          const picker='const state={analytics:null};'+source.slice(source.indexOf('const upperTargets='),source.indexOf('function collection('))+source.slice(source.indexOf('(function installGtaGalleryPicker'),source.indexOf('// Broncos Legends uses'));
           let targets=[],mode='random',sent,click,markup;
           const status={textContent:''},calls=[],events=[];const hardware={async request(id,key){calls.push([id,key]);return {id,key}},async waitForReceipt(req){return req.key==='Apps'?{status:'accepted',apps:[{name:'GLANCE Zone',id:'12345'}]}:{status:'accepted'}}};
           const dom={getElementById(id){if(id==='liveModalSend')return {addEventListener(type,fn){click=fn}};if(id==='liveModalStatus')return status;return {};},querySelectorAll(sel){return sel.includes('[data-gallery-target]:checked')?targets.map(galleryTarget=>({dataset:{galleryTarget}})):sel.includes('[data-glance-target]:checked')?targets.map(glanceTarget=>({dataset:{glanceTarget}})):[];},querySelector(){return {value:mode}}};
           const context={window:{ManCaveBridge:{openLibraryBoard(){return false}},dispatchEvent(e){events.push(e.detail.device)}},CustomEvent:class{constructor(type,opts){this.detail=opts.detail}},hardware,document:dom,liveModalBase(title,desc,html){markup=html;return true},boardDestinationTiles(items,attr){return items.map(i=>i[0]).join(',')+' '+attr},submitBridgeModal(patch){sent=JSON.parse(JSON.stringify(patch))},Date};
           vm.runInNewContext(picker.replace("import('./hardware-device-client.mjs?v=20261215-chill')",'Promise.resolve(hardware)'),context);
           assert.equal(context.window.ManCaveBridge.openLibraryBoard('gta-gallery'),true);
-          assert.match(markup,/left,right,analytics data-gallery-target/);
+          assert.match(markup,/left,right,top-left,top-right,analytics data-gallery-target/);
           for(const selection of [['left'],['right'],['analytics'],['left','right'],['left','analytics'],['right','analytics'],['left','right','analytics']]){
             targets=selection;mode='random';click();
             assert.deepEqual(Object.keys(sent),selection);
             for(const key of selection)assert.equal(sent[key].type,key==='analytics'?'gta-map':'gta-gallery');
           }
+          for(const k of ['top-left','top-right']){
+            targets=[k];click();assert.deepEqual(Object.keys(sent),['analytics/upperLibrary/'+k]);assert.equal(sent['analytics/upperLibrary/'+k].scene,'gta6');
+          }
+          targets=['left','right','analytics','top-left','top-right'];click();
+          assert.equal(sent.analytics.upperLibrary['top-left'].scene,'gta6');
+          assert.equal(sent.analytics.upperLibrary['top-right'].scene,'gta6');
           targets=['left','right','analytics'];mode='static';click();
           assert.equal(sent.left.view,'random');assert.equal(sent.right.view,'random');
           targets=['left','analytics'];click();assert.equal(sent.left.view,'static');assert.equal(sent.analytics.map,'leonida');
@@ -155,7 +161,7 @@ jobs:
                 assert.equal(await page.locator('[data-board="gta-leonida-map"]').count(),0);
                 assert.equal(await page.locator('[data-board="glance-zone"]').count(),1);
                 assert.match(await page.locator('[data-board="glance-zone"] img').getAttribute('src'),/glance-zone-landscape\.png$/);
-                assert.equal(await page.locator('.wall-boards .tv').count(),8);
+                assert.equal(await page.locator('.wall-boards .tv').count(),10);
                 await page.locator('.wall-boards .tv.left').click();
                 await page.locator('.wall-boards .tv.right').click();
                 assert.equal(await page.evaluate(()=>window.CCNative.boardTarget()),'right');

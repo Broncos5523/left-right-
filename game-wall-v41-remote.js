@@ -697,7 +697,7 @@ function openLibraryBoard(boardId,pageId){
       '<div class="gtaPickerGrid" role="group" aria-label="Pick a GTA VI wallpaper">'+tiles+'</div></div>'+
       '<h4 class="liveDestinationHeading">Send to TVs</h4>'+
       boardDestinationTiles([['left','Left Wing','Gallery · portrait'],['right','Right Wing','Gallery · portrait'],...upperTargets('Vice City','GTA VI'),['analytics','32″ Analytics','Leonida map · landscape']],'data-gallery-target',[])+
-      '<p class="liveDestinationHelp">Gallery mode applies to wings. Upper TVs show the split artwork on HDMI 3. The 32″ shows the Leonida map.</p>';
+      '<p class="liveDestinationHelp">Both wings plus the map use shuffle. Upper TVs show the split artwork on HDMI 3. The 32″ shows the Leonida map.</p>';
     if(!liveModalBase('GTA VI · Gallery','21 original pictures · 7-second shuffled slideshow or a fixed picture',content,'Send gallery to TV'))return false;
     let selectedPhoto=1;
     const chooser=document.getElementById('gtaPhotoChooser');
@@ -715,7 +715,7 @@ function openLibraryBoard(boardId,pageId){
     document.getElementById('liveModalSend')?.addEventListener('click',()=>{
       const sides=Array.from(document.querySelectorAll('#modalBody [data-gallery-target]:checked')).map(el=>el.dataset.galleryTarget);
       if(!sides.length){document.getElementById('liveModalStatus').textContent='Select at least one TV first.';return;}
-      const staticMode=document.querySelector('#modalBody input[name="gtaGalleryMode"]:checked')?.value==='static';
+      const staticMode=!['left','right','analytics'].every(k=>sides.includes(k))&&document.querySelector('#modalBody input[name="gtaGalleryMode"]:checked')?.value==='static';
       const now=Date.now(),patch={};
       for(const side of sides){
         if(side.startsWith('top-'))continue;
