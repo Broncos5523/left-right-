@@ -1,9 +1,12 @@
 // Read-only upper TV routing. Existing Analytics assignment is authoritative.
-export const scenes=['gta6','play-madden','nba-2k27','xbox-and-chill','first-amendment-audits','watch-wwe'];
+export const scenes=['broncos-history','gta6','play-madden','nba-2k27','xbox-and-chill','first-amendment-audits','watch-wwe'];
 export const sides=['top-left','top-right'];
 const normalizeLeague=v=>({NCAAF:'CFB',NCAAB:'CBB',NCAAM:'CBB'})[String(v||'').toUpperCase()]||String(v||'').toUpperCase();
 export function route(analytics,left,right,side){
  if(!sides.includes(side))return {mode:'wait'};
+ const pick=analytics?.upperLibrary?.[side];
+ if(scenes.includes(pick?.scene)&&Number.isFinite(pick.at))return {mode:'scene',scene:pick.scene,key:'library-'+pick.scene+pick.at,at:pick.at};
+ if(analytics?.libraryBase)analytics=analytics.libraryBase;
  if(analytics?.type==='scene-artwork'&&scenes.includes(analytics.scene)&&analytics.scene!=='gta6'&&analytics.screen==='landscape-32'&&typeof analytics.transitionId==='string'&&/^scene-[a-z0-9-]{8,90}$/i.test(analytics.transitionId)&&Number.isFinite(analytics.transitionAt))return {mode:'scene',scene:analytics.scene,key:analytics.transitionId,at:analytics.transitionAt};
  const gtaWing=v=>v?.type==='gta6'||v?.type==='gta-gallery'&&v.view==='random';
  if(analytics?.type==='gta-map'&&analytics.map==='leonida'&&Number.isFinite(analytics.updatedAt)&&[left,right].every(v=>gtaWing(v)&&v.updatedAt===analytics.updatedAt))return {mode:'scene',scene:'gta6',key:'gta-'+analytics.updatedAt,at:analytics.updatedAt};

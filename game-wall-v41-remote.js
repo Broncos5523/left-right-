@@ -446,7 +446,7 @@ function liveModalBase(title,desc,inner,buttonText){
  const shade=document.getElementById('modalShade'),body=document.getElementById('modalBody');
  if(!shade||!body)return false;
  document.getElementById('modalTitle').textContent=title;
- body.innerHTML='<p class="modalDesc">'+safe(desc)+'</p>'+inner
+ body.scrollTop=0;body.innerHTML='<p class="modalDesc">'+safe(desc)+'</p>'+inner
   +(!state.user?'<p class="liveModalWarning">Sign in under Screens → Live TV Link before sending any commands.</p>':'')
   +'<p class="liveModalStatus" id="liveModalStatus" role="status">No command sent yet.</p>'
   +'<div class="modalActions"><button type="button" class="btn subtle" id="liveModalCancel">Cancel</button>'
@@ -485,7 +485,7 @@ async function submitBridgeModal(patch){
  const success=await send(patch,'Screen/Board Library assignment sent.');
  status.textContent=success?'Saved to Firebase. TV playback has not been independently verified.':(state.message||'Send failed. Check the Live TV Link status.');
  if(button)button.disabled=false;
- if(success && Object.values(patch).some(v=>v.type==='gta-map')){
+ if(success && !patch.analytics?.upperLibrary && Object.values(patch).some(v=>v.type==='gta-map')){
   status.textContent='Firebase accepted '+Object.entries(patch).map(([k,v])=>(k==='analytics'?'32″ Analytics':k==='third'?'32″ Portrait':k==='left'?'Left Wing':k==='right'?'Right Wing':k)+': '+(v.type==='gta-map'?'Leonida map':v.type==='gta-gallery'?(v.view==='static'?'GTA still image':'GTA rotation'):'board')).join(' · ')+'. Database write confirmed; TV playback not independently verified.';
   return;
  }
@@ -549,7 +549,69 @@ function openScreenAssignment(screenIds){
  });
  return true;
 }
+const upperTargets=(l='Left artwork',r='Right artwork')=>[['top-left','Top Left',l],['top-right','Top Right',r]];
+const upperHint='Upper TVs show their own landscape artwork on HDMI 3. Only selected destinations change.';
+function libraryPatch(scene,sides,patch,now){
+ const upper=sides.filter(k=>k==='top-left'||k==='top-right');
+ const picks={...(state.analytics?.upperLibrary||{})};
+ for(const side of upper){
+  const value={scene,at:now+1500};
+  if(patch.analytics)picks[side]=value;
+  else patch['analytics/upperLibrary/'+side]=value;
+ }
+ if(patch.analytics){
+  const {upperLibrary,libraryBase,...previous}=state.analytics||{};
+  patch.analytics.upperLibrary=picks;
+  patch.analytics.libraryBase=libraryBase|| (previous.type?previous:{type:'wait'});
+ }
+ return patch;
+}
+function collection(title,items){
+ const body=document.getElementById('modalBody');
+ document.getElementById('modalTitle').textContent=title;
+ body.innerHTML='<div class="collectionCards">'+items.map(([id,name,detail,path])=>'<button type="button" data-collection="'+id+'"><img alt="" src="'+path+'"><b>'+name+'</b><small>'+detail+'</small></button>').join('')+'</div>';
+ body.querySelectorAll('[data-collection]').forEach(b=>b.onclick=()=>window.ManCaveBridge.openLibraryBoard(b.dataset.collection));
+ document.getElementById('modalShade').classList.add('open');body.scrollTop=0;
+ return true;
+}
+function artworkPicker(scene,history=false){
+ const entry=window.ManCaveSceneCatalog.get(scene);
+ const targets=history?upperTargets('Broncos Country','Mile High Magic'):[['left','Left Wing','Portrait'],['right','Right Wing','Portrait'],...upperTargets(),['analytics','32″ Analytics','Landscape']];
+ const selected={topl:'top-left',topr:'top-right',left:'left',right:'right',analytics:'analytics'}[window.CCNative?.boardTarget?.()];
+ const content='<h4 class="liveDestinationHeading">Send to TVs</h4>'+boardDestinationTiles(targets,'data-board-target',history?[]:[selected])+'<p class="liveDestinationHelp">'+upperHint+'</p>';
+ liveModalBase(history?'Broncos History':entry.label,'Artwork only · No device or game launch',content,'Send artwork');
+ document.getElementById('modalBody').scrollTop=0;
+ document.getElementById('liveModalSend')?.addEventListener('click',()=>{
+  const sides=[...document.querySelectorAll('#modalBody [data-board-target]:checked')].map(x=>x.dataset.boardTarget);
+  const now=Date.now(),patch={};
+  if(!history){
+   const all=window.ManCaveSceneCatalog.assignments(scene,{now,transitionAt:now+1500,transitionId:'scene-'+crypto.randomUUID()});
+   for(const k of sides)if(all[k])patch[k]=all[k];
+  }
+  submitBridgeModal(libraryPatch(scene,sides,patch,now));
+ });
+ return true;
+}
+function openCollection(id){
+ if(id==='broncos-history')return collection('Broncos History',[
+ ['broncos-legends','Broncos Legends','Portrait posters','./assets/gamecenter/broncos-legends-banner.png'],
+ ['broncos-greatest-moments','Greatest Moments','40 moments · 32″ Analytics','./assets/gamecenter/broncos-greatest-moments-banner.jpg'],
+ ['history-left','Broncos Country','Top Left','./assets/scenes/broncos-history/upper-left.png'],
+ ['history-right','Mile High Magic','Top Right','./assets/scenes/broncos-history/upper-right.png']]);
+ if(id==='history-left'||id==='history-right'){
+  artworkPicker('broncos-history',true);
+  document.querySelector('[data-board-target="top-'+id.slice(8)+'"]').checked=true;
+  return true;
+ }
+ if(id==='xbox-and-chill')return collection('Xbox & Chill',[
+ ['art-xbox-and-chill','Xbox & Chill'],['art-play-madden','Madden 27'],['art-nba-2k27','NBA 2K27']
+ ].map(([key,label])=>[key,label,'Wings, Analytics & upper TVs','./'+window.ManCaveSceneCatalog.asset(key.slice(4),'landscape-32').path]));
+ if(id==='first-amendment-audits'||id==='art-watch-wwe'||id==='art-xbox-and-chill'||id==='art-play-madden'||id==='art-nba-2k27')return artworkPicker(id.replace(/^art-/,''));
+ return false;
+}
+
 function openLibraryBoard(boardId,pageId){
+ if(openCollection(boardId))return true;
  let title,desc,targets;
  // Board Library cards are real cross-screen assignments. Select one, two
  // or all three displays; any unchecked display retains its current game/board.
@@ -567,6 +629,7 @@ function openLibraryBoard(boardId,pageId){
  if(namedBoards[boardId]){
   title=namedBoards[boardId][0];desc='Send '+namedBoards[boardId][1]+' to the selected portrait TVs. Other displays are unchanged.';
   targets=boardId.startsWith('gta-')?[['left','Left Wing'],['right','Right Wing']]:[['left','Left Wing'],['right','Right Wing'],['third','32″ Portrait · Onn']];
+  if(boardId==='wrestling'){targets.push(...upperTargets('Inside','The Squared Circle'));desc='Wrestling boards and upper TV artwork';}
  }else if(boardId==='team-page'&&thirdBoards.some(([id])=>id===pageId)){
   title=thirdBoards.find(([id])=>id===pageId)[1];
   desc='Send this approved individual sports page to the 32″ Onn display.';
@@ -578,8 +641,8 @@ function openLibraryBoard(boardId,pageId){
   // performs NO database write. This matches the existing direct Screens
   // send path and avoids a silent no-destination modal.
   boardDestinationTiles(targets,'data-board-target',
-    targets.some(([side])=>side==='third')?['third']:[])+
-  '<p class="liveDestinationHelp">Select Left Wing, Right Wing or the 32″ portrait — or send to several at once. Unchecked TVs stay on their current board.</p>';
+    boardId!=='wrestling'&&targets.some(([side])=>side==='third')?['third']:[])+
+  '<p class="liveDestinationHelp">'+(boardId==='wrestling'?upperHint:'Unchecked TVs stay on their current board.')+'</p>';
  if(!liveModalBase(title,desc,html,'Send board to TV'))return false;
  document.getElementById('liveModalSend')?.addEventListener('click',()=>{
    const selected=[...document.querySelectorAll('#modalBody [data-board-target]:checked')].map(el=>el.dataset.boardTarget);
@@ -590,7 +653,7 @@ function openLibraryBoard(boardId,pageId){
      const command=choiceFor(side,choice,now);
      if(command)patch[side]=command;
    });
-   submitBridgeModal(patch);
+   submitBridgeModal(boardId==='wrestling'?libraryPatch('watch-wwe',selected,patch,now):patch);
  });
  return true;
 }
@@ -633,8 +696,8 @@ function openLibraryBoard(boardId,pageId){
       '<div id="gtaPhotoChooser" class="gtaHidden"><div class="gtaPickerTitle">Choose one of 21 pictures</div>'+
       '<div class="gtaPickerGrid" role="group" aria-label="Pick a GTA VI wallpaper">'+tiles+'</div></div>'+
       '<h4 class="liveDestinationHeading">Send to TVs</h4>'+
-      boardDestinationTiles([['left','Left Wing','Gallery · portrait'],['right','Right Wing','Gallery · portrait'],['analytics','32″ Analytics','Leonida map · landscape']],'data-gallery-target',[])+
-      '<p class="liveDestinationHelp">Wings show the selected gallery mode; 32″ shows the Leonida map. All three selected sends rotation to both wings and map to 32″. Only selected TVs change.</p>';
+      boardDestinationTiles([['left','Left Wing','Gallery · portrait'],['right','Right Wing','Gallery · portrait'],...upperTargets('Vice City','GTA VI'),['analytics','32″ Analytics','Leonida map · landscape']],'data-gallery-target',[])+
+      '<p class="liveDestinationHelp">Gallery mode applies to wings. Upper TVs show the split artwork on HDMI 3. The 32″ shows the Leonida map.</p>';
     if(!liveModalBase('GTA VI · Gallery','21 original pictures · 7-second shuffled slideshow or a fixed picture',content,'Send gallery to TV'))return false;
     let selectedPhoto=1;
     const chooser=document.getElementById('gtaPhotoChooser');
@@ -652,12 +715,13 @@ function openLibraryBoard(boardId,pageId){
     document.getElementById('liveModalSend')?.addEventListener('click',()=>{
       const sides=Array.from(document.querySelectorAll('#modalBody [data-gallery-target]:checked')).map(el=>el.dataset.galleryTarget);
       if(!sides.length){document.getElementById('liveModalStatus').textContent='Select at least one TV first.';return;}
-      const staticMode=sides.length!==3&&document.querySelector('#modalBody input[name="gtaGalleryMode"]:checked')?.value==='static';
+      const staticMode=document.querySelector('#modalBody input[name="gtaGalleryMode"]:checked')?.value==='static';
       const now=Date.now(),patch={};
       for(const side of sides){
+        if(side.startsWith('top-'))continue;
         patch[side]=side==='analytics'?{type:'gta-map',map:'leonida',updatedAt:now}:{type:'gta-gallery',view:staticMode?'static':'random',photo:staticMode?selectedPhoto:0,seconds:7,updatedAt:now};
       }
-      submitBridgeModal(patch);
+      submitBridgeModal(libraryPatch('gta6',sides,patch,now));
     });
     return true;
   }
@@ -832,7 +896,7 @@ function openLibraryBoard(boardId,pageId){
    if(!document.querySelector('#modalBody [data-broncos-moments-target]:checked')){document.getElementById('liveModalStatus').textContent='Select the 32-inch landscape TV first.';return;}
    const mode=document.querySelector('#modalBody input[name="broncosPlayback"]:checked')?.value||'shuffle';
    const moment=Number(document.getElementById('broncosMomentSelect').value);
-   submitBridgeModal({analytics:{type:'broncos-moments',mode,moment:mode==='single'?moment:0,updatedAt:Date.now()}});
+   submitBridgeModal(libraryPatch('',[],{analytics:{type:'broncos-moments',mode,moment:mode==='single'?moment:0,updatedAt:Date.now()}},Date.now()));
   });return true;
  };
 })();
