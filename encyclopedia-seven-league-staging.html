@@ -44,9 +44,22 @@ function awardText(r,l,d,s){
   const q=add(r,'input');q.type='search';q.setAttribute('aria-label','Find an honoree');q.value=s.honorQuery??'';
   const list=add(r,'div');function render(){list.replaceChildren();
   const names=families[l]??[];const series=Object.entries(d.series??{}).filter(([name])=>names.some(n=>n.toLowerCase()===name.toLowerCase()));
-  add(r,'p','Hall of Fame inductions are not the same as annual awards. Annual award history is not connected in this preview.','muted');
   if(!series.length){add(list,'p','No scoped induction table is connected for this league.');return;}
   for(const [name,set] of series){title(list,name);if(l==='NBA')add(list,'p','Basketball-wide institution, not limited to NBA players.','muted');attribution(list,{...d,sourceUrl:set.sourceUrl},l);limitedList(list,[...set.rows].reverse().filter(row=>String(row.name).toLowerCase().includes(q.value.trim().toLowerCase())),(p,row)=>add(p,'div',[row.year,row.name,row.role].filter(v=>v!=null&&v!=='').join(' · ')));}} q.oninput=()=>{s.honorQuery=q.value;render()};render();
+}
+const mlbAnnual=['Most Valuable Player','Cy Young Award','Rookie of the Year','World Series MVP'];
+async function annualAwardSeries(league){
+  if(league==='NCAAB')return [];
+  if(league==='MLB'){
+    const d=await archive('awards/mlb.json');
+    return mlbAnnual.filter(name=>Array.isArray(d.series?.[name])).map(name=>({name,rows:d.series[name],doc:d}));
+  }
+  const [mvp,extended]=await Promise.all(['mvp','extended'].map(f=>archive('awards/'+f+'.json')));
+  const series=[];
+  const main=mvp.series?.[league];
+  if(main)series.push({name:main.award,rows:main.rows,doc:{...mvp,sourceUrl:main.sourceUrl}});
+  for(const s of Object.values(extended.series??{}))if(s.league===league)series.push({name:s.award,rows:s.rows,doc:{...extended,sourceUrl:s.sourceUrl}});
+  return series;
 }
 const early=[[1920,1959,'Early NFL'],[1960,1965,'NFL & AFL'],[1966,1969,'Road to the Merger']];
 const stack=[{type:'home'}];let sequence=0;
@@ -108,7 +121,28 @@ async function draw(){
         });
       }
     }else if(s.type==='honors'){
-      title(r,names[s.l]+' Awards & Honors');awardText(r,s.l,await archive('honors/expanded-halls.json'),s);
+      title(r,names[s.l]+' Awards & Honors');
+      button(r,'Annual Awards',()=>enter('annual-awards'));
+      title(r,'Hall of Fame Inductions');
+      awardText(r,s.l,await archive('honors/expanded-halls.json'),s);
+    }else if(s.type==='annual-awards'||s.type==='annual-award'){
+      const sets=await annualAwardSeries(s.l);
+      title(r,names[s.l]+' Annual Awards');
+      if(!sets.length)add(r,'p','No annual award series is connected for this league. Hall of Fame inductions are separate.','muted');
+      else if(s.type==='annual-awards'){
+        const host=add(r,'div',null,'grid');
+        for(const set of sets)button(host,set.name,()=>enter('annual-award',{awardName:set.name}),set.rows.length+' archived recipient rows');
+      }else{
+        const set=sets.find(x=>x.name===s.awardName);
+        if(!set)throw Error('Award series unavailable');
+        title(r,set.name);attribution(r,set.doc,s.l);if(set.doc.note)add(r,'p',set.doc.note,'muted');
+        limitedList(r,[...set.rows].sort((a,b)=>b.year-a.year),(p,row)=>{
+          const entry=add(p,'div');
+          add(entry,'strong',row.year+' · '+row.player);
+          const scope=[row.team,s.l==='MLB'?row.league:null].filter(Boolean).join(' · ');
+          if(scope)add(entry,'p',scope,'muted');
+        });
+      }
     }else if(s.type==='leaders'){
       title(r,names[s.l]+' Record Book');
       add(r,'p','Imported archive coverage only. These tables are not certified all-time records.','muted');
