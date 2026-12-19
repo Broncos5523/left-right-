@@ -18,11 +18,12 @@ if(root&&sync){
  #ccGaming .tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}#ccGaming input{width:100%}
  #ccGaming .covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
  #ccGaming .cover{padding:0;overflow:hidden;text-align:left;font-size:12px}
- #ccGaming .cover img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+ #ccGaming .cover img{display:block;width:100%;aspect-ratio:2/3;object-fit:contain;background:#000}
  #ccGaming .cover span{display:block;padding:10px;overflow-wrap:anywhere}
  #ccGaming .cover .no-art{aspect-ratio:3/4;display:grid;place-items:center;background:linear-gradient(135deg,#19482a,#14243b);font-size:28px;padding:8px}
  #ccGaming .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
  #ccGaming .play{background:#287636;border-color:#6bc675}
+ #ccGaming .selectedCover{display:block;width:150px;max-width:50%;aspect-ratio:2/3;object-fit:contain;margin:16px auto;background:#000;border-radius:12px}
  `;document.head.append(style);
  let consoleId='xbox',library='Installed',apps=[],selected=null,busy=false,query='',favoritesOnly=false,sort='az',status='Load your installed games to get started.';
  const favoritesKey='mcsb-gaming-favorites-v1';let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem(favoritesKey)||'[]'))}catch{}
@@ -37,13 +38,14 @@ if(root&&sync){
  if(consoleId!=='xbox'){panel.append(el('p','Connect your PlayStation to enable its profile and library.'));return}
  const tools=el('div');tools.className='tools';panel.append(tools);
  button('Power on',()=>run(async()=>{await command('PowerOn');status='Xbox acknowledged power on.'}),tools,busy);
- button('Load installed games',()=>run(async()=>{const r=await command('Apps');apps=(r.apps||[]).filter(a=>/^[a-zA-Z0-9]{8,32}$/.test(a.id)&&typeof a.name==='string'&&(!a.type||/game/i.test(a.type)));status=apps.length+' installed titles'+(r.truncated?' (first results only)':'');library='Installed'}),tools,busy);
+ button('Load installed games',()=>run(async()=>{const r=await command('Apps');apps=(r.apps||[]).filter(a=>/^[a-zA-Z0-9]{8,32}$/.test(a.id)&&typeof a.name==='string'&&(!a.type||/game/i.test(a.type)));status=apps.length+' installed titles'+(r.truncated?' (first results only)':'');library='Installed';const snapshot=apps;import('./xbox-catalog-art.mjs').then(m=>m.loadXboxArt(snapshot.map(a=>a.id))).then(art=>{if(apps!==snapshot)return;apps=apps.map(a=>({...a,coverUrl:art[a.id]||a.coverUrl}));if(selected)selected=apps.find(a=>a.id===selected.id)||selected;if(!panel.hidden&&!busy)render()}).catch(()=>{})}),tools,busy);
  const libraries=el('div');libraries.className='libraries';panel.append(libraries);
  for(const label of ['Installed','Owned','Game Pass']){const b=button(label,()=>{library=label;selected=null;render()},libraries,busy);b.setAttribute('aria-pressed',String(library===label))}
  const live=el('p',busy?'Waiting for Xbox acknowledgment…':status);live.setAttribute('role','status');live.setAttribute('aria-live','polite');panel.append(live);
  if(library!=='Installed'){panel.append(el('p',library+' library connection pending.'));return}
  if(selected){
  button('‹ Library',()=>{selected=null;render()},panel,busy);panel.append(el('h2',selected.name));
+ if(selected.coverUrl){const cover=el('img');cover.className='selectedCover';cover.alt=selected.name+' cover';cover.src=selected.coverUrl;cover.onerror=()=>cover.remove();panel.append(cover)}
  const actions=el('div');actions.className='actions';panel.append(actions);
  button('PLAY',()=>run(async()=>{await command('Launch:'+selected.id);status='Xbox acknowledged '+selected.name+'.'}),actions,busy).className='play';
  button('GAME NIGHT',()=>run(async()=>{if(!window.ManCaveScenes?.selectScene)throw Error('Scene controls are loading. Try again.');const picker=await import('./xbox-chill-picker.mjs?v=upper-samsung-r2');picker.saveGame(selected);await window.ManCaveScenes.selectScene('xbox-and-chill');status=document.querySelector('.customSceneStatus')?.textContent||'Review your scene connection before launching Game Night.'}),actions,busy);
