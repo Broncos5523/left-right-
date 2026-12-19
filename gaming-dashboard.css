@@ -1,0 +1,54 @@
+#ccGaming{--green:#14fa35;max-width:480px;margin:auto;padding:6px 9px 110px;color:#f8fbff;background:#03111b;font:16px/1.3 Arial,system-ui,sans-serif;min-height:85dvh}
+#ccGaming[hidden]{display:none!important}#ccGaming *{box-sizing:border-box}
+#ccGaming button,#ccGaming input,#ccGaming select{font:inherit;color:inherit;border:1px solid #587187;background:#061722;border-radius:12px;padding:10px;min-height:44px;cursor:pointer}
+#ccGaming button:disabled{opacity:.5;cursor:default}#ccGaming button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+#ccGaming .sprite{display:block;background-repeat:no-repeat;width:100%;overflow:hidden}
+#ccGaming .gamingBrand{width:96%;margin:0 auto 16px}
+#ccGaming .consoles{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}
+#ccGaming .consoles button{padding:0;overflow:hidden;aspect-ratio:420/167;border:1px solid #678eb4;border-radius:12px;background:#0a2030}
+#ccGaming .consoles button[aria-pressed=true]{border:2px solid var(--green);box-shadow:0 0 10px #14fa3540}
+#ccGaming .profile{display:flex;align-items:center;gap:12px;padding:9px;border:1px solid #586b7d;border-radius:12px;margin-bottom:14px;min-height:74px;background:#03111b}
+#ccGaming .avatar{width:62px;flex:none;position:relative;border-radius:50%;overflow:hidden}
+#ccGaming .avatar:after{content:'';position:absolute;width:13px;height:13px;right:1px;bottom:2px;border:2px solid #03111b;border-radius:50%;background:#6e7e8d}
+#ccGaming .avatar.online:after{background:var(--green)}
+#ccGaming .profileData{flex:1;min-width:0;border-left:1px solid #5b6978;padding-left:10px}
+#ccGaming .profile h2{font-size:clamp(19px,5.1vw,25px);margin:0 0 4px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ccGaming .profile p{margin:0;font-size:clamp(12px,3.5vw,16px);color:#d3deea}
+#ccGaming .online{color:var(--green)}
+#ccGaming .power{padding:0;width:54px;height:54px;border-radius:50%;font-size:38px;line-height:1;color:var(--green);border:1px solid #54746b;background:radial-gradient(#0b3b20,#041a12);flex:none}
+#ccGaming .featured{width:100%;padding:0;border:1px solid #587187;display:block;position:relative;overflow:hidden;text-align:left;margin:0 0 13px;aspect-ratio:874/366}
+#ccGaming .featured .sprite{height:100%}
+#ccGaming .heroKicker{position:absolute;top:22%;left:3%;width:47%;padding:5px 3px;background:linear-gradient(90deg,#03111b 85%,transparent);font-size:clamp(9px,2.6vw,12px);font-weight:800;letter-spacing:2px}
+#ccGaming .heroKicker:before{content:'';display:inline-block;width:8px;height:8px;background:var(--green);border-radius:50%;margin-right:8px}
+#ccGaming .heroCaption{position:absolute;bottom:0;left:0;right:0;padding:5px 10px;background:#03111be6;color:#c4d4e1;font-size:11px}
+#ccGaming .featured.dynamic{background:linear-gradient(90deg,#03111b,#132938);padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#ccGaming .featured.dynamic img{height:100%;width:40%;object-fit:contain}
+#ccGaming .featured strong{font-size:22px}
+#ccGaming .libraries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 19px}
+#ccGaming .libraries button{border:0;background:none;padding:0;min-height:0;font-weight:800;font-size:clamp(13px,3.75vw,17px);line-height:1.1}
+#ccGaming .libraries .sprite{border:1px solid #5e7c8b;border-radius:11px;margin-bottom:7px}
+#ccGaming .storage{border:1px solid #607788;border-radius:12px;padding:10px;margin-bottom:14px}
+#ccGaming .storageLabel{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px}
+#ccGaming .storageLabel strong{font-size:18px}
+#ccGaming .storageTrack{height:11px;background:#27445c;border-radius:20px;margin-top:12px;overflow:hidden}
+#ccGaming .storageTrack span{height:100%;display:block;background:var(--green);border-radius:20px}
+#ccGaming .connectionTools{display:flex;gap:8px;flex-wrap:wrap}
+#ccGaming .connectionTools button{flex:1;font-size:13px;padding:8px}
+#ccGaming p{color:#b6c7d8;line-height:1.4}
+#ccGaming .pageTitle{display:flex;align-items:center;gap:10px;margin:4px 0 18px}
+#ccGaming .pageTitle h2{margin:0;font-size:25px}
+#ccGaming .pageTitle button{border:0;background:none;font-size:27px;padding:0 6px}
+#ccGaming .tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#ccGaming input{width:100%;font-size:16px}#ccGaming select{font-size:15px}
+#ccGaming .covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#ccGaming .cover{padding:0;overflow:hidden;text-align:left;font-size:12px;position:relative}
+#ccGaming .cover img{display:block;width:100%;aspect-ratio:2/3;object-fit:contain;background:#000}
+#ccGaming .cover span{display:block;padding:7px;overflow-wrap:anywhere}
+#ccGaming .cover .no-art{aspect-ratio:2/3;display:grid;place-items:center;background:linear-gradient(135deg,#19482a,#14243b);font-size:22px;padding:8px}
+#ccGaming .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+#ccGaming .actions button{font-size:17px;font-weight:800;border:2px solid var(--green)}
+#ccGaming .actions .play{background:var(--green);color:#001406}
+#ccGaming .selectedCover{display:block;width:160px;max-width:50%;aspect-ratio:2/3;object-fit:contain;margin:16px auto;background:#000;border-radius:12px}
+#ccGaming .statusLine{font-size:13px;margin:10px 0}
+body:has(#ccGaming:not([hidden])) #ccSceneReadback{display:none}
+#ccApproved nav button[data-tab=Gaming][aria-current=true]{color:#14fa35}
