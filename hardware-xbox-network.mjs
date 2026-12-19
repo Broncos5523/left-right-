@@ -60,7 +60,24 @@ export async function awaitXboxLaunchReady({readPower,wake,clock=Date.now,sleep=
  }
  throw Error('Xbox wake not confirmed; launch not sent');
 }
-async function run(action){if(!['authorize','select','status','on','off','apps','launch','wake-launch'].includes(action))throw Error('Choose authorize, select, status, on, off, apps or launch');const auth=await authHeader(await(action==='authorize'?authorize():refresh()));const sg=(path,options={})=>request(base+path,{...options,headers:{Authorization:auth,'x-xbl-contract-version':'4',skillplatform:'RemoteManagement','MS-CV':randomBytes(16).toString('base64').replace(/=+$/,'')+'.0'}});const valid=r=>{if(r?.status?.errorCode!=='OK')throw Error('Xbox Network rejected request');return r};if(['authorize','select'].includes(action)){const r=valid(await sg('/lists/devices?queryCurrentDevice=false&includeStorageDevices=false'));const items=(Array.isArray(r.result)?r.result:[]).filter(c=>c.remoteManagementEnabled===true&&typeof c.id==='string');if(!items.length)throw Error('No remote-enabled console found');items.forEach((c,i)=>console.log((i+1)+'. '+String(c.name)+' ('+String(c.consoleType)+', '+String(c.powerState)+')'));const index=Number(await ask('Select console number: '));if(!Number.isInteger(index)||index<1||index>items.length)throw Error('Invalid console selection');await save(consolePath,{id:items[index-1].id});console.log('Xbox selected. No power command sent.');return}const target=JSON.parse(await readFile(consolePath,'utf8')).id;if(typeof target!=='string'||!target)throw Error('Select console first');if(action==='apps'||action==='launch'||action==='wake-launch'){
+export async function readGamingSnapshot({readProfile,readPresence,readConsole,now=Date.now}){
+ const results=await Promise.allSettled([readProfile(),readPresence(),readConsole()]);
+ const [profile,presence,consoleInfo]=results.map(r=>r.status==='fulfilled'?r.value:null);
+ const clean=v=>typeof v==='string'?v.replace(/[\x00-\x1f\x7f]/g,' ').slice(0,180):null;
+ const settings=Array.isArray(profile?.profileUsers?.[0]?.settings)?profile.profileUsers[0].settings:[];
+ const setting=id=>settings.find(s=>s.id===id)?.value;
+ const score=setting('Gamerscore');
+ const snapshot={observedAt:now(),gamertag:clean(setting('Gamertag')),gamerscore:typeof score==='string'&&/^\d{1,12}$/.test(score)?score:null,
+  accountState:['Online','Away','Offline'].find(s=>s.toLowerCase()===String(presence?.state).toLowerCase())||null,
+  consolePower:consoleInfo?.status?.errorCode==='OK'?clean(consoleInfo.powerState):null,currentTitle:null,lastTitle:null};
+ // Presence is account-wide. Only label foreground console activity as a title.
+ const titles=(Array.isArray(presence?.devices)?presence.devices:[]).filter(d=>['XboxOne','XboxSeries','XboxSeriesX','XboxSeriesS','Xbox360'].includes(d.type)).flatMap(d=>Array.isArray(d.titles)?d.titles:[]);
+ const active=titles.find(t=>String(t.state).toLowerCase()==='active'&&['full','fill'].includes(String(t.placement).toLowerCase())&&t.name!=='Xbox Dashboard');
+ if(snapshot.accountState==='Online')snapshot.currentTitle=clean(active?.name);
+ if(snapshot.accountState==='Offline')snapshot.lastTitle=clean(presence?.lastSeen?.titleName);
+ return snapshot;
+}
+async function run(action){if(!['authorize','select','status','on','off','apps','library','launch','wake-launch'].includes(action))throw Error('Choose authorize, select, status, on, off, apps or launch');const auth=await authHeader(await(action==='authorize'?authorize():refresh()));const sg=(path,options={})=>request(base+path,{...options,headers:{Authorization:auth,'x-xbl-contract-version':'4',skillplatform:'RemoteManagement','MS-CV':randomBytes(16).toString('base64').replace(/=+$/,'')+'.0'}});const valid=r=>{if(r?.status?.errorCode!=='OK')throw Error('Xbox Network rejected request');return r};if(['authorize','select'].includes(action)){const r=valid(await sg('/lists/devices?queryCurrentDevice=false&includeStorageDevices=false'));const items=(Array.isArray(r.result)?r.result:[]).filter(c=>c.remoteManagementEnabled===true&&typeof c.id==='string');if(!items.length)throw Error('No remote-enabled console found');items.forEach((c,i)=>console.log((i+1)+'. '+String(c.name)+' ('+String(c.consoleType)+', '+String(c.powerState)+')'));const index=Number(await ask('Select console number: '));if(!Number.isInteger(index)||index<1||index>items.length)throw Error('Invalid console selection');await save(consolePath,{id:items[index-1].id});console.log('Xbox selected. No power command sent.');return}const target=JSON.parse(await readFile(consolePath,'utf8')).id;if(typeof target!=='string'||!target)throw Error('Select console first');if(action==='apps'||action==='library'||action==='launch'||action==='wake-launch'){
  if(action==='wake-launch'){
  await awaitXboxLaunchReady({
  readPower:async()=>{const r=await sg('/consoles/'+encodeURIComponent(target));return r?.status?.errorCode==='OK'?r.powerState:null},
@@ -70,6 +87,11 @@ async function run(action){if(!['authorize','select','status','on','off','apps',
  const inventory=valid(await sg('/lists/installedApps?'+new URLSearchParams({deviceId:target})));
  const apps=(Array.isArray(inventory.result)?inventory.result:[]).filter(a=>typeof a.oneStoreProductId==='string'&&/^[a-zA-Z0-9]{8,32}$/.test(a.oneStoreProductId)&&typeof a.name==='string').map(a=>({name:a.name.replace(/[\x00-\x1f\x7f]/g,' ').slice(0,180),productId:a.oneStoreProductId,type:String(a.contentType||'').slice(0,50)}));
  if(action==='apps'){console.log(JSON.stringify(apps,null,2));return}
+ if(action==='library'){
+  const headers={Authorization:auth,'x-xbl-contract-version':'2',Accept:'application/json','Accept-Language':'en-US'};
+  const snapshot=await readGamingSnapshot({readProfile:()=>request('https://profile.xboxlive.com/users/me/profile/settings?settings=Gamertag,Gamerscore',{headers}),readPresence:()=>request('https://userpresence.xboxlive.com/users/me?level=all',{headers:{...headers,'x-xbl-contract-version':'3'}}),readConsole:()=>sg('/consoles/'+encodeURIComponent(target))});
+  console.log(JSON.stringify({apps,snapshot}));return;
+ }
  const productId=process.argv[3];
  const chosen=apps.find(a=>a.productId===productId);
  if(!chosen)throw Error('Selected title is not in the installed library');
@@ -78,3 +100,4 @@ async function run(action){if(!['authorize','select','status','on','off','apps',
  console.log(JSON.stringify({status:'accepted',verified:false,name:chosen.name,message:'Xbox Network acknowledged launch; check the TV.'}));return;
  }if(action==='status'){const r=valid(await sg('/consoles/'+encodeURIComponent(target)));console.log(JSON.stringify({status:'accepted',power:r.powerState}));return}valid(await sg('/commands',{method:'POST',json:{destination:'Xbox',type:'Power',command:action==='on'?'WakeUp':'TurnOff',sessionId:randomUUID(),sourceId:'com.microsoft.smartglass',parameters:[{}],linkedXboxId:target}}));console.log(JSON.stringify({status:'accepted',verified:false,message:'Xbox Network acknowledged power command; inspect the console.'}));}
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)try{await run(process.argv[2])}catch(e){console.error('Xbox operation failed: '+(e instanceof SyntaxError?'Invalid response':String(e.message).startsWith('Xbox request failed')?e.message:['Authorization cancelled','Callback validation failed','No remote-enabled console found','Selected title is not in the installed library','Xbox wake not confirmed; launch not sent','Invalid console selection','Xbox Network rejected request'].includes(e.message)?e.message:e.code==='ENOENT'?'Authorize and select console first':'Check local configuration or network connection'));process.exitCode=1}
+

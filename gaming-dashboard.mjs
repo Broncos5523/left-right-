@@ -25,20 +25,27 @@ if(root&&sync){
  #ccGaming .play{background:#287636;border-color:#6bc675}
  #ccGaming .selectedCover{display:block;width:150px;max-width:50%;aspect-ratio:2/3;object-fit:contain;margin:16px auto;background:#000;border-radius:12px}
  `;document.head.append(style);
- let consoleId='xbox',library='Installed',apps=[],selected=null,busy=false,query='',favoritesOnly=false,sort='az',status='Load your installed games to get started.';
+ let consoleId='xbox',library='Installed',apps=[],selected=null,snapshot=null,busy=false,query='',favoritesOnly=false,sort='az',status='Load your installed games to get started.';
  const favoritesKey='mcsb-gaming-favorites-v1';let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem(favoritesKey)||'[]'))}catch{}
  const el=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e};
  function button(text,fn,parent,disabled=false){const b=el('button',text);b.type='button';b.disabled=disabled;b.onclick=fn;parent.append(b);return b}
  async function run(fn){if(busy)return;busy=true;render();try{await fn()}catch(e){status=e.message||String(e)}finally{busy=false;render()}}
- async function command(key){const client=await import('./hardware-device-client.mjs?v=upper-samsung-r2');const receipt=await client.waitForReceipt(await client.request('xbox',key),175000);if(receipt.status!=='accepted')throw Error(receipt.message||'Xbox command rejected');return receipt}
+ let accountGeneration=0;
+ async function command(key){const generation=accountGeneration;const client=await import('./hardware-device-client.mjs?v=upper-samsung-r2');const receipt=await client.waitForReceipt(await client.request('xbox',key),175000);if(generation!==accountGeneration)throw Error('Controller account changed. Refresh Xbox to load this account.');if(receipt.status!=='accepted')throw Error(receipt.message||'Xbox command rejected');return receipt}
  function render(){
  panel.replaceChildren();const consoles=el('div');consoles.className='consoles';panel.append(consoles);
  for(const [id,label] of [['xbox','Xbox'],['ps','PlayStation']]){const b=button(label,()=>{consoleId=id;selected=null;render()},consoles,busy);b.setAttribute('aria-pressed',String(id===consoleId))}
- const profile=el('div');profile.className='profile';profile.append(el('h2',consoleId==='xbox'?'Xbox Series X':'PlayStation'),el('p',consoleId==='xbox'?'Gamertag · Gamerscore · Presence: account connection pending':'Console connection pending'));panel.append(profile);
+ const profile=el('div');profile.className='profile';profile.append(el('h2',consoleId==='xbox'?(snapshot?.gamertag||'Xbox Series X'):'PlayStation'));panel.append(profile);
+ if(consoleId==='xbox'&&snapshot){
+  profile.append(el('p','Gamerscore: '+(snapshot.gamerscore??'Unavailable')+' · Account: '+(snapshot.accountState||'Unavailable')),el('p','Console: '+(snapshot.consolePower||'Unavailable')));
+  if(snapshot.currentTitle)profile.append(el('p','Account playing: '+snapshot.currentTitle));
+  else if(snapshot.lastTitle)profile.append(el('p','Last title reported: '+snapshot.lastTitle));
+  profile.append(el('p','Checked '+new Date(snapshot.observedAt).toLocaleTimeString()+'. Refresh to update.'));
+ }else profile.append(el('p',consoleId==='xbox'?'Load installed games to check your profile and console.':'Console connection pending'));
  if(consoleId!=='xbox'){panel.append(el('p','Connect your PlayStation to enable its profile and library.'));return}
  const tools=el('div');tools.className='tools';panel.append(tools);
  button('Power on',()=>run(async()=>{await command('PowerOn');status='Xbox acknowledged power on.'}),tools,busy);
- button('Load installed games',()=>run(async()=>{const r=await command('Apps');apps=(r.apps||[]).filter(a=>/^[a-zA-Z0-9]{8,32}$/.test(a.id)&&typeof a.name==='string'&&(!a.type||/game/i.test(a.type)));status=apps.length+' installed titles'+(r.truncated?' (first results only)':'');library='Installed';const snapshot=apps;import('./xbox-catalog-art.mjs').then(m=>m.loadXboxArt(snapshot.map(a=>a.id))).then(art=>{if(apps!==snapshot)return;apps=apps.map(a=>({...a,coverUrl:art[a.id]||a.coverUrl}));if(selected)selected=apps.find(a=>a.id===selected.id)||selected;if(!panel.hidden&&!busy)render()}).catch(()=>{})}),tools,busy);
+ button(apps.length?'Refresh Xbox':'Load installed games',()=>run(async()=>{const r=await command('Apps');snapshot=Number.isSafeInteger(r.snapshot?.observedAt)?r.snapshot:null;apps=(r.apps||[]).filter(a=>/^[a-zA-Z0-9]{8,32}$/.test(a.id)&&typeof a.name==='string'&&(!a.type||/game/i.test(a.type)));status=apps.length+' installed titles'+(r.truncated?' (first results only)':'')+(snapshot?'':'. Profile requires the updated Xbox companion.');library='Installed';const loadedApps=apps;import('./xbox-catalog-art.mjs').then(m=>m.loadXboxArt(loadedApps.map(a=>a.id))).then(art=>{if(apps!==loadedApps)return;apps=apps.map(a=>({...a,coverUrl:art[a.id]||a.coverUrl}));if(selected)selected=apps.find(a=>a.id===selected.id)||selected;if(!panel.hidden&&!busy)render()}).catch(()=>{})}),tools,busy);
  const libraries=el('div');libraries.className='libraries';panel.append(libraries);
  for(const label of ['Installed','Owned','Game Pass']){const b=button(label,()=>{library=label;selected=null;render()},libraries,busy);b.setAttribute('aria-pressed',String(library===label))}
  const live=el('p',busy?'Waiting for Xbox acknowledgment…':status);live.setAttribute('role','status');live.setAttribute('aria-live','polite');panel.append(live);
@@ -67,5 +74,6 @@ if(root&&sync){
  // Keep delayed scene receipts visible without moving the user out of Gaming.
  new MutationObserver(()=>{if(!panel.hidden&&selected&&!busy){const message=document.querySelector('.customSceneStatus')?.textContent;if(message&&message!==status){status=message;const live=panel.querySelector('[role="status"]');if(live)live.textContent=status}}}).observe(document.getElementById('content')||root,{childList:true,subtree:true,characterData:true});
  window.addEventListener('cc-native-view',()=>{panel.hidden=true});
+ import('./firebase.js').then(({auth,onAuthStateChanged})=>onAuthStateChanged(auth,()=>{accountGeneration++;apps=[];snapshot=null;selected=null;status='Load installed games to check your Xbox connection.';if(!panel.hidden)render()})).catch(()=>{});
 }
 
