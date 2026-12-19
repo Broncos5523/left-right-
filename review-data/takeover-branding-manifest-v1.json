@@ -1284,8 +1284,10 @@
         },
         "moniker": "Cowboys",
         "rally": {
-          "verified": false,
-          "source": null
+          "verified": true,
+          "type": "historic team catchphrase",
+          "source": "https://www.dallascowboys.com/news/rank-em-jimmy-johnson-s-top-10-games",
+          "note": "Club history attributes the phrase to Jimmy Johnson after the January 1993 NFC Championship; not represented as a scripted stadium chant."
         },
         "colors": {
           "primary": "#002a5c",
@@ -1371,8 +1373,10 @@
         },
         "moniker": "Giants",
         "rally": {
-          "verified": false,
-          "source": null
+          "verified": true,
+          "type": "team moniker used in fan rally slogan",
+          "source": "https://www.giants.com/news/giants-announce-2026-gameday-themes-giveaways",
+          "note": "The club used Go Big Blue on 2026 stadium rally towels."
         },
         "colors": {
           "primary": "#003c7f",
@@ -1422,7 +1426,13 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.giants.com/news/giants-announce-2026-uniform-schedule-legacy-games-vintage-white",
+            "note": "The underlined GIANTS wordmark is confirmed as the classic helmet decal worn with Legacy and/or Vintage White uniforms. Exact archive rendition, standalone high-resolution source and rights remain separate checks."
+          }
+        ]
       }
     },
     {
@@ -1460,8 +1470,9 @@
         },
         "moniker": "Eagles",
         "rally": {
-          "verified": false,
-          "source": null
+          "verified": true,
+          "type": "official fight song",
+          "source": "https://www.philadelphiaeagles.com/fans/fightsong/"
         },
         "colors": {
           "primary": "#06424d",
@@ -1511,7 +1522,13 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.philadelphiaeagles.com/photos/eagles-kelly-green-uniforms-close-up-look",
+            "note": "Official 2023 Kelly Green gallery includes a retro sleeve emblem. This is a photograph, not a standalone image or proof of exact match to the selected archive file."
+          }
+        ]
       }
     },
     {
@@ -1548,8 +1565,9 @@
         },
         "moniker": "Commanders",
         "rally": {
-          "verified": false,
-          "source": null
+          "verified": true,
+          "type": "team campaign slogan",
+          "source": "https://www.commanders.com/video/raise-hail-2024-season-trailer"
         },
         "colors": {
           "primary": "#5a1414",
@@ -1567,7 +1585,26 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "officialPalette": {
+          "source": "https://www.commanders.com/news/washington-commanders-new-uniforms-five-things-to-know",
+          "verified": true,
+          "colorsNamed": [
+            "burgundy",
+            "gold"
+          ],
+          "note": "Named core palette; no exact hex values inferred."
+        },
+        "firstPartyAlternateLeads": [
+          {
+            "label": "Spear W",
+            "era": "2026 Hail Raiser alternate",
+            "source": "https://www.commanders.com/news/commanders-2026-uniform-inspired-franchise-history",
+            "officialIdentityConfirmed": true,
+            "technical": "Distinct interwoven spear and W on the black alternate helmet, not simply a tint of the primary. No traceable standalone transparent file validated; do not assume the existing provider candidate matches.",
+            "permission": "Reference link only; reproduction rights unverified."
+          }
+        ]
       }
     },
     {
@@ -17043,13 +17080,13 @@
     ]
   },
   "latestFirstPartyProvenancePass": {
-    "asOf": "2026-12-18",
-    "scope": "NFL / AFC South",
+    "asOf": "2026-12-19",
+    "scope": "NFL / NFC East",
     "rallyReferencesVerified": 4,
-    "officialAlternateIdentitiesFound": 2,
+    "officialAlternateIdentitiesFound": 1,
     "selectedAssetsReplaced": 0,
     "newStandaloneAssetsCleared": 0,
-    "notes": "Current Tennessee football alternate and Jacksonville throwback sleeve cat identified as separate research leads. Colts exact official hex palette and Tennessee named palette recorded; approved art and counts unchanged."
+    "notes": "Confirmed Washington Spear W as a separate current alternate identity and corroborated the Giants throwback wordmark. Eagles retro sleeve photo remains reference only; Dallas historic art not newly verified. No change to the approved set or clearance counts."
   },
   "firstPartyProvenanceBatches": [
     {
@@ -17076,6 +17113,15 @@
       "selectedAssetsReplaced": 0,
       "newStandaloneAssetsCleared": 0,
       "notes": "Current Tennessee football alternate and Jacksonville throwback sleeve cat identified as separate research leads. Colts exact official hex palette and Tennessee named palette recorded; approved art and counts unchanged."
+    },
+    {
+      "asOf": "2026-12-19",
+      "scope": "NFL / NFC East",
+      "rallyReferencesVerified": 4,
+      "officialAlternateIdentitiesFound": 1,
+      "selectedAssetsReplaced": 0,
+      "newStandaloneAssetsCleared": 0,
+      "notes": "Confirmed Washington Spear W as a separate current alternate identity and corroborated the Giants throwback wordmark. Eagles retro sleeve photo remains reference only; Dallas historic art not newly verified. No change to the approved set or clearance counts."
     }
   ]
 }
