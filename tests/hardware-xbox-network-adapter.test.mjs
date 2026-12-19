@@ -18,7 +18,7 @@ test('unknown outcome does not retry or leak process error',async()=>{
 });
 
 test('library and launch are bounded; wake-launch is scene only',async()=>{
- const runner=async(exe,args)=>{assert.equal(exe,process.execPath);return {stdout:JSON.stringify(args[1]==='apps'?[{name:'NBA 2K27',productId:'9N3D82TFF6C4',type:'Game'}]:{status:'accepted',verified:false})}};
+ const runner=async(exe,args)=>{assert.equal(exe,process.execPath);return {stdout:JSON.stringify(args[1]==='library'?[{name:'NBA 2K27',productId:'9N3D82TFF6C4',type:'Game'}]:{status:'accepted',verified:false})}};
  const list=await executeXboxCommand('Apps',{enabled:true,runner});assert.deepEqual(list.apps,[{name:'NBA 2K27',id:'9N3D82TFF6C4',type:'Game'}]);
  await assert.rejects(executeXboxCommand('WakeLaunch:9N3D82TFF6C4',{enabled:true,runner}),/Unsupported/);
  await assert.rejects(executeXboxCommand('Launch:../../etc',{enabled:true,runner}),/Unsupported/);
@@ -48,3 +48,4 @@ test('transient network status errors during wake do not launch early',async()=>
 });
 
 test('installed game Launch uses same wake readiness path as fixed scene games',async()=>{let calls=0;const result=await executeXboxCommand('Launch:9N3D82TFF6C4',{enabled:true,runner:async(exe,args,options)=>{calls++;assert.equal(exe,process.execPath);assert.deepEqual(args.slice(1),['wake-launch','9N3D82TFF6C4']);assert.equal(options.timeout,150000);return {stdout:JSON.stringify({status:'accepted',verified:false})}}});assert.equal(calls,1);assert.equal(result.status,'accepted')});
+

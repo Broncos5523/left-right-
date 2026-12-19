@@ -22,13 +22,20 @@ export async function executeXboxCommand(key,{enabled=false,runner=exec,scene=fa
  if(!enabled)throw Error('Xbox Network control is not enabled');
  const match=/^(Launch|WakeLaunch):([a-zA-Z0-9]{8,32})$/.exec(key);
  if(key!=='Apps'&&(!match||(match[1]==='WakeLaunch'&&!scene)))throw Error('Unsupported Xbox command');
- const args=key==='Apps'?[script,'apps']:[script,'wake-launch',match[2]];
- let output;try{output=await runner(process.execPath,args,{timeout:key==='Apps'?90000:150000,maxBuffer:524288,windowsHide:true})}catch{throw Error('Xbox Network operation failed; inspect console before retrying')}
+ const args=key==='Apps'?[script,'library']:[script,'wake-launch',match[2]];
+ let output;try{output=await runner(process.execPath,args,{timeout:key==='Apps'?135000:150000,maxBuffer:524288,windowsHide:true})}catch{throw Error('Xbox Network operation failed; inspect console before retrying')}
  let result;try{result=JSON.parse(output.stdout.trim())}catch{throw Error('Invalid Xbox Network response')}
  if(key==='Apps'){
- if(!Array.isArray(result)||result.some(a=>typeof a.name!=='string'||!/^[a-zA-Z0-9]{8,32}$/.test(a.productId)))throw Error('Invalid installed Xbox library');
- return {status:'accepted',apps:result.slice(0,500).map(a=>({id:a.productId,name:a.name.slice(0,180),type:String(a.type||'').slice(0,50)})),truncated:result.length>500};
+ const apps=Array.isArray(result)?result:result?.apps;
+ if(!Array.isArray(apps)||apps.some(a=>!a||typeof a.name!=='string'||!/^[a-zA-Z0-9]{8,32}$/.test(a.productId)))throw Error('Invalid installed Xbox library');
+ const response={status:'accepted',apps:apps.slice(0,500).map(a=>({id:a.productId,name:a.name.slice(0,180),type:String(a.type||'').slice(0,50)})),truncated:apps.length>500};
+ if(result?.snapshot&&Number.isSafeInteger(result.snapshot.observedAt)){
+  response.snapshot={observedAt:result.snapshot.observedAt};
+  for(const field of ['gamertag','gamerscore','accountState','consolePower','currentTitle','lastTitle'])response.snapshot[field]=typeof result.snapshot[field]==='string'?result.snapshot[field].slice(0,180):null;
+ }
+ return response;
  }
  if(result?.status!=='accepted'||result.verified!==false)throw Error('Xbox Network did not acknowledge launch');
  return {status:'accepted',verified:false,message:'Xbox Network acknowledged launch; inspect console'};
 }
+
