@@ -15,7 +15,15 @@ if(root&&sync){
  const art=(x,y,w,h,cls='')=>{const node=el('span');node.className='sprite '+cls;node.style.cssText='aspect-ratio:'+w+'/'+h+';background-image:url(./assets/gaming-approved/dashboard.webp);background-size:'+(89800/w)+'% '+(175100/h)+'%;background-position:'+(100*x/(898-w))+'% '+(100*y/(1751-h))+'%';return node};
  function button(text,fn,parent,disabled=false){const b=el('button',text);b.type='button';b.disabled=disabled;b.onclick=fn;parent.append(b);return b}
  function selectGame(game){selected=game;render();window.scrollTo(0,0);if(!metadata.has(game.id)){metadata.set(game.id,null);import('./xbox-game-details.mjs').then(m=>m.loadGameDetails(game.id)).then(detail=>{metadata.set(game.id,detail);if(selected?.id===game.id&&!panel.hidden&&!busy)render()}).catch(()=>metadata.delete(game.id))}}
- async function refreshXbox(){const r=await command('Apps');snapshot=Number.isSafeInteger(r.snapshot?.observedAt)?r.snapshot:null;apps=(r.apps||[]).filter(a=>/^[a-zA-Z0-9]{8,32}$/.test(a.id)&&typeof a.name==='string'&&(!a.type||/game/i.test(a.type)));status=apps.length+' installed titles'+(r.truncated?' (first results only)':'');const loadedApps=apps;import('./xbox-catalog-art.mjs').then(m=>m.loadXboxArt(loadedApps.map(a=>a.id))).then(artwork=>{if(apps!==loadedApps)return;apps=apps.map(a=>({...a,coverUrl:artwork[a.id]||a.coverUrl}));if(selected)selected=apps.find(a=>a.id===selected.id)||selected;if(!panel.hidden&&!busy)render()}).catch(()=>{})}
+ async function refreshXbox(){
+  const r=await command('Apps'),generation=accountGeneration;
+  const libraryModule=await import('./xbox-installed-library.mjs?v=base-games-v1');
+  const verified=await libraryModule.loadInstalledGames(Array.isArray(r.apps)?r.apps:[]);
+  if(generation!==accountGeneration)throw Error('Controller account changed. Refresh Xbox again.');
+  snapshot=Number.isSafeInteger(r.snapshot?.observedAt)?r.snapshot:null;
+  apps=verified.games;selected=selected?(apps.find(a=>a.id===selected.id)||selected):null;
+  status=apps.length+' installed games · '+verified.addons.length+' add-ons hidden · '+verified.applications.length+' apps hidden'+(verified.unknown.length?' · '+verified.unknown.length+' products could not be verified':'')+(r.truncated?' · Inventory truncated':'');
+ }
  function chooseLibrary(label){page='library';library=label;selected=null;if(label==='Game Pass'&&!catalog.length)return run(async()=>{const m=await import('./xbox-gamepass-catalog.mjs');const data=await m.loadGamePassCatalog();catalog=data.games;catalogUpdated=data.updatedAt;status=catalog.length+' catalog titles.'});render();window.scrollTo(0,0)}
  async function run(fn){if(busy)return;busy=true;render();try{await fn()}catch(e){status=e.message||String(e)}finally{busy=false;render()}}
  let accountGeneration=0;
