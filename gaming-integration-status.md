@@ -9,6 +9,7 @@ Draft branch: `gaming-integration`. Production remains unchanged.
 - Installed-title discovery using the existing authenticated companion request/receipt flow.
 - Three-column covers, search, alphabetical sorting, local favorites, title details, Play, and Xbox & Chill Game Night.
 - Exact Microsoft product-ID cover lookup, bounded catalog requests, seven-day art cache, and fallback when art is unavailable.
+- US Game Pass console catalog snapshot with exact names and cover art, source timestamp, search, favorites and installed-only filter. Play and Game Night require a matching installed product ID. The initial snapshot contains 631 titles with no unresolved product IDs.
 - Optional gamertag, gamerscore, account presence, console power, foreground console title, and last title when explicitly reported by the presence service. Displays the observation time; does not claim continuous live monitoring.
 - Controller account changes clear loaded profile and library data and invalidate outstanding command results.
 
@@ -22,7 +23,7 @@ Only bounded display fields enter Firebase receipts. Microsoft access tokens, re
 
 ## Not complete
 
-- Owned entitlements and Game Pass catalog/account eligibility.
+- Owned entitlements and Game Pass account eligibility. The public console catalog is implemented; subscription tier and account entitlement are not inferred from catalog membership.
 - PlayStation account and console connection.
 - Exact matching against the previously approved mockup images, which have not been located.
 - Full browser visual review and live Xbox/scene acceptance on the user's equipment.
@@ -32,7 +33,9 @@ Only bounded display fields enter Firebase receipts. Microsoft access tokens, re
 
 Run `node --test tests/hardware-xbox-network-adapter.test.mjs tests/xbox-gaming-snapshot.test.mjs tests/xbox-catalog-art.test.mjs`.
 
-Sixteen tests cover power/launch behavior, wake timing, exact artwork matching/cache/failure, profile normalization, unknown fields on API failure, account versus console state, and receipt field filtering. Syntax checks and isolated DOM navigation checks also pass. Live Microsoft catalog lookup and controller-origin CORS response were checked. Authenticated profile/presence calls require acceptance against the local account.
+Nineteen tests cover power/launch behavior, wake timing, exact artwork matching/cache/failure, profile normalization, unknown fields on API failure, account versus console state, receipt field filtering, and Game Pass snapshot validation. Syntax checks and isolated DOM navigation checks also pass, including catalog loading, installed-only filtering, launch blocking for uninstalled titles, and exact-ID launch. Live Microsoft catalog lookup and controller-origin CORS response were checked. Authenticated profile/presence calls require acceptance against the local account.
+
+Refresh Game Pass data with `node scripts/refresh-xbox-gamepass.mjs` or the manual Refresh Xbox Game Pass catalog workflow. The refresh stops without replacing data if too many products cannot be resolved. It is not scheduled automatically. The UI shows the snapshot date; catalog membership is not a subscription guarantee.
 
 Browser testing in the current workspace is blocked by the missing Chromium executable and denied browser-download endpoint. No rendered visual approval is claimed.
 

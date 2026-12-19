@@ -25,7 +25,7 @@ if(root&&sync){
  #ccGaming .play{background:#287636;border-color:#6bc675}
  #ccGaming .selectedCover{display:block;width:150px;max-width:50%;aspect-ratio:2/3;object-fit:contain;margin:16px auto;background:#000;border-radius:12px}
  `;document.head.append(style);
- let consoleId='xbox',library='Installed',apps=[],selected=null,snapshot=null,busy=false,query='',favoritesOnly=false,sort='az',status='Load your installed games to get started.';
+ let consoleId='xbox',library='Installed',apps=[],catalog=[],catalogUpdated=null,installedOnly=false,selected=null,snapshot=null,busy=false,query='',favoritesOnly=false,sort='az',status='Load your installed games to get started.';
  const favoritesKey='mcsb-gaming-favorites-v1';let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem(favoritesKey)||'[]'))}catch{}
  const el=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e};
  function button(text,fn,parent,disabled=false){const b=el('button',text);b.type='button';b.disabled=disabled;b.onclick=fn;parent.append(b);return b}
@@ -47,23 +47,28 @@ if(root&&sync){
  button('Power on',()=>run(async()=>{await command('PowerOn');status='Xbox acknowledged power on.'}),tools,busy);
  button(apps.length?'Refresh Xbox':'Load installed games',()=>run(async()=>{const r=await command('Apps');snapshot=Number.isSafeInteger(r.snapshot?.observedAt)?r.snapshot:null;apps=(r.apps||[]).filter(a=>/^[a-zA-Z0-9]{8,32}$/.test(a.id)&&typeof a.name==='string'&&(!a.type||/game/i.test(a.type)));status=apps.length+' installed titles'+(r.truncated?' (first results only)':'')+(snapshot?'':'. Profile requires the updated Xbox companion.');library='Installed';const loadedApps=apps;import('./xbox-catalog-art.mjs').then(m=>m.loadXboxArt(loadedApps.map(a=>a.id))).then(art=>{if(apps!==loadedApps)return;apps=apps.map(a=>({...a,coverUrl:art[a.id]||a.coverUrl}));if(selected)selected=apps.find(a=>a.id===selected.id)||selected;if(!panel.hidden&&!busy)render()}).catch(()=>{})}),tools,busy);
  const libraries=el('div');libraries.className='libraries';panel.append(libraries);
- for(const label of ['Installed','Owned','Game Pass']){const b=button(label,()=>{library=label;selected=null;render()},libraries,busy);b.setAttribute('aria-pressed',String(library===label))}
- const live=el('p',busy?'Waiting for Xbox acknowledgment…':status);live.setAttribute('role','status');live.setAttribute('aria-live','polite');panel.append(live);
- if(library!=='Installed'){panel.append(el('p',library+' library connection pending.'));return}
+ for(const label of ['Installed','Owned','Game Pass']){const b=button(label,()=>{library=label;selected=null;if(label==='Game Pass'&&!catalog.length){run(async()=>{const m=await import('./xbox-gamepass-catalog.mjs');const data=await m.loadGamePassCatalog();catalog=data.games;catalogUpdated=data.updatedAt;status=catalog.length+' Game Pass console titles.'})}else render()},libraries,busy);b.setAttribute('aria-pressed',String(library===label))}
+ const live=el('p',busy?'Loading…':status);live.setAttribute('role','status');live.setAttribute('aria-live','polite');panel.append(live);
+ if(library==='Owned'){panel.append(el('p','Owned library connection pending. Installed titles do not establish ownership.'));return}
+ if(library==='Game Pass')panel.append(el('p','US console catalog · Updated '+(catalogUpdated?new Date(catalogUpdated).toLocaleString():'pending')+'. Availability depends on your subscription tier.'));
  if(selected){
  button('‹ Library',()=>{selected=null;render()},panel,busy);panel.append(el('h2',selected.name));
  if(selected.coverUrl){const cover=el('img');cover.className='selectedCover';cover.alt=selected.name+' cover';cover.src=selected.coverUrl;cover.onerror=()=>cover.remove();panel.append(cover)}
  const actions=el('div');actions.className='actions';panel.append(actions);
- button('PLAY',()=>run(async()=>{await command('Launch:'+selected.id);status='Xbox acknowledged '+selected.name+'.'}),actions,busy).className='play';
- button('GAME NIGHT',()=>run(async()=>{if(!window.ManCaveScenes?.selectScene)throw Error('Scene controls are loading. Try again.');const picker=await import('./xbox-chill-picker.mjs?v=upper-samsung-r2');picker.saveGame(selected);await window.ManCaveScenes.selectScene('xbox-and-chill');status=document.querySelector('.customSceneStatus')?.textContent||'Review your scene connection before launching Game Night.'}),actions,busy);
+ const installed=apps.some(a=>a.id===selected.id);
+ button('PLAY',()=>run(async()=>{await command('Launch:'+selected.id);status='Xbox acknowledged '+selected.name+'.'}),actions,busy||!installed).className='play';
+ button('GAME NIGHT',()=>run(async()=>{if(!window.ManCaveScenes?.selectScene)throw Error('Scene controls are loading. Try again.');const picker=await import('./xbox-chill-picker.mjs?v=upper-samsung-r2');picker.saveGame(selected);await window.ManCaveScenes.selectScene('xbox-and-chill');status=document.querySelector('.customSceneStatus')?.textContent||'Review your scene connection before launching Game Night.'}),actions,busy||!installed);
+ if(!installed)panel.append(el('p','Load installed games to verify this title is ready to launch.'));
+ if(library==='Game Pass'){const store=el('a','View in Xbox Store');store.href='https://www.xbox.com/en-US/games/store/game/'+selected.id;store.target='_blank';store.rel='noopener noreferrer';panel.append(store)}
  button(favorites.has(selected.id)?'Remove favorite':'Add favorite',()=>{favorites.has(selected.id)?favorites.delete(selected.id):favorites.add(selected.id);try{localStorage.setItem(favoritesKey,JSON.stringify([...favorites]))}catch{}render()},panel,busy);
  return}
- const search=el('input');search.type='search';search.placeholder='Search installed games';search.setAttribute('aria-label','Search installed games');search.value=query;panel.append(search);
+ const search=el('input');search.type='search';search.placeholder=library==='Game Pass'?'Search Game Pass':'Search installed games';search.setAttribute('aria-label',search.placeholder);search.value=query;panel.append(search);
  const filters=el('div');filters.className='tools';panel.append(filters);
- button(favoritesOnly?'All installed':'Favorites',()=>{favoritesOnly=!favoritesOnly;render()},filters,busy);
+ button(favoritesOnly?'All games':'Favorites',()=>{favoritesOnly=!favoritesOnly;render()},filters,busy);
+ if(library==='Game Pass')button(installedOnly?'Show full catalog':'Installed only',()=>{installedOnly=!installedOnly;render()},filters,busy);
  const order=el('select');order.setAttribute('aria-label','Sort games');for(const [value,label] of [['az','A–Z'],['za','Z–A']]){const o=el('option',label);o.value=value;order.append(o)}order.value=sort;order.onchange=()=>{sort=order.value;paint()};filters.append(order);
  const grid=el('div');grid.className='covers';panel.append(grid);
- function paint(){grid.replaceChildren();const games=apps.filter(a=>a.name.toLowerCase().includes(query.toLowerCase())&&(!favoritesOnly||favorites.has(a.id))).sort((a,b)=>(sort==='az'?1:-1)*a.name.localeCompare(b.name));for(const game of games){const b=button('',()=>{selected=game;render()},grid,busy);b.className='cover';const fallback=el('div','XBOX');fallback.className='no-art';b.append(fallback);const image=game.image||game.imageUrl||game.coverUrl;if(typeof image==='string'&&/^https:\/\//.test(image)){const img=el('img');img.alt='';img.loading='lazy';img.src=image;img.onerror=()=>img.replaceWith(fallback);fallback.replaceWith(img)}b.append(el('span',game.name))}if(!games.length)grid.append(el('p',apps.length?'No matching games.':'Your installed games will appear here.'))}
+ function paint(){grid.replaceChildren();const source=library==='Game Pass'?catalog:apps;const games=source.filter(a=>a.name.toLowerCase().includes(query.toLowerCase())&&(!favoritesOnly||favorites.has(a.id))&&(library!=='Game Pass'||!installedOnly||apps.some(i=>i.id===a.id))).sort((a,b)=>(sort==='az'?1:-1)*a.name.localeCompare(b.name));for(const game of games){const b=button('',()=>{selected=game;render()},grid,busy);b.className='cover';const fallback=el('div','XBOX');fallback.className='no-art';b.append(fallback);const image=game.image||game.imageUrl||game.coverUrl;if(typeof image==='string'&&/^https:\/\//.test(image)){const img=el('img');img.alt='';img.loading='lazy';img.src=image;img.onerror=()=>img.replaceWith(fallback);fallback.replaceWith(img)}b.append(el('span',game.name))}if(!games.length)grid.append(el('p',source.length?'No matching games.':library==='Game Pass'?'Game Pass catalog not loaded.':'Your installed games will appear here.'))}
  search.oninput=()=>{query=search.value;paint()};paint();
  }
  function open(){for(const b of nav.querySelectorAll('button'))b.setAttribute('aria-current',String(b===gaming));root.querySelector('main').hidden=true;document.getElementById('ccNativeShell').hidden=true;document.getElementById('ccSubnav').hidden=true;document.getElementById('ccHardwareDetail')?.setAttribute('hidden','');panel.hidden=false;render()}
