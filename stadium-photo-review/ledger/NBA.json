@@ -9,19 +9,48 @@
       "Philips Arena"
     ],
     "conference": null,
-    "candidates": [],
-    "sourceLeads": [
+    "candidates": [
       {
+        "id": "commons:state-farm-arena-bulls-vs-hawks-nba-game-jpg",
         "title": "State Farm Arena - Bulls VS Hawks NBA Game.jpg",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:State_Farm_Arena_-_Bulls_VS_Hawks_NBA_Game.jpg",
-        "status": "source-lead"
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/State_Farm_Arena_-_Bulls_VS_Hawks_NBA_Game.jpg",
+        "width": 4032,
+        "height": 3024,
+        "photographer": "Bama in ATL",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "aspectRatio": 1.3333,
+        "captureDateSource": "2019-03-01",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 25,
+          "notes": "In-game view down the center axis. Both ends visible, but near basket support, bright court exposure, crowd and near baseline obstruction make it an alternate."
+        },
+        "usageRestrictions": "Credit Bama in ATL, link to source and CC BY-SA 4.0, and indicate any changes. Display the full image unchanged with padding; review only.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "Hawks center mark and both ends confirm basketball; near baseline partly obscured",
+        "eventSourceUrl": "https://www.nba.com/game/0021800928/box-score",
+        "visualReviewDate": "2026-12-19",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate"
       }
     ],
-    "status": "source-lead",
+    "sourceLeads": [],
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "source-lead"
+      },
+      {
+        "type": "full-frame visual, license, native dimensions and league event check",
+        "date": "2026-12-19",
+        "result": "In-game view down the center axis. Both ends visible, but near basket support, bright court exposure, crowd and near baseline obstruction make it an alternate.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:State_Farm_Arena_-_Bulls_VS_Hawks_NBA_Game.jpg"
       }
     ],
     "sport": "basketball"
@@ -166,19 +195,48 @@
     "venue": "United Center",
     "aliases": [],
     "conference": null,
-    "candidates": [],
-    "sourceLeads": [
+    "candidates": [
       {
+        "id": "commons:united-center-pano-jpg",
         "title": "United Center pano.jpg",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:United_Center_pano.jpg",
-        "status": "source-lead"
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/United_Center_pano.jpg",
+        "width": 6000,
+        "height": 2550,
+        "photographer": "Jordano53",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "aspectRatio": 2.3529,
+        "captureDateSource": "2020-01-02",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 24.4,
+          "notes": "Wide end-of-arena panorama of the Bulls game configuration. Both ends, seating bowl and Bulls scoreboard visible; court is distant and balcony rail dominates the bottom. Preserve the published panorama with top/bottom padding."
+        },
+        "usageRestrictions": "Credit Jordano53, link to source and CC BY-SA 4.0, and indicate any changes. Display the full image unchanged with padding; review only.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "Bulls court and both baskets visible; court small relative to frame",
+        "eventSourceUrl": "https://www.nba.com/game/uta-vs-chi-0021900511",
+        "visualReviewDate": "2026-12-19",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate"
       }
     ],
-    "status": "source-lead",
+    "sourceLeads": [],
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "source-lead"
+      },
+      {
+        "type": "full-frame visual, license, native dimensions and league event check",
+        "date": "2026-12-19",
+        "result": "Wide end-of-arena panorama of the Bulls game configuration. Both ends, seating bowl and Bulls scoreboard visible; court is distant and balcony rail dominates the bottom. Preserve the published panorama with top/bottom padding.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:United_Center_pano.jpg"
       }
     ],
     "sport": "basketball"
@@ -234,7 +292,36 @@
       "Pepsi Center"
     ],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:ball-arena-denver-gsw-den-jpg",
+        "title": "Ball Arena Denver GSW@DEN.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ball_Arena_Denver_GSW@DEN.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Ball_Arena_Denver_GSW%40DEN.jpg",
+        "width": 5712,
+        "height": 4284,
+        "photographer": "MhcL947",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "aspectRatio": 1.3333,
+        "captureDateSource": "2026-10-26",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 25,
+          "notes": "Elevated diagonal pregame view with both baskets, current Nuggets court, packed seating and matchup scoreboard. Some lower foreground silhouettes and rail; retain full 4:3 frame with side padding."
+        },
+        "usageRestrictions": "Credit MhcL947, link to source and CC BY-SA 4.0, and indicate any changes. Display the full image unchanged with padding; review only.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "Both baskets, branded Nuggets floor and matchup scoreboard visible before tipoff",
+        "eventSourceUrl": "https://www.nba.com/game/gsw-vs-den-0022600127",
+        "visualReviewDate": "2026-12-19",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "preferred"
+      }
+    ],
     "sourceLeads": [
       {
         "title": "Pepsi Center interior.jpg",
@@ -242,11 +329,17 @@
         "status": "source-lead"
       }
     ],
-    "status": "source-lead",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "source-lead"
+      },
+      {
+        "type": "full-frame visual, license, native dimensions and league event check",
+        "date": "2026-12-19",
+        "result": "Elevated diagonal pregame view with both baskets, current Nuggets court, packed seating and matchup scoreboard. Some lower foreground silhouettes and rail; retain full 4:3 frame with side padding.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ball_Arena_Denver_GSW@DEN.jpg"
       }
     ],
     "sport": "basketball"
@@ -621,7 +714,8 @@
       {
         "title": "Madison Square Garden court.jpg",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Madison_Square_Garden_court.jpg",
-        "status": "source-lead"
+        "status": "framing-quality-rejected",
+        "details": "Verified full frame: 1600 × 1200, dark and mostly empty 2005 configuration, below target width and pre-renovation. Not selected for TV."
       }
     ],
     "status": "source-lead",
@@ -629,6 +723,12 @@
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "source-lead"
+      },
+      {
+        "type": "visual audit and newer replacements search",
+        "date": "2026-12-19",
+        "result": "Original 2005 frame rejected. Found a 577 × 620 2024 portrait and 2026 Finals watch-party photos; neither establishes a current home-game court candidate.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Madison_Square_Garden_2026_NBA_Finals_Watch_Parties"
       }
     ],
     "sport": "basketball"
