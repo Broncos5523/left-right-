@@ -11,6 +11,7 @@
 #ccGaming .avatar{width:62px;flex:none;position:relative;border-radius:50%;overflow:hidden}
 #ccGaming .avatar:after{content:'';position:absolute;width:13px;height:13px;right:1px;bottom:2px;border:2px solid #03111b;border-radius:50%;background:#6e7e8d}
 #ccGaming .avatar.online:after{background:var(--green)}
+#ccGaming .avatar img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 #ccGaming .profileData{flex:1;min-width:0;border-left:1px solid #5b6978;padding-left:10px}
 #ccGaming .profile h2{font-size:clamp(19px,5.1vw,25px);margin:0 0 4px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ccGaming .profile p{margin:0;font-size:clamp(12px,3.5vw,16px);color:#d3deea}

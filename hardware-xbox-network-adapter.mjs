@@ -1,3 +1,4 @@
+import {normalizeGamerpic} from './hardware-xbox-network.mjs';
 // Invoke the verified local Xbox Network utility, never Harmony or a shell.
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
@@ -32,6 +33,8 @@ export async function executeXboxCommand(key,{enabled=false,runner=exec,scene=fa
  if(result?.snapshot&&Number.isSafeInteger(result.snapshot.observedAt)){
   response.snapshot={observedAt:result.snapshot.observedAt};
   for(const field of ['gamertag','gamerscore','accountState','consolePower','currentTitle','lastTitle'])response.snapshot[field]=typeof result.snapshot[field]==='string'?result.snapshot[field].slice(0,180):null;
+  response.snapshot.gamerpic=normalizeGamerpic(result.snapshot.gamerpic);
+  for(const field of ['profileStatus','presenceStatus'])response.snapshot[field]=/^(ok|empty|http-\d{3}|timeout|unavailable)$/.test(result.snapshot[field])?result.snapshot[field]:'unavailable';
  }
  return response;
  }
