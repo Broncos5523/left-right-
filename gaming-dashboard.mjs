@@ -3,7 +3,7 @@ const root=document.getElementById('ccApproved');
 const nav=root?.querySelector('nav');
 const sync=nav?.querySelector('[data-tab="Sync"]');
 if(root&&sync){
- const gaming=sync.cloneNode(true);gaming.dataset.tab='Gaming';gaming.textContent='Gaming';sync.replaceWith(gaming);
+ const gaming=sync.cloneNode(true);gaming.dataset.tab='Gaming';gaming.replaceChildren(Object.assign(document.createElement('b'),{textContent:'🎮'}),document.createTextNode('Gaming'));sync.replaceWith(gaming);
  const panel=document.createElement('section');panel.id='ccGaming';panel.hidden=true;root.querySelector('main').after(panel);
  const style=document.createElement('style');style.textContent=`
  #ccGaming{max-width:480px;margin:auto;padding:12px 14px 110px;color:#f3f7ff}
@@ -46,7 +46,7 @@ if(root&&sync){
  button('‹ Library',()=>{selected=null;render()},panel,busy);panel.append(el('h2',selected.name));
  const actions=el('div');actions.className='actions';panel.append(actions);
  button('PLAY',()=>run(async()=>{await command('Launch:'+selected.id);status='Xbox acknowledged '+selected.name+'.'}),actions,busy).className='play';
- button('GAME NIGHT',()=>run(async()=>{const picker=await import('./xbox-chill-picker.mjs?v=upper-samsung-r2');picker.saveGame(selected);if(!window.ManCaveScenes?.selectScene)throw Error('Scene controls are loading. Try again.');await window.ManCaveScenes.selectScene('xbox-and-chill');status='Game Night requested. Review scene status for display and hardware results.'}),actions,busy);
+ button('GAME NIGHT',()=>run(async()=>{if(!window.ManCaveScenes?.selectScene)throw Error('Scene controls are loading. Try again.');const picker=await import('./xbox-chill-picker.mjs?v=upper-samsung-r2');picker.saveGame(selected);await window.ManCaveScenes.selectScene('xbox-and-chill');status=document.querySelector('.customSceneStatus')?.textContent||'Review your scene connection before launching Game Night.'}),actions,busy);
  button(favorites.has(selected.id)?'Remove favorite':'Add favorite',()=>{favorites.has(selected.id)?favorites.delete(selected.id):favorites.add(selected.id);try{localStorage.setItem(favoritesKey,JSON.stringify([...favorites]))}catch{}render()},panel,busy);
  return}
  const search=el('input');search.type='search';search.placeholder='Search installed games';search.setAttribute('aria-label','Search installed games');search.value=query;panel.append(search);
@@ -59,8 +59,11 @@ if(root&&sync){
  }
  function open(){for(const b of nav.querySelectorAll('button'))b.setAttribute('aria-current',String(b===gaming));root.querySelector('main').hidden=true;document.getElementById('ccNativeShell').hidden=true;document.getElementById('ccSubnav').hidden=true;document.getElementById('ccHardwareDetail')?.setAttribute('hidden','');panel.hidden=false;render()}
  gaming.onclick=open;
- nav.addEventListener('click',e=>{if(e.target.closest('button')!==gaming)panel.hidden=true});
+ nav.addEventListener('click',e=>{const target=e.target.closest('button');if(target&&target!==gaming){panel.hidden=true;gaming.setAttribute('aria-current','false')}});
  // Preserve the complete existing Sync screen through Settings.
- nav.querySelector('[data-tab="Settings"]')?.addEventListener('click',()=>{const sub=document.getElementById('ccSubnav');button('Sync',()=>{panel.hidden=true;sync.click()},sub)});
+ nav.querySelector('[data-tab="Settings"]')?.addEventListener('click',()=>{const sub=document.getElementById('ccSubnav');button('Sync',()=>{panel.hidden=true;sync.click();for(const b of nav.querySelectorAll('button'))b.setAttribute('aria-current',String(b.dataset.tab==='Settings'))},sub)});
+ // Keep delayed scene receipts visible without moving the user out of Gaming.
+ new MutationObserver(()=>{if(!panel.hidden&&selected&&!busy){const message=document.querySelector('.customSceneStatus')?.textContent;if(message&&message!==status){status=message;const live=panel.querySelector('[role="status"]');if(live)live.textContent=status}}}).observe(document.getElementById('content')||root,{childList:true,subtree:true,characterData:true});
  window.addEventListener('cc-native-view',()=>{panel.hidden=true});
 }
+
