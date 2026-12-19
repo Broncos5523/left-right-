@@ -52,3 +52,33 @@
 #ccGaming .statusLine{font-size:13px;margin:10px 0}
 body:has(#ccGaming:not([hidden])) #ccSceneReadback{display:none}
 #ccApproved nav button[data-tab=Gaming][aria-current=true]{color:#14fa35}
+#ccGaming .pageTitle h2{flex:1;font-size:clamp(23px,6vw,29px)}
+#ccGaming .searchRow{display:flex;gap:9px;margin:14px 0}
+#ccGaming .searchRow input{flex:1;min-width:0;border:1px solid #6a94b8;border-radius:12px;background:#061723}
+#ccGaming .searchRow select{width:87px;border:1px solid #6a94b8;background:#061723}
+#ccGaming .tools button{flex:1;border-radius:30px;padding:8px 4px;font-weight:700}
+#ccGaming .tools button[aria-pressed=true]{border:2px solid var(--green);background:#04350d;box-shadow:0 0 10px #14fa3533}
+#ccGaming .cover{border-radius:12px;aspect-ratio:278/360}
+#ccGaming .cover img{height:100%;aspect-ratio:auto;object-fit:cover}
+#ccGaming .cover .no-art{height:100%;aspect-ratio:auto;font-size:14px;text-align:center}
+#ccGaming .cover .installedBadge{position:absolute;bottom:7px;left:5px;padding:4px 7px;background:#03111bf2;border:1px solid #5b7482;border-radius:20px;font-size:11px;font-weight:700;color:#fff}
+#ccGaming .favoriteIcon{color:var(--green);font-size:30px!important}
+#ccGaming .detailHero{position:relative;aspect-ratio:864/539;min-height:245px;border:1px solid #6884a0;border-radius:14px;overflow:hidden;background:linear-gradient(140deg,#153b50,#03111b)}
+#ccGaming .detailBackdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#ccGaming .detailHero:after{content:'';position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#03111b)}
+#ccGaming .detailIdentity{position:absolute;inset:auto 12px 12px;display:flex;align-items:flex-end;gap:12px;z-index:1}
+#ccGaming .detailCover{width:25%;max-height:150px;object-fit:contain;border:1px solid #7196b3;border-radius:7px;background:#03111b}
+#ccGaming .detailIdentity h2{margin:0;font-size:clamp(21px,5vw,27px);line-height:1.08;text-shadow:0 2px 8px #000}
+#ccGaming .detailIdentity p{margin:6px 0;color:#c4d1dc;font-size:14px}
+#ccGaming .detailInstalled{font-size:12px;color:var(--green);font-weight:700}
+#ccGaming .actions{margin-bottom:4px}
+#ccGaming .actionNotes{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:10px;color:#b6c7d8;font-size:13px;margin-bottom:16px}
+#ccGaming h3{font-size:21px;margin:20px 0 9px;color:#f8fbff}
+#ccGaming .gameStats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #7095b4;border-radius:12px;padding:10px 0;text-align:center}
+#ccGaming .gameStats div+div{border-left:1px solid #7095b4}
+#ccGaming .gameStats strong{display:block;font-size:25px}
+#ccGaming .gameStats span{display:block;font-size:13px;color:#b6c7d8}
+#ccGaming .gameMedia{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#ccGaming .gameMedia img{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid #7095b4;border-radius:10px}
+#ccGaming .gameInformation{border:1px solid #7095b4;border-radius:12px;padding:12px;margin:16px 0}
+#ccGaming .gameInformation summary{font-size:18px;font-weight:700;cursor:pointer}

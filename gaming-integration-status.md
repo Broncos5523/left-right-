@@ -52,3 +52,7 @@ The cloud browser successfully rendered the private review after local browser i
 - https://learn.microsoft.com/en-us/gaming/gdk/docs/reference/live/rest/json/json-profile
 - https://learn.microsoft.com/en-us/gaming/gdk/docs/reference/live/rest/uri/presence/uri-usersmeget
 - https://github.com/microsoft/winget-cli/blob/master/src/AppInstallerCommonCore/MSStoreDownload.cpp
+
+## Library and details styling
+
+The library uses full-art three-column tiles, search/sort in one row, and All games/Installed/Favorites pills. Detail pages load exact Microsoft product artwork, publisher, description and screenshots. Play/Game Night require a matching installed ID. Personal game statistics remain unavailable, displayed as em dashes. Browser review verified live Madden artwork and screenshots.
