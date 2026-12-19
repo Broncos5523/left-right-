@@ -27,7 +27,15 @@ Only bounded display fields enter Firebase receipts. Microsoft access tokens, re
 - PlayStation account and console connection.
 - Exact matching against the previously approved mockup images, which have not been located.
 - Full browser visual review and live Xbox/scene acceptance on the user's equipment.
-- User-openable preview URL. The branch has not been deployed to GitHub Pages.
+- Production controller deployment. The branch has not been deployed to GitHub Pages.
+
+## Private visual review
+
+https://man-cave-gaming-review-jason.bigaz5523.chatgpt.site
+
+The private review serves the same Gaming dashboard module with read-only review enabled, the real 631-product catalog snapshot, search, game details, favorites, and store links. Console commands are disabled and no personal account data is simulated. Other controller tabs are disabled because this review covers Gaming only. The production module defaults to normal connected-controller behavior.
+
+Browser review confirmed catalog search, Microsoft cover loading, selected-game details, and disabled launch commands without an installed inventory. Exact approved-mockup matching and a full phone viewport review are still pending.
 
 ## Validation
 
@@ -37,7 +45,7 @@ Nineteen tests cover power/launch behavior, wake timing, exact artwork matching/
 
 Refresh Game Pass data with `node scripts/refresh-xbox-gamepass.mjs` or the manual Refresh Xbox Game Pass catalog workflow. The refresh stops without replacing data if too many products cannot be resolved. It is not scheduled automatically. The UI shows the snapshot date; catalog membership is not a subscription guarantee.
 
-Browser testing in the current workspace is blocked by the missing Chromium executable and denied browser-download endpoint. No rendered visual approval is claimed.
+The cloud browser successfully rendered the private review after local browser installation was unavailable. No user visual approval is claimed.
 
 ## API references
 

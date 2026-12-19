@@ -3,6 +3,7 @@ const root=document.getElementById('ccApproved');
 const nav=root?.querySelector('nav');
 const sync=nav?.querySelector('[data-tab="Sync"]');
 if(root&&sync){
+ const readOnlyReview=root.dataset.readOnlyReview==='true';
  const gaming=sync.cloneNode(true);gaming.dataset.tab='Gaming';gaming.replaceChildren(Object.assign(document.createElement('b'),{textContent:'🎮'}),document.createTextNode('Gaming'));sync.replaceWith(gaming);
  const panel=document.createElement('section');panel.id='ccGaming';panel.hidden=true;root.querySelector('main').after(panel);
  const style=document.createElement('style');style.textContent=`
@@ -31,7 +32,7 @@ if(root&&sync){
  function button(text,fn,parent,disabled=false){const b=el('button',text);b.type='button';b.disabled=disabled;b.onclick=fn;parent.append(b);return b}
  async function run(fn){if(busy)return;busy=true;render();try{await fn()}catch(e){status=e.message||String(e)}finally{busy=false;render()}}
  let accountGeneration=0;
- async function command(key){const generation=accountGeneration;const client=await import('./hardware-device-client.mjs?v=upper-samsung-r2');const receipt=await client.waitForReceipt(await client.request('xbox',key),175000);if(generation!==accountGeneration)throw Error('Controller account changed. Refresh Xbox to load this account.');if(receipt.status!=='accepted')throw Error(receipt.message||'Xbox command rejected');return receipt}
+ async function command(key){if(readOnlyReview)throw Error('Use your connected controller for console commands.');const generation=accountGeneration;const client=await import('./hardware-device-client.mjs?v=upper-samsung-r2');const receipt=await client.waitForReceipt(await client.request('xbox',key),175000);if(generation!==accountGeneration)throw Error('Controller account changed. Refresh Xbox to load this account.');if(receipt.status!=='accepted')throw Error(receipt.message||'Xbox command rejected');return receipt}
  function render(){
  panel.replaceChildren();const consoles=el('div');consoles.className='consoles';panel.append(consoles);
  for(const [id,label] of [['xbox','Xbox'],['ps','PlayStation']]){const b=button(label,()=>{consoleId=id;selected=null;render()},consoles,busy);b.setAttribute('aria-pressed',String(id===consoleId))}
@@ -44,8 +45,8 @@ if(root&&sync){
  }else profile.append(el('p',consoleId==='xbox'?'Load installed games to check your profile and console.':'Console connection pending'));
  if(consoleId!=='xbox'){panel.append(el('p','Connect your PlayStation to enable its profile and library.'));return}
  const tools=el('div');tools.className='tools';panel.append(tools);
- button('Power on',()=>run(async()=>{await command('PowerOn');status='Xbox acknowledged power on.'}),tools,busy);
- button(apps.length?'Refresh Xbox':'Load installed games',()=>run(async()=>{const r=await command('Apps');snapshot=Number.isSafeInteger(r.snapshot?.observedAt)?r.snapshot:null;apps=(r.apps||[]).filter(a=>/^[a-zA-Z0-9]{8,32}$/.test(a.id)&&typeof a.name==='string'&&(!a.type||/game/i.test(a.type)));status=apps.length+' installed titles'+(r.truncated?' (first results only)':'')+(snapshot?'':'. Profile requires the updated Xbox companion.');library='Installed';const loadedApps=apps;import('./xbox-catalog-art.mjs').then(m=>m.loadXboxArt(loadedApps.map(a=>a.id))).then(art=>{if(apps!==loadedApps)return;apps=apps.map(a=>({...a,coverUrl:art[a.id]||a.coverUrl}));if(selected)selected=apps.find(a=>a.id===selected.id)||selected;if(!panel.hidden&&!busy)render()}).catch(()=>{})}),tools,busy);
+ button('Power on',()=>run(async()=>{await command('PowerOn');status='Xbox acknowledged power on.'}),tools,busy||readOnlyReview);
+ button(apps.length?'Refresh Xbox':'Load installed games',()=>run(async()=>{const r=await command('Apps');snapshot=Number.isSafeInteger(r.snapshot?.observedAt)?r.snapshot:null;apps=(r.apps||[]).filter(a=>/^[a-zA-Z0-9]{8,32}$/.test(a.id)&&typeof a.name==='string'&&(!a.type||/game/i.test(a.type)));status=apps.length+' installed titles'+(r.truncated?' (first results only)':'')+(snapshot?'':'. Profile requires the updated Xbox companion.');library='Installed';const loadedApps=apps;import('./xbox-catalog-art.mjs').then(m=>m.loadXboxArt(loadedApps.map(a=>a.id))).then(art=>{if(apps!==loadedApps)return;apps=apps.map(a=>({...a,coverUrl:art[a.id]||a.coverUrl}));if(selected)selected=apps.find(a=>a.id===selected.id)||selected;if(!panel.hidden&&!busy)render()}).catch(()=>{})}),tools,busy||readOnlyReview);
  const libraries=el('div');libraries.className='libraries';panel.append(libraries);
  for(const label of ['Installed','Owned','Game Pass']){const b=button(label,()=>{library=label;selected=null;if(label==='Game Pass'&&!catalog.length){run(async()=>{const m=await import('./xbox-gamepass-catalog.mjs');const data=await m.loadGamePassCatalog();catalog=data.games;catalogUpdated=data.updatedAt;status=catalog.length+' Game Pass console titles.'})}else render()},libraries,busy);b.setAttribute('aria-pressed',String(library===label))}
  const live=el('p',busy?'Loading…':status);live.setAttribute('role','status');live.setAttribute('aria-live','polite');panel.append(live);
@@ -79,6 +80,7 @@ if(root&&sync){
  // Keep delayed scene receipts visible without moving the user out of Gaming.
  new MutationObserver(()=>{if(!panel.hidden&&selected&&!busy){const message=document.querySelector('.customSceneStatus')?.textContent;if(message&&message!==status){status=message;const live=panel.querySelector('[role="status"]');if(live)live.textContent=status}}}).observe(document.getElementById('content')||root,{childList:true,subtree:true,characterData:true});
  window.addEventListener('cc-native-view',()=>{panel.hidden=true});
- import('./firebase.js').then(({auth,onAuthStateChanged})=>onAuthStateChanged(auth,()=>{accountGeneration++;apps=[];snapshot=null;selected=null;status='Load installed games to check your Xbox connection.';if(!panel.hidden)render()})).catch(()=>{});
+ if(!readOnlyReview)import('./firebase.js').then(({auth,onAuthStateChanged})=>onAuthStateChanged(auth,()=>{accountGeneration++;apps=[];snapshot=null;selected=null;status='Load installed games to check your Xbox connection.';if(!panel.hidden)render()})).catch(()=>{});
+ if(readOnlyReview){const reviewNotice=el('p','Review uses the real Game Pass catalog. Console commands and account data require your connected controller.');reviewNotice.style.cssText='max-width:480px;margin:12px auto;padding:0 14px;color:#a9bed1';root.before(reviewNotice);}
 }
 
