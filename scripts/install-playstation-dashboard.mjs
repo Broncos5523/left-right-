@@ -8,7 +8,7 @@ import {promisify} from 'node:util';
 import {setTimeout as delay} from 'node:timers/promises';
 const exec=promisify(execFile);
 const files={
- 'playstation-snapshot.mjs':'faf3ac8ea5b027623dd72faa2811257fc73bf7a1af15c8c6bafa5ba2450e5a11',
+ 'playstation-snapshot.mjs':'56d839eec58ae8d17a44cca7caaae291941c60dbf75b50e2964d1e7b648e58f8',
  'hardware-playstation-publisher.mjs':'87ea36f6451314e765e5951fc056a63f5c8737ae1d20a11ef984ca7696bfdd19'
 };
 const ref=process.argv[2];

@@ -3,7 +3,7 @@ export const PLAYSTATION_RECEIPT_ID='playstation-snapshot-v1';
 export const PLAYSTATION_FRESH_MS=120000;
 const text=(v,max=160)=>typeof v==='string'?v.slice(0,max):null;
 function integer(v){if(typeof v==='string'&&/^\d{1,8}$/.test(v))v=Number(v);return Number.isSafeInteger(v)&&v>=0?v:null}
-export function imageUrl(v){try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password&&u.href.length<=2048?u.href:null}catch{return null}}
+export function imageUrl(v){try{const u=new URL(v);if(u.protocol==='http:'&&u.hostname==='static-resource.np.community.playstation.net')u.protocol='https:';return u.protocol==='https:'&&!u.username&&!u.password&&u.href.length<=2048?u.href:null}catch{return null}}
 function game(v){
  if(!v||typeof v!=='object')return null;
  const name=text(v.name||v.titleName),id=text(v.titleId||v.npTitleId,100);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {normalizePlayStationSnapshot,playStationActivity,PLAYSTATION_RECEIPT_ID} from '../playstation-snapshot.mjs';
+import {normalizePlayStationSnapshot,playStationActivity,PLAYSTATION_RECEIPT_ID,imageUrl} from '../playstation-snapshot.mjs';
 import {startPlayStationPublisher,readPlayStationSnapshot} from '../hardware-playstation-publisher.mjs';
 import {mkdtemp,writeFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -15,3 +15,5 @@ test('publisher uses existing owner-scoped receipt and never publishes raw data'
 test('publisher failure withholds private exception details and clears successful snapshot',async()=>{const writes=[];const stop=startPlayStationPublisher({db:{ref:()=>({set:async v=>writes.push(v)})},uid:'owner',readSnapshot:async()=>{throw Error('accessToken=secret-token')}});await new Promise(resolve=>setImmediate(resolve));await stop();assert.equal(writes[0].status,'unavailable');assert.equal(writes[0].snapshot,undefined);assert.equal(JSON.stringify(writes).includes('secret-token'),false)});
 test('shutdown waits for current poll and prevents its write',async()=>{let resolveRead,writes=0;const stop=startPlayStationPublisher({db:{ref:()=>({set:async()=>writes++})},uid:'owner',readSnapshot:()=>new Promise(resolve=>resolveRead=resolve)});const stopping=stop();resolveRead(normalizePlayStationSnapshot(fixture(),now));await stopping;assert.equal(writes,0)});
 test('local reader executes only fixed snapshot script, checks freshness, hides process errors',async()=>{const directory=await mkdtemp(join(tmpdir(),'ps5-test-'));try{await writeFile(join(directory,'snapshot.json'),JSON.stringify(fixture()));const snapshot=await readPlayStationSnapshot({directory,clock:()=>now,run:async(executable,args,options)=>{assert.equal(executable,process.execPath);assert.deepEqual(args,[join(directory,'snapshot.mjs')]);assert.equal(options.cwd,directory)}});assert.equal(snapshot.onlineId,'bigaz5523');await assert.rejects(readPlayStationSnapshot({directory,clock:()=>now+999999,run:async()=>{}}),/stale/);await assert.rejects(readPlayStationSnapshot({directory,run:async()=>{throw Error('secret-token')}}),error=>!error.message.includes('secret-token'))}finally{await rm(directory,{recursive:true,force:true})}});
+
+test('Sony legacy avatar upgrades to verified HTTPS without permitting other HTTP images',()=>{assert.equal(imageUrl('http://static-resource.np.community.playstation.net/avatar/3RD/30006.png'),'https://static-resource.np.community.playstation.net/avatar/3RD/30006.png');assert.equal(imageUrl('http://example.com/avatar.png'),null)});
