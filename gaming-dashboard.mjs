@@ -1,4 +1,4 @@
-import {mergeOwnedLibrary,browseGames,generation,exclusionKey,ownedPreferences,renderOwnedTools} from './gaming-owned-library.mjs';
+import {mergeOwnedLibrary,browseGames,generation,groupGameEditions,exclusionKey,ownedPreferences,renderOwnedTools} from './gaming-owned-library.mjs';
 import {createPlayStationDashboard} from './playstation-dashboard.mjs?v=gaming-library-1';
 
 import {featuredActivity,gameTheme} from './gaming-activity.mjs?v=1';
@@ -23,7 +23,7 @@ if(root&&sync){
  function selectGame(game){selected=game;render();window.scrollTo(0,0);if(!game.id.startsWith('manual:'))ensureDetails(game)}
  async function refreshXbox(){
   const r=await command('Apps'),generation=accountGeneration;
-  const libraryModule=await import('./xbox-installed-library.mjs?v=activity-6');
+  const libraryModule=await import('./xbox-installed-library.mjs?v=gaming-library-2');
   const verified=await libraryModule.loadInstalledGames(Array.isArray(r.apps)?r.apps:[]);
   if(generation!==accountGeneration)throw Error('Controller account changed. Refresh Xbox again.');
   snapshot=Number.isSafeInteger(r.snapshot?.observedAt)?r.snapshot:null;
@@ -36,7 +36,7 @@ if(root&&sync){
  }
  const prefs=()=>ownedPreferences(window.localStorage,ownerUid?'mcsb-owned-v1:xbox:'+ownerUid:null);
  let libraryPlatform='';
- function chooseLibrary(label){page='library';library=label;selected=null;query='';libraryPlatform='';installedOnly=false;favoritesOnly=false;if(label==='Game Pass'&&!catalog.length)return run(async()=>{const m=await import('./xbox-gamepass-catalog.mjs');const data=await m.loadGamePassCatalog();catalog=data.games;catalogUpdated=data.updatedAt;status=catalog.length+' catalog titles.'});render();window.scrollTo(0,0)}
+ function chooseLibrary(label){page='library';library=label;selected=null;query='';libraryPlatform='';installedOnly=false;favoritesOnly=false;if(label==='Game Pass'&&!catalog.length)return run(async()=>{const m=await import('./xbox-gamepass-catalog.mjs?v=gaming-library-2');const data=await m.loadGamePassCatalog();catalog=data.games;catalogUpdated=data.updatedAt;status=catalog.length+' catalog titles.'});render();window.scrollTo(0,0)}
  async function run(fn){if(busy)return;busy=true;render();try{await fn()}catch(e){status=e.message||String(e)}finally{busy=false;render()}}
  let accountGeneration=0;
  async function command(key){if(readOnlyReview)throw Error('Use your connected controller for console commands.');const generation=accountGeneration;const client=await import('./hardware-device-client.mjs?v=upper-samsung-r2');const receipt=await client.waitForReceipt(await client.request('xbox',key),175000);if(generation!==accountGeneration)throw Error('Controller account changed. Refresh Xbox to load this account.');if(receipt.status!=='accepted')throw Error(receipt.message||'Xbox command rejected');return receipt}
@@ -67,6 +67,7 @@ if(root&&sync){
  if(library==='Owned'){panel.append(el('p','Owned library connection pending. Installed titles do not establish ownership.'));return}
  if(library==='Game Pass'&&!selected)panel.append(el('p','US console catalog · Updated '+(catalogUpdated?new Date(catalogUpdated).toLocaleString():'pending')+'. Availability depends on your subscription tier.'));
  if(selected){
+ if(selected.editions?.length>1){const editions=el('div');editions.className='tools';editions.setAttribute('aria-label','Game editions');for(const edition of selected.editions){const b=button(edition.name,()=>selectGame({...edition,editions:selected.editions}),editions,busy);b.setAttribute('aria-pressed',String(edition.id===selected.id))}panel.append(editions);}
  const detail=metadata.get(selected.id),titleId=selected.xboxTitleId||(selected.id===snapshot?.currentProductId?snapshot.currentTitleId:selected.id===snapshot?.lastProductId?snapshot.lastTitleId:null);
  const progress=titleId?snapshot?.titleProgress?.find(row=>row.titleId===titleId):null;const installed=apps.some(a=>a.id===selected.id);
  const favorite=button(favorites.has(selected.id)?'♥':'♡',()=>{favorites.has(selected.id)?favorites.delete(selected.id):favorites.add(selected.id);try{localStorage.setItem(favoritesKey,JSON.stringify([...favorites]))}catch{}render()},heading,busy);favorite.className='favoriteIcon';favorite.setAttribute('aria-label','Favorite game');favorite.setAttribute('aria-pressed',String(favorites.has(selected.id)));
@@ -91,9 +92,9 @@ if(root&&sync){
  for(const label of ['All games','Installed','Favorites']){const b=button(label,()=>{installedOnly=label==='Installed';favoritesOnly=label==='Favorites';render()},filters,busy);b.setAttribute('aria-pressed',String(label==='Installed'?installedOnly:label==='Favorites'?favoritesOnly:!installedOnly&&!favoritesOnly))}
  const order=el('select');order.setAttribute('aria-label','Sort games');for(const [value,label] of [['az','A–Z'],['za','Z–A']]){const o=el('option',label);o.value=value;order.append(o)}order.value=sort;order.onchange=()=>{sort=order.value;paint()};searchRow.append(order);
  const source=library==='Game Pass'?catalog:library==='Owned'?mergeOwnedLibrary(prefs().load()):apps;
- const knownGenerations=Array.from(new Set(source.map(generation))).filter(p=>p!=='Unknown');if(knownGenerations.length){const gen=el('select');gen.setAttribute('aria-label','Console generation');for(const [value,label] of [['','All generations'],...knownGenerations.map(p=>[p,p])]){const opt=el('option',label);opt.value=value;gen.append(opt)}gen.value=libraryPlatform;gen.onchange=()=>{libraryPlatform=gen.value;paint()};searchRow.append(gen);}
+ const knownGenerations=Array.from(new Set(source.flatMap(g=>g.platforms?.length?g.platforms:[generation(g)]))).filter(p=>p!=='Unknown');if(knownGenerations.length){const gen=el('select');gen.setAttribute('aria-label','Playable on');for(const [value,label] of [['','All generations'],...knownGenerations.map(p=>[p,p])]){const opt=el('option',label);opt.value=value;gen.append(opt)}gen.value=libraryPlatform;gen.onchange=()=>{libraryPlatform=gen.value;paint()};searchRow.append(gen);}
  const grid=el('div');grid.className='covers';panel.append(grid);
- function paint(){grid.replaceChildren();const games=browseGames(source,{query,sort,platform:libraryPlatform}).filter(a=>(!favoritesOnly||favorites.has(a.id))&&(!installedOnly||apps.some(i=>i.id===a.id)));for(const game of games){const b=button('',()=>selectGame(game),grid,busy);b.className='cover';b.setAttribute('aria-label',game.name);const fallback=el('div',game.name);fallback.className='no-art';b.append(fallback);const image=game.image||game.imageUrl||game.coverUrl;if(typeof image==='string'&&/^https:\/\//.test(image)){const img=el('img');img.alt='';img.loading='lazy';img.src=image;img.onerror=()=>img.replaceWith(fallback);fallback.replaceWith(img)}if(apps.some(a=>a.id===game.id)){const badge=el('span','✓ Installed');badge.className='installedBadge';b.append(badge)}}if(!games.length)grid.append(el('p',source.length?'No matching games.':library==='Game Pass'?'Game Pass catalog not loaded.':library==='Owned'?'No physical games added on this browser.':'Your installed games will appear here.'))}
+ function paint(){grid.replaceChildren();const games=browseGames(source,{query,sort,platform:libraryPlatform}).filter(a=>(!favoritesOnly||favorites.has(a.id))&&(!installedOnly||apps.some(i=>i.id===a.id)));const groups=groupGameEditions(games,{preferExact:true});for(const group of groups){const game=group.editions.find(g=>apps.some(a=>a.id===g.id))||group.editions[0];const b=button('',()=>selectGame({...game,editions:group.editions}),grid,busy);b.className='cover';b.setAttribute('aria-label',game.name);const fallback=el('div',game.name);fallback.className='no-art';b.append(fallback);const image=game.image||game.imageUrl||game.coverUrl;if(typeof image==='string'&&/^https:\/\//.test(image)){const img=el('img');img.alt='';img.loading='lazy';img.src=image;img.onerror=()=>img.replaceWith(fallback);fallback.replaceWith(img)}if(apps.some(a=>a.id===game.id)){const badge=el('span','✓ Installed');badge.className='installedBadge';b.append(badge)}}if(!games.length)grid.append(el('p',source.length?'No matching games.':library==='Game Pass'?'Game Pass catalog not loaded.':library==='Owned'?'No physical games added on this browser.':'Your installed games will appear here.'))}
  search.oninput=()=>{query=search.value;paint()};paint();
  }
  function refreshActivityIfNeeded(){if(consoleId==='ps')return;if(!readOnlyReview&&ownerUid&&!busy&&!panel.hidden&&page==='home'&&document.visibilityState!=='hidden'&&(!snapshot||Date.now()-snapshot.observedAt>=60000))return run(refreshXbox)}

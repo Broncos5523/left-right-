@@ -1,11 +1,11 @@
-import {posterFor} from './xbox-catalog-art.mjs';
+import {posterFor,xboxConsoleMetadata} from './xbox-catalog-art.mjs';
 const validId=id=>typeof id==='string'&&/^[a-zA-Z0-9]{8,32}$/.test(id);
 export function splitInstalledProducts(items,products){
  const byId=new Map(products.map(product=>[product.ProductId,product])),seen=new Set();
  const games=[],addons=[],applications=[],unknown=[];
  for(const item of items){if(!item||!validId(item.id)||typeof item.name!=='string'||seen.has(item.id))continue;seen.add(item.id);
   const product=byId.get(item.id);
-  if(product?.ProductType==='Game')games.push({...item,coverUrl:posterFor(product)||item.coverUrl,productType:'Game',xboxTitleId:product.Properties?.XboxTitleId?String(product.Properties.XboxTitleId):null});
+  if(product?.ProductType==='Game')games.push({...item,...xboxConsoleMetadata(product),coverUrl:posterFor(product)||item.coverUrl,productType:'Game',xboxTitleId:product.Properties?.XboxTitleId?String(product.Properties.XboxTitleId):null});
   else if(['Durable','Consumable','UnmanagedConsumable','Pass'].includes(product?.ProductType))addons.push(item);
   else if(product?.ProductType==='Application')applications.push(item);
   else unknown.push(item);

@@ -89,6 +89,53 @@ export function normalizeXboxTitleProgress(source){
  }
  return out;
 }
+// Opaque page cursors never leave the host or change the destination.
+export async function readXboxAchievementHistory(xuid,{get=request,headers={},budgetMs=5000,clock=Date.now}={}){
+ if(typeof xuid!=='string'||!/^\d{1,20}$/.test(xuid))return null;
+ const seen=new Set(),rows=[],start=clock();
+ let cursor=null;
+ for(let page=0;page<5&&rows.length<250;page++){
+  const remaining=budgetMs-(clock()-start);
+  if(remaining<=0)break;
+  const uri=new URL('https://achievements.xboxlive.com/users/xuid('+xuid+')/history/titles');
+  uri.searchParams.set('maxItems','100');
+  if(cursor)uri.searchParams.set('continuationToken',cursor);
+  let result;
+  try{result=await get(uri.href,{headers:{...headers,'x-xbl-contract-version':'2'},timeoutMs:remaining})}
+  catch(error){if(!rows.length)throw error;break}
+  if(!Array.isArray(result?.titles))break;
+  // Dedupe by exact title ID before the bound; keep the first version.
+  const ids=new Set(rows.map(r=>String(r.titleId)));
+  let overflow=false;
+  for(const row of result.titles){const id=String(row?.titleId??'');if(!/^\d{1,10}$/.test(id)||ids.has(id))continue;if(rows.length===250){overflow=true;break}ids.add(id);rows.push(row)}
+  if(overflow)break;
+  const paging=result.pagingInfo;
+  if(paging&&paging.continuationToken===null)return {titles:rows,complete:!Number.isSafeInteger(paging.totalItems)||rows.length>=paging.totalItems};
+  const next=paging?.continuationToken;
+  if(typeof next!=='string'||!next||next.length>128||seen.has(next)||!result.titles.length)break;
+  seen.add(next);cursor=next;
+ }
+ return {titles:rows,complete:false};
+}
+// Persist display-only progress to avoid repeating optional requests every minute.
+export async function cachedXboxAchievementHistory(xuid,{load,save,read=readXboxAchievementHistory,clock=Date.now,headers}={}){
+ if(typeof xuid!=='string'||!/^\d{1,20}$/.test(xuid))return null;
+ let prior;try{const v=await load?.();if(v?.account===xuid&&Number.isSafeInteger(v.checkedAt)&&v.checkedAt<=clock()&&Array.isArray(v.result?.titles))prior=v}catch{}
+ if(prior&&clock()-prior.checkedAt<(prior.result.complete?1800000:300000))return prior.result;
+ try{
+  const result=await read(xuid,{headers,clock});
+  if(!result)return prior?{...prior.result,complete:false}:null;
+  const safe={titles:normalizeXboxTitleProgress(result.titles),complete:result.complete===true};
+  if(!safe.titles.length&&prior?.result.titles.length){safe.titles=prior.result.titles;safe.complete=false;}
+  try{await save?.({account:xuid,checkedAt:clock(),result:safe})}catch{}
+  return safe;
+ }catch(err){
+  if(!prior)throw err;
+  const result={...prior.result,complete:false};
+  try{await save?.({account:xuid,checkedAt:clock(),result})}catch{}
+  return result;
+ }
+}
 export async function readGamingSnapshot({readProfile,readPresence,readConsole,readHistory=async()=>null,readStorage=async()=>null,readAchievements=async()=>null,now=Date.now}){
  const results=await Promise.allSettled([readProfile(),readPresence(),readConsole(),readHistory(),readStorage(),readAchievements()]);
  const [profile,presence,consoleInfo,history]=results.map(r=>r.status==='fulfilled'?r.value:null);
@@ -115,7 +162,7 @@ export async function readGamingSnapshot({readProfile,readPresence,readConsole,r
  else if(snapshot.accountState==='Offline')snapshot.lastTitle=clean(presence?.lastSeen?.titleName);
  const progressResponse=results[5].status==='fulfilled'?results[5].value:null;
  snapshot.titleProgress=normalizeXboxTitleProgress(progressResponse?.titles);
- snapshot.titleProgressStatus=diagnostic(results[5],snapshot.titleProgress.length);
+ snapshot.titleProgressStatus=progressResponse?.complete===false&&snapshot.titleProgress.length?'partial':diagnostic(results[5],snapshot.titleProgress.length);
  snapshot.storage=normalizeStorage(results[4].status==='fulfilled'?results[4].value:null);
  snapshot.storageStatus=diagnostic(results[4],snapshot.storage);
  return snapshot;
@@ -140,7 +187,7 @@ async function run(action){if(!['authorize','select','status','on','off','apps',
  if(action==='library'){
   const headers={Authorization:auth,'x-xbl-contract-version':'2',Accept:'application/json','Content-Type':'application/json','Accept-Language':'en-US'};
   const profileUser=signedInXuid?'xuid('+signedInXuid+')':'me';
-  const snapshot=await readGamingSnapshot({readProfile:()=>request('https://profile.xboxlive.com/users/'+profileUser+'/profile/settings?settings=Gamertag,Gamerscore,GameDisplayPicRaw',{headers}),readPresence:()=>request('https://userpresence.xboxlive.com/users/'+profileUser+'?level=all',{headers:{...headers,'x-xbl-contract-version':'3'}}),readStorage:async()=>storageFromConsoleList(await sg('/lists/devices?queryCurrentDevice=false&includeStorageDevices=true'),target),readConsole:()=>sg('/consoles/'+encodeURIComponent(target)),readAchievements:()=>signedInXuid&&/^\d{1,20}$/.test(signedInXuid)?request('https://achievements.xboxlive.com/users/'+profileUser+'/history/titles?maxItems=100',{headers:{...headers,'x-xbl-contract-version':'2'},timeoutMs:5000}):Promise.resolve(null),readHistory:()=>request('https://titlehub.xboxlive.com/users/'+profileUser+'/titles/titlehistory/decoration/detail,image,productId?maxItems=20',{headers:{...headers,'x-xbl-client-name':'XboxApp','x-xbl-client-type':'UWA','x-xbl-client-version':'39.39.22001.0'}})});
+  const snapshot=await readGamingSnapshot({readProfile:()=>request('https://profile.xboxlive.com/users/'+profileUser+'/profile/settings?settings=Gamertag,Gamerscore,GameDisplayPicRaw',{headers}),readPresence:()=>request('https://userpresence.xboxlive.com/users/'+profileUser+'?level=all',{headers:{...headers,'x-xbl-contract-version':'3'}}),readStorage:async()=>storageFromConsoleList(await sg('/lists/devices?queryCurrentDevice=false&includeStorageDevices=true'),target),readConsole:()=>sg('/consoles/'+encodeURIComponent(target)),readAchievements:()=>cachedXboxAchievementHistory(signedInXuid,{headers,load:async()=>{const s=await readFile(join(root,'title-progress.json'),'utf8');return s.length<100000?JSON.parse(s):null},save:value=>save(join(root,'title-progress.json'),value)}),readHistory:()=>request('https://titlehub.xboxlive.com/users/'+profileUser+'/titles/titlehistory/decoration/detail,image,productId?maxItems=20',{headers:{...headers,'x-xbl-client-name':'XboxApp','x-xbl-client-type':'UWA','x-xbl-client-version':'39.39.22001.0'}})});
   console.log(JSON.stringify({apps,snapshot}));return;
  }
  const productId=process.argv[3];

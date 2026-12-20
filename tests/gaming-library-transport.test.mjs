@@ -1,0 +1,117 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,mkdir,readFile,writeFile,rm,access} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {installGamingLibraries} from '../scripts/install-gaming-library-expansion.mjs';
+import {readXboxAchievementHistory} from '../hardware-xbox-network.mjs';
+import {readPlayedLibrary,readTitleTrophies} from '../playstation-played-library.mjs';
+const rev='a'.repeat(40);
+const fixtureRoot=new URL('../',import.meta.url);
+const account={accessToken:'fixture-not-a-real-token'};
+const grades={bronze:1,silver:0,gold:0,platinum:0};
+const target={titleId:'PPSA12345',name:'Fixture Game',category:'ps5_native_game',playDuration:'PT2H'};
+test('real companion PSN SDK transport uses the scoped played and trophy GETs', {skip:!process.env.TEST_PSN_API_MODULE}, async t=>{
+ const sdk=await import(pathToFileURL(process.env.TEST_PSN_API_MODULE).href);
+ const calls=[];
+ t.mock.method(globalThis,'fetch',async (u,o)=>{
+  const url=new URL(String(u));calls.push(url.pathname);
+  assert.equal(o.method,'GET');assert.equal(new Headers(o.headers).get('Authorization'),'Bearer '+account.accessToken);
+  assert.ok(url.pathname.includes('/users/me/'));
+  if(url.pathname.endsWith('/titles/trophyTitles')){
+   assert.equal(url.searchParams.get('npTitleIds'),'PPSA12345_00');
+   return Response.json({titles:[{npTitleId:'PPSA12345_00',trophyTitles:[{earnedTrophies:grades,definedTrophies:{...grades,bronze:2},progress:50}]}]});
+  }
+  assert.equal(url.searchParams.get('categories'),'ps4_game,ps5_native_game');
+  return Response.json({titles:[target],totalItemCount:1});
+ });
+ const played=await readPlayedLibrary(account,{client:sdk});
+ assert.equal(played.status,'ready');assert.equal(played.games[0].playSeconds,7200);
+ const trophies=await readTitleTrophies(account,played.games,{client:sdk});
+ assert.deepEqual(trophies[0].trophies,{earned:1,total:2,progress:50});
+ assert.equal(calls.length,2);
+});
+test('Xbox bounded paging follows opaque cursor and retains earlier pages on later failures',async()=>{
+ const seen=[];const opts={get:async(url,options)=>{
+  const u=new URL(url);seen.push(u.searchParams.get('continuationToken'));
+  assert.equal(u.hostname,'achievements.xboxlive.com');assert.equal(options.headers['x-xbl-contract-version'],'2');assert.ok(options.timeoutMs<=5000);
+  const second=seen.length===2;
+  return {titles:second?[{titleId:1},{titleId:2}]:[{titleId:1}],pagingInfo:{continuationToken:second?null:'opaque/+cursor',totalItems:2}};
+ }};
+ const full=await readXboxAchievementHistory('123',opts);
+ assert.equal(full.complete,true);assert.deepEqual(seen,[null,'opaque/+cursor']);assert.equal(full.titles.length,2);
+ let n=0;
+ const partial=await readXboxAchievementHistory('123',{get:async()=>{if(n++)throw Error('HTTP 429');return {titles:[{titleId:1}],pagingInfo:{continuationToken:'loop'}}}});
+ assert.equal(partial.complete,false);assert.equal(partial.titles.length,1);assert.equal(JSON.stringify(partial).includes('loop'),false);
+ assert.equal(await readXboxAchievementHistory('not-a-valid-id',opts),null);
+});
+async function fixtureHome(fn){
+ const home=await mkdtemp(join(tmpdir(),'mcsb-gaming-fixture-'));
+ try{
+  const ps=join(home,'mcsb-playstation'),bridge=join(home,'mcsb-companion-v2');
+  await mkdir(join(ps,'node_modules','psn-api'),{recursive:true});await mkdir(bridge);
+  const snapshot=join(ps,'snapshot.mjs');
+  const source='const auth={};const snapshot={};\nawait writeFile("snapshot.tmp", "snapshot");\n';
+  await writeFile(snapshot,source);
+  const env=join(bridge,'.env.local'),reader=join(ps,'playstation-library-reader.mjs'),newReader=join(ps,'playstation-played-library.mjs');
+  await writeFile(env,'PRESERVE=fixture\n');await writeFile(reader,'// Previous library reader\n');
+  for(const file of ['hardware-xbox-network.mjs','hardware-xbox-network-adapter.mjs'])await writeFile(join(bridge,file),await readFile(new URL(file,fixtureRoot)));
+  const fetcher=async u=>{const path=new URL(u).pathname.split('/').slice(4).join('/');return new Response(await readFile(new URL(path,fixtureRoot)))};
+  await fn({home,ps,bridge,source,snapshot,env,reader,newReader,fetcher});
+ }finally{await rm(home,{recursive:true,force:true})}
+}
+test('installer preflight preserves files and rejects a different Xbox installation',async()=>fixtureHome(async d=>{
+ const opts={revision:rev,home:d.home,fetcher:d.fetcher,log:()=>{}};
+ assert.deepEqual(await installGamingLibraries(opts),{applied:false});
+ assert.equal(await readFile(d.snapshot,'utf8'),d.source);await assert.rejects(access(d.newReader),{code:'ENOENT'});
+ await writeFile(join(d.bridge,'hardware-xbox-network.mjs'),'// customized installation\n');
+ await assert.rejects(installGamingLibraries({...opts,apply:true}),/differs from the validated versions/);
+ assert.equal(await readFile(d.env,'utf8'),'PRESERVE=fixture\n');
+}));
+test('installer applies both consoles in isolation, backs up, and restores scripts if verification fails',async()=>{
+ for(const fail of [true,false])await fixtureHome(async d=>{
+  const messages=[];
+  const run=async (node,args,options)=>{
+   if(args[0]==='--check')return;
+   assert.equal(args[0],d.snapshot);assert.equal(options.cwd,d.ps);
+   assert.match(await readFile(d.snapshot,'utf8'),/enrichPlayStationSnapshot/);
+   if(fail)throw Error('private provider failure');
+   await writeFile(join(d.ps,'snapshot.json'),JSON.stringify({extended:{played:{status:'ready',games:[target]}}}));
+  };
+  const work=installGamingLibraries({revision:rev,home:d.home,fetcher:d.fetcher,run,log:l=>messages.push(l),apply:true});
+  if(fail){
+   await assert.rejects(work,e=>e.message.includes('restoring previous scripts')&&!e.message.includes('provider failure'));
+   assert.equal(await readFile(d.reader,'utf8'),'// Previous library reader\n');
+   assert.equal(await readFile(d.snapshot,'utf8'),d.source);await assert.rejects(access(d.newReader),{code:'ENOENT'});
+  }else{
+   const result=await work;assert.equal(result.applied,true);
+   assert.equal(await readFile(join(result.backup,'snapshot.mjs'),'utf8'),d.source);
+   assert.match(await readFile(d.newReader,'utf8'),/export async function readPlayedLibrary/);
+   assert.ok(messages.includes('Played: ready · 1 titles'));
+  }
+  assert.equal(await readFile(d.env,'utf8'),'PRESERVE=fixture\n');
+ });
+});
+
+test('progress cache is account scoped and does not repeat calls during fixture refresh',async()=>{
+ const {cachedXboxAchievementHistory}=await import('../hardware-xbox-network.mjs');
+ let saved,calls=0,now=1000000000;
+ const opts={clock:()=>now,load:async()=>saved,save:async value=>{saved=value;},read:async account=>{calls++;return {titles:[{titleId:account==='456'?2:1,earnedAchievements:0}],complete:true}}};
+ assert.equal((await cachedXboxAchievementHistory('123',opts)).titles[0].titleId,'1');
+ now+=60000;assert.equal((await cachedXboxAchievementHistory('123',opts)).titles[0].titleId,'1');
+ assert.equal(calls,1);assert.equal((await cachedXboxAchievementHistory('456',opts)).titles[0].titleId,'2');assert.equal(calls,2);
+ now+=31*60000;const stale=await cachedXboxAchievementHistory('456',{...opts,read:async()=>{throw Error('private')}});
+ assert.equal(stale.complete,false);assert.equal(stale.titles[0].titleId,'2');assert.ok(!JSON.stringify(stale).includes('private'));
+});
+test('Game Pass compatibility and cross-generation grouping are from exact Store records',async()=>{
+ const {xboxConsoleMetadata}=await import('../xbox-catalog-art.mjs');
+ const {browseGames,groupGameEditions}=await import('../gaming-owned-library.mjs');
+ const metadata=xboxConsoleMetadata({Properties:{XboxConsoleGenCompatible:['ConsoleGen8','ConsoleGen9'],XboxCrossGenSetId:'9NVD16NP4J8T'}});
+ assert.deepEqual(metadata.platforms,['Xbox One','Xbox Series']);
+ assert.deepEqual(xboxConsoleMetadata({Properties:{XboxConsoleGenOptimized:['ConsoleGen8']}}).platforms,[]);
+ assert.equal(browseGames([{id:'B',name:'Battlefield™ 2042 Xbox One'}],{query:'Battlefield 2042'}).length,1);
+ const games=[{id:'X',name:'Game One',...metadata},{id:'Y',name:'Game Series',crossGenSetId:metadata.crossGenSetId,platforms:['Xbox Series']},{id:'Z',name:'Game One'}];
+ assert.equal(browseGames(games,{platform:'Xbox One'}).length,1);
+ assert.equal(groupGameEditions(games,{preferExact:true}).length,2);
+});

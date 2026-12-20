@@ -32,3 +32,13 @@ export async function loadXboxArt(ids,{fetcher=globalThis.fetch,storage=globalTh
  try{storage?.setItem(cacheKey,JSON.stringify(Object.fromEntries(Object.entries(cache).filter(([id,v])=>validId(id)&&v&&Number.isFinite(v.at)&&now-v.at<7*86400000).slice(-1000))))}catch{}
  return result;
 }
+
+// Microsoft's compatible-generation flags describe where a product runs, not
+// its original release generation (back-compatible 360 games can run on both).
+export function xboxConsoleMetadata(product){
+ const p=product?.Properties||{};
+ const compatible=Array.isArray(p.XboxConsoleGenCompatible)?p.XboxConsoleGenCompatible:[];
+ const platforms=[...(compatible.includes('ConsoleGen8')?['Xbox One']:[]),...(compatible.includes('ConsoleGen9')?['Xbox Series']:[])];
+ const crossGenSetId=typeof p.XboxCrossGenSetId==='string'&&/^[A-Z0-9]{12}$/.test(p.XboxCrossGenSetId)?p.XboxCrossGenSetId:null;
+ return {platforms,crossGenSetId};
+}

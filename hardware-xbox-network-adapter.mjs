@@ -37,7 +37,7 @@ export async function executeXboxCommand(key,{enabled=false,runner=exec,scene=fa
   if(st&&Number.isSafeInteger(st.totalBytes)&&st.totalBytes>0&&Number.isSafeInteger(st.freeBytes)&&st.freeBytes>=0&&st.freeBytes<=st.totalBytes&&Number.isInteger(st.deviceCount)&&st.deviceCount>0&&st.deviceCount<=32)response.snapshot.storage={totalBytes:st.totalBytes,freeBytes:st.freeBytes,deviceCount:st.deviceCount};
   response.snapshot.titleProgress=normalizeXboxTitleProgress(result.snapshot.titleProgress);
   response.snapshot.gamerpic=normalizeGamerpic(result.snapshot.gamerpic);
-  for(const field of ['profileStatus','presenceStatus','historyStatus','storageStatus','titleProgressStatus'])response.snapshot[field]=/^(ok|empty|http-\d{3}|timeout|unavailable)$/.test(result.snapshot[field])?result.snapshot[field]:'unavailable';
+  for(const field of ['profileStatus','presenceStatus','historyStatus','storageStatus','titleProgressStatus'])response.snapshot[field]=/^(ok|partial|empty|http-\d{3}|timeout|unavailable)$/.test(result.snapshot[field])?result.snapshot[field]:'unavailable';
  }
  return response;
  }

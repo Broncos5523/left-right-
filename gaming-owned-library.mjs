@@ -1,6 +1,6 @@
 // Keep acquisition evidence separate from installation and play observations.
 const excludedTypes=new Set(['addon','add-on','dlc','demo','trial','beta','app','application','bundle','consumable','durable']);
-const nameKey=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[®™]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const nameKey=s=>String(s||'').replace(/[®™]/g,'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 export function generation(game){
  const p=String(game?.platform||game?.category||'').toLowerCase();
  if(/ps5/.test(p))return 'PS5';if(/ps4/.test(p))return 'PS4';
@@ -37,7 +37,7 @@ export function mergeOwnedLibrary({purchased=[],played=[],confirmed=[],excluded=
 export const exclusionKey=game=>'name:'+nameKey(game.name)+'|'+generation(game);
 export function browseGames(games,{query='',platform='',sort='az'}={}){
  const q=nameKey(query);
- return games.filter(g=>isFullGame(g)&&(!platform||generation(g)===platform)&&(!q||nameKey(g.name).includes(q))).sort((a,b)=>{
+ return games.filter(g=>isFullGame(g)&&(!platform||generation(g)===platform||g.platforms?.includes?.(platform))&&(!q||nameKey(g.name).includes(q))).sort((a,b)=>{
   const title=a.name.localeCompare(b.name);
   if(sort==='za')return -title;
   if(sort==='recent')return (b.lastPlayedAt||0)-(a.lastPlayedAt||0)||title;
@@ -45,10 +45,10 @@ export function browseGames(games,{query='',platform='',sort='az'}={}){
   return title;
  });
 }
-export function groupGameEditions(games){
+export function groupGameEditions(games,{preferExact=false}={}){
  const out=new Map();
  for(const g of games){
-  const k=g.conceptId?'concept:'+g.conceptId:'name:'+nameKey(g.name);
+  const k=g.crossGenSetId?'xbox-set:'+g.crossGenSetId:g.conceptId?'concept:'+g.conceptId:preferExact?'id:'+g.id:'name:'+nameKey(g.name);
   if(!out.has(k))out.set(k,[]);
   out.get(k).push(g);
  }
