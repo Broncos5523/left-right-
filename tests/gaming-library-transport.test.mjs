@@ -175,3 +175,14 @@ test('observed Termux service identity works with a different installed Node bin
  await verifyManagedCompanionPid(9223,h,mock);
  await assert.rejects(verifyManagedCompanionPid(9223,h,{...mock,link:async()=>h+'/another-companion'}),/not the expected/);
 });
+
+test('matches the observed Termux status PID and launcher even with extra Node flags',async()=>{
+ const {observedTermuxEntryMatches,verifyManagedCompanionPid}=await import('../scripts/install-gaming-library-expansion.mjs');
+ const h='/data/data/com.termux/files/home',base=h+'/mcsb-companion-v2';
+ const argv=['node','--env-file=.env.local','--icu-data-dir','/termux/icu','hardware-scoped-bridge-start.mjs'];
+ assert.equal(observedTermuxEntryMatches(argv,base,h),true);
+ assert.equal(observedTermuxEntryMatches([...argv,'unrelated.mjs'],base,h),false);
+ assert.equal(observedTermuxEntryMatches(['node','-e','ignored','hardware-scoped-bridge-start.mjs'],base,h),false);
+ assert.equal(observedTermuxEntryMatches(argv,h+'/another-companion',h),false);
+ await verifyManagedCompanionPid(9223,h,{run:async()=>{throw Error('Termux ps unavailable')},read:async()=>argv.join('\0'),link:async()=>base,canonical:async path=>path});
+});

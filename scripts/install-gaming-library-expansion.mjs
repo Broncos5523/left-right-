@@ -91,6 +91,16 @@ export function serviceRunMatches(source,home,prefix){
  }
  return false;
 }
+// Match the exact service identity visible on Termux: managed PID, Node name,
+ // the companion working directory, and a single actual launcher argument.
+export function observedTermuxEntryMatches(argv,cwd,home){
+ if(!argv.length||!['node','nodejs'].includes(basename(argv[0]))||!isAbsolute(cwd||''))return false;
+ const base=resolve(home,'mcsb-companion-v2');
+ if(resolve(cwd)!==base)return false;
+ if(argv.slice(1).some(a=>/^-(?:e|p|c)/.test(a)&&!a.startsWith('--')||/^--(?:eval|print|check|test)(?:=|$)/.test(a)))return false;
+ const scripts=argv.slice(1).filter(a=>/^[\w./-]+\.(?:mjs|js|sh)$/.test(a));
+ return scripts.length===1&&resolve(cwd,scripts[0])===join(base,'hardware-scoped-bridge-start.mjs');
+}
 export async function verifyManagedCompanionPid(pid,home,{run=exec,read=readFile,link=readlink,canonical=realpath}={}){
  const base=join(home,'mcsb-companion-v2'),expected=await canonical(join(base,'hardware-scoped-bridge-start.mjs')),node=await canonical(process.execPath);
  let table='';try{table=(await run('ps',['-A','-o','pid,ppid'],{timeout:4000,maxBuffer:262144})).stdout}catch{}
@@ -100,6 +110,8 @@ export async function verifyManagedCompanionPid(pid,home,{run=exec,read=readFile
    const proc='/proc/'+candidate;
    const argv=(await read(join(proc,'cmdline'),'utf8')).split('\0').filter(Boolean);if(!argv.length)continue;
    readable++;
+   const observedCwd=await link(join(proc,'cwd')).catch(()=>null);
+   if(candidate===pid&&observedTermuxEntryMatches(argv,observedCwd,home))return;
    // Termux may keep a prior Node binary running after a package update.
    // The service PID, Node argv[0], cwd and exact script identify the target
    // even when its runtime binary revision differs from this installer.
