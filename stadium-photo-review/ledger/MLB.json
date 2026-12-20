@@ -102,7 +102,36 @@
     "venue": "Fenway Park",
     "aliases": [],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:gametime-at-fenway-park-01-png",
+        "title": "Gametime at Fenway Park 01.png",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gametime_at_Fenway_Park_01.png",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Gametime_at_Fenway_Park_01.png",
+        "width": 5294,
+        "height": 2647,
+        "photographer": "Asefoto",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "aspectRatio": 2,
+        "captureDateSource": "2025-05-24",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 11.1,
+          "notes": "Bright in-game infield and packed seating with Fenway sign; outfield boundary and Green Monster outside the frame. Strong current-looking alternate, not a full-field shot."
+        },
+        "usageRestrictions": "Credit Asefoto, link to source and CC BY-SA 4.0, indicate any changes. Display unchanged with padding; review only.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "Bright in-game infield and packed seating with Fenway sign; outfield boundary and Green Monster outside the frame. Strong current-looking alternate, not a full-field shot.",
+        "eventSourceUrl": "https://www.mlb.com/gameday/orioles-vs-red-sox/2025/05/24/777790",
+        "visualReviewDate": "2026-12-20",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate"
+      }
+    ],
     "sourceLeads": [
       {
         "title": "3B Side Panorama (closer) (4242230534).jpg",
@@ -110,11 +139,17 @@
         "status": "source-lead"
       }
     ],
-    "status": "source-lead",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "source-lead"
+      },
+      {
+        "date": "2026-12-20",
+        "type": "full-frame visual, native dimensions, license and MLB event audit",
+        "result": "Bright in-game infield and packed seating with Fenway sign; outfield boundary and Green Monster outside the frame. Strong current-looking alternate, not a full-field shot.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gametime_at_Fenway_Park_01.png"
       }
     ],
     "sport": "baseball"
@@ -127,19 +162,88 @@
     "venue": "Wrigley Field",
     "aliases": [],
     "conference": null,
-    "candidates": [],
-    "sourceLeads": [
+    "candidates": [
       {
+        "id": "commons:wrigley-field-after-a-game-jpg",
+        "title": "Wrigley Field after a game.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wrigley_Field_after_a_game.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Wrigley_Field_after_a_game.jpg",
+        "width": 3712,
+        "height": 2784,
+        "photographer": "Keiteay",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "aspectRatio": 1.3333,
+        "captureDateSource": "2025-09-07",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 25,
+          "notes": "Postgame infield and recognizable grandstand, with much of the outfield outside the frame. Use only as a newer alternate; retain the full frame."
+        },
+        "usageRestrictions": "Credit Keiteay, link to source and CC BY 4.0, indicate any changes. Display unchanged with padding; review only.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "Postgame infield and recognizable grandstand, with much of the outfield outside the frame. Use only as a newer alternate; retain the full frame.",
+        "eventSourceUrl": "https://www.mlb.com/gameday/nationals-vs-cubs/2025/09/07/776420/final/wrap",
+        "visualReviewDate": "2026-12-20",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate"
+      },
+      {
+        "id": "commons:wrigley-field-panorama-jpg",
         "title": "Wrigley Field Panorama.jpg",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wrigley_Field_Panorama.jpg",
-        "status": "source-lead"
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Wrigley_Field_Panorama.jpg",
+        "width": 5400,
+        "height": 1239,
+        "photographer": "TaylorSteiner",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "aspectRatio": 4.3584,
+        "captureDateSource": "2015-08-08",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 59.2,
+          "notes": "Low pregame panorama with diamond, outfield and seating. Foreground fans and wide aspect ratio leave the field small. Historic alternate; retain the full frame."
+        },
+        "usageRestrictions": "CC0 on the source page. Preserve the original frame and credit the photographer in review.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "Low pregame panorama with diamond, outfield and seating. Foreground fans and wide aspect ratio leave the field small. Historic alternate; retain the full frame.",
+        "eventSourceUrl": "https://www.mlb.com/cubs/news/cubs-announce-2015-regular-season-television-broadcast-schedule/c-109853172",
+        "visualReviewDate": "2026-12-20",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate"
       }
     ],
-    "status": "source-lead",
+    "sourceLeads": [],
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "source-lead"
+      },
+      {
+        "date": "2026-12-20",
+        "type": "full-frame visual, native dimensions, license and MLB event audit",
+        "result": "Postgame infield and recognizable grandstand, with much of the outfield outside the frame. Use only as a newer alternate; retain the full frame.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wrigley_Field_after_a_game.jpg"
+      },
+      {
+        "date": "2026-12-20",
+        "type": "full-frame visual, native dimensions, license and MLB event audit",
+        "result": "Low pregame panorama with diamond, outfield and seating. Foreground fans and wide aspect ratio leave the field small. Historic alternate; retain the full frame.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wrigley_Field_Panorama.jpg"
+      },
+      {
+        "date": "2026-12-20",
+        "type": "full-frame visual",
+        "result": "Rejected: exterior marquee only.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cincinnati_Reds_at_Chicago_Cubs_(September_28,_2024),_Wrigley_Field_in_Chicago_IMG075_(54300316640).jpg"
       }
     ],
     "sport": "baseball"
@@ -277,19 +381,55 @@
     "venue": "Coors Field",
     "aliases": [],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:coors-field-2014-jpg",
+        "title": "Coors Field 2014.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coors_Field_2014.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Coors_Field_2014.jpg",
+        "width": 2592,
+        "height": 1952,
+        "photographer": "Thelastcanadian",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "aspectRatio": 1.3279,
+        "captureDateSource": "2014-05-04",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 25.3,
+          "notes": "Elevated in-game view behind home plate with the entire diamond, most of the outfield, seating, and right-field Rooftop. Historical scoreboard and advertising; prefer a more recent full-field shot if found."
+        },
+        "usageRestrictions": "Credit Thelastcanadian, link to source and CC BY-SA 3.0, indicate any changes. Display unchanged with padding; review only.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "Elevated in-game view behind home plate with the entire diamond, most of the outfield, seating, and right-field Rooftop. Historical scoreboard and advertising; prefer a more recent full-field shot if found.",
+        "eventSourceUrl": "https://www.mlb.com/news/may-1-6-on-the-rox-highlights-rockies-vs-mets-and-rangers/c-73982124",
+        "visualReviewDate": "2026-12-20",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "preferred"
+      }
+    ],
     "sourceLeads": [
       {
         "title": "Coors Field Pano.jpg",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coors_Field_Pano.jpg",
-        "status": "source-lead"
+        "status": "historical-reference-only",
+        "details": "Full source frame inspected: very wide 3.54:1 from right field, dated scoreboard, spectators at both edges. Commons caption says 2007 World Series Game 4, but its displayed date is November 3, versus the October 28 game. Do not promote over the 2014 candidate."
       }
     ],
-    "status": "source-lead",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "source-lead"
+      },
+      {
+        "date": "2026-12-20",
+        "type": "full-frame visual, native dimensions, license and MLB event audit",
+        "result": "Elevated in-game view behind home plate with the entire diamond, most of the outfield, seating, and right-field Rooftop. Historical scoreboard and advertising; prefer a more recent full-field shot if found.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coors_Field_2014.jpg"
       }
     ],
     "sport": "baseball"
