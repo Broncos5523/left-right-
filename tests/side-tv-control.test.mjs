@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {executeSideTVControl,executePlayStationTVScene} from '../hardware-side-tv-control.mjs';
+const response=ITEMS=>({STATUS:{RESULT:'SUCCESS'},ITEMS});
+test('HDMI selection uses current input hash and verifies result',async()=>{let changed=false;const calls=[];const call=async(method,path,body)=>{calls.push({method,path,body});if(method==='PUT'){changed=true;return response([])}return response([{VALUE:changed?'HDMI-2':'HDMI-1',HASHVAL:77}])};const result=await executeSideTVControl('InputHdmi2',{call,sleep:async()=>{}});assert.equal(result.verified,true);assert.deepEqual(calls[1].body,{REQUEST:'MODIFY',VALUE:'HDMI-2',HASHVAL:77});assert.ok(calls.every(v=>v.path==='/menu_native/dynamic/tv_settings/devices/current_input'))});
+test('HTTP success without SmartCast SUCCESS does not count as execution',async()=>{await assert.rejects(executeSideTVControl('Status',{call:async()=>({STATUS:{RESULT:'FAILURE'}})}),/did not acknowledge/)});
+test('scene invokes only side TV commands and reports missing console wake',async()=>{const calls=[];const result=await executePlayStationTVScene({tv:async key=>{calls.push(key);return {status:'accepted',verified:true}}});assert.deepEqual(calls,['PowerOn','InputHdmi2']);assert.equal(result.status,'partial');assert.equal(result.verified,false);assert.ok(result.steps.every(v=>v.device==='side-65'))});
+test('unverified power stops scene before HDMI or console wake',async()=>{const calls=[];await assert.rejects(executePlayStationTVScene({tv:async key=>{calls.push(key);return {status:'accepted',verified:false}},ps5Wake:async()=>{throw Error('must not call')}}),/not verified/);assert.deepEqual(calls,['PowerOn'])});
