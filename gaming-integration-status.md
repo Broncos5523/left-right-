@@ -56,3 +56,9 @@ The cloud browser successfully rendered the private review after local browser i
 ## Library and details styling
 
 The library uses full-art three-column tiles, search/sort in one row, and All games/Installed/Favorites pills. Detail pages load exact Microsoft product artwork, publisher, description and screenshots. Play/Game Night require a matching installed ID. Personal game statistics remain unavailable, displayed as em dashes. Browser review verified live Madden artwork and screenshots.
+
+## Game-dependent activity banner
+
+Current Xbox console activity takes priority. Otherwise, the banner uses Xbox console title history or a locally saved real activity observation, scoped to controller account and gamertag. Game identity is matched by exact product/title ID or an unambiguous normalized name; different years and ambiguous editions are not guessed. Madden 27 and NBA 2K27 use approved game-specific artwork; other games use their own Microsoft hero artwork. With no verified activity, the banner stays neutral. Acknowledged launch requests alone are not recorded as played. Tapping opens that game detail page. Dashboard refreshes read-only activity every minute while visible.
+
+The title-history addition requires updating the active v2 companion pair. Local tests cover current-versus-last priority, offline/stale state, history sorting, theme switching and title matching; authenticated history acceptance is pending.

@@ -61,9 +61,9 @@ export async function awaitXboxLaunchReady({readPower,wake,clock=Date.now,sleep=
  }
  throw Error('Xbox wake not confirmed; launch not sent');
 }
-export async function readGamingSnapshot({readProfile,readPresence,readConsole,now=Date.now}){
- const results=await Promise.allSettled([readProfile(),readPresence(),readConsole()]);
- const [profile,presence,consoleInfo]=results.map(r=>r.status==='fulfilled'?r.value:null);
+export async function readGamingSnapshot({readProfile,readPresence,readConsole,readHistory=async()=>null,now=Date.now}){
+ const results=await Promise.allSettled([readProfile(),readPresence(),readConsole(),readHistory()]);
+ const [profile,presence,consoleInfo,history]=results.map(r=>r.status==='fulfilled'?r.value:null);
  const clean=v=>typeof v==='string'?v.replace(/[\x00-\x1f\x7f]/g,' ').slice(0,180):null;
  const settings=Array.isArray(profile?.profileUsers?.[0]?.settings)?profile.profileUsers[0].settings:[];
  const setting=id=>settings.find(s=>s.id===id)?.value;
@@ -72,12 +72,19 @@ export async function readGamingSnapshot({readProfile,readPresence,readConsole,n
  const snapshot={observedAt:now(),gamertag:clean(setting('Gamertag')),gamerscore:/^\d{1,12}$/.test(score)?score:null,
   gamerpic:normalizeGamerpic(setting('GameDisplayPicRaw')),profileStatus:diagnostic(results[0],settings.length),presenceStatus:diagnostic(results[1],presence?.state),
   accountState:['Online','Away','Offline'].find(s=>s.toLowerCase()===String(presence?.state).toLowerCase())||null,
-  consolePower:consoleInfo?.status?.errorCode==='OK'?clean(consoleInfo.powerState):null,currentTitle:null,lastTitle:null};
+  consolePower:consoleInfo?.status?.errorCode==='OK'?clean(consoleInfo.powerState):null,currentTitle:null,lastTitle:null,currentTitleId:null,lastTitleId:null,currentProductId:null,lastProductId:null,lastPlayedAt:null,historyStatus:diagnostic(results[3],history?.titles?.length)};
  // Presence is account-wide. Only label foreground console activity as a title.
  const titles=(Array.isArray(presence?.devices)?presence.devices:[]).filter(d=>['XboxOne','XboxSeries','XboxSeriesX','XboxSeriesS','Xbox360'].includes(d.type)).flatMap(d=>Array.isArray(d.titles)?d.titles:[]);
- const active=titles.find(t=>String(t.state).toLowerCase()==='active'&&['full','fill'].includes(String(t.placement).toLowerCase())&&t.name!=='Xbox Dashboard');
- if(snapshot.accountState==='Online')snapshot.currentTitle=clean(active?.name);
- if(snapshot.accountState==='Offline')snapshot.lastTitle=clean(presence?.lastSeen?.titleName);
+ const activeTitles=titles.filter(t=>String(t.state).toLowerCase()==='active'&&t.name!=='Xbox Dashboard');
+ const active=activeTitles.find(t=>['full','fill'].includes(String(t.placement).toLowerCase()))||(activeTitles.length===1?activeTitles[0]:null);
+ const consoleOff=['off','connectedstandby','standby'].includes(String(snapshot.consolePower).toLowerCase());
+ if(snapshot.accountState==='Online'&&!consoleOff){snapshot.currentTitle=clean(active?.name);snapshot.currentTitleId=clean(String(active?.id||''))||null}
+ const consoleHistory=(Array.isArray(history?.titles)?history.titles:[]).filter(t=>String(t.type).toLowerCase()==='game'&&Array.isArray(t.devices)&&t.devices.some(d=>/^xbox/i.test(d))&&Number.isFinite(Date.parse(t.titleHistory?.lastTimePlayed))&&Date.parse(t.titleHistory.lastTimePlayed)<=now()+60000).sort((a,b)=>Date.parse(b.titleHistory.lastTimePlayed)-Date.parse(a.titleHistory.lastTimePlayed));
+ const recent=consoleHistory[0];
+ const productId=t=>typeof t?.productId==='string'&&/^[A-Z0-9]{12}$/.test(t.productId)?t.productId:null;
+ if(snapshot.currentTitleId)snapshot.currentProductId=productId(consoleHistory.find(t=>String(t.titleId)===snapshot.currentTitleId));
+ if(recent){snapshot.lastTitle=clean(recent.name);snapshot.lastTitleId=clean(String(recent.titleId||''))||null;snapshot.lastProductId=productId(recent);snapshot.lastPlayedAt=new Date(recent.titleHistory.lastTimePlayed).toISOString()}
+ else if(snapshot.accountState==='Offline')snapshot.lastTitle=clean(presence?.lastSeen?.titleName);
  return snapshot;
 }
 export function normalizeGamerpic(value){
@@ -100,7 +107,7 @@ async function run(action){if(!['authorize','select','status','on','off','apps',
  if(action==='library'){
   const headers={Authorization:auth,'x-xbl-contract-version':'2',Accept:'application/json','Content-Type':'application/json','Accept-Language':'en-US'};
   const profileUser=signedInXuid?'xuid('+signedInXuid+')':'me';
-  const snapshot=await readGamingSnapshot({readProfile:()=>request('https://profile.xboxlive.com/users/'+profileUser+'/profile/settings?settings=Gamertag,Gamerscore,GameDisplayPicRaw',{headers}),readPresence:()=>request('https://userpresence.xboxlive.com/users/'+profileUser+'?level=all',{headers:{...headers,'x-xbl-contract-version':'3'}}),readConsole:()=>sg('/consoles/'+encodeURIComponent(target))});
+  const snapshot=await readGamingSnapshot({readProfile:()=>request('https://profile.xboxlive.com/users/'+profileUser+'/profile/settings?settings=Gamertag,Gamerscore,GameDisplayPicRaw',{headers}),readPresence:()=>request('https://userpresence.xboxlive.com/users/'+profileUser+'?level=all',{headers:{...headers,'x-xbl-contract-version':'3'}}),readConsole:()=>sg('/consoles/'+encodeURIComponent(target)),readHistory:()=>request('https://titlehub.xboxlive.com/users/'+profileUser+'/titles/titlehistory/decoration/detail,image,productId?maxItems=20',{headers:{...headers,'x-xbl-client-name':'XboxApp','x-xbl-client-type':'UWA','x-xbl-client-version':'39.39.22001.0'}})});
   console.log(JSON.stringify({apps,snapshot}));return;
  }
  const productId=process.argv[3];
