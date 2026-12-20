@@ -1,5 +1,5 @@
 import {mergeOwnedLibrary,browseGames,generation,groupGameEditions,exclusionKey,ownedPreferences,renderOwnedTools} from './gaming-owned-library.mjs';
-import {createPlayStationDashboard} from './playstation-dashboard.mjs?v=gaming-library-1';
+import {createPlayStationDashboard} from './playstation-dashboard.mjs?v=gaming-library-3';
 
 import {featuredActivity,gameTheme} from './gaming-activity.mjs?v=1';
 const root=document.getElementById('ccApproved');
