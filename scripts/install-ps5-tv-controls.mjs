@@ -1,10 +1,11 @@
 // Run on the existing Termux host. Never prints credentials or replaces Xbox/Harmony code.
-import {readFile,writeFile,mkdir,mkdtemp,copyFile,rename,stat,readdir,readlink,rm} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,mkdtemp,copyFile,rename,stat,readdir,readlink,realpath,rm} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {homedir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {spawn,execFile} from 'node:child_process';
-import {promisify} from 'node:util';
+import {promisify,parseEnv} from 'node:util';
+import {pathToFileURL} from 'node:url';
 import {setTimeout as delay} from 'node:timers/promises';
 const exec=promisify(execFile);
 const files={
@@ -18,6 +19,35 @@ const files={
   "hardware-side-tv-control.mjs": "a3ee5763cf8449709f0efa920e878366c104ead200b9ad488ce0f913cbfe9860",
   "hardware-side-tv-transport.mjs": "740af6dd272501e57659f0c5e58917d43c5ddf74c39b11bd6e43a8fd0a5904b3"
 };
+
+// Select only Node's actual entry script, not an incidental later argument.
+export function nodeEntryScript(args){
+ const takesValue=new Set(['--env-file','--env-file-if-exists','--require','-r','--import','--loader','--experimental-loader','--inspect-port']);
+ for(let index=1;index<args.length;index++){
+  const arg=args[index];if(!arg)continue;
+  if(['-e','--eval','-p','--print','--check','-c','--test'].includes(arg)||arg.startsWith('--eval=')||arg.startsWith('--print='))return null;
+  if(arg==='--')return args[index+1]||null;
+  if(takesValue.has(arg)){index++;continue}
+  if(arg.startsWith('-'))continue;
+  return arg;
+ }
+ return null;
+}
+export function companionRuntime(records,expectedEnv,shellEnv={}){
+ if(!records.length)return {...shellEnv};
+ const identity=['MANCAVE_OWNER_UID','MANCAVE_BRIDGE_UID','MANCAVE_DATABASE_URL'];
+ for(const record of records)for(const key of identity){if(expectedEnv[key]&&record.effectiveEnv[key]!==expectedEnv[key])throw Error('A companion uses a different account configuration. Nothing changed.')}
+ const critical=[...identity,'MANCAVE_BRIDGE_EMAIL','MANCAVE_BRIDGE_PASSWORD','MANCAVE_FIREBASE_API_KEY','HARMONY_TOKEN','HARMONY_IP','HARMONY_ID'];
+ const newest=[...records].sort((a,b)=>b.pid-a.pid)[0];
+ for(const record of records)for(const key of critical){if((record.effectiveEnv[key]||'')!==(newest.effectiveEnv[key]||''))throw Error('Companion configurations differ. Nothing changed; private values were withheld.')}
+ const env={...shellEnv,...newest.initialEnv};
+ for(const key of ['MANCAVE_ENABLE_XBOX_NETWORK','MANCAVE_ENABLE_LOCAL_HARMONY','MANCAVE_ENABLE_LOCAL_SCENES','MANCAVE_ENABLE_PLAYSTATION']){
+  if(records.some(record=>record.effectiveEnv[key]==='1'))env[key]='1';
+  else if(records.some(record=>record.effectiveEnv[key]==='0'))env[key]='0';
+ }
+ return env;
+}
+async function main(){
 const ref=process.argv[2];
 if(!/^[a-f0-9]{40}$/.test(ref||''))throw Error('A pinned repository commit is required');
 const directory=join(homedir(),'mcsb-companion-v2'),playstation=join(homedir(),'mcsb-playstation');
@@ -34,22 +64,34 @@ if(!original.includes("const sideTVEnabled=e.MANCAVE_ENABLE_SIDE_TV==='1';")){
  ];
  for(const [before,after] of edits){if(patched.split(before).length!==2)throw Error('Unexpected companion startup version; nothing changed');patched=patched.replace(before,after)}
 }
-const matches=[];
+const matches=[],expectedEnv=parseEnv(originalEnv);
+const canonicalStart=await realpath(start),canonicalNode=await realpath(process.execPath),canonicalEnv=await realpath(envPath);
 for(const pid of await readdir('/proc')){
  if(!/^\d+$/.test(pid)||Number(pid)===process.pid)continue;
+ let cwd,args,entry;
  try{
-  const cwd=await readlink('/proc/'+pid+'/cwd');
-  const args=(await readFile('/proc/'+pid+'/cmdline','utf8')).split('\0');
-  if(args.some(v=>v&&resolve(cwd,v)===start))matches.push(Number(pid));
- }catch{}
+  cwd=await readlink('/proc/'+pid+'/cwd');
+  args=(await readFile('/proc/'+pid+'/cmdline','utf8')).split('\0').filter(Boolean);
+  const script=nodeEntryScript(args);if(!script)continue;
+  entry=await realpath(resolve(cwd,script));if(entry!==canonicalStart)continue;
+ }catch{continue}
+ let initialEnv;
+ try{
+  if(await realpath('/proc/'+pid+'/exe')!==canonicalNode)throw Error();
+  const envFiles=[];
+  for(let i=1;i<args.length;i++){
+   if(args[i]==='--env-file'||args[i]==='--env-file-if-exists')envFiles.push(args[++i]);
+   else if(args[i].startsWith('--env-file='))envFiles.push(args[i].slice(11));
+  }
+  for(const file of envFiles)if(await realpath(resolve(cwd,file))!==canonicalEnv)throw Error();
+  const entries=(await readFile('/proc/'+pid+'/environ','utf8')).split('\0').filter(v=>v.includes('='));
+  initialEnv=Object.fromEntries(entries.map(v=>{const i=v.indexOf('=');return [v.slice(0,i),v.slice(i+1)]}));
+  if(!envFiles.length&&!initialEnv.MANCAVE_OWNER_UID)throw Error();
+ }catch{throw Error('Cannot verify one companion process configuration. Nothing changed.')}
+ matches.push({pid:Number(pid),initialEnv,effectiveEnv:{...expectedEnv,...initialEnv}});
 }
-if(matches.length>1)throw Error('Multiple copies of the companion are running. Nothing changed.');
-let runtimeEnv={...process.env};
-if(matches.length){
- // Preserve the actual process flags, without printing or persisting its credentials.
- try{const entries=(await readFile('/proc/'+matches[0]+'/environ','utf8')).split('\0').filter(v=>v.includes('='));runtimeEnv={...process.env,...Object.fromEntries(entries.map(v=>{const i=v.indexOf('=');return [v.slice(0,i),v.slice(i+1)]}))}}
- catch{throw Error('Cannot preserve current companion settings. Nothing changed.');}
-}
+const runtimeEnv=companionRuntime(matches,expectedEnv,process.env);
+if(matches.length>1)console.log('Found '+matches.length+' verified copies of this companion. They will be restarted as one after validation.');
 const stage=await mkdtemp(join(directory,'.ps5-stage-'));
 let backup,backupReady=false,mutated=false;const originals=new Set();
 try{
@@ -85,11 +127,17 @@ try{
  throw error;
 }finally{await rm(stage,{recursive:true,force:true})}
 if(matches.length){
- process.kill(matches[0],'SIGINT');
- for(let count=0;count<65;count++){try{process.kill(matches[0],0)}catch{break}if(count===64)throw Error('Companion is still stopping. Do not start a duplicate.');await delay(1000)}
+ for(const record of matches){try{process.kill(record.pid,'SIGINT')}catch(error){if(error.code!=='ESRCH')throw error}}
+ for(let count=0;count<65;count++){
+  const alive=matches.some(record=>{try{process.kill(record.pid,0);return true}catch{return false}});
+  if(!alive)break;if(count===64)throw Error('A companion is still stopping. No duplicate was started.');await delay(1000);
+ }
 }
 console.log('Side TV and PS5 scene controls installed. Starting the existing companion.');
 const child=spawn(process.execPath,['--env-file='+envPath,'hardware-scoped-bridge-start.mjs'],{cwd:directory,env:{...runtimeEnv,MANCAVE_ENABLE_SIDE_TV:'1'},stdio:'inherit'});
 child.on('error',()=>{console.error('Companion could not start. Previous startup is saved in backup-before-ps5.');process.exitCode=1});
 child.on('exit',code=>{process.exitCode=code??1});
 for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>child.kill(signal));
+
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){await main().catch(error=>{console.error(error.message||"Side TV installation stopped.");process.exitCode=1})}
