@@ -41,3 +41,8 @@ The dashboard now adds a dedicated PlayStation 5 scene and independent side TV o
 Activation requires the narrow Firebase migration `publish-ps5-rules-cloudshell.py`, followed by `scripts/install-ps5-tv-controls.mjs <pinned-commit>` on Termux. The migration changes only three validation strings within the uniquely identified existing explicit owner scope. Ownership/authentication grants and unrelated commands remain unchanged. It backs up live rules and verifies the published result. The installer backs up shared companion files, patches existing startup while preserving Xbox/Harmony configuration, validates staged imports with a read-only scope preflight and restarts only the existing companion. No new listener or server is created.
 
 Cold-TV wake, power-off and physical selection of HDMI 1 still need the final consolidated acceptance review. Harmony Elite activity mapping remains outside this change.
+
+
+## Gaming runtime recovery
+
+The Home scene now uses an explicit PlayStation brand SVG image. `scripts/repair-gaming-companion.mjs` restores and persists Xbox Network, PlayStation polling and side-TV enable flags without replacing authentication or console modules. It identifies actual scoped-companion Node entry points beneath the existing user's home, compares owner/bridge/database and private configuration, preserves active room features, performs the existing read-only Firebase scope preflight and restarts verified same-account copies as one. Different accounts and other service entry points are excluded. The private environment backup remains in `backup-before-ps5`.
