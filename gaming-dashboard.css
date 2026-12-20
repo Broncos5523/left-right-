@@ -98,3 +98,18 @@ body:has(#ccGaming:not([hidden])) #ccSceneReadback{display:none}
 #ccGaming[data-console=ps] .power{background:radial-gradient(#103d70,#041329);color:#168dff}
 #ccGaming .psAvatar{display:grid;place-items:center;aspect-ratio:1;background:#082b56;font-weight:800}
 #ccGaming .psLibraryTile{aspect-ratio:279/405;background-image:url(./assets/gaming-approved/playstation-library.webp);background-size:300% 100%}
+
+/* Keep the same library geometry as Xbox Game Pass, scoped to PS Plus. */
+#ccGaming:has(>[data-ps-plus-view])>.consoles{display:none}
+#ccGaming .psPlusIntro{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+#ccGaming .psPlusIntro>p{margin:0}
+#ccGaming .psPlusOptions>summary{cursor:pointer;color:#a9cfff;font-size:13px}
+#ccGaming .psPlusOptions[open]{flex-basis:100%}
+#ccGaming .psPlusOptions .gameInformation{margin:6px 0}
+#ccGaming .psPlusOptions a{color:#a9cfff}
+#ccGaming .psPlusOptions label{display:block;margin-top:12px}
+#ccGaming .psPlusOptions input{display:block;width:100%;box-sizing:border-box;margin-top:6px}
+#ccGaming [data-ps-plus-view] .searchRow select{width:73px;padding-inline:6px;min-width:0}
+#ccGaming .psPlusFilters{display:grid;grid-template-columns:1.18fr 1.06fr .78fr 1.04fr .85fr;gap:5px}
+#ccGaming .psPlusFilters button{font-size:clamp(10px,3.2vw,14px);min-width:0;min-height:40px;white-space:nowrap;padding-inline:2px}
+#ccGaming .psPlusEmpty{grid-column:1/-1}

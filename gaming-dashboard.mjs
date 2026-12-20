@@ -1,5 +1,5 @@
 import {mergeOwnedLibrary,browseGames,generation,groupGameEditions,exclusionKey,ownedPreferences,renderOwnedTools} from './gaming-owned-library.mjs';
-import {createPlayStationDashboard} from './playstation-dashboard.mjs?v=gaming-library-3';
+import {createPlayStationDashboard} from './playstation-dashboard.mjs?v=ps-plus-grid-1';
 
 import {featuredActivity,gameTheme} from './gaming-activity.mjs?v=1';
 const root=document.getElementById('ccApproved');
@@ -10,7 +10,7 @@ if(root&&sync){
  const gaming=sync.cloneNode(true);gaming.dataset.tab='Gaming';gaming.replaceChildren(Object.assign(document.createElement('b'),{textContent:'🎮'}),document.createTextNode('Gaming'));sync.replaceWith(gaming);
  nav.querySelector('[data-tab="Control"]')?.after(gaming);
  const panel=document.createElement('section');panel.id='ccGaming';panel.hidden=true;root.querySelector('main').after(panel);
- const style=document.createElement('link');style.rel='stylesheet';style.href='./gaming-dashboard.css?v=side-tv-home-1';document.head.append(style);
+ const style=document.createElement('link');style.rel='stylesheet';style.href='./gaming-dashboard.css?v=ps-plus-grid-1';document.head.append(style);
  let page='home',consoleId='xbox',library='Installed',apps=[],catalog=[],catalogUpdated=null,installedOnly=false,selected=null,snapshot=null,busy=false,query='',favoritesOnly=false,sort='az',status='Load your installed games to get started.';
  const favoritesKey='mcsb-gaming-favorites-v1';let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem(favoritesKey)||'[]'))}catch{}
  const metadata=new Map();

@@ -3,19 +3,98 @@ import {mergeOwnedLibrary,browseGames,generation,groupGameEditions,exclusionKey,
 import {PLAYSTATION_RECEIPT_ID,playStationActivity,playStationIsFresh} from './playstation-snapshot.mjs';
 // Shared Xbox panel geometry and helpers; all PlayStation state stays separate.
 export function createPlayStationDashboard({panel,el,button,art,readOnlyReview,isVisible}){
- let snapshot=null,status='Connect the existing companion to load PlayStation.',page='home',selected=null,accountGeneration=0,unsubscribe=()=>{},subscribe=null,ownerUid='',query='',order='az',platform='',plusView='claims',plusNotice='';
+ let snapshot=null,status='Connect the existing companion to load PlayStation.',page='home',selected=null,accountGeneration=0,unsubscribe=()=>{},subscribe=null,ownerUid='',query='',order='az',platform='',plusView='all',plusNotice='',plusSort='az';
  const img=(src,cls,alt='')=>{const node=el('img');node.src=src;node.className=cls;node.alt=alt;node.referrerPolicy='no-referrer';node.onerror=()=>node.remove();return node};
- const repaint=()=>{if(isVisible()&&!(panel.contains(document.activeElement)&&['INPUT','SELECT'].includes(document.activeElement?.tagName)))render()};
+ const repaint=()=>{if(isVisible()&&!((panel.contains(document.activeElement)&&['INPUT','SELECT'].includes(document.activeElement?.tagName))||panel.querySelector('.psPlusOptions[open]')))render()};
  const catalogs=()=>playStationPlusStorage(window.localStorage,ownerUid);
  const preferences=()=>ownedPreferences(window.localStorage,ownerUid?'mcsb-owned-v1:ps:'+ownerUid:null);
- function showLibrary(label){page=label;selected=null;query='';platform='';plusView='claims';plusNotice='';render();window.scrollTo(0,0)}
+ function showLibrary(label){page=label;selected=null;query='';platform='';plusView='all';plusNotice='';plusSort='az';render();window.scrollTo(0,0)}
  function refresh(){
   if(!subscribe)return;
   unsubscribe();status='Reconnecting to PlayStation status…';subscribe();repaint();
  }
+ function renderPlus(content){
+  content.dataset.psPlusView='';
+  const catalogStore=catalogs(),catalog=catalogStore.load();
+  const fromCatalog=plusView!=='claims';
+  const selectedTiers=plusView==='all'?PS_PLUS_TIERS:[plusView];
+  const activeTiers=fromCatalog&&catalog?selectedTiers.filter(tier=>catalog.coverage[tier]!=='not-included'):[];
+  const source=fromCatalog?activeTiers.flatMap(tier=>publicPlayStationPlusGames(catalog,tier)):(snapshot?.plus?.games||[]);
+  const row=el('div');row.className='psPlusIntro';
+  const total=groupGameEditions(source).length;
+  const count=el('p',total+(fromCatalog?' catalog titles.':' claimed titles.'));
+  count.setAttribute('role','status');row.append(count);
+  const options=el('details');options.className='psPlusOptions';
+  options.append(el('summary','Catalog info'));
+  const info=el('div');info.className='gameInformation';
+  const external=(name,url)=>{const a=el('a',name);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
+  if(catalog){
+   const attribution=el('p',catalog.source.license+' · ');
+   attribution.append(external(catalog.source.name,catalog.source.url));
+   if(catalog.source.artwork)attribution.append(' · Cover art: ',external(catalog.source.artwork.name,catalog.source.artwork.url));
+   info.append(attribution);
+  }
+  info.append(external('Browse the official US PlayStation catalog',PS_PLUS_FINDER));
+  if(ownerUid){
+   const file=el('input');file.type='file';file.accept='.json,application/json';file.setAttribute('aria-label','Approved US PlayStation Plus JSON');
+   const fileLabel=el('label',catalog?'Replace catalog file':'Import catalog file');fileLabel.append(file);
+   const notice=el('p',plusNotice);notice.setAttribute('role','status');info.append(fileLabel,notice);
+   file.onchange=async()=>{
+    const chosen=file.files?.[0],scope=ownerUid;if(!chosen)return;
+    try{
+     if(chosen.size>PS_PLUS_MAX_BYTES)throw Error('This catalog file is too large.');
+     const next=parsePlayStationPlusCatalog(JSON.parse(await chosen.text()));
+     if(scope!==ownerUid)return;
+     if(!catalogStore.save(next))throw Error('The catalog file could not be saved in this browser.');
+     plusNotice='Saved in this browser. No account changes.';plusView='all';query='';platform='';render();
+    }catch(error){notice.textContent=error instanceof SyntaxError?'This file is not valid JSON.':error.message||'The catalog file could not be loaded.'}
+   };
+   if(catalog)button('Remove saved catalog',()=>{if(catalogStore.remove()){plusNotice='Saved catalog removed.';plusView='all';query='';platform='';render()}},info);
+  }
+  options.append(info);row.append(options);content.append(row);
+  if(fromCatalog&&catalog){
+   const stale=playStationPlusSnapshotAge(catalog)==='stale';
+   const partial=activeTiers.some(t=>catalog.coverage[t]==='partial')||activeTiers.length!==selectedTiers.length;
+   content.append(el('p','US '+(partial?'partial catalog':'catalog')+' · '+new Date(catalog.asOf).toLocaleDateString()+'. '+(stale?'Older snapshot. Check PlayStation for current availability.':plusView==='Premium'?'Premium-only titles. Availability depends on your subscription.':'Availability depends on your subscription tier.')));
+  }else if(!fromCatalog)content.append(el('p','Your account’s claimed Plus games, not the subscription catalog.'));
+  const searchRow=el('div');searchRow.className='searchRow';
+  const search=el('input');search.type='search';search.placeholder='Search PS Plus';search.setAttribute('aria-label','Search PS Plus');search.value=query;
+  const sort=el('select');sort.setAttribute('aria-label','Sort games');for(const [v,label] of [['az','A–Z'],['za','Z–A']]){const o=el('option',label);o.value=v;sort.append(o)}sort.value=plusSort;
+  const gen=el('select');gen.setAttribute('aria-label','Playable on');
+  const available=[...new Set(source.flatMap(g=>g.platforms?.length?g.platforms:[generation(g)]))].filter(p=>p!=='Unknown');
+  for(const value of ['',...available]){const o=el('option',value||'All gen.');o.value=value;gen.append(o)}
+  gen.value=available.includes(platform)?platform:'';gen.disabled=!available.length;
+  searchRow.append(search,sort,gen);content.append(searchRow);
+  const filters=el('div');filters.className='tools psPlusFilters';filters.setAttribute('aria-label','PlayStation Plus library view');
+  for(const [value,label] of [['all','All games'],...PS_PLUS_TIERS.map(t=>[t,t]),['claims','Claims']]){
+   const b=button(label,()=>{plusView=value;platform='';selected=null;render()},filters);
+   if(value==='claims')b.setAttribute('aria-label','My claims');
+   b.setAttribute('aria-pressed',String(value===plusView));
+  }
+  content.append(filters);
+  const grid=el('div');grid.className='covers';content.append(grid);
+  function paint(){
+   grid.replaceChildren();
+   const games=groupGameEditions(browseGames(source,{query,platform:gen.value,sort:plusSort}));
+   for(const game of games){
+    const b=button('',()=>{selected={...game.editions[0],editions:game.editions};render();window.scrollTo(0,0)},grid);
+    b.className='cover';b.setAttribute('aria-label',game.name);
+    const fallback=el('div',game.name);fallback.className='no-art';b.append(fallback);
+    if(game.coverUrl){
+     const cover=img(game.coverUrl,'',game.name);cover.loading='lazy';cover.decoding='async';
+     cover.onerror=()=>cover.replaceWith(fallback);fallback.replaceWith(cover);
+    }
+   }
+   if(!games.length){
+    const message=source.length?'No matching games.':fromCatalog?(catalog?'No active listings in this tier.':'Open Catalog info to import your US catalog file.'):'No claims returned for this account.';
+    const empty=el('p',message);empty.className='psPlusEmpty';grid.append(empty);
+   }
+  }
+  search.oninput=()=>{query=search.value;paint()};sort.onchange=()=>{plusSort=sort.value;paint()};gen.onchange=()=>{platform=gen.value;paint()};paint();
+ }
  function render(){
   panel.querySelector('[data-ps-content]')?.remove();
-  const content=el('div');content.dataset.psContent='';panel.append(content);
+  const content=el('div');content.dataset.psContent='';if(page==='PlayStation Plus')content.dataset.psPlusView='';panel.append(content);
   if(page!=='home'){
    const title=el('div');title.className='pageTitle';button('‹',()=>{if(selected)selected=null;else page='home';render()},title).setAttribute('aria-label','Back');title.append(el('h2',selected?.name||page));content.append(title);
    if(selected){
@@ -33,44 +112,11 @@ export function createPlayStationDashboard({panel,el,button,art,readOnlyReview,i
     if(ownerUid&&page==='Owned Games')button('Exclude from Owned Games',()=>{const prefs=preferences(),v=prefs.load(),key=exclusionKey(selected);if(prefs.save({...v,excluded:[...new Set([...v.excluded,key])]})){selected=null;render()}},content);
     content.append(el('p','Start this game on your PS5. Remote game launching is not connected.'));return;
    }
-   const libraryKey={'Owned Games':'owned','PlayStation Plus':'plus','Installed Games':'installed'}[page];
+   if(page==='PlayStation Plus'){renderPlus(content);return;}
+   const libraryKey={'Owned Games':'owned','Installed Games':'installed'}[page];
    let library=libraryKey?snapshot?.[libraryKey]:null;
    if(page==='Owned Games'&&(snapshot||ownerUid)){const v=preferences().load(),history=snapshot?.played;const games=mergeOwnedLibrary({purchased:library?.games||[],played:history?.games?.length||history?.status==='ready'?history.games:snapshot?.recentGames||[],...v,assumePlayedOwned:true});library={...library,games,status:history?.status==='ready'&&library?.status==='ready'?'ready':'partial',observedAt:history?.observedAt||library?.observedAt};}
    if(page==='Owned Games'&&ownerUid)renderOwnedTools({parent:content,el,button,prefs:preferences(),platforms:['PS5','PS4'],onChange:render});
-   if(page==='PlayStation Plus'){
-    const link=el('a','Browse the full US catalog on PlayStation');link.href=PS_PLUS_FINDER;link.target='_blank';link.rel='noopener noreferrer';content.append(link);
-    const catalogStore=catalogs(),catalog=catalogStore.load(),view=el('div');view.className='tools';view.setAttribute('aria-label','PlayStation Plus library view');
-    for(const label of ['claims',...PS_PLUS_TIERS]){const b=button(label==='claims'?'My claims':label,()=>{plusView=label;query='';platform='';selected=null;render()},view);b.setAttribute('aria-pressed',String(label===plusView))}
-    content.append(view);
-    if(ownerUid){
-     const options=el('details');options.className='gameInformation';options.append(el('summary','Manage approved catalog file'));
-     const note=el('p','An approved US catalog file stays in this browser. It does not change your account or subscription.');options.append(note);
-     const file=el('input');file.type='file';file.accept='.json,application/json';file.setAttribute('aria-label','Approved US PlayStation Plus JSON');
-     const notice=el('p',plusNotice);notice.setAttribute('role','status');options.append(file,notice);
-     file.onchange=async()=>{const chosen=file.files?.[0],scope=ownerUid;if(!chosen)return;try{
-       if(chosen.size>PS_PLUS_MAX_BYTES)throw Error('This catalog file is too large.');
-       const next=parsePlayStationPlusCatalog(JSON.parse(await chosen.text()));
-       if(scope!==ownerUid)return;
-       if(!catalogStore.save(next))throw Error('The catalog file could not be saved in this browser.');
-       plusNotice='Saved in this browser. No account changes.';render();
-      }catch(error){notice.textContent=error instanceof SyntaxError?'This file is not valid JSON.':error.message||'The catalog file could not be loaded.'}
-     };
-     if(catalog)button('Remove saved catalog',()=>{if(catalogStore.remove()){plusNotice='Saved catalog removed.';render()}},options);
-     if(plusNotice)options.open=true;
-     content.append(options);
-    }
-    if(plusView!=='claims'){
-     if(!catalog||catalog.coverage[plusView]==='not-included'){
-      const text=plusView==='Essential'?'Monthly games are available to claim during their posted window.':plusView==='Extra'?'Extra adds the downloadable Game Catalog.':'Premium adds Classics and eligible streaming, and includes Extra and Essential benefits. Trials are not full games.';
-      content.append(el('p',text),el('p','No approved '+plusView+' US catalog is loaded. Use the official PlayStation game finder.'));return;
-     }
-     const stale=playStationPlusSnapshotAge(catalog)==='stale';
-     const provenance=el('a',catalog.source.name);provenance.href=catalog.source.url;provenance.target='_blank';provenance.rel='noopener noreferrer';
-     const caption=el('p',(stale?'Older snapshot; check PlayStation for current availability. ':catalog.coverage[plusView]==='partial'?'Partial catalog snapshot. ':'Dated catalog snapshot. ')+new Date(catalog.asOf).toLocaleDateString()+' · '+catalog.source.license+' · ');caption.append(provenance);if(catalog.source.artwork){const credit=el('a',catalog.source.artwork.name);credit.href=catalog.source.artwork.url;credit.target='_blank';credit.rel='noopener noreferrer';caption.append(' · Cover art: ',credit);}content.append(caption);
-     if(plusView==='Premium')content.append(el('p','This view lists Premium-specific entries. Extra and Essential are shown separately.'));
-     library={publicCatalog:true,status:catalog.coverage[plusView],games:publicPlayStationPlusGames(catalog,plusView)};
-    }
-   }
    if(page==='Recently Played'||library){
     if(library&&!library.publicCatalog){
      const notes=page==='Owned Games'?'Digital purchases, manually added physical games, and available PS4/PS5 play history. Play history is presumed ownership, not purchase proof.':page==='PlayStation Plus'?'Your account’s claimed Plus titles. This is not the full Extra/Premium catalogue; access depends on your subscription.':'Installed titles reported by PSN for PS5-095. Sony may include media apps.';
@@ -111,7 +157,7 @@ export function createPlayStationDashboard({panel,el,button,art,readOnlyReview,i
  }
  if(!readOnlyReview)import('./firebase.js').then(({db,auth,ref,onValue,onAuthStateChanged})=>{
   onAuthStateChanged(auth,user=>{
-   accountGeneration++;plusView='claims';plusNotice='';ownerUid=user&&!user.isAnonymous?user.uid:'';const generation=accountGeneration;unsubscribe();snapshot=null;page='home';selected=null;subscribe=null;
+   accountGeneration++;plusView='all';plusNotice='';plusSort='az';ownerUid=user&&!user.isAnonymous?user.uid:'';const generation=accountGeneration;unsubscribe();snapshot=null;page='home';selected=null;subscribe=null;
    if(!user||user.isAnonymous){status='Sign in to your controller to load PlayStation.';repaint();return}
    subscribe=()=>{unsubscribe=onValue(ref(db,'hardwareDevices/'+user.uid+'/receipts/'+PLAYSTATION_RECEIPT_ID),value=>{
     if(generation!==accountGeneration)return;
