@@ -1,9 +1,11 @@
 """Dedicated read-only NHL preview relay. No arbitrary URLs or account credentials."""
 import json,os,re,time,threading,urllib.request,urllib.error,concurrent.futures
+import gzip,zlib,select,socket
 from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
 from urllib.parse import urlsplit,parse_qs
 from html.parser import HTMLParser
 from pathlib import Path
+from realtime_transport import accepts_gzip,pilot_key
 from datetime import datetime, timedelta, timezone
 ORIGIN="https://broncos5523.github.io"
 CACHE={}; LOCK=threading.Lock()
@@ -149,12 +151,15 @@ def shared_snapshot(league,eid,journal=False,since=0):
 class Handler(BaseHTTPRequestHandler):
     def reply(self,d,status=200):
         raw=json.dumps(d,separators=(",",":")).encode()
+        compressed=accepts_gzip(self.headers.get("Accept-Encoding"))
+        if compressed:raw=gzip.compress(raw,mtime=0)
         self.send_response(status)
         self.send_header("Content-Type","application/json; charset=utf-8")
         self.send_header("Content-Length",str(len(raw)))
+        if compressed:self.send_header("Content-Encoding","gzip")
         self.send_header("Cache-Control","no-store")
         self.send_header("Access-Control-Allow-Origin",ORIGIN)
-        self.send_header("Vary","Origin")
+        self.send_header("Vary","Origin, Accept-Encoding")
         self.send_header("X-Content-Type-Options","nosniff")
         self.end_headers()
         try:self.wfile.write(raw)
@@ -164,6 +169,7 @@ class Handler(BaseHTTPRequestHandler):
         # upstream reads; active readers receive the same centralized event IDs.
         if not STREAM_SLOTS.acquire(blocking=False):
             return self.reply({"error":"stream capacity reached"},503)
+        compressor=None
         try:
             params=parse_qs(urlsplit(self.path).query)
             raw=self.headers.get("Last-Event-ID") or params.get("since",[None])[0]
@@ -176,29 +182,46 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Cache-Control","no-cache, no-transform")
             self.send_header("Access-Control-Allow-Origin",ORIGIN)
             self.send_header("X-Accel-Buffering","no")
+            if accepts_gzip(self.headers.get("Accept-Encoding")):
+                compressor=zlib.compressobj(wbits=31)
+                self.send_header("Content-Encoding","gzip")
+            self.send_header("Vary","Origin, Accept-Encoding")
             self.end_headers()
             self.connection.settimeout(5)
-            deadline=time.monotonic()+25
+            deadline=time.monotonic()+300
+            first=True;last_sent=-1e30;last_key=None
             while time.monotonic()<deadline:
                 try:
+                    # Quiet streams still release their slot promptly when the
+                    # viewer changes games or closes the receiver.
+                    if select.select([self.connection],[],[],0)[0] and not self.connection.recv(1,socket.MSG_PEEK):break
                     health=REALTIME_ROUTER.poll(league,eid)
                     if pilot:
                         records=REALTIME_ROUTER.snapshots(league,eid,since)
+                        if first and not records:records=REALTIME_ROUTER.snapshots(league,eid)
                         if records:since=records[-1]["seq"]
-                        packet={"league":league,"event":eid,"serverNow":int(time.time()*1000),"snapshots":records,"provider":health}
+                        packet={"league":league,"event":eid,"serverNow":int(time.time()*1000),"snapshots":records,"provider":health,
+                                "baseline":first,"snapshotValidatedAt":health.get("lastSuccessAt")}
                     else:
                         packet=REALTIME.read(league,eid,since)
                         packet["provider"]=health
                         since=packet["cursor"]
                     data=json.dumps(packet,separators=(",",":"))
-                    self.wfile.write(("id: "+str(since or 0)+"\nevent: "+(("basketball" if league in ("nba","cbb","wnba") else "baseball" if league=="mlb" else "football") if pilot else "shadow")+"\ndata: "+data+"\n\n").encode())
-                    self.wfile.flush()
+                    key=pilot_key(packet) if pilot else None
+                    if not pilot or first or records or key!=last_key or time.monotonic()-last_sent>=5:
+                        raw=("id: "+str(since or 0)+"\nevent: "+(("basketball" if league in ("nba","cbb","wnba") else "baseball" if league=="mlb" else "football") if pilot else "shadow")+"\ndata: "+data+"\n\n").encode()
+                        if compressor:raw=compressor.compress(raw)+compressor.flush(zlib.Z_SYNC_FLUSH)
+                        self.wfile.write(raw);self.wfile.flush()
+                        first=False;last_sent=time.monotonic();last_key=key
                 except (BrokenPipeError,ConnectionResetError,TimeoutError):
                     break
                 except Exception:
                     break
                 time.sleep(1)
         finally:
+            if compressor:
+                try:self.wfile.write(compressor.flush(zlib.Z_FINISH));self.wfile.flush()
+                except (BrokenPipeError,ConnectionResetError,TimeoutError):pass
             STREAM_SLOTS.release()
     def do_GET(self):
         u=urlsplit(self.path)
