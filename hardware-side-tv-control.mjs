@@ -15,12 +15,20 @@ export async function executeSideTVControl(key,{call,sleep=ms=>new Promise(resol
   for(let attempt=0;attempt<6;attempt++){await sleep(1000);if(await power()===target)return {status:'accepted',verified:true,power:target}}
   throw Error('TV power command acknowledged; resulting power state not verified');
  }
- const target=key==='InputHdmi1'?'HDMI-1':'HDMI-2',current=await input();
- if(current.VALUE===target)return {status:'accepted',verified:true,input:target};
+ const canonical=key==='InputHdmi1'?'hdmi1':'hdmi2',label=key==='InputHdmi1'?'HDMI-1':'HDMI-2';
+ const listing=await call('GET','/menu_native/dynamic/tv_settings/devices/name_input');item(listing);
+ const target=listing.ITEMS?.find(v=>String(v.CNAME).toLowerCase()===canonical);
+ if(!target)throw Error('Side TV did not list '+label);
+ // Modern SmartCast expects CNAME (hdmi2), not display NAME (HDMI-2).
+ // Renamed sources may be reported by name, cname or their custom metadata name.
+ const aliases=new Set([target.CNAME,target.NAME,typeof target.VALUE==='string'?target.VALUE:target.VALUE?.NAME].filter(v=>typeof v==='string').map(v=>v.toLowerCase()));
+ const matches=current=>typeof current?.VALUE==='string'&&aliases.has(current.VALUE.toLowerCase());
+ const current=await input();
+ if(matches(current))return {status:'accepted',verified:true,input:label};
  if(!Number.isSafeInteger(current.HASHVAL))throw Error('Side TV input hash unavailable');
- item(await call('PUT',inputPath,{REQUEST:'MODIFY',VALUE:target,HASHVAL:current.HASHVAL}));
- await sleep(700);if((await input()).VALUE!==target)throw Error('TV input command acknowledged; HDMI selection not verified');
- return {status:'accepted',verified:true,input:target};
+ item(await call('PUT',inputPath,{REQUEST:'MODIFY',VALUE:target.CNAME,HASHVAL:current.HASHVAL}));
+ for(let attempt=0;attempt<5;attempt++){await sleep(500);if(matches(await input()))return {status:'accepted',verified:true,input:label}}
+ throw Error('TV input command acknowledged; '+label+' was not verified');
 }
 export async function executePlayStationTVScene({tv,ps5Wake=null}={}){
  if(typeof tv!=='function')throw Error('Paired side TV control is unavailable');

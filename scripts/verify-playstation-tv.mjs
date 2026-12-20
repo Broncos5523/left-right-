@@ -5,7 +5,7 @@ import {homedir} from 'node:os';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 const files={
-  "hardware-side-tv-control.mjs": "fc1b22a6c29ff16e941a6ee741400bfe6fae9d7ba92674ecb4b819af10b674fc",
+  "hardware-side-tv-control.mjs": "a3ee5763cf8449709f0efa920e878366c104ead200b9ad488ce0f913cbfe9860",
   "hardware-side-tv-transport.mjs": "740af6dd272501e57659f0c5e58917d43c5ddf74c39b11bd6e43a8fd0a5904b3"
 };
 const ref=process.argv[2];if(!/^[a-f0-9]{40}$/.test(ref||''))throw Error('Pinned repository version required');
