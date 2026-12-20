@@ -1,24 +1,13 @@
 import {PLAYSTATION_RECEIPT_ID,playStationActivity,playStationIsFresh} from './playstation-snapshot.mjs';
 // Shared Xbox panel geometry and helpers; all PlayStation state stays separate.
 export function createPlayStationDashboard({panel,el,button,art,readOnlyReview,isVisible}){
- let snapshot=null,status='Connect the existing companion to load PlayStation.',page='home',selected=null,accountGeneration=0,sideReady=false,busy=false,unsubscribe=()=>{},subscribe=null;
+ let snapshot=null,status='Connect the existing companion to load PlayStation.',page='home',selected=null,accountGeneration=0,unsubscribe=()=>{},subscribe=null;
  const img=(src,cls,alt='')=>{const node=el('img');node.src=src;node.className=cls;node.alt=alt;node.onerror=()=>node.remove();return node};
  const repaint=()=>{if(isVisible())render()};
  function showLibrary(label){page=label;selected=null;render();window.scrollTo(0,0)}
  function refresh(){
   if(!subscribe)return;
   unsubscribe();status='Reconnecting to PlayStation status…';subscribe();repaint();
- }
- async function control(key,scene=false){
-  if(busy||!sideReady||readOnlyReview)return;const generation=accountGeneration;busy=true;repaint();
-  try{
-   const client=await import(scene?'./hardware-scene-client.mjs?v=side-tv-1':'./hardware-device-client.mjs?v=side-tv-1');
-   const id=scene?await client.request('playstation-5'):await client.request('side-65',key);
-   const receipt=await client.waitForReceipt(id,45000);if(generation!==accountGeneration)return;
-   if(!['accepted','partial'].includes(receipt.status))throw Error(receipt.message||'Side TV request failed');
-   status=receipt.message||(receipt.verified?'Side TV verified · '+(receipt.input||receipt.power||'Status checked'):'Check the side TV.');
-  }catch(error){if(generation===accountGeneration)status=error.message||'Side TV control unavailable.'}
-  finally{if(generation===accountGeneration){busy=false;repaint()}}
  }
  function render(){
   panel.querySelector('[data-ps-content]')?.remove();
@@ -60,26 +49,20 @@ export function createPlayStationDashboard({panel,el,button,art,readOnlyReview,i
   const tools=el('div');tools.className='connectionTools';content.append(tools);button('Refresh PlayStation',refresh,tools,readOnlyReview||!subscribe);button('Recently Played',()=>showLibrary('Recently Played'),tools);
   const consoleState=fresh?snapshot.consoleState==='on'?'On':snapshot.consoleState==='rest'?'Rest mode':'Unknown':'Unavailable';
   const state=el('p',(snapshot?.consoleName||'PS5-095')+' · '+consoleState);state.className='statusLine';content.append(state);
-  const sceneTools=el('div');sceneTools.className='connectionTools';content.append(sceneTools);button('PlayStation 5 scene',()=>control(null,true),sceneTools,readOnlyReview||busy||!sideReady);
-  const tvTools=el('div');tvTools.className='connectionTools psTVTools';content.append(tvTools);
-  for(const [label,key] of [['TV On','PowerOn'],['TV Off','PowerOff'],['Roku · HDMI 1','InputHdmi1'],['PS5 · HDMI 2','InputHdmi2']])button(label,()=>control(key),tvTools,readOnlyReview||busy||!sideReady);
-  content.append(el('p',sideReady?'PS5 scene controls only the side TV. Wake PS5 with its controller.':'Side TV controls need the companion update.'));
-  const live=el('p',busy?'Sending side TV command…':readOnlyReview?'Design review · Account values are not connected.':status);live.className='statusLine';live.setAttribute('role','status');live.setAttribute('aria-live','polite');content.append(live);
+  const live=el('p',readOnlyReview?'Design review · Account values are not connected.':status);live.className='statusLine';live.setAttribute('role','status');live.setAttribute('aria-live','polite');content.append(live);
  }
  if(!readOnlyReview)import('./firebase.js').then(({db,auth,ref,onValue,onAuthStateChanged})=>{
   onAuthStateChanged(auth,user=>{
-   accountGeneration++;const generation=accountGeneration;unsubscribe();snapshot=null;sideReady=false;busy=false;page='home';selected=null;subscribe=null;
+   accountGeneration++;const generation=accountGeneration;unsubscribe();snapshot=null;page='home';selected=null;subscribe=null;
    if(!user||user.isAnonymous){status='Sign in to your controller to load PlayStation.';repaint();return}
-   subscribe=()=>{const offSnapshot=onValue(ref(db,'hardwareDevices/'+user.uid+'/receipts/'+PLAYSTATION_RECEIPT_ID),value=>{
+   subscribe=()=>{unsubscribe=onValue(ref(db,'hardwareDevices/'+user.uid+'/receipts/'+PLAYSTATION_RECEIPT_ID),value=>{
     if(generation!==accountGeneration)return;
     const receipt=value.val();
     if(receipt?.id===PLAYSTATION_RECEIPT_ID&&receipt.status==='accepted'&&receipt.snapshot?.version===1){snapshot=receipt.snapshot;status='Automatic updates every minute. Refresh reconnects to the latest saved status.'}
     else if(receipt?.status==='unavailable'){snapshot=null;status='PlayStation refresh unavailable. Check the local snapshot connection.'}
     else{snapshot=null;status='PlayStation companion update is not installed yet.'}
     repaint();
-   },()=>{if(generation===accountGeneration){snapshot=null;status='PlayStation status could not be read.';repaint()}});
-   const offHeartbeat=onValue(ref(db,'hardwareDevices/'+user.uid+'/heartbeat'),value=>{if(generation===accountGeneration){const v=value.val();sideReady=v?.sideTV===true&&Number.isFinite(v.at)&&Date.now()-v.at<20000;repaint()}},()=>{if(generation===accountGeneration){sideReady=false;repaint()}});
-   unsubscribe=()=>{offSnapshot();offHeartbeat()};};
+   },()=>{if(generation===accountGeneration){snapshot=null;status='PlayStation status could not be read.';repaint()}})};
    subscribe();repaint();
   });
  }).catch(()=>{status='PlayStation account connection could not load.';repaint()});

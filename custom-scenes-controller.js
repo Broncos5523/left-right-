@@ -20,19 +20,33 @@ function render(){
  {id:'game-time',label:'Game Time',image:'game-time',navigate:true},
  {id:'nfl-game-day',label:'NFL Game Day',image:'nfl-game-day',navigate:true},
  {id:'xbox-and-chill',label:'Xbox & Chill',image:'xbox-and-chill'},
+ {id:'playstation-5',label:'PlayStation 5',image:'playstation-5'},
  {id:'nba-2k27',label:'NBA 2K27',image:'nba-2k-27'},
  {id:'play-madden',label:'Madden 27',image:'madden-27'},
  {id:'gta6',label:'GTA 6',image:'gta-6'},
  {id:'watch-wwe',label:'Wrestling',image:'wrestling'},
  {id:'first-amendment-audits',label:'Time to Audit',image:'time-to-audit'}
- ].map(s=>'<button type="button" class="customSceneTile" '+(s.restore?'data-custom-scene-restore':s.navigate?'data-custom-scene-sports="'+s.id+'"':'data-custom-scene="'+s.id+'"')+' aria-label="'+escape(s.label)+'" aria-pressed="'+(selected===s.id)+'" '+(!s.navigate&&(!canSend()||(s.restore&&!restore))?'disabled':'')+(s.pending?' title="Control mapping pending"':'')+'><img src="./assets/scene-buttons/'+s.image+'.jpeg" alt="'+escape(s.label)+'" loading="eager" decoding="async"></button>').join('')+'</div><p class="customSceneStatus" role="status" aria-live="polite">'+escape(status+(hardwareStatus?' '+hardwareStatus:''))+'</p><div class="customSceneActions"><button type="button" data-custom-scene-restore '+(!canSend()||!restore?'disabled':'')+'>Return to previous layout</button>'+(!user||user.isAnonymous?'<a href="./command-center-2-controls.html?tab=settings&section=liveBridge">Connect controller</a>':'')+'</div><p class="customSceneMain">'+escape(scene?'Main TV: '+scene.mainProgramming+'. Select its source using your existing TV controls.':'Main TV programming uses your existing TV controls.')+'</p>';
+ ].map(s=>'<button type="button" class="customSceneTile" '+(s.restore?'data-custom-scene-restore':s.navigate?'data-custom-scene-sports="'+s.id+'"':'data-custom-scene="'+s.id+'"')+' aria-label="'+escape(s.label)+'" aria-pressed="'+(selected===s.id)+'" '+(!s.navigate&&(s.id==='playstation-5'?(!user||user.isAnonymous||busy):(!canSend()||(s.restore&&!restore)))?'disabled':'')+(s.pending?' title="Control mapping pending"':'')+'>'+(s.id==='playstation-5'?'<span>PS5</span>':'<img src="./assets/scene-buttons/'+s.image+'.jpeg" alt="'+escape(s.label)+'" loading="eager" decoding="async">')+'</button>').join('')+'</div><p class="customSceneStatus" role="status" aria-live="polite">'+escape(status+(hardwareStatus?' '+hardwareStatus:''))+'</p><div class="customSceneActions"><button type="button" data-custom-scene-restore '+(!canSend()||!restore?'disabled':'')+'>Return to previous layout</button>'+(!user||user.isAnonymous?'<a href="./command-center-2-controls.html?tab=settings&section=liveBridge">Connect controller</a>':'')+'</div><p class="customSceneMain">'+escape(scene?'Main TV: '+scene.mainProgramming+'. Select its source using your existing TV controls.':'Main TV programming uses your existing TV controls.')+'</p>';
 }
 function preloadScene(scene){return Promise.all(Object.values(scene.assets).map(asset=>new Promise((resolve,reject)=>{const img=new Image();img.onload=resolve;img.onerror=()=>reject(Error('Artwork could not load. Your displays were left unchanged.'));img.src='./'+asset.path})))}
 function restoreAssignment(v,now){if(v===null)return null;if(!allowed.has(v?.type))throw Error('Previous layout contains an unsupported board.');const {fxTest,receiverRefresh,...clean}=v;return {...clean,updatedAt:now}}
 async function selectScene(id){
+ if(id==='playstation-5')return selectPlayStationScene();
  if(!canSend())return;
  const mode=await chooseUpperInput(id);if(!mode||!canSend())return;
  return runScene(id,mode);
+}
+async function selectPlayStationScene(){
+ if(!user||user.isAnonymous||busy)return;
+ const uid=user.uid;busy=true;hardwareSequence++;hardwareStatus='';message='Starting PlayStation 5 scene…';render();
+ try{
+  const client=await import('./hardware-scene-client.mjs?v=side-tv-home-1');
+  const receipt=await client.waitForReceipt(await client.request('playstation-5'));
+  if(user?.uid!==uid)return;
+  if(!['accepted','partial'].includes(receipt.status))throw Error(receipt.message||'PlayStation scene was rejected');
+  message=receipt.message||'Side TV scene acknowledged. Wake PS5 with its controller.';
+ }catch(error){if(user?.uid===uid)message=error.message||'PlayStation scene unavailable.'}
+ finally{busy=false;render()}
 }
 async function upperInput(mode){try{return ' '+await switchUpperInput(mode)}catch(e){return ' Upper TV input not confirmed: '+String(e.message||e)}}
 async function runScene(id,mode){
@@ -124,7 +138,7 @@ async function activateSportsRoom(nfl){
  }catch(e){message='Games opened; portrait setup failed: '+String(e?.message||e)}
  finally{busy=false;render();}
 }
-document.addEventListener('click',event=>{const sports=event.target.closest('[data-custom-scene-sports]');if(sports){const nfl=sports.dataset.customSceneSports==='nfl-game-day';activateSportsRoom(nfl);return;}const b=event.target.closest('[data-custom-scene],[data-custom-scene-restore]');if(!b)return;if(b.hasAttribute('data-custom-scene')){if(!canSend())return;selectScene(b.dataset.customScene);}else restoreLayout()});
+document.addEventListener('click',event=>{const sports=event.target.closest('[data-custom-scene-sports]');if(sports){const nfl=sports.dataset.customSceneSports==='nfl-game-day';activateSportsRoom(nfl);return;}const b=event.target.closest('[data-custom-scene],[data-custom-scene-restore]');if(!b)return;if(b.hasAttribute('data-custom-scene')){if(b.dataset.customScene!=='playstation-5'&&!canSend())return;selectScene(b.dataset.customScene);}else restoreLayout()});
 onValue(ref(db,'.info/serverTimeOffset'),snapshot=>{const n=snapshot.val();clockReady=Number.isFinite(n);if(clockReady)clockOffset=n;render()},()=>{clockReady=false;render()});
 onAuthStateChanged(auth,next=>{
  user=next;unsubs.forEach(fn=>fn());unsubs=[];ready.clear();hardwareSequence++;hardwareStatus='';for(const key of sides)delete assignments[key];message='';

@@ -98,5 +98,3 @@ body:has(#ccGaming:not([hidden])) #ccSceneReadback{display:none}
 #ccGaming[data-console=ps] .power{background:radial-gradient(#103d70,#041329);color:#168dff}
 #ccGaming .psAvatar{display:grid;place-items:center;aspect-ratio:1;background:#082b56;font-weight:800}
 #ccGaming .psLibraryTile{aspect-ratio:279/405;background-image:url(./assets/gaming-approved/playstation-library.webp);background-size:300% 100%}
-
-#ccGaming .psTVTools{display:grid;grid-template-columns:1fr 1fr;margin-top:8px}
