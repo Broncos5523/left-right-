@@ -1,6 +1,1602 @@
 {
-  "generatedAt": "2026-12-20T17:46:45.371Z",
+  "generatedAt": "2026-12-20T23:35:06.295Z",
   "history": {
+    "NCAAB-401913533": [
+      {
+        "at": "2026-12-19T23:02:28.476Z",
+        "books": [
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "-4500",
+            "moneyHome": "+1600",
+            "spreadAway": "-20.5",
+            "spreadHome": "+20.5",
+            "spreadPriceAway": "-102",
+            "spreadPriceHome": "-120",
+            "overUnder": "168.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          },
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "-20.5",
+            "spreadHome": "+20.5",
+            "spreadPriceAway": "-109",
+            "spreadPriceHome": "-111",
+            "overUnder": "167.5",
+            "overPrice": "-112",
+            "underPrice": "-108"
+          }
+        ]
+      },
+      {
+        "at": "2026-12-20T17:46:45.371Z",
+        "books": [
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": "-2900",
+            "moneyHome": "+1540",
+            "spreadAway": "-19.5",
+            "spreadHome": "+19.5",
+            "spreadPriceAway": "-111",
+            "spreadPriceHome": "-109",
+            "overUnder": "170.5",
+            "overPrice": "-109",
+            "underPrice": "-111"
+          },
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "-3000",
+            "moneyHome": "+1200",
+            "spreadAway": "-21.5",
+            "spreadHome": "+21.5",
+            "spreadPriceAway": "+118",
+            "spreadPriceHome": "-145",
+            "overUnder": "170.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "-4000",
+            "moneyHome": "+1400",
+            "spreadAway": "-20.5",
+            "spreadHome": "+20.5",
+            "spreadPriceAway": "-102",
+            "spreadPriceHome": "-120",
+            "overUnder": "170.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          }
+        ]
+      },
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": "-2500",
+            "moneyHome": "+1380",
+            "spreadAway": "-18.5",
+            "spreadHome": "+18.5",
+            "spreadPriceAway": "-115",
+            "spreadPriceHome": "-105",
+            "overUnder": "168.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "-3500",
+            "moneyHome": "+1400",
+            "spreadAway": "-19.5",
+            "spreadHome": "+19.5",
+            "spreadPriceAway": "-102",
+            "spreadPriceHome": "-120",
+            "overUnder": "169.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          },
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "-2500",
+            "moneyHome": null,
+            "spreadAway": null,
+            "spreadHome": null,
+            "spreadPriceAway": null,
+            "spreadPriceHome": null,
+            "overUnder": "168.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401911236": [
+      {
+        "at": "2026-12-19T23:02:28.476Z",
+        "books": [
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": "-309",
+            "moneyHome": "+248",
+            "spreadAway": "-8.5",
+            "spreadHome": "+8.5",
+            "spreadPriceAway": "-104",
+            "spreadPriceHome": "-117",
+            "overUnder": "142.5",
+            "overPrice": "-112",
+            "underPrice": "-108"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "-315",
+            "moneyHome": "+255",
+            "spreadAway": "-7.5",
+            "spreadHome": "+7.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "141.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          }
+        ]
+      },
+      {
+        "at": "2026-12-20T17:46:45.371Z",
+        "books": [
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": "-309",
+            "moneyHome": "+248",
+            "spreadAway": "-6.5",
+            "spreadHome": "+6.5",
+            "spreadPriceAway": "-112",
+            "spreadPriceHome": "-108",
+            "overUnder": "141.5",
+            "overPrice": "-111",
+            "underPrice": "-109"
+          },
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "-300",
+            "moneyHome": "+240",
+            "spreadAway": "-9.5",
+            "spreadHome": "+9.5",
+            "spreadPriceAway": "+135",
+            "spreadPriceHome": "-160",
+            "overUnder": "141.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "-275",
+            "moneyHome": "+225",
+            "spreadAway": "-6.5",
+            "spreadHome": "+6.5",
+            "spreadPriceAway": "-112",
+            "spreadPriceHome": "-108",
+            "overUnder": "141.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          }
+        ]
+      },
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": "-309",
+            "moneyHome": "+248",
+            "spreadAway": "-6.5",
+            "spreadHome": "+6.5",
+            "spreadPriceAway": "-112",
+            "spreadPriceHome": "-108",
+            "overUnder": "141.5",
+            "overPrice": "-111",
+            "underPrice": "-109"
+          },
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "-300",
+            "moneyHome": "+240",
+            "spreadAway": "-9.5",
+            "spreadHome": "+9.5",
+            "spreadPriceAway": "+135",
+            "spreadPriceHome": "-160",
+            "overUnder": "141.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "-275",
+            "moneyHome": "+220",
+            "spreadAway": "-6.5",
+            "spreadHome": "+6.5",
+            "spreadPriceAway": "-112",
+            "spreadPriceHome": "-108",
+            "overUnder": "141.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401930158": [
+      {
+        "at": "2026-12-20T17:46:45.371Z",
+        "books": [
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": "+249",
+            "moneyHome": "-310",
+            "spreadAway": "+6.5",
+            "spreadHome": "-6.5",
+            "spreadPriceAway": "-108",
+            "spreadPriceHome": "-111",
+            "overUnder": "140.5",
+            "overPrice": "-109",
+            "underPrice": "-111"
+          },
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "+240",
+            "moneyHome": "-300",
+            "spreadAway": "+6.5",
+            "spreadHome": "-6.5",
+            "spreadPriceAway": "-105",
+            "spreadPriceHome": "-115",
+            "overUnder": "140.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "+225",
+            "moneyHome": "-275",
+            "spreadAway": "+6.5",
+            "spreadHome": "-6.5",
+            "spreadPriceAway": "-106",
+            "spreadPriceHome": "-114",
+            "overUnder": "140.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          }
+        ]
+      },
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": "+238",
+            "moneyHome": "-295",
+            "spreadAway": "+6.5",
+            "spreadHome": "-6.5",
+            "spreadPriceAway": "-108",
+            "spreadPriceHome": "-111",
+            "overUnder": "140.5",
+            "overPrice": "-114",
+            "underPrice": "-106"
+          },
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "+230",
+            "moneyHome": "-295",
+            "spreadAway": "+6.5",
+            "spreadHome": "-6.5",
+            "spreadPriceAway": "-105",
+            "spreadPriceHome": "-115",
+            "overUnder": "140.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "+225",
+            "moneyHome": "-275",
+            "spreadAway": "+6.5",
+            "spreadHome": "-6.5",
+            "spreadPriceAway": "-106",
+            "spreadPriceHome": "-114",
+            "overUnder": "140.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401923310": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "-325",
+            "moneyHome": "+260",
+            "spreadAway": "-7.5",
+            "spreadHome": "+7.5",
+            "spreadPriceAway": "-105",
+            "spreadPriceHome": "-115",
+            "overUnder": "130.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401919791": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+27.5",
+            "spreadHome": "-27.5",
+            "spreadPriceAway": "-109",
+            "spreadPriceHome": "-111",
+            "overUnder": null,
+            "overPrice": null,
+            "underPrice": null
+          },
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+27.5",
+            "spreadHome": "-27.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": null,
+            "overPrice": null,
+            "underPrice": null
+          }
+        ]
+      }
+    ],
+    "NCAAB-401911343": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "+260",
+            "moneyHome": "-325",
+            "spreadAway": "+7.5",
+            "spreadHome": "-7.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "168.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "+265",
+            "moneyHome": "-330",
+            "spreadAway": "+7.5",
+            "spreadHome": "-7.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "167.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+7.5",
+            "spreadHome": "-7.5",
+            "spreadPriceAway": "-113",
+            "spreadPriceHome": "-107",
+            "overUnder": "168.5",
+            "overPrice": "-108",
+            "underPrice": "-112"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401921016": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "+115",
+            "moneyHome": "-140",
+            "spreadAway": "+2.5",
+            "spreadHome": "-2.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "138.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "+116",
+            "moneyHome": "-138",
+            "spreadAway": "+2.5",
+            "spreadHome": "-2.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "138.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+2.5",
+            "spreadHome": "-2.5",
+            "spreadPriceAway": "-111",
+            "spreadPriceHome": "-109",
+            "overUnder": "138.5",
+            "overPrice": "-108",
+            "underPrice": "-112"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401928628": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "-400",
+            "moneyHome": "+310",
+            "spreadAway": "-8.5",
+            "spreadHome": "+8.5",
+            "spreadPriceAway": "-105",
+            "spreadPriceHome": "-115",
+            "overUnder": "133.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "-385",
+            "moneyHome": "+310",
+            "spreadAway": "-8.5",
+            "spreadHome": "+8.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "133.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          },
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "-8.5",
+            "spreadHome": "+8.5",
+            "spreadPriceAway": "-108",
+            "spreadPriceHome": "-111",
+            "overUnder": "133.5",
+            "overPrice": "-112",
+            "underPrice": "-108"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401919027": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "+550",
+            "moneyHome": "-800",
+            "spreadAway": "+11.5",
+            "spreadHome": "-11.5",
+            "spreadPriceAway": "-102",
+            "spreadPriceHome": "-118",
+            "overUnder": "151.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401925735": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+35.5",
+            "spreadHome": "-35.5",
+            "spreadPriceAway": "-105",
+            "spreadPriceHome": "-116",
+            "overUnder": "161.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          },
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+36.5",
+            "spreadHome": "-36.5",
+            "spreadPriceAway": "-118",
+            "spreadPriceHome": "-102",
+            "overUnder": "161.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+36.5",
+            "spreadHome": "-36.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "161.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401917677": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "-160",
+            "moneyHome": "+135",
+            "spreadAway": "-3.5",
+            "spreadHome": "+3.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "136.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "-160",
+            "moneyHome": "+134",
+            "spreadAway": "-3.5",
+            "spreadHome": "+3.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "136.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          },
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "-3.5",
+            "spreadHome": "+3.5",
+            "spreadPriceAway": "-109",
+            "spreadPriceHome": "-111",
+            "overUnder": "136.5",
+            "overPrice": "-108",
+            "underPrice": "-112"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401921829": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "+3500",
+            "moneyHome": null,
+            "spreadAway": "+32.5",
+            "spreadHome": "-32.5",
+            "spreadPriceAway": "-104",
+            "spreadPriceHome": "-118",
+            "overUnder": "154.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+32.5",
+            "spreadHome": "-32.5",
+            "spreadPriceAway": "-107",
+            "spreadPriceHome": "-113",
+            "overUnder": "155.5",
+            "overPrice": "-108",
+            "underPrice": "-112"
+          },
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+32.5",
+            "spreadHome": "-32.5",
+            "spreadPriceAway": "-105",
+            "spreadPriceHome": "-115",
+            "overUnder": "155.5",
+            "overPrice": "-105",
+            "underPrice": "-115"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401917583": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "+155",
+            "moneyHome": "-190",
+            "spreadAway": "+4.5",
+            "spreadHome": "-4.5",
+            "spreadPriceAway": "-115",
+            "spreadPriceHome": "-105",
+            "overUnder": "166.5",
+            "overPrice": "-105",
+            "underPrice": "-115"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "+162",
+            "moneyHome": "-194",
+            "spreadAway": "+4.5",
+            "spreadHome": "-4.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "166.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          },
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+4.5",
+            "spreadHome": "-4.5",
+            "spreadPriceAway": "-116",
+            "spreadPriceHome": "-104",
+            "overUnder": "166.5",
+            "overPrice": "-106",
+            "underPrice": "-114"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401920347": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "+3000",
+            "moneyHome": "-10000",
+            "spreadAway": "+24.5",
+            "spreadHome": "-24.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "135.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "+2400",
+            "moneyHome": "-20000",
+            "spreadAway": "+23.5",
+            "spreadHome": "-23.5",
+            "spreadPriceAway": "-102",
+            "spreadPriceHome": "-120",
+            "overUnder": "135.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          },
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+24.5",
+            "spreadHome": "-24.5",
+            "spreadPriceAway": "-108",
+            "spreadPriceHome": "-111",
+            "overUnder": "135.5",
+            "overPrice": "-112",
+            "underPrice": "-108"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401909781": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "+3500",
+            "moneyHome": "-30000",
+            "spreadAway": "+29.5",
+            "spreadHome": "-29.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "137.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+29.5",
+            "spreadHome": "-29.5",
+            "spreadPriceAway": "-116",
+            "spreadPriceHome": "-104",
+            "overUnder": "137.5",
+            "overPrice": "-111",
+            "underPrice": "-109"
+          },
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+29.5",
+            "spreadHome": "-29.5",
+            "spreadPriceAway": "-115",
+            "spreadPriceHome": "-105",
+            "overUnder": "137.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401920408": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "+2400",
+            "moneyHome": "-20000",
+            "spreadAway": "+25.5",
+            "spreadHome": "-25.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "146.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          },
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+26.5",
+            "spreadHome": "-26.5",
+            "spreadPriceAway": "-109",
+            "spreadPriceHome": "-111",
+            "overUnder": "146.5",
+            "overPrice": "-108",
+            "underPrice": "-112"
+          },
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+26.5",
+            "spreadHome": "-26.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "146.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401911216": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "-425",
+            "moneyHome": "+320",
+            "spreadAway": "-8.5",
+            "spreadHome": "+8.5",
+            "spreadPriceAway": "-118",
+            "spreadPriceHome": "-102",
+            "overUnder": "157.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "-410",
+            "moneyHome": "+320",
+            "spreadAway": "-8.5",
+            "spreadHome": "+8.5",
+            "spreadPriceAway": "-120",
+            "spreadPriceHome": "-102",
+            "overUnder": "155.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          },
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "-8.5",
+            "spreadHome": "+8.5",
+            "spreadPriceAway": "-115",
+            "spreadPriceHome": "-105",
+            "overUnder": "157.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401924725": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "-113",
+            "moneyHome": "-106",
+            "spreadAway": "-1.5",
+            "spreadHome": "+1.5",
+            "spreadPriceAway": "-104",
+            "spreadPriceHome": "-118",
+            "overUnder": "155.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "-1.5",
+            "spreadHome": "+1.5",
+            "spreadPriceAway": "-115",
+            "spreadPriceHome": "-105",
+            "overUnder": "156.5",
+            "overPrice": "-112",
+            "underPrice": "-108"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401922257": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "+150",
+            "moneyHome": "-185",
+            "spreadAway": "+4.5",
+            "spreadHome": "-4.5",
+            "spreadPriceAway": "-115",
+            "spreadPriceHome": "-105",
+            "overUnder": "146.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401924863": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "+875",
+            "moneyHome": "-1600",
+            "spreadAway": "+15.5",
+            "spreadHome": "-15.5",
+            "spreadPriceAway": "-115",
+            "spreadPriceHome": "-105",
+            "overUnder": "145.5",
+            "overPrice": "-105",
+            "underPrice": "-115"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "+920",
+            "moneyHome": "-1700",
+            "spreadAway": "+15.5",
+            "spreadHome": "-15.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "144.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          },
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+14.5",
+            "spreadHome": "-14.5",
+            "spreadPriceAway": "-109",
+            "spreadPriceHome": "-111",
+            "overUnder": "145.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401924943": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+7.5",
+            "spreadHome": "-7.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": null,
+            "overPrice": null,
+            "underPrice": null
+          }
+        ]
+      }
+    ],
+    "NCAAB-401922518": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "+155",
+            "moneyHome": "-190",
+            "spreadAway": "+4.5",
+            "spreadHome": "-4.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "135.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "+158",
+            "moneyHome": "-188",
+            "spreadAway": "+4.5",
+            "spreadHome": "-4.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "135.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+4.5",
+            "spreadHome": "-4.5",
+            "spreadPriceAway": "-113",
+            "spreadPriceHome": "-107",
+            "overUnder": "135.5",
+            "overPrice": "-113",
+            "underPrice": "-107"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401906777": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+47.5",
+            "spreadHome": "-47.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "147.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401909715": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "+2500",
+            "moneyHome": "-20000",
+            "spreadAway": "+25.5",
+            "spreadHome": "-25.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "148.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+25.5",
+            "spreadHome": "-25.5",
+            "spreadPriceAway": "-107",
+            "spreadPriceHome": "-113",
+            "overUnder": "149.5",
+            "overPrice": "-106",
+            "underPrice": "-114"
+          },
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+25.5",
+            "spreadHome": "-25.5",
+            "spreadPriceAway": "-105",
+            "spreadPriceHome": "-115",
+            "overUnder": "149.5",
+            "overPrice": "-105",
+            "underPrice": "-115"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401906767": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": "-138",
+            "moneyHome": "+115",
+            "spreadAway": "-2.5",
+            "spreadHome": "+2.5",
+            "spreadPriceAway": "-109",
+            "spreadPriceHome": "-111",
+            "overUnder": "155.5",
+            "overPrice": "-107",
+            "underPrice": "-113"
+          },
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "-135",
+            "moneyHome": "+110",
+            "spreadAway": "-2.5",
+            "spreadHome": "+2.5",
+            "spreadPriceAway": "-105",
+            "spreadPriceHome": "-115",
+            "overUnder": "155.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "-132",
+            "moneyHome": "+110",
+            "spreadAway": "-2.5",
+            "spreadHome": "+2.5",
+            "spreadPriceAway": "-102",
+            "spreadPriceHome": "-120",
+            "overUnder": "155.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401909692": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": "+143",
+            "moneyHome": "-174",
+            "spreadAway": "+3.5",
+            "spreadHome": "-3.5",
+            "spreadPriceAway": "-104",
+            "spreadPriceHome": "-116",
+            "overUnder": "140.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "+140",
+            "moneyHome": "-170",
+            "spreadAway": "+3.5",
+            "spreadHome": "-3.5",
+            "spreadPriceAway": "-105",
+            "spreadPriceHome": "-115",
+            "overUnder": "140.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "+134",
+            "moneyHome": "-160",
+            "spreadAway": "+3.5",
+            "spreadHome": "-3.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "141.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401919038": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": "-2500",
+            "spreadAway": null,
+            "spreadHome": null,
+            "spreadPriceAway": null,
+            "spreadPriceHome": null,
+            "overUnder": "144.5",
+            "overPrice": "-105",
+            "underPrice": "-115"
+          },
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": null,
+            "spreadHome": null,
+            "spreadPriceAway": null,
+            "spreadPriceHome": null,
+            "overUnder": "144.5",
+            "overPrice": "-106",
+            "underPrice": "-114"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": null,
+            "spreadHome": null,
+            "spreadPriceAway": null,
+            "spreadPriceHome": null,
+            "overUnder": "144.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401911247": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": "-1000",
+            "spreadAway": null,
+            "spreadHome": null,
+            "spreadPriceAway": null,
+            "spreadPriceHome": null,
+            "overUnder": "147.5",
+            "overPrice": "-105",
+            "underPrice": "-115"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401917974": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "+185",
+            "moneyHome": "-225",
+            "spreadAway": "+5.5",
+            "spreadHome": "-5.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": null,
+            "overPrice": null,
+            "underPrice": null
+          }
+        ]
+      }
+    ],
+    "NCAAB-401913103": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "+3500",
+            "moneyHome": "-30000",
+            "spreadAway": "+27.5",
+            "spreadHome": "-27.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "151.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+27.5",
+            "spreadHome": "-27.5",
+            "spreadPriceAway": "-107",
+            "spreadPriceHome": "-113",
+            "overUnder": "150.5",
+            "overPrice": "-116",
+            "underPrice": "-105"
+          },
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+27.5",
+            "spreadHome": "-27.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "151.5",
+            "overPrice": "-105",
+            "underPrice": "-115"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401928810": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "+230",
+            "moneyHome": "-295",
+            "spreadAway": "+7.5",
+            "spreadHome": "-7.5",
+            "spreadPriceAway": "-118",
+            "spreadPriceHome": "-102",
+            "overUnder": "143.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "+230",
+            "moneyHome": "-285",
+            "spreadAway": "+7.5",
+            "spreadHome": "-7.5",
+            "spreadPriceAway": "-115",
+            "spreadPriceHome": "-105",
+            "overUnder": "144.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+6.5",
+            "spreadHome": "-6.5",
+            "spreadPriceAway": "-107",
+            "spreadPriceHome": "-114",
+            "overUnder": "143.5",
+            "overPrice": "-113",
+            "underPrice": "-107"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401909805": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "+1200",
+            "moneyHome": "-3000",
+            "spreadAway": "+18.5",
+            "spreadHome": "-18.5",
+            "spreadPriceAway": "-105",
+            "spreadPriceHome": "-115",
+            "overUnder": "154.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "+1280",
+            "moneyHome": "-3000",
+            "spreadAway": "+18.5",
+            "spreadHome": "-18.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "153.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+18.5",
+            "spreadHome": "-18.5",
+            "spreadPriceAway": "-105",
+            "spreadPriceHome": "-116",
+            "overUnder": "154.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401929194": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "-118",
+            "moneyHome": "-102",
+            "spreadAway": "-1.5",
+            "spreadHome": "+1.5",
+            "spreadPriceAway": "-105",
+            "spreadPriceHome": "-115",
+            "overUnder": "167.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "-115",
+            "moneyHome": "-104",
+            "spreadAway": "-1.5",
+            "spreadHome": "+1.5",
+            "spreadPriceAway": "-105",
+            "spreadPriceHome": "-115",
+            "overUnder": "167.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "-1.5",
+            "spreadHome": "+1.5",
+            "spreadPriceAway": "+100",
+            "spreadPriceHome": "-121",
+            "overUnder": "167.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401922517": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "+260",
+            "moneyHome": "-325",
+            "spreadAway": "+7.5",
+            "spreadHome": "-7.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "139.5",
+            "overPrice": "-105",
+            "underPrice": "-115"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "+255",
+            "moneyHome": "-320",
+            "spreadAway": "+7.5",
+            "spreadHome": "-7.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "138.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+7.5",
+            "spreadHome": "-7.5",
+            "spreadPriceAway": "-111",
+            "spreadPriceHome": "-108",
+            "overUnder": "139.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          }
+        ]
+      }
+    ],
+    "NCAAB-401909748": [
+      {
+        "at": "2026-12-20T23:35:06.295Z",
+        "books": [
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "+3500",
+            "moneyHome": "-30000",
+            "spreadAway": "+27.5",
+            "spreadHome": "-27.5",
+            "spreadPriceAway": "-102",
+            "spreadPriceHome": "-120",
+            "overUnder": "150.5",
+            "overPrice": "-110",
+            "underPrice": "-110"
+          },
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+27.5",
+            "spreadHome": "-27.5",
+            "spreadPriceAway": "-109",
+            "spreadPriceHome": "-111",
+            "overUnder": "151.5",
+            "overPrice": "-105",
+            "underPrice": "-115"
+          },
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": "+27.5",
+            "spreadHome": "-27.5",
+            "spreadPriceAway": "-105",
+            "spreadPriceHome": "-115",
+            "overUnder": "150.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
+          }
+        ]
+      }
+    ],
     "NCAAB-401919045": [
       {
         "at": "2026-12-19T23:02:28.476Z",
@@ -459,160 +2055,6 @@
             "overUnder": "140.5",
             "overPrice": "-110",
             "underPrice": "-110"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401913533": [
-      {
-        "at": "2026-12-19T23:02:28.476Z",
-        "books": [
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "-4500",
-            "moneyHome": "+1600",
-            "spreadAway": "-20.5",
-            "spreadHome": "+20.5",
-            "spreadPriceAway": "-102",
-            "spreadPriceHome": "-120",
-            "overUnder": "168.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
-          },
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": null,
-            "moneyHome": null,
-            "spreadAway": "-20.5",
-            "spreadHome": "+20.5",
-            "spreadPriceAway": "-109",
-            "spreadPriceHome": "-111",
-            "overUnder": "167.5",
-            "overPrice": "-112",
-            "underPrice": "-108"
-          }
-        ]
-      },
-      {
-        "at": "2026-12-20T17:46:45.371Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "-2900",
-            "moneyHome": "+1540",
-            "spreadAway": "-19.5",
-            "spreadHome": "+19.5",
-            "spreadPriceAway": "-111",
-            "spreadPriceHome": "-109",
-            "overUnder": "170.5",
-            "overPrice": "-109",
-            "underPrice": "-111"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "-3000",
-            "moneyHome": "+1200",
-            "spreadAway": "-21.5",
-            "spreadHome": "+21.5",
-            "spreadPriceAway": "+118",
-            "spreadPriceHome": "-145",
-            "overUnder": "170.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "-4000",
-            "moneyHome": "+1400",
-            "spreadAway": "-20.5",
-            "spreadHome": "+20.5",
-            "spreadPriceAway": "-102",
-            "spreadPriceHome": "-120",
-            "overUnder": "170.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401911236": [
-      {
-        "at": "2026-12-19T23:02:28.476Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "-309",
-            "moneyHome": "+248",
-            "spreadAway": "-8.5",
-            "spreadHome": "+8.5",
-            "spreadPriceAway": "-104",
-            "spreadPriceHome": "-117",
-            "overUnder": "142.5",
-            "overPrice": "-112",
-            "underPrice": "-108"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "-315",
-            "moneyHome": "+255",
-            "spreadAway": "-7.5",
-            "spreadHome": "+7.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "141.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
-          }
-        ]
-      },
-      {
-        "at": "2026-12-20T17:46:45.371Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "-309",
-            "moneyHome": "+248",
-            "spreadAway": "-6.5",
-            "spreadHome": "+6.5",
-            "spreadPriceAway": "-112",
-            "spreadPriceHome": "-108",
-            "overUnder": "141.5",
-            "overPrice": "-111",
-            "underPrice": "-109"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "-300",
-            "moneyHome": "+240",
-            "spreadAway": "-9.5",
-            "spreadHome": "+9.5",
-            "spreadPriceAway": "+135",
-            "spreadPriceHome": "-160",
-            "overUnder": "141.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "-275",
-            "moneyHome": "+225",
-            "spreadAway": "-6.5",
-            "spreadHome": "+6.5",
-            "spreadPriceAway": "-112",
-            "spreadPriceHome": "-108",
-            "overUnder": "141.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
           }
         ]
       }
@@ -1426,52 +2868,6 @@
             "spreadPriceAway": "-112",
             "spreadPriceHome": "-108",
             "overUnder": "149.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401930158": [
-      {
-        "at": "2026-12-20T17:46:45.371Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "+249",
-            "moneyHome": "-310",
-            "spreadAway": "+6.5",
-            "spreadHome": "-6.5",
-            "spreadPriceAway": "-108",
-            "spreadPriceHome": "-111",
-            "overUnder": "140.5",
-            "overPrice": "-109",
-            "underPrice": "-111"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "+240",
-            "moneyHome": "-300",
-            "spreadAway": "+6.5",
-            "spreadHome": "-6.5",
-            "spreadPriceAway": "-105",
-            "spreadPriceHome": "-115",
-            "overUnder": "140.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "+225",
-            "moneyHome": "-275",
-            "spreadAway": "+6.5",
-            "spreadHome": "-6.5",
-            "spreadPriceAway": "-106",
-            "spreadPriceHome": "-114",
-            "overUnder": "140.5",
             "overPrice": "-115",
             "underPrice": "-105"
           }
@@ -19723,2815 +21119,11 @@
           }
         ]
       }
-    ],
-    "NCAAB-401921246": [
-      {
-        "at": "2026-12-13T05:14:27.495Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "+176",
-            "moneyHome": "-215",
-            "spreadAway": "+5.5",
-            "spreadHome": "-5.5",
-            "spreadPriceAway": "-116",
-            "spreadPriceHome": "-104",
-            "overUnder": "133.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "+170",
-            "moneyHome": "-210",
-            "spreadAway": "+5.5",
-            "spreadHome": "-5.5",
-            "spreadPriceAway": "-115",
-            "spreadPriceHome": "-105",
-            "overUnder": "134.5",
-            "overPrice": "-105",
-            "underPrice": "-115"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "+164",
-            "moneyHome": "-200",
-            "spreadAway": "+4.5",
-            "spreadHome": "-4.5",
-            "spreadPriceAway": "-102",
-            "spreadPriceHome": "-120",
-            "overUnder": "134.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401926832": [
-      {
-        "at": "2026-12-13T05:14:27.495Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "-126",
-            "moneyHome": "+104",
-            "spreadAway": "-1.5",
-            "spreadHome": "+1.5",
-            "spreadPriceAway": "-104",
-            "spreadPriceHome": "-116",
-            "overUnder": "136.5",
-            "overPrice": "-108",
-            "underPrice": "-112"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401906787": [
-      {
-        "at": "2026-12-13T05:14:27.495Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "+3500",
-            "moneyHome": "-10000",
-            "spreadAway": "+27.5",
-            "spreadHome": "-27.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "151.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "+3500",
-            "moneyHome": "-30000",
-            "spreadAway": "+27.5",
-            "spreadHome": "-27.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "151.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": null,
-            "moneyHome": null,
-            "spreadAway": "+27.5",
-            "spreadHome": "-27.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "151.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401921136": [
-      {
-        "at": "2026-12-13T05:14:27.495Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "+182",
-            "moneyHome": "-223",
-            "spreadAway": "+5.5",
-            "spreadHome": "-5.5",
-            "spreadPriceAway": "-112",
-            "spreadPriceHome": "-108",
-            "overUnder": "144.5",
-            "overPrice": "-111",
-            "underPrice": "-109"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "+180",
-            "moneyHome": "-220",
-            "spreadAway": "+5.5",
-            "spreadHome": "-5.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "144.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "+176",
-            "moneyHome": "-215",
-            "spreadAway": "+5.5",
-            "spreadHome": "-5.5",
-            "spreadPriceAway": "-118",
-            "spreadPriceHome": "-104",
-            "overUnder": "144.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401921769": [
-      {
-        "at": "2026-12-13T05:14:27.495Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "+10000",
-            "moneyHome": null,
-            "spreadAway": "+40.5",
-            "spreadHome": "-40.5",
-            "spreadPriceAway": "-116",
-            "spreadPriceHome": "-104",
-            "overUnder": "136.5",
-            "overPrice": "-104",
-            "underPrice": "-116"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": null,
-            "moneyHome": null,
-            "spreadAway": "+40.5",
-            "spreadHome": "-40.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "135.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": null,
-            "moneyHome": null,
-            "spreadAway": "+39.5",
-            "spreadHome": "-39.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "134.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401917972": [
-      {
-        "at": "2026-12-13T05:14:27.495Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "+588",
-            "moneyHome": "-810",
-            "spreadAway": "+12.5",
-            "spreadHome": "-12.5",
-            "spreadPriceAway": "-116",
-            "spreadPriceHome": "-105",
-            "overUnder": "140.5",
-            "overPrice": "-107",
-            "underPrice": "-113"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "+550",
-            "moneyHome": "-800",
-            "spreadAway": "+12.5",
-            "spreadHome": "-12.5",
-            "spreadPriceAway": "-115",
-            "spreadPriceHome": "-105",
-            "overUnder": "140.5",
-            "overPrice": "-105",
-            "underPrice": "-115"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "+550",
-            "moneyHome": "-780",
-            "spreadAway": "+11.5",
-            "spreadHome": "-11.5",
-            "spreadPriceAway": "-105",
-            "spreadPriceHome": "-115",
-            "overUnder": "140.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401921705": [
-      {
-        "at": "2026-12-13T05:14:27.495Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "+551",
-            "moneyHome": "-750",
-            "spreadAway": "+11.5",
-            "spreadHome": "-11.5",
-            "spreadPriceAway": "-112",
-            "spreadPriceHome": "-108",
-            "overUnder": "144.5",
-            "overPrice": "-114",
-            "underPrice": "-106"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "+525",
-            "moneyHome": "-750",
-            "spreadAway": "+11.5",
-            "spreadHome": "-11.5",
-            "spreadPriceAway": "-115",
-            "spreadPriceHome": "-105",
-            "overUnder": "144.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "+520",
-            "moneyHome": "-720",
-            "spreadAway": "+11.5",
-            "spreadHome": "-11.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "144.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401920873": [
-      {
-        "at": "2026-12-13T05:14:27.495Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "-189",
-            "moneyHome": "+156",
-            "spreadAway": "-3.5",
-            "spreadHome": "+3.5",
-            "spreadPriceAway": "-119",
-            "spreadPriceHome": "-102",
-            "overUnder": "133.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401920712": [
-      {
-        "at": "2026-12-13T05:14:27.495Z",
-        "books": [
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "-115",
-            "moneyHome": "-105",
-            "spreadAway": "-1.5",
-            "spreadHome": "+1.5",
-            "spreadPriceAway": "+105",
-            "spreadPriceHome": "-125",
-            "overUnder": "156.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "-108",
-            "moneyHome": "-111",
-            "spreadAway": "+1.5",
-            "spreadHome": "-1.5",
-            "spreadPriceAway": "-122",
-            "spreadPriceHome": "+100",
-            "overUnder": "156.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          },
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": null,
-            "moneyHome": null,
-            "spreadAway": null,
-            "spreadHome": null,
-            "spreadPriceAway": null,
-            "spreadPriceHome": null,
-            "overUnder": "156.5",
-            "overPrice": "-115",
-            "underPrice": "-106"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401920698": [
-      {
-        "at": "2026-12-13T05:14:27.495Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "+144",
-            "moneyHome": "-175",
-            "spreadAway": "+3.5",
-            "spreadHome": "-3.5",
-            "spreadPriceAway": "-106",
-            "spreadPriceHome": "-114",
-            "overUnder": "149.5",
-            "overPrice": "-106",
-            "underPrice": "-115"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "+140",
-            "moneyHome": "-170",
-            "spreadAway": "+3.5",
-            "spreadHome": "-3.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "149.5",
-            "overPrice": "-105",
-            "underPrice": "-115"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "+136",
-            "moneyHome": "-162",
-            "spreadAway": "+3.5",
-            "spreadHome": "-3.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "149.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401917572": [
-      {
-        "at": "2026-12-13T05:14:27.495Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "+144",
-            "moneyHome": "-175",
-            "spreadAway": "+3.5",
-            "spreadHome": "-3.5",
-            "spreadPriceAway": "-104",
-            "spreadPriceHome": "-116",
-            "overUnder": "155.5",
-            "overPrice": "-111",
-            "underPrice": "-108"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "+145",
-            "moneyHome": "-175",
-            "spreadAway": "+4.5",
-            "spreadHome": "-4.5",
-            "spreadPriceAway": "-118",
-            "spreadPriceHome": "-102",
-            "overUnder": "155.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "+142",
-            "moneyHome": "-172",
-            "spreadAway": "+3.5",
-            "spreadHome": "-3.5",
-            "spreadPriceAway": "-102",
-            "spreadPriceHome": "-120",
-            "overUnder": "155.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401920801": [
-      {
-        "at": "2026-12-13T05:14:27.495Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "+9800",
-            "moneyHome": null,
-            "spreadAway": "+36.5",
-            "spreadHome": "-36.5",
-            "spreadPriceAway": "-111",
-            "spreadPriceHome": "-109",
-            "overUnder": "143.5",
-            "overPrice": "-106",
-            "underPrice": "-114"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": null,
-            "moneyHome": null,
-            "spreadAway": "+36.5",
-            "spreadHome": "-36.5",
-            "spreadPriceAway": "-105",
-            "spreadPriceHome": "-115",
-            "overUnder": "143.5",
-            "overPrice": "-105",
-            "underPrice": "-115"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": null,
-            "moneyHome": null,
-            "spreadAway": "+36.5",
-            "spreadHome": "-36.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "143.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401919789": [
-      {
-        "at": "2026-12-13T05:14:27.495Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "+197",
-            "moneyHome": "-242",
-            "spreadAway": "+6.5",
-            "spreadHome": "-6.5",
-            "spreadPriceAway": "-109",
-            "spreadPriceHome": "-111",
-            "overUnder": "141.5",
-            "overPrice": "-105",
-            "underPrice": "-115"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "+200",
-            "moneyHome": "-250",
-            "spreadAway": "+6.5",
-            "spreadHome": "-6.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "140.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "+220",
-            "moneyHome": "-275",
-            "spreadAway": "+6.5",
-            "spreadHome": "-6.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "140.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401920352": [
-      {
-        "at": "2026-12-13T05:14:27.495Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "-182",
-            "moneyHome": "+150",
-            "spreadAway": "-4.5",
-            "spreadHome": "+4.5",
-            "spreadPriceAway": "-111",
-            "spreadPriceHome": "-109",
-            "overUnder": "153.5",
-            "overPrice": "-108",
-            "underPrice": "-111"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "-180",
-            "moneyHome": "+145",
-            "spreadAway": "-4.5",
-            "spreadHome": "+4.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "153.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "-176",
-            "moneyHome": "+142",
-            "spreadAway": "-4.5",
-            "spreadHome": "+4.5",
-            "spreadPriceAway": "-102",
-            "spreadPriceHome": "-120",
-            "overUnder": "153.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401927376": [
-      {
-        "at": "2026-12-13T05:14:27.495Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "+597",
-            "moneyHome": "-820",
-            "spreadAway": "+12.5",
-            "spreadHome": "-12.5",
-            "spreadPriceAway": "-116",
-            "spreadPriceHome": "-104",
-            "overUnder": "148.5",
-            "overPrice": "-107",
-            "underPrice": "-113"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "+575",
-            "moneyHome": "-900",
-            "spreadAway": "+12.5",
-            "spreadHome": "-12.5",
-            "spreadPriceAway": "-115",
-            "spreadPriceHome": "-105",
-            "overUnder": "148.5",
-            "overPrice": "-105",
-            "underPrice": "-115"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "+570",
-            "moneyHome": "-800",
-            "spreadAway": "+11.5",
-            "spreadHome": "-11.5",
-            "spreadPriceAway": "-102",
-            "spreadPriceHome": "-120",
-            "overUnder": "147.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401929360": [
-      {
-        "at": "2026-12-13T05:14:27.495Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "+2100",
-            "moneyHome": "-4900",
-            "spreadAway": "+23.5",
-            "spreadHome": "-23.5",
-            "spreadPriceAway": "-106",
-            "spreadPriceHome": "-115",
-            "overUnder": "156.5",
-            "overPrice": "-111",
-            "underPrice": "-109"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "+2200",
-            "moneyHome": "-10000",
-            "spreadAway": "+23.5",
-            "spreadHome": "-23.5",
-            "spreadPriceAway": "-105",
-            "spreadPriceHome": "-115",
-            "overUnder": "156.5",
-            "overPrice": "-105",
-            "underPrice": "-115"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "+2200",
-            "moneyHome": "-8000",
-            "spreadAway": "+23.5",
-            "spreadHome": "-23.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "155.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401921270": [
-      {
-        "at": "2026-12-13T05:14:27.495Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "-120",
-            "moneyHome": "+100",
-            "spreadAway": "-1.5",
-            "spreadHome": "+1.5",
-            "spreadPriceAway": "+100",
-            "spreadPriceHome": "-121",
-            "overUnder": "132.5",
-            "overPrice": "-105",
-            "underPrice": "-116"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "-118",
-            "moneyHome": "-102",
-            "spreadAway": "-1.5",
-            "spreadHome": "+1.5",
-            "spreadPriceAway": "-105",
-            "spreadPriceHome": "-115",
-            "overUnder": "131.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "-118",
-            "moneyHome": "-102",
-            "spreadAway": "-1.5",
-            "spreadHome": "+1.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "131.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401909779": [
-      {
-        "at": "2026-12-13T05:14:27.495Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "+10000",
-            "moneyHome": null,
-            "spreadAway": "+41.5",
-            "spreadHome": "-41.5",
-            "spreadPriceAway": "-112",
-            "spreadPriceHome": "-108",
-            "overUnder": "135.5",
-            "overPrice": "-116",
-            "underPrice": "-104"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": null,
-            "moneyHome": null,
-            "spreadAway": "+41.5",
-            "spreadHome": "-41.5",
-            "spreadPriceAway": "-105",
-            "spreadPriceHome": "-115",
-            "overUnder": "136.5",
-            "overPrice": "-105",
-            "underPrice": "-115"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": null,
-            "moneyHome": null,
-            "spreadAway": "+41.5",
-            "spreadHome": "-41.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "137.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401920729": [
-      {
-        "at": "2026-12-13T05:14:27.495Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": null,
-            "moneyHome": null,
-            "spreadAway": "+33.5",
-            "spreadHome": "-33.5",
-            "spreadPriceAway": "-117",
-            "spreadPriceHome": "-104",
-            "overUnder": "132.5",
-            "overPrice": "-109",
-            "underPrice": "-111"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": null,
-            "moneyHome": null,
-            "spreadAway": "+33.5",
-            "spreadHome": "-33.5",
-            "spreadPriceAway": "-115",
-            "spreadPriceHome": "-105",
-            "overUnder": "132.5",
-            "overPrice": "-105",
-            "underPrice": "-115"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": null,
-            "moneyHome": null,
-            "spreadAway": "+32.5",
-            "spreadHome": "-32.5",
-            "spreadPriceAway": "-104",
-            "spreadPriceHome": "-118",
-            "overUnder": "131.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401921890": [
-      {
-        "at": "2026-12-13T05:14:27.495Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "-460",
-            "moneyHome": "+359",
-            "spreadAway": "-9.5",
-            "spreadHome": "+9.5",
-            "spreadPriceAway": "-106",
-            "spreadPriceHome": "-115",
-            "overUnder": "145.5",
-            "overPrice": "-106",
-            "underPrice": "-114"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "-450",
-            "moneyHome": "+340",
-            "spreadAway": "-9.5",
-            "spreadHome": "+9.5",
-            "spreadPriceAway": "-105",
-            "spreadPriceHome": "-115",
-            "overUnder": "145.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "-430",
-            "moneyHome": "+330",
-            "spreadAway": "-9.5",
-            "spreadHome": "+9.5",
-            "spreadPriceAway": "-102",
-            "spreadPriceHome": "-120",
-            "overUnder": "145.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
-          }
-        ]
-      }
-    ],
-    "NHL-401892924": [
-      {
-        "at": "2026-12-13T05:14:27.495Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "+110",
-            "moneyHome": "-130",
-            "spreadAway": "+1.5",
-            "spreadHome": "-1.5",
-            "spreadPriceAway": "-218",
-            "spreadPriceHome": "+180",
-            "overUnder": "6.5",
-            "overPrice": "-142",
-            "underPrice": "+120"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "+108",
-            "moneyHome": "-130",
-            "spreadAway": "+1.5",
-            "spreadHome": "-1.5",
-            "spreadPriceAway": "-220",
-            "spreadPriceHome": "+176",
-            "overUnder": "6.5",
-            "overPrice": "-144",
-            "underPrice": "+118"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "+105",
-            "moneyHome": "-130",
-            "spreadAway": "+1.5",
-            "spreadHome": "-1.5",
-            "spreadPriceAway": "-210",
-            "spreadPriceHome": "+170",
-            "overUnder": null,
-            "overPrice": null,
-            "underPrice": null
-          }
-        ]
-      }
-    ],
-    "NHL-401892925": [
-      {
-        "at": "2026-12-13T05:14:27.495Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "-130",
-            "moneyHome": "+110",
-            "spreadAway": "-1.5",
-            "spreadHome": "+1.5",
-            "spreadPriceAway": "+190",
-            "spreadPriceHome": "-230",
-            "overUnder": "6.5",
-            "overPrice": "+105",
-            "underPrice": "-125"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "-130",
-            "moneyHome": "+105",
-            "spreadAway": "-1.5",
-            "spreadHome": "+1.5",
-            "spreadPriceAway": "+180",
-            "spreadPriceHome": "-220",
-            "overUnder": "6",
-            "overPrice": "-120",
-            "underPrice": "+100"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "-122",
-            "moneyHome": "+102",
-            "spreadAway": "-1.5",
-            "spreadHome": "+1.5",
-            "spreadPriceAway": "+205",
-            "spreadPriceHome": "-260",
-            "overUnder": "6.5",
-            "overPrice": "+104",
-            "underPrice": "-128"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401906765": [
-      {
-        "at": "2026-12-11T06:36:59.877Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "-216",
-            "moneyHome": "+177",
-            "spreadAway": "-4.5",
-            "spreadHome": "+4.5",
-            "spreadPriceAway": "-109",
-            "spreadPriceHome": "-111",
-            "overUnder": "172.5",
-            "overPrice": "-106",
-            "underPrice": "-114"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "-176",
-            "moneyHome": "+142",
-            "spreadAway": "-3.5",
-            "spreadHome": "+3.5",
-            "spreadPriceAway": "-112",
-            "spreadPriceHome": "-108",
-            "overUnder": "172.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      },
-      {
-        "at": "2026-12-12T06:34:09.207Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "-182",
-            "moneyHome": "+150",
-            "spreadAway": "-3.5",
-            "spreadHome": "+3.5",
-            "spreadPriceAway": "-113",
-            "spreadPriceHome": "-107",
-            "overUnder": "174.5",
-            "overPrice": "-107",
-            "underPrice": "-113"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "-185",
-            "moneyHome": "+150",
-            "spreadAway": "-3.5",
-            "spreadHome": "+3.5",
-            "spreadPriceAway": "-115",
-            "spreadPriceHome": "-105",
-            "overUnder": "174.5",
-            "overPrice": "-105",
-            "underPrice": "-115"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "-188",
-            "moneyHome": "+158",
-            "spreadAway": "-4.5",
-            "spreadHome": "+4.5",
-            "spreadPriceAway": "-102",
-            "spreadPriceHome": "-120",
-            "overUnder": "174.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401918952": [
-      {
-        "at": "2026-12-11T06:36:59.877Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "-129",
-            "moneyHome": "+107",
-            "spreadAway": "-1.5",
-            "spreadHome": "+1.5",
-            "spreadPriceAway": "-108",
-            "spreadPriceHome": "-112",
-            "overUnder": "154.5",
-            "overPrice": "-107",
-            "underPrice": "-113"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "-111",
-            "moneyHome": "-108",
-            "spreadAway": "-1.5",
-            "spreadHome": "+1.5",
-            "spreadPriceAway": "-102",
-            "spreadPriceHome": "-120",
-            "overUnder": "153.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
-          }
-        ]
-      },
-      {
-        "at": "2026-12-12T06:34:09.207Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "-139",
-            "moneyHome": "+115",
-            "spreadAway": "-2.5",
-            "spreadHome": "+2.5",
-            "spreadPriceAway": "-104",
-            "spreadPriceHome": "-116",
-            "overUnder": "152.5",
-            "overPrice": "-114",
-            "underPrice": "-106"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "-145",
-            "moneyHome": "+118",
-            "spreadAway": "-2.5",
-            "spreadHome": "+2.5",
-            "spreadPriceAway": "-105",
-            "spreadPriceHome": "-115",
-            "overUnder": "153.5",
-            "overPrice": "-105",
-            "underPrice": "-115"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "-134",
-            "moneyHome": "+114",
-            "spreadAway": "-2.5",
-            "spreadHome": "+2.5",
-            "spreadPriceAway": "-106",
-            "spreadPriceHome": "-114",
-            "overUnder": "153.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401906872": [
-      {
-        "at": "2026-12-11T06:36:59.877Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "+110",
-            "moneyHome": "-133",
-            "spreadAway": "+1.5",
-            "spreadHome": "-1.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "153.5",
-            "overPrice": "-108",
-            "underPrice": "-112"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "+110",
-            "moneyHome": "-132",
-            "spreadAway": "+1.5",
-            "spreadHome": "-1.5",
-            "spreadPriceAway": "-102",
-            "spreadPriceHome": "-120",
-            "overUnder": "153.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      },
-      {
-        "at": "2026-12-12T06:34:09.207Z",
-        "books": [
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "-105",
-            "moneyHome": "-115",
-            "spreadAway": "+1.5",
-            "spreadHome": "-1.5",
-            "spreadPriceAway": "-120",
-            "spreadPriceHome": "+100",
-            "overUnder": "153.5",
-            "overPrice": "-105",
-            "underPrice": "-115"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "-108",
-            "moneyHome": "-111",
-            "spreadAway": "+1.5",
-            "spreadHome": "-1.5",
-            "spreadPriceAway": "-122",
-            "spreadPriceHome": "+100",
-            "overUnder": "152.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
-          },
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "-105",
-            "moneyHome": "-115",
-            "spreadAway": "+1.5",
-            "spreadHome": "-1.5",
-            "spreadPriceAway": "-115",
-            "spreadPriceHome": "-105",
-            "overUnder": null,
-            "overPrice": null,
-            "underPrice": null
-          }
-        ]
-      }
-    ],
-    "NCAAB-401909792": [
-      {
-        "at": "2026-12-11T06:36:59.877Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "-117",
-            "moneyHome": "-104",
-            "spreadAway": "-1.5",
-            "spreadHome": "+1.5",
-            "spreadPriceAway": "+102",
-            "spreadPriceHome": "-123",
-            "overUnder": "149.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "-108",
-            "moneyHome": "-111",
-            "spreadAway": "+1.5",
-            "spreadHome": "-1.5",
-            "spreadPriceAway": "-122",
-            "spreadPriceHome": "+100",
-            "overUnder": "148.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      },
-      {
-        "at": "2026-12-12T06:34:09.207Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "+150",
-            "moneyHome": "-182",
-            "spreadAway": "+3.5",
-            "spreadHome": "-3.5",
-            "spreadPriceAway": "-106",
-            "spreadPriceHome": "-114",
-            "overUnder": "148.5",
-            "overPrice": "-107",
-            "underPrice": "-113"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "+145",
-            "moneyHome": "-175",
-            "spreadAway": "+3.5",
-            "spreadHome": "-3.5",
-            "spreadPriceAway": "-105",
-            "spreadPriceHome": "-115",
-            "overUnder": "148.5",
-            "overPrice": "-105",
-            "underPrice": "-115"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "+138",
-            "moneyHome": "-166",
-            "spreadAway": "+3.5",
-            "spreadHome": "-3.5",
-            "spreadPriceAway": "-106",
-            "spreadPriceHome": "-114",
-            "overUnder": "148.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401909498": [
-      {
-        "at": "2026-12-11T06:36:59.877Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "-123",
-            "moneyHome": "+102",
-            "spreadAway": "-1.5",
-            "spreadHome": "+1.5",
-            "spreadPriceAway": "-115",
-            "spreadPriceHome": "-105",
-            "overUnder": "159.5",
-            "overPrice": "-108",
-            "underPrice": "-112"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "-122",
-            "moneyHome": "+102",
-            "spreadAway": "-1.5",
-            "spreadHome": "+1.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "158.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      },
-      {
-        "at": "2026-12-12T06:34:09.207Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "-123",
-            "moneyHome": "+102",
-            "spreadAway": "-1.5",
-            "spreadHome": "+1.5",
-            "spreadPriceAway": "-101",
-            "spreadPriceHome": "-119",
-            "overUnder": "159.5",
-            "overPrice": "-107",
-            "underPrice": "-113"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "-115",
-            "moneyHome": "-105",
-            "spreadAway": "-1.5",
-            "spreadHome": "+1.5",
-            "spreadPriceAway": "+100",
-            "spreadPriceHome": "-120",
-            "overUnder": "159.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "-111",
-            "moneyHome": "-108",
-            "spreadAway": "-0.5",
-            "spreadHome": "+0.5",
-            "spreadPriceAway": "-112",
-            "spreadPriceHome": "-108",
-            "overUnder": "158.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401909520": [
-      {
-        "at": "2026-12-12T06:34:09.207Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "+102",
-            "moneyHome": "-123",
-            "spreadAway": "+1.5",
-            "spreadHome": "-1.5",
-            "spreadPriceAway": "-107",
-            "spreadPriceHome": "-113",
-            "overUnder": "158.5",
-            "overPrice": "-107",
-            "underPrice": "-113"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "+100",
-            "moneyHome": "-120",
-            "spreadAway": "+1.5",
-            "spreadHome": "-1.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "158.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "+102",
-            "moneyHome": "-122",
-            "spreadAway": "+1.5",
-            "spreadHome": "-1.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "158.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401920313": [
-      {
-        "at": "2026-12-12T06:34:09.207Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "+2000",
-            "moneyHome": "-4600",
-            "spreadAway": "+23.5",
-            "spreadHome": "-23.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "156.5",
-            "overPrice": "-107",
-            "underPrice": "-113"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "+2200",
-            "moneyHome": "-10000",
-            "spreadAway": "+23.5",
-            "spreadHome": "-23.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "155.5",
-            "overPrice": "-115",
-            "underPrice": "-105"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "+2200",
-            "moneyHome": "-8000",
-            "spreadAway": "+23.5",
-            "spreadHome": "-23.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "155.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401909559": [
-      {
-        "at": "2026-12-12T06:34:09.207Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "+134",
-            "moneyHome": "-162",
-            "spreadAway": "+3.5",
-            "spreadHome": "-3.5",
-            "spreadPriceAway": "-116",
-            "spreadPriceHome": "-104",
-            "overUnder": "136.5",
-            "overPrice": "-111",
-            "underPrice": "-109"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "+135",
-            "moneyHome": "-160",
-            "spreadAway": "+3.5",
-            "spreadHome": "-3.5",
-            "spreadPriceAway": "-118",
-            "spreadPriceHome": "-102",
-            "overUnder": "136.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "+125",
-            "moneyHome": "-150",
-            "spreadAway": "+2.5",
-            "spreadHome": "-2.5",
-            "spreadPriceAway": "-102",
-            "spreadPriceHome": "-120",
-            "overUnder": "136.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401920897": [
-      {
-        "at": "2026-12-12T06:34:09.207Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "-185",
-            "moneyHome": "+152",
-            "spreadAway": "-4.5",
-            "spreadHome": "+4.5",
-            "spreadPriceAway": "-107",
-            "spreadPriceHome": "-113",
-            "overUnder": "144.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "-190",
-            "moneyHome": "+155",
-            "spreadAway": "-4.5",
-            "spreadHome": "+4.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "144.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "-188",
-            "moneyHome": "+158",
-            "spreadAway": "-4.5",
-            "spreadHome": "+4.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "144.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          }
-        ]
-      }
-    ],
-    "NCAAB-401916293": [
-      {
-        "at": "2026-12-12T06:34:09.207Z",
-        "books": [
-          {
-            "provider": "DraftKings",
-            "source": "TheRundown",
-            "moneyAway": "+670",
-            "moneyHome": "-950",
-            "spreadAway": "+12.5",
-            "spreadHome": "-12.5",
-            "spreadPriceAway": "-111",
-            "spreadPriceHome": "-108",
-            "overUnder": "157.5",
-            "overPrice": "-110",
-            "underPrice": "-110"
-          },
-          {
-            "provider": "BetMGM",
-            "source": "TheRundown",
-            "moneyAway": "+575",
-            "moneyHome": "-900",
-            "spreadAway": "+12.5",
-            "spreadHome": "-12.5",
-            "spreadPriceAway": "-110",
-            "spreadPriceHome": "-110",
-            "overUnder": "157.5",
-            "overPrice": "-105",
-            "underPrice": "-115"
-          },
-          {
-            "provider": "FanDuel",
-            "source": "TheRundown",
-            "moneyAway": "+550",
-            "moneyHome": "-780",
-            "spreadAway": "+11.5",
-            "spreadHome": "-11.5",
-            "spreadPriceAway": "-102",
-            "spreadPriceHome": "-120",
-            "overUnder": "156.5",
-            "overPrice": "-114",
-            "underPrice": "-106"
-          }
-        ]
-      }
     ]
   },
-  "validUntil": "2026-12-21T23:46:37.457Z",
+  "validUntil": "2026-12-22T05:34:59.607Z",
   "source": "TheRundown pre-match odds (5-minute-delayed free tier)",
   "games": {
-    "NCAAB-401919045": {
-      "provider": "DraftKings",
-      "source": "TheRundown",
-      "moneyAway": "+1020",
-      "moneyHome": "-1620",
-      "spreadAway": "+16.5",
-      "spreadHome": "-16.5",
-      "spreadPriceAway": "-118",
-      "spreadPriceHome": "-103",
-      "overUnder": "149.5",
-      "overPrice": "-107",
-      "underPrice": "-113",
-      "books": [
-        {
-          "provider": "DraftKings",
-          "source": "TheRundown",
-          "moneyAway": "+1020",
-          "moneyHome": "-1620",
-          "spreadAway": "+16.5",
-          "spreadHome": "-16.5",
-          "spreadPriceAway": "-118",
-          "spreadPriceHome": "-103",
-          "overUnder": "149.5",
-          "overPrice": "-107",
-          "underPrice": "-113"
-        },
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": "+950",
-          "moneyHome": "-2000",
-          "spreadAway": "+16.5",
-          "spreadHome": "-16.5",
-          "spreadPriceAway": "-118",
-          "spreadPriceHome": "-102",
-          "overUnder": "148.5",
-          "overPrice": "-115",
-          "underPrice": "-105"
-        },
-        {
-          "provider": "FanDuel",
-          "source": "TheRundown",
-          "moneyAway": "+1000",
-          "moneyHome": "-2000",
-          "spreadAway": "+15.5",
-          "spreadHome": "-15.5",
-          "spreadPriceAway": "-105",
-          "spreadPriceHome": "-115",
-          "overUnder": "148.5",
-          "overPrice": "-115",
-          "underPrice": "-105"
-        }
-      ]
-    },
-    "NCAAB-401909703": {
-      "provider": "DraftKings",
-      "source": "TheRundown",
-      "moneyAway": "-920",
-      "moneyHome": "+660",
-      "spreadAway": "-12.5",
-      "spreadHome": "+12.5",
-      "spreadPriceAway": "-116",
-      "spreadPriceHome": "-104",
-      "overUnder": "147.5",
-      "overPrice": "-111",
-      "underPrice": "-109",
-      "books": [
-        {
-          "provider": "DraftKings",
-          "source": "TheRundown",
-          "moneyAway": "-920",
-          "moneyHome": "+660",
-          "spreadAway": "-12.5",
-          "spreadHome": "+12.5",
-          "spreadPriceAway": "-116",
-          "spreadPriceHome": "-104",
-          "overUnder": "147.5",
-          "overPrice": "-111",
-          "underPrice": "-109"
-        },
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": "-1000",
-          "moneyHome": "+650",
-          "spreadAway": "-12.5",
-          "spreadHome": "+12.5",
-          "spreadPriceAway": "-115",
-          "spreadPriceHome": "-105",
-          "overUnder": "147.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        },
-        {
-          "provider": "FanDuel",
-          "source": "TheRundown",
-          "moneyAway": "-950",
-          "moneyHome": "+640",
-          "spreadAway": "-12.5",
-          "spreadHome": "+12.5",
-          "spreadPriceAway": "-114",
-          "spreadPriceHome": "-106",
-          "overUnder": "147.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        }
-      ]
-    },
-    "NCAAB-401923313": {
-      "provider": "DraftKings",
-      "source": "TheRundown",
-      "moneyAway": "+104",
-      "moneyHome": "-126",
-      "spreadAway": "+1.5",
-      "spreadHome": "-1.5",
-      "spreadPriceAway": "-112",
-      "spreadPriceHome": "-108",
-      "overUnder": "142.5",
-      "overPrice": "-106",
-      "underPrice": "-115",
-      "books": [
-        {
-          "provider": "DraftKings",
-          "source": "TheRundown",
-          "moneyAway": "+104",
-          "moneyHome": "-126",
-          "spreadAway": "+1.5",
-          "spreadHome": "-1.5",
-          "spreadPriceAway": "-112",
-          "spreadPriceHome": "-108",
-          "overUnder": "142.5",
-          "overPrice": "-106",
-          "underPrice": "-115"
-        },
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": "+100",
-          "moneyHome": "-120",
-          "spreadAway": "-1.5",
-          "spreadHome": "+1.5",
-          "spreadPriceAway": "+115",
-          "spreadPriceHome": "-140",
-          "overUnder": "141.5",
-          "overPrice": "-115",
-          "underPrice": "-105"
-        },
-        {
-          "provider": "FanDuel",
-          "source": "TheRundown",
-          "moneyAway": "-104",
-          "moneyHome": "-115",
-          "spreadAway": "+1.5",
-          "spreadHome": "-1.5",
-          "spreadPriceAway": "-112",
-          "spreadPriceHome": "-108",
-          "overUnder": "141.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        }
-      ]
-    },
-    "NCAAB-401920910": {
-      "provider": "DraftKings",
-      "source": "TheRundown",
-      "moneyAway": "-164",
-      "moneyHome": "+135",
-      "spreadAway": "-3.5",
-      "spreadHome": "+3.5",
-      "spreadPriceAway": "-103",
-      "spreadPriceHome": "-117",
-      "overUnder": "135.5",
-      "overPrice": "-111",
-      "underPrice": "-109",
-      "books": [
-        {
-          "provider": "DraftKings",
-          "source": "TheRundown",
-          "moneyAway": "-164",
-          "moneyHome": "+135",
-          "spreadAway": "-3.5",
-          "spreadHome": "+3.5",
-          "spreadPriceAway": "-103",
-          "spreadPriceHome": "-117",
-          "overUnder": "135.5",
-          "overPrice": "-111",
-          "underPrice": "-109"
-        },
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": "-160",
-          "moneyHome": "+135",
-          "spreadAway": "-2.5",
-          "spreadHome": "+2.5",
-          "spreadPriceAway": "-118",
-          "spreadPriceHome": "-102",
-          "overUnder": "135.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        },
-        {
-          "provider": "FanDuel",
-          "source": "TheRundown",
-          "moneyAway": "-156",
-          "moneyHome": "+130",
-          "spreadAway": "-3.5",
-          "spreadHome": "+3.5",
-          "spreadPriceAway": "-108",
-          "spreadPriceHome": "-112",
-          "overUnder": "135.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        }
-      ]
-    },
-    "NCAAB-401922026": {
-      "provider": "DraftKings",
-      "source": "TheRundown",
-      "moneyAway": "+270",
-      "moneyHome": "-338",
-      "spreadAway": "+7.5",
-      "spreadHome": "-7.5",
-      "spreadPriceAway": "-113",
-      "spreadPriceHome": "-107",
-      "overUnder": "154.5",
-      "overPrice": "-110",
-      "underPrice": "-110",
-      "books": [
-        {
-          "provider": "DraftKings",
-          "source": "TheRundown",
-          "moneyAway": "+270",
-          "moneyHome": "-338",
-          "spreadAway": "+7.5",
-          "spreadHome": "-7.5",
-          "spreadPriceAway": "-113",
-          "spreadPriceHome": "-107",
-          "overUnder": "154.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        },
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": "+260",
-          "moneyHome": "-325",
-          "spreadAway": "+5.5",
-          "spreadHome": "-5.5",
-          "spreadPriceAway": "+125",
-          "spreadPriceHome": "-155",
-          "overUnder": "154.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        },
-        {
-          "provider": "FanDuel",
-          "source": "TheRundown",
-          "moneyAway": "+255",
-          "moneyHome": "-315",
-          "spreadAway": "+7.5",
-          "spreadHome": "-7.5",
-          "spreadPriceAway": "-110",
-          "spreadPriceHome": "-110",
-          "overUnder": "154.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        }
-      ]
-    },
-    "NCAAB-401920699": {
-      "provider": "DraftKings",
-      "source": "TheRundown",
-      "moneyAway": "-117",
-      "moneyHome": "-104",
-      "spreadAway": "-1.5",
-      "spreadHome": "+1.5",
-      "spreadPriceAway": "+103",
-      "spreadPriceHome": "-125",
-      "overUnder": "133.5",
-      "overPrice": "-113",
-      "underPrice": "-107",
-      "books": [
-        {
-          "provider": "DraftKings",
-          "source": "TheRundown",
-          "moneyAway": "-117",
-          "moneyHome": "-104",
-          "spreadAway": "-1.5",
-          "spreadHome": "+1.5",
-          "spreadPriceAway": "+103",
-          "spreadPriceHome": "-125",
-          "overUnder": "133.5",
-          "overPrice": "-113",
-          "underPrice": "-107"
-        },
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": "-115",
-          "moneyHome": "-105",
-          "spreadAway": "-1.5",
-          "spreadHome": "+1.5",
-          "spreadPriceAway": "+100",
-          "spreadPriceHome": "-120",
-          "overUnder": "133.5",
-          "overPrice": "-115",
-          "underPrice": "-105"
-        },
-        {
-          "provider": "FanDuel",
-          "source": "TheRundown",
-          "moneyAway": "-113",
-          "moneyHome": "-106",
-          "spreadAway": "-1.5",
-          "spreadHome": "+1.5",
-          "spreadPriceAway": "-104",
-          "spreadPriceHome": "-118",
-          "overUnder": "133.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        }
-      ]
-    },
-    "NCAAB-401924848": {
-      "provider": "DraftKings",
-      "source": "TheRundown",
-      "moneyAway": "+1080",
-      "moneyHome": "-1720",
-      "spreadAway": "+16.5",
-      "spreadHome": "-16.5",
-      "spreadPriceAway": "-108",
-      "spreadPriceHome": "-112",
-      "overUnder": "141.5",
-      "overPrice": "-109",
-      "underPrice": "-111",
-      "books": [
-        {
-          "provider": "DraftKings",
-          "source": "TheRundown",
-          "moneyAway": "+1080",
-          "moneyHome": "-1720",
-          "spreadAway": "+16.5",
-          "spreadHome": "-16.5",
-          "spreadPriceAway": "-108",
-          "spreadPriceHome": "-112",
-          "overUnder": "141.5",
-          "overPrice": "-109",
-          "underPrice": "-111"
-        },
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": "+1050",
-          "moneyHome": "-2500",
-          "spreadAway": "+16.5",
-          "spreadHome": "-16.5",
-          "spreadPriceAway": "-102",
-          "spreadPriceHome": "-118",
-          "overUnder": "141.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        },
-        {
-          "provider": "FanDuel",
-          "source": "TheRundown",
-          "moneyAway": "+1100",
-          "moneyHome": "-2500",
-          "spreadAway": "+16.5",
-          "spreadHome": "-16.5",
-          "spreadPriceAway": "-102",
-          "spreadPriceHome": "-120",
-          "overUnder": "141.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        }
-      ]
-    },
-    "NCAAB-401911207": {
-      "provider": "DraftKings",
-      "source": "TheRundown",
-      "moneyAway": "+1780",
-      "moneyHome": "-3600",
-      "spreadAway": "+18.5",
-      "spreadHome": "-18.5",
-      "spreadPriceAway": "-113",
-      "spreadPriceHome": "-107",
-      "overUnder": "135.5",
-      "overPrice": "-105",
-      "underPrice": "-116",
-      "books": [
-        {
-          "provider": "DraftKings",
-          "source": "TheRundown",
-          "moneyAway": "+1780",
-          "moneyHome": "-3600",
-          "spreadAway": "+18.5",
-          "spreadHome": "-18.5",
-          "spreadPriceAway": "-113",
-          "spreadPriceHome": "-107",
-          "overUnder": "135.5",
-          "overPrice": "-105",
-          "underPrice": "-116"
-        },
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": "+1200",
-          "moneyHome": "-3000",
-          "spreadAway": "+15.5",
-          "spreadHome": "-15.5",
-          "spreadPriceAway": "+140",
-          "spreadPriceHome": "-170",
-          "overUnder": "134.5",
-          "overPrice": "-115",
-          "underPrice": "-105"
-        },
-        {
-          "provider": "FanDuel",
-          "source": "TheRundown",
-          "moneyAway": "+1280",
-          "moneyHome": "-3000",
-          "spreadAway": "+18.5",
-          "spreadHome": "-18.5",
-          "spreadPriceAway": "-115",
-          "spreadPriceHome": "-105",
-          "overUnder": "134.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        }
-      ]
-    },
-    "NCAAB-401920243": {
-      "provider": "DraftKings",
-      "source": "TheRundown",
-      "moneyAway": "+135",
-      "moneyHome": "-163",
-      "spreadAway": "+3.5",
-      "spreadHome": "-3.5",
-      "spreadPriceAway": "-117",
-      "spreadPriceHome": "-103",
-      "overUnder": "154.5",
-      "overPrice": "-113",
-      "underPrice": "-107",
-      "books": [
-        {
-          "provider": "DraftKings",
-          "source": "TheRundown",
-          "moneyAway": "+135",
-          "moneyHome": "-163",
-          "spreadAway": "+3.5",
-          "spreadHome": "-3.5",
-          "spreadPriceAway": "-117",
-          "spreadPriceHome": "-103",
-          "overUnder": "154.5",
-          "overPrice": "-113",
-          "underPrice": "-107"
-        },
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": "+125",
-          "moneyHome": "-155",
-          "spreadAway": "+4.5",
-          "spreadHome": "-4.5",
-          "spreadPriceAway": "-135",
-          "spreadPriceHome": "+110",
-          "overUnder": "155.5",
-          "overPrice": "-105",
-          "underPrice": "-115"
-        },
-        {
-          "provider": "FanDuel",
-          "source": "TheRundown",
-          "moneyAway": "+128",
-          "moneyHome": "-152",
-          "spreadAway": "+2.5",
-          "spreadHome": "-2.5",
-          "spreadPriceAway": "-102",
-          "spreadPriceHome": "-120",
-          "overUnder": "155.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        }
-      ]
-    },
-    "NCAAB-401906789": {
-      "provider": "DraftKings",
-      "source": "TheRundown",
-      "moneyAway": "+4800",
-      "moneyHome": "-10000",
-      "spreadAway": "+29.5",
-      "spreadHome": "-29.5",
-      "spreadPriceAway": "-114",
-      "spreadPriceHome": "-106",
-      "overUnder": "152.5",
-      "overPrice": "-110",
-      "underPrice": "-110",
-      "books": [
-        {
-          "provider": "DraftKings",
-          "source": "TheRundown",
-          "moneyAway": "+4800",
-          "moneyHome": "-10000",
-          "spreadAway": "+29.5",
-          "spreadHome": "-29.5",
-          "spreadPriceAway": "-114",
-          "spreadPriceHome": "-106",
-          "overUnder": "152.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        },
-        {
-          "provider": "FanDuel",
-          "source": "TheRundown",
-          "moneyAway": "+3500",
-          "moneyHome": null,
-          "spreadAway": "+29.5",
-          "spreadHome": "-29.5",
-          "spreadPriceAway": "-106",
-          "spreadPriceHome": "-114",
-          "overUnder": "152.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        },
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": null,
-          "moneyHome": null,
-          "spreadAway": "+29.5",
-          "spreadHome": "-29.5",
-          "spreadPriceAway": "-110",
-          "spreadPriceHome": "-110",
-          "overUnder": "152.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        }
-      ]
-    },
-    "NCAAB-401916311": {
-      "provider": "DraftKings",
-      "source": "TheRundown",
-      "moneyAway": null,
-      "moneyHome": null,
-      "spreadAway": "+35.5",
-      "spreadHome": "-35.5",
-      "spreadPriceAway": "-105",
-      "spreadPriceHome": "-115",
-      "overUnder": "149.5",
-      "overPrice": "-113",
-      "underPrice": "-107",
-      "books": [
-        {
-          "provider": "DraftKings",
-          "source": "TheRundown",
-          "moneyAway": null,
-          "moneyHome": null,
-          "spreadAway": "+35.5",
-          "spreadHome": "-35.5",
-          "spreadPriceAway": "-105",
-          "spreadPriceHome": "-115",
-          "overUnder": "149.5",
-          "overPrice": "-113",
-          "underPrice": "-107"
-        },
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": null,
-          "moneyHome": null,
-          "spreadAway": "+37.5",
-          "spreadHome": "-37.5",
-          "spreadPriceAway": "-130",
-          "spreadPriceHome": "+105",
-          "overUnder": "149.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        },
-        {
-          "provider": "FanDuel",
-          "source": "TheRundown",
-          "moneyAway": null,
-          "moneyHome": null,
-          "spreadAway": "+36.5",
-          "spreadHome": "-36.5",
-          "spreadPriceAway": "-115",
-          "spreadPriceHome": "-105",
-          "overUnder": "148.5",
-          "overPrice": "-115",
-          "underPrice": "-105"
-        }
-      ]
-    },
-    "NCAAB-401926760": {
-      "provider": "BetMGM",
-      "source": "TheRundown",
-      "moneyAway": "+475",
-      "moneyHome": "-650",
-      "spreadAway": "+9.5",
-      "spreadHome": "-9.5",
-      "spreadPriceAway": "+118",
-      "spreadPriceHome": "-145",
-      "overUnder": "155.5",
-      "overPrice": "-110",
-      "underPrice": "-110",
-      "books": [
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": "+475",
-          "moneyHome": "-650",
-          "spreadAway": "+9.5",
-          "spreadHome": "-9.5",
-          "spreadPriceAway": "+118",
-          "spreadPriceHome": "-145",
-          "overUnder": "155.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        },
-        {
-          "provider": "FanDuel",
-          "source": "TheRundown",
-          "moneyAway": "+500",
-          "moneyHome": "-690",
-          "spreadAway": "+11.5",
-          "spreadHome": "-11.5",
-          "spreadPriceAway": "-115",
-          "spreadPriceHome": "-105",
-          "overUnder": "155.5",
-          "overPrice": "-115",
-          "underPrice": "-105"
-        },
-        {
-          "provider": "DraftKings",
-          "source": "TheRundown",
-          "moneyAway": null,
-          "moneyHome": null,
-          "spreadAway": "+11.5",
-          "spreadHome": "-11.5",
-          "spreadPriceAway": "-118",
-          "spreadPriceHome": "-102",
-          "overUnder": "155.5",
-          "overPrice": "-106",
-          "underPrice": "-114"
-        }
-      ]
-    },
-    "NCAAB-401918062": {
-      "provider": "DraftKings",
-      "source": "TheRundown",
-      "moneyAway": "+3000",
-      "moneyHome": "-10000",
-      "spreadAway": "+23.5",
-      "spreadHome": "-23.5",
-      "spreadPriceAway": "-109",
-      "spreadPriceHome": "-111",
-      "overUnder": "155.5",
-      "overPrice": "-110",
-      "underPrice": "-110",
-      "books": [
-        {
-          "provider": "DraftKings",
-          "source": "TheRundown",
-          "moneyAway": "+3000",
-          "moneyHome": "-10000",
-          "spreadAway": "+23.5",
-          "spreadHome": "-23.5",
-          "spreadPriceAway": "-109",
-          "spreadPriceHome": "-111",
-          "overUnder": "155.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        },
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": "+2200",
-          "moneyHome": "-10000",
-          "spreadAway": "+23.5",
-          "spreadHome": "-23.5",
-          "spreadPriceAway": "-105",
-          "spreadPriceHome": "-115",
-          "overUnder": "155.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        },
-        {
-          "provider": "FanDuel",
-          "source": "TheRundown",
-          "moneyAway": "+2200",
-          "moneyHome": "-8000",
-          "spreadAway": "+23.5",
-          "spreadHome": "-23.5",
-          "spreadPriceAway": "-110",
-          "spreadPriceHome": "-110",
-          "overUnder": "155.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        }
-      ]
-    },
-    "NCAAB-401920433": {
-      "provider": "DraftKings",
-      "source": "TheRundown",
-      "moneyAway": "-178",
-      "moneyHome": "+147",
-      "spreadAway": "-3.5",
-      "spreadHome": "+3.5",
-      "spreadPriceAway": "-113",
-      "spreadPriceHome": "-107",
-      "overUnder": "142.5",
-      "overPrice": "-112",
-      "underPrice": "-108",
-      "books": [
-        {
-          "provider": "DraftKings",
-          "source": "TheRundown",
-          "moneyAway": "-178",
-          "moneyHome": "+147",
-          "spreadAway": "-3.5",
-          "spreadHome": "+3.5",
-          "spreadPriceAway": "-113",
-          "spreadPriceHome": "-107",
-          "overUnder": "142.5",
-          "overPrice": "-112",
-          "underPrice": "-108"
-        },
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": "-175",
-          "moneyHome": "+145",
-          "spreadAway": "-3.5",
-          "spreadHome": "+3.5",
-          "spreadPriceAway": "-115",
-          "spreadPriceHome": "-105",
-          "overUnder": "142.5",
-          "overPrice": "-115",
-          "underPrice": "-105"
-        },
-        {
-          "provider": "FanDuel",
-          "source": "TheRundown",
-          "moneyAway": "-172",
-          "moneyHome": "+142",
-          "spreadAway": "-3.5",
-          "spreadHome": "+3.5",
-          "spreadPriceAway": "-115",
-          "spreadPriceHome": "-105",
-          "overUnder": "143.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        }
-      ]
-    },
-    "NCAAB-401911259": {
-      "provider": "DraftKings",
-      "source": "TheRundown",
-      "moneyAway": "+2900",
-      "moneyHome": "-9400",
-      "spreadAway": "+30.5",
-      "spreadHome": "-30.5",
-      "spreadPriceAway": "-109",
-      "spreadPriceHome": "-111",
-      "overUnder": "156.5",
-      "overPrice": "-115",
-      "underPrice": "-105",
-      "books": [
-        {
-          "provider": "DraftKings",
-          "source": "TheRundown",
-          "moneyAway": "+2900",
-          "moneyHome": "-9400",
-          "spreadAway": "+30.5",
-          "spreadHome": "-30.5",
-          "spreadPriceAway": "-109",
-          "spreadPriceHome": "-111",
-          "overUnder": "156.5",
-          "overPrice": "-115",
-          "underPrice": "-105"
-        },
-        {
-          "provider": "FanDuel",
-          "source": "TheRundown",
-          "moneyAway": "+3500",
-          "moneyHome": null,
-          "spreadAway": "+30.5",
-          "spreadHome": "-30.5",
-          "spreadPriceAway": "-102",
-          "spreadPriceHome": "-120",
-          "overUnder": "157.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        },
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": null,
-          "moneyHome": null,
-          "spreadAway": "+32.5",
-          "spreadHome": "-32.5",
-          "spreadPriceAway": "-145",
-          "spreadPriceHome": "+118",
-          "overUnder": "156.5",
-          "overPrice": "-115",
-          "underPrice": "-105"
-        }
-      ]
-    },
-    "NCAAB-401906858": {
-      "provider": "FanDuel",
-      "source": "TheRundown",
-      "moneyAway": "+3500",
-      "moneyHome": null,
-      "spreadAway": "+28.5",
-      "spreadHome": "-28.5",
-      "spreadPriceAway": "-104",
-      "spreadPriceHome": "-118",
-      "overUnder": "131.5",
-      "overPrice": "-110",
-      "underPrice": "-110",
-      "books": [
-        {
-          "provider": "FanDuel",
-          "source": "TheRundown",
-          "moneyAway": "+3500",
-          "moneyHome": null,
-          "spreadAway": "+28.5",
-          "spreadHome": "-28.5",
-          "spreadPriceAway": "-104",
-          "spreadPriceHome": "-118",
-          "overUnder": "131.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        },
-        {
-          "provider": "DraftKings",
-          "source": "TheRundown",
-          "moneyAway": null,
-          "moneyHome": null,
-          "spreadAway": "+28.5",
-          "spreadHome": "-28.5",
-          "spreadPriceAway": "-109",
-          "spreadPriceHome": "-111",
-          "overUnder": "131.5",
-          "overPrice": "-109",
-          "underPrice": "-111"
-        },
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": null,
-          "moneyHome": null,
-          "spreadAway": "+27.5",
-          "spreadHome": "-27.5",
-          "spreadPriceAway": "+100",
-          "spreadPriceHome": "-120",
-          "overUnder": "131.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        }
-      ]
-    },
-    "NCAAB-401920360": {
-      "provider": "DraftKings",
-      "source": "TheRundown",
-      "moneyAway": "+247",
-      "moneyHome": "-307",
-      "spreadAway": "+7.5",
-      "spreadHome": "-7.5",
-      "spreadPriceAway": "-112",
-      "spreadPriceHome": "-108",
-      "overUnder": "139.5",
-      "overPrice": "-106",
-      "underPrice": "-114",
-      "books": [
-        {
-          "provider": "DraftKings",
-          "source": "TheRundown",
-          "moneyAway": "+247",
-          "moneyHome": "-307",
-          "spreadAway": "+7.5",
-          "spreadHome": "-7.5",
-          "spreadPriceAway": "-112",
-          "spreadPriceHome": "-108",
-          "overUnder": "139.5",
-          "overPrice": "-106",
-          "underPrice": "-114"
-        },
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": "+240",
-          "moneyHome": "-300",
-          "spreadAway": "+7.5",
-          "spreadHome": "-7.5",
-          "spreadPriceAway": "-115",
-          "spreadPriceHome": "-105",
-          "overUnder": "139.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        },
-        {
-          "provider": "FanDuel",
-          "source": "TheRundown",
-          "moneyAway": "+235",
-          "moneyHome": "-295",
-          "spreadAway": "+6.5",
-          "spreadHome": "-6.5",
-          "spreadPriceAway": "-102",
-          "spreadPriceHome": "-120",
-          "overUnder": "139.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        }
-      ]
-    },
-    "NCAAB-401919766": {
-      "provider": "DraftKings",
-      "source": "TheRundown",
-      "moneyAway": null,
-      "moneyHome": null,
-      "spreadAway": "+33.5",
-      "spreadHome": "-33.5",
-      "spreadPriceAway": "-110",
-      "spreadPriceHome": "-109",
-      "overUnder": "148.5",
-      "overPrice": "-114",
-      "underPrice": "-106",
-      "books": [
-        {
-          "provider": "DraftKings",
-          "source": "TheRundown",
-          "moneyAway": null,
-          "moneyHome": null,
-          "spreadAway": "+33.5",
-          "spreadHome": "-33.5",
-          "spreadPriceAway": "-110",
-          "spreadPriceHome": "-109",
-          "overUnder": "148.5",
-          "overPrice": "-114",
-          "underPrice": "-106"
-        },
-        {
-          "provider": "FanDuel",
-          "source": "TheRundown",
-          "moneyAway": null,
-          "moneyHome": null,
-          "spreadAway": "+33.5",
-          "spreadHome": "-33.5",
-          "spreadPriceAway": "-110",
-          "spreadPriceHome": "-110",
-          "overUnder": "148.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        }
-      ]
-    },
-    "NCAAB-401925835": {
-      "provider": "DraftKings",
-      "source": "TheRundown",
-      "moneyAway": "+455",
-      "moneyHome": "-600",
-      "spreadAway": "+10.5",
-      "spreadHome": "-10.5",
-      "spreadPriceAway": "-115",
-      "spreadPriceHome": "-105",
-      "overUnder": "142.5",
-      "overPrice": "-112",
-      "underPrice": "-108",
-      "books": [
-        {
-          "provider": "DraftKings",
-          "source": "TheRundown",
-          "moneyAway": "+455",
-          "moneyHome": "-600",
-          "spreadAway": "+10.5",
-          "spreadHome": "-10.5",
-          "spreadPriceAway": "-115",
-          "spreadPriceHome": "-105",
-          "overUnder": "142.5",
-          "overPrice": "-112",
-          "underPrice": "-108"
-        },
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": "+425",
-          "moneyHome": "-600",
-          "spreadAway": "+13.5",
-          "spreadHome": "-13.5",
-          "spreadPriceAway": "-180",
-          "spreadPriceHome": "+145",
-          "overUnder": "142.5",
-          "overPrice": "-115",
-          "underPrice": "-105"
-        },
-        {
-          "provider": "FanDuel",
-          "source": "TheRundown",
-          "moneyAway": "+385",
-          "moneyHome": "-500",
-          "spreadAway": "+9.5",
-          "spreadHome": "-9.5",
-          "spreadPriceAway": "-105",
-          "spreadPriceHome": "-115",
-          "overUnder": "143.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        }
-      ]
-    },
-    "NCAAB-401925920": {
-      "provider": "DraftKings",
-      "source": "TheRundown",
-      "moneyAway": "+780",
-      "moneyHome": "-1140",
-      "spreadAway": "+13.5",
-      "spreadHome": "-13.5",
-      "spreadPriceAway": "-105",
-      "spreadPriceHome": "-115",
-      "overUnder": "155.5",
-      "overPrice": "-110",
-      "underPrice": "-110",
-      "books": [
-        {
-          "provider": "DraftKings",
-          "source": "TheRundown",
-          "moneyAway": "+780",
-          "moneyHome": "-1140",
-          "spreadAway": "+13.5",
-          "spreadHome": "-13.5",
-          "spreadPriceAway": "-105",
-          "spreadPriceHome": "-115",
-          "overUnder": "155.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        },
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": "+725",
-          "moneyHome": "-1200",
-          "spreadAway": "+13.5",
-          "spreadHome": "-13.5",
-          "spreadPriceAway": "-105",
-          "spreadPriceHome": "-115",
-          "overUnder": "155.5",
-          "overPrice": "-115",
-          "underPrice": "-105"
-        },
-        {
-          "provider": "FanDuel",
-          "source": "TheRundown",
-          "moneyAway": "+720",
-          "moneyHome": "-1100",
-          "spreadAway": "+13.5",
-          "spreadHome": "-13.5",
-          "spreadPriceAway": "-110",
-          "spreadPriceHome": "-110",
-          "overUnder": "155.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        }
-      ]
-    },
-    "NCAAB-401920163": {
-      "provider": "DraftKings",
-      "source": "TheRundown",
-      "moneyAway": "+353",
-      "moneyHome": "-452",
-      "spreadAway": "+9.5",
-      "spreadHome": "-9.5",
-      "spreadPriceAway": "-110",
-      "spreadPriceHome": "-110",
-      "overUnder": "168.5",
-      "overPrice": "-113",
-      "underPrice": "-107",
-      "books": [
-        {
-          "provider": "DraftKings",
-          "source": "TheRundown",
-          "moneyAway": "+353",
-          "moneyHome": "-452",
-          "spreadAway": "+9.5",
-          "spreadHome": "-9.5",
-          "spreadPriceAway": "-110",
-          "spreadPriceHome": "-110",
-          "overUnder": "168.5",
-          "overPrice": "-113",
-          "underPrice": "-107"
-        },
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": "+350",
-          "moneyHome": "-475",
-          "spreadAway": "+7.5",
-          "spreadHome": "-7.5",
-          "spreadPriceAway": "+135",
-          "spreadPriceHome": "-160",
-          "overUnder": "168.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        },
-        {
-          "provider": "FanDuel",
-          "source": "TheRundown",
-          "moneyAway": "+385",
-          "moneyHome": "-500",
-          "spreadAway": "+9.5",
-          "spreadHome": "-9.5",
-          "spreadPriceAway": "-106",
-          "spreadPriceHome": "-114",
-          "overUnder": "167.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        }
-      ]
-    },
-    "NCAAB-401925884": {
-      "provider": "DraftKings",
-      "source": "TheRundown",
-      "moneyAway": "+456",
-      "moneyHome": "-600",
-      "spreadAway": "+10.5",
-      "spreadHome": "-10.5",
-      "spreadPriceAway": "-109",
-      "spreadPriceHome": "-111",
-      "overUnder": "150.5",
-      "overPrice": "-107",
-      "underPrice": "-113",
-      "books": [
-        {
-          "provider": "DraftKings",
-          "source": "TheRundown",
-          "moneyAway": "+456",
-          "moneyHome": "-600",
-          "spreadAway": "+10.5",
-          "spreadHome": "-10.5",
-          "spreadPriceAway": "-109",
-          "spreadPriceHome": "-111",
-          "overUnder": "150.5",
-          "overPrice": "-107",
-          "underPrice": "-113"
-        },
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": "+450",
-          "moneyHome": "-625",
-          "spreadAway": "+11.5",
-          "spreadHome": "-11.5",
-          "spreadPriceAway": "-130",
-          "spreadPriceHome": "+105",
-          "overUnder": "150.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        },
-        {
-          "provider": "FanDuel",
-          "source": "TheRundown",
-          "moneyAway": "+430",
-          "moneyHome": "-580",
-          "spreadAway": "+10.5",
-          "spreadHome": "-10.5",
-          "spreadPriceAway": "-112",
-          "spreadPriceHome": "-108",
-          "overUnder": "149.5",
-          "overPrice": "-115",
-          "underPrice": "-105"
-        }
-      ]
-    },
-    "NCAAB-401923266": {
-      "provider": "DraftKings",
-      "source": "TheRundown",
-      "moneyAway": "-229",
-      "moneyHome": "+187",
-      "spreadAway": "-4.5",
-      "spreadHome": "+4.5",
-      "spreadPriceAway": "-117",
-      "spreadPriceHome": "-103",
-      "overUnder": "156.5",
-      "overPrice": "-115",
-      "underPrice": "-105",
-      "books": [
-        {
-          "provider": "DraftKings",
-          "source": "TheRundown",
-          "moneyAway": "-229",
-          "moneyHome": "+187",
-          "spreadAway": "-4.5",
-          "spreadHome": "+4.5",
-          "spreadPriceAway": "-117",
-          "spreadPriceHome": "-103",
-          "overUnder": "156.5",
-          "overPrice": "-115",
-          "underPrice": "-105"
-        },
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": "-220",
-          "moneyHome": "+180",
-          "spreadAway": "-5.5",
-          "spreadHome": "+5.5",
-          "spreadPriceAway": "-102",
-          "spreadPriceHome": "-118",
-          "overUnder": "157.5",
-          "overPrice": "-105",
-          "underPrice": "-115"
-        },
-        {
-          "provider": "FanDuel",
-          "source": "TheRundown",
-          "moneyAway": "-210",
-          "moneyHome": "+172",
-          "spreadAway": "-4.5",
-          "spreadHome": "+4.5",
-          "spreadPriceAway": "-120",
-          "spreadPriceHome": "-102",
-          "overUnder": "157.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        }
-      ]
-    },
     "NCAAB-401917582": {
       "provider": "DraftKings",
       "source": "TheRundown",
@@ -22589,54 +21181,54 @@
     "NCAAB-401913533": {
       "provider": "DraftKings",
       "source": "TheRundown",
-      "moneyAway": "-2900",
-      "moneyHome": "+1540",
-      "spreadAway": "-19.5",
-      "spreadHome": "+19.5",
-      "spreadPriceAway": "-111",
-      "spreadPriceHome": "-109",
-      "overUnder": "170.5",
-      "overPrice": "-109",
-      "underPrice": "-111",
+      "moneyAway": "-2500",
+      "moneyHome": "+1380",
+      "spreadAway": "-18.5",
+      "spreadHome": "+18.5",
+      "spreadPriceAway": "-115",
+      "spreadPriceHome": "-105",
+      "overUnder": "168.5",
+      "overPrice": "-110",
+      "underPrice": "-110",
       "books": [
         {
           "provider": "DraftKings",
           "source": "TheRundown",
-          "moneyAway": "-2900",
-          "moneyHome": "+1540",
-          "spreadAway": "-19.5",
-          "spreadHome": "+19.5",
-          "spreadPriceAway": "-111",
-          "spreadPriceHome": "-109",
-          "overUnder": "170.5",
-          "overPrice": "-109",
-          "underPrice": "-111"
-        },
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": "-3000",
-          "moneyHome": "+1200",
-          "spreadAway": "-21.5",
-          "spreadHome": "+21.5",
-          "spreadPriceAway": "+118",
-          "spreadPriceHome": "-145",
-          "overUnder": "170.5",
+          "moneyAway": "-2500",
+          "moneyHome": "+1380",
+          "spreadAway": "-18.5",
+          "spreadHome": "+18.5",
+          "spreadPriceAway": "-115",
+          "spreadPriceHome": "-105",
+          "overUnder": "168.5",
           "overPrice": "-110",
           "underPrice": "-110"
         },
         {
           "provider": "FanDuel",
           "source": "TheRundown",
-          "moneyAway": "-4000",
+          "moneyAway": "-3500",
           "moneyHome": "+1400",
-          "spreadAway": "-20.5",
-          "spreadHome": "+20.5",
+          "spreadAway": "-19.5",
+          "spreadHome": "+19.5",
           "spreadPriceAway": "-102",
           "spreadPriceHome": "-120",
-          "overUnder": "170.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
+          "overUnder": "169.5",
+          "overPrice": "-115",
+          "underPrice": "-105"
+        },
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": "-2500",
+          "moneyHome": null,
+          "spreadAway": null,
+          "spreadHome": null,
+          "spreadPriceAway": null,
+          "spreadPriceHome": null,
+          "overUnder": "168.5",
+          "overPrice": "-115",
+          "underPrice": "-105"
         }
       ]
     },
@@ -22683,7 +21275,7 @@
           "provider": "FanDuel",
           "source": "TheRundown",
           "moneyAway": "-275",
-          "moneyHome": "+225",
+          "moneyHome": "+220",
           "spreadAway": "-6.5",
           "spreadHome": "+6.5",
           "spreadPriceAway": "-112",
@@ -22697,34 +21289,34 @@
     "NCAAB-401930158": {
       "provider": "DraftKings",
       "source": "TheRundown",
-      "moneyAway": "+249",
-      "moneyHome": "-310",
+      "moneyAway": "+238",
+      "moneyHome": "-295",
       "spreadAway": "+6.5",
       "spreadHome": "-6.5",
       "spreadPriceAway": "-108",
       "spreadPriceHome": "-111",
       "overUnder": "140.5",
-      "overPrice": "-109",
-      "underPrice": "-111",
+      "overPrice": "-114",
+      "underPrice": "-106",
       "books": [
         {
           "provider": "DraftKings",
           "source": "TheRundown",
-          "moneyAway": "+249",
-          "moneyHome": "-310",
+          "moneyAway": "+238",
+          "moneyHome": "-295",
           "spreadAway": "+6.5",
           "spreadHome": "-6.5",
           "spreadPriceAway": "-108",
           "spreadPriceHome": "-111",
           "overUnder": "140.5",
-          "overPrice": "-109",
-          "underPrice": "-111"
+          "overPrice": "-114",
+          "underPrice": "-106"
         },
         {
           "provider": "BetMGM",
           "source": "TheRundown",
-          "moneyAway": "+240",
-          "moneyHome": "-300",
+          "moneyAway": "+230",
+          "moneyHome": "-295",
           "spreadAway": "+6.5",
           "spreadHome": "-6.5",
           "spreadPriceAway": "-105",
@@ -22747,16 +21339,1536 @@
           "underPrice": "-105"
         }
       ]
+    },
+    "NCAAB-401923310": {
+      "provider": "BetMGM",
+      "source": "TheRundown",
+      "moneyAway": "-325",
+      "moneyHome": "+260",
+      "spreadAway": "-7.5",
+      "spreadHome": "+7.5",
+      "spreadPriceAway": "-105",
+      "spreadPriceHome": "-115",
+      "overUnder": "130.5",
+      "overPrice": "-110",
+      "underPrice": "-110",
+      "books": [
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": "-325",
+          "moneyHome": "+260",
+          "spreadAway": "-7.5",
+          "spreadHome": "+7.5",
+          "spreadPriceAway": "-105",
+          "spreadPriceHome": "-115",
+          "overUnder": "130.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        }
+      ]
+    },
+    "NCAAB-401919791": {
+      "provider": "DraftKings",
+      "source": "TheRundown",
+      "moneyAway": null,
+      "moneyHome": null,
+      "spreadAway": "+27.5",
+      "spreadHome": "-27.5",
+      "spreadPriceAway": "-109",
+      "spreadPriceHome": "-111",
+      "overUnder": null,
+      "overPrice": null,
+      "underPrice": null,
+      "books": [
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+27.5",
+          "spreadHome": "-27.5",
+          "spreadPriceAway": "-109",
+          "spreadPriceHome": "-111",
+          "overUnder": null,
+          "overPrice": null,
+          "underPrice": null
+        },
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+27.5",
+          "spreadHome": "-27.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": null,
+          "overPrice": null,
+          "underPrice": null
+        }
+      ]
+    },
+    "NCAAB-401911343": {
+      "provider": "BetMGM",
+      "source": "TheRundown",
+      "moneyAway": "+260",
+      "moneyHome": "-325",
+      "spreadAway": "+7.5",
+      "spreadHome": "-7.5",
+      "spreadPriceAway": "-110",
+      "spreadPriceHome": "-110",
+      "overUnder": "168.5",
+      "overPrice": "-110",
+      "underPrice": "-110",
+      "books": [
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": "+260",
+          "moneyHome": "-325",
+          "spreadAway": "+7.5",
+          "spreadHome": "-7.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "168.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        },
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": "+265",
+          "moneyHome": "-330",
+          "spreadAway": "+7.5",
+          "spreadHome": "-7.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "167.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        },
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+7.5",
+          "spreadHome": "-7.5",
+          "spreadPriceAway": "-113",
+          "spreadPriceHome": "-107",
+          "overUnder": "168.5",
+          "overPrice": "-108",
+          "underPrice": "-112"
+        }
+      ]
+    },
+    "NCAAB-401921016": {
+      "provider": "BetMGM",
+      "source": "TheRundown",
+      "moneyAway": "+115",
+      "moneyHome": "-140",
+      "spreadAway": "+2.5",
+      "spreadHome": "-2.5",
+      "spreadPriceAway": "-110",
+      "spreadPriceHome": "-110",
+      "overUnder": "138.5",
+      "overPrice": "-110",
+      "underPrice": "-110",
+      "books": [
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": "+115",
+          "moneyHome": "-140",
+          "spreadAway": "+2.5",
+          "spreadHome": "-2.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "138.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        },
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": "+116",
+          "moneyHome": "-138",
+          "spreadAway": "+2.5",
+          "spreadHome": "-2.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "138.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        },
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+2.5",
+          "spreadHome": "-2.5",
+          "spreadPriceAway": "-111",
+          "spreadPriceHome": "-109",
+          "overUnder": "138.5",
+          "overPrice": "-108",
+          "underPrice": "-112"
+        }
+      ]
+    },
+    "NCAAB-401928628": {
+      "provider": "BetMGM",
+      "source": "TheRundown",
+      "moneyAway": "-400",
+      "moneyHome": "+310",
+      "spreadAway": "-8.5",
+      "spreadHome": "+8.5",
+      "spreadPriceAway": "-105",
+      "spreadPriceHome": "-115",
+      "overUnder": "133.5",
+      "overPrice": "-110",
+      "underPrice": "-110",
+      "books": [
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": "-400",
+          "moneyHome": "+310",
+          "spreadAway": "-8.5",
+          "spreadHome": "+8.5",
+          "spreadPriceAway": "-105",
+          "spreadPriceHome": "-115",
+          "overUnder": "133.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        },
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": "-385",
+          "moneyHome": "+310",
+          "spreadAway": "-8.5",
+          "spreadHome": "+8.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "133.5",
+          "overPrice": "-115",
+          "underPrice": "-105"
+        },
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "-8.5",
+          "spreadHome": "+8.5",
+          "spreadPriceAway": "-108",
+          "spreadPriceHome": "-111",
+          "overUnder": "133.5",
+          "overPrice": "-112",
+          "underPrice": "-108"
+        }
+      ]
+    },
+    "NCAAB-401919027": {
+      "provider": "BetMGM",
+      "source": "TheRundown",
+      "moneyAway": "+550",
+      "moneyHome": "-800",
+      "spreadAway": "+11.5",
+      "spreadHome": "-11.5",
+      "spreadPriceAway": "-102",
+      "spreadPriceHome": "-118",
+      "overUnder": "151.5",
+      "overPrice": "-110",
+      "underPrice": "-110",
+      "books": [
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": "+550",
+          "moneyHome": "-800",
+          "spreadAway": "+11.5",
+          "spreadHome": "-11.5",
+          "spreadPriceAway": "-102",
+          "spreadPriceHome": "-118",
+          "overUnder": "151.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        }
+      ]
+    },
+    "NCAAB-401925735": {
+      "provider": "DraftKings",
+      "source": "TheRundown",
+      "moneyAway": null,
+      "moneyHome": null,
+      "spreadAway": "+35.5",
+      "spreadHome": "-35.5",
+      "spreadPriceAway": "-105",
+      "spreadPriceHome": "-116",
+      "overUnder": "161.5",
+      "overPrice": "-115",
+      "underPrice": "-105",
+      "books": [
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+35.5",
+          "spreadHome": "-35.5",
+          "spreadPriceAway": "-105",
+          "spreadPriceHome": "-116",
+          "overUnder": "161.5",
+          "overPrice": "-115",
+          "underPrice": "-105"
+        },
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+36.5",
+          "spreadHome": "-36.5",
+          "spreadPriceAway": "-118",
+          "spreadPriceHome": "-102",
+          "overUnder": "161.5",
+          "overPrice": "-115",
+          "underPrice": "-105"
+        },
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+36.5",
+          "spreadHome": "-36.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "161.5",
+          "overPrice": "-115",
+          "underPrice": "-105"
+        }
+      ]
+    },
+    "NCAAB-401917677": {
+      "provider": "BetMGM",
+      "source": "TheRundown",
+      "moneyAway": "-160",
+      "moneyHome": "+135",
+      "spreadAway": "-3.5",
+      "spreadHome": "+3.5",
+      "spreadPriceAway": "-110",
+      "spreadPriceHome": "-110",
+      "overUnder": "136.5",
+      "overPrice": "-110",
+      "underPrice": "-110",
+      "books": [
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": "-160",
+          "moneyHome": "+135",
+          "spreadAway": "-3.5",
+          "spreadHome": "+3.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "136.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        },
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": "-160",
+          "moneyHome": "+134",
+          "spreadAway": "-3.5",
+          "spreadHome": "+3.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "136.5",
+          "overPrice": "-115",
+          "underPrice": "-105"
+        },
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "-3.5",
+          "spreadHome": "+3.5",
+          "spreadPriceAway": "-109",
+          "spreadPriceHome": "-111",
+          "overUnder": "136.5",
+          "overPrice": "-108",
+          "underPrice": "-112"
+        }
+      ]
+    },
+    "NCAAB-401921829": {
+      "provider": "FanDuel",
+      "source": "TheRundown",
+      "moneyAway": "+3500",
+      "moneyHome": null,
+      "spreadAway": "+32.5",
+      "spreadHome": "-32.5",
+      "spreadPriceAway": "-104",
+      "spreadPriceHome": "-118",
+      "overUnder": "154.5",
+      "overPrice": "-110",
+      "underPrice": "-110",
+      "books": [
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": "+3500",
+          "moneyHome": null,
+          "spreadAway": "+32.5",
+          "spreadHome": "-32.5",
+          "spreadPriceAway": "-104",
+          "spreadPriceHome": "-118",
+          "overUnder": "154.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        },
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+32.5",
+          "spreadHome": "-32.5",
+          "spreadPriceAway": "-107",
+          "spreadPriceHome": "-113",
+          "overUnder": "155.5",
+          "overPrice": "-108",
+          "underPrice": "-112"
+        },
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+32.5",
+          "spreadHome": "-32.5",
+          "spreadPriceAway": "-105",
+          "spreadPriceHome": "-115",
+          "overUnder": "155.5",
+          "overPrice": "-105",
+          "underPrice": "-115"
+        }
+      ]
+    },
+    "NCAAB-401917583": {
+      "provider": "BetMGM",
+      "source": "TheRundown",
+      "moneyAway": "+155",
+      "moneyHome": "-190",
+      "spreadAway": "+4.5",
+      "spreadHome": "-4.5",
+      "spreadPriceAway": "-115",
+      "spreadPriceHome": "-105",
+      "overUnder": "166.5",
+      "overPrice": "-105",
+      "underPrice": "-115",
+      "books": [
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": "+155",
+          "moneyHome": "-190",
+          "spreadAway": "+4.5",
+          "spreadHome": "-4.5",
+          "spreadPriceAway": "-115",
+          "spreadPriceHome": "-105",
+          "overUnder": "166.5",
+          "overPrice": "-105",
+          "underPrice": "-115"
+        },
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": "+162",
+          "moneyHome": "-194",
+          "spreadAway": "+4.5",
+          "spreadHome": "-4.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "166.5",
+          "overPrice": "-115",
+          "underPrice": "-105"
+        },
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+4.5",
+          "spreadHome": "-4.5",
+          "spreadPriceAway": "-116",
+          "spreadPriceHome": "-104",
+          "overUnder": "166.5",
+          "overPrice": "-106",
+          "underPrice": "-114"
+        }
+      ]
+    },
+    "NCAAB-401920347": {
+      "provider": "BetMGM",
+      "source": "TheRundown",
+      "moneyAway": "+3000",
+      "moneyHome": "-10000",
+      "spreadAway": "+24.5",
+      "spreadHome": "-24.5",
+      "spreadPriceAway": "-110",
+      "spreadPriceHome": "-110",
+      "overUnder": "135.5",
+      "overPrice": "-115",
+      "underPrice": "-105",
+      "books": [
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": "+3000",
+          "moneyHome": "-10000",
+          "spreadAway": "+24.5",
+          "spreadHome": "-24.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "135.5",
+          "overPrice": "-115",
+          "underPrice": "-105"
+        },
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": "+2400",
+          "moneyHome": "-20000",
+          "spreadAway": "+23.5",
+          "spreadHome": "-23.5",
+          "spreadPriceAway": "-102",
+          "spreadPriceHome": "-120",
+          "overUnder": "135.5",
+          "overPrice": "-115",
+          "underPrice": "-105"
+        },
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+24.5",
+          "spreadHome": "-24.5",
+          "spreadPriceAway": "-108",
+          "spreadPriceHome": "-111",
+          "overUnder": "135.5",
+          "overPrice": "-112",
+          "underPrice": "-108"
+        }
+      ]
+    },
+    "NCAAB-401909781": {
+      "provider": "FanDuel",
+      "source": "TheRundown",
+      "moneyAway": "+3500",
+      "moneyHome": "-30000",
+      "spreadAway": "+29.5",
+      "spreadHome": "-29.5",
+      "spreadPriceAway": "-110",
+      "spreadPriceHome": "-110",
+      "overUnder": "137.5",
+      "overPrice": "-110",
+      "underPrice": "-110",
+      "books": [
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": "+3500",
+          "moneyHome": "-30000",
+          "spreadAway": "+29.5",
+          "spreadHome": "-29.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "137.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        },
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+29.5",
+          "spreadHome": "-29.5",
+          "spreadPriceAway": "-116",
+          "spreadPriceHome": "-104",
+          "overUnder": "137.5",
+          "overPrice": "-111",
+          "underPrice": "-109"
+        },
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+29.5",
+          "spreadHome": "-29.5",
+          "spreadPriceAway": "-115",
+          "spreadPriceHome": "-105",
+          "overUnder": "137.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        }
+      ]
+    },
+    "NCAAB-401920408": {
+      "provider": "FanDuel",
+      "source": "TheRundown",
+      "moneyAway": "+2400",
+      "moneyHome": "-20000",
+      "spreadAway": "+25.5",
+      "spreadHome": "-25.5",
+      "spreadPriceAway": "-110",
+      "spreadPriceHome": "-110",
+      "overUnder": "146.5",
+      "overPrice": "-115",
+      "underPrice": "-105",
+      "books": [
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": "+2400",
+          "moneyHome": "-20000",
+          "spreadAway": "+25.5",
+          "spreadHome": "-25.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "146.5",
+          "overPrice": "-115",
+          "underPrice": "-105"
+        },
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+26.5",
+          "spreadHome": "-26.5",
+          "spreadPriceAway": "-109",
+          "spreadPriceHome": "-111",
+          "overUnder": "146.5",
+          "overPrice": "-108",
+          "underPrice": "-112"
+        },
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+26.5",
+          "spreadHome": "-26.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "146.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        }
+      ]
+    },
+    "NCAAB-401911216": {
+      "provider": "BetMGM",
+      "source": "TheRundown",
+      "moneyAway": "-425",
+      "moneyHome": "+320",
+      "spreadAway": "-8.5",
+      "spreadHome": "+8.5",
+      "spreadPriceAway": "-118",
+      "spreadPriceHome": "-102",
+      "overUnder": "157.5",
+      "overPrice": "-110",
+      "underPrice": "-110",
+      "books": [
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": "-425",
+          "moneyHome": "+320",
+          "spreadAway": "-8.5",
+          "spreadHome": "+8.5",
+          "spreadPriceAway": "-118",
+          "spreadPriceHome": "-102",
+          "overUnder": "157.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        },
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": "-410",
+          "moneyHome": "+320",
+          "spreadAway": "-8.5",
+          "spreadHome": "+8.5",
+          "spreadPriceAway": "-120",
+          "spreadPriceHome": "-102",
+          "overUnder": "155.5",
+          "overPrice": "-115",
+          "underPrice": "-105"
+        },
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "-8.5",
+          "spreadHome": "+8.5",
+          "spreadPriceAway": "-115",
+          "spreadPriceHome": "-105",
+          "overUnder": "157.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        }
+      ]
+    },
+    "NCAAB-401924725": {
+      "provider": "FanDuel",
+      "source": "TheRundown",
+      "moneyAway": "-113",
+      "moneyHome": "-106",
+      "spreadAway": "-1.5",
+      "spreadHome": "+1.5",
+      "spreadPriceAway": "-104",
+      "spreadPriceHome": "-118",
+      "overUnder": "155.5",
+      "overPrice": "-110",
+      "underPrice": "-110",
+      "books": [
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": "-113",
+          "moneyHome": "-106",
+          "spreadAway": "-1.5",
+          "spreadHome": "+1.5",
+          "spreadPriceAway": "-104",
+          "spreadPriceHome": "-118",
+          "overUnder": "155.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        },
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "-1.5",
+          "spreadHome": "+1.5",
+          "spreadPriceAway": "-115",
+          "spreadPriceHome": "-105",
+          "overUnder": "156.5",
+          "overPrice": "-112",
+          "underPrice": "-108"
+        }
+      ]
+    },
+    "NCAAB-401922257": {
+      "provider": "BetMGM",
+      "source": "TheRundown",
+      "moneyAway": "+150",
+      "moneyHome": "-185",
+      "spreadAway": "+4.5",
+      "spreadHome": "-4.5",
+      "spreadPriceAway": "-115",
+      "spreadPriceHome": "-105",
+      "overUnder": "146.5",
+      "overPrice": "-115",
+      "underPrice": "-105",
+      "books": [
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": "+150",
+          "moneyHome": "-185",
+          "spreadAway": "+4.5",
+          "spreadHome": "-4.5",
+          "spreadPriceAway": "-115",
+          "spreadPriceHome": "-105",
+          "overUnder": "146.5",
+          "overPrice": "-115",
+          "underPrice": "-105"
+        }
+      ]
+    },
+    "NCAAB-401924863": {
+      "provider": "BetMGM",
+      "source": "TheRundown",
+      "moneyAway": "+875",
+      "moneyHome": "-1600",
+      "spreadAway": "+15.5",
+      "spreadHome": "-15.5",
+      "spreadPriceAway": "-115",
+      "spreadPriceHome": "-105",
+      "overUnder": "145.5",
+      "overPrice": "-105",
+      "underPrice": "-115",
+      "books": [
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": "+875",
+          "moneyHome": "-1600",
+          "spreadAway": "+15.5",
+          "spreadHome": "-15.5",
+          "spreadPriceAway": "-115",
+          "spreadPriceHome": "-105",
+          "overUnder": "145.5",
+          "overPrice": "-105",
+          "underPrice": "-115"
+        },
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": "+920",
+          "moneyHome": "-1700",
+          "spreadAway": "+15.5",
+          "spreadHome": "-15.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "144.5",
+          "overPrice": "-115",
+          "underPrice": "-105"
+        },
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+14.5",
+          "spreadHome": "-14.5",
+          "spreadPriceAway": "-109",
+          "spreadPriceHome": "-111",
+          "overUnder": "145.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        }
+      ]
+    },
+    "NCAAB-401924943": {
+      "provider": "BetMGM",
+      "source": "TheRundown",
+      "moneyAway": null,
+      "moneyHome": null,
+      "spreadAway": "+7.5",
+      "spreadHome": "-7.5",
+      "spreadPriceAway": "-110",
+      "spreadPriceHome": "-110",
+      "overUnder": null,
+      "overPrice": null,
+      "underPrice": null,
+      "books": [
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+7.5",
+          "spreadHome": "-7.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": null,
+          "overPrice": null,
+          "underPrice": null
+        }
+      ]
+    },
+    "NCAAB-401922518": {
+      "provider": "BetMGM",
+      "source": "TheRundown",
+      "moneyAway": "+155",
+      "moneyHome": "-190",
+      "spreadAway": "+4.5",
+      "spreadHome": "-4.5",
+      "spreadPriceAway": "-110",
+      "spreadPriceHome": "-110",
+      "overUnder": "135.5",
+      "overPrice": "-110",
+      "underPrice": "-110",
+      "books": [
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": "+155",
+          "moneyHome": "-190",
+          "spreadAway": "+4.5",
+          "spreadHome": "-4.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "135.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        },
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": "+158",
+          "moneyHome": "-188",
+          "spreadAway": "+4.5",
+          "spreadHome": "-4.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "135.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        },
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+4.5",
+          "spreadHome": "-4.5",
+          "spreadPriceAway": "-113",
+          "spreadPriceHome": "-107",
+          "overUnder": "135.5",
+          "overPrice": "-113",
+          "underPrice": "-107"
+        }
+      ]
+    },
+    "NCAAB-401906777": {
+      "provider": "BetMGM",
+      "source": "TheRundown",
+      "moneyAway": null,
+      "moneyHome": null,
+      "spreadAway": "+47.5",
+      "spreadHome": "-47.5",
+      "spreadPriceAway": "-110",
+      "spreadPriceHome": "-110",
+      "overUnder": "147.5",
+      "overPrice": "-110",
+      "underPrice": "-110",
+      "books": [
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+47.5",
+          "spreadHome": "-47.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "147.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        }
+      ]
+    },
+    "NCAAB-401909715": {
+      "provider": "FanDuel",
+      "source": "TheRundown",
+      "moneyAway": "+2500",
+      "moneyHome": "-20000",
+      "spreadAway": "+25.5",
+      "spreadHome": "-25.5",
+      "spreadPriceAway": "-110",
+      "spreadPriceHome": "-110",
+      "overUnder": "148.5",
+      "overPrice": "-110",
+      "underPrice": "-110",
+      "books": [
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": "+2500",
+          "moneyHome": "-20000",
+          "spreadAway": "+25.5",
+          "spreadHome": "-25.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "148.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        },
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+25.5",
+          "spreadHome": "-25.5",
+          "spreadPriceAway": "-107",
+          "spreadPriceHome": "-113",
+          "overUnder": "149.5",
+          "overPrice": "-106",
+          "underPrice": "-114"
+        },
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+25.5",
+          "spreadHome": "-25.5",
+          "spreadPriceAway": "-105",
+          "spreadPriceHome": "-115",
+          "overUnder": "149.5",
+          "overPrice": "-105",
+          "underPrice": "-115"
+        }
+      ]
+    },
+    "NCAAB-401906767": {
+      "provider": "DraftKings",
+      "source": "TheRundown",
+      "moneyAway": "-138",
+      "moneyHome": "+115",
+      "spreadAway": "-2.5",
+      "spreadHome": "+2.5",
+      "spreadPriceAway": "-109",
+      "spreadPriceHome": "-111",
+      "overUnder": "155.5",
+      "overPrice": "-107",
+      "underPrice": "-113",
+      "books": [
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": "-138",
+          "moneyHome": "+115",
+          "spreadAway": "-2.5",
+          "spreadHome": "+2.5",
+          "spreadPriceAway": "-109",
+          "spreadPriceHome": "-111",
+          "overUnder": "155.5",
+          "overPrice": "-107",
+          "underPrice": "-113"
+        },
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": "-135",
+          "moneyHome": "+110",
+          "spreadAway": "-2.5",
+          "spreadHome": "+2.5",
+          "spreadPriceAway": "-105",
+          "spreadPriceHome": "-115",
+          "overUnder": "155.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        },
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": "-132",
+          "moneyHome": "+110",
+          "spreadAway": "-2.5",
+          "spreadHome": "+2.5",
+          "spreadPriceAway": "-102",
+          "spreadPriceHome": "-120",
+          "overUnder": "155.5",
+          "overPrice": "-115",
+          "underPrice": "-105"
+        }
+      ]
+    },
+    "NCAAB-401909692": {
+      "provider": "DraftKings",
+      "source": "TheRundown",
+      "moneyAway": "+143",
+      "moneyHome": "-174",
+      "spreadAway": "+3.5",
+      "spreadHome": "-3.5",
+      "spreadPriceAway": "-104",
+      "spreadPriceHome": "-116",
+      "overUnder": "140.5",
+      "overPrice": "-110",
+      "underPrice": "-110",
+      "books": [
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": "+143",
+          "moneyHome": "-174",
+          "spreadAway": "+3.5",
+          "spreadHome": "-3.5",
+          "spreadPriceAway": "-104",
+          "spreadPriceHome": "-116",
+          "overUnder": "140.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        },
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": "+140",
+          "moneyHome": "-170",
+          "spreadAway": "+3.5",
+          "spreadHome": "-3.5",
+          "spreadPriceAway": "-105",
+          "spreadPriceHome": "-115",
+          "overUnder": "140.5",
+          "overPrice": "-115",
+          "underPrice": "-105"
+        },
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": "+134",
+          "moneyHome": "-160",
+          "spreadAway": "+3.5",
+          "spreadHome": "-3.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "141.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        }
+      ]
+    },
+    "NCAAB-401919038": {
+      "provider": "BetMGM",
+      "source": "TheRundown",
+      "moneyAway": null,
+      "moneyHome": "-2500",
+      "spreadAway": null,
+      "spreadHome": null,
+      "spreadPriceAway": null,
+      "spreadPriceHome": null,
+      "overUnder": "144.5",
+      "overPrice": "-105",
+      "underPrice": "-115",
+      "books": [
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": "-2500",
+          "spreadAway": null,
+          "spreadHome": null,
+          "spreadPriceAway": null,
+          "spreadPriceHome": null,
+          "overUnder": "144.5",
+          "overPrice": "-105",
+          "underPrice": "-115"
+        },
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": null,
+          "spreadHome": null,
+          "spreadPriceAway": null,
+          "spreadPriceHome": null,
+          "overUnder": "144.5",
+          "overPrice": "-106",
+          "underPrice": "-114"
+        },
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": null,
+          "spreadHome": null,
+          "spreadPriceAway": null,
+          "spreadPriceHome": null,
+          "overUnder": "144.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        }
+      ]
+    },
+    "NCAAB-401911247": {
+      "provider": "BetMGM",
+      "source": "TheRundown",
+      "moneyAway": null,
+      "moneyHome": "-1000",
+      "spreadAway": null,
+      "spreadHome": null,
+      "spreadPriceAway": null,
+      "spreadPriceHome": null,
+      "overUnder": "147.5",
+      "overPrice": "-105",
+      "underPrice": "-115",
+      "books": [
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": "-1000",
+          "spreadAway": null,
+          "spreadHome": null,
+          "spreadPriceAway": null,
+          "spreadPriceHome": null,
+          "overUnder": "147.5",
+          "overPrice": "-105",
+          "underPrice": "-115"
+        }
+      ]
+    },
+    "NCAAB-401917974": {
+      "provider": "BetMGM",
+      "source": "TheRundown",
+      "moneyAway": "+185",
+      "moneyHome": "-225",
+      "spreadAway": "+5.5",
+      "spreadHome": "-5.5",
+      "spreadPriceAway": "-110",
+      "spreadPriceHome": "-110",
+      "overUnder": null,
+      "overPrice": null,
+      "underPrice": null,
+      "books": [
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": "+185",
+          "moneyHome": "-225",
+          "spreadAway": "+5.5",
+          "spreadHome": "-5.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": null,
+          "overPrice": null,
+          "underPrice": null
+        }
+      ]
+    },
+    "NCAAB-401913103": {
+      "provider": "FanDuel",
+      "source": "TheRundown",
+      "moneyAway": "+3500",
+      "moneyHome": "-30000",
+      "spreadAway": "+27.5",
+      "spreadHome": "-27.5",
+      "spreadPriceAway": "-110",
+      "spreadPriceHome": "-110",
+      "overUnder": "151.5",
+      "overPrice": "-110",
+      "underPrice": "-110",
+      "books": [
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": "+3500",
+          "moneyHome": "-30000",
+          "spreadAway": "+27.5",
+          "spreadHome": "-27.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "151.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        },
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+27.5",
+          "spreadHome": "-27.5",
+          "spreadPriceAway": "-107",
+          "spreadPriceHome": "-113",
+          "overUnder": "150.5",
+          "overPrice": "-116",
+          "underPrice": "-105"
+        },
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+27.5",
+          "spreadHome": "-27.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "151.5",
+          "overPrice": "-105",
+          "underPrice": "-115"
+        }
+      ]
+    },
+    "NCAAB-401928810": {
+      "provider": "BetMGM",
+      "source": "TheRundown",
+      "moneyAway": "+230",
+      "moneyHome": "-295",
+      "spreadAway": "+7.5",
+      "spreadHome": "-7.5",
+      "spreadPriceAway": "-118",
+      "spreadPriceHome": "-102",
+      "overUnder": "143.5",
+      "overPrice": "-115",
+      "underPrice": "-105",
+      "books": [
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": "+230",
+          "moneyHome": "-295",
+          "spreadAway": "+7.5",
+          "spreadHome": "-7.5",
+          "spreadPriceAway": "-118",
+          "spreadPriceHome": "-102",
+          "overUnder": "143.5",
+          "overPrice": "-115",
+          "underPrice": "-105"
+        },
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": "+230",
+          "moneyHome": "-285",
+          "spreadAway": "+7.5",
+          "spreadHome": "-7.5",
+          "spreadPriceAway": "-115",
+          "spreadPriceHome": "-105",
+          "overUnder": "144.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        },
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+6.5",
+          "spreadHome": "-6.5",
+          "spreadPriceAway": "-107",
+          "spreadPriceHome": "-114",
+          "overUnder": "143.5",
+          "overPrice": "-113",
+          "underPrice": "-107"
+        }
+      ]
+    },
+    "NCAAB-401909805": {
+      "provider": "BetMGM",
+      "source": "TheRundown",
+      "moneyAway": "+1200",
+      "moneyHome": "-3000",
+      "spreadAway": "+18.5",
+      "spreadHome": "-18.5",
+      "spreadPriceAway": "-105",
+      "spreadPriceHome": "-115",
+      "overUnder": "154.5",
+      "overPrice": "-110",
+      "underPrice": "-110",
+      "books": [
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": "+1200",
+          "moneyHome": "-3000",
+          "spreadAway": "+18.5",
+          "spreadHome": "-18.5",
+          "spreadPriceAway": "-105",
+          "spreadPriceHome": "-115",
+          "overUnder": "154.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        },
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": "+1280",
+          "moneyHome": "-3000",
+          "spreadAway": "+18.5",
+          "spreadHome": "-18.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "153.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        },
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+18.5",
+          "spreadHome": "-18.5",
+          "spreadPriceAway": "-105",
+          "spreadPriceHome": "-116",
+          "overUnder": "154.5",
+          "overPrice": "-115",
+          "underPrice": "-105"
+        }
+      ]
+    },
+    "NCAAB-401929194": {
+      "provider": "BetMGM",
+      "source": "TheRundown",
+      "moneyAway": "-118",
+      "moneyHome": "-102",
+      "spreadAway": "-1.5",
+      "spreadHome": "+1.5",
+      "spreadPriceAway": "-105",
+      "spreadPriceHome": "-115",
+      "overUnder": "167.5",
+      "overPrice": "-110",
+      "underPrice": "-110",
+      "books": [
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": "-118",
+          "moneyHome": "-102",
+          "spreadAway": "-1.5",
+          "spreadHome": "+1.5",
+          "spreadPriceAway": "-105",
+          "spreadPriceHome": "-115",
+          "overUnder": "167.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        },
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": "-115",
+          "moneyHome": "-104",
+          "spreadAway": "-1.5",
+          "spreadHome": "+1.5",
+          "spreadPriceAway": "-105",
+          "spreadPriceHome": "-115",
+          "overUnder": "167.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        },
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "-1.5",
+          "spreadHome": "+1.5",
+          "spreadPriceAway": "+100",
+          "spreadPriceHome": "-121",
+          "overUnder": "167.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        }
+      ]
+    },
+    "NCAAB-401922517": {
+      "provider": "BetMGM",
+      "source": "TheRundown",
+      "moneyAway": "+260",
+      "moneyHome": "-325",
+      "spreadAway": "+7.5",
+      "spreadHome": "-7.5",
+      "spreadPriceAway": "-110",
+      "spreadPriceHome": "-110",
+      "overUnder": "139.5",
+      "overPrice": "-105",
+      "underPrice": "-115",
+      "books": [
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": "+260",
+          "moneyHome": "-325",
+          "spreadAway": "+7.5",
+          "spreadHome": "-7.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "139.5",
+          "overPrice": "-105",
+          "underPrice": "-115"
+        },
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": "+255",
+          "moneyHome": "-320",
+          "spreadAway": "+7.5",
+          "spreadHome": "-7.5",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
+          "overUnder": "138.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        },
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+7.5",
+          "spreadHome": "-7.5",
+          "spreadPriceAway": "-111",
+          "spreadPriceHome": "-108",
+          "overUnder": "139.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        }
+      ]
+    },
+    "NCAAB-401909748": {
+      "provider": "FanDuel",
+      "source": "TheRundown",
+      "moneyAway": "+3500",
+      "moneyHome": "-30000",
+      "spreadAway": "+27.5",
+      "spreadHome": "-27.5",
+      "spreadPriceAway": "-102",
+      "spreadPriceHome": "-120",
+      "overUnder": "150.5",
+      "overPrice": "-110",
+      "underPrice": "-110",
+      "books": [
+        {
+          "provider": "FanDuel",
+          "source": "TheRundown",
+          "moneyAway": "+3500",
+          "moneyHome": "-30000",
+          "spreadAway": "+27.5",
+          "spreadHome": "-27.5",
+          "spreadPriceAway": "-102",
+          "spreadPriceHome": "-120",
+          "overUnder": "150.5",
+          "overPrice": "-110",
+          "underPrice": "-110"
+        },
+        {
+          "provider": "DraftKings",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+27.5",
+          "spreadHome": "-27.5",
+          "spreadPriceAway": "-109",
+          "spreadPriceHome": "-111",
+          "overUnder": "151.5",
+          "overPrice": "-105",
+          "underPrice": "-115"
+        },
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": "+27.5",
+          "spreadHome": "-27.5",
+          "spreadPriceAway": "-105",
+          "spreadPriceHome": "-115",
+          "overUnder": "150.5",
+          "overPrice": "-115",
+          "underPrice": "-105"
+        }
+      ]
     }
   },
   "stats": {
-    "espnUpcoming": 252,
-    "needsSecondary": 164,
-    "candidates": 5,
-    "queried": 5,
-    "matched": 164,
-    "quoted": 27,
-    "unmatched": 56,
+    "espnUpcoming": 219,
+    "needsSecondary": 140,
+    "candidates": 4,
+    "queried": 4,
+    "matched": 146,
+    "quoted": 36,
+    "unmatched": 29,
     "errors": []
   }
 }
