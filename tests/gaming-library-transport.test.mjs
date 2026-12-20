@@ -164,3 +164,14 @@ test('Termux service wrappers resolve only their own Node descendant and exact e
  assert.equal(serviceRunMatches('cd "$HOME/other"\nexec node hardware-scoped-bridge-start.mjs',h,p),false);
  assert.equal(serviceRunMatches('exec node arbitrary.mjs '+entry,h,p),false);
 });
+
+test('observed Termux service identity works with a different installed Node binary',async()=>{
+ const {verifyManagedCompanionPid}=await import('../scripts/install-gaming-library-expansion.mjs');
+ const h='/data/data/com.termux/files/home',base=h+'/mcsb-companion-v2';
+ const mock={run:async(cmd,args)=>{assert.deepEqual(args,['-A','-o','pid,ppid']);return {stdout:'PID PPID\n9223 28778\n'}},
+  read:async path=>{assert.equal(path,'/proc/9223/cmdline');return ['node','--env-file=.env.local','hardware-scoped-bridge-start.mjs',''].join('\0')},
+  link:async path=>{assert.equal(path,'/proc/9223/cwd');return base},
+  canonical:async path=>path.endsWith('/exe')?'/different/previous/bin/node':path};
+ await verifyManagedCompanionPid(9223,h,mock);
+ await assert.rejects(verifyManagedCompanionPid(9223,h,{...mock,link:async()=>h+'/another-companion'}),/not the expected/);
+});

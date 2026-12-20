@@ -67,7 +67,7 @@ export function managedProcessCandidates(pid,table){
 export function companionEntryArgument(argv){
  for(let i=1;i<argv.length;i++){
   const a=argv[i];
-  if(['--env-file','--env-file-if-exists','--require','--import','--loader','-r'].includes(a)){i++;continue}
+  if(['--env-file','--env-file-if-exists','--require','--import','--loader','--experimental-config-file','--conditions','-r','-C'].includes(a)){i++;continue}
   if(['-e','--eval','-p','--print','--test','--check'].includes(a)||/^--(?:eval|print)=/.test(a))return null;
   if(a==='--')return argv[i+1]||null;
   if(a.startsWith('-'))continue;
@@ -93,23 +93,25 @@ export function serviceRunMatches(source,home,prefix){
 }
 export async function verifyManagedCompanionPid(pid,home,{run=exec,read=readFile,link=readlink,canonical=realpath}={}){
  const base=join(home,'mcsb-companion-v2'),expected=await canonical(join(base,'hardware-scoped-bridge-start.mjs')),node=await canonical(process.execPath);
- let table='';try{table=(await run('ps',['-A','-o','PID,PPID'],{timeout:4000,maxBuffer:262144})).stdout}catch{}
+ let table='';try{table=(await run('ps',['-A','-o','pid,ppid'],{timeout:4000,maxBuffer:262144})).stdout}catch{}
  let readable=0,nodeRead=0;
  for(const candidate of managedProcessCandidates(pid,table)){
   try{
    const proc='/proc/'+candidate;
    const argv=(await read(join(proc,'cmdline'),'utf8')).split('\0').filter(Boolean);if(!argv.length)continue;
    readable++;
-   // Termux/Android may hide /proc/exe. In that case retain the exact
-   // entrypoint check and require a normal Node argv[0] inside the service tree.
+   // Termux may keep a prior Node binary running after a package update.
+   // The service PID, Node argv[0], cwd and exact script identify the target
+   // even when its runtime binary revision differs from this installer.
    const exe=await canonical(join(proc,'exe')).catch(()=>null);
-   const argvNode=basename(argv[0])===basename(node)||(isAbsolute(argv[0])&&await canonical(argv[0]).catch(()=>null)===node);
-   if(exe?exe!==node:!argvNode)continue;
+   const argvNode=['node','nodejs',basename(node)].includes(basename(argv[0]))||(isAbsolute(argv[0])&&await canonical(argv[0]).catch(()=>null)===node);
+   if(exe!==node&&!argvNode)continue;
    nodeRead++;
    const entry=companionEntryArgument(argv);if(!entry)continue;
    const cwd=isAbsolute(entry)?null:await link(join(proc,'cwd')).catch(()=>null);
    if(!isAbsolute(entry)&&!cwd)continue;
-   if(await canonical(isAbsolute(entry)?entry:resolve(cwd,entry))===expected)return;
+   const candidateEntry=isAbsolute(entry)?entry:resolve(cwd,entry);
+   if(candidateEntry===join(base,'hardware-scoped-bridge-start.mjs')||await canonical(candidateEntry)===expected)return;
   }catch{}
  }
  const termux=process.env.PREFIX,dirs=[process.env.SVDIR,termux&&join(termux,'var','service')].filter(d=>typeof d==='string'&&isAbsolute(d));
