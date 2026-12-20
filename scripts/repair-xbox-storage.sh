@@ -22,7 +22,7 @@ backup="$(mktemp -d "$HOME/.mcsb-activity-backup.XXXXXX")"
 changed=false
 cleanup(){ if [ "$changed" = true ]; then for file in hardware-xbox-network.mjs hardware-xbox-network-adapter.mjs hardware-device-handler.mjs hardware-device-listener.mjs; do cp "$backup/$file" "$file"; done; fi; rm -rf -- "$stage"; }
 trap cleanup EXIT
-source_base="https://raw.githubusercontent.com/Broncos5523/left-right-/5ba5b7fb27d8db7ed6e3018be5f06141e95a9fa3"
+source_base="https://raw.githubusercontent.com/Broncos5523/left-right-/29852fac017dad49af5cce01f4ab465a95855427"
 echo "Downloading and verifying the Xbox storage update..."
 for file in hardware-xbox-network.mjs hardware-xbox-network-adapter.mjs hardware-device-handler.mjs hardware-device-listener.mjs; do
  cp "$file" "$backup/$file"
@@ -30,7 +30,7 @@ for file in hardware-xbox-network.mjs hardware-xbox-network-adapter.mjs hardware
  node --check "$stage/$file"
 done
 (cd "$stage" && sha256sum --check --status <<'CHECKSUMS'
-8cb0ebd3b120758312a0680c2545487cd1a70b41f0afceffd6f25e3f85b7c954  hardware-xbox-network.mjs
+f4c7b3df2f520a3d5df6154b3941bc101fa26fa37f3cc288778b38f0e6cadbe7  hardware-xbox-network.mjs
 253470085f5aa982509a6ab24745c972ddb27b2070f265f29369ae8423afc1ab  hardware-xbox-network-adapter.mjs
 02c61d4ec8eef1fd3a447764cf583e41af5b716c6d587e5fb54501cca6cc18a9  hardware-device-handler.mjs
 66021d90de76201fd5d2e77dfcd4b8a0422b72da405a00d967f07e2df7d84808  hardware-device-listener.mjs
