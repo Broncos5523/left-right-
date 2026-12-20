@@ -1,3 +1,5 @@
+import {executeSideTVCommand} from './hardware-side-tv-adapter.mjs';
+import {executePlayStationTVScene} from './hardware-side-tv-control.mjs';
 // Confirmed scene subset, using the original local bridge endpoint mappings.
 // No invented main-TV input switching or Xbox app launches.
 import {launchInstalledRokuApp} from './hardware-roku-apps.mjs';
@@ -9,6 +11,7 @@ const xboxScenes=new Set(['xbox-and-chill','nba-2k27','play-madden','gta6','watc
 import {sceneIds,validateRequest} from './hardware-scene-protocol.mjs';
 export function sceneSteps(scene){
  if(!sceneIds.includes(scene))throw Error('Unsupported scene');
+ if(scene==='playstation-5')return [];
  const step=(label,path,body)=>({label,path,body});
  const sound=step('Soundbar','/command',{command:['game-time','nfl-game-day','first-amendment-audits'].includes(scene)?'InputHdmi2':'InputHdmi3'});
  if(!['game-time','nfl-game-day'].includes(scene))return [sound];
@@ -19,13 +22,19 @@ export function sceneSteps(scene){
  step('Right 19 GLANCE','/roku',{device:'right19',app:'glance'}),
  step('Right 65','/roku',{device:'right65',app:scene==='nfl-game-day'?'youtube':'xfinity'})];
 }
-export async function executeSceneRequest(request,{uid,now=Date.now(),seen,token,fetcher=fetch,xboxEnabled=false,xboxExecutor=executeXboxCommand}){
+export async function executeSceneRequest(request,{uid,now=Date.now(),seen,token,fetcher=fetch,xboxEnabled=false,xboxExecutor=executeXboxCommand,sideTVEnabled=false,roomScenesEnabled=true,sideTVExecutor=executeSideTVCommand}){
  if(!validateRequest(request,uid,now))throw Error('Invalid or expired scene request');
  if(!(seen instanceof Map))throw Error('Replay protection required');
- if(!/^[0-9a-f]{32}$/.test(token||''))throw Error('Local Harmony adapter disabled');
+ if(request.scene!=='playstation-5'&&!roomScenesEnabled)throw Error('Room scenes are not enabled');
+ if(request.scene!=='playstation-5'&&!/^[0-9a-f]{32}$/.test(token||''))throw Error('Local Harmony adapter disabled');
  for(const [id,expiry] of seen)if(expiry<=now)seen.delete(id);
  if(seen.has(request.id))throw Error('Duplicate scene request');
  seen.set(request.id,request.expiresAt);
+ if(request.scene==='playstation-5'){
+  if(!sideTVEnabled)throw Error('Side TV control is not enabled');
+  const result=await executePlayStationTVScene({tv:key=>sideTVExecutor(key,{enabled:true})});
+  return {...result,id:request.id};
+ }
  const steps=[];
  for(const step of sceneSteps(request.scene)){
   try{

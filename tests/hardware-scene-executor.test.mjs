@@ -10,9 +10,10 @@ function rokuResponse(url,opts){
  assert.match(url,/^http:\/\/192\.168\.4\.(39|43|44):8060\/launch\/(883742|123132|837)$/);
  assert.equal(opts.method,'POST');assert.equal(opts.headers?.Authorization,undefined);return {ok:true};
 }
-test('all eight scenes use only confirmed mappings',()=>{
- assert.equal(sceneIds.length,8);
- for(const scene of sceneIds){
+test('existing room scenes use only confirmed mappings',()=>{
+ assert.equal(sceneIds.length,9);
+ assert.deepEqual(sceneSteps('playstation-5'),[]);
+ for(const scene of sceneIds.filter(id=>id!=='playstation-5')){
   const steps=sceneSteps(scene);
   assert.equal(steps[0].body.command,['game-time','nfl-game-day','first-amendment-audits'].includes(scene)?'InputHdmi2':'InputHdmi3');
   assert.equal(steps.length,['game-time','nfl-game-day'].includes(scene)?6:1);
@@ -40,7 +41,21 @@ test('a failed step is explicit and remaining mapped steps still execute',async(
 });
 
 test('only Xbox scenes send network wake, never automatic power off',async()=>{
- for(const scene of sceneIds){const commands=[];const receipt=await executeSceneRequest(makeRequest(scene,uid,now,id),{uid,now,token,seen:new Map(),xboxEnabled:true,xboxExecutor:async(key)=>{commands.push(key);return {status:'accepted'}},fetcher:async(url,opts)=>url.includes(':8060/')?rokuResponse(url,opts):({ok:true,json:async()=>({accepted:true,onn:{launchSent:true},message:'ack'})})});const gaming=['xbox-and-chill','nba-2k27','play-madden','gta6','watch-wwe'].includes(scene);const product={'nba-2k27':'9N3D82TFF6C4','play-madden':'9NJ6F163VF8C','gta6':'9NL3WWNZLZZN'}[scene];assert.deepEqual(commands,gaming?[product?'WakeLaunch:'+product:'PowerOn']:[]);assert.equal(receipt.steps.some(s=>s.label===(product?'Xbox Network Game Launch':'Xbox Network Power On')),gaming);}
+ for(const scene of sceneIds.filter(id=>id!=='playstation-5')){const commands=[];const receipt=await executeSceneRequest(makeRequest(scene,uid,now,id),{uid,now,token,seen:new Map(),xboxEnabled:true,xboxExecutor:async(key)=>{commands.push(key);return {status:'accepted'}},fetcher:async(url,opts)=>url.includes(':8060/')?rokuResponse(url,opts):({ok:true,json:async()=>({accepted:true,onn:{launchSent:true},message:'ack'})})});const gaming=['xbox-and-chill','nba-2k27','play-madden','gta6','watch-wwe'].includes(scene);const product={'nba-2k27':'9N3D82TFF6C4','play-madden':'9NJ6F163VF8C','gta6':'9NL3WWNZLZZN'}[scene];assert.deepEqual(commands,gaming?[product?'WakeLaunch:'+product:'PowerOn']:[]);assert.equal(receipt.steps.some(s=>s.label===(product?'Xbox Network Game Launch':'Xbox Network Power On')),gaming);}
 });
 
 test('Game Time launches only the confirmed direct Roku apps',async()=>{const launches=[];const receipt=await executeSceneRequest(makeRequest('game-time',uid,now,id),{uid,now,token,seen:new Map(),fetcher:async(url,opts)=>{if(url.includes(':8060/')){if(url.includes('/launch/'))launches.push(url);return rokuResponse(url,opts)}return {ok:true,json:async()=>({accepted:true,onn:{launchSent:true},message:'ack'})}}});assert.equal(receipt.status,'partial');assert.deepEqual(launches,['http://192.168.4.43:8060/launch/883742','http://192.168.4.44:8060/launch/883742','http://192.168.4.39:8060/launch/123132']);});
+
+
+test('PS5 scene requires opt-in and never invokes room, Xbox, Roku or Harmony routes',async()=>{
+ const request=makeRequest('playstation-5',uid,now,id),calls=[];
+ const options={uid,now,seen:new Map(),sideTVEnabled:true,sideTVExecutor:async(key,{enabled})=>{assert.equal(enabled,true);calls.push(key);return {status:'accepted',verified:true}},fetcher:async()=>{throw Error('Unexpected room command')},xboxExecutor:async()=>{throw Error('Unexpected Xbox command')}};
+ const result=await executeSceneRequest(request,options);assert.deepEqual(calls,['PowerOn','InputHdmi2']);assert.equal(result.status,'partial');assert.equal(result.id,id);assert.ok(result.steps.every(s=>s.device==='side-65'));
+ await assert.rejects(executeSceneRequest(request,{...options,seen:new Map(),sideTVEnabled:false}),/not enabled/);
+ await assert.rejects(executeSceneRequest(request,options),/Duplicate/);
+});
+
+
+test('enabling only side TV cannot enable previously disabled room scenes',async()=>{
+ await assert.rejects(executeSceneRequest(makeRequest('game-time',uid,now,id),{uid,now,token,seen:new Map(),sideTVEnabled:true,roomScenesEnabled:false,fetcher:async()=>{throw Error('Must not send a room command')}}),/Room scenes are not enabled/);
+});

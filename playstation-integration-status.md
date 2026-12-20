@@ -30,3 +30,14 @@ Private backup: `~/mcsb-companion-v2/backup-before-ps5/dashboard-<timestamp>/`. 
 `node --test tests/playstation-integration.test.mjs tests/gaming-activity.test.mjs tests/hardware-device-protocol.test.mjs tests/hardware-xbox-network-adapter.test.mjs tests/hardware-scene-executor.test.mjs`
 
 These cover the exact snapshot schema, trophy conversion, title art identity, secret filtering, unknown power, stale activity, failed publication and publisher shutdown, alongside existing Xbox/device/scene regressions. Live account delivery and physical TV controls remain separate acceptance steps.
+
+
+## Side TV control and isolated scene
+
+The user verified authenticated TV reads, console-on state, and direct HDMI 2 read-back on 2026-12-20. HDMI selection uses the input list's canonical `hdmi2` identifier; the display label `HDMI-2` is rejected by this TV. The `ENABLED: "FALSE"` metadata is not treated as proof that canonical input selection is unsupported.
+
+The dashboard now adds a dedicated PlayStation 5 scene and independent side TV on/off/HDMI 1/HDMI 2 buttons below the existing dashboard. The scene travels through the existing scene queue as `playstation-5`; it returns before all room-wide Harmony, Roku, Xbox, boards and lighting execution. The dedicated companion flag `MANCAVE_ENABLE_SIDE_TV=1` gates both queue handlers. New controls remain disabled until the enabled companion heartbeat is observed. PS5 remote wake remains manual, and the scene result is explicitly partial.
+
+Activation requires the narrow Firebase migration `publish-ps5-rules-cloudshell.py`, followed by `scripts/install-ps5-tv-controls.mjs <pinned-commit>` on Termux. The migration changes only three validation strings within the uniquely identified existing explicit owner scope. Ownership/authentication grants and unrelated commands remain unchanged. It backs up live rules and verifies the published result. The installer backs up shared companion files, patches existing startup while preserving Xbox/Harmony configuration, validates staged imports with a read-only scope preflight and restarts only the existing companion. No new listener or server is created.
+
+Cold-TV wake, power-off and physical selection of HDMI 1 still need the final consolidated acceptance review. Harmony Elite activity mapping remains outside this change.

@@ -1,5 +1,5 @@
 import {db,auth,ref,set,onValue,onAuthStateChanged} from './firebase.js';
-import {makeDeviceRequest,isLocalDeviceCommand,isXboxCommand} from './hardware-device-protocol.mjs?v=upper-samsung-r2';
+import {makeDeviceRequest,isLocalDeviceCommand,isXboxCommand,isSideTVCommand} from './hardware-device-protocol.mjs?v=side-tv-1';
 import {awaitHardwareReady} from './hardware-client-readiness.mjs?v=20261214-ready';
 let heartbeatUid=null,heartbeat=null,offset=null,connected=false,unsubscribe=()=>{},busy=false;
 onValue(ref(db,'.info/serverTimeOffset'),s=>{offset=Number.isFinite(s.val())?s.val():null},()=>{offset=null});
@@ -14,6 +14,7 @@ export async function request(device,key){
  const ready=await awaitHardwareReady({uid:user.uid,read:()=>({user:auth.currentUser,heartbeat,heartbeatUid,offset,connected})});
  if(isLocalDeviceCommand(device,key)&&ready.heartbeat.localHarmony!==true)throw Error('Native Harmony commands are not enabled on the local bridge');
  if(isXboxCommand(device,key)&&ready.heartbeat.xboxNetwork!==true)throw Error('Xbox Network control is not enabled on the hardware companion');
+ if(isSideTVCommand(device,key)&&ready.heartbeat.sideTV!==true)throw Error('Install the side TV companion update first');
  const id=crypto.randomUUID(),value=makeDeviceRequest(device,key,user.uid,ready.now,id);
  try{await set(ref(db,'hardwareDevices/'+user.uid+'/requests/'+id),value)}catch(e){if(/permission.denied|permission_denied/i.test(String(e.code||'')+' '+String(e.message||'')))throw Error('Firebase rejected '+device+' '+key+' request — no command submitted. Check published device/key rules.');throw e}
  return id;

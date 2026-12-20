@@ -26,3 +26,11 @@ test('local queue opt-in and cached receipt prevent duplicate Harmony actions',a
  const handler=createDeviceHandler({...opts,localToken:'a'.repeat(32),writeReceipt:async(id,value)=>{assert.equal(value.status,'accepted');assert.equal(value.verified,false);if(++writes===1)throw Error('storage unavailable')}});
  await assert.rejects(handler(id,sound),/storage unavailable/);await handler(id,sound);assert.equal(calls,1);
 });
+
+test('side TV queue is opt-in, isolated and caches acknowledged physical commands',async()=>{
+ const value=makeDeviceRequest('side-65','InputHdmi2',uid,now,id);let called=0;
+ const options={uid,addresses:{},clock:()=>now,writeReceipt:async()=>{},removeRequest:async()=>{},sideTVExecutor:async key=>{called++;assert.equal(key,'InputHdmi2');return {status:'accepted',verified:true,input:'HDMI-2'}}};
+ const disabled=await createDeviceHandler(options)(id,value);assert.equal(disabled,undefined);assert.equal(called,0);
+ const handler=createDeviceHandler({...options,sideTVEnabled:true});await handler(id,value);await handler(id,value);assert.equal(called,1);
+ assert.throws(()=>makeDeviceRequest('side-65','Launch:1',uid,now,id));
+});

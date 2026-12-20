@@ -1,5 +1,5 @@
 import {db,auth,ref,set,onValue,onAuthStateChanged} from './firebase.js';
-import {makeRequest} from './hardware-scene-protocol.mjs';
+import {makeRequest} from './hardware-scene-protocol.mjs?v=side-tv-1';
 import {awaitHardwareReady} from './hardware-client-readiness.mjs?v=20261214-ready';
 let heartbeatUid=null,heartbeat=null,offset=null,connected=false,unsubscribe=()=>{},busy=false;
 onValue(ref(db,'.info/connected'),s=>{connected=s.val()===true},()=>{connected=false});
@@ -12,6 +12,8 @@ export async function request(scene){
  busy=true;
  try{
  const ready=await awaitHardwareReady({uid:user.uid,read:()=>({user:auth.currentUser,heartbeat,heartbeatUid,offset,connected})});
+ if(scene!=='playstation-5'&&ready.heartbeat.roomScenes===false)throw Error('Room scenes are not enabled on this companion');
+ if(scene==='playstation-5'&&ready.heartbeat.sideTV!==true)throw Error('Install the side TV companion update first');
  const id=crypto.randomUUID(),value=makeRequest(scene,user.uid,ready.now,id);
  await set(ref(db,'hardwareScenes/'+user.uid+'/request'),value);
  return id;

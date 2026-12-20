@@ -1,4 +1,4 @@
-export const sceneIds=Object.freeze(['game-time','nfl-game-day','xbox-and-chill','nba-2k27','play-madden','gta6','watch-wwe','first-amendment-audits']);
+export const sceneIds=Object.freeze(['playstation-5','game-time','nfl-game-day','xbox-and-chill','nba-2k27','play-madden','gta6','watch-wwe','first-amendment-audits']);
 export function makeRequest(scene,uid,now,id){
  if(!sceneIds.includes(scene)||typeof uid!=='string'||!uid||!Number.isSafeInteger(now)||!/^[-a-zA-Z0-9]{16,80}$/.test(id))throw Error('Invalid scene request');
  return {version:1,id,scene,uid,issuedAt:now,expiresAt:now+30000};

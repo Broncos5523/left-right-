@@ -13,7 +13,7 @@
           ".write": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider !== 'anonymous' && newData.exists() && (!data.exists() || data.child('expiresAt').val() <= now)",
           ".validate": "newData.hasChildren(['version','id','scene','uid','issuedAt','expiresAt']) && newData.child('version').val() === 1 && newData.child('uid').val() === $uid && newData.child('id').isString() && newData.child('id').val().matches(/^[-a-zA-Z0-9]{16,80}$/) && newData.child('issuedAt').isNumber() && newData.child('issuedAt').val() <= now + 2000 && newData.child('expiresAt').val() === newData.child('issuedAt').val() + 30000 && newData.child('expiresAt').val() > now",
           "scene": {
-            ".validate": "newData.isString() && newData.val().matches(/^(game-time|nfl-game-day|xbox-and-chill|nba-2k27|play-madden|gta6|watch-wwe|first-amendment-audits)$/)"
+            ".validate": "newData.isString() && newData.val().matches(/^(playstation-5|game-time|nfl-game-day|xbox-and-chill|nba-2k27|play-madden|gta6|watch-wwe|first-amendment-audits)$/)"
           },
           "version": {},
           "id": {},
