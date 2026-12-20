@@ -1,8 +1,8 @@
 // Branch-only gaming library installer. Downloads pinned, checksum-verified modules.
 import {readFile,writeFile,mkdir,copyFile,rename,stat,mkdtemp,rm} from 'node:fs/promises';
-import {homedir} from 'node:os';import {join,resolve} from 'node:path';
+import {homedir,tmpdir} from 'node:os';import {join,resolve} from 'node:path';
 import {execFile,spawn} from 'node:child_process';import {promisify} from 'node:util';
-import {createHash} from 'node:crypto';import {pathToFileURL} from 'node:url';
+import {createHash} from 'node:crypto';import {createRequire} from 'node:module';import {pathToFileURL} from 'node:url';
 const exec=promisify(execFile);
 const files={
  'playstation-library-reader.mjs':'77499581a401914cceee057089925932b4bc528fa3c363fa7576958cf4770430',
@@ -24,22 +24,52 @@ export function addLibraryReader(source){
  const offset=markers[0].index;
  return "import {enrichPlayStationSnapshot} from './playstation-library-reader.mjs';\n"+source.slice(0,offset)+hook+'\n'+source.slice(offset);
 }
+// Only compatibility flags and aggregate counts leave this check. The installed
+// snapshot script is not executed, and stored authentication files are not read.
+export async function readGamingReadiness({home=homedir(),now=Date.now()}={}){
+ const ps=join(home,'mcsb-playstation'),bridge=join(home,'mcsb-companion-v2');
+ const exists=async file=>{try{return (await stat(file)).isFile()}catch{return false}};
+ const state=['ready','partial','stale','unavailable'];
+ let snapshot,client=null;
+ try{const path=join(ps,'snapshot.json');if((await stat(path)).size<=2e6)snapshot=JSON.parse(await readFile(path,'utf8'))}catch{}
+ try{
+  const path=createRequire(join(ps,'snapshot.mjs')).resolve('psn-api');
+  client=await import(pathToFileURL(path).href);
+ }catch{}
+ const supports=fn=>typeof client?.[fn]==='function'||typeof client?.default?.[fn]==='function';
+ const library={};
+ for(const key of ['installed','owned','plus','played']){
+  const row=snapshot?.extended?.[key],status=state.includes(row?.status)?row.status:'not-observed';
+  const observed=Number.isSafeInteger(row?.observedAt)&&row.observedAt<=now+5000;
+  library[key]={status:status==='ready'&&!observed?'stale':status,count:Array.isArray(row?.games)&&status!=='unavailable'?row.games.length:null};
+ }
+ const age=Number.isSafeInteger(snapshot?.observedAt)&&snapshot.observedAt>0?now-snapshot.observedAt:NaN;
+ return {
+  nodeMajor:Number(process.versions.node.split('.')[0]),
+  companionEntry:await exists(join(bridge,'hardware-scoped-bridge-start.mjs')),
+  xboxSetupFilesPresent:await exists(join(home,'.mcsb-xbox-node','tokens.json'))&&await exists(join(home,'.mcsb-xbox-node','console.json')),
+  psnClient:{played:supports('getUserPlayedGames'),trophies:supports('getUserTrophiesForSpecificTitle')},
+  cachedPlayStationSnapshot:Number.isFinite(age)&&age>=-5000?(age<120000?'recent':'older'):'not-observed',
+  library
+ };
+}
 export async function installGamingLibraries({revision,apply=false,home=homedir(),fetcher=fetch,run=exec,log=console.log}={}){
  if(!/^[a-f0-9]{40}$/.test(revision||''))throw Error('Pinned release required');
  const ps=join(home,'mcsb-playstation'),companion=join(home,'mcsb-companion-v2'),snapshotPath=join(ps,'snapshot.mjs');
  await stat(join(companion,'.env.local'));await stat(join(ps,'node_modules','psn-api'));const source=await readFile(snapshotPath,'utf8'),patched=addLibraryReader(source);
- const stage=await mkdtemp(join(companion,'.ps5-libraries-'));let backup,changed=false;
+ const stage=await mkdtemp(join(apply?companion:tmpdir(),'mcsb-gaming-check-'));let backup,changed=false;
  const targets=[['playstation-played-library.mjs',join(ps,'playstation-played-library.mjs')],['hardware-xbox-network.mjs',join(companion,'hardware-xbox-network.mjs')],['hardware-xbox-network-adapter.mjs',join(companion,'hardware-xbox-network-adapter.mjs')],['playstation-library-reader.mjs',join(ps,'playstation-library-reader.mjs')],['playstation-snapshot.mjs',join(ps,'playstation-snapshot.mjs')],['playstation-snapshot.mjs',join(companion,'playstation-snapshot.mjs')],['scripts/repair-gaming-companion.mjs',join(home,'mcsb-repair-gaming.mjs')]];
  const originals=new Map();
  try{
-  for(const [file,hash] of Object.entries(files)){
-   const response=await fetcher('https://raw.githubusercontent.com/Broncos5523/left-right-/'+revision+'/'+file,{signal:AbortSignal.timeout(30000)});if(!response.ok)throw Error('Library update download failed');
+  const downloads=await Promise.allSettled(Object.entries(files).map(async ([file,hash])=>{
+   const response=await fetcher('https://raw.githubusercontent.com/Broncos5523/left-right-/'+revision+'/'+file,{redirect:'error',signal:AbortSignal.timeout(20000)});if(!response.ok)throw Error('Library update download failed');
    const text=await response.text();if(createHash('sha256').update(text).digest('hex')!==hash)throw Error('Library update integrity check failed');
    const target=join(stage,file.split('/').at(-1));await writeFile(target,text,{mode:0o600});await run(process.execPath,['--check',target]);
-  }
+  }));
+  const failure=downloads.find(item=>item.status==='rejected');if(failure)throw failure.reason;
   await writeFile(join(stage,'snapshot-check.mjs'),patched,{mode:0o600});await run(process.execPath,['--check',join(stage,'snapshot-check.mjs')]);
   for(const [file,known] of Object.entries(knownXboxModules)){const actual=createHash('sha256').update(await readFile(join(companion,file))).digest('hex');if(actual!==files[file]&&!known.includes(actual))throw Error('Existing Xbox module differs from the validated versions. Nothing changed.');}
-  if(!apply){log('Pinned files and existing PlayStation snapshot hook passed preflight. No installed files changed.');return {applied:false}}
+  if(!apply){const readiness=await readGamingReadiness({home});log('Gaming branch files and local module compatibility passed. No installed files changed.');log(JSON.stringify(readiness));return {applied:false,readiness}}
   backup=join(companion,'backup-before-ps5','gaming-libraries-'+Date.now());await mkdir(backup,{recursive:true,mode:0o700});
   await copyFile(snapshotPath,join(backup,'snapshot.mjs'));originals.set(snapshotPath,source);
   for(const [index,[file,target]] of targets.entries()){

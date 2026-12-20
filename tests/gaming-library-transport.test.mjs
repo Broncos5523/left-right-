@@ -63,7 +63,7 @@ async function fixtureHome(fn){
 }
 test('installer preflight preserves files and rejects a different Xbox installation',async()=>fixtureHome(async d=>{
  const opts={revision:rev,home:d.home,fetcher:d.fetcher,log:()=>{}};
- assert.deepEqual(await installGamingLibraries(opts),{applied:false});
+ const result=await installGamingLibraries(opts);assert.equal(result.applied,false);assert.equal(result.readiness.cachedPlayStationSnapshot,'not-observed');
  assert.equal(await readFile(d.snapshot,'utf8'),d.source);await assert.rejects(access(d.newReader),{code:'ENOENT'});
  await writeFile(join(d.bridge,'hardware-xbox-network.mjs'),'// customized installation\n');
  await assert.rejects(installGamingLibraries({...opts,apply:true}),/differs from the validated versions/);
@@ -115,3 +115,17 @@ test('Game Pass compatibility and cross-generation grouping are from exact Store
  assert.equal(browseGames(games,{platform:'Xbox One'}).length,1);
  assert.equal(groupGameEditions(games,{preferExact:true}).length,2);
 });
+
+test('host readiness reads availability only, never prints account or auth content',async()=>fixtureHome(async d=>{
+ const {readGamingReadiness}=await import('../scripts/install-gaming-library-expansion.mjs');
+ await writeFile(join(d.bridge,'hardware-scoped-bridge-start.mjs'),'throw Error("should not execute")');
+ await mkdir(join(d.home,'.mcsb-xbox-node'));
+ for(const f of ['tokens.json','console.json'])await writeFile(join(d.home,'.mcsb-xbox-node',f),'private-marker');
+ await writeFile(join(d.ps,'node_modules','psn-api','package.json'),JSON.stringify({main:'index.cjs'}));
+ await writeFile(join(d.ps,'node_modules','psn-api','index.cjs'),'exports.getUserPlayedGames=()=>{}; exports.getUserTrophiesForSpecificTitle=()=>{};');
+ const now=Date.now();
+ await writeFile(join(d.ps,'snapshot.json'),JSON.stringify({observedAt:now,profile:{onlineId:'private-marker'},extended:{installed:{status:'ready',observedAt:now,games:[{name:'private-marker'}]}}}));
+ const v=await readGamingReadiness({home:d.home,now});assert.equal(v.companionEntry,true);assert.equal(v.xboxSetupFilesPresent,true);
+ assert.deepEqual(v.psnClient,{played:true,trophies:true});assert.equal(v.cachedPlayStationSnapshot,'recent');
+ assert.deepEqual(v.library.installed,{status:'ready',count:1});assert.ok(!JSON.stringify(v).includes('private-marker'));
+}));
