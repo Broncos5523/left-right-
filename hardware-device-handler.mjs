@@ -3,12 +3,15 @@ import {validateDeviceRequest,isLocalDeviceCommand,isXboxCommand} from './hardwa
 import {executeXboxCommand} from './hardware-xbox-network-adapter.mjs';
 import {executeLocalCommand} from './hardware-local-command-adapter.mjs';
 // Adapter for an authenticated local bridge. Storage methods must be scoped to uid.
-export function createDeviceHandler({uid,addresses,writeReceipt,removeRequest,fetcher=fetch,clock=Date.now,localToken,xboxEnabled=false,xboxExecutor=executeXboxCommand}){
+export function createDeviceHandler({uid,addresses,writeReceipt,removeRequest,readReceipt=async()=>null,fetcher=fetch,clock=Date.now,localToken,xboxEnabled=false,xboxExecutor=executeXboxCommand}){
  const seen=new Map(),pending=new Set(),receipts=new Map();
  return async function handle(id,request){
   if(!/^[-a-zA-Z0-9]{16,80}$/.test(id)||request?.id!==id||pending.has(id))return;
   pending.add(id);
   try{
+   // Retained queue records must never replay a command or overwrite its outcome.
+   const saved=await readReceipt(id);
+   if(saved?.id===id&&['accepted','rejected'].includes(saved.status))return saved;
    for(const [key,value] of receipts)if(value.at<clock()-60000)receipts.delete(key);
    let receipt=receipts.get(id);
    if(!receipt){
