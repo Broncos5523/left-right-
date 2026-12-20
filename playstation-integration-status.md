@@ -46,3 +46,15 @@ Cold-TV wake, power-off and physical selection of HDMI 1 still need the final co
 ## Gaming runtime recovery
 
 The Home scene now uses an explicit PlayStation brand SVG image. `scripts/repair-gaming-companion.mjs` restores and persists Xbox Network, PlayStation polling and side-TV enable flags without replacing authentication or console modules. It identifies actual scoped-companion Node entry points beneath the existing user's home, compares owner/bridge/database and private configuration, preserves active room features, performs the existing read-only Firebase scope preflight and restarts verified same-account copies as one. Different accounts and other service entry points are excluded. The private environment backup remains in `backup-before-ps5`.
+
+## PSN library expansion
+
+The read-only `playstation-library-reader.mjs` reuses the snapshot's existing access token. It queries `getPurchasedGameList` separately for explicit `NONE` and `PS_PLUS` memberships, paginates up to 1,200 results with repeated-page protection, and deduplicates title/platform pairs. Owned means the digital non-Plus library returned by Sony; disc-only ownership is not inferred. Plus means claimed/account-linked entitlements, not the entire Extra/Premium catalogue.
+
+`getUserDevices` queries installation details, selecting only the exact PS5-095 name/platform. Only title names, IDs, art, platform and installation sizes are retained. DUIDs, entitlement IDs and tokens are discarded. Where all installed sizes are returned, the panel shows their sum as **Installed titles**, explicitly excluding total capacity/free space. It never represents this sum as console used storage. Full capacity/free-space retrieval remains unestablished.
+
+Libraries refresh hourly; installations every two minutes. A failed fetch preserves previously checked results with a stale label, and backs off for five minutes. Partial and unavailable results are distinct. Optional failures do not interrupt profile/presence/recent updates. No remote write, download, delete, power, or permissions are added.
+
+Installation: stop the single running companion using Ctrl+C, then run the pinned `scripts/install-playstation-libraries.mjs` in that tab. It backs up and validates changes, injects one optional enrichment hook into the existing snapshot, verifies a complete local snapshot, then restarts the existing companion through the gaming repair. No second companion should be running.
+
+Primary references: psn-api 2.18.1 npm implementation and Users API; sebastianwilczek/ha-ps5 API operation/model definitions (MIT notice in licenses/ha-ps5-MIT.txt). Console API behavior remains unverified on this account until the installer reports its results.

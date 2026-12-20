@@ -17,13 +17,21 @@ export function createPlayStationDashboard({panel,el,button,art,readOnlyReview,i
    if(selected){
     const hero=el('div');hero.className='detailHero';if(selected.coverUrl)hero.append(img(selected.coverUrl,'detailBackdrop'));
     const identity=el('div');identity.className='detailIdentity';identity.append(el('h2',selected.name));hero.append(identity);content.append(hero);
+    if(Number.isSafeInteger(selected.sizeBytes))content.append(el('p','Installed size · '+(selected.sizeBytes/1e9).toFixed(1)+' GB'));
     if(selected.lastPlayedAt)content.append(el('p','Last played · '+new Date(selected.lastPlayedAt).toLocaleString()));
     content.append(el('p','Start this game on your PS5. Remote game launching is not connected.'));return;
    }
-   if(page==='Recently Played'){
-    const games=snapshot?.recentGames||[];const grid=el('div');grid.className='covers';content.append(grid);
+   const libraryKey={'Owned Games':'owned','PlayStation Plus':'plus','Installed Games':'installed'}[page],library=libraryKey?snapshot?.[libraryKey]:null;
+   if(page==='Recently Played'||library){
+    if(library){
+     const notes=page==='Owned Games'?'Digital PS4 and PS5 titles returned as non-Plus purchases. Disc-only games are not included.':page==='PlayStation Plus'?'Your account’s claimed Plus titles. This is not the full Extra/Premium catalogue; access depends on your subscription.':'Installed titles reported by PSN for PS5-095. Sony may include media apps.';
+     content.append(el('p',notes));
+     const checked=library.observedAt?' · Checked '+new Date(library.observedAt).toLocaleString():'';
+     content.append(el('p',(library.status==='stale'?'Saved library · refresh unavailable':library.status==='partial'?'Partial library':library.status==='unavailable'?'Library unavailable':(library.games?.length||0)+' titles')+checked));
+    }
+    const games=library?(library.games||[]):(snapshot?.recentGames||[]);const grid=el('div');grid.className='covers';content.append(grid);
     for(const game of games){const b=button('',()=>{selected=game;render()},grid);b.className='cover';b.setAttribute('aria-label',game.name);const fallback=el('div',game.name);fallback.className='no-art';b.append(fallback);if(game.coverUrl){const cover=img(game.coverUrl,'',game.name);cover.onerror=()=>cover.replaceWith(fallback);fallback.replaceWith(cover)}}
-    if(!games.length)content.append(el('p','No recent games were returned by the connected snapshot.'));
+    if(!games.length)content.append(el('p',library?library.status==='unavailable'?'PSN did not return this library. Your profile and recent games remain connected.':'No titles returned for this library.':'No recent games were returned by the connected snapshot.'));
    }else{
     const descriptions={'Installed Games':'PS5 installed inventory is unavailable. Recently played games do not establish what is installed.','Owned Games':'Owned-game retrieval has not been verified for this account. Recently played games do not establish ownership.','PlayStation Plus':'PlayStation Plus library access has not been connected. Game access depends on your subscription and region.'};
     content.append(el('p',descriptions[page]));button('Recently Played',()=>showLibrary('Recently Played'),content);
@@ -45,7 +53,7 @@ export function createPlayStationDashboard({panel,el,button,art,readOnlyReview,i
   for(const [index,label] of ['Installed Games','Owned Games','PlayStation Plus'].entries()){
    const b=button('',()=>showLibrary(label),libraries);b.setAttribute('aria-label',label);const tile=el('span');tile.className='sprite psLibraryTile';tile.style.backgroundPosition=(index*50)+'% center';b.append(tile,el('span',label));
   }
-  const storage=el('div');storage.className='storage';const label=el('div');label.className='storageLabel';label.append(el('strong','Console storage'),el('span','Unavailable'));const track=el('div');track.className='storageTrack';track.setAttribute('role','img');track.setAttribute('aria-label','Storage data unavailable');storage.append(label,track);content.append(storage);
+  const storage=el('div');storage.className='storage';const label=el('div');label.className='storageLabel';label.append(el('strong',snapshot?.storage?'Installed titles':'Console storage'),el('span',snapshot?.storage?(snapshot.storage.bytes/1e9).toFixed(1)+' GB':'Unavailable'));const track=el('div');track.className='storageTrack';track.setAttribute('role','img');track.setAttribute('aria-label','Storage data unavailable');storage.append(label,track);if(snapshot?.storage){track.setAttribute('aria-label','Installed-title sizes only; total capacity unavailable');storage.append(el('p','Reported title sizes · Total capacity and free space unavailable'+(snapshot.storage.stale?' · Saved data':'')))}content.append(storage);
   const tools=el('div');tools.className='connectionTools';content.append(tools);button('Refresh PlayStation',refresh,tools,readOnlyReview||!subscribe);button('Recently Played',()=>showLibrary('Recently Played'),tools);
   const consoleState=fresh?snapshot.consoleState==='on'?'On':snapshot.consoleState==='rest'?'Rest mode':'Unknown':'Unavailable';
   const state=el('p',(snapshot?.consoleName||'PS5-095')+' · '+consoleState);state.className='statusLine';content.append(state);
