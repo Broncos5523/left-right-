@@ -61,8 +61,18 @@ export async function awaitXboxLaunchReady({readPower,wake,clock=Date.now,sleep=
  }
  throw Error('Xbox wake not confirmed; launch not sent');
 }
-export async function readGamingSnapshot({readProfile,readPresence,readConsole,readHistory=async()=>null,now=Date.now}){
- const results=await Promise.allSettled([readProfile(),readPresence(),readConsole(),readHistory()]);
+// Read-only storage totals; reject incomplete, duplicate, or invalid device data.
+export function normalizeStorage(value){
+ if(value?.status?.errorCode!=='OK'||!Array.isArray(value.result)||!value.result.length||value.result.length>32)return null;
+ const ids=new Set();let totalBytes=0,freeBytes=0;
+ for(const d of value.result){
+  if(typeof d?.storageDeviceId!=='string'||!d.storageDeviceId||ids.has(d.storageDeviceId)||!Number.isSafeInteger(d.totalSpaceBytes)||!Number.isSafeInteger(d.freeSpaceBytes)||d.totalSpaceBytes<=0||d.freeSpaceBytes<0||d.freeSpaceBytes>d.totalSpaceBytes)return null;
+  ids.add(d.storageDeviceId);totalBytes+=d.totalSpaceBytes;freeBytes+=d.freeSpaceBytes;
+ }
+ return Number.isSafeInteger(totalBytes)&&Number.isSafeInteger(freeBytes)?{totalBytes,freeBytes,deviceCount:ids.size}:null;
+}
+export async function readGamingSnapshot({readProfile,readPresence,readConsole,readHistory=async()=>null,readStorage=async()=>null,now=Date.now}){
+ const results=await Promise.allSettled([readProfile(),readPresence(),readConsole(),readHistory(),readStorage()]);
  const [profile,presence,consoleInfo,history]=results.map(r=>r.status==='fulfilled'?r.value:null);
  const clean=v=>typeof v==='string'?v.replace(/[\x00-\x1f\x7f]/g,' ').slice(0,180):null;
  const settings=Array.isArray(profile?.profileUsers?.[0]?.settings)?profile.profileUsers[0].settings:[];
@@ -85,6 +95,8 @@ export async function readGamingSnapshot({readProfile,readPresence,readConsole,r
  if(snapshot.currentTitleId)snapshot.currentProductId=productId(consoleHistory.find(t=>String(t.titleId)===snapshot.currentTitleId));
  if(recent){snapshot.lastTitle=clean(recent.name);snapshot.lastTitleId=clean(String(recent.titleId||''))||null;snapshot.lastProductId=productId(recent);snapshot.lastPlayedAt=new Date(recent.titleHistory.lastTimePlayed).toISOString()}
  else if(snapshot.accountState==='Offline')snapshot.lastTitle=clean(presence?.lastSeen?.titleName);
+ snapshot.storage=normalizeStorage(results[4].status==='fulfilled'?results[4].value:null);
+ snapshot.storageStatus=diagnostic(results[4],snapshot.storage);
  return snapshot;
 }
 export function normalizeGamerpic(value){
@@ -107,7 +119,7 @@ async function run(action){if(!['authorize','select','status','on','off','apps',
  if(action==='library'){
   const headers={Authorization:auth,'x-xbl-contract-version':'2',Accept:'application/json','Content-Type':'application/json','Accept-Language':'en-US'};
   const profileUser=signedInXuid?'xuid('+signedInXuid+')':'me';
-  const snapshot=await readGamingSnapshot({readProfile:()=>request('https://profile.xboxlive.com/users/'+profileUser+'/profile/settings?settings=Gamertag,Gamerscore,GameDisplayPicRaw',{headers}),readPresence:()=>request('https://userpresence.xboxlive.com/users/'+profileUser+'?level=all',{headers:{...headers,'x-xbl-contract-version':'3'}}),readConsole:()=>sg('/consoles/'+encodeURIComponent(target)),readHistory:()=>request('https://titlehub.xboxlive.com/users/'+profileUser+'/titles/titlehistory/decoration/detail,image,productId?maxItems=20',{headers:{...headers,'x-xbl-client-name':'XboxApp','x-xbl-client-type':'UWA','x-xbl-client-version':'39.39.22001.0'}})});
+  const snapshot=await readGamingSnapshot({readProfile:()=>request('https://profile.xboxlive.com/users/'+profileUser+'/profile/settings?settings=Gamertag,Gamerscore,GameDisplayPicRaw',{headers}),readPresence:()=>request('https://userpresence.xboxlive.com/users/'+profileUser+'?level=all',{headers:{...headers,'x-xbl-contract-version':'3'}}),readStorage:()=>sg('/lists/storageDevices?'+new URLSearchParams({deviceId:target})),readConsole:()=>sg('/consoles/'+encodeURIComponent(target)),readHistory:()=>request('https://titlehub.xboxlive.com/users/'+profileUser+'/titles/titlehistory/decoration/detail,image,productId?maxItems=20',{headers:{...headers,'x-xbl-client-name':'XboxApp','x-xbl-client-type':'UWA','x-xbl-client-version':'39.39.22001.0'}})});
   console.log(JSON.stringify({apps,snapshot}));return;
  }
  const productId=process.argv[3];

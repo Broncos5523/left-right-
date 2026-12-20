@@ -33,8 +33,10 @@ export async function executeXboxCommand(key,{enabled=false,runner=exec,scene=fa
  if(result?.snapshot&&Number.isSafeInteger(result.snapshot.observedAt)){
   response.snapshot={observedAt:result.snapshot.observedAt};
   for(const field of ['gamertag','gamerscore','accountState','consolePower','currentTitle','lastTitle','currentTitleId','lastTitleId','lastPlayedAt','currentProductId','lastProductId'])response.snapshot[field]=typeof result.snapshot[field]==='string'?result.snapshot[field].slice(0,180):null;
+  const st=result.snapshot.storage;
+  if(st&&Number.isSafeInteger(st.totalBytes)&&st.totalBytes>0&&Number.isSafeInteger(st.freeBytes)&&st.freeBytes>=0&&st.freeBytes<=st.totalBytes&&Number.isInteger(st.deviceCount)&&st.deviceCount>0&&st.deviceCount<=32)response.snapshot.storage={totalBytes:st.totalBytes,freeBytes:st.freeBytes,deviceCount:st.deviceCount};
   response.snapshot.gamerpic=normalizeGamerpic(result.snapshot.gamerpic);
-  for(const field of ['profileStatus','presenceStatus','historyStatus'])response.snapshot[field]=/^(ok|empty|http-\d{3}|timeout|unavailable)$/.test(result.snapshot[field])?result.snapshot[field]:'unavailable';
+  for(const field of ['profileStatus','presenceStatus','historyStatus','storageStatus'])response.snapshot[field]=/^(ok|empty|http-\d{3}|timeout|unavailable)$/.test(result.snapshot[field])?result.snapshot[field]:'unavailable';
  }
  return response;
  }
