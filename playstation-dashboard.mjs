@@ -1,3 +1,4 @@
+import {mergeOwnedLibrary} from './gaming-owned-library.mjs';
 import {PLAYSTATION_RECEIPT_ID,playStationActivity,playStationIsFresh} from './playstation-snapshot.mjs';
 // Shared Xbox panel geometry and helpers; all PlayStation state stays separate.
 export function createPlayStationDashboard({panel,el,button,art,readOnlyReview,isVisible}){
@@ -21,10 +22,12 @@ export function createPlayStationDashboard({panel,el,button,art,readOnlyReview,i
     if(selected.lastPlayedAt)content.append(el('p','Last played · '+new Date(selected.lastPlayedAt).toLocaleString()));
     content.append(el('p','Start this game on your PS5. Remote game launching is not connected.'));return;
    }
-   const libraryKey={'Owned Games':'owned','PlayStation Plus':'plus','Installed Games':'installed'}[page],library=libraryKey?snapshot?.[libraryKey]:null;
+   const libraryKey={'Owned Games':'owned','PlayStation Plus':'plus','Installed Games':'installed'}[page];
+   let library=libraryKey?snapshot?.[libraryKey]:null;
+   if(page==='Owned Games'&&snapshot){const games=mergeOwnedLibrary({purchased:library?.games||[],played:snapshot.recentGames||[],assumePlayedOwned:true});library={...library,games,status:'partial',observedAt:snapshot.observedAt};}
    if(page==='Recently Played'||library){
     if(library){
-     const notes=page==='Owned Games'?'Digital PS4 and PS5 titles returned as non-Plus purchases. Disc-only games are not included.':page==='PlayStation Plus'?'Your account’s claimed Plus titles. This is not the full Extra/Premium catalogue; access depends on your subscription.':'Installed titles reported by PSN for PS5-095. Sony may include media apps.';
+     const notes=page==='Owned Games'?'Digital purchases and available play history (presumed owned). Full history and physical collection are not yet verified.':page==='PlayStation Plus'?'Your account’s claimed Plus titles. This is not the full Extra/Premium catalogue; access depends on your subscription.':'Installed titles reported by PSN for PS5-095. Sony may include media apps.';
      content.append(el('p',notes));
      const checked=library.observedAt?' · Checked '+new Date(library.observedAt).toLocaleString():'';
      content.append(el('p',(library.status==='stale'?'Saved library · refresh unavailable':library.status==='partial'?'Partial library':library.status==='unavailable'?'Library unavailable':(library.games?.length||0)+' titles')+checked));
