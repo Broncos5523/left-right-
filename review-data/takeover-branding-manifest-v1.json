@@ -1641,8 +1641,9 @@
         },
         "moniker": "Bears",
         "rally": {
-          "verified": false,
-          "source": null
+          "verified": true,
+          "type": "official fight song",
+          "source": "https://www.chicagobears.com/game-day/az-guide"
         },
         "colors": {
           "primary": "#0b1c3a",
@@ -1660,7 +1661,27 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "officialPalette": {
+          "verified": true,
+          "source": "https://static.clubs.nfl.com/image/upload/v1797008523/bears/b8yfz4llr4d4f32lf3d7.pdf",
+          "colors": {
+            "Navy": "#0B162A",
+            "Orange": "#E64100"
+          },
+          "note": "Brand guide page 3; research only, no display values altered."
+        },
+        "firstPartyAlternateLeads": [
+          {
+            "label": "Wishbone C",
+            "era": "Current official secondary per team brand guide",
+            "source": "https://www.chicagobears.com/about/brand-guidelines",
+            "officialIdentityConfirmed": true,
+            "technical": "The official guide identifies Bear Head as primary and the distinct C as secondary. Club site supplies a guideline preview, not a standalone transparent file verified under this pass. Existing provider file was not visually matched.",
+            "permission": "Links only; asset availability and brand rules do not grant reuse.",
+            "brandPreview": "https://static.clubs.nfl.com/image/private/f_auto/bears/qtawqc2tzejch5pbbaxx"
+          }
+        ]
       }
     },
     {
@@ -1697,8 +1718,10 @@
         },
         "moniker": "Lions",
         "rally": {
-          "verified": false,
-          "source": null
+          "verified": true,
+          "type": "official fan slogan",
+          "source": "https://www.detroitlions.com/news/detroit-lions-unveil-new-uniforms",
+          "note": "The club says the 2024 jersey inscription honors its fan base."
         },
         "colors": {
           "primary": "#0076b6",
@@ -1746,7 +1769,22 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "officialPalette": {
+          "verified": true,
+          "source": "https://uniforms.detroitlions.com/",
+          "colorsNamed": [
+            "Honolulu Blue",
+            "silver"
+          ],
+          "note": "Named core colors; no hex values inferred."
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.detroitlions.com/news/detroit-lions-unveil-new-uniforms",
+            "note": "2024 black/silver alternate helmet reuses the leaping Lion, not a distinct silhouette and not evidence for the archived DFC emblem."
+          }
+        ]
       }
     },
     {
@@ -1783,8 +1821,9 @@
         },
         "moniker": "Packers",
         "rally": {
-          "verified": false,
-          "source": null
+          "verified": true,
+          "type": "officially documented fan rallying cry",
+          "source": "https://www.packers.com/news/packers-reveal-nfl-rivalries-uniforms-celebrating-team-s-unique-ownership"
         },
         "colors": {
           "primary": "#204e32",
@@ -1832,7 +1871,26 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "officialPalette": {
+          "verified": true,
+          "source": "https://www.packers.com/news/packers-reveal-nfl-rivalries-uniforms-celebrating-team-s-unique-ownership",
+          "colorsNamed": [
+            "green",
+            "gold"
+          ],
+          "note": "Named colors; exact hex not provided in release."
+        },
+        "firstPartyAlternateLeads": [
+          {
+            "label": "Interlocking GB chest monogram",
+            "era": "2026 Rivalries; modernized Lombardi-era sideline and practice mark",
+            "source": "https://www.packers.com/news/packers-reveal-nfl-rivalries-uniforms-celebrating-team-s-unique-ownership",
+            "officialIdentityConfirmed": true,
+            "technical": "Distinct from the current oval G and the approved Wisconsin running-back archive image. Uniform photos corroborate identity; standalone transparent file not verified.",
+            "permission": "Reference only; reuse unverified."
+          }
+        ]
       }
     },
     {
@@ -1869,8 +1927,10 @@
         },
         "moniker": "Vikings",
         "rally": {
-          "verified": false,
-          "source": null
+          "verified": true,
+          "type": "official fight song",
+          "source": "https://www.vikings.com/news/dolphins-week-4-observations-tj-hockenson-13-catches",
+          "note": "The song title SKOL Vikings is distinct from the coordinated Skol Chant."
         },
         "colors": {
           "primary": "#4f2683",
@@ -1898,7 +1958,23 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "officialPalette": {
+          "verified": true,
+          "source": "https://www.vikings.com/news/winter-warrior-alternate-uniforms-2024",
+          "colorsNamed": [
+            "purple",
+            "gold",
+            "white"
+          ],
+          "note": "Core uniform colors; Winter Warrior additionally uses metallic gray."
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.vikings.com/news/winter-warrior-alternate-uniforms-2024",
+            "note": "Winter Warrior confirms a SKOL-font wordmark and neckline knot, not the exact archived horned V. No alternate was substituted."
+          }
+        ]
       }
     },
     {
@@ -17080,13 +17156,13 @@
     ]
   },
   "latestFirstPartyProvenancePass": {
-    "asOf": "2026-12-19",
-    "scope": "NFL / NFC East",
+    "asOf": "2026-12-20",
+    "scope": "NFL / NFC North",
     "rallyReferencesVerified": 4,
-    "officialAlternateIdentitiesFound": 1,
+    "officialAlternateIdentitiesFound": 2,
     "selectedAssetsReplaced": 0,
     "newStandaloneAssetsCleared": 0,
-    "notes": "Confirmed Washington Spear W as a separate current alternate identity and corroborated the Giants throwback wordmark. Eagles retro sleeve photo remains reference only; Dallas historic art not newly verified. No change to the approved set or clearance counts."
+    "notes": "Bears C and Packers 2026 interlocking GB confirmed as identities only. Chicago official hex palette and other named palettes stored for reference. Detroit DFC and Minnesota horned V remain unverified; approved picks and counts unchanged."
   },
   "firstPartyProvenanceBatches": [
     {
@@ -17122,6 +17198,15 @@
       "selectedAssetsReplaced": 0,
       "newStandaloneAssetsCleared": 0,
       "notes": "Confirmed Washington Spear W as a separate current alternate identity and corroborated the Giants throwback wordmark. Eagles retro sleeve photo remains reference only; Dallas historic art not newly verified. No change to the approved set or clearance counts."
+    },
+    {
+      "asOf": "2026-12-20",
+      "scope": "NFL / NFC North",
+      "rallyReferencesVerified": 4,
+      "officialAlternateIdentitiesFound": 2,
+      "selectedAssetsReplaced": 0,
+      "newStandaloneAssetsCleared": 0,
+      "notes": "Bears C and Packers 2026 interlocking GB confirmed as identities only. Chicago official hex palette and other named palettes stored for reference. Detroit DFC and Minnesota horned V remain unverified; approved picks and counts unchanged."
     }
   ]
 }
