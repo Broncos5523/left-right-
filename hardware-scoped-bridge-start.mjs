@@ -1,3 +1,4 @@
+import {startPlayStationPublisher} from './hardware-playstation-publisher.mjs';
 // Optional least-privilege local companion; never requires Firebase Admin credentials.
 import firebase from 'firebase/compat/app';
 import 'firebase/compat/auth';
@@ -29,6 +30,7 @@ try{
 
 stops.push(startDeviceListener({schedule,db,uid,xboxEnabled,localToken:localEnabled?e.HARMONY_TOKEN:undefined,addresses:{'right-65':'192.168.4.39','left-19':'192.168.4.43','right-19':'192.168.4.44'}}));
 if(sceneEnabled)stops.push(startSceneListener({schedule,db,uid,xboxEnabled,token:e.HARMONY_TOKEN}));
+if(e.MANCAVE_ENABLE_PLAYSTATION==='1')stops.push(startPlayStationPublisher({db,uid}));
 let stopping=false;
 async function shutdown(){if(stopping)return;stopping=true;try{await Promise.allSettled(stops.map(stop=>stop()));await auth.signOut();await app.delete()}finally{process.exit(0)}}
 for(const signal of ['SIGINT','SIGTERM'])process.once(signal,shutdown);

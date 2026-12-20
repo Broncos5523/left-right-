@@ -1,3 +1,4 @@
+import {createPlayStationDashboard} from './playstation-dashboard.mjs?v=ps5-2';
 
 import {featuredActivity,gameTheme} from './gaming-activity.mjs?v=1';
 const root=document.getElementById('ccApproved');
@@ -8,7 +9,7 @@ if(root&&sync){
  const gaming=sync.cloneNode(true);gaming.dataset.tab='Gaming';gaming.replaceChildren(Object.assign(document.createElement('b'),{textContent:'🎮'}),document.createTextNode('Gaming'));sync.replaceWith(gaming);
  nav.querySelector('[data-tab="Control"]')?.after(gaming);
  const panel=document.createElement('section');panel.id='ccGaming';panel.hidden=true;root.querySelector('main').after(panel);
- const style=document.createElement('link');style.rel='stylesheet';style.href='./gaming-dashboard.css?v=activity-6';document.head.append(style);
+ const style=document.createElement('link');style.rel='stylesheet';style.href='./gaming-dashboard.css?v=ps5-2';document.head.append(style);
  let page='home',consoleId='xbox',library='Installed',apps=[],catalog=[],catalogUpdated=null,installedOnly=false,selected=null,snapshot=null,busy=false,query='',favoritesOnly=false,sort='az',status='Load your installed games to get started.';
  const favoritesKey='mcsb-gaming-favorites-v1';let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem(favoritesKey)||'[]'))}catch{}
  const metadata=new Map();
@@ -16,6 +17,7 @@ if(root&&sync){
  const el=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e};
  const art=(x,y,w,h,cls='')=>{const node=el('span');node.className='sprite '+cls;node.style.cssText='aspect-ratio:'+w+'/'+h+';background-image:url(./assets/gaming-approved/dashboard.webp);background-size:'+(89800/w)+'% '+(175100/h)+'%;background-position:'+(100*x/(898-w))+'% '+(100*y/(1751-h))+'%';return node};
  function button(text,fn,parent,disabled=false){const b=el('button',text);b.type='button';b.disabled=disabled;b.onclick=fn;parent.append(b);return b}
+ const playstation=createPlayStationDashboard({panel,el,button,art,readOnlyReview,isVisible:()=>!panel.hidden&&consoleId==='ps'});
  function ensureDetails(game){if(!game?.id||metadata.has(game.id))return;metadata.set(game.id,null);import('./xbox-game-details.mjs').then(m=>m.loadGameDetails(game.id)).then(detail=>{metadata.set(game.id,detail);if((selected?.id===game.id||activity?.game.id===game.id)&&!panel.hidden&&!busy)render()}).catch(()=>metadata.delete(game.id))}
  function selectGame(game){selected=game;render();window.scrollTo(0,0);ensureDetails(game)}
  async function refreshXbox(){
@@ -36,11 +38,11 @@ if(root&&sync){
  let accountGeneration=0;
  async function command(key){if(readOnlyReview)throw Error('Use your connected controller for console commands.');const generation=accountGeneration;const client=await import('./hardware-device-client.mjs?v=upper-samsung-r2');const receipt=await client.waitForReceipt(await client.request('xbox',key),175000);if(generation!==accountGeneration)throw Error('Controller account changed. Refresh Xbox to load this account.');if(receipt.status!=='accepted')throw Error(receipt.message||'Xbox command rejected');return receipt}
  function render(){
- panel.replaceChildren();panel.append(art(37,11,828,94,'gamingBrand'));
+ panel.dataset.console=consoleId;panel.replaceChildren();panel.append(art(37,11,828,94,'gamingBrand'));
  if(page==='home'){
   const consoles=el('div');consoles.className='consoles';panel.append(consoles);
   for(const [id,label,x] of [['xbox','Xbox',20],['ps','PlayStation',460]]){const b=button('',()=>{consoleId=id;selected=null;render()},consoles,busy);b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(id===consoleId));b.append(art(x,139,419,167))}
-  if(consoleId!=='xbox'){panel.append(el('p','PlayStation account and console connection pending.'));return}
+  if(consoleId!=='xbox'){playstation.render();return}
   const profile=el('div');profile.className='profile';const avatar=el('div');avatar.className='avatar'+(snapshot?.accountState==='Online'?' online':'');const avatarFallback=art(42,352,137,138);avatar.append(avatarFallback);if(snapshot?.gamerpic){const pic=el('img');pic.src=snapshot.gamerpic;pic.alt='Xbox profile picture';pic.onerror=()=>pic.replaceWith(avatarFallback);avatar.replaceChildren(pic)}const data=el('div');data.className='profileData';data.append(el('h2',snapshot?.gamertag||'Broncos5523'));const meta=el('p','Ⓖ '+(snapshot?.gamerscore??'—')+'  •  ');const presence=el('span',snapshot?.accountState||(snapshot?'Unavailable':'Not connected'));if(snapshot?.accountState==='Online')presence.className='online';meta.append(presence);data.append(meta);profile.append(avatar,data);
   const power=button('⏻',()=>run(async()=>{await command('PowerOn');status='Xbox acknowledged power on.'}),profile,busy||readOnlyReview);power.className='power';power.setAttribute('aria-label','Xbox power on');panel.append(profile);
   const current=featuredActivity(snapshot,apps,activity),game=current?.game,detail=game?metadata.get(game.id):null,theme=gameTheme(game,detail);
@@ -85,8 +87,8 @@ if(root&&sync){
  function paint(){grid.replaceChildren();const source=library==='Game Pass'?catalog:apps;const games=source.filter(a=>a.name.toLowerCase().includes(query.toLowerCase())&&(!favoritesOnly||favorites.has(a.id))&&(library!=='Game Pass'||!installedOnly||apps.some(i=>i.id===a.id))).sort((a,b)=>(sort==='az'?1:-1)*a.name.localeCompare(b.name));for(const game of games){const b=button('',()=>selectGame(game),grid,busy);b.className='cover';b.setAttribute('aria-label',game.name);const fallback=el('div',game.name);fallback.className='no-art';b.append(fallback);const image=game.image||game.imageUrl||game.coverUrl;if(typeof image==='string'&&/^https:\/\//.test(image)){const img=el('img');img.alt='';img.loading='lazy';img.src=image;img.onerror=()=>img.replaceWith(fallback);fallback.replaceWith(img)}if(apps.some(a=>a.id===game.id)){const badge=el('span','✓ Installed');badge.className='installedBadge';b.append(badge)}}if(!games.length)grid.append(el('p',source.length?'No matching games.':library==='Game Pass'?'Game Pass catalog not loaded.':'Your installed games will appear here.'))}
  search.oninput=()=>{query=search.value;paint()};paint();
  }
- function refreshActivityIfNeeded(){if(!readOnlyReview&&ownerUid&&!busy&&!panel.hidden&&page==='home'&&document.visibilityState!=='hidden'&&(!snapshot||Date.now()-snapshot.observedAt>=60000))return run(refreshXbox)}
- function open(){for(const b of nav.querySelectorAll('button'))b.setAttribute('aria-current',String(b===gaming));root.querySelector('main').hidden=true;document.getElementById('ccNativeShell').hidden=true;document.getElementById('ccSubnav').hidden=true;document.getElementById('ccHardwareDetail')?.setAttribute('hidden','');panel.hidden=false;render();refreshActivityIfNeeded()}
+ function refreshActivityIfNeeded(){if(consoleId==='ps')return;if(!readOnlyReview&&ownerUid&&!busy&&!panel.hidden&&page==='home'&&document.visibilityState!=='hidden'&&(!snapshot||Date.now()-snapshot.observedAt>=60000))return run(refreshXbox)}
+ function open(){consoleId='xbox';page='home';playstation.home();for(const b of nav.querySelectorAll('button'))b.setAttribute('aria-current',String(b===gaming));root.querySelector('main').hidden=true;document.getElementById('ccNativeShell').hidden=true;document.getElementById('ccSubnav').hidden=true;document.getElementById('ccHardwareDetail')?.setAttribute('hidden','');panel.hidden=false;render();refreshActivityIfNeeded()}
  gaming.onclick=open;
  nav.addEventListener('click',e=>{const target=e.target.closest('button');if(target&&target!==gaming){panel.hidden=true;gaming.setAttribute('aria-current','false')}});
  // Preserve the complete existing Sync screen through Settings.

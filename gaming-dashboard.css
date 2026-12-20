@@ -89,3 +89,12 @@ body:has(#ccGaming:not([hidden])) #ccSceneReadback{display:none}
 #ccGaming .bannerGameTitle{position:absolute;left:4%;top:42%;width:64%;font-size:clamp(22px,5vw,32px);line-height:1.05;text-shadow:0 2px 8px #000}
 #ccGaming .gameBanner .heroKicker{z-index:1;width:auto;min-width:43%;background:linear-gradient(90deg,#03111bf5 75%,transparent)}
 #ccGaming .gameBanner .heroCaption{z-index:1}
+
+/* PlayStation counterparts retain the existing Xbox card geometry. */
+#ccGaming[data-console=ps]{--green:#168dff}
+#ccGaming[data-console=ps] .online{color:#14fa35}
+#ccGaming[data-console=ps] .avatar.online:after{background:#14fa35}
+#ccGaming[data-console=ps] .consoles button[aria-pressed=true]{box-shadow:0 0 10px #168dff66}
+#ccGaming[data-console=ps] .power{background:radial-gradient(#103d70,#041329);color:#168dff}
+#ccGaming .psAvatar{display:grid;place-items:center;aspect-ratio:1;background:#082b56;font-weight:800}
+#ccGaming .psLibraryTile{aspect-ratio:279/405;background-image:url(./assets/gaming-approved/playstation-library.webp);background-size:300% 100%}

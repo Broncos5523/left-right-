@@ -1,0 +1,40 @@
+// Public display fields only. Raw PSN responses and credentials stay on the host.
+export const PLAYSTATION_RECEIPT_ID='playstation-snapshot-v1';
+export const PLAYSTATION_FRESH_MS=120000;
+const text=(v,max=160)=>typeof v==='string'?v.slice(0,max):null;
+function integer(v){if(typeof v==='string'&&/^\d{1,8}$/.test(v))v=Number(v);return Number.isSafeInteger(v)&&v>=0?v:null}
+export function imageUrl(v){try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password&&u.href.length<=2048?u.href:null}catch{return null}}
+function game(v){
+ if(!v||typeof v!=='object')return null;
+ const name=text(v.name||v.titleName),id=text(v.titleId||v.npTitleId,100);
+ if(!name||!id)return null;
+ const at=Date.parse(v.lastPlayedDateTime);
+ return {id,name,coverUrl:imageUrl(v.image?.url||v.npTitleIconUrl||v.conceptIconUrl),platform:text(v.launchPlatform||v.platform||v.format,30),lastPlayedAt:Number.isFinite(at)?at:null};
+}
+export function normalizePlayStationSnapshot(raw,now=Date.now()){
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Invalid PlayStation snapshot');
+ const observedAt=integer(raw.observedAt);
+ if(!observedAt||observedAt>now+5000)throw Error('Invalid PlayStation observation time');
+ const p=raw.profile||{},t=raw.trophies||{},presence=raw.presence?.basicPresence||{},consoleInfo=raw.console||{};
+ const recentSource=raw.recent?.data?.gameLibraryTitlesRetrieve?.games;
+ const recentGames=(Array.isArray(recentSource)?recentSource:[]).slice(0,100).map(game).filter(Boolean).sort((a,b)=>(b.lastPlayedAt||0)-(a.lastPlayedAt||0));
+ const reportedState=presence.onlineStatus||presence.primaryPlatformInfo?.onlineStatus;
+ const accountState=['online','offline'].includes(reportedState)?reportedState:'unknown';
+ const primary=String(presence.primaryPlatformInfo?.platform||presence.platform||'').toLowerCase();
+ const currentSource=accountState==='online'&&primary==='ps5'&&Array.isArray(presence.gameTitleInfoList)?presence.gameTitleInfoList.find(v=>String(v.launchPlatform||primary).toLowerCase()==='ps5'):null;
+ let currentGame=game(currentSource);
+ if(currentGame&&!currentGame.coverUrl)currentGame={...currentGame,coverUrl:recentGames.find(v=>v.id===currentGame.id)?.coverUrl||null};
+ return {version:1,observedAt,onlineId:text(p.onlineId,64),avatarUrl:imageUrl(p.avatarUrl),trophyLevel:integer(t.trophyLevel),accountState,consoleName:text(consoleInfo.name,64),consoleState:consoleInfo.reachable===true&&['on','rest'].includes(consoleInfo.power)?consoleInfo.power:'unknown',currentGame,recentGames,storage:null};
+}
+export function playStationIsFresh(snapshot,now=Date.now()){
+ return Number.isSafeInteger(snapshot?.observedAt)&&snapshot.observedAt<=now+5000&&now-snapshot.observedAt<PLAYSTATION_FRESH_MS;
+}
+export function playStationActivity(snapshot,now=Date.now()){
+ if(!snapshot)return null;
+ if(playStationIsFresh(snapshot,now)&&snapshot.currentGame)return {mode:'current',game:snapshot.currentGame};
+ // Last-played labels are grounded in actual game observations, never a launch command.
+ const candidates=[...(snapshot.recentGames||[])];
+ if(snapshot.currentGame)candidates.push({...snapshot.currentGame,lastPlayedAt:snapshot.observedAt});
+ const previous=candidates.sort((a,b)=>(b.lastPlayedAt||0)-(a.lastPlayedAt||0))[0];
+ return previous?{mode:'last',game:previous}:null;
+}
