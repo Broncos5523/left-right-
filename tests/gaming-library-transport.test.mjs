@@ -149,3 +149,18 @@ test('failure to verify managed restart restores prior modules and the existing 
  await assert.rejects(installGamingLibraries({revision:rev,home:d.home,fetcher:d.fetcher,run,apply:true,service,log:()=>{}}),/Previous files restored/);
  assert.ok(restored);await assert.rejects(access(d.newReader),{code:'ENOENT'});
 }));
+
+test('Termux service wrappers resolve only their own Node descendant and exact entry',async()=>{
+ const {managedProcessCandidates,verifyManagedCompanionPid,serviceRunMatches}=await import('../scripts/install-gaming-library-expansion.mjs');
+ const h='/data/data/com.termux/files/home',p='/data/data/com.termux/files/usr',entry=h+'/mcsb-companion-v2/hardware-scoped-bridge-start.mjs';
+ const table='PID PPID\n 9223 28778\n 9224 9223\n 9225 9224\n 9999 1\n';
+ assert.deepEqual(managedProcessCandidates(9223,table),[9223,9224,9225]);
+ const docs={'/proc/9223/cmdline':'sh\0run\0','/proc/9224/cmdline':'sh\0wrapper\0','/proc/9225/cmdline':'node\0--env-file=.env.local\0'+entry+'\0','/proc/9999/cmdline':'node\0'+entry+'\0'};
+ const mock={run:async()=>({stdout:table}),read:async path=>{if(path in docs)return docs[path];throw Error()},link:async()=>{throw Error()},canonical:async path=>{if(path.endsWith('/exe'))throw Error();return path}};
+ await verifyManagedCompanionPid(9223,h,mock);
+ docs['/proc/9225/cmdline']='node\0--eval=arbitrary\0'+entry+'\0';
+ await assert.rejects(verifyManagedCompanionPid(9223,h,mock),/not the expected/);
+ assert.equal(serviceRunMatches('cd "$HOME/mcsb-companion-v2" || exit 1\nexec "$PREFIX/bin/node" --env-file=.env.local hardware-scoped-bridge-start.mjs',h,p),true);
+ assert.equal(serviceRunMatches('cd "$HOME/other"\nexec node hardware-scoped-bridge-start.mjs',h,p),false);
+ assert.equal(serviceRunMatches('exec node arbitrary.mjs '+entry,h,p),false);
+});

@@ -1,6 +1,6 @@
 // Branch-only gaming library installer. Downloads pinned, checksum-verified modules.
 import {readFile,writeFile,mkdir,copyFile,rename,stat,mkdtemp,rm,readlink,realpath} from 'node:fs/promises';
-import {homedir,tmpdir} from 'node:os';import {join,resolve} from 'node:path';
+import {homedir,tmpdir} from 'node:os';import {join,resolve,isAbsolute,basename} from 'node:path';
 import {execFile} from 'node:child_process';import {promisify} from 'node:util';
 import {createHash} from 'node:crypto';import {createRequire} from 'node:module';import {pathToFileURL} from 'node:url';
 const exec=promisify(execFile);
@@ -57,30 +57,75 @@ export function managedCompanionPid(value){
  const m=/^run: (?:[^\n]*\/)?hardware-companion: \(pid (\d+)\) /m.exec(String(value||''));
  const n=Number(m?.[1]);return Number.isSafeInteger(n)&&n>1?n:null;
 }
-export async function verifyManagedCompanionPid(pid,home){
- const proc='/proc/'+pid;
- const [cwd,args,exe]=await Promise.all([readlink(join(proc,'cwd')),readFile(join(proc,'cmdline'),'utf8'),realpath(join(proc,'exe'))]);
- const [expected,node]=await Promise.all([realpath(join(home,'mcsb-companion-v2','hardware-scoped-bridge-start.mjs')),realpath(process.execPath)]);
- if(exe!==node)throw Error('Unexpected executable behind the companion service.');
- const argv=args.split('\0').filter(Boolean);
- let entry;
+export function managedProcessCandidates(pid,table){
+ const seen=new Set([pid]),queue=[pid],pairs=String(table||'').split('\n').map(l=>l.match(/^\s*(\d+)\s+(\d+)\s*$/)).filter(Boolean);
+ for(let i=0;i<queue.length&&queue.length<32;i++){
+  for(const row of pairs){const child=Number(row[1]);if(Number(row[2])!==queue[i]||seen.has(child))continue;seen.add(child);queue.push(child);if(queue.length===32)break}
+ }
+ return queue;
+}
+export function companionEntryArgument(argv){
  for(let i=1;i<argv.length;i++){
   const a=argv[i];
   if(['--env-file','--env-file-if-exists','--require','--import','--loader','-r'].includes(a)){i++;continue}
-  if(['-e','--eval','-p','--print','--test','--check'].includes(a))break;
-  if(a==='--'){entry=argv[i+1];break}
+  if(['-e','--eval','-p','--print','--test','--check'].includes(a)||/^--(?:eval|print)=/.test(a))return null;
+  if(a==='--')return argv[i+1]||null;
   if(a.startsWith('-'))continue;
-  entry=a;break;
+  return a;
  }
- if(!entry||await realpath(resolve(cwd,entry))!==expected)throw Error('The service does not use the expected companion entry.');
+ return null;
+}
+export function serviceRunMatches(source,home,prefix){
+ const base=join(home,'mcsb-companion-v2'),expected=join(base,'hardware-scoped-bridge-start.mjs');
+ let cwd=null;
+ for(const raw of String(source).split('\n')){
+  const line=raw.trim().replace(/\$\{HOME\}|\$HOME\b/g,home).replace(/\$\{PREFIX\}|\$PREFIX\b/g,prefix||'').replace(/["']/g,'');
+  if(!line||line.startsWith('#'))continue;
+  const cd=/^cd (\S+)(?:\s*\|\|\s*exit(?:\s+\d+)?)?$/.exec(line);
+  if(cd){cwd=isAbsolute(cd[1])?resolve(cd[1]):null;continue}
+  if(/[&|;<>`$]/.test(line))continue;
+  const argv=line.replace(/^exec\s+/,'').split(/\s+/);
+  if(basename(argv[0])!=='node')continue;
+  const entry=companionEntryArgument(argv);
+  if(entry&&(isAbsolute(entry)?resolve(entry):cwd?resolve(cwd,entry):null)===expected)return true;
+ }
+ return false;
+}
+export async function verifyManagedCompanionPid(pid,home,{run=exec,read=readFile,link=readlink,canonical=realpath}={}){
+ const base=join(home,'mcsb-companion-v2'),expected=await canonical(join(base,'hardware-scoped-bridge-start.mjs')),node=await canonical(process.execPath);
+ let table='';try{table=(await run('ps',['-A','-o','PID,PPID'],{timeout:4000,maxBuffer:262144})).stdout}catch{}
+ let readable=0,nodeRead=0;
+ for(const candidate of managedProcessCandidates(pid,table)){
+  try{
+   const proc='/proc/'+candidate;
+   const argv=(await read(join(proc,'cmdline'),'utf8')).split('\0').filter(Boolean);if(!argv.length)continue;
+   readable++;
+   // Termux/Android may hide /proc/exe. In that case retain the exact
+   // entrypoint check and require a normal Node argv[0] inside the service tree.
+   const exe=await canonical(join(proc,'exe')).catch(()=>null);
+   const argvNode=basename(argv[0])===basename(node)||(isAbsolute(argv[0])&&await canonical(argv[0]).catch(()=>null)===node);
+   if(exe?exe!==node:!argvNode)continue;
+   nodeRead++;
+   const entry=companionEntryArgument(argv);if(!entry)continue;
+   const cwd=isAbsolute(entry)?null:await link(join(proc,'cwd')).catch(()=>null);
+   if(!isAbsolute(entry)&&!cwd)continue;
+   if(await canonical(isAbsolute(entry)?entry:resolve(cwd,entry))===expected)return;
+  }catch{}
+ }
+ const termux=process.env.PREFIX,dirs=[process.env.SVDIR,termux&&join(termux,'var','service')].filter(d=>typeof d==='string'&&isAbsolute(d));
+ if(!nodeRead)for(const dir of new Set(dirs)){
+  try{const local=await read(join(dir,serviceName,'run'),'utf8');if(local.length<=16000&&serviceRunMatches(local,home,termux))return}catch{}
+ }
+ throw Error(readable?'service launcher is not the expected gaming companion entry':'Termux did not expose the service process details');
 }
 export function managedCompanionService({home=homedir(),run=exec,verify=verifyManagedCompanionPid}={}){
  const status=async()=>{
   try{
    const value=await run('sv',['status',serviceName],{timeout:5000,maxBuffer:8192});
    const pid=managedCompanionPid(value.stdout);if(!pid)throw Error();
-   await verify(pid,home);return pid;
-  }catch{throw Error('Could not verify the running hardware-companion service. No alternate process will be started.')}
+   try{await verify(pid,home,{run});}catch(error){const safe=['service launcher is not the expected gaming companion entry','Termux did not expose the service process details'];throw Error(safe.includes(error.message)?error.message:'service process details could not be verified');}
+   return pid;
+  }catch(error){const allowed=['service launcher is not the expected gaming companion entry','Termux did not expose the service process details','service process details could not be verified'];throw Error('Could not verify the running hardware-companion service'+(allowed.includes(error.message)?': '+error.message:' status')+'. No alternate process will be started.');}
  };
  return {status,async restart(previous){
   const verified=await status();
