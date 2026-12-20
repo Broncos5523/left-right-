@@ -14,7 +14,7 @@ const tokenUrl='https://login.live.com/oauth20_token.srf',base='https://xccs.xbo
 let signedInXuid=null;
 async function save(path,value){await mkdir(root,{recursive:true,mode:0o700});await chmod(root,0o700);const tmp=path+'.'+randomUUID();await writeFile(tmp,JSON.stringify(value),{mode:0o600,flag:'wx'});await rename(tmp,path);}
 async function ask(prompt,hidden=false){if(!process.stdin.isTTY)throw Error('Interactive terminal required');if(hidden)process.stdout.write(prompt);const muted=new Writable({write(_c,_e,done){done()}});const rl=createInterface({input:process.stdin,output:hidden?muted:process.stdout,terminal:true});try{return (await rl.question(hidden?'':prompt)).trim()}finally{rl.close();if(hidden)process.stdout.write('\n')}}
-async function request(url,{method='GET',json,form,headers={}}={}){const r=await fetch(url,{method,headers:{...headers,...(json?{'Content-Type':'application/json'}:form?{'Content-Type':'application/x-www-form-urlencoded'}:{})},body:json?JSON.stringify(json):form?new URLSearchParams(form):undefined,redirect:'error',signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('Xbox request failed (HTTP '+r.status+') at '+new URL(url).hostname);return r.json()}
+async function request(url,{method='GET',json,form,headers={},timeoutMs=20000}={}){const r=await fetch(url,{method,headers:{...headers,...(json?{'Content-Type':'application/json'}:form?{'Content-Type':'application/x-www-form-urlencoded'}:{})},body:json?JSON.stringify(json):form?new URLSearchParams(form):undefined,redirect:'error',signal:AbortSignal.timeout(timeoutMs)});if(!r.ok)throw Error('Xbox request failed (HTTP '+r.status+') at '+new URL(url).hostname);return r.json()}
 async function oauth(form){const t=await request(tokenUrl,{method:'POST',form:{client_id:clientId,scope,...form}});if(typeof t.access_token!=='string'||!t.access_token||typeof t.refresh_token!=='string'||!t.refresh_token)throw Error('OAuth response did not include required tokens');await save(tokenPath,t);return t;}
 // Only return a code when the callback target and current state both match.
 export function parseCallback(input,state){
@@ -75,8 +75,22 @@ export function normalizeStorage(value){
  }
  return Number.isSafeInteger(totalBytes)&&Number.isSafeInteger(freeBytes)?{totalBytes,freeBytes,deviceCount:ids.size}:null;
 }
-export async function readGamingSnapshot({readProfile,readPresence,readConsole,readHistory=async()=>null,readStorage=async()=>null,now=Date.now}){
- const results=await Promise.allSettled([readProfile(),readPresence(),readConsole(),readHistory(),readStorage()]);
+// Microsoft title-history progress is scoped to achievements, not game ownership.
+export function normalizeXboxTitleProgress(source){
+ const uint=v=>Number.isSafeInteger(v)&&v>=0&&v<=4294967295?v:null;
+ const seen=new Set(),out=[];
+ for(const row of (Array.isArray(source)?source:[]).slice(0,250)){
+  const titleId=String(row?.titleId??'');
+  if(!/^\d{1,10}$/.test(titleId)||seen.has(titleId))continue;
+  const earned=uint(row.earnedAchievements??row.earned),score=uint(row.currentGamerscore??row.score),max=uint(row.maxGamerscore??row.max);
+  if(earned===null&&score===null)continue;
+  if(score!==null&&max!==null&&score>max)continue;
+  seen.add(titleId);out.push({titleId,earned,score,max});
+ }
+ return out;
+}
+export async function readGamingSnapshot({readProfile,readPresence,readConsole,readHistory=async()=>null,readStorage=async()=>null,readAchievements=async()=>null,now=Date.now}){
+ const results=await Promise.allSettled([readProfile(),readPresence(),readConsole(),readHistory(),readStorage(),readAchievements()]);
  const [profile,presence,consoleInfo,history]=results.map(r=>r.status==='fulfilled'?r.value:null);
  const clean=v=>typeof v==='string'?v.replace(/[\x00-\x1f\x7f]/g,' ').slice(0,180):null;
  const settings=Array.isArray(profile?.profileUsers?.[0]?.settings)?profile.profileUsers[0].settings:[];
@@ -99,6 +113,9 @@ export async function readGamingSnapshot({readProfile,readPresence,readConsole,r
  if(snapshot.currentTitleId)snapshot.currentProductId=productId(consoleHistory.find(t=>String(t.titleId)===snapshot.currentTitleId));
  if(recent){snapshot.lastTitle=clean(recent.name);snapshot.lastTitleId=clean(String(recent.titleId||''))||null;snapshot.lastProductId=productId(recent);snapshot.lastPlayedAt=new Date(recent.titleHistory.lastTimePlayed).toISOString()}
  else if(snapshot.accountState==='Offline')snapshot.lastTitle=clean(presence?.lastSeen?.titleName);
+ const progressResponse=results[5].status==='fulfilled'?results[5].value:null;
+ snapshot.titleProgress=normalizeXboxTitleProgress(progressResponse?.titles);
+ snapshot.titleProgressStatus=diagnostic(results[5],snapshot.titleProgress.length);
  snapshot.storage=normalizeStorage(results[4].status==='fulfilled'?results[4].value:null);
  snapshot.storageStatus=diagnostic(results[4],snapshot.storage);
  return snapshot;
@@ -123,7 +140,7 @@ async function run(action){if(!['authorize','select','status','on','off','apps',
  if(action==='library'){
   const headers={Authorization:auth,'x-xbl-contract-version':'2',Accept:'application/json','Content-Type':'application/json','Accept-Language':'en-US'};
   const profileUser=signedInXuid?'xuid('+signedInXuid+')':'me';
-  const snapshot=await readGamingSnapshot({readProfile:()=>request('https://profile.xboxlive.com/users/'+profileUser+'/profile/settings?settings=Gamertag,Gamerscore,GameDisplayPicRaw',{headers}),readPresence:()=>request('https://userpresence.xboxlive.com/users/'+profileUser+'?level=all',{headers:{...headers,'x-xbl-contract-version':'3'}}),readStorage:async()=>storageFromConsoleList(await sg('/lists/devices?queryCurrentDevice=false&includeStorageDevices=true'),target),readConsole:()=>sg('/consoles/'+encodeURIComponent(target)),readHistory:()=>request('https://titlehub.xboxlive.com/users/'+profileUser+'/titles/titlehistory/decoration/detail,image,productId?maxItems=20',{headers:{...headers,'x-xbl-client-name':'XboxApp','x-xbl-client-type':'UWA','x-xbl-client-version':'39.39.22001.0'}})});
+  const snapshot=await readGamingSnapshot({readProfile:()=>request('https://profile.xboxlive.com/users/'+profileUser+'/profile/settings?settings=Gamertag,Gamerscore,GameDisplayPicRaw',{headers}),readPresence:()=>request('https://userpresence.xboxlive.com/users/'+profileUser+'?level=all',{headers:{...headers,'x-xbl-contract-version':'3'}}),readStorage:async()=>storageFromConsoleList(await sg('/lists/devices?queryCurrentDevice=false&includeStorageDevices=true'),target),readConsole:()=>sg('/consoles/'+encodeURIComponent(target)),readAchievements:()=>signedInXuid&&/^\d{1,20}$/.test(signedInXuid)?request('https://achievements.xboxlive.com/users/'+profileUser+'/history/titles?maxItems=100',{headers:{...headers,'x-xbl-contract-version':'2'},timeoutMs:5000}):Promise.resolve(null),readHistory:()=>request('https://titlehub.xboxlive.com/users/'+profileUser+'/titles/titlehistory/decoration/detail,image,productId?maxItems=20',{headers:{...headers,'x-xbl-client-name':'XboxApp','x-xbl-client-type':'UWA','x-xbl-client-version':'39.39.22001.0'}})});
   console.log(JSON.stringify({apps,snapshot}));return;
  }
  const productId=process.argv[3];

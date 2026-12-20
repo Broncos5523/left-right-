@@ -8,8 +8,10 @@ function game(v){
  if(!v||typeof v!=='object')return null;
  const name=text(v.name||v.titleName),id=text(v.titleId||v.npTitleId,100);
  if(!name||!id)return null;
- const at=Date.parse(v.lastPlayedDateTime);
- return {id,name,coverUrl:imageUrl(v.image?.url||v.npTitleIconUrl||v.conceptIconUrl),platform:text(v.launchPlatform||v.platform||v.format,30),lastPlayedAt:Number.isFinite(at)?at:null};
+ const tr=v.trophies,e=integer(tr?.earned),total=integer(tr?.total),pr=integer(tr?.progress);
+ const trophies=e!==null&&total>0&&e<=total?{earned:e,total,progress:pr!==null&&pr<=100?pr:null}:null;
+ const at=Number.isSafeInteger(v.lastPlayedAt)?v.lastPlayedAt:Date.parse(v.lastPlayedDateTime);
+ return {id,name,coverUrl:imageUrl(v.image?.url||v.npTitleIconUrl||v.conceptIconUrl),platform:text(v.launchPlatform||v.platform||v.format,30),lastPlayedAt:Number.isFinite(at)?at:null,playSeconds:integer(v.playSeconds),trophies,conceptId:typeof v.conceptId==='number'?integer(v.conceptId):text(v.conceptId,80),type:text(v.type||v.category,30)};
 }
 export function normalizePlayStationSnapshot(raw,now=Date.now()){
  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Invalid PlayStation snapshot');
@@ -42,7 +44,7 @@ export function playStationActivity(snapshot,now=Date.now()){
 // Only explicitly returned library/installation evidence is accepted here.
 export function normalizePlayStationLibraries(raw,now=Date.now()){
  const output={storage:null};
- for(const key of ['owned','plus','installed']){
+ for(const key of ['owned','plus','installed','played']){
   const v=raw?.[key];
   if(!v||!['ready','partial','stale','unavailable'].includes(v.status))continue;
   const observedAt=integer(v.observedAt),valid=observedAt&&observedAt<=now+5000;

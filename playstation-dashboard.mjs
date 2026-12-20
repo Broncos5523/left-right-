@@ -1,11 +1,12 @@
-import {mergeOwnedLibrary} from './gaming-owned-library.mjs';
+import {mergeOwnedLibrary,browseGames,generation,groupGameEditions,exclusionKey,ownedPreferences,renderOwnedTools} from './gaming-owned-library.mjs';
 import {PLAYSTATION_RECEIPT_ID,playStationActivity,playStationIsFresh} from './playstation-snapshot.mjs';
 // Shared Xbox panel geometry and helpers; all PlayStation state stays separate.
 export function createPlayStationDashboard({panel,el,button,art,readOnlyReview,isVisible}){
- let snapshot=null,status='Connect the existing companion to load PlayStation.',page='home',selected=null,accountGeneration=0,unsubscribe=()=>{},subscribe=null;
+ let snapshot=null,status='Connect the existing companion to load PlayStation.',page='home',selected=null,accountGeneration=0,unsubscribe=()=>{},subscribe=null,ownerUid='',query='',order='az',platform='';
  const img=(src,cls,alt='')=>{const node=el('img');node.src=src;node.className=cls;node.alt=alt;node.onerror=()=>node.remove();return node};
- const repaint=()=>{if(isVisible())render()};
- function showLibrary(label){page=label;selected=null;render();window.scrollTo(0,0)}
+ const repaint=()=>{if(isVisible()&&!(panel.contains(document.activeElement)&&['INPUT','SELECT'].includes(document.activeElement?.tagName)))render()};
+ const preferences=()=>ownedPreferences(window.localStorage,ownerUid?'mcsb-owned-v1:ps:'+ownerUid:null);
+ function showLibrary(label){page=label;selected=null;query='';platform='';render();window.scrollTo(0,0)}
  function refresh(){
   if(!subscribe)return;
   unsubscribe();status='Reconnecting to PlayStation status…';subscribe();repaint();
@@ -19,22 +20,32 @@ export function createPlayStationDashboard({panel,el,button,art,readOnlyReview,i
     const hero=el('div');hero.className='detailHero';if(selected.coverUrl)hero.append(img(selected.coverUrl,'detailBackdrop'));
     const identity=el('div');identity.className='detailIdentity';identity.append(el('h2',selected.name));hero.append(identity);content.append(hero);
     if(Number.isSafeInteger(selected.sizeBytes))content.append(el('p','Installed size · '+(selected.sizeBytes/1e9).toFixed(1)+' GB'));
+    for(const edition of selected.editions||[]){if(edition.id!==selected.id||edition.platform!==selected.platform)button(generation(edition),()=>{selected={...edition,editions:selected.editions};render()},content)}
+    if(Number.isSafeInteger(selected.playSeconds))content.append(el('p','Time played · '+(selected.playSeconds/3600).toFixed(1)+' hours'));
+    else content.append(el('p','Time played unavailable'));
+    if(selected.sources?.length){const sourceLabels={purchase:'Digital purchase',confirmed:'Manually confirmed', 'played-assumed':'Played (presumed owned)'};content.append(el('p',selected.sources.map(x=>sourceLabels[x]||x).join(' · ')));}
+    const trophies=selected.trophies;if(trophies)content.append(el('p','Trophies · '+trophies.earned+' / '+trophies.total+(trophies.progress===null?'':' · '+trophies.progress+'% trophy progress')));
+    else content.append(el('p','Trophy progress unavailable'));
     if(selected.lastPlayedAt)content.append(el('p','Last played · '+new Date(selected.lastPlayedAt).toLocaleString()));
+    if(ownerUid&&page==='Owned Games')button('Exclude from Owned Games',()=>{const prefs=preferences(),v=prefs.load(),key=exclusionKey(selected);if(prefs.save({...v,excluded:[...new Set([...v.excluded,key])]})){selected=null;render()}},content);
     content.append(el('p','Start this game on your PS5. Remote game launching is not connected.'));return;
    }
    const libraryKey={'Owned Games':'owned','PlayStation Plus':'plus','Installed Games':'installed'}[page];
    let library=libraryKey?snapshot?.[libraryKey]:null;
-   if(page==='Owned Games'&&snapshot){const games=mergeOwnedLibrary({purchased:library?.games||[],played:snapshot.recentGames||[],assumePlayedOwned:true});library={...library,games,status:'partial',observedAt:snapshot.observedAt};}
+   if(page==='Owned Games'&&(snapshot||ownerUid)){const v=preferences().load(),history=snapshot?.played;const games=mergeOwnedLibrary({purchased:library?.games||[],played:history?.games?.length||history?.status==='ready'?history.games:snapshot?.recentGames||[],...v,assumePlayedOwned:true});library={...library,games,status:history?.status==='ready'&&library?.status==='ready'?'ready':'partial',observedAt:history?.observedAt||library?.observedAt};}
+   if(page==='Owned Games'&&ownerUid)renderOwnedTools({parent:content,el,button,prefs:preferences(),platforms:['PS5','PS4'],onChange:render});
+   if(page==='PlayStation Plus'){const link=el('a','Browse the full US catalog on PlayStation');link.href='https://www.playstation.com/en-us/ps-plus/games/';link.target='_blank';link.rel='noopener noreferrer';content.append(link,el('p','Essential monthly games, Extra Game Catalog, and Premium Classics are listed by PlayStation. The games below are your account claims, not the public catalog.'));}
    if(page==='Recently Played'||library){
     if(library){
-     const notes=page==='Owned Games'?'Digital purchases and available play history (presumed owned). Full history and physical collection are not yet verified.':page==='PlayStation Plus'?'Your account’s claimed Plus titles. This is not the full Extra/Premium catalogue; access depends on your subscription.':'Installed titles reported by PSN for PS5-095. Sony may include media apps.';
+     const notes=page==='Owned Games'?'Digital purchases, manually added physical games, and available PS4/PS5 play history. Play history is presumed ownership, not purchase proof.':page==='PlayStation Plus'?'Your account’s claimed Plus titles. This is not the full Extra/Premium catalogue; access depends on your subscription.':'Installed titles reported by PSN for PS5-095. Sony may include media apps.';
      content.append(el('p',notes));
      const checked=library.observedAt?' · Checked '+new Date(library.observedAt).toLocaleString():'';
      content.append(el('p',(library.status==='stale'?'Saved library · refresh unavailable':library.status==='partial'?'Partial library':library.status==='unavailable'?'Library unavailable':(library.games?.length||0)+' titles')+checked));
     }
-    const games=library?(library.games||[]):(snapshot?.recentGames||[]);const grid=el('div');grid.className='covers';content.append(grid);
-    for(const game of games){const b=button('',()=>{selected=game;render()},grid);b.className='cover';b.setAttribute('aria-label',game.name);const fallback=el('div',game.name);fallback.className='no-art';b.append(fallback);if(game.coverUrl){const cover=img(game.coverUrl,'',game.name);cover.onerror=()=>cover.replaceWith(fallback);fallback.replaceWith(cover)}}
-    if(!games.length)content.append(el('p',library?library.status==='unavailable'?'PSN did not return this library. Your profile and recent games remain connected.':'No titles returned for this library.':'No recent games were returned by the connected snapshot.'));
+    const source=library?(library.games||[]):(snapshot?.recentGames||[]);const searchRow=el('div');searchRow.className='searchRow';const search=el('input');search.type='search';search.placeholder='Search games';search.setAttribute('aria-label','Search PlayStation games');search.value=query;const gen=el('select');gen.setAttribute('aria-label','Console generation');const sort=el('select');sort.setAttribute('aria-label','Sort games');for(const [value,label] of [['','All generations'],...Array.from(new Set(source.map(generation))).map(p=>[p,p])]){const o=el('option',label);o.value=value;gen.append(o)}for(const [value,label] of [['az','A–Z'],['za','Z–A'],['recent','Recently played'],['playtime','Time played']]){const o=el('option',label);o.value=value;sort.append(o)}gen.value=platform;sort.value=order;searchRow.append(search,gen,sort);content.append(searchRow);const grid=el('div');grid.className='covers';content.append(grid);
+    function paint(){grid.replaceChildren();const games=groupGameEditions(browseGames(source,{query,platform,sort:order}));for(const game of games){const b=button('',()=>{selected={...game.editions[0],editions:game.editions};render()},grid);b.className='cover';b.setAttribute('aria-label',game.name);const fallback=el('div',game.name);fallback.className='no-art';b.append(fallback);if(game.coverUrl){const cover=img(game.coverUrl,'',game.name);cover.onerror=()=>cover.replaceWith(fallback);fallback.replaceWith(cover)}}
+    if(!games.length)grid.append(el('p',source.length?'No matching games.':library?library.status==='unavailable'?'PSN did not return this library. Your profile and recent games remain connected.':'No titles returned for this library.':'No recent games were returned by the connected snapshot.'));}
+    search.oninput=()=>{query=search.value;paint()};gen.onchange=()=>{platform=gen.value;paint()};sort.onchange=()=>{order=sort.value;paint()};paint();
    }else{
     const descriptions={'Installed Games':'PS5 installed inventory is unavailable. Recently played games do not establish what is installed.','Owned Games':'Owned-game retrieval has not been verified for this account. Recently played games do not establish ownership.','PlayStation Plus':'PlayStation Plus library access has not been connected. Game access depends on your subscription and region.'};
     content.append(el('p',descriptions[page]));button('Recently Played',()=>showLibrary('Recently Played'),content);
@@ -64,7 +75,7 @@ export function createPlayStationDashboard({panel,el,button,art,readOnlyReview,i
  }
  if(!readOnlyReview)import('./firebase.js').then(({db,auth,ref,onValue,onAuthStateChanged})=>{
   onAuthStateChanged(auth,user=>{
-   accountGeneration++;const generation=accountGeneration;unsubscribe();snapshot=null;page='home';selected=null;subscribe=null;
+   accountGeneration++;ownerUid=user&&!user.isAnonymous?user.uid:'';const generation=accountGeneration;unsubscribe();snapshot=null;page='home';selected=null;subscribe=null;
    if(!user||user.isAnonymous){status='Sign in to your controller to load PlayStation.';repaint();return}
    subscribe=()=>{unsubscribe=onValue(ref(db,'hardwareDevices/'+user.uid+'/receipts/'+PLAYSTATION_RECEIPT_ID),value=>{
     if(generation!==accountGeneration)return;
