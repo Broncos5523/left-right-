@@ -4,7 +4,7 @@ import {mkdtemp,mkdir,readFile,writeFile,rm,access} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {installGamingLibraries} from '../scripts/install-gaming-library-expansion.mjs';
+import {installGamingLibraries,managedCompanionPid,managedCompanionService} from '../scripts/install-gaming-library-expansion.mjs';
 import {readXboxAchievementHistory} from '../hardware-xbox-network.mjs';
 import {readPlayedLibrary,readTitleTrophies} from '../playstation-played-library.mjs';
 const rev='a'.repeat(40);
@@ -79,7 +79,7 @@ test('installer applies both consoles in isolation, backs up, and restores scrip
    if(fail)throw Error('private provider failure');
    await writeFile(join(d.ps,'snapshot.json'),JSON.stringify({extended:{played:{status:'ready',games:[target]}}}));
   };
-  const work=installGamingLibraries({revision:rev,home:d.home,fetcher:d.fetcher,run,log:l=>messages.push(l),apply:true});
+  const work=installGamingLibraries({revision:rev,home:d.home,fetcher:d.fetcher,run,log:l=>messages.push(l),apply:true,service:{status:async()=>9223,restart:async pid=>{assert.equal(pid,9223);return 9444},restore:async()=>{throw Error('unexpected restore')}}});
   if(fail){
    await assert.rejects(work,e=>e.message.includes('restoring previous scripts')&&!e.message.includes('provider failure'));
    assert.equal(await readFile(d.reader,'utf8'),'// Previous library reader\n');
@@ -128,4 +128,24 @@ test('host readiness reads availability only, never prints account or auth conte
  const v=await readGamingReadiness({home:d.home,now});assert.equal(v.companionEntry,true);assert.equal(v.xboxSetupFilesPresent,true);
  assert.deepEqual(v.psnClient,{played:true,trophies:true});assert.equal(v.cachedPlayStationSnapshot,'recent');
  assert.deepEqual(v.library.installed,{status:'ready',count:1});assert.ok(!JSON.stringify(v).includes('private-marker'));
+}));
+
+test('supervised install restarts only the named service and verifies its new process',async()=>{
+ let pid=9223;const calls=[];
+ const service=managedCompanionService({home:'/fixture',verify:async(p,home)=>{assert.equal(p,pid);assert.equal(home,'/fixture')},run:async(cmd,args)=>{
+  assert.equal(cmd,'sv');assert.equal(args[1],'hardware-companion');calls.push(args[0]);
+  if(args[0]==='restart')pid++;
+  return {stdout:'run: hardware-companion: (pid '+pid+') 5s\n'};
+ }});
+ const previous=await service.status();assert.equal(await service.restart(previous),9224);
+ assert.deepEqual(calls,['status','status','restart','status']);
+ assert.equal(managedCompanionPid('run: other: (pid 3722) 5s'),null);
+ await assert.rejects(service.restart(previous),/changed before restart/);
+});
+test('failure to verify managed restart restores prior modules and the existing service',async()=>fixtureHome(async d=>{
+ let restored=false;
+ const service={status:async()=>9223,restart:async()=>{throw Error('fixture failure')},restore:async()=>{restored=true;assert.equal(await readFile(d.snapshot,'utf8'),d.source)}};
+ const run=async(node,args)=>{if(args[0]!=='--check')await writeFile(join(d.ps,'snapshot.json'),'{}');};
+ await assert.rejects(installGamingLibraries({revision:rev,home:d.home,fetcher:d.fetcher,run,apply:true,service,log:()=>{}}),/Previous files restored/);
+ assert.ok(restored);await assert.rejects(access(d.newReader),{code:'ENOENT'});
 }));

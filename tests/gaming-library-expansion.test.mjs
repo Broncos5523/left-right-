@@ -56,7 +56,7 @@ test('consolidated installer integrity pins match all staged modules; hook is id
  const {readFile}=await import('node:fs/promises');const {createHash}=await import('node:crypto');
  const script=await readFile(new URL('../scripts/install-gaming-library-expansion.mjs',import.meta.url),'utf8');
  const pins=[...script.matchAll(/^ '([^']+)':'([a-f0-9]{64})',/gm)];
- assert.equal(pins.length,6);
+ assert.equal(pins.length,5);
  for(const [,file,expected] of pins)assert.equal(createHash('sha256').update(await readFile(new URL('../'+file,import.meta.url))).digest('hex'),expected,file);
  const initial='const auth={};const snapshot={};\nawait writeFile("snapshot.tmp", "data");';
  const patched=addLibraryReader(initial);
