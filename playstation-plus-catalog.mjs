@@ -17,6 +17,8 @@ const id=v=>typeof v==='string'&&/^[a-zA-Z0-9_:-]{1,110}$/.test(v)?v:null;
 export function parsePlayStationPlusCatalog(raw,{now=Date.now()}={}){
  const asOf=timestamp(raw?.asOf),name=clean(raw?.source?.name,100),url=publicUrl(raw?.source?.url),license=clean(raw?.source?.license,180);
  if(raw?.version!==1||raw.market!=='US'||!Number.isFinite(asOf)||asOf>now+300000||!name||!url||!license||!Array.isArray(raw.games)||raw.games.length>2500)throw Error('Not a supported, dated US PlayStation Plus catalog.');
+ const artworkName=clean(raw.source.artwork?.name,100),artworkUrl=publicUrl(raw.source.artwork?.url);
+ const artwork=raw.source.artworkAllowed===true&&artworkName&&artworkUrl?{name:artworkName,url:artworkUrl}:null;
  const coverage=Object.fromEntries(PS_PLUS_TIERS.map(t=>[t,raw.coverage?.[t]]));
  if(PS_PLUS_TIERS.some(t=>!coverageOptions.has(coverage[t])))throw Error('Declare coverage separately for Essential, Extra and Premium.');
  const seen=new Set(),games=[];let excluded=0;
@@ -36,7 +38,7 @@ export function parsePlayStationPlusCatalog(raw,{now=Date.now()}={}){
   seen.add(identity);games.push(candidate);
  }
  if(!games.length)throw Error('No full games were found. The existing library was not changed.');
- return {version:1,market:'US',asOf:raw.asOf,source:{name,url,license,artworkAllowed:raw.source.artworkAllowed===true},coverage,games,excluded};
+ return {version:1,market:'US',asOf:raw.asOf,source:{name,url,license,artworkAllowed:raw.source.artworkAllowed===true,...(artwork?{artwork}:{})},coverage,games,excluded};
 }
 export function publicPlayStationPlusGames(catalog,tier,{now=Date.now()}={}){
  if(!catalog||!PS_PLUS_TIERS.includes(tier))return [];

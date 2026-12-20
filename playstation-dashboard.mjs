@@ -66,7 +66,7 @@ export function createPlayStationDashboard({panel,el,button,art,readOnlyReview,i
      }
      const stale=playStationPlusSnapshotAge(catalog)==='stale';
      const provenance=el('a',catalog.source.name);provenance.href=catalog.source.url;provenance.target='_blank';provenance.rel='noopener noreferrer';
-     const caption=el('p',(stale?'Older snapshot; check PlayStation for current availability. ':catalog.coverage[plusView]==='partial'?'Partial catalog snapshot. ':'Dated catalog snapshot. ')+new Date(catalog.asOf).toLocaleDateString()+' · '+catalog.source.license+' · ');caption.append(provenance);content.append(caption);
+     const caption=el('p',(stale?'Older snapshot; check PlayStation for current availability. ':catalog.coverage[plusView]==='partial'?'Partial catalog snapshot. ':'Dated catalog snapshot. ')+new Date(catalog.asOf).toLocaleDateString()+' · '+catalog.source.license+' · ');caption.append(provenance);if(catalog.source.artwork){const credit=el('a',catalog.source.artwork.name);credit.href=catalog.source.artwork.url;credit.target='_blank';credit.rel='noopener noreferrer';caption.append(' · Cover art: ',credit);}content.append(caption);
      if(plusView==='Premium')content.append(el('p','This view lists Premium-specific entries. Extra and Essential are shown separately.'));
      library={publicCatalog:true,status:catalog.coverage[plusView],games:publicPlayStationPlusGames(catalog,plusView)};
     }
