@@ -1,0 +1,2311 @@
+{
+  "schema": 1,
+  "season": 2020,
+  "classification": "cross_checked_official_school_defense_and_special_teams",
+  "gameIdentitySource": "verified-spring-2021-results.json",
+  "sources": {
+    "ncaaf-doc-2021-02-21-nmsu-tarleton": [
+      "https://nmstatesports.com/sports/football/stats/2020-21/tarleton-state/boxscore/10063",
+      "https://tarletonsports.com/sports/football/stats/2020/new-mexico-state-university/boxscore/5502"
+    ],
+    "ncaaf-doc-2021-03-07-nmsu-dixie": [
+      "https://nmstatesports.com/sports/football/stats/2020-21/dixie-state/boxscore/10064",
+      "https://utahtechtrailblazers.com/sports/football/stats/2020/new-mexico-state/boxscore/7778"
+    ]
+  },
+  "rows": [
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Devin Hafford",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 4,
+          "assistedTackles": 3,
+          "totalTackles": 7,
+          "tacklesForLoss": 1,
+          "tackleForLossYards": 6,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Tre Johnson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 5,
+          "assistedTackles": 1,
+          "totalTackles": 6,
+          "tacklesForLoss": 1,
+          "tackleForLossYards": 7,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Benjie Franklin",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 4,
+          "assistedTackles": 2,
+          "totalTackles": 6,
+          "tacklesForLoss": 1,
+          "tackleForLossYards": 1,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 1,
+          "interceptionYards": 53,
+          "passBreakups": 1,
+          "qbHurries": 0
+        },
+        "interceptionReturns": {
+          "returns": 1,
+          "yards": 53,
+          "long": 53
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Josh Kemp",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 4,
+          "totalTackles": 5,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 1,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Ronnell Wilson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 3,
+          "totalTackles": 4,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "ChadWick Thibodeaux",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 3,
+          "totalTackles": 4,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 1
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Jordan Wells",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 3,
+          "totalTackles": 4,
+          "tacklesForLoss": 1,
+          "tackleForLossYards": 12,
+          "sacks": 1,
+          "sackYards": 12,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "D.J. Harris",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 3,
+          "totalTackles": 4,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 1
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Kaylon Horton",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 2,
+          "totalTackles": 3,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 1,
+          "qbHurries": 0
+        },
+        "puntReturns": {
+          "returns": 2,
+          "yards": 10,
+          "long": 6
+        },
+        "kickReturns": {
+          "returns": 1,
+          "yards": 28,
+          "long": 28
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Darian Williams",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 2,
+          "totalTackles": 3,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Prince Umanmielen",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 3,
+          "totalTackles": 3,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Donovan Banks",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 1,
+          "totalTackles": 2,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 2,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        },
+        "interceptionReturns": {
+          "returns": 2,
+          "yards": 0,
+          "long": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Erick Willis",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 2,
+          "totalTackles": 2,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Kyle Weber",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 1,
+          "totalTackles": 2,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Bryson Collins",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 2,
+          "assistedTackles": 0,
+          "totalTackles": 2,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 1,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Zech Hopkins",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 2,
+          "totalTackles": 2,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 1
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Khalid Johnson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 0,
+          "totalTackles": 1,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Makody Robertson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 0,
+          "totalTackles": 1,
+          "tacklesForLoss": 1,
+          "tackleForLossYards": 4,
+          "sacks": 1,
+          "sackYards": 4,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Calob Davis",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 1,
+          "totalTackles": 1,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Blake Hehl",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 1,
+          "totalTackles": 1,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Sean Walton",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 1,
+          "totalTackles": 1,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Trevor Brohard",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 4,
+          "assistedTackles": 7,
+          "totalTackles": 11,
+          "tacklesForLoss": 2,
+          "tackleForLossYards": 11,
+          "sacks": 1,
+          "sackYards": 9,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 1
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Michael Bowe Jr.",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 2,
+          "assistedTackles": 8,
+          "totalTackles": 10,
+          "tacklesForLoss": 1.5,
+          "tackleForLossYards": 2,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Taylor Milton",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 2,
+          "assistedTackles": 7,
+          "totalTackles": 9,
+          "tacklesForLoss": 0.5,
+          "tackleForLossYards": 3,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 1
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Devin Richardson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 3,
+          "assistedTackles": 5,
+          "totalTackles": 8,
+          "tacklesForLoss": 1.5,
+          "tackleForLossYards": 5,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Caleb Mills",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 3,
+          "assistedTackles": 5,
+          "totalTackles": 8,
+          "tacklesForLoss": 0.5,
+          "tackleForLossYards": null,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Devlin Kirklin",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 3,
+          "assistedTackles": 4,
+          "totalTackles": 7,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Lama Lavea",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 2,
+          "assistedTackles": 3,
+          "totalTackles": 5,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Josh Ferguson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 3,
+          "totalTackles": 4,
+          "tacklesForLoss": 1.5,
+          "tackleForLossYards": 5,
+          "sacks": 1,
+          "sackYards": 3,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Lazarus Williams",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 4,
+          "totalTackles": 4,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Garrett Bishop",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 4,
+          "totalTackles": 4,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Zach Stokes",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 3,
+          "totalTackles": 4,
+          "tacklesForLoss": 0.5,
+          "tackleForLossYards": null,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Daemahni Williams",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 2,
+          "totalTackles": 3,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Xavier Hinkle",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 2,
+          "totalTackles": 3,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 1,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Jared Wyatt",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 2,
+          "totalTackles": 2,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Marcus Buckley",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 2,
+          "totalTackles": 2,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 1
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "James Blowers",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 2,
+          "totalTackles": 2,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Brennon Davis",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 2,
+          "totalTackles": 2,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Christopher Bell",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 1,
+          "totalTackles": 1,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Antonio Oliver",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 1,
+          "totalTackles": 1,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Jonah Johnson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 0,
+          "totalTackles": 1,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Ja'Marvin Hartfield",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 1,
+          "totalTackles": 1,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Ronnie Sanders",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 1,
+          "totalTackles": 1,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Donovan King",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 1,
+          "totalTackles": 1,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Mike Edwards",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 0,
+          "totalTackles": 1,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Austin Reeves",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 1,
+          "totalTackles": 1,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Eric Marsh",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 1,
+          "totalTackles": 1,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Justin Segura",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 0,
+          "totalTackles": 1,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Malaki Malaki",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 9,
+          "assistedTackles": 10,
+          "totalTackles": 19,
+          "tacklesForLoss": 2.5,
+          "tackleForLossYards": 10,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 1,
+          "fumbleRecoveries": 1,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Malini Ti'a",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 2,
+          "assistedTackles": 8,
+          "totalTackles": 10,
+          "tacklesForLoss": 0.5,
+          "tackleForLossYards": 1,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Isaac Fotu",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 2,
+          "assistedTackles": 8,
+          "totalTackles": 10,
+          "tacklesForLoss": 1,
+          "tackleForLossYards": 4,
+          "sacks": 1,
+          "sackYards": 4,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Darrius Nash",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 4,
+          "assistedTackles": 5,
+          "totalTackles": 9,
+          "tacklesForLoss": 1,
+          "tackleForLossYards": 6,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 1,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Devin Chandler",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 4,
+          "assistedTackles": 4,
+          "totalTackles": 8,
+          "tacklesForLoss": 1,
+          "tackleForLossYards": 3,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 2,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Kaejin Smith-Bejgrowicz",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 4,
+          "assistedTackles": 4,
+          "totalTackles": 8,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Mark Lopez",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 3,
+          "assistedTackles": 5,
+          "totalTackles": 8,
+          "tacklesForLoss": 0.5,
+          "tackleForLossYards": 1,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Ladimor Hervey",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 4,
+          "totalTackles": 5,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Tyrell Grayson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 2,
+          "assistedTackles": 1,
+          "totalTackles": 3,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Amari Duncan",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 2,
+          "assistedTackles": 1,
+          "totalTackles": 3,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Troy Murray",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 2,
+          "assistedTackles": 1,
+          "totalTackles": 3,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Trace Tupe",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 2,
+          "totalTackles": 2,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Colby Williams",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 1,
+          "totalTackles": 2,
+          "tacklesForLoss": 1,
+          "tackleForLossYards": 4,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Carson Castro",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 2,
+          "totalTackles": 2,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Sam Kanongata'a",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 1,
+          "totalTackles": 2,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Nathan Anderson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 1,
+          "totalTackles": 2,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Tariq Wright",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 2,
+          "totalTackles": 2,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Devyn Perkins",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 0,
+          "totalTackles": 1,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 1,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Dylan Hendrickson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 1,
+          "totalTackles": 1,
+          "tacklesForLoss": 0.5,
+          "tackleForLossYards": 3,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 1
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Anthony Yarbrough",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 0,
+          "totalTackles": 1,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 1
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Tyler Heaton",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 1,
+          "totalTackles": 1,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 1
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Tuiits Kanosh",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 0,
+          "totalTackles": 1,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Nick Giacolone",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 4,
+          "assistedTackles": 6,
+          "totalTackles": 10,
+          "tacklesForLoss": 0.5,
+          "tackleForLossYards": null,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Devlin Kirklin",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 3,
+          "assistedTackles": 4,
+          "totalTackles": 7,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Daemahni Williams",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": null,
+          "assistedTackles": null,
+          "totalTackles": null,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 1,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Josh Ferguson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 4,
+          "assistedTackles": 1,
+          "totalTackles": 5,
+          "tacklesForLoss": 1,
+          "tackleForLossYards": 6,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 1,
+          "fumbleRecoveries": 1,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Trevor Brohard",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 4,
+          "totalTackles": 5,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 1
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Xavier Hinkle",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 3,
+          "assistedTackles": 1,
+          "totalTackles": 4,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Ja'Marvin Hartfield",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 2,
+          "totalTackles": 3,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Lazarus Williams",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 3,
+          "totalTackles": 3,
+          "tacklesForLoss": 0.5,
+          "tackleForLossYards": 4,
+          "sacks": 0.5,
+          "sackYards": 4,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 2
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Lama Lavea",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 3,
+          "totalTackles": 3,
+          "tacklesForLoss": 0.5,
+          "tackleForLossYards": 3,
+          "sacks": 0.5,
+          "sackYards": 3,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Michael Bowe Jr.",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 1,
+          "totalTackles": 2,
+          "tacklesForLoss": 0.5,
+          "tackleForLossYards": 1,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 1
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Marcus Buckley",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 2,
+          "assistedTackles": 0,
+          "totalTackles": 2,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Donovan King",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 2,
+          "assistedTackles": 0,
+          "totalTackles": 2,
+          "tacklesForLoss": 2,
+          "tackleForLossYards": 5,
+          "sacks": 1,
+          "sackYards": 2,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Christopher Bell",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 0,
+          "assistedTackles": 1,
+          "totalTackles": 1,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Dylan Zolezzi",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 0,
+          "totalTackles": 1,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Taylor Milton",
+      "canonicalPlayerId": null,
+      "stats": {
+        "defense": {
+          "soloTackles": 1,
+          "assistedTackles": 0,
+          "totalTackles": 1,
+          "tacklesForLoss": 0,
+          "tackleForLossYards": 0,
+          "sacks": 0,
+          "sackYards": 0,
+          "forcedFumbles": 0,
+          "fumbleRecoveries": 0,
+          "interceptions": 0,
+          "interceptionYards": 0,
+          "passBreakups": 0,
+          "qbHurries": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Jake Walrath",
+      "canonicalPlayerId": null,
+      "stats": {
+        "punting": {
+          "punts": 7,
+          "yards": 280,
+          "long": 55,
+          "inside20": 1,
+          "touchbacks": 1,
+          "punts50Plus": 2
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Josh Carlson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "punting": {
+          "punts": 7,
+          "yards": 312,
+          "long": 56,
+          "inside20": 2,
+          "touchbacks": 0,
+          "punts50Plus": 1
+        },
+        "kickoffs": {
+          "kickoffs": 1,
+          "yards": 59,
+          "touchbacks": 0,
+          "outOfBounds": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Johnny Borashan",
+      "canonicalPlayerId": null,
+      "stats": {
+        "punting": {
+          "punts": 7,
+          "yards": 257,
+          "long": 45,
+          "inside20": 3,
+          "touchbacks": 0,
+          "punts50Plus": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Josh Carlson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "punting": {
+          "punts": 3,
+          "yards": 135,
+          "long": 53,
+          "inside20": 2,
+          "touchbacks": 0,
+          "punts50Plus": 1
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Robert Downs III",
+      "canonicalPlayerId": null,
+      "stats": {
+        "puntReturns": {
+          "returns": 1,
+          "yards": 13,
+          "long": 13
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Juwaun Price",
+      "canonicalPlayerId": null,
+      "stats": {
+        "kickReturns": {
+          "returns": 5,
+          "yards": 159,
+          "long": 94
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "David Fisher",
+      "canonicalPlayerId": null,
+      "stats": {
+        "kickReturns": {
+          "returns": 1,
+          "yards": 6,
+          "long": 6
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Lawrence Dixon",
+      "canonicalPlayerId": null,
+      "stats": {
+        "puntReturns": {
+          "returns": 2,
+          "yards": 0,
+          "long": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Juwaun Price",
+      "canonicalPlayerId": null,
+      "stats": {
+        "kickReturns": {
+          "returns": 2,
+          "yards": 69,
+          "long": 44
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Adrian Guzman",
+      "canonicalPlayerId": null,
+      "stats": {
+        "fieldGoals": {
+          "attempts": 3,
+          "made": 2,
+          "longMade": 35
+        },
+        "kickoffs": {
+          "kickoffs": 4,
+          "yards": 220,
+          "touchbacks": 0,
+          "outOfBounds": 0
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "New Mexico State",
+      "playerName": "Ethan Albertson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "fieldGoals": {
+          "attempts": 1,
+          "made": 1,
+          "longMade": 27
+        },
+        "kickoffs": {
+          "kickoffs": 4,
+          "yards": 234,
+          "touchbacks": 3,
+          "outOfBounds": 0
+        },
+        "extraPoints": {
+          "attempts": 2,
+          "made": 2
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "James Baird",
+      "canonicalPlayerId": null,
+      "stats": {
+        "fieldGoals": {
+          "attempts": 1,
+          "made": 0,
+          "longMade": null
+        },
+        "kickoffs": {
+          "kickoffs": 5,
+          "yards": 266,
+          "touchbacks": 1,
+          "outOfBounds": 0
+        },
+        "extraPoints": {
+          "attempts": 3,
+          "made": 3
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Ethan Albertson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "fieldGoals": {
+          "attempts": 3,
+          "made": 3,
+          "longMade": 35
+        },
+        "kickoffs": {
+          "kickoffs": 8,
+          "yards": 520,
+          "touchbacks": 7,
+          "outOfBounds": 0
+        },
+        "extraPoints": {
+          "attempts": 3,
+          "made": 3
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "team": "Tarleton State",
+      "playerName": "Christian Hernandez",
+      "canonicalPlayerId": null,
+      "stats": {
+        "kickoffs": {
+          "kickoffs": 3,
+          "yards": 155,
+          "touchbacks": 0,
+          "outOfBounds": 0
+        },
+        "extraPoints": {
+          "attempts": 5,
+          "made": 5
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "Dixie State",
+      "playerName": "Kody Wilstead",
+      "canonicalPlayerId": null,
+      "stats": {
+        "twoPointPassing": {
+          "attempts": 1,
+          "made": 1
+        }
+      }
+    },
+    {
+      "candidateGameId": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "playerName": "Jonah Johnson",
+      "canonicalPlayerId": null,
+      "stats": {
+        "twoPointPassing": {
+          "attempts": 1,
+          "made": 0
+        }
+      }
+    }
+  ],
+  "conflicts": [
+    {
+      "game": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "player": "Daemahni Williams",
+      "fields": [
+        "soloTackles",
+        "assistedTackles",
+        "totalTackles"
+      ],
+      "sourceValues": [
+        [
+          4,
+          2,
+          6
+        ],
+        [
+          3,
+          1,
+          4
+        ]
+      ],
+      "resolution": "null"
+    },
+    {
+      "game": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "team": "New Mexico State",
+      "player": "Luke Wilson",
+      "sourceValues": [
+        null,
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "resolution": "excluded pending attribution review"
+    }
+  ],
+  "validation": {
+    "defensiveRows": 85,
+    "specialTeamsCategoryRows": 29,
+    "playerGameRows": 101,
+    "numericValues": 1197,
+    "tackleArithmetic": "all resolved rows pass",
+    "puntingTotals": "four player totals match staged team facts",
+    "sacks": "four defensive units match staged team sack counts"
+  },
+  "coverageNotes": [
+    "Only selected numeric fields; no blanket completion claim. Dashes in tackle/count columns represent zero for listed defensive participants; missing TFL yard figures when TFL is nonzero remain null. Fumble recovery yards and blocked kicks are not imported. Return touchdowns not yet coded. Interception counts duplicated in return and defense categories must not be summed.",
+    "Source discrepancies held for review; no canonical identities or production promotion."
+  ],
+  "productionPromotionAllowed": false
+}

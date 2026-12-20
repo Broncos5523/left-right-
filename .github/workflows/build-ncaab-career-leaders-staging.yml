@@ -1,0 +1,38 @@
+name: Calculate historical college basketball career leaders
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-ncaab-career-leaders-staging.py
+      - .github/workflows/build-ncaab-career-leaders-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-ncaab-career-leaders-staging.py
+          sparse-checkout-cone-mode: false
+      - name: Require successful prerequisite
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: timeout 900 gh run watch 48921835552 --repo "$GITHUB_REPOSITORY" --exit-status --interval 15
+      - uses: actions/download-artifact@v4
+        with:
+          name: ncaab-season-stats-staging
+          run-id: 48921835552
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ncaab-season-stats-staging
+      - run: python3 scripts/build-ncaab-career-leaders-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ncaab-career-leaders-staging
+          path: ncaab-career-leaders-staging/
+          compression-level: 0
+          if-no-files-found: error

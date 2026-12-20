@@ -1,0 +1,33 @@
+name: Audit fifty-season NHL team tie coverage
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/audit-nhl-first-fifty-team-ties.py
+      - .github/workflows/audit-nhl-first-fifty-team-ties.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/audit-nhl-first-fifty-team-ties.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-first-fifty-query-staging
+          run-id: 49006271308
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-first-fifty-query-staging
+      - run: python3 scripts/audit-nhl-first-fifty-team-ties.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-first-fifty-team-ties-staging
+          path: nhl-first-fifty-team-ties-staging/
+          if-no-files-found: error

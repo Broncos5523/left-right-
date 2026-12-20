@@ -1,0 +1,739 @@
+{
+  "schema": "mcsb.nfl.player-season-research.v1",
+  "retrieved": "2026-12-12",
+  "phase": "REG",
+  "status": "documentary_season_staging",
+  "productionIntegrated": false,
+  "officialRecordEligible": false,
+  "notes": [
+    "Manually transcribed selected numerical facts from individual Hall of Fame career statistics tables; no source prose or images copied.",
+    "Season grain only; no inferred games. Modern seasons retained as overlap checks, not additive imports. Canonical player IDs await reconciliation. Unlisted metrics are unavailable, not zero.",
+    "Fumbles for Elway are total fumbles, not rushing fumbles. Atwater interception TDs are not total defensive TDs."
+  ],
+  "sourceDiscrepancies": [
+    {
+      "player": "Terrell Davis",
+      "metric": "receiving_tds",
+      "hallOfFameNarrative": 4,
+      "hallOfFameTable": 5,
+      "nflCareerTable": 5,
+      "selected": 5,
+      "sourceUrl": "https://amp.nfl.com/players/terrell-davis/stats/career",
+      "reason": "Individual season values sum to 5 and NFL table agrees."
+    }
+  ],
+  "counts": {
+    "players": 4,
+    "seasonRows": 48,
+    "pre1999SeasonRows": 39,
+    "metricObservations": 309,
+    "pre1999MetricObservations": 264,
+    "careerTotalChecks": 25,
+    "gameBoxscoresAdded": 0
+  },
+  "players": [
+    {
+      "localResearchId": "john-elway",
+      "name": "John Elway",
+      "position": "QB",
+      "sourceUrl": "https://www.profootballhof.com/players/john-elway",
+      "canonicalPlayerId": null,
+      "seasonRows": [
+        {
+          "season": 1983,
+          "team": "DEN",
+          "stats": {
+            "games": 11,
+            "attempts": 259,
+            "completions": 123,
+            "passing_yards": 1663,
+            "passing_tds": 7,
+            "passing_interceptions": 14,
+            "carries": 28,
+            "rushing_yards": 146,
+            "rushing_tds": 1,
+            "fumbles_total": 6
+          }
+        },
+        {
+          "season": 1984,
+          "team": "DEN",
+          "stats": {
+            "games": 15,
+            "attempts": 380,
+            "completions": 214,
+            "passing_yards": 2598,
+            "passing_tds": 18,
+            "passing_interceptions": 15,
+            "carries": 56,
+            "rushing_yards": 237,
+            "rushing_tds": 1,
+            "fumbles_total": 14
+          }
+        },
+        {
+          "season": 1985,
+          "team": "DEN",
+          "stats": {
+            "games": 16,
+            "attempts": 605,
+            "completions": 327,
+            "passing_yards": 3891,
+            "passing_tds": 22,
+            "passing_interceptions": 23,
+            "carries": 51,
+            "rushing_yards": 253,
+            "rushing_tds": 0,
+            "fumbles_total": 7
+          }
+        },
+        {
+          "season": 1986,
+          "team": "DEN",
+          "stats": {
+            "games": 16,
+            "attempts": 504,
+            "completions": 280,
+            "passing_yards": 3485,
+            "passing_tds": 19,
+            "passing_interceptions": 13,
+            "carries": 52,
+            "rushing_yards": 257,
+            "rushing_tds": 1,
+            "fumbles_total": 8
+          }
+        },
+        {
+          "season": 1987,
+          "team": "DEN",
+          "stats": {
+            "games": 12,
+            "attempts": 410,
+            "completions": 224,
+            "passing_yards": 3198,
+            "passing_tds": 19,
+            "passing_interceptions": 12,
+            "carries": 66,
+            "rushing_yards": 304,
+            "rushing_tds": 4,
+            "fumbles_total": 2
+          }
+        },
+        {
+          "season": 1988,
+          "team": "DEN",
+          "stats": {
+            "games": 15,
+            "attempts": 496,
+            "completions": 274,
+            "passing_yards": 3309,
+            "passing_tds": 17,
+            "passing_interceptions": 19,
+            "carries": 54,
+            "rushing_yards": 234,
+            "rushing_tds": 1,
+            "fumbles_total": 7
+          }
+        },
+        {
+          "season": 1989,
+          "team": "DEN",
+          "stats": {
+            "games": 15,
+            "attempts": 416,
+            "completions": 223,
+            "passing_yards": 3051,
+            "passing_tds": 18,
+            "passing_interceptions": 18,
+            "carries": 48,
+            "rushing_yards": 244,
+            "rushing_tds": 3,
+            "fumbles_total": 9
+          }
+        },
+        {
+          "season": 1990,
+          "team": "DEN",
+          "stats": {
+            "games": 16,
+            "attempts": 502,
+            "completions": 294,
+            "passing_yards": 3526,
+            "passing_tds": 15,
+            "passing_interceptions": 14,
+            "carries": 50,
+            "rushing_yards": 258,
+            "rushing_tds": 3,
+            "fumbles_total": 8
+          }
+        },
+        {
+          "season": 1991,
+          "team": "DEN",
+          "stats": {
+            "games": 16,
+            "attempts": 451,
+            "completions": 242,
+            "passing_yards": 3253,
+            "passing_tds": 13,
+            "passing_interceptions": 12,
+            "carries": 55,
+            "rushing_yards": 255,
+            "rushing_tds": 6,
+            "fumbles_total": 12
+          }
+        },
+        {
+          "season": 1992,
+          "team": "DEN",
+          "stats": {
+            "games": 12,
+            "attempts": 316,
+            "completions": 174,
+            "passing_yards": 2242,
+            "passing_tds": 10,
+            "passing_interceptions": 17,
+            "carries": 34,
+            "rushing_yards": 94,
+            "rushing_tds": 2,
+            "fumbles_total": 12
+          }
+        },
+        {
+          "season": 1993,
+          "team": "DEN",
+          "stats": {
+            "games": 16,
+            "attempts": 551,
+            "completions": 348,
+            "passing_yards": 4030,
+            "passing_tds": 25,
+            "passing_interceptions": 10,
+            "carries": 44,
+            "rushing_yards": 153,
+            "rushing_tds": 0,
+            "fumbles_total": 8
+          }
+        },
+        {
+          "season": 1994,
+          "team": "DEN",
+          "stats": {
+            "games": 14,
+            "attempts": 494,
+            "completions": 307,
+            "passing_yards": 3490,
+            "passing_tds": 16,
+            "passing_interceptions": 10,
+            "carries": 58,
+            "rushing_yards": 235,
+            "rushing_tds": 4,
+            "fumbles_total": 11
+          }
+        },
+        {
+          "season": 1995,
+          "team": "DEN",
+          "stats": {
+            "games": 16,
+            "attempts": 542,
+            "completions": 316,
+            "passing_yards": 3970,
+            "passing_tds": 26,
+            "passing_interceptions": 14,
+            "carries": 41,
+            "rushing_yards": 176,
+            "rushing_tds": 1,
+            "fumbles_total": 9
+          }
+        },
+        {
+          "season": 1996,
+          "team": "DEN",
+          "stats": {
+            "games": 15,
+            "attempts": 466,
+            "completions": 287,
+            "passing_yards": 3328,
+            "passing_tds": 26,
+            "passing_interceptions": 14,
+            "carries": 50,
+            "rushing_yards": 249,
+            "rushing_tds": 4,
+            "fumbles_total": 6
+          }
+        },
+        {
+          "season": 1997,
+          "team": "DEN",
+          "stats": {
+            "games": 16,
+            "attempts": 502,
+            "completions": 280,
+            "passing_yards": 3635,
+            "passing_tds": 27,
+            "passing_interceptions": 11,
+            "carries": 50,
+            "rushing_yards": 218,
+            "rushing_tds": 1,
+            "fumbles_total": 11
+          }
+        },
+        {
+          "season": 1998,
+          "team": "DEN",
+          "stats": {
+            "games": 13,
+            "attempts": 356,
+            "completions": 210,
+            "passing_yards": 2806,
+            "passing_tds": 22,
+            "passing_interceptions": 10,
+            "carries": 37,
+            "rushing_yards": 94,
+            "rushing_tds": 1,
+            "fumbles_total": 7
+          }
+        }
+      ],
+      "careerCalculated": {
+        "games": 234,
+        "attempts": 7250,
+        "completions": 4123,
+        "passing_yards": 51475,
+        "passing_tds": 300,
+        "passing_interceptions": 226,
+        "carries": 774,
+        "rushing_yards": 3407,
+        "rushing_tds": 33,
+        "fumbles_total": 137
+      },
+      "denverCalculated": {
+        "games": 234,
+        "attempts": 7250,
+        "completions": 4123,
+        "passing_yards": 51475,
+        "passing_tds": 300,
+        "passing_interceptions": 226,
+        "carries": 774,
+        "rushing_yards": 3407,
+        "rushing_tds": 33,
+        "fumbles_total": 137
+      },
+      "sourceCareerTotalsMatched": true
+    },
+    {
+      "localResearchId": "terrell-davis",
+      "name": "Terrell Davis",
+      "position": "RB",
+      "sourceUrl": "https://www.profootballhof.com/players/terrell-davis",
+      "canonicalPlayerId": null,
+      "seasonRows": [
+        {
+          "season": 1995,
+          "team": "DEN",
+          "stats": {
+            "games": 14,
+            "carries": 237,
+            "rushing_yards": 1117,
+            "rushing_tds": 7,
+            "receptions": 49,
+            "receiving_yards": 367,
+            "receiving_tds": 1
+          }
+        },
+        {
+          "season": 1996,
+          "team": "DEN",
+          "stats": {
+            "games": 16,
+            "carries": 345,
+            "rushing_yards": 1538,
+            "rushing_tds": 13,
+            "receptions": 36,
+            "receiving_yards": 310,
+            "receiving_tds": 2
+          }
+        },
+        {
+          "season": 1997,
+          "team": "DEN",
+          "stats": {
+            "games": 15,
+            "carries": 369,
+            "rushing_yards": 1750,
+            "rushing_tds": 15,
+            "receptions": 42,
+            "receiving_yards": 287,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "season": 1998,
+          "team": "DEN",
+          "stats": {
+            "games": 16,
+            "carries": 392,
+            "rushing_yards": 2008,
+            "rushing_tds": 21,
+            "receptions": 25,
+            "receiving_yards": 217,
+            "receiving_tds": 2
+          }
+        },
+        {
+          "season": 1999,
+          "team": "DEN",
+          "stats": {
+            "games": 4,
+            "carries": 67,
+            "rushing_yards": 211,
+            "rushing_tds": 2,
+            "receptions": 3,
+            "receiving_yards": 26,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "season": 2000,
+          "team": "DEN",
+          "stats": {
+            "games": 5,
+            "carries": 78,
+            "rushing_yards": 282,
+            "rushing_tds": 2,
+            "receptions": 2,
+            "receiving_yards": 4,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "season": 2001,
+          "team": "DEN",
+          "stats": {
+            "games": 8,
+            "carries": 167,
+            "rushing_yards": 701,
+            "rushing_tds": 0,
+            "receptions": 12,
+            "receiving_yards": 69,
+            "receiving_tds": 0
+          }
+        }
+      ],
+      "careerCalculated": {
+        "games": 78,
+        "carries": 1655,
+        "rushing_yards": 7607,
+        "rushing_tds": 60,
+        "receptions": 169,
+        "receiving_yards": 1280,
+        "receiving_tds": 5
+      },
+      "denverCalculated": {
+        "games": 78,
+        "carries": 1655,
+        "rushing_yards": 7607,
+        "rushing_tds": 60,
+        "receptions": 169,
+        "receiving_yards": 1280,
+        "receiving_tds": 5
+      },
+      "sourceCareerTotalsMatched": true
+    },
+    {
+      "localResearchId": "shannon-sharpe",
+      "name": "Shannon Sharpe",
+      "position": "TE",
+      "sourceUrl": "https://www.profootballhof.com/players/shannon-sharpe",
+      "canonicalPlayerId": null,
+      "seasonRows": [
+        {
+          "season": 1990,
+          "team": "DEN",
+          "stats": {
+            "games": 16,
+            "receptions": 7,
+            "receiving_yards": 99,
+            "receiving_tds": 1
+          }
+        },
+        {
+          "season": 1991,
+          "team": "DEN",
+          "stats": {
+            "games": 16,
+            "receptions": 22,
+            "receiving_yards": 322,
+            "receiving_tds": 1
+          }
+        },
+        {
+          "season": 1992,
+          "team": "DEN",
+          "stats": {
+            "games": 16,
+            "receptions": 53,
+            "receiving_yards": 640,
+            "receiving_tds": 2
+          }
+        },
+        {
+          "season": 1993,
+          "team": "DEN",
+          "stats": {
+            "games": 16,
+            "receptions": 81,
+            "receiving_yards": 995,
+            "receiving_tds": 9
+          }
+        },
+        {
+          "season": 1994,
+          "team": "DEN",
+          "stats": {
+            "games": 15,
+            "receptions": 87,
+            "receiving_yards": 1010,
+            "receiving_tds": 4
+          }
+        },
+        {
+          "season": 1995,
+          "team": "DEN",
+          "stats": {
+            "games": 13,
+            "receptions": 63,
+            "receiving_yards": 756,
+            "receiving_tds": 4
+          }
+        },
+        {
+          "season": 1996,
+          "team": "DEN",
+          "stats": {
+            "games": 15,
+            "receptions": 80,
+            "receiving_yards": 1062,
+            "receiving_tds": 10
+          }
+        },
+        {
+          "season": 1997,
+          "team": "DEN",
+          "stats": {
+            "games": 16,
+            "receptions": 72,
+            "receiving_yards": 1107,
+            "receiving_tds": 3
+          }
+        },
+        {
+          "season": 1998,
+          "team": "DEN",
+          "stats": {
+            "games": 16,
+            "receptions": 64,
+            "receiving_yards": 768,
+            "receiving_tds": 10
+          }
+        },
+        {
+          "season": 1999,
+          "team": "DEN",
+          "stats": {
+            "games": 5,
+            "receptions": 23,
+            "receiving_yards": 224,
+            "receiving_tds": 0
+          }
+        },
+        {
+          "season": 2000,
+          "team": "BAL",
+          "stats": {
+            "games": 16,
+            "receptions": 67,
+            "receiving_yards": 810,
+            "receiving_tds": 5
+          }
+        },
+        {
+          "season": 2001,
+          "team": "BAL",
+          "stats": {
+            "games": 16,
+            "receptions": 73,
+            "receiving_yards": 811,
+            "receiving_tds": 2
+          }
+        },
+        {
+          "season": 2002,
+          "team": "DEN",
+          "stats": {
+            "games": 13,
+            "receptions": 61,
+            "receiving_yards": 686,
+            "receiving_tds": 3
+          }
+        },
+        {
+          "season": 2003,
+          "team": "DEN",
+          "stats": {
+            "games": 15,
+            "receptions": 62,
+            "receiving_yards": 770,
+            "receiving_tds": 8
+          }
+        }
+      ],
+      "careerCalculated": {
+        "games": 204,
+        "receptions": 815,
+        "receiving_yards": 10060,
+        "receiving_tds": 62
+      },
+      "denverCalculated": {
+        "games": 172,
+        "receptions": 675,
+        "receiving_yards": 8439,
+        "receiving_tds": 55
+      },
+      "sourceCareerTotalsMatched": true
+    },
+    {
+      "localResearchId": "steve-atwater",
+      "name": "Steve Atwater",
+      "position": "S",
+      "sourceUrl": "https://www.profootballhof.com/players/steve-atwater",
+      "canonicalPlayerId": null,
+      "seasonRows": [
+        {
+          "season": 1989,
+          "team": "DEN",
+          "stats": {
+            "games": 16,
+            "def_interceptions": 3,
+            "def_interception_yards": 34,
+            "def_interception_tds": 0
+          }
+        },
+        {
+          "season": 1990,
+          "team": "DEN",
+          "stats": {
+            "games": 15,
+            "def_interceptions": 2,
+            "def_interception_yards": 32,
+            "def_interception_tds": 0
+          }
+        },
+        {
+          "season": 1991,
+          "team": "DEN",
+          "stats": {
+            "games": 16,
+            "def_interceptions": 5,
+            "def_interception_yards": 104,
+            "def_interception_tds": 0
+          }
+        },
+        {
+          "season": 1992,
+          "team": "DEN",
+          "stats": {
+            "games": 15,
+            "def_interceptions": 2,
+            "def_interception_yards": 22,
+            "def_interception_tds": 0
+          }
+        },
+        {
+          "season": 1993,
+          "team": "DEN",
+          "stats": {
+            "games": 16,
+            "def_interceptions": 2,
+            "def_interception_yards": 81,
+            "def_interception_tds": 0
+          }
+        },
+        {
+          "season": 1994,
+          "team": "DEN",
+          "stats": {
+            "games": 14,
+            "def_interceptions": 1,
+            "def_interception_yards": 24,
+            "def_interception_tds": 0
+          }
+        },
+        {
+          "season": 1995,
+          "team": "DEN",
+          "stats": {
+            "games": 16,
+            "def_interceptions": 3,
+            "def_interception_yards": 54,
+            "def_interception_tds": 0
+          }
+        },
+        {
+          "season": 1996,
+          "team": "DEN",
+          "stats": {
+            "games": 16,
+            "def_interceptions": 3,
+            "def_interception_yards": 11,
+            "def_interception_tds": 0
+          }
+        },
+        {
+          "season": 1997,
+          "team": "DEN",
+          "stats": {
+            "games": 15,
+            "def_interceptions": 2,
+            "def_interception_yards": 42,
+            "def_interception_tds": 1
+          }
+        },
+        {
+          "season": 1998,
+          "team": "DEN",
+          "stats": {
+            "games": 16,
+            "def_interceptions": 1,
+            "def_interception_yards": 4,
+            "def_interception_tds": 0
+          }
+        },
+        {
+          "season": 1999,
+          "team": "NYJ",
+          "stats": {
+            "games": 12,
+            "def_interceptions": 0,
+            "def_interception_yards": 0,
+            "def_interception_tds": 0
+          }
+        }
+      ],
+      "careerCalculated": {
+        "games": 167,
+        "def_interceptions": 24,
+        "def_interception_yards": 408,
+        "def_interception_tds": 1
+      },
+      "denverCalculated": {
+        "games": 155,
+        "def_interceptions": 24,
+        "def_interception_yards": 408,
+        "def_interception_tds": 1
+      },
+      "sourceCareerTotalsMatched": true
+    }
+  ]
+}

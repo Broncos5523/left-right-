@@ -1,0 +1,29 @@
+name: Build all NFL playoff coverage
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-nfl-playoff-coverage.py
+      - .github/workflows/build-nfl-playoff-coverage.yml
+      - data/historical-source-pilots/nfl/*box-staging.json
+      - data/historical-source-pilots/nfl/*primary-gamebook*audit.json
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nfl-all-playoff-coverage
+  cancel-in-progress: true
+jobs:
+  review:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile every archived postseason game
+        run: python3 scripts/build-nfl-playoff-coverage.py --output reports/nfl-playoff-coverage.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nfl-all-playoff-coverage
+          path: reports/nfl-playoff-coverage.json
+          retention-days: 30

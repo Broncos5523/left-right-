@@ -1,0 +1,27 @@
+name: Stage bulk college football honors
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-ncaaf-bulk-honors-staging.py
+      - .github/workflows/build-ncaaf-bulk-honors-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-ncaaf-bulk-honors-staging.py
+          sparse-checkout-cone-mode: false
+      - run: python3 scripts/build-ncaaf-bulk-honors-staging.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ncaaf-bulk-honors-staging
+          path: ncaaf-bulk-honors-staging/
+          if-no-files-found: error

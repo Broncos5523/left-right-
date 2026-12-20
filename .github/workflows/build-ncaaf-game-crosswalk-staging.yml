@@ -1,0 +1,46 @@
+name: Reconcile NCAA and ESPN football game coverage
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-ncaaf-game-crosswalk-staging.py
+      - .github/workflows/build-ncaaf-game-crosswalk-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/build-ncaaf-game-crosswalk-staging.py
+            scripts/build-ncaaf-espn-box-history-staging.py
+            scripts/build-ncaaf-ncaa-game-data-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ncaaf-ncaa-game-data-staging
+          run-id: 48917996618
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ncaaf-ncaa-game-data-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: ncaaf-espn-box-history-staging
+          run-id: 48918272574
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ncaaf-espn-box-history-staging
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyarrow==19.0.1
+      - run: python scripts/build-ncaaf-game-crosswalk-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ncaaf-game-crosswalk-staging
+          path: ncaaf-game-crosswalk-staging/
+          if-no-files-found: error

@@ -1,0 +1,43 @@
+name: Normalize NHL 1972 regular-season boxscores
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-nhl-1972-regular-normalization-staging.py
+      - .github/workflows/build-nhl-1972-regular-normalization-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-nhl-1972-regular-normalization-staging.py
+          sparse-checkout-cone-mode: false
+      - name: Require successful 1972–73 acquisition
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: timeout 60m gh run watch 49034447322 --repo "$GITHUB_REPOSITORY" --exit-status --interval 30
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1972-regular-boxscore-staging
+          run-id: 49034447322
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1972-regular-boxscore-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1970-1974-index-goalie-playoffs-game-staging
+          run-id: 49022356604
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1970-1974-index-goalie-playoffs-game-staging
+      - run: python3 scripts/build-nhl-1972-regular-normalization-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-1972-regular-normalization-staging
+          path: nhl-1972-regular-normalization-staging/
+          if-no-files-found: error

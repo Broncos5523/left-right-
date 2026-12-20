@@ -1,0 +1,38 @@
+name: Calculate Retrosheet historical baseball statistics
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-mlb-retrosheet-calculations-staging.py
+      - .github/workflows/build-mlb-retrosheet-calculations-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [batting, pitching, fielding, teamstats]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-mlb-retrosheet-calculations-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: mlb-retrosheet-daily-staging
+          run-id: 48923912823
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: mlb-retrosheet-daily-staging
+      - run: python3 scripts/build-mlb-retrosheet-calculations-staging.py ${{ matrix.dataset }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mlb-${{ matrix.dataset }}-calculated-staging
+          path: mlb-${{ matrix.dataset }}-calculated-staging/
+          compression-level: 0
+          if-no-files-found: error

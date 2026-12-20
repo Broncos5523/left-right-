@@ -1,0 +1,2556 @@
+{
+  "schema": "mcsb.nfl.historical-superbowl-offense-pilot.v1",
+  "status": "source_review_staging",
+  "productionIntegrated": false,
+  "officialRecordEligible": false,
+  "notes": [
+    "Selected numeric facts from inspected Wikipedia statistical tables; source links per game. No prose copied. Targets, longest gains, and passer ratings are source-reported; primary provenance pending. Missing categories omitted, not inferred zero; N/A passer rating is null. Player identity unresolved. Team score checks compare existing archive; other checks are arithmetic only. Los Angeles Raiders distinguished from Rams."
+  ],
+  "counts": {
+    "games": 5,
+    "playerGameRows": 98,
+    "teamGameRows": 10,
+    "playerValues": 647,
+    "teamValues": 160,
+    "targetValues": 72,
+    "checksPassed": 125,
+    "checksFlagged": 0,
+    "completeBoxscoresAdded": 0
+  },
+  "games": [
+    {
+      "gameId": "early-1982-01-24-SF-CIN",
+      "season": 1981,
+      "date": "1982-01-24",
+      "phase": "POST",
+      "competition": "NFL Super Bowl",
+      "superBowl": 16,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1981.json",
+      "scheduleBlobSha": "6483bae116337680dced34963b23b6327bbf9646",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Super_Bowl_XVI",
+      "players": [
+        {
+          "name": "Joe Montana",
+          "team": "SF",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 14,
+            "attempts": 22,
+            "passing_yards": 157,
+            "passing_tds": 1,
+            "passing_interceptions": 0,
+            "passer_rating": 100,
+            "carries": 6,
+            "rushing_yards": 18,
+            "rushing_tds": 1,
+            "rushing_long": 8
+          }
+        },
+        {
+          "name": "Ricky Patton",
+          "team": "SF",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 17,
+            "rushing_yards": 55,
+            "rushing_tds": 0,
+            "rushing_long": 10,
+            "receptions": 1,
+            "receiving_yards": 6,
+            "receiving_tds": 0,
+            "receiving_long": 6,
+            "targets": 2
+          }
+        },
+        {
+          "name": "Earl Cooper",
+          "team": "SF",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 9,
+            "rushing_yards": 34,
+            "rushing_tds": 0,
+            "rushing_long": 14,
+            "receptions": 2,
+            "receiving_yards": 15,
+            "receiving_tds": 1,
+            "receiving_long": 11,
+            "targets": 2
+          }
+        },
+        {
+          "name": "Bill Ring",
+          "team": "SF",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 5,
+            "rushing_yards": 17,
+            "rushing_tds": 0,
+            "rushing_long": 7,
+            "receptions": 1,
+            "receiving_yards": 3,
+            "receiving_tds": 0,
+            "receiving_long": 3,
+            "targets": 1
+          }
+        },
+        {
+          "name": "Johnny Davis",
+          "team": "SF",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 2,
+            "rushing_yards": 5,
+            "rushing_tds": 0,
+            "rushing_long": 4
+          }
+        },
+        {
+          "name": "Dwight Clark",
+          "team": "SF",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": -2,
+            "rushing_tds": 0,
+            "rushing_long": -2,
+            "receptions": 4,
+            "receiving_yards": 45,
+            "receiving_tds": 0,
+            "receiving_long": 17,
+            "targets": 6
+          }
+        },
+        {
+          "name": "Freddie Solomon",
+          "team": "SF",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 52,
+            "receiving_tds": 0,
+            "receiving_long": 20,
+            "targets": 6
+          }
+        },
+        {
+          "name": "Mike Wilson",
+          "team": "SF",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 22,
+            "receiving_tds": 0,
+            "receiving_long": 22,
+            "targets": 1
+          }
+        },
+        {
+          "name": "Charle Young",
+          "team": "SF",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 14,
+            "receiving_tds": 0,
+            "receiving_long": 14,
+            "targets": 2
+          }
+        },
+        {
+          "name": "Ken Anderson",
+          "team": "CIN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 25,
+            "attempts": 34,
+            "passing_yards": 300,
+            "passing_tds": 2,
+            "passing_interceptions": 2,
+            "passer_rating": 95.2,
+            "carries": 4,
+            "rushing_yards": 15,
+            "rushing_tds": 1,
+            "rushing_long": 6
+          }
+        },
+        {
+          "name": "Pete Johnson",
+          "team": "CIN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 14,
+            "rushing_yards": 36,
+            "rushing_tds": 0,
+            "rushing_long": 5,
+            "receptions": 2,
+            "receiving_yards": 8,
+            "receiving_tds": 0,
+            "receiving_long": 5,
+            "targets": 2
+          }
+        },
+        {
+          "name": "Charles Alexander",
+          "team": "CIN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 5,
+            "rushing_yards": 17,
+            "rushing_tds": 0,
+            "rushing_long": 13,
+            "receptions": 2,
+            "receiving_yards": 3,
+            "receiving_tds": 0,
+            "receiving_long": 3,
+            "targets": 2
+          }
+        },
+        {
+          "name": "Archie Griffin",
+          "team": "CIN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 4,
+            "rushing_tds": 0,
+            "rushing_long": 4
+          }
+        },
+        {
+          "name": "Dan Ross",
+          "team": "CIN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 11,
+            "receiving_yards": 104,
+            "receiving_tds": 2,
+            "receiving_long": 16,
+            "targets": 13
+          }
+        },
+        {
+          "name": "Cris Collinsworth",
+          "team": "CIN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 107,
+            "receiving_tds": 0,
+            "receiving_long": 49,
+            "targets": 9
+          }
+        },
+        {
+          "name": "Isaac Curtis",
+          "team": "CIN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 42,
+            "receiving_tds": 0,
+            "receiving_long": 21,
+            "targets": 5
+          }
+        },
+        {
+          "name": "Steve Kreider",
+          "team": "CIN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 36,
+            "receiving_tds": 0,
+            "receiving_long": 19,
+            "targets": 2
+          }
+        }
+      ],
+      "teams": [
+        {
+          "team": "SF",
+          "league": "NFL",
+          "archiveTeamCode": "SF",
+          "stats": {
+            "points": 26,
+            "first_downs": 20,
+            "carries": 40,
+            "rushing_yards": 127,
+            "completions": 14,
+            "attempts": 22,
+            "passing_interceptions": 0,
+            "sacks_taken": 1,
+            "sack_yards_lost": 9,
+            "net_passing_yards": 148,
+            "total_net_yards": 275,
+            "third_down_conversions": 8,
+            "third_down_attempts": 15,
+            "penalties": 8,
+            "penalty_yards": 65,
+            "possession_seconds": 1834
+          }
+        },
+        {
+          "team": "CIN",
+          "league": "NFL",
+          "archiveTeamCode": "CIN",
+          "stats": {
+            "points": 21,
+            "first_downs": 24,
+            "carries": 24,
+            "rushing_yards": 72,
+            "completions": 25,
+            "attempts": 34,
+            "passing_interceptions": 2,
+            "sacks_taken": 5,
+            "sack_yards_lost": 16,
+            "net_passing_yards": 284,
+            "total_net_yards": 356,
+            "third_down_conversions": 6,
+            "third_down_attempts": 12,
+            "penalties": 8,
+            "penalty_yards": 57,
+            "possession_seconds": 1766
+          }
+        }
+      ],
+      "checks": [
+        {
+          "team": "SF",
+          "metric": "rush_attempts",
+          "actual": 40,
+          "expected": 40,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "rush_yards",
+          "actual": 127,
+          "expected": 127,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "pass_completions",
+          "actual": 14,
+          "expected": 14,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "pass_attempts",
+          "actual": 22,
+          "expected": 22,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "pass_interceptions",
+          "actual": 0,
+          "expected": 0,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "net_passing",
+          "actual": 148,
+          "expected": 148,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "receiving_yards",
+          "actual": 157,
+          "expected": 157,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "receptions",
+          "actual": 14,
+          "expected": 14,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "receiving_tds",
+          "actual": 1,
+          "expected": 1,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "net_total",
+          "actual": 275,
+          "expected": 275,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "score",
+          "actual": 26,
+          "expected": 26,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "targets_not_exceed_pass_attempts",
+          "actual": 20,
+          "expected": 22,
+          "comparison": "<=",
+          "match": true
+        },
+        {
+          "team": "CIN",
+          "metric": "rush_attempts",
+          "actual": 24,
+          "expected": 24,
+          "match": true
+        },
+        {
+          "team": "CIN",
+          "metric": "rush_yards",
+          "actual": 72,
+          "expected": 72,
+          "match": true
+        },
+        {
+          "team": "CIN",
+          "metric": "pass_completions",
+          "actual": 25,
+          "expected": 25,
+          "match": true
+        },
+        {
+          "team": "CIN",
+          "metric": "pass_attempts",
+          "actual": 34,
+          "expected": 34,
+          "match": true
+        },
+        {
+          "team": "CIN",
+          "metric": "pass_interceptions",
+          "actual": 2,
+          "expected": 2,
+          "match": true
+        },
+        {
+          "team": "CIN",
+          "metric": "net_passing",
+          "actual": 284,
+          "expected": 284,
+          "match": true
+        },
+        {
+          "team": "CIN",
+          "metric": "receiving_yards",
+          "actual": 300,
+          "expected": 300,
+          "match": true
+        },
+        {
+          "team": "CIN",
+          "metric": "receptions",
+          "actual": 25,
+          "expected": 25,
+          "match": true
+        },
+        {
+          "team": "CIN",
+          "metric": "receiving_tds",
+          "actual": 2,
+          "expected": 2,
+          "match": true
+        },
+        {
+          "team": "CIN",
+          "metric": "net_total",
+          "actual": 356,
+          "expected": 356,
+          "match": true
+        },
+        {
+          "team": "CIN",
+          "metric": "score",
+          "actual": 21,
+          "expected": 21,
+          "match": true
+        },
+        {
+          "team": "CIN",
+          "metric": "targets_not_exceed_pass_attempts",
+          "actual": 33,
+          "expected": 34,
+          "comparison": "<=",
+          "match": true
+        },
+        {
+          "metric": "possession_total",
+          "actual": 3600,
+          "expected": 3600,
+          "match": true
+        }
+      ],
+      "reviewFlags": []
+    },
+    {
+      "gameId": "early-1983-01-30-WSH-MIA",
+      "season": 1982,
+      "date": "1983-01-30",
+      "phase": "POST",
+      "competition": "NFL Super Bowl",
+      "superBowl": 17,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1982.json",
+      "scheduleBlobSha": "7c6a578e6b13d51bbc9df345e2be15038a4e8c5e",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Super_Bowl_XVII",
+      "players": [
+        {
+          "name": "David Woodley",
+          "team": "MIA",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 4,
+            "attempts": 14,
+            "passing_yards": 97,
+            "passing_tds": 1,
+            "passing_interceptions": 1,
+            "passer_rating": 50,
+            "carries": 4,
+            "rushing_yards": 16,
+            "rushing_tds": 0,
+            "rushing_long": 7
+          }
+        },
+        {
+          "name": "Don Strock",
+          "team": "MIA",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 0,
+            "attempts": 3,
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "passing_interceptions": 0,
+            "passer_rating": 39.6
+          }
+        },
+        {
+          "name": "Andra Franklin",
+          "team": "MIA",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 16,
+            "rushing_yards": 49,
+            "rushing_tds": 0,
+            "rushing_long": 9
+          }
+        },
+        {
+          "name": "Tony Nathan",
+          "team": "MIA",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 7,
+            "rushing_yards": 26,
+            "rushing_tds": 0,
+            "rushing_long": 12,
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "receiving_long": 0,
+            "targets": 1
+          }
+        },
+        {
+          "name": "Tommy Vigorito",
+          "team": "MIA",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 4,
+            "rushing_tds": 0,
+            "rushing_long": 4,
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "receiving_long": 0,
+            "targets": 2
+          }
+        },
+        {
+          "name": "Duriel Harris",
+          "team": "MIA",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 1,
+            "rushing_tds": 0,
+            "rushing_long": 1,
+            "receptions": 2,
+            "receiving_yards": 15,
+            "receiving_tds": 0,
+            "receiving_long": 8,
+            "targets": 7
+          }
+        },
+        {
+          "name": "Jimmy Cefalo",
+          "team": "MIA",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 82,
+            "receiving_tds": 1,
+            "receiving_long": 76,
+            "targets": 5
+          }
+        },
+        {
+          "name": "Nat Moore",
+          "team": "MIA",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "receiving_long": 0,
+            "targets": 1
+          }
+        },
+        {
+          "name": "Joe Rose",
+          "team": "MIA",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "receiving_long": 0,
+            "targets": 1
+          }
+        },
+        {
+          "name": "Joe Theismann",
+          "team": "WAS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 15,
+            "attempts": 23,
+            "passing_yards": 143,
+            "passing_tds": 2,
+            "passing_interceptions": 2,
+            "passer_rating": 75.1,
+            "carries": 3,
+            "rushing_yards": 20,
+            "rushing_tds": 0,
+            "rushing_long": 12
+          }
+        },
+        {
+          "name": "John Riggins",
+          "team": "WAS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 38,
+            "rushing_yards": 166,
+            "rushing_tds": 1,
+            "rushing_long": 43,
+            "receptions": 1,
+            "receiving_yards": 15,
+            "receiving_tds": 0,
+            "receiving_long": 15,
+            "targets": 1
+          }
+        },
+        {
+          "name": "Alvin Garrett",
+          "team": "WAS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 44,
+            "rushing_tds": 0,
+            "rushing_long": 44,
+            "receptions": 2,
+            "receiving_yards": 13,
+            "receiving_tds": 1,
+            "receiving_long": 9,
+            "targets": 4
+          }
+        },
+        {
+          "name": "Clarence Harmon",
+          "team": "WAS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 9,
+            "rushing_yards": 40,
+            "rushing_tds": 0,
+            "rushing_long": 12
+          }
+        },
+        {
+          "name": "Rick Walker",
+          "team": "WAS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 6,
+            "rushing_tds": 0,
+            "rushing_long": 6,
+            "receptions": 1,
+            "receiving_yards": 27,
+            "receiving_tds": 0,
+            "receiving_long": 27,
+            "targets": 1
+          }
+        },
+        {
+          "name": "Charlie Brown",
+          "team": "WAS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 6,
+            "receiving_yards": 60,
+            "receiving_tds": 1,
+            "receiving_long": 26,
+            "targets": 10
+          }
+        },
+        {
+          "name": "Don Warren",
+          "team": "WAS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 28,
+            "receiving_tds": 0,
+            "receiving_long": 10,
+            "targets": 6
+          }
+        }
+      ],
+      "teams": [
+        {
+          "team": "MIA",
+          "league": "NFL",
+          "archiveTeamCode": "MIA",
+          "stats": {
+            "points": 17,
+            "first_downs": 9,
+            "carries": 29,
+            "rushing_yards": 96,
+            "completions": 4,
+            "attempts": 17,
+            "passing_interceptions": 1,
+            "sacks_taken": 1,
+            "sack_yards_lost": 17,
+            "net_passing_yards": 80,
+            "total_net_yards": 176,
+            "third_down_conversions": 3,
+            "third_down_attempts": 11,
+            "penalties": 4,
+            "penalty_yards": 55,
+            "possession_seconds": 1425
+          }
+        },
+        {
+          "team": "WAS",
+          "league": "NFL",
+          "archiveTeamCode": "WSH",
+          "stats": {
+            "points": 27,
+            "first_downs": 24,
+            "carries": 52,
+            "rushing_yards": 276,
+            "completions": 15,
+            "attempts": 23,
+            "passing_interceptions": 2,
+            "sacks_taken": 3,
+            "sack_yards_lost": 19,
+            "net_passing_yards": 124,
+            "total_net_yards": 400,
+            "third_down_conversions": 11,
+            "third_down_attempts": 18,
+            "penalties": 5,
+            "penalty_yards": 36,
+            "possession_seconds": 2175
+          }
+        }
+      ],
+      "checks": [
+        {
+          "team": "MIA",
+          "metric": "rush_attempts",
+          "actual": 29,
+          "expected": 29,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "rush_yards",
+          "actual": 96,
+          "expected": 96,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "pass_completions",
+          "actual": 4,
+          "expected": 4,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "pass_attempts",
+          "actual": 17,
+          "expected": 17,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "pass_interceptions",
+          "actual": 1,
+          "expected": 1,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "net_passing",
+          "actual": 80,
+          "expected": 80,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "receiving_yards",
+          "actual": 97,
+          "expected": 97,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "receptions",
+          "actual": 4,
+          "expected": 4,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "receiving_tds",
+          "actual": 1,
+          "expected": 1,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "net_total",
+          "actual": 176,
+          "expected": 176,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "score",
+          "actual": 17,
+          "expected": 17,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "targets_not_exceed_pass_attempts",
+          "actual": 17,
+          "expected": 17,
+          "comparison": "<=",
+          "match": true
+        },
+        {
+          "team": "WAS",
+          "metric": "rush_attempts",
+          "actual": 52,
+          "expected": 52,
+          "match": true
+        },
+        {
+          "team": "WAS",
+          "metric": "rush_yards",
+          "actual": 276,
+          "expected": 276,
+          "match": true
+        },
+        {
+          "team": "WAS",
+          "metric": "pass_completions",
+          "actual": 15,
+          "expected": 15,
+          "match": true
+        },
+        {
+          "team": "WAS",
+          "metric": "pass_attempts",
+          "actual": 23,
+          "expected": 23,
+          "match": true
+        },
+        {
+          "team": "WAS",
+          "metric": "pass_interceptions",
+          "actual": 2,
+          "expected": 2,
+          "match": true
+        },
+        {
+          "team": "WAS",
+          "metric": "net_passing",
+          "actual": 124,
+          "expected": 124,
+          "match": true
+        },
+        {
+          "team": "WAS",
+          "metric": "receiving_yards",
+          "actual": 143,
+          "expected": 143,
+          "match": true
+        },
+        {
+          "team": "WAS",
+          "metric": "receptions",
+          "actual": 15,
+          "expected": 15,
+          "match": true
+        },
+        {
+          "team": "WAS",
+          "metric": "receiving_tds",
+          "actual": 2,
+          "expected": 2,
+          "match": true
+        },
+        {
+          "team": "WAS",
+          "metric": "net_total",
+          "actual": 400,
+          "expected": 400,
+          "match": true
+        },
+        {
+          "team": "WAS",
+          "metric": "score",
+          "actual": 27,
+          "expected": 27,
+          "match": true
+        },
+        {
+          "team": "WAS",
+          "metric": "targets_not_exceed_pass_attempts",
+          "actual": 22,
+          "expected": 23,
+          "comparison": "<=",
+          "match": true
+        },
+        {
+          "metric": "possession_total",
+          "actual": 3600,
+          "expected": 3600,
+          "match": true
+        }
+      ],
+      "reviewFlags": []
+    },
+    {
+      "gameId": "early-1984-01-22-WSH-OAK",
+      "season": 1983,
+      "date": "1984-01-22",
+      "phase": "POST",
+      "competition": "NFL Super Bowl",
+      "superBowl": 18,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1983.json",
+      "scheduleBlobSha": "9f3a41daa5a354574f6b4f8e15d0ddb3670f7f19",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Super_Bowl_XVIII",
+      "players": [
+        {
+          "name": "Joe Theismann",
+          "team": "WAS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 16,
+            "attempts": 35,
+            "passing_yards": 243,
+            "passing_tds": 0,
+            "passing_interceptions": 2,
+            "passer_rating": 45.3,
+            "carries": 3,
+            "rushing_yards": 18,
+            "rushing_tds": 0,
+            "rushing_long": 8
+          }
+        },
+        {
+          "name": "John Riggins",
+          "team": "WAS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 26,
+            "rushing_yards": 64,
+            "rushing_tds": 1,
+            "rushing_long": 8,
+            "receptions": 1,
+            "receiving_yards": 1,
+            "receiving_tds": 0,
+            "receiving_long": 1,
+            "targets": 1
+          }
+        },
+        {
+          "name": "Joe Washington",
+          "team": "WAS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 3,
+            "rushing_yards": 8,
+            "rushing_tds": 0,
+            "rushing_long": 5,
+            "receptions": 3,
+            "receiving_yards": 20,
+            "receiving_tds": 0,
+            "receiving_long": 10,
+            "targets": 6
+          }
+        },
+        {
+          "name": "Clint Didier",
+          "team": "WAS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 65,
+            "receiving_tds": 0,
+            "receiving_long": 20,
+            "targets": 7
+          }
+        },
+        {
+          "name": "Charlie Brown",
+          "team": "WAS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 93,
+            "receiving_tds": 0,
+            "receiving_long": 60,
+            "targets": 7
+          }
+        },
+        {
+          "name": "Nick Giaquinto",
+          "team": "WAS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 21,
+            "receiving_tds": 0,
+            "receiving_long": 14,
+            "targets": 3
+          }
+        },
+        {
+          "name": "Art Monk",
+          "team": "WAS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 26,
+            "receiving_tds": 0,
+            "receiving_long": 26,
+            "targets": 10
+          }
+        },
+        {
+          "name": "Alvin Garrett",
+          "team": "WAS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 17,
+            "receiving_tds": 0,
+            "receiving_long": 17,
+            "targets": 1
+          }
+        },
+        {
+          "name": "Jim Plunkett",
+          "team": "LA_RAIDERS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 16,
+            "attempts": 25,
+            "passing_yards": 172,
+            "passing_tds": 1,
+            "passing_interceptions": 0,
+            "passer_rating": 97.4,
+            "carries": 1,
+            "rushing_yards": -2,
+            "rushing_tds": 0,
+            "rushing_long": -2
+          }
+        },
+        {
+          "name": "Marcus Allen",
+          "team": "LA_RAIDERS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 20,
+            "rushing_yards": 191,
+            "rushing_tds": 2,
+            "rushing_long": 74,
+            "receptions": 2,
+            "receiving_yards": 18,
+            "receiving_tds": 0,
+            "receiving_long": 12,
+            "targets": 2
+          }
+        },
+        {
+          "name": "Greg Pruitt",
+          "team": "LA_RAIDERS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 5,
+            "rushing_yards": 17,
+            "rushing_tds": 0,
+            "rushing_long": 11
+          }
+        },
+        {
+          "name": "Kenny King",
+          "team": "LA_RAIDERS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 3,
+            "rushing_yards": 12,
+            "rushing_tds": 0,
+            "rushing_long": 10,
+            "receptions": 2,
+            "receiving_yards": 8,
+            "receiving_tds": 0,
+            "receiving_long": 7,
+            "targets": 2
+          }
+        },
+        {
+          "name": "Chester Willis",
+          "team": "LA_RAIDERS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 7,
+            "rushing_tds": 0,
+            "rushing_long": 7
+          }
+        },
+        {
+          "name": "Frank Hawkins",
+          "team": "LA_RAIDERS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 3,
+            "rushing_yards": 6,
+            "rushing_tds": 0,
+            "rushing_long": 3,
+            "receptions": 2,
+            "receiving_yards": 20,
+            "receiving_tds": 0,
+            "receiving_long": 14,
+            "targets": 3
+          }
+        },
+        {
+          "name": "Cliff Branch",
+          "team": "LA_RAIDERS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 6,
+            "receiving_yards": 94,
+            "receiving_tds": 1,
+            "receiving_long": 50,
+            "targets": 7
+          }
+        },
+        {
+          "name": "Todd Christensen",
+          "team": "LA_RAIDERS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 32,
+            "receiving_tds": 0,
+            "receiving_long": 14,
+            "targets": 9
+          }
+        },
+        {
+          "name": "Malcolm Barnwell",
+          "team": "LA_RAIDERS",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "receiving_long": 0,
+            "targets": 1
+          }
+        }
+      ],
+      "teams": [
+        {
+          "team": "WAS",
+          "league": "NFL",
+          "archiveTeamCode": "WSH",
+          "stats": {
+            "points": 9,
+            "first_downs": 19,
+            "carries": 32,
+            "rushing_yards": 90,
+            "completions": 16,
+            "attempts": 35,
+            "passing_interceptions": 2,
+            "sacks_taken": 6,
+            "sack_yards_lost": 50,
+            "net_passing_yards": 193,
+            "total_net_yards": 283,
+            "third_down_conversions": 6,
+            "third_down_attempts": 17,
+            "penalties": 4,
+            "penalty_yards": 62,
+            "possession_seconds": 1838
+          }
+        },
+        {
+          "team": "LA_RAIDERS",
+          "league": "NFL",
+          "archiveTeamCode": "OAK",
+          "stats": {
+            "points": 38,
+            "first_downs": 18,
+            "carries": 33,
+            "rushing_yards": 231,
+            "completions": 16,
+            "attempts": 25,
+            "passing_interceptions": 0,
+            "sacks_taken": 2,
+            "sack_yards_lost": 18,
+            "net_passing_yards": 154,
+            "total_net_yards": 385,
+            "third_down_conversions": 5,
+            "third_down_attempts": 13,
+            "penalties": 7,
+            "penalty_yards": 56,
+            "possession_seconds": 1762
+          }
+        }
+      ],
+      "checks": [
+        {
+          "team": "WAS",
+          "metric": "rush_attempts",
+          "actual": 32,
+          "expected": 32,
+          "match": true
+        },
+        {
+          "team": "WAS",
+          "metric": "rush_yards",
+          "actual": 90,
+          "expected": 90,
+          "match": true
+        },
+        {
+          "team": "WAS",
+          "metric": "pass_completions",
+          "actual": 16,
+          "expected": 16,
+          "match": true
+        },
+        {
+          "team": "WAS",
+          "metric": "pass_attempts",
+          "actual": 35,
+          "expected": 35,
+          "match": true
+        },
+        {
+          "team": "WAS",
+          "metric": "pass_interceptions",
+          "actual": 2,
+          "expected": 2,
+          "match": true
+        },
+        {
+          "team": "WAS",
+          "metric": "net_passing",
+          "actual": 193,
+          "expected": 193,
+          "match": true
+        },
+        {
+          "team": "WAS",
+          "metric": "receiving_yards",
+          "actual": 243,
+          "expected": 243,
+          "match": true
+        },
+        {
+          "team": "WAS",
+          "metric": "receptions",
+          "actual": 16,
+          "expected": 16,
+          "match": true
+        },
+        {
+          "team": "WAS",
+          "metric": "receiving_tds",
+          "actual": 0,
+          "expected": 0,
+          "match": true
+        },
+        {
+          "team": "WAS",
+          "metric": "net_total",
+          "actual": 283,
+          "expected": 283,
+          "match": true
+        },
+        {
+          "team": "WAS",
+          "metric": "score",
+          "actual": 9,
+          "expected": 9,
+          "match": true
+        },
+        {
+          "team": "WAS",
+          "metric": "targets_not_exceed_pass_attempts",
+          "actual": 35,
+          "expected": 35,
+          "comparison": "<=",
+          "match": true
+        },
+        {
+          "team": "LA_RAIDERS",
+          "metric": "rush_attempts",
+          "actual": 33,
+          "expected": 33,
+          "match": true
+        },
+        {
+          "team": "LA_RAIDERS",
+          "metric": "rush_yards",
+          "actual": 231,
+          "expected": 231,
+          "match": true
+        },
+        {
+          "team": "LA_RAIDERS",
+          "metric": "pass_completions",
+          "actual": 16,
+          "expected": 16,
+          "match": true
+        },
+        {
+          "team": "LA_RAIDERS",
+          "metric": "pass_attempts",
+          "actual": 25,
+          "expected": 25,
+          "match": true
+        },
+        {
+          "team": "LA_RAIDERS",
+          "metric": "pass_interceptions",
+          "actual": 0,
+          "expected": 0,
+          "match": true
+        },
+        {
+          "team": "LA_RAIDERS",
+          "metric": "net_passing",
+          "actual": 154,
+          "expected": 154,
+          "match": true
+        },
+        {
+          "team": "LA_RAIDERS",
+          "metric": "receiving_yards",
+          "actual": 172,
+          "expected": 172,
+          "match": true
+        },
+        {
+          "team": "LA_RAIDERS",
+          "metric": "receptions",
+          "actual": 16,
+          "expected": 16,
+          "match": true
+        },
+        {
+          "team": "LA_RAIDERS",
+          "metric": "receiving_tds",
+          "actual": 1,
+          "expected": 1,
+          "match": true
+        },
+        {
+          "team": "LA_RAIDERS",
+          "metric": "net_total",
+          "actual": 385,
+          "expected": 385,
+          "match": true
+        },
+        {
+          "team": "LA_RAIDERS",
+          "metric": "score",
+          "actual": 38,
+          "expected": 38,
+          "match": true
+        },
+        {
+          "team": "LA_RAIDERS",
+          "metric": "targets_not_exceed_pass_attempts",
+          "actual": 24,
+          "expected": 25,
+          "comparison": "<=",
+          "match": true
+        },
+        {
+          "metric": "possession_total",
+          "actual": 3600,
+          "expected": 3600,
+          "match": true
+        }
+      ],
+      "reviewFlags": []
+    },
+    {
+      "gameId": "early-1985-01-20-SF-MIA",
+      "season": 1984,
+      "date": "1985-01-20",
+      "phase": "POST",
+      "competition": "NFL Super Bowl",
+      "superBowl": 19,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1984.json",
+      "scheduleBlobSha": "b74e845c53236ef0f7dd1e8f786272b60f39b0f9",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Super_Bowl_XIX",
+      "players": [
+        {
+          "name": "Dan Marino",
+          "team": "MIA",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 29,
+            "attempts": 50,
+            "passing_yards": 318,
+            "passing_tds": 1,
+            "passing_interceptions": 2,
+            "passer_rating": 66.9,
+            "carries": 1,
+            "rushing_yards": 0,
+            "rushing_tds": 0,
+            "rushing_long": 0
+          }
+        },
+        {
+          "name": "Tony Nathan",
+          "team": "MIA",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 5,
+            "rushing_yards": 18,
+            "rushing_tds": 0,
+            "rushing_long": 16,
+            "receptions": 10,
+            "receiving_yards": 83,
+            "receiving_tds": 0,
+            "receiving_long": 25,
+            "targets": 11
+          }
+        },
+        {
+          "name": "Woody Bennett",
+          "team": "MIA",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 3,
+            "rushing_yards": 7,
+            "rushing_tds": 0,
+            "rushing_long": 7
+          }
+        },
+        {
+          "name": "Mark Clayton",
+          "team": "MIA",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 6,
+            "receiving_yards": 92,
+            "receiving_tds": 0,
+            "receiving_long": 27,
+            "targets": 14
+          }
+        },
+        {
+          "name": "Joe Rose",
+          "team": "MIA",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 6,
+            "receiving_yards": 73,
+            "receiving_tds": 0,
+            "receiving_long": 30,
+            "targets": 7
+          }
+        },
+        {
+          "name": "Dan Johnson",
+          "team": "MIA",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 28,
+            "receiving_tds": 1,
+            "receiving_long": 21,
+            "targets": 3
+          }
+        },
+        {
+          "name": "Nat Moore",
+          "team": "MIA",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 17,
+            "receiving_tds": 0,
+            "receiving_long": 9,
+            "targets": 5
+          }
+        },
+        {
+          "name": "Jimmy Cefalo",
+          "team": "MIA",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 14,
+            "receiving_tds": 0,
+            "receiving_long": 14,
+            "targets": 3
+          }
+        },
+        {
+          "name": "Mark Duper",
+          "team": "MIA",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 11,
+            "receiving_tds": 0,
+            "receiving_long": 11,
+            "targets": 4
+          }
+        },
+        {
+          "name": "Bruce Hardy",
+          "team": "MIA",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "receiving_long": 0,
+            "targets": 1
+          }
+        },
+        {
+          "name": "Joe Montana",
+          "team": "SF",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 24,
+            "attempts": 35,
+            "passing_yards": 331,
+            "passing_tds": 3,
+            "passing_interceptions": 0,
+            "passer_rating": 127.2,
+            "carries": 5,
+            "rushing_yards": 59,
+            "rushing_tds": 1,
+            "rushing_long": 19
+          }
+        },
+        {
+          "name": "Wendell Tyler",
+          "team": "SF",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 13,
+            "rushing_yards": 65,
+            "rushing_tds": 0,
+            "rushing_long": 9,
+            "receptions": 4,
+            "receiving_yards": 70,
+            "receiving_tds": 0,
+            "receiving_long": 40,
+            "targets": 5
+          }
+        },
+        {
+          "name": "Roger Craig",
+          "team": "SF",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 15,
+            "rushing_yards": 58,
+            "rushing_tds": 1,
+            "rushing_long": 10,
+            "receptions": 7,
+            "receiving_yards": 77,
+            "receiving_tds": 2,
+            "receiving_long": 20,
+            "targets": 8
+          }
+        },
+        {
+          "name": "Derrick Harmon",
+          "team": "SF",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 5,
+            "rushing_yards": 20,
+            "rushing_tds": 0,
+            "rushing_long": 7
+          }
+        },
+        {
+          "name": "Freddie Solomon",
+          "team": "SF",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 5,
+            "rushing_tds": 0,
+            "rushing_long": 5,
+            "receptions": 1,
+            "receiving_yards": 14,
+            "receiving_tds": 0,
+            "receiving_long": 14,
+            "targets": 4
+          }
+        },
+        {
+          "name": "Earl Cooper",
+          "team": "SF",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 4,
+            "rushing_tds": 0,
+            "rushing_long": 4
+          }
+        },
+        {
+          "name": "Dwight Clark",
+          "team": "SF",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 6,
+            "receiving_yards": 77,
+            "receiving_tds": 0,
+            "receiving_long": 33,
+            "targets": 7
+          }
+        },
+        {
+          "name": "Russ Francis",
+          "team": "SF",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 60,
+            "receiving_tds": 0,
+            "receiving_long": 19,
+            "targets": 6
+          }
+        },
+        {
+          "name": "Carl Monroe",
+          "team": "SF",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 33,
+            "receiving_tds": 1,
+            "receiving_long": 33,
+            "targets": 1
+          }
+        },
+        {
+          "name": "Renaldo Nehemiah",
+          "team": "SF",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "receiving_long": 0,
+            "targets": 2
+          }
+        },
+        {
+          "name": "Mike Wilson",
+          "team": "SF",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "receiving_long": 0,
+            "targets": 2
+          }
+        }
+      ],
+      "teams": [
+        {
+          "team": "MIA",
+          "league": "NFL",
+          "archiveTeamCode": "MIA",
+          "stats": {
+            "points": 16,
+            "first_downs": 19,
+            "carries": 9,
+            "rushing_yards": 25,
+            "completions": 29,
+            "attempts": 50,
+            "passing_interceptions": 2,
+            "sacks_taken": 4,
+            "sack_yards_lost": 29,
+            "net_passing_yards": 289,
+            "total_net_yards": 314,
+            "third_down_conversions": 4,
+            "third_down_attempts": 12,
+            "penalties": 1,
+            "penalty_yards": 10,
+            "possession_seconds": 1369
+          }
+        },
+        {
+          "team": "SF",
+          "league": "NFL",
+          "archiveTeamCode": "SF",
+          "stats": {
+            "points": 38,
+            "first_downs": 31,
+            "carries": 40,
+            "rushing_yards": 211,
+            "completions": 24,
+            "attempts": 35,
+            "passing_interceptions": 0,
+            "sacks_taken": 1,
+            "sack_yards_lost": 5,
+            "net_passing_yards": 326,
+            "total_net_yards": 537,
+            "third_down_conversions": 6,
+            "third_down_attempts": 11,
+            "penalties": 2,
+            "penalty_yards": 10,
+            "possession_seconds": 2231
+          }
+        }
+      ],
+      "checks": [
+        {
+          "team": "MIA",
+          "metric": "rush_attempts",
+          "actual": 9,
+          "expected": 9,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "rush_yards",
+          "actual": 25,
+          "expected": 25,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "pass_completions",
+          "actual": 29,
+          "expected": 29,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "pass_attempts",
+          "actual": 50,
+          "expected": 50,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "pass_interceptions",
+          "actual": 2,
+          "expected": 2,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "net_passing",
+          "actual": 289,
+          "expected": 289,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "receiving_yards",
+          "actual": 318,
+          "expected": 318,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "receptions",
+          "actual": 29,
+          "expected": 29,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "receiving_tds",
+          "actual": 1,
+          "expected": 1,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "net_total",
+          "actual": 314,
+          "expected": 314,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "score",
+          "actual": 16,
+          "expected": 16,
+          "match": true
+        },
+        {
+          "team": "MIA",
+          "metric": "targets_not_exceed_pass_attempts",
+          "actual": 48,
+          "expected": 50,
+          "comparison": "<=",
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "rush_attempts",
+          "actual": 40,
+          "expected": 40,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "rush_yards",
+          "actual": 211,
+          "expected": 211,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "pass_completions",
+          "actual": 24,
+          "expected": 24,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "pass_attempts",
+          "actual": 35,
+          "expected": 35,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "pass_interceptions",
+          "actual": 0,
+          "expected": 0,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "net_passing",
+          "actual": 326,
+          "expected": 326,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "receiving_yards",
+          "actual": 331,
+          "expected": 331,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "receptions",
+          "actual": 24,
+          "expected": 24,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "receiving_tds",
+          "actual": 3,
+          "expected": 3,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "net_total",
+          "actual": 537,
+          "expected": 537,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "score",
+          "actual": 38,
+          "expected": 38,
+          "match": true
+        },
+        {
+          "team": "SF",
+          "metric": "targets_not_exceed_pass_attempts",
+          "actual": 35,
+          "expected": 35,
+          "comparison": "<=",
+          "match": true
+        },
+        {
+          "metric": "possession_total",
+          "actual": 3600,
+          "expected": 3600,
+          "match": true
+        }
+      ],
+      "reviewFlags": []
+    },
+    {
+      "gameId": "early-1986-01-26-NE-CHI",
+      "season": 1985,
+      "date": "1986-01-26",
+      "phase": "POST",
+      "competition": "NFL Super Bowl",
+      "superBowl": 20,
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1985.json",
+      "scheduleBlobSha": "4f4f48ca05c357f130f6a7ca8a96ddb2271a337b",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Super_Bowl_XX",
+      "players": [
+        {
+          "name": "Jim McMahon",
+          "team": "CHI",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 12,
+            "attempts": 20,
+            "passing_yards": 256,
+            "passing_tds": 0,
+            "passing_interceptions": 0,
+            "passer_rating": 104.2,
+            "carries": 5,
+            "rushing_yards": 14,
+            "rushing_tds": 2,
+            "rushing_long": 7
+          }
+        },
+        {
+          "name": "Steve Fuller",
+          "team": "CHI",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 0,
+            "attempts": 4,
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "passing_interceptions": 0,
+            "passer_rating": 39.6,
+            "carries": 1,
+            "rushing_yards": 1,
+            "rushing_tds": 0,
+            "rushing_long": 1
+          }
+        },
+        {
+          "name": "Mike Tomczak",
+          "team": "CHI",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 0,
+            "attempts": 0,
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "passing_interceptions": 0,
+            "passer_rating": null
+          }
+        },
+        {
+          "name": "Walter Payton",
+          "team": "CHI",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 22,
+            "rushing_yards": 61,
+            "rushing_tds": 0,
+            "rushing_long": 7,
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "receiving_long": 0,
+            "targets": 3
+          }
+        },
+        {
+          "name": "Matt Suhey",
+          "team": "CHI",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 11,
+            "rushing_yards": 52,
+            "rushing_tds": 1,
+            "rushing_long": 11,
+            "receptions": 1,
+            "receiving_yards": 24,
+            "receiving_tds": 0,
+            "receiving_long": 24,
+            "targets": 1
+          }
+        },
+        {
+          "name": "Thomas Sanders",
+          "team": "CHI",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 4,
+            "rushing_yards": 15,
+            "rushing_tds": 0,
+            "rushing_long": 10
+          }
+        },
+        {
+          "name": "Dennis Gentry",
+          "team": "CHI",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 3,
+            "rushing_yards": 15,
+            "rushing_tds": 0,
+            "rushing_long": 8,
+            "receptions": 2,
+            "receiving_yards": 41,
+            "receiving_tds": 0,
+            "receiving_long": 27,
+            "targets": 3
+          }
+        },
+        {
+          "name": "Calvin Thomas",
+          "team": "CHI",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 2,
+            "rushing_yards": 8,
+            "rushing_tds": 0,
+            "rushing_long": 7,
+            "receptions": 1,
+            "receiving_yards": 4,
+            "receiving_tds": 0,
+            "receiving_long": 4,
+            "targets": 2
+          }
+        },
+        {
+          "name": "William Perry",
+          "team": "CHI",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 1,
+            "rushing_tds": 1,
+            "rushing_long": 1
+          }
+        },
+        {
+          "name": "Willie Gault",
+          "team": "CHI",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 129,
+            "receiving_tds": 0,
+            "receiving_long": 60,
+            "targets": 4
+          }
+        },
+        {
+          "name": "Ken Margerum",
+          "team": "CHI",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 36,
+            "receiving_tds": 0,
+            "receiving_long": 29,
+            "targets": 3
+          }
+        },
+        {
+          "name": "Emery Moorehead",
+          "team": "CHI",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 22,
+            "receiving_tds": 0,
+            "receiving_long": 14,
+            "targets": 3
+          }
+        },
+        {
+          "name": "Tim Wrightman",
+          "team": "CHI",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "receiving_long": 0,
+            "targets": 2
+          }
+        },
+        {
+          "name": "Dennis McKinnon",
+          "team": "CHI",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "receiving_long": 0,
+            "targets": 1
+          }
+        },
+        {
+          "name": "Steve Grogan",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 17,
+            "attempts": 30,
+            "passing_yards": 177,
+            "passing_tds": 1,
+            "passing_interceptions": 2,
+            "passer_rating": 57.2,
+            "carries": 1,
+            "rushing_yards": 3,
+            "rushing_tds": 0,
+            "rushing_long": 3
+          }
+        },
+        {
+          "name": "Tony Eason",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "completions": 0,
+            "attempts": 6,
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "passing_interceptions": 0,
+            "passer_rating": 39.6
+          }
+        },
+        {
+          "name": "Tony Collins",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 3,
+            "rushing_yards": 4,
+            "rushing_tds": 0,
+            "rushing_long": 3,
+            "receptions": 2,
+            "receiving_yards": 19,
+            "receiving_tds": 0,
+            "receiving_long": 11,
+            "targets": 2
+          }
+        },
+        {
+          "name": "Robert Weathers",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": 3,
+            "rushing_tds": 0,
+            "rushing_long": 3,
+            "receptions": 1,
+            "receiving_yards": 3,
+            "receiving_tds": 0,
+            "receiving_long": 3,
+            "targets": 1
+          }
+        },
+        {
+          "name": "Craig James",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 5,
+            "rushing_yards": 1,
+            "rushing_tds": 0,
+            "rushing_long": 3,
+            "receptions": 1,
+            "receiving_yards": 6,
+            "receiving_tds": 0,
+            "receiving_long": 6,
+            "targets": 2
+          }
+        },
+        {
+          "name": "Greg Hawthorne",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "carries": 1,
+            "rushing_yards": -4,
+            "rushing_tds": 0,
+            "rushing_long": -4
+          }
+        },
+        {
+          "name": "Stanley Morgan",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 6,
+            "receiving_yards": 51,
+            "receiving_tds": 0,
+            "receiving_long": 16,
+            "targets": 12
+          }
+        },
+        {
+          "name": "Stephen Starring",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 39,
+            "receiving_tds": 0,
+            "receiving_long": 24,
+            "targets": 6
+          }
+        },
+        {
+          "name": "Irving Fryar",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 24,
+            "receiving_tds": 1,
+            "receiving_long": 16,
+            "targets": 4
+          }
+        },
+        {
+          "name": "Derrick Ramsey",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 16,
+            "receiving_tds": 0,
+            "receiving_long": 11,
+            "targets": 4
+          }
+        },
+        {
+          "name": "Cedric Jones",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 19,
+            "receiving_tds": 0,
+            "receiving_long": 19,
+            "targets": 1
+          }
+        },
+        {
+          "name": "Lin Dawson",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "receiving_long": 0,
+            "targets": 1
+          }
+        },
+        {
+          "name": "Mosi Tatupu",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "receiving_long": 0,
+            "targets": 1
+          }
+        }
+      ],
+      "teams": [
+        {
+          "team": "CHI",
+          "league": "NFL",
+          "archiveTeamCode": "CHI",
+          "stats": {
+            "points": 46,
+            "first_downs": 23,
+            "carries": 49,
+            "rushing_yards": 167,
+            "completions": 12,
+            "attempts": 24,
+            "passing_interceptions": 0,
+            "sacks_taken": 3,
+            "sack_yards_lost": 15,
+            "net_passing_yards": 241,
+            "total_net_yards": 408,
+            "third_down_conversions": 7,
+            "third_down_attempts": 14,
+            "penalties": 7,
+            "penalty_yards": 40,
+            "possession_seconds": 2355
+          }
+        },
+        {
+          "team": "NE",
+          "league": "NFL",
+          "archiveTeamCode": "NE",
+          "stats": {
+            "points": 10,
+            "first_downs": 12,
+            "carries": 11,
+            "rushing_yards": 7,
+            "completions": 17,
+            "attempts": 36,
+            "passing_interceptions": 2,
+            "sacks_taken": 7,
+            "sack_yards_lost": 61,
+            "net_passing_yards": 116,
+            "total_net_yards": 123,
+            "third_down_conversions": 1,
+            "third_down_attempts": 10,
+            "penalties": 5,
+            "penalty_yards": 35,
+            "possession_seconds": 1245
+          }
+        }
+      ],
+      "checks": [
+        {
+          "team": "CHI",
+          "metric": "rush_attempts",
+          "actual": 49,
+          "expected": 49,
+          "match": true
+        },
+        {
+          "team": "CHI",
+          "metric": "rush_yards",
+          "actual": 167,
+          "expected": 167,
+          "match": true
+        },
+        {
+          "team": "CHI",
+          "metric": "pass_completions",
+          "actual": 12,
+          "expected": 12,
+          "match": true
+        },
+        {
+          "team": "CHI",
+          "metric": "pass_attempts",
+          "actual": 24,
+          "expected": 24,
+          "match": true
+        },
+        {
+          "team": "CHI",
+          "metric": "pass_interceptions",
+          "actual": 0,
+          "expected": 0,
+          "match": true
+        },
+        {
+          "team": "CHI",
+          "metric": "net_passing",
+          "actual": 241,
+          "expected": 241,
+          "match": true
+        },
+        {
+          "team": "CHI",
+          "metric": "receiving_yards",
+          "actual": 256,
+          "expected": 256,
+          "match": true
+        },
+        {
+          "team": "CHI",
+          "metric": "receptions",
+          "actual": 12,
+          "expected": 12,
+          "match": true
+        },
+        {
+          "team": "CHI",
+          "metric": "receiving_tds",
+          "actual": 0,
+          "expected": 0,
+          "match": true
+        },
+        {
+          "team": "CHI",
+          "metric": "net_total",
+          "actual": 408,
+          "expected": 408,
+          "match": true
+        },
+        {
+          "team": "CHI",
+          "metric": "score",
+          "actual": 46,
+          "expected": 46,
+          "match": true
+        },
+        {
+          "team": "CHI",
+          "metric": "targets_not_exceed_pass_attempts",
+          "actual": 22,
+          "expected": 24,
+          "comparison": "<=",
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "rush_attempts",
+          "actual": 11,
+          "expected": 11,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "rush_yards",
+          "actual": 7,
+          "expected": 7,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "pass_completions",
+          "actual": 17,
+          "expected": 17,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "pass_attempts",
+          "actual": 36,
+          "expected": 36,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "pass_interceptions",
+          "actual": 2,
+          "expected": 2,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "net_passing",
+          "actual": 116,
+          "expected": 116,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "receiving_yards",
+          "actual": 177,
+          "expected": 177,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "receptions",
+          "actual": 17,
+          "expected": 17,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "receiving_tds",
+          "actual": 1,
+          "expected": 1,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "net_total",
+          "actual": 123,
+          "expected": 123,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "score",
+          "actual": 10,
+          "expected": 10,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "targets_not_exceed_pass_attempts",
+          "actual": 34,
+          "expected": 36,
+          "comparison": "<=",
+          "match": true
+        },
+        {
+          "metric": "possession_total",
+          "actual": 3600,
+          "expected": 3600,
+          "match": true
+        }
+      ],
+      "reviewFlags": []
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+name: Acquire and normalize NHL 1977–1984 regular seasons sequentially
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - .github/workflows/build-nhl-1977-1984-regular-chain-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nhl-1977-1984-regular-chain-staging
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Wait for preceding source acquisition
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: timeout 340m gh run watch 49036844437 --repo "$GITHUB_REPOSITORY" --exit-status --interval 60
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1976-regular-boxscore-staging
+          run-id: 49036844437
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: previous-acquisition
+      - name: Check previous source completeness
+        run: python3 -c 'import json; m=json.load(open("previous-acquisition/manifest.json")); assert not m["halted"] and m["acquiredGames"]==m["expectedRegularSeasonGames"]'
+  season_1977:
+    needs: gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/build-nhl-1977-regular-boxscore-staging.py
+            scripts/build-nhl-1977-1984-regular-normalization-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1975-1979-index-goalie-playoffs-game-staging
+          run-id: 49026402949
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1975-1979-index-goalie-playoffs-game-staging
+      - run: python3 scripts/build-nhl-1977-regular-boxscore-staging.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhl-1977-regular-boxscore-staging
+          path: nhl-1977-regular-boxscore-staging/
+          if-no-files-found: error
+      - name: Require complete source acquisition
+        run: python3 -c 'import json; m=json.load(open("nhl-1977-regular-boxscore-staging/manifest.json")); assert not m["halted"] and m["acquiredGames"]==m["expectedRegularSeasonGames"] and m["counts"]["score_reconciled_boxscore_candidate"]==m["expectedRegularSeasonGames"]'
+      - run: python3 scripts/build-nhl-1977-1984-regular-normalization-staging.py 1977
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-1977-regular-normalization-staging
+          path: nhl-1977-regular-normalization-staging/
+          if-no-files-found: error
+  season_1978:
+    needs: season_1977
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/build-nhl-1978-regular-boxscore-staging.py
+            scripts/build-nhl-1977-1984-regular-normalization-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1975-1979-index-goalie-playoffs-game-staging
+          run-id: 49026402949
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1975-1979-index-goalie-playoffs-game-staging
+      - run: python3 scripts/build-nhl-1978-regular-boxscore-staging.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhl-1978-regular-boxscore-staging
+          path: nhl-1978-regular-boxscore-staging/
+          if-no-files-found: error
+      - name: Require complete source acquisition
+        run: python3 -c 'import json; m=json.load(open("nhl-1978-regular-boxscore-staging/manifest.json")); assert not m["halted"] and m["acquiredGames"]==m["expectedRegularSeasonGames"] and m["counts"]["score_reconciled_boxscore_candidate"]==m["expectedRegularSeasonGames"]'
+      - run: python3 scripts/build-nhl-1977-1984-regular-normalization-staging.py 1978
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-1978-regular-normalization-staging
+          path: nhl-1978-regular-normalization-staging/
+          if-no-files-found: error
+  season_1979:
+    needs: season_1978
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/build-nhl-1979-regular-boxscore-staging.py
+            scripts/build-nhl-1977-1984-regular-normalization-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1975-1979-index-goalie-playoffs-game-staging
+          run-id: 49026402949
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1975-1979-index-goalie-playoffs-game-staging
+      - run: python3 scripts/build-nhl-1979-regular-boxscore-staging.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhl-1979-regular-boxscore-staging
+          path: nhl-1979-regular-boxscore-staging/
+          if-no-files-found: error
+      - name: Require complete source acquisition
+        run: python3 -c 'import json; m=json.load(open("nhl-1979-regular-boxscore-staging/manifest.json")); assert not m["halted"] and m["acquiredGames"]==m["expectedRegularSeasonGames"] and m["counts"]["score_reconciled_boxscore_candidate"]==m["expectedRegularSeasonGames"]'
+      - run: python3 scripts/build-nhl-1977-1984-regular-normalization-staging.py 1979
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-1979-regular-normalization-staging
+          path: nhl-1979-regular-normalization-staging/
+          if-no-files-found: error
+  season_1980:
+    needs: season_1979
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/build-nhl-1980-1984-regular-boxscore-staging.py
+            scripts/build-nhl-1977-1984-regular-normalization-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1980-1984-index-goalie-playoffs-game-staging
+          run-id: 49034598664
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1980-1984-index-goalie-playoffs-game-staging
+      - run: python3 scripts/build-nhl-1980-1984-regular-boxscore-staging.py 1980
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhl-1980-regular-boxscore-staging
+          path: nhl-1980-regular-boxscore-staging/
+          if-no-files-found: error
+      - name: Require complete source acquisition
+        run: python3 -c 'import json; m=json.load(open("nhl-1980-regular-boxscore-staging/manifest.json")); assert not m["halted"] and m["acquiredGames"]==m["expectedRegularSeasonGames"] and m["counts"]["score_reconciled_boxscore_candidate"]==m["expectedRegularSeasonGames"]'
+      - run: python3 scripts/build-nhl-1977-1984-regular-normalization-staging.py 1980
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-1980-regular-normalization-staging
+          path: nhl-1980-regular-normalization-staging/
+          if-no-files-found: error
+  season_1981:
+    needs: season_1980
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/build-nhl-1980-1984-regular-boxscore-staging.py
+            scripts/build-nhl-1977-1984-regular-normalization-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1980-1984-index-goalie-playoffs-game-staging
+          run-id: 49034598664
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1980-1984-index-goalie-playoffs-game-staging
+      - run: python3 scripts/build-nhl-1980-1984-regular-boxscore-staging.py 1981
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhl-1981-regular-boxscore-staging
+          path: nhl-1981-regular-boxscore-staging/
+          if-no-files-found: error
+      - name: Require complete source acquisition
+        run: python3 -c 'import json; m=json.load(open("nhl-1981-regular-boxscore-staging/manifest.json")); assert not m["halted"] and m["acquiredGames"]==m["expectedRegularSeasonGames"] and m["counts"]["score_reconciled_boxscore_candidate"]==m["expectedRegularSeasonGames"]'
+      - run: python3 scripts/build-nhl-1977-1984-regular-normalization-staging.py 1981
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-1981-regular-normalization-staging
+          path: nhl-1981-regular-normalization-staging/
+          if-no-files-found: error
+  season_1982:
+    needs: season_1981
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/build-nhl-1980-1984-regular-boxscore-staging.py
+            scripts/build-nhl-1977-1984-regular-normalization-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1980-1984-index-goalie-playoffs-game-staging
+          run-id: 49034598664
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1980-1984-index-goalie-playoffs-game-staging
+      - run: python3 scripts/build-nhl-1980-1984-regular-boxscore-staging.py 1982
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhl-1982-regular-boxscore-staging
+          path: nhl-1982-regular-boxscore-staging/
+          if-no-files-found: error
+      - name: Require complete source acquisition
+        run: python3 -c 'import json; m=json.load(open("nhl-1982-regular-boxscore-staging/manifest.json")); assert not m["halted"] and m["acquiredGames"]==m["expectedRegularSeasonGames"] and m["counts"]["score_reconciled_boxscore_candidate"]==m["expectedRegularSeasonGames"]'
+      - run: python3 scripts/build-nhl-1977-1984-regular-normalization-staging.py 1982
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-1982-regular-normalization-staging
+          path: nhl-1982-regular-normalization-staging/
+          if-no-files-found: error
+  season_1983:
+    needs: season_1982
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/build-nhl-1980-1984-regular-boxscore-staging.py
+            scripts/build-nhl-1977-1984-regular-normalization-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1980-1984-index-goalie-playoffs-game-staging
+          run-id: 49034598664
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1980-1984-index-goalie-playoffs-game-staging
+      - run: python3 scripts/build-nhl-1980-1984-regular-boxscore-staging.py 1983
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhl-1983-regular-boxscore-staging
+          path: nhl-1983-regular-boxscore-staging/
+          if-no-files-found: error
+      - name: Require complete source acquisition
+        run: python3 -c 'import json; m=json.load(open("nhl-1983-regular-boxscore-staging/manifest.json")); assert not m["halted"] and m["acquiredGames"]==m["expectedRegularSeasonGames"] and m["counts"]["score_reconciled_boxscore_candidate"]==m["expectedRegularSeasonGames"]'
+      - run: python3 scripts/build-nhl-1977-1984-regular-normalization-staging.py 1983
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-1983-regular-normalization-staging
+          path: nhl-1983-regular-normalization-staging/
+          if-no-files-found: error
+  season_1984:
+    needs: season_1983
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/build-nhl-1980-1984-regular-boxscore-staging.py
+            scripts/build-nhl-1977-1984-regular-normalization-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1980-1984-index-goalie-playoffs-game-staging
+          run-id: 49034598664
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1980-1984-index-goalie-playoffs-game-staging
+      - run: python3 scripts/build-nhl-1980-1984-regular-boxscore-staging.py 1984
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhl-1984-regular-boxscore-staging
+          path: nhl-1984-regular-boxscore-staging/
+          if-no-files-found: error
+      - name: Require complete source acquisition
+        run: python3 -c 'import json; m=json.load(open("nhl-1984-regular-boxscore-staging/manifest.json")); assert not m["halted"] and m["acquiredGames"]==m["expectedRegularSeasonGames"] and m["counts"]["score_reconciled_boxscore_candidate"]==m["expectedRegularSeasonGames"]'
+      - run: python3 scripts/build-nhl-1977-1984-regular-normalization-staging.py 1984
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-1984-regular-normalization-staging
+          path: nhl-1984-regular-normalization-staging/
+          if-no-files-found: error

@@ -1,0 +1,29 @@
+name: Stage historical college football standings and titles
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-ncaaf-conference-title-history-staging.py
+      - .github/workflows/build-ncaaf-conference-title-history-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/build-ncaaf-conference-title-history-staging.py
+            scripts/build-ncaaf-bulk-honors-staging.py
+          sparse-checkout-cone-mode: false
+      - run: python3 scripts/build-ncaaf-conference-title-history-staging.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ncaaf-conference-title-history-staging
+          path: ncaaf-conference-title-history-staging/
+          if-no-files-found: error

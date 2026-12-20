@@ -1,0 +1,60 @@
+name: Audit isolated 1988–89 playoff scoring discrepancy offline
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths: [".github/workflows/audit-nhl-1988-playoff-goal-discrepancy-staging.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1985-1989-index-goalie-playoffs-game-staging
+          run-id: 49035903706
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: original
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-fifty-plus-1967-1989-playoffs-career-staging
+          run-id: 49041186565
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: base
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-consolidated-through-1976-regular-1989-playoffs-staging
+          run-id: 49045224424
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: consolidated
+      - run: |
+          python3 - <<'PY'
+          import collections,csv,gzip,hashlib,json,pathlib
+          g="1988030135";p=pathlib.Path("original");m=json.loads((p/"manifest.json").read_text())
+          original=collections.defaultdict(list)
+          for a in m["assets"]:
+              if a["season"]!=1988 or a["gameType"]!=3:continue
+              b=(p/a["file"]).read_bytes();assert hashlib.sha256(b).hexdigest()==a["sha256"]
+              for r in json.loads(b)["data"]:
+                  if str(r["gameId"])==g:original[a["role"]].append(r)
+          report={"gameId":g,"sourceRun":49035903706,"originalRows":dict(original),"stages":{},"productionPromotionAllowed":False}
+          for folder in ("base","consolidated"):
+              with gzip.open(pathlib.Path(folder)/"game-facts.csv.gz","rt",encoding="utf-8") as f:
+                  rows=[r for r in csv.DictReader(f) if r["gameId"]==g and r["metric"] in ("goals","goalsFor","goalsAgainst")]
+              totals=collections.defaultdict(float)
+              for r in rows:totals[(r["role"],r["sourceTeamId"],r["metric"])]+=float(r["value"])
+              report["stages"][folder]={"rows":rows,"totals":[[list(k),v] for k,v in sorted(totals.items())]}
+          summary={"gameId":g,"teamRows":original["team"],"sourcePlayerScoring":[{"role":role,"id":r.get("playerId"),"team":r.get("teamAbbrev"),"side":r.get("homeRoad"),"goals":r.get("goals"),"name":r.get("skaterFullName") or r.get("goalieFullName")} for role in ("skater","goalie") for r in original[role] if r.get("goals")],"stages":{k:v["totals"] for k,v in report["stages"].items()}}
+          out=pathlib.Path("nhl-isolated-goal-audit");out.mkdir()
+          (out/"manifest.json").write_text(json.dumps(report,indent=2))
+          print("NHL_ISOLATED_GOAL_AUDIT",json.dumps(summary))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-isolated-goal-audit
+          path: nhl-isolated-goal-audit/
+          if-no-files-found: error

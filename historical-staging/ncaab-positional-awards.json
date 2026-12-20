@@ -1,0 +1,483 @@
+{
+  "league": "NCAAB",
+  "scope": "Men's NCAA Division I positional awards",
+  "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf",
+  "sourcePage": 21,
+  "verificationMethod": "Manual review of NCAA record book page image; 2016 errors corrected using contemporaneous ESPN awards announcement. Automated structural validation separately.",
+  "corroboratingSources": [
+    "https://espnevents.com/press/event/2016-cbb-awards-show-winners/",
+    "https://www.hoophall.com/news/naismith-basketball-hall-of-fame-reveals-winners-of-naismith-starting-five-awards-on-espns-college-gameday"
+  ],
+  "productionPromotionAllowed": false,
+  "series": [
+    {
+      "id": "bob-cousy",
+      "award": "Bob Cousy Award",
+      "firstYear": 2004,
+      "lastYear": 2026,
+      "rows": [
+        {
+          "year": 2004,
+          "recipient": "Jameer Nelson",
+          "school": "Saint Joseph’s",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2005,
+          "recipient": "Raymond Felton",
+          "school": "North Carolina",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2006,
+          "recipient": "Dee Brown",
+          "school": "Illinois",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2007,
+          "recipient": "Acie Law IV",
+          "school": "Texas A&M",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2008,
+          "recipient": "D.J. Augustin",
+          "school": "Texas",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2009,
+          "recipient": "Ty Lawson",
+          "school": "North Carolina",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2010,
+          "recipient": "Greivis Vasquez",
+          "school": "Maryland",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2011,
+          "recipient": "Kemba Walker",
+          "school": "UConn",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2012,
+          "recipient": "Kendall Marshall",
+          "school": "North Carolina",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2013,
+          "recipient": "Trey Burke",
+          "school": "Michigan",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2014,
+          "recipient": "Shabazz Napier",
+          "school": "UConn",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2015,
+          "recipient": "Delon Wright",
+          "school": "Utah",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2016,
+          "recipient": "Kris Dunn",
+          "school": "Providence",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2017,
+          "recipient": "Frank Mason III",
+          "school": "Kansas",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2018,
+          "recipient": "Jalen Brunson",
+          "school": "Villanova",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2019,
+          "recipient": "Ja Morant",
+          "school": "Murray St.",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2020,
+          "recipient": "Payton Pritchard",
+          "school": "Oregon",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2021,
+          "recipient": "Ayo Dosunmu",
+          "school": "Illinois",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2022,
+          "recipient": "Collin Gillespie",
+          "school": "Villanova",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2023,
+          "recipient": "Markquis Nowell",
+          "school": "Kansas St.",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2024,
+          "recipient": "Tristen Newton",
+          "school": "UConn",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2025,
+          "recipient": "Braden Smith",
+          "school": "Purdue",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2026,
+          "recipient": "Darius Acuff Jr.",
+          "school": "Arkansas",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        }
+      ]
+    },
+    {
+      "id": "jerry-west",
+      "award": "Jerry West Award",
+      "firstYear": 2015,
+      "lastYear": 2026,
+      "rows": [
+        {
+          "year": 2015,
+          "recipient": "D’Angelo Russell",
+          "school": "Ohio St.",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2016,
+          "recipient": "Buddy Hield",
+          "school": "Oklahoma",
+          "source": "https://espnevents.com/press/event/2016-cbb-awards-show-winners/",
+          "sourceDiscrepancy": "Tyler Ulis, Kentucky"
+        },
+        {
+          "year": 2017,
+          "recipient": "Malik Monk",
+          "school": "Kentucky",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2018,
+          "recipient": "Carsen Edwards",
+          "school": "Purdue",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2019,
+          "recipient": "R.J. Barrett",
+          "school": "Duke",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2020,
+          "recipient": "Myles Powell",
+          "school": "Seton Hall",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2021,
+          "recipient": "Chris Duarte",
+          "school": "Oregon",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2022,
+          "recipient": "Johnny Davis",
+          "school": "Wisconsin",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2023,
+          "recipient": "Marcus Sasser",
+          "school": "Houston",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2024,
+          "recipient": "RJ Davis",
+          "school": "North Carolina",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2025,
+          "recipient": "Chaz Lanier",
+          "school": "Tennessee",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2026,
+          "recipient": "Keaton Wagler",
+          "school": "Illinois",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        }
+      ]
+    },
+    {
+      "id": "julius-erving",
+      "award": "Julius Erving Award",
+      "firstYear": 2015,
+      "lastYear": 2026,
+      "rows": [
+        {
+          "year": 2015,
+          "recipient": "Stanley Johnson",
+          "school": "Arizona",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2016,
+          "recipient": "Denzel Valentine",
+          "school": "Michigan St.",
+          "source": "https://espnevents.com/press/event/2016-cbb-awards-show-winners/",
+          "sourceDiscrepancy": "Buddy Hield, Oklahoma"
+        },
+        {
+          "year": 2017,
+          "recipient": "Josh Hart",
+          "school": "Villanova",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2018,
+          "recipient": "Mikal Bridges",
+          "school": "Villanova",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2019,
+          "recipient": "Rui Hachimura",
+          "school": "Gonzaga",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2020,
+          "recipient": "Saddiq Bey",
+          "school": "Villanova",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2021,
+          "recipient": "Corey Kispert",
+          "school": "Gonzaga",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2022,
+          "recipient": "Wendell Moore Jr.",
+          "school": "Duke",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2023,
+          "recipient": "Jalen Wilson",
+          "school": "Kansas",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2024,
+          "recipient": "Dalton Knecht",
+          "school": "Tennessee",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2025,
+          "recipient": "Cooper Flagg",
+          "school": "Duke",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2026,
+          "recipient": "AJ Dybantsa",
+          "school": "BYU",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        }
+      ]
+    },
+    {
+      "id": "karl-malone",
+      "award": "Karl Malone Award",
+      "firstYear": 2015,
+      "lastYear": 2026,
+      "rows": [
+        {
+          "year": 2015,
+          "recipient": "Montrezl Harrell",
+          "school": "Louisville",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2016,
+          "recipient": "Georges Niang",
+          "school": "Iowa St.",
+          "source": "https://espnevents.com/press/event/2016-cbb-awards-show-winners/",
+          "sourceDiscrepancy": "Denzel Valentine, Michigan St."
+        },
+        {
+          "year": 2017,
+          "recipient": "Johnathan Motley",
+          "school": "Baylor",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2018,
+          "recipient": "Deandre Ayton",
+          "school": "Arizona",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2019,
+          "recipient": "Zion Williamson",
+          "school": "Duke",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2020,
+          "recipient": "Obi Toppin",
+          "school": "Dayton",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2021,
+          "recipient": "Drew Timme",
+          "school": "Gonzaga",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2022,
+          "recipient": "Keegan Murray",
+          "school": "Iowa",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2023,
+          "recipient": "Trayce Jackson-Davis",
+          "school": "Indiana",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2024,
+          "recipient": "Jaedon LeDee",
+          "school": "San Diego St.",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2025,
+          "recipient": "Johni Broome",
+          "school": "Auburn",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2026,
+          "recipient": "Cameron Boozer",
+          "school": "Duke",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        }
+      ]
+    },
+    {
+      "id": "kareem-abdul-jabbar",
+      "award": "Kareem Abdul-Jabbar Award",
+      "firstYear": 2015,
+      "lastYear": 2026,
+      "rows": [
+        {
+          "year": 2015,
+          "recipient": "Frank Kaminsky",
+          "school": "Wisconsin",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2016,
+          "recipient": "Jakob Poeltl",
+          "school": "Utah",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2017,
+          "recipient": "Przemek Karnowski",
+          "school": "Gonzaga",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2018,
+          "recipient": "Angel Delgado",
+          "school": "Seton Hall",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2019,
+          "recipient": "Ethan Happ",
+          "school": "Wisconsin",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2020,
+          "recipient": "Luka Garza",
+          "school": "Iowa",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2021,
+          "recipient": "Luka Garza",
+          "school": "Iowa",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2022,
+          "recipient": "Oscar Tshiebwe",
+          "school": "Kentucky",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2023,
+          "recipient": "Zach Edey",
+          "school": "Purdue",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2024,
+          "recipient": "Zach Edey",
+          "school": "Purdue",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2025,
+          "recipient": "Ryan Kalkbrenner",
+          "school": "Creighton",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        },
+        {
+          "year": 2026,
+          "recipient": "Zuby Ejiofor",
+          "school": "St. John’s (NY)",
+          "source": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Awards.pdf"
+        }
+      ]
+    }
+  ]
+}

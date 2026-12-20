@@ -1,0 +1,390 @@
+{
+  "schema": "mcsb.nba.documentary-boxscore-candidate.v1",
+  "game": [
+    "26200259",
+    "1963-02-08",
+    "REG",
+    "1610612765",
+    "1610612755",
+    135,
+    162
+  ],
+  "officialGameId": "0026200259",
+  "sources": [
+    {
+      "url": "https://basketball.realgm.com/nba/boxscore/1963-02-08/Syracuse-at-Detroit/176752",
+      "fields": [
+        "pts",
+        "fgm",
+        "ftm",
+        "quarterScores"
+      ]
+    },
+    {
+      "url": "https://craftednba.com/box-scores/879490",
+      "fields": [
+        "pts",
+        "fgm",
+        "ftm",
+        "fta",
+        "pf"
+      ]
+    },
+    {
+      "url": "https://www.statmuse.com/nba/game/2-8-1963-syr-at-det-5868",
+      "fields": [
+        "pts",
+        "ftm",
+        "fta",
+        "pf",
+        "quarterScores"
+      ]
+    },
+    {
+      "url": "https://www.nba.com/game/0026200259/box-score",
+      "fields": [
+        "finalScore"
+      ]
+    }
+  ],
+  "baseline": {
+    "path": "historical-data/nba-gamebook/seasons/1963/02.json",
+    "blobSha": "be0ef0b12bd555f95acc55f603295f24f8a0fd4a",
+    "originalPlayerRows": 0,
+    "seasonArchiveGameCount": 389,
+    "seasonGamesWithPlayerRows": 388
+  },
+  "priorRecovery": "scripts/recover-nba-1963-scoring.py",
+  "identityEvidence": {
+    "playerIndexBlobSha": "f1d5c2c9ba1e6aa65df05695ae97023f8e495181",
+    "matching": "All 22 players match same-team February 1963 archive rows. Red Kerr is Johnny Kerr in archive and StatMuse."
+  },
+  "rows": [
+    {
+      "archivePlayerIdCandidate": "78121",
+      "name": "Lee Shaffer",
+      "teamId": "1610612755",
+      "stats": {
+        "pts": 30,
+        "fgm": 11,
+        "ftm": 8,
+        "fta": 9,
+        "pf": 3
+      }
+    },
+    {
+      "archivePlayerIdCandidate": "77706",
+      "name": "Paul Neumann",
+      "teamId": "1610612755",
+      "stats": {
+        "pts": 20,
+        "fgm": 8,
+        "ftm": 4,
+        "fta": 4,
+        "pf": 3
+      }
+    },
+    {
+      "archivePlayerIdCandidate": "76382",
+      "name": "Len Chappell",
+      "teamId": "1610612755",
+      "stats": {
+        "pts": 19,
+        "fgm": 7,
+        "ftm": 5,
+        "fta": 7,
+        "pf": 6
+      }
+    },
+    {
+      "archivePlayerIdCandidate": "78076",
+      "name": "Dolph Schayes",
+      "teamId": "1610612755",
+      "stats": {
+        "pts": 15,
+        "fgm": 7,
+        "ftm": 1,
+        "fta": 1,
+        "pf": 1
+      }
+    },
+    {
+      "archivePlayerIdCandidate": "78435",
+      "name": "Chet Walker",
+      "teamId": "1610612755",
+      "stats": {
+        "pts": 15,
+        "fgm": 7,
+        "ftm": 1,
+        "fta": 2,
+        "pf": 4
+      }
+    },
+    {
+      "archivePlayerIdCandidate": "76882",
+      "name": "Hal Greer",
+      "teamId": "1610612755",
+      "stats": {
+        "pts": 14,
+        "fgm": 6,
+        "ftm": 2,
+        "fta": 2,
+        "pf": 4
+      }
+    },
+    {
+      "archivePlayerIdCandidate": "76774",
+      "name": "Dave Gambee",
+      "teamId": "1610612755",
+      "stats": {
+        "pts": 12,
+        "fgm": 3,
+        "ftm": 6,
+        "fta": 6,
+        "pf": 1
+      }
+    },
+    {
+      "archivePlayerIdCandidate": "76454",
+      "name": "Larry Costello",
+      "teamId": "1610612755",
+      "stats": {
+        "pts": 12,
+        "fgm": 2,
+        "ftm": 8,
+        "fta": 8,
+        "pf": 4
+      }
+    },
+    {
+      "archivePlayerIdCandidate": "77248",
+      "name": "Johnny Kerr",
+      "teamId": "1610612755",
+      "stats": {
+        "pts": 11,
+        "fgm": 3,
+        "ftm": 5,
+        "fta": 5,
+        "pf": 1
+      }
+    },
+    {
+      "archivePlayerIdCandidate": "76160",
+      "name": "Al Bianchi",
+      "teamId": "1610612755",
+      "stats": {
+        "pts": 10,
+        "fgm": 5,
+        "ftm": 0,
+        "fta": 0,
+        "pf": 2
+      }
+    },
+    {
+      "archivePlayerIdCandidate": "78458",
+      "name": "Ben Warley",
+      "teamId": "1610612755",
+      "stats": {
+        "pts": 4,
+        "fgm": 2,
+        "ftm": 0,
+        "fta": 0,
+        "pf": 2
+      }
+    },
+    {
+      "archivePlayerIdCandidate": "77751",
+      "name": "Don Ohl",
+      "teamId": "1610612765",
+      "stats": {
+        "pts": 25,
+        "fgm": 9,
+        "ftm": 7,
+        "fta": 7,
+        "pf": 3
+      }
+    },
+    {
+      "archivePlayerIdCandidate": "77070",
+      "name": "Bailey Howell",
+      "teamId": "1610612765",
+      "stats": {
+        "pts": 19,
+        "fgm": 5,
+        "ftm": 9,
+        "fta": 10,
+        "pf": 6
+      }
+    },
+    {
+      "archivePlayerIdCandidate": "77411",
+      "name": "Kevin Loughery",
+      "teamId": "1610612765",
+      "stats": {
+        "pts": 17,
+        "fgm": 8,
+        "ftm": 1,
+        "fta": 1,
+        "pf": 2
+      }
+    },
+    {
+      "archivePlayerIdCandidate": "76545",
+      "name": "Dave DeBusschere",
+      "teamId": "1610612765",
+      "stats": {
+        "pts": 16,
+        "fgm": 6,
+        "ftm": 4,
+        "fta": 6,
+        "pf": 4
+      }
+    },
+    {
+      "archivePlayerIdCandidate": "77202",
+      "name": "Willie Jones",
+      "teamId": "1610612765",
+      "stats": {
+        "pts": 14,
+        "fgm": 6,
+        "ftm": 2,
+        "fta": 3,
+        "pf": 0
+      }
+    },
+    {
+      "archivePlayerIdCandidate": "76647",
+      "name": "Johnny Egan",
+      "teamId": "1610612765",
+      "stats": {
+        "pts": 14,
+        "fgm": 5,
+        "ftm": 4,
+        "fta": 5,
+        "pf": 0
+      }
+    },
+    {
+      "archivePlayerIdCandidate": "77639",
+      "name": "Jackie Moreland",
+      "teamId": "1610612765",
+      "stats": {
+        "pts": 10,
+        "fgm": 5,
+        "ftm": 0,
+        "fta": 1,
+        "pf": 4
+      }
+    },
+    {
+      "archivePlayerIdCandidate": "78100",
+      "name": "Ray Scott",
+      "teamId": "1610612765",
+      "stats": {
+        "pts": 8,
+        "fgm": 4,
+        "ftm": 0,
+        "fta": 0,
+        "pf": 3
+      }
+    },
+    {
+      "archivePlayerIdCandidate": "77093",
+      "name": "Darrall Imhoff",
+      "teamId": "1610612765",
+      "stats": {
+        "pts": 5,
+        "fgm": 1,
+        "ftm": 3,
+        "fta": 3,
+        "pf": 2
+      }
+    },
+    {
+      "archivePlayerIdCandidate": "76611",
+      "name": "Walter Dukes",
+      "teamId": "1610612765",
+      "stats": {
+        "pts": 4,
+        "fgm": 1,
+        "ftm": 2,
+        "fta": 2,
+        "pf": 3
+      }
+    },
+    {
+      "archivePlayerIdCandidate": "76712",
+      "name": "Bob Ferry",
+      "teamId": "1610612765",
+      "stats": {
+        "pts": 3,
+        "fgm": 1,
+        "ftm": 1,
+        "fta": 1,
+        "pf": 4
+      }
+    }
+  ],
+  "teams": [
+    {
+      "teamId": "1610612755",
+      "totals": {
+        "pts": 162,
+        "fgm": 61,
+        "ftm": 40,
+        "fta": 44,
+        "pf": 31
+      },
+      "quarters": [
+        40,
+        35,
+        50,
+        37
+      ]
+    },
+    {
+      "teamId": "1610612765",
+      "totals": {
+        "pts": 135,
+        "fgm": 51,
+        "ftm": 33,
+        "fta": 39,
+        "pf": 31
+      },
+      "quarters": [
+        36,
+        32,
+        29,
+        38
+      ]
+    }
+  ],
+  "validation": {
+    "playerRows": 22,
+    "numericValues": 110,
+    "previouslyScriptedValues": 66,
+    "newPlayerFieldValues": 44,
+    "teamCountingComparisonsPassed": 10,
+    "quarterValues": 8,
+    "scoringIdentitiesPassed": 22
+  },
+  "unavailableFields": [
+    "min",
+    "fga",
+    "reb",
+    "oreb",
+    "dreb",
+    "ast",
+    "stl",
+    "blk",
+    "tov",
+    "fg3m",
+    "fg3a"
+  ],
+  "sourceNotes": [
+    "RealGM zero attempts, assists and fouls are not accepted as actual zeros; other sources establish nonzero free throw attempts and fouls. StatMuse game-info date differs by one day from its summary; catalog and NBA use Feb 8.",
+    "No complete historical box claim. StatMuse and CraftedNBA may share upstream data."
+  ],
+  "productionPromotionAllowed": false,
+  "policy": "Supersedes the earlier scoring-only candidate as an expanded staged observation set; never sum overlapping player-game fields. Source-reuse, canonical identity and production checks remain pending."
+}

@@ -1,0 +1,384 @@
+{
+  "schema": "mcsb.nfl.primary-gamebook-defense-reconciliation.v2",
+  "status": "source_review_staging",
+  "officialRecordEligible": false,
+  "productionIntegrated": false,
+  "priorStaging": {
+    "path": "data/historical-source-pilots/nfl/super-bowls-i-iii-defense-special-teams-staging.json",
+    "sha": "74055f8fb5746be1f4b0cd275e54b72eff8b8b45"
+  },
+  "notes": [
+    "Selected legible entries from PDF page 13, visually inspected. Dashes omitted rather than inferred as zero. No sack column on this worksheet. Jersey and surname labels not linked to canonical identities. No printed team totals or full certification. Source row index is order of retained rows, not absolute sheet row. No production writes."
+  ],
+  "counts": {
+    "games": 1,
+    "sourceRows": 32,
+    "playerNumericObservations": 59,
+    "printedTeamNumericObservations": 0,
+    "completeBoxesCertified": 0
+  },
+  "games": [
+    {
+      "superBowl": 3,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "season": 1968,
+      "date": "1969-01-12",
+      "source": {
+        "url": "https://football-austria.com/wp-content/uploads/2021/02/SB3.pdf",
+        "pdfPage": 13,
+        "pageIndex": 12,
+        "sourceDesignation": "not_designated"
+      },
+      "rows": [
+        {
+          "team": "NYJ",
+          "sourcePlayerLabel": "22 Hudson",
+          "sourceRow": 1,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3,
+            "assisted_tackles": 3,
+            "defensive_interceptions": 1
+          }
+        },
+        {
+          "team": "NYJ",
+          "sourcePlayerLabel": "24 Sample",
+          "sourceRow": 2,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 5,
+            "passes_defended": 3,
+            "defensive_interceptions": 1
+          }
+        },
+        {
+          "team": "NYJ",
+          "sourcePlayerLabel": "26 Richards",
+          "sourceRow": 3,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "NYJ",
+          "sourcePlayerLabel": "42 Beverly",
+          "sourceRow": 4,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4,
+            "defensive_interceptions": 2
+          }
+        },
+        {
+          "team": "NYJ",
+          "sourcePlayerLabel": "46 Baird",
+          "sourceRow": 5,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 5,
+            "assisted_tackles": 2,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "NYJ",
+          "sourcePlayerLabel": "47 D'Amato",
+          "sourceRow": 6,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "NYJ",
+          "sourcePlayerLabel": "50 McAdams",
+          "sourceRow": 7,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "NYJ",
+          "sourcePlayerLabel": "51 Baker",
+          "sourceRow": 8,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3,
+            "assisted_tackles": 1,
+            "fumble_recoveries": 1
+          }
+        },
+        {
+          "team": "NYJ",
+          "sourcePlayerLabel": "56 Crane",
+          "sourceRow": 9,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "NYJ",
+          "sourcePlayerLabel": "60 Grantham",
+          "sourceRow": 10,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3,
+            "passes_defended": 2
+          }
+        },
+        {
+          "team": "NYJ",
+          "sourcePlayerLabel": "62 Atkinson",
+          "sourceRow": 11,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4,
+            "assisted_tackles": 4
+          }
+        },
+        {
+          "team": "NYJ",
+          "sourcePlayerLabel": "63 Neidert",
+          "sourceRow": 12,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "NYJ",
+          "sourcePlayerLabel": "80 Elliott",
+          "sourceRow": 13,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "NYJ",
+          "sourcePlayerLabel": "81 Philbin",
+          "sourceRow": 14,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "NYJ",
+          "sourcePlayerLabel": "86 Biggs",
+          "sourceRow": 15,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4
+          }
+        },
+        {
+          "team": "NYJ",
+          "sourcePlayerLabel": "41 Snell",
+          "sourceRow": 16,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "BAL_COLTS",
+          "sourcePlayerLabel": "20 Logan",
+          "sourceRow": 1,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3,
+            "assisted_tackles": 1,
+            "passes_defended": 2
+          }
+        },
+        {
+          "team": "BAL_COLTS",
+          "sourcePlayerLabel": "21 Volk",
+          "sourceRow": 2,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4,
+            "assisted_tackles": 2
+          }
+        },
+        {
+          "team": "BAL_COLTS",
+          "sourcePlayerLabel": "32 Curtis",
+          "sourceRow": 3,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 5
+          }
+        },
+        {
+          "team": "BAL_COLTS",
+          "sourcePlayerLabel": "37 Austin",
+          "sourceRow": 4,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "BAL_COLTS",
+          "sourcePlayerLabel": "40 Boyd",
+          "sourceRow": 5,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2,
+            "assisted_tackles": 2,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "BAL_COLTS",
+          "sourcePlayerLabel": "43 Lyles",
+          "sourceRow": 6,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 11,
+            "assisted_tackles": 2
+          }
+        },
+        {
+          "team": "BAL_COLTS",
+          "sourcePlayerLabel": "53 Gaubatz",
+          "sourceRow": 7,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 10,
+            "assisted_tackles": 1,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "BAL_COLTS",
+          "sourcePlayerLabel": "55 Porter",
+          "sourceRow": 8,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1,
+            "assisted_tackles": 1,
+            "fumble_recoveries": 1
+          }
+        },
+        {
+          "team": "BAL_COLTS",
+          "sourcePlayerLabel": "64 S. Williams",
+          "sourceRow": 9,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "BAL_COLTS",
+          "sourcePlayerLabel": "66 Shinnick",
+          "sourceRow": 10,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 8,
+            "assisted_tackles": 1,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "BAL_COLTS",
+          "sourcePlayerLabel": "74 B. R. Smith",
+          "sourceRow": 11,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4,
+            "assisted_tackles": 2
+          }
+        },
+        {
+          "team": "BAL_COLTS",
+          "sourcePlayerLabel": "76 Miller",
+          "sourceRow": 12,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3,
+            "assisted_tackles": 5
+          }
+        },
+        {
+          "team": "BAL_COLTS",
+          "sourcePlayerLabel": "78 Bubba Smith",
+          "sourceRow": 13,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 6
+          }
+        },
+        {
+          "team": "BAL_COLTS",
+          "sourcePlayerLabel": "79 Michaels",
+          "sourceRow": 14,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "assisted_tackles": 2
+          }
+        },
+        {
+          "team": "BAL_COLTS",
+          "sourcePlayerLabel": "81 Braase",
+          "sourceRow": 15,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "assisted_tackles": 2
+          }
+        },
+        {
+          "team": "BAL_COLTS",
+          "sourcePlayerLabel": "25 Hawkins",
+          "sourceRow": 16,
+          "unit": "source_defensive_worksheet",
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1,
+            "assisted_tackles": 1
+          }
+        }
+      ],
+      "checks": []
+    }
+  ]
+}

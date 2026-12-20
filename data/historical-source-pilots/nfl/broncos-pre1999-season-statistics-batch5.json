@@ -1,0 +1,1458 @@
+{
+  "schema": "mcsb.nfl.player-season-research.v1",
+  "retrieved": "2026-12-12",
+  "phase": "REG",
+  "status": "documentary_season_staging",
+  "productionIntegrated": false,
+  "officialRecordEligible": false,
+  "notes": [
+    "Selected numerical facts from NFL.com player career tables; no text or images reproduced. Blanks retained as null. Sum checks are not independent verification. Modern overlap rows never added to pre-1999 totals.",
+    "Rod Smith and Mark Jackson disambiguated by WR source slug -2. Vance Johnson has no 1994 source row; none invented. Mark Jackson has two team rows in 1994. Canonical identity reconciliation and reuse review pending."
+  ],
+  "counts": {
+    "players": 7,
+    "seasonRows": 67,
+    "metricObservations": 373,
+    "pre1999SeasonRows": 54,
+    "pre1999MetricObservations": 297,
+    "careerTotalChecks": 46,
+    "matched": 46,
+    "gameBoxscoresAdded": 0
+  },
+  "players": [
+    {
+      "localResearchId": "rod-smith",
+      "name": "Rod Smith",
+      "position": "WR",
+      "sourceUrl": "https://www.nfl.com/players/rod-smith-2/stats/career",
+      "canonicalPlayerId": null,
+      "seasonRows": [
+        {
+          "season": 1995,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 6,
+            "receiving_yards": 152,
+            "receiving_tds": 1,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        },
+        {
+          "season": 1996,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 10,
+            "receptions": 16,
+            "receiving_yards": 237,
+            "receiving_tds": 2,
+            "carries": 1,
+            "rushing_yards": 1,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 1997,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 70,
+            "receiving_yards": 1180,
+            "receiving_tds": 12,
+            "carries": 5,
+            "rushing_yards": 16,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 1998,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 86,
+            "receiving_yards": 1222,
+            "receiving_tds": 6,
+            "carries": 6,
+            "rushing_yards": 63,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 1999,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 15,
+            "receptions": 79,
+            "receiving_yards": 1020,
+            "receiving_tds": 4,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        },
+        {
+          "season": 2000,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 16,
+            "receptions": 100,
+            "receiving_yards": 1602,
+            "receiving_tds": 8,
+            "carries": 6,
+            "rushing_yards": 99,
+            "rushing_tds": 1
+          }
+        },
+        {
+          "season": 2001,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 15,
+            "receptions": 113,
+            "receiving_yards": 1343,
+            "receiving_tds": 11,
+            "carries": 3,
+            "rushing_yards": 27,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 2002,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 16,
+            "receptions": 89,
+            "receiving_yards": 1027,
+            "receiving_tds": 5,
+            "carries": 6,
+            "rushing_yards": 9,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 2003,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 15,
+            "receptions": 74,
+            "receiving_yards": 845,
+            "receiving_tds": 3,
+            "carries": 10,
+            "rushing_yards": 98,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 2004,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 16,
+            "receptions": 79,
+            "receiving_yards": 1144,
+            "receiving_tds": 7,
+            "carries": 5,
+            "rushing_yards": 33,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 2005,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 16,
+            "receptions": 85,
+            "receiving_yards": 1105,
+            "receiving_tds": 6,
+            "carries": 1,
+            "rushing_yards": 7,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 2006,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 16,
+            "receptions": 52,
+            "receiving_yards": 512,
+            "receiving_tds": 3,
+            "carries": 1,
+            "rushing_yards": -5,
+            "rushing_tds": 0
+          }
+        }
+      ],
+      "careerChecks": [
+        {
+          "metric": "games",
+          "published": 183,
+          "observedSum": 183,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "receptions",
+          "published": 849,
+          "observedSum": 849,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "published": 11389,
+          "observedSum": 11389,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "published": 68,
+          "observedSum": 68,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "carries",
+          "published": 44,
+          "observedSum": 44,
+          "missingSeasons": 2,
+          "match": true
+        },
+        {
+          "metric": "rushing_yards",
+          "published": 348,
+          "observedSum": 348,
+          "missingSeasons": 2,
+          "match": true
+        },
+        {
+          "metric": "rushing_tds",
+          "published": 1,
+          "observedSum": 1,
+          "missingSeasons": 2,
+          "match": true
+        }
+      ],
+      "careerPublished": {
+        "games": 183,
+        "receptions": 849,
+        "receiving_yards": 11389,
+        "receiving_tds": 68,
+        "carries": 44,
+        "rushing_yards": 348,
+        "rushing_tds": 1
+      }
+    },
+    {
+      "localResearchId": "ed-mccaffrey",
+      "name": "Ed McCaffrey",
+      "position": "WR",
+      "sourceUrl": "https://www.nfl.com/players/ed-mccaffrey/stats/career",
+      "canonicalPlayerId": null,
+      "seasonRows": [
+        {
+          "season": 1991,
+          "team": "NYG",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 16,
+            "receiving_yards": 146,
+            "receiving_tds": 0,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        },
+        {
+          "season": 1992,
+          "team": "NYG",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 49,
+            "receiving_yards": 610,
+            "receiving_tds": 5,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        },
+        {
+          "season": 1993,
+          "team": "NYG",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 27,
+            "receiving_yards": 335,
+            "receiving_tds": 2,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        },
+        {
+          "season": 1994,
+          "team": "SF",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 11,
+            "receiving_yards": 131,
+            "receiving_tds": 2,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        },
+        {
+          "season": 1995,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 39,
+            "receiving_yards": 477,
+            "receiving_tds": 2,
+            "carries": 1,
+            "rushing_yards": -1,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 1996,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 15,
+            "receptions": 48,
+            "receiving_yards": 553,
+            "receiving_tds": 7,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        },
+        {
+          "season": 1997,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 15,
+            "receptions": 45,
+            "receiving_yards": 590,
+            "receiving_tds": 8,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        },
+        {
+          "season": 1998,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 15,
+            "receptions": 64,
+            "receiving_yards": 1053,
+            "receiving_tds": 10,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        },
+        {
+          "season": 1999,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 15,
+            "receptions": 71,
+            "receiving_yards": 1018,
+            "receiving_tds": 7,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        },
+        {
+          "season": 2000,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 16,
+            "receptions": 101,
+            "receiving_yards": 1317,
+            "receiving_tds": 9,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        },
+        {
+          "season": 2001,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 1,
+            "receptions": 6,
+            "receiving_yards": 94,
+            "receiving_tds": 1,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        },
+        {
+          "season": 2002,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 16,
+            "receptions": 69,
+            "receiving_yards": 903,
+            "receiving_tds": 2,
+            "carries": 2,
+            "rushing_yards": 22,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 2003,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 12,
+            "receptions": 19,
+            "receiving_yards": 195,
+            "receiving_tds": 0,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        }
+      ],
+      "careerChecks": [
+        {
+          "metric": "games",
+          "published": 185,
+          "observedSum": 185,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "receptions",
+          "published": 565,
+          "observedSum": 565,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "published": 7422,
+          "observedSum": 7422,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "published": 55,
+          "observedSum": 55,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "carries",
+          "published": 3,
+          "observedSum": 3,
+          "missingSeasons": 11,
+          "match": true
+        },
+        {
+          "metric": "rushing_yards",
+          "published": 21,
+          "observedSum": 21,
+          "missingSeasons": 11,
+          "match": true
+        },
+        {
+          "metric": "rushing_tds",
+          "published": 0,
+          "observedSum": 0,
+          "missingSeasons": 11,
+          "match": true
+        }
+      ],
+      "careerPublished": {
+        "games": 185,
+        "receptions": 565,
+        "receiving_yards": 7422,
+        "receiving_tds": 55,
+        "carries": 3,
+        "rushing_yards": 21,
+        "rushing_tds": 0
+      }
+    },
+    {
+      "localResearchId": "steve-sewell",
+      "name": "Steve Sewell",
+      "position": "RB",
+      "sourceUrl": "https://www.nfl.com/players/steve-sewell/stats/career",
+      "canonicalPlayerId": null,
+      "seasonRows": [
+        {
+          "season": 1985,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 24,
+            "receiving_yards": 224,
+            "receiving_tds": 1,
+            "carries": 81,
+            "rushing_yards": 275,
+            "rushing_tds": 4
+          }
+        },
+        {
+          "season": 1986,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 11,
+            "receptions": 23,
+            "receiving_yards": 294,
+            "receiving_tds": 1,
+            "carries": 23,
+            "rushing_yards": 123,
+            "rushing_tds": 1
+          }
+        },
+        {
+          "season": 1987,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 7,
+            "receptions": 13,
+            "receiving_yards": 209,
+            "receiving_tds": 1,
+            "carries": 19,
+            "rushing_yards": 83,
+            "rushing_tds": 2
+          }
+        },
+        {
+          "season": 1988,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 38,
+            "receiving_yards": 507,
+            "receiving_tds": 5,
+            "carries": 32,
+            "rushing_yards": 135,
+            "rushing_tds": 1
+          }
+        },
+        {
+          "season": 1989,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 25,
+            "receiving_yards": 416,
+            "receiving_tds": 3,
+            "carries": 7,
+            "rushing_yards": 44,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 1990,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 12,
+            "receptions": 26,
+            "receiving_yards": 268,
+            "receiving_tds": 0,
+            "carries": 17,
+            "rushing_yards": 46,
+            "rushing_tds": 3
+          }
+        },
+        {
+          "season": 1991,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 38,
+            "receiving_yards": 436,
+            "receiving_tds": 2,
+            "carries": 50,
+            "rushing_yards": 211,
+            "rushing_tds": 2
+          }
+        }
+      ],
+      "careerChecks": [
+        {
+          "metric": "games",
+          "published": 94,
+          "observedSum": 94,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "receptions",
+          "published": 187,
+          "observedSum": 187,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "published": 2354,
+          "observedSum": 2354,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "published": 13,
+          "observedSum": 13,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "carries",
+          "published": 229,
+          "observedSum": 229,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "rushing_yards",
+          "published": 917,
+          "observedSum": 917,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "rushing_tds",
+          "published": 13,
+          "observedSum": 13,
+          "missingSeasons": 0,
+          "match": true
+        }
+      ],
+      "careerPublished": {
+        "games": 94,
+        "receptions": 187,
+        "receiving_yards": 2354,
+        "receiving_tds": 13,
+        "carries": 229,
+        "rushing_yards": 917,
+        "rushing_tds": 13
+      }
+    },
+    {
+      "localResearchId": "sammy-winder",
+      "name": "Sammy Winder",
+      "position": "RB",
+      "sourceUrl": "https://www.nfl.com/players/sammy-winder/stats/career",
+      "canonicalPlayerId": null,
+      "seasonRows": [
+        {
+          "season": 1982,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 8,
+            "receptions": 11,
+            "receiving_yards": 83,
+            "receiving_tds": 0,
+            "carries": 67,
+            "rushing_yards": 259,
+            "rushing_tds": 1
+          }
+        },
+        {
+          "season": 1983,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "receptions": 23,
+            "receiving_yards": 150,
+            "receiving_tds": 0,
+            "carries": 196,
+            "rushing_yards": 757,
+            "rushing_tds": 3
+          }
+        },
+        {
+          "season": 1984,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 44,
+            "receiving_yards": 288,
+            "receiving_tds": 2,
+            "carries": 296,
+            "rushing_yards": 1153,
+            "rushing_tds": 4
+          }
+        },
+        {
+          "season": 1985,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "receptions": 31,
+            "receiving_yards": 197,
+            "receiving_tds": 0,
+            "carries": 199,
+            "rushing_yards": 714,
+            "rushing_tds": 8
+          }
+        },
+        {
+          "season": 1986,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 26,
+            "receiving_yards": 171,
+            "receiving_tds": 5,
+            "carries": 240,
+            "rushing_yards": 789,
+            "rushing_tds": 9
+          }
+        },
+        {
+          "season": 1987,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 12,
+            "receptions": 14,
+            "receiving_yards": 74,
+            "receiving_tds": 1,
+            "carries": 196,
+            "rushing_yards": 741,
+            "rushing_tds": 6
+          }
+        },
+        {
+          "season": 1988,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 17,
+            "receiving_yards": 103,
+            "receiving_tds": 1,
+            "carries": 149,
+            "rushing_yards": 543,
+            "rushing_tds": 4
+          }
+        },
+        {
+          "season": 1989,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 14,
+            "receiving_yards": 91,
+            "receiving_tds": 0,
+            "carries": 110,
+            "rushing_yards": 351,
+            "rushing_tds": 2
+          }
+        },
+        {
+          "season": 1990,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 15,
+            "receptions": 17,
+            "receiving_yards": 145,
+            "receiving_tds": 0,
+            "carries": 42,
+            "rushing_yards": 120,
+            "rushing_tds": 2
+          }
+        }
+      ],
+      "careerChecks": [
+        {
+          "metric": "games",
+          "published": 127,
+          "observedSum": 127,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "receptions",
+          "published": 197,
+          "observedSum": 197,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "published": 1302,
+          "observedSum": 1302,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "published": 9,
+          "observedSum": 9,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "carries",
+          "published": 1495,
+          "observedSum": 1495,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "rushing_yards",
+          "published": 5427,
+          "observedSum": 5427,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "rushing_tds",
+          "published": 39,
+          "observedSum": 39,
+          "missingSeasons": 0,
+          "match": true
+        }
+      ],
+      "careerPublished": {
+        "games": 127,
+        "receptions": 197,
+        "receiving_yards": 1302,
+        "receiving_tds": 9,
+        "carries": 1495,
+        "rushing_yards": 5427,
+        "rushing_tds": 39
+      }
+    },
+    {
+      "localResearchId": "vance-johnson",
+      "name": "Vance Johnson",
+      "position": "WR",
+      "sourceUrl": "https://www.nfl.com/players/vance-johnson/stats/career",
+      "canonicalPlayerId": null,
+      "seasonRows": [
+        {
+          "season": 1985,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 51,
+            "receiving_yards": 721,
+            "receiving_tds": 3
+          }
+        },
+        {
+          "season": 1986,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 12,
+            "receptions": 31,
+            "receiving_yards": 363,
+            "receiving_tds": 2
+          }
+        },
+        {
+          "season": 1987,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 11,
+            "receptions": 42,
+            "receiving_yards": 684,
+            "receiving_tds": 7
+          }
+        },
+        {
+          "season": 1988,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 68,
+            "receiving_yards": 896,
+            "receiving_tds": 5
+          }
+        },
+        {
+          "season": 1989,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 76,
+            "receiving_yards": 1095,
+            "receiving_tds": 7
+          }
+        },
+        {
+          "season": 1990,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 54,
+            "receiving_yards": 747,
+            "receiving_tds": 3
+          }
+        },
+        {
+          "season": 1991,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 10,
+            "receptions": 21,
+            "receiving_yards": 208,
+            "receiving_tds": 3
+          }
+        },
+        {
+          "season": 1992,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 11,
+            "receptions": 24,
+            "receiving_yards": 294,
+            "receiving_tds": 2
+          }
+        },
+        {
+          "season": 1993,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 10,
+            "receptions": 36,
+            "receiving_yards": 517,
+            "receiving_tds": 5
+          }
+        },
+        {
+          "season": 1995,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 10,
+            "receptions": 12,
+            "receiving_yards": 170,
+            "receiving_tds": 0
+          }
+        }
+      ],
+      "careerChecks": [
+        {
+          "metric": "games",
+          "published": 128,
+          "observedSum": 128,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "receptions",
+          "published": 415,
+          "observedSum": 415,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "published": 5695,
+          "observedSum": 5695,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "published": 37,
+          "observedSum": 37,
+          "missingSeasons": 0,
+          "match": true
+        }
+      ],
+      "careerPublished": {
+        "games": 128,
+        "receptions": 415,
+        "receiving_yards": 5695,
+        "receiving_tds": 37
+      }
+    },
+    {
+      "localResearchId": "mark-jackson",
+      "name": "Mark Jackson",
+      "position": "WR",
+      "sourceUrl": "https://www.nfl.com/players/mark-jackson-2/stats/career",
+      "canonicalPlayerId": null,
+      "seasonRows": [
+        {
+          "season": 1986,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 38,
+            "receiving_yards": 738,
+            "receiving_tds": 1,
+            "carries": 2,
+            "rushing_yards": 6,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 1987,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 12,
+            "receptions": 26,
+            "receiving_yards": 436,
+            "receiving_tds": 2,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        },
+        {
+          "season": 1988,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 12,
+            "receptions": 46,
+            "receiving_yards": 852,
+            "receiving_tds": 6,
+            "carries": 1,
+            "rushing_yards": 5,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 1989,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 28,
+            "receiving_yards": 446,
+            "receiving_tds": 2,
+            "carries": 5,
+            "rushing_yards": 13,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 1990,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 57,
+            "receiving_yards": 926,
+            "receiving_tds": 4,
+            "carries": 5,
+            "rushing_yards": 28,
+            "rushing_tds": 1
+          }
+        },
+        {
+          "season": 1991,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 12,
+            "receptions": 33,
+            "receiving_yards": 603,
+            "receiving_tds": 1,
+            "carries": 2,
+            "rushing_yards": 18,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 1992,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 48,
+            "receiving_yards": 745,
+            "receiving_tds": 8,
+            "carries": 3,
+            "rushing_yards": -1,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 1993,
+          "team": "NYG",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 58,
+            "receiving_yards": 708,
+            "receiving_tds": 4,
+            "carries": 3,
+            "rushing_yards": 25,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 1994,
+          "team": "NYG",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 2,
+            "receptions": null,
+            "receiving_yards": null,
+            "receiving_tds": null,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        },
+        {
+          "season": 1994,
+          "team": "IND",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 12,
+            "receptions": 8,
+            "receiving_yards": 97,
+            "receiving_tds": 1,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        }
+      ],
+      "careerChecks": [
+        {
+          "metric": "games",
+          "published": 130,
+          "observedSum": 130,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "receptions",
+          "published": 342,
+          "observedSum": 342,
+          "missingSeasons": 1,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "published": 5551,
+          "observedSum": 5551,
+          "missingSeasons": 1,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "published": 29,
+          "observedSum": 29,
+          "missingSeasons": 1,
+          "match": true
+        },
+        {
+          "metric": "carries",
+          "published": 21,
+          "observedSum": 21,
+          "missingSeasons": 3,
+          "match": true
+        },
+        {
+          "metric": "rushing_yards",
+          "published": 94,
+          "observedSum": 94,
+          "missingSeasons": 3,
+          "match": true
+        },
+        {
+          "metric": "rushing_tds",
+          "published": 1,
+          "observedSum": 1,
+          "missingSeasons": 3,
+          "match": true
+        }
+      ],
+      "careerPublished": {
+        "games": 130,
+        "receptions": 342,
+        "receiving_yards": 5551,
+        "receiving_tds": 29,
+        "carries": 21,
+        "rushing_yards": 94,
+        "rushing_tds": 1
+      }
+    },
+    {
+      "localResearchId": "ricky-nattiel",
+      "name": "Ricky Nattiel",
+      "position": "WR",
+      "sourceUrl": "https://www.nfl.com/players/ricky-nattiel/stats/career",
+      "canonicalPlayerId": null,
+      "seasonRows": [
+        {
+          "season": 1987,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 12,
+            "receptions": 31,
+            "receiving_yards": 630,
+            "receiving_tds": 2,
+            "carries": 2,
+            "rushing_yards": 13,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 1988,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 15,
+            "receptions": 46,
+            "receiving_yards": 574,
+            "receiving_tds": 1,
+            "carries": 5,
+            "rushing_yards": 51,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 1989,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 8,
+            "receptions": 10,
+            "receiving_yards": 183,
+            "receiving_tds": 1,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        },
+        {
+          "season": 1990,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 15,
+            "receptions": 18,
+            "receiving_yards": 297,
+            "receiving_tds": 2,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        },
+        {
+          "season": 1991,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "receptions": 16,
+            "receiving_yards": 288,
+            "receiving_tds": 2,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        },
+        {
+          "season": 1992,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 4,
+            "receptions": null,
+            "receiving_yards": null,
+            "receiving_tds": null,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        }
+      ],
+      "careerChecks": [
+        {
+          "metric": "games",
+          "published": 70,
+          "observedSum": 70,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "receptions",
+          "published": 121,
+          "observedSum": 121,
+          "missingSeasons": 1,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "published": 1972,
+          "observedSum": 1972,
+          "missingSeasons": 1,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "published": 8,
+          "observedSum": 8,
+          "missingSeasons": 1,
+          "match": true
+        },
+        {
+          "metric": "carries",
+          "published": 7,
+          "observedSum": 7,
+          "missingSeasons": 4,
+          "match": true
+        },
+        {
+          "metric": "rushing_yards",
+          "published": 64,
+          "observedSum": 64,
+          "missingSeasons": 4,
+          "match": true
+        },
+        {
+          "metric": "rushing_tds",
+          "published": 0,
+          "observedSum": 0,
+          "missingSeasons": 4,
+          "match": true
+        }
+      ],
+      "careerPublished": {
+        "games": 70,
+        "receptions": 121,
+        "receiving_yards": 1972,
+        "receiving_tds": 8,
+        "carries": 7,
+        "rushing_yards": 64,
+        "rushing_tds": 0
+      }
+    }
+  ]
+}

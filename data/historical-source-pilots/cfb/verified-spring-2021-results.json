@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "sourceAuditRun": 49046531829,
+  "classification": "official_school_sources_agree_on_result",
+  "games": [
+    {
+      "id": "ncaaf-doc-2021-02-21-nmsu-tarleton",
+      "season": 2020,
+      "playedDate": "2021-02-21",
+      "team1": "New Mexico State",
+      "team2": "Tarleton State",
+      "score1": 17,
+      "score2": 43,
+      "neutralSite": true,
+      "venue": "Sun Bowl, El Paso, Texas",
+      "officialBoxScores": [
+        "https://nmstatesports.com/sports/football/stats/2020-21/tarleton-state/boxscore/10063",
+        "https://tarletonsports.com/sports/football/stats/2020/new-mexico-state-university/boxscore/5502"
+      ]
+    },
+    {
+      "id": "ncaaf-doc-2021-03-07-nmsu-dixie",
+      "season": 2020,
+      "playedDate": "2021-03-07",
+      "team1": "New Mexico State",
+      "team2": "Dixie State",
+      "team2CurrentName": "Utah Tech",
+      "score1": 36,
+      "score2": 29,
+      "neutralSite": true,
+      "venue": "Sun Bowl, El Paso, Texas",
+      "officialBoxScores": [
+        "https://nmstatesports.com/sports/football/stats/2020-21/dixie-state/boxscore/10064",
+        "https://utahtechtrailblazers.com/sports/football/stats/2020/new-mexico-state/boxscore/7778"
+      ]
+    }
+  ],
+  "sourceSchedule": "https://nmstatesports.com/sports/football/schedule/2020-21",
+  "playerBoxScoresLocated": 2,
+  "playerBoxScoresImported": 0,
+  "productionPromotionAllowed": false,
+  "policy": "Preserve 2020 season attribution despite spring 2021 date; historical Dixie State name and neutral site. Candidate IDs not canonical; duplicate checks against all archives required before promotion. School boxscore content not republished."
+}

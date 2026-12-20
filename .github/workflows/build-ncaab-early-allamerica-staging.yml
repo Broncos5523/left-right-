@@ -1,0 +1,27 @@
+name: Stage NCAA early consensus All-America
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-ncaab-early-allamerica-staging.py
+      - .github/workflows/build-ncaab-early-allamerica-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-ncaab-early-allamerica-staging.py
+          sparse-checkout-cone-mode: false
+      - run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - run: python3 scripts/build-ncaab-early-allamerica-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ncaab-early-allamerica-staging
+          path: ncaab-early-allamerica-staging/
+          if-no-files-found: error

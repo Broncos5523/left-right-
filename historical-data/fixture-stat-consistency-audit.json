@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "scope": "explicit_input_files_only",
+  "completeArchiveAudit": false,
+  "sources": [
+    {
+      "path": "tests/fixtures/historical-reconstruction-source-sample.json",
+      "sha256": "51e61592c1eb0b592d9aa751783ba7d5efa5aa516fae507498cfbe05114d8ab8"
+    }
+  ],
+  "counts": {
+    "recordsInspected": 124,
+    "checkedIdentities": 184,
+    "consistent_observed_identities": 116,
+    "unavailableMetricSlots": 0,
+    "quarantinedMetricSlots": 24,
+    "conflicting": 8
+  },
+  "byEcosystem": {
+    "MLB": {
+      "recordsInspected": 20,
+      "checkedIdentities": 20,
+      "consistent_observed_identities": 20,
+      "unavailableMetricSlots": 0,
+      "quarantinedMetricSlots": 0
+    },
+    "NBA": {
+      "recordsInspected": 40,
+      "checkedIdentities": 60,
+      "consistent_observed_identities": 32,
+      "unavailableMetricSlots": 0,
+      "quarantinedMetricSlots": 24,
+      "conflicting": 8
+    },
+    "NCAAB": {
+      "recordsInspected": 20,
+      "checkedIdentities": 40,
+      "consistent_observed_identities": 20,
+      "unavailableMetricSlots": 0,
+      "quarantinedMetricSlots": 0
+    },
+    "NCAAF": {
+      "recordsInspected": 4,
+      "checkedIdentities": 4,
+      "consistent_observed_identities": 4,
+      "unavailableMetricSlots": 0,
+      "quarantinedMetricSlots": 0
+    },
+    "NHL": {
+      "recordsInspected": 20,
+      "checkedIdentities": 20,
+      "consistent_observed_identities": 20,
+      "unavailableMetricSlots": 0,
+      "quarantinedMetricSlots": 0
+    },
+    "WNBA": {
+      "recordsInspected": 20,
+      "checkedIdentities": 40,
+      "consistent_observed_identities": 20,
+      "unavailableMetricSlots": 0,
+      "quarantinedMetricSlots": 0
+    }
+  },
+  "truncated": false,
+  "quarantinePath": "historical-data/quarantine/fixture-stat-conflicts.jsonl",
+  "rawValuesModified": false,
+  "correctedValues": 0,
+  "policy": "All original values retained. Contradictory groups are disputed, not individually corrected. Exclude affected metrics from verified aggregates and whole conflicted rows from blinded reconstruction. Consistency does not establish historical truth; missing and untested identities remain gaps."
+}

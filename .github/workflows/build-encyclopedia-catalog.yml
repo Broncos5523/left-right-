@@ -1,0 +1,36 @@
+name: Build encyclopedia archive catalog
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-encyclopedia-catalog.py
+      - .github/workflows/build-encyclopedia-catalog.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: encyclopedia-catalog
+  cancel-in-progress: true
+jobs:
+  catalog:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build and publish current verified coverage catalog
+        run: |
+          git config user.name "MCSB Historical Data"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin encyclopedia-historical-data
+            python3 scripts/build-encyclopedia-catalog.py
+            git add historical-data/encyclopedia-catalog.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Publish verified encyclopedia archive coverage catalog"
+            if git push origin HEAD:encyclopedia-historical-data; then exit 0; fi
+            sleep 10
+          done
+          exit 1

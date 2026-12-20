@@ -1,0 +1,1053 @@
+{
+  "schema": "mcsb.nfl.player-season-research.v1",
+  "retrieved": "2026-12-12",
+  "phase": "REG",
+  "status": "documentary_season_staging",
+  "productionIntegrated": false,
+  "officialRecordEligible": false,
+  "notes": [
+    "Selected numeric observations from linked NFL.com tables; scope is source-listed seasons only. Blank values preserved as null; sums of available values do not certify missing rows. No game-level records created.",
+    "Kicking distance bins omitted because displayed distance categories do not sum to published field goal totals. 1952 Dallas Texans is a distinct historical team, not the 1960 AFL Dallas Texans. Chicago Cardinals historical identity retained instead of current Arizona label; Oakland retained instead of Las Vegas. No CFL or other omitted Tripucka seasons inferred.",
+    "Canonical ID mapping and source reuse review pending; modern overlap must never be counted twice."
+  ],
+  "counts": {
+    "players": 5,
+    "seasonRows": 61,
+    "metricObservations": 246,
+    "pre1999SeasonRows": 50,
+    "pre1999MetricObservations": 213,
+    "careerTotalChecks": 25,
+    "matched": 25,
+    "gameBoxscoresAdded": 0
+  },
+  "players": [
+    {
+      "localResearchId": "jim-turner",
+      "name": "Jim Turner",
+      "position": "K",
+      "sourceUrl": "https://www.nfl.com/players/jim-turner-2/stats/career",
+      "canonicalPlayerId": null,
+      "seasonRows": [
+        {
+          "season": 1964,
+          "team": "NYJ",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "fg_made": 13,
+            "fg_att": 27
+          }
+        },
+        {
+          "season": 1965,
+          "team": "NYJ",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "fg_made": 20,
+            "fg_att": 34
+          }
+        },
+        {
+          "season": 1966,
+          "team": "NYJ",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "fg_made": 18,
+            "fg_att": 36
+          }
+        },
+        {
+          "season": 1967,
+          "team": "NYJ",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "fg_made": 17,
+            "fg_att": 32
+          }
+        },
+        {
+          "season": 1968,
+          "team": "NYJ",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "fg_made": 34,
+            "fg_att": 46
+          }
+        },
+        {
+          "season": 1969,
+          "team": "NYJ",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "fg_made": 32,
+            "fg_att": 47
+          }
+        },
+        {
+          "season": 1970,
+          "team": "NYJ",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "fg_made": 19,
+            "fg_att": 35
+          }
+        },
+        {
+          "season": 1971,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "fg_made": 25,
+            "fg_att": 38
+          }
+        },
+        {
+          "season": 1972,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "fg_made": 20,
+            "fg_att": 29
+          }
+        },
+        {
+          "season": 1973,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "fg_made": 22,
+            "fg_att": 33
+          }
+        },
+        {
+          "season": 1974,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "fg_made": 11,
+            "fg_att": 21
+          }
+        },
+        {
+          "season": 1975,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "fg_made": 21,
+            "fg_att": 29
+          }
+        },
+        {
+          "season": 1976,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "fg_made": 15,
+            "fg_att": 21
+          }
+        },
+        {
+          "season": 1977,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "fg_made": 13,
+            "fg_att": 19
+          }
+        },
+        {
+          "season": 1978,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "fg_made": 11,
+            "fg_att": 22
+          }
+        },
+        {
+          "season": 1979,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "fg_made": 13,
+            "fg_att": 21
+          }
+        }
+      ],
+      "careerChecks": [
+        {
+          "metric": "games",
+          "published": 228,
+          "observedSum": 228,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "fg_made",
+          "published": 304,
+          "observedSum": 304,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "fg_att",
+          "published": 490,
+          "observedSum": 490,
+          "missingSeasons": 0,
+          "match": true
+        }
+      ],
+      "careerPublished": {
+        "games": 228,
+        "fg_made": 304,
+        "fg_att": 490
+      }
+    },
+    {
+      "localResearchId": "jason-elam",
+      "name": "Jason Elam",
+      "position": "K",
+      "sourceUrl": "https://www.nfl.com/players/jason-elam/stats/career",
+      "canonicalPlayerId": null,
+      "seasonRows": [
+        {
+          "season": 1993,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "fg_made": 26,
+            "fg_att": 35
+          }
+        },
+        {
+          "season": 1994,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "fg_made": 30,
+            "fg_att": 37
+          }
+        },
+        {
+          "season": 1995,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "fg_made": 31,
+            "fg_att": 38
+          }
+        },
+        {
+          "season": 1996,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "fg_made": 21,
+            "fg_att": 28
+          }
+        },
+        {
+          "season": 1997,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 15,
+            "fg_made": 26,
+            "fg_att": 36
+          }
+        },
+        {
+          "season": 1998,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 16,
+            "fg_made": 23,
+            "fg_att": 27
+          }
+        },
+        {
+          "season": 1999,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 16,
+            "fg_made": 29,
+            "fg_att": 36
+          }
+        },
+        {
+          "season": 2000,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 13,
+            "fg_made": 18,
+            "fg_att": 24
+          }
+        },
+        {
+          "season": 2001,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 16,
+            "fg_made": 31,
+            "fg_att": 36
+          }
+        },
+        {
+          "season": 2002,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 16,
+            "fg_made": 26,
+            "fg_att": 36
+          }
+        },
+        {
+          "season": 2003,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 16,
+            "fg_made": 27,
+            "fg_att": 31
+          }
+        },
+        {
+          "season": 2004,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 16,
+            "fg_made": 29,
+            "fg_att": 34
+          }
+        },
+        {
+          "season": 2005,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 16,
+            "fg_made": 24,
+            "fg_att": 32
+          }
+        },
+        {
+          "season": 2006,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 16,
+            "fg_made": 27,
+            "fg_att": 29
+          }
+        },
+        {
+          "season": 2007,
+          "team": "DEN",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 16,
+            "fg_made": 27,
+            "fg_att": 31
+          }
+        },
+        {
+          "season": 2008,
+          "team": "ATL",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 16,
+            "fg_made": 29,
+            "fg_att": 31
+          }
+        },
+        {
+          "season": 2009,
+          "team": "ATL",
+          "league": "NFL",
+          "archiveRole": "modern_overlap_check_only",
+          "stats": {
+            "games": 11,
+            "fg_made": 12,
+            "fg_att": 19
+          }
+        }
+      ],
+      "careerChecks": [
+        {
+          "metric": "games",
+          "published": 263,
+          "observedSum": 263,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "fg_made",
+          "published": 436,
+          "observedSum": 436,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "fg_att",
+          "published": 540,
+          "observedSum": 540,
+          "missingSeasons": 0,
+          "match": true
+        }
+      ],
+      "careerPublished": {
+        "games": 263,
+        "fg_made": 436,
+        "fg_att": 540
+      }
+    },
+    {
+      "localResearchId": "frank-tripucka",
+      "name": "Frank Tripucka",
+      "position": "QB",
+      "sourceUrl": "https://www.nfl.com/players/frank-tripucka/stats/career",
+      "canonicalPlayerId": null,
+      "seasonRows": [
+        {
+          "season": 1950,
+          "team": "CHI_CARD",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 10,
+            "attempts": 108,
+            "completions": 47,
+            "passing_yards": 720,
+            "passing_tds": 4,
+            "passing_interceptions": 7,
+            "carries": 4,
+            "rushing_yards": 35,
+            "rushing_tds": 1
+          }
+        },
+        {
+          "season": 1951,
+          "team": "CHI_CARD",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 3,
+            "attempts": 29,
+            "completions": 17,
+            "passing_yards": 244,
+            "passing_tds": 2,
+            "passing_interceptions": 1,
+            "carries": 1,
+            "rushing_yards": 14,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 1952,
+          "team": "CHI_CARD",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 6,
+            "attempts": 12,
+            "completions": 5,
+            "passing_yards": 40,
+            "passing_tds": 0,
+            "passing_interceptions": 0,
+            "carries": 1,
+            "rushing_yards": -3,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 1952,
+          "team": "DAL_TEXANS_1952",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 6,
+            "attempts": 174,
+            "completions": 86,
+            "passing_yards": 769,
+            "passing_tds": 3,
+            "passing_interceptions": 17,
+            "carries": 9,
+            "rushing_yards": 28,
+            "rushing_tds": 3
+          }
+        },
+        {
+          "season": 1960,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "attempts": 478,
+            "completions": 248,
+            "passing_yards": 3038,
+            "passing_tds": 24,
+            "passing_interceptions": 34,
+            "carries": 10,
+            "rushing_yards": 0,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 1961,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "attempts": 344,
+            "completions": 167,
+            "passing_yards": 1690,
+            "passing_tds": 10,
+            "passing_interceptions": 21,
+            "carries": 4,
+            "rushing_yards": -8,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 1962,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "attempts": 440,
+            "completions": 240,
+            "passing_yards": 2917,
+            "passing_tds": 17,
+            "passing_interceptions": 25,
+            "carries": 2,
+            "rushing_yards": -1,
+            "rushing_tds": 1
+          }
+        },
+        {
+          "season": 1963,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 2,
+            "attempts": 15,
+            "completions": 7,
+            "passing_yards": 31,
+            "passing_tds": 0,
+            "passing_interceptions": 5,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        }
+      ],
+      "careerChecks": [
+        {
+          "metric": "games",
+          "published": 69,
+          "observedSum": 69,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "attempts",
+          "published": 1600,
+          "observedSum": 1600,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "completions",
+          "published": 817,
+          "observedSum": 817,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "passing_yards",
+          "published": 9449,
+          "observedSum": 9449,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "passing_tds",
+          "published": 60,
+          "observedSum": 60,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "passing_interceptions",
+          "published": 110,
+          "observedSum": 110,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "carries",
+          "published": 31,
+          "observedSum": 31,
+          "missingSeasons": 1,
+          "match": true
+        },
+        {
+          "metric": "rushing_yards",
+          "published": 65,
+          "observedSum": 65,
+          "missingSeasons": 1,
+          "match": true
+        },
+        {
+          "metric": "rushing_tds",
+          "published": 5,
+          "observedSum": 5,
+          "missingSeasons": 1,
+          "match": true
+        }
+      ],
+      "careerPublished": {
+        "games": 69,
+        "attempts": 1600,
+        "completions": 817,
+        "passing_yards": 9449,
+        "passing_tds": 60,
+        "passing_interceptions": 110,
+        "carries": 31,
+        "rushing_yards": 65,
+        "rushing_tds": 5
+      }
+    },
+    {
+      "localResearchId": "gene-mingo",
+      "name": "Gene Mingo",
+      "position": "RB/K",
+      "sourceUrl": "https://www.nfl.com/players/gene-mingo/stats/career",
+      "canonicalPlayerId": null,
+      "seasonRows": [
+        {
+          "season": 1960,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "fg_made": 18,
+            "fg_att": 28,
+            "carries": 83,
+            "rushing_yards": 323,
+            "rushing_tds": 4
+          }
+        },
+        {
+          "season": 1961,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 10,
+            "fg_made": 3,
+            "fg_att": 12,
+            "carries": 18,
+            "rushing_yards": 51,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 1962,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "fg_made": 27,
+            "fg_att": 39,
+            "carries": 54,
+            "rushing_yards": 287,
+            "rushing_tds": 4
+          }
+        },
+        {
+          "season": 1963,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "fg_made": 16,
+            "fg_att": 29,
+            "carries": 24,
+            "rushing_yards": 90,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 1964,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 7,
+            "fg_made": 8,
+            "fg_att": 12,
+            "carries": 6,
+            "rushing_yards": 26,
+            "rushing_tds": 0
+          }
+        },
+        {
+          "season": 1964,
+          "team": "OAK",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 7,
+            "fg_made": null,
+            "fg_att": null,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        },
+        {
+          "season": 1965,
+          "team": "OAK",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "fg_made": 8,
+            "fg_att": 19,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        },
+        {
+          "season": 1966,
+          "team": "MIA",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "fg_made": 10,
+            "fg_att": 22,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        },
+        {
+          "season": 1967,
+          "team": "MIA",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 6,
+            "fg_made": 1,
+            "fg_att": 6,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        },
+        {
+          "season": 1967,
+          "team": "WAS",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 6,
+            "fg_made": 4,
+            "fg_att": 10,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        },
+        {
+          "season": 1969,
+          "team": "PIT",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "fg_made": 12,
+            "fg_att": 26,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        },
+        {
+          "season": 1970,
+          "team": "PIT",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 10,
+            "fg_made": 5,
+            "fg_att": 18,
+            "carries": null,
+            "rushing_yards": null,
+            "rushing_tds": null
+          }
+        }
+      ],
+      "careerChecks": [
+        {
+          "metric": "games",
+          "published": 130,
+          "observedSum": 130,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "fg_made",
+          "published": 112,
+          "observedSum": 112,
+          "missingSeasons": 1,
+          "match": true
+        },
+        {
+          "metric": "fg_att",
+          "published": 221,
+          "observedSum": 221,
+          "missingSeasons": 1,
+          "match": true
+        },
+        {
+          "metric": "carries",
+          "published": 185,
+          "observedSum": 185,
+          "missingSeasons": 7,
+          "match": true
+        },
+        {
+          "metric": "rushing_yards",
+          "published": 777,
+          "observedSum": 777,
+          "missingSeasons": 7,
+          "match": true
+        },
+        {
+          "metric": "rushing_tds",
+          "published": 8,
+          "observedSum": 8,
+          "missingSeasons": 7,
+          "match": true
+        }
+      ],
+      "careerPublished": {
+        "games": 130,
+        "fg_made": 112,
+        "fg_att": 221,
+        "carries": 185,
+        "rushing_yards": 777,
+        "rushing_tds": 8
+      }
+    },
+    {
+      "localResearchId": "goose-gonsoulin",
+      "name": "Goose Gonsoulin",
+      "position": "DB",
+      "sourceUrl": "https://www.nfl.com/players/goose-gonsoulin/stats/",
+      "canonicalPlayerId": null,
+      "seasonRows": [
+        {
+          "season": 1960,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "def_interceptions": 11,
+            "def_interception_yards": 98,
+            "def_interception_tds": 0
+          }
+        },
+        {
+          "season": 1961,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "def_interceptions": 6,
+            "def_interception_yards": 76,
+            "def_interception_tds": 0
+          }
+        },
+        {
+          "season": 1962,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "def_interceptions": 7,
+            "def_interception_yards": 88,
+            "def_interception_tds": 1
+          }
+        },
+        {
+          "season": 1963,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "def_interceptions": 6,
+            "def_interception_yards": 64,
+            "def_interception_tds": 1
+          }
+        },
+        {
+          "season": 1964,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "def_interceptions": 7,
+            "def_interception_yards": 125,
+            "def_interception_tds": 0
+          }
+        },
+        {
+          "season": 1965,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "def_interceptions": 6,
+            "def_interception_yards": 91,
+            "def_interception_tds": 0
+          }
+        },
+        {
+          "season": 1966,
+          "team": "DEN",
+          "league": "AFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 10,
+            "def_interceptions": null,
+            "def_interception_yards": null,
+            "def_interception_tds": null
+          }
+        },
+        {
+          "season": 1967,
+          "team": "SF",
+          "league": "NFL",
+          "archiveRole": "historical_gap_candidate",
+          "stats": {
+            "games": 14,
+            "def_interceptions": 3,
+            "def_interception_yards": 9,
+            "def_interception_tds": 0
+          }
+        }
+      ],
+      "careerChecks": [
+        {
+          "metric": "games",
+          "published": 108,
+          "observedSum": 108,
+          "missingSeasons": 0,
+          "match": true
+        },
+        {
+          "metric": "def_interceptions",
+          "published": 46,
+          "observedSum": 46,
+          "missingSeasons": 1,
+          "match": true
+        },
+        {
+          "metric": "def_interception_yards",
+          "published": 551,
+          "observedSum": 551,
+          "missingSeasons": 1,
+          "match": true
+        },
+        {
+          "metric": "def_interception_tds",
+          "published": 2,
+          "observedSum": 2,
+          "missingSeasons": 1,
+          "match": true
+        }
+      ],
+      "careerPublished": {
+        "games": 108,
+        "def_interceptions": 46,
+        "def_interception_yards": 551,
+        "def_interception_tds": 2
+      }
+    }
+  ]
+}

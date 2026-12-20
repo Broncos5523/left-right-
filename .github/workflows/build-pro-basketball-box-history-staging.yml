@@ -1,0 +1,38 @@
+name: Stage professional basketball historical box scores
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-pro-basketball-box-history-staging.py
+      - .github/workflows/build-pro-basketball-box-history-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        league: [nba, wnba]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/build-pro-basketball-box-history-staging.py
+            scripts/build-ncaaf-ncaa-game-data-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyarrow==19.0.1
+      - run: python scripts/build-pro-basketball-box-history-staging.py ${{ matrix.league }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.league }}-espn-box-history-staging
+          path: ${{ matrix.league }}-espn-box-history-staging/
+          compression-level: 0
+          if-no-files-found: error

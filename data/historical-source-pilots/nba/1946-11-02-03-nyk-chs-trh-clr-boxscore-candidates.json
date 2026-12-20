@@ -1,0 +1,675 @@
+{
+  "schema": "mcsb.nba.early-documentary-game-batch.v1",
+  "seasonEndingYear": 1947,
+  "league": "BAA",
+  "phase": "REG",
+  "baseline": {
+    "path": "historical-data/nba-gamebook/seasons/1947/11.json",
+    "blobSha": "4ca2590bba8dc5d84759a3a48abbb377cc21feb1"
+  },
+  "playerIndexBlobSha": "f1d5c2c9ba1e6aa65df05695ae97023f8e495181",
+  "games": [
+    {
+      "id": "0024600004",
+      "date": "1946-11-02",
+      "away": "NYK",
+      "home": "CHS",
+      "fields": [
+        "pts",
+        "fgm",
+        "ftm",
+        "pf"
+      ],
+      "teams": [
+        {
+          "code": "NYK",
+          "score": 47,
+          "reported": {
+            "pts": 47,
+            "fgm": 16,
+            "ftm": 15,
+            "pf": 21
+          },
+          "scorerSums": {
+            "pts": 47,
+            "fgm": 16,
+            "ftm": 15,
+            "pf": 19
+          }
+        },
+        {
+          "code": "CHS",
+          "score": 63,
+          "reported": {
+            "pts": 63,
+            "fgm": 21,
+            "ftm": 21,
+            "pf": 20
+          },
+          "scorerSums": {
+            "pts": 63,
+            "fgm": 21,
+            "ftm": 21,
+            "pf": 18
+          }
+        }
+      ],
+      "sources": [
+        "https://craftednba.com/box-scores/874125",
+        "https://www.statmuse.com/nba/game/11-2-1946-nyk-at-chi-2",
+        "https://www.nba.com/game/nyk-vs-chs-0024600004/box-score"
+      ],
+      "notes": [
+        "StatMuse identifies Hertzberg's unnamed CraftedNBA row and agrees on points and fouls for scorers. Hank Rosenstein and Bill Davis have 2 fouls apiece in StatMuse but DNP in CraftedNBA; withhold participation and disputed observations. Norm Baker and Don Carlson also have disputed zero rows. StatMuse team foul totals NYK 22 CHI 20; CraftedNBA reports 21 and 20. No attempts inferred."
+      ],
+      "rows": [
+        {
+          "name": "Leo Gottlieb",
+          "team": "NYK",
+          "archiveNameMatchCandidates": [
+            "76836"
+          ],
+          "stats": {
+            "pts": 12,
+            "fgm": 4,
+            "ftm": 4,
+            "pf": 2
+          }
+        },
+        {
+          "name": "Stan Stutz",
+          "team": "NYK",
+          "archiveNameMatchCandidates": [
+            "78276"
+          ],
+          "stats": {
+            "pts": 8,
+            "fgm": 2,
+            "ftm": 4,
+            "pf": 2
+          }
+        },
+        {
+          "name": "Sonny Hertzberg",
+          "team": "NYK",
+          "archiveNameMatchCandidates": [],
+          "stats": {
+            "pts": 8,
+            "fgm": 3,
+            "ftm": 2,
+            "pf": 1
+          }
+        },
+        {
+          "name": "Ralph Kaplowitz",
+          "team": "NYK",
+          "archiveNameMatchCandidates": [
+            "77221"
+          ],
+          "stats": {
+            "pts": 5,
+            "fgm": 2,
+            "ftm": 1,
+            "pf": 0
+          }
+        },
+        {
+          "name": "Nat Militzok",
+          "team": "NYK",
+          "archiveNameMatchCandidates": [
+            "77598"
+          ],
+          "stats": {
+            "pts": 3,
+            "fgm": 1,
+            "ftm": 1,
+            "pf": 5
+          }
+        },
+        {
+          "name": "Dick Murphy",
+          "team": "NYK",
+          "archiveNameMatchCandidates": [
+            "77672"
+          ],
+          "stats": {
+            "pts": 3,
+            "fgm": 1,
+            "ftm": 1,
+            "pf": 1
+          }
+        },
+        {
+          "name": "Tommy Byrnes",
+          "team": "NYK",
+          "archiveNameMatchCandidates": [
+            "76322"
+          ],
+          "stats": {
+            "pts": 3,
+            "fgm": 1,
+            "ftm": 1,
+            "pf": 2
+          }
+        },
+        {
+          "name": "Bob Mullens",
+          "team": "NYK",
+          "archiveNameMatchCandidates": [
+            "77660"
+          ],
+          "stats": {
+            "pts": 2,
+            "fgm": 1,
+            "ftm": 0,
+            "pf": 1
+          }
+        },
+        {
+          "name": "Ossie Schectman",
+          "team": "NYK",
+          "archiveNameMatchCandidates": [
+            "78078"
+          ],
+          "stats": {
+            "pts": 2,
+            "fgm": 1,
+            "ftm": 0,
+            "pf": 0
+          }
+        },
+        {
+          "name": "Jake Weber",
+          "team": "NYK",
+          "archiveNameMatchCandidates": [],
+          "stats": {
+            "pts": 1,
+            "fgm": 0,
+            "ftm": 1,
+            "pf": 5
+          }
+        },
+        {
+          "name": "Max Zaslofsky",
+          "team": "CHS",
+          "archiveNameMatchCandidates": [
+            "78638"
+          ],
+          "stats": {
+            "pts": 18,
+            "fgm": 7,
+            "ftm": 4,
+            "pf": 0
+          }
+        },
+        {
+          "name": "Chick Halbert",
+          "team": "CHS",
+          "archiveNameMatchCandidates": [],
+          "stats": {
+            "pts": 14,
+            "fgm": 3,
+            "ftm": 8,
+            "pf": 2
+          }
+        },
+        {
+          "name": "Doyle Parrack",
+          "team": "CHS",
+          "archiveNameMatchCandidates": [
+            "77803"
+          ],
+          "stats": {
+            "pts": 8,
+            "fgm": 3,
+            "ftm": 2,
+            "pf": 1
+          }
+        },
+        {
+          "name": "Mickey Rottner",
+          "team": "CHS",
+          "archiveNameMatchCandidates": [
+            "78024"
+          ],
+          "stats": {
+            "pts": 7,
+            "fgm": 3,
+            "ftm": 1,
+            "pf": 3
+          }
+        },
+        {
+          "name": "Bob Duffy",
+          "team": "CHS",
+          "archiveNameMatchCandidates": [
+            "76609",
+            "76610"
+          ],
+          "stats": {
+            "pts": 4,
+            "fgm": 2,
+            "ftm": 0,
+            "pf": 4
+          }
+        },
+        {
+          "name": "Wilbert Kautz",
+          "team": "CHS",
+          "archiveNameMatchCandidates": [
+            "77228"
+          ],
+          "stats": {
+            "pts": 4,
+            "fgm": 1,
+            "ftm": 2,
+            "pf": 0
+          }
+        },
+        {
+          "name": "Jim Seminoff",
+          "team": "CHS",
+          "archiveNameMatchCandidates": [
+            "78114"
+          ],
+          "stats": {
+            "pts": 4,
+            "fgm": 1,
+            "ftm": 2,
+            "pf": 1
+          }
+        },
+        {
+          "name": "Tony Jaros",
+          "team": "CHS",
+          "archiveNameMatchCandidates": [
+            "77123"
+          ],
+          "stats": {
+            "pts": 2,
+            "fgm": 1,
+            "ftm": 0,
+            "pf": 5
+          }
+        },
+        {
+          "name": "Chuck Gilmur",
+          "team": "CHS",
+          "archiveNameMatchCandidates": [
+            "76818"
+          ],
+          "stats": {
+            "pts": 2,
+            "fgm": 0,
+            "ftm": 2,
+            "pf": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "0024600006",
+      "date": "1946-11-03",
+      "away": "TRH",
+      "home": "CLR",
+      "fields": [
+        "pts",
+        "fgm",
+        "ftm",
+        "fta",
+        "pf"
+      ],
+      "teams": [
+        {
+          "code": "TRH",
+          "score": 60,
+          "reported": {
+            "pts": 60,
+            "fgm": 21,
+            "ftm": 18,
+            "fta": 27,
+            "pf": 28
+          },
+          "scorerSums": {
+            "pts": 60,
+            "fgm": 21,
+            "ftm": 18,
+            "fta": 27,
+            "pf": 25
+          }
+        },
+        {
+          "code": "CLR",
+          "score": 71,
+          "reported": {
+            "pts": 71,
+            "fgm": 24,
+            "ftm": 23,
+            "fta": 35,
+            "pf": 23
+          },
+          "scorerSums": {
+            "pts": 71,
+            "fgm": 24,
+            "ftm": 23,
+            "fta": 35,
+            "pf": 22
+          }
+        }
+      ],
+      "sources": [
+        "https://craftednba.com/box-scores/874124",
+        "https://basketball.realgm.com/nba/teams/Cleveland-Rebels/65/Rosters/Opening_Day/1947",
+        "https://www.nba.com/game/hus-vs-clr-0024600006/box-score",
+        "https://www.landofbasketball.com/results/1946_1947_scores_full.htm"
+      ],
+      "notes": [
+        "RealGM identifies Rothenberg and Schulz and corroborates scoring. RealGM lists Harry Miller with 3 fouls and Ben Scharnus with 1 foul while CraftedNBA labels them DNP; withheld. RealGM shows invalid zero FTA for Biasatti, Hurley and Endress despite made free throws; CraftedNBA reports 1, 2 and 1 respectively, reconciling team attempt totals. FTA and foul discrepancies retained as source observations; no canonical merge."
+      ],
+      "rows": [
+        {
+          "name": "George Nostrand",
+          "team": "TRH",
+          "archiveNameMatchCandidates": [
+            "77734"
+          ],
+          "stats": {
+            "pts": 17,
+            "fgm": 7,
+            "ftm": 3,
+            "fta": 5,
+            "pf": 3
+          }
+        },
+        {
+          "name": "Ed Sadowski",
+          "team": "TRH",
+          "archiveNameMatchCandidates": [
+            "78050"
+          ],
+          "stats": {
+            "pts": 9,
+            "fgm": 3,
+            "ftm": 3,
+            "fta": 4,
+            "pf": 2
+          }
+        },
+        {
+          "name": "Mike McCarron",
+          "team": "TRH",
+          "archiveNameMatchCandidates": [
+            "77503"
+          ],
+          "stats": {
+            "pts": 8,
+            "fgm": 2,
+            "ftm": 4,
+            "fta": 6,
+            "pf": 3
+          }
+        },
+        {
+          "name": "Roy Hurley",
+          "team": "TRH",
+          "archiveNameMatchCandidates": [
+            "77086"
+          ],
+          "stats": {
+            "pts": 6,
+            "fgm": 2,
+            "ftm": 2,
+            "fta": 2,
+            "pf": 2
+          }
+        },
+        {
+          "name": "Charlie Hoefer",
+          "team": "TRH",
+          "archiveNameMatchCandidates": [],
+          "stats": {
+            "pts": 5,
+            "fgm": 2,
+            "ftm": 1,
+            "fta": 2,
+            "pf": 5
+          }
+        },
+        {
+          "name": "Frank Fucarino",
+          "team": "TRH",
+          "archiveNameMatchCandidates": [
+            "76762"
+          ],
+          "stats": {
+            "pts": 5,
+            "fgm": 1,
+            "ftm": 3,
+            "fta": 4,
+            "pf": 3
+          }
+        },
+        {
+          "name": "Dick Fitzgerald",
+          "team": "TRH",
+          "archiveNameMatchCandidates": [
+            "76719"
+          ],
+          "stats": {
+            "pts": 4,
+            "fgm": 2,
+            "ftm": 0,
+            "fta": 0,
+            "pf": 5
+          }
+        },
+        {
+          "name": "Bob Fitzgerald",
+          "team": "TRH",
+          "archiveNameMatchCandidates": [
+            "76720"
+          ],
+          "stats": {
+            "pts": 3,
+            "fgm": 1,
+            "ftm": 1,
+            "fta": 2,
+            "pf": 1
+          }
+        },
+        {
+          "name": "Ray Wertis",
+          "team": "TRH",
+          "archiveNameMatchCandidates": [
+            "78494"
+          ],
+          "stats": {
+            "pts": 2,
+            "fgm": 1,
+            "ftm": 0,
+            "fta": 1,
+            "pf": 1
+          }
+        },
+        {
+          "name": "Hank Biasatti",
+          "team": "TRH",
+          "archiveNameMatchCandidates": [
+            "76161"
+          ],
+          "stats": {
+            "pts": 1,
+            "fgm": 0,
+            "ftm": 1,
+            "fta": 1,
+            "pf": 0
+          }
+        },
+        {
+          "name": "Frankie Baumholtz",
+          "team": "CLR",
+          "archiveNameMatchCandidates": [
+            "76126"
+          ],
+          "stats": {
+            "pts": 25,
+            "fgm": 10,
+            "ftm": 5,
+            "fta": 7,
+            "pf": 3
+          }
+        },
+        {
+          "name": "Leo Mogus",
+          "team": "CLR",
+          "archiveNameMatchCandidates": [
+            "77622"
+          ],
+          "stats": {
+            "pts": 11,
+            "fgm": 4,
+            "ftm": 3,
+            "fta": 4,
+            "pf": 4
+          }
+        },
+        {
+          "name": "Mel Riebe",
+          "team": "CLR",
+          "archiveNameMatchCandidates": [
+            "77958"
+          ],
+          "stats": {
+            "pts": 9,
+            "fgm": 3,
+            "ftm": 3,
+            "fta": 5,
+            "pf": 3
+          }
+        },
+        {
+          "name": "Nick Shaback",
+          "team": "CLR",
+          "archiveNameMatchCandidates": [
+            "78118"
+          ],
+          "stats": {
+            "pts": 9,
+            "fgm": 4,
+            "ftm": 1,
+            "fta": 3,
+            "pf": 2
+          }
+        },
+        {
+          "name": "Irv Rothenberg",
+          "team": "CLR",
+          "archiveNameMatchCandidates": [
+            "78023"
+          ],
+          "stats": {
+            "pts": 7,
+            "fgm": 2,
+            "ftm": 3,
+            "fta": 4,
+            "pf": 3
+          }
+        },
+        {
+          "name": "Dick Schulz",
+          "team": "CLR",
+          "archiveNameMatchCandidates": [
+            "78092"
+          ],
+          "stats": {
+            "pts": 5,
+            "fgm": 0,
+            "ftm": 5,
+            "fta": 6,
+            "pf": 2
+          }
+        },
+        {
+          "name": "Kenny Sailors",
+          "team": "CLR",
+          "archiveNameMatchCandidates": [
+            "78051"
+          ],
+          "stats": {
+            "pts": 3,
+            "fgm": 1,
+            "ftm": 1,
+            "fta": 3,
+            "pf": 4
+          }
+        },
+        {
+          "name": "Kleggie Hermsen",
+          "team": "CLR",
+          "archiveNameMatchCandidates": [],
+          "stats": {
+            "pts": 1,
+            "fgm": 0,
+            "ftm": 1,
+            "fta": 2,
+            "pf": 1
+          }
+        },
+        {
+          "name": "Ned Endress",
+          "team": "CLR",
+          "archiveNameMatchCandidates": [
+            "76669"
+          ],
+          "stats": {
+            "pts": 1,
+            "fgm": 0,
+            "ftm": 1,
+            "fta": 1,
+            "pf": 0
+          }
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "games": 2,
+    "playerRows": 38,
+    "numericPlayerValues": 171,
+    "scoreChecksPassed": 4,
+    "individualScoringIdentitiesPassed": 38,
+    "teamFieldChecksPassed": 14,
+    "teamFieldDifferences": [
+      {
+        "game": "0024600004",
+        "team": "NYK",
+        "field": "pf",
+        "scorerSum": 19,
+        "reported": 21
+      },
+      {
+        "game": "0024600004",
+        "team": "CHS",
+        "field": "pf",
+        "scorerSum": 18,
+        "reported": 20
+      },
+      {
+        "game": "0024600006",
+        "team": "TRH",
+        "field": "pf",
+        "scorerSum": 25,
+        "reported": 28
+      },
+      {
+        "game": "0024600006",
+        "team": "CLR",
+        "field": "pf",
+        "scorerSum": 22,
+        "reported": 23
+      }
+    ]
+  },
+  "productionPromotionAllowed": false,
+  "policy": "Documentary candidates only. Preserve disputed participation and source differences. Unknown fields omitted; no inferred career identity. Reconcile with existing staged schedule before union and review source reuse."
+}

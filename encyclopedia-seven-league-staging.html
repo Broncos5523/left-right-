@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sports Encyclopedia | Staging</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#0b1018;color:#eef5ff}main{max-width:54rem;margin:auto;padding:1rem}h1,h2{line-height:1.15}header p,.muted{color:#bccbdd}button{font:inherit;padding:.7rem .85rem;min-height:44px;border:1px solid #3e5874;border-radius:.6rem;background:#162638;color:inherit;text-align:left}button:focus-visible{outline:3px solid #6ef0d2}button[disabled]{opacity:.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr));gap:.55rem}.stack{display:grid;gap:.55rem}button small{display:block;color:#bacce0}.league{display:flex;align-items:center;gap:.55rem}.league img{width:34px;height:34px;object-fit:contain}.scroll{overflow:auto}table{border-collapse:collapse;width:100%}th,td{padding:.5rem;text-align:left;border-bottom:1px solid #36506a}#back{margin-bottom:1rem}.eyebrow{font-size:.78rem;letter-spacing:.12em;color:#7ae9d4}
+</style>
+<main><header><p class="eyebrow">MAN CAVE SPORTS BOOK</p><h1>Sports Encyclopedia</h1><p>Staging preview · archived results, not complete official records.</p></header><button id="back" hidden>‹ Back</button><div id="status" role="status"></div><div id="view"></div></main>
+<script type="module">
+import {createStagingGamebook,leagues} from './encyclopedia-staging-gamebook.mjs';
+const api=createStagingGamebook(),view=document.querySelector('#view'),status=document.querySelector('#status'),back=document.querySelector('#back');
+const names={NFL:'NFL',NBA:'NBA',NHL:'NHL',MLB:'MLB',WNBA:'WNBA',NCAAF:'NCAA Football',NCAAB:'NCAA Men’s Basketball'};
+const nflEras=[[1920,1969,'Pre-Merger'],[1970,1979,'Steel & Stars'],[1980,1989,'Montana'],[1990,1999,'Dynasty Wars'],[2000,2017,'Brady–Manning'],[2018,2023,'Mahomes'],[2024,Infinity,'Current']];
+const dataRoot='historical-data/';
+const dataCache=new Map();
+const archiveSource=new URL('./',import.meta.url);
+function archive(path){
+  if(!dataCache.has(path))dataCache.set(path,fetch(new URL(dataRoot+path,archiveSource)).then(res=>{
+    if(!res.ok)throw Error('Archive request failed: '+res.status);
+    return res.json();
+  }).catch(error=>{dataCache.delete(path);throw error}));
+  return dataCache.get(path);
+}
+const championshipFiles={NFL:['nfl-super-bowl','nfl-early'],NBA:['basketball-pro'],WNBA:['basketball-pro'],MLB:['mlb'],NHL:['stanley-cup','stanley-challenge-era'],NCAAF:['college-football'],NCAAB:['ncaa-men']};
+function attribution(r,doc,l){
+  add(r,'p',[doc.source,doc.license,doc.yearConvention].filter(Boolean).join(' · '),'muted');
+  const list=Array.isArray(doc.sources)?doc.sources:doc.sources?.[l]??[doc.sourceUrl];
+  for(const url of [...list,doc.licenseUrl].filter(x=>typeof x==='string'&&/^https:\/\//.test(x))){
+    const p=add(r,'p'),a=add(p,'a',url===doc.licenseUrl?'Source license':'Source reference');a.href=url;a.rel='noopener noreferrer';
+  }
+}
+function limitedList(r,items,render){
+  const host=add(r,'div',null,'stack');let cap=40;
+  function more(){host.replaceChildren();for(const item of items.slice(0,cap))render(host,item);
+    if(items.length>cap)button(host,'Show more',()=>{cap+=40;more()});}
+  more();
+}
+function gridTable(r,headers,rows){
+  const t=add(add(r,'div',null,'scroll'),'table'),head=add(add(t,'thead'),'tr');
+  for(const h of headers)add(head,'th',h).scope='col';
+  const body=add(t,'tbody');for(const arr of rows){const tr=add(body,'tr');for(const v of arr)add(tr,'td',typeof v==='number'?v.toLocaleString('en-US'):show(v));}
+}
+function awardText(r,l,d,s){
+  const families={NFL:['Pro football'],MLB:['Baseball'],NBA:['Basketball players','Basketball coaches and contributors'],WNBA:[],NHL:['Hockey'],NCAAF:['College football players','College football coaches'],NCAAB:['College basketball']};
+  const q=add(r,'input');q.type='search';q.setAttribute('aria-label','Find an honoree');q.value=s.honorQuery??'';
+  const list=add(r,'div');function render(){list.replaceChildren();
+  const names=families[l]??[];const series=Object.entries(d.series??{}).filter(([name])=>names.some(n=>n.toLowerCase()===name.toLowerCase()));
+  if(!series.length){add(list,'p','No scoped induction table is connected for this league.');return;}
+  for(const [name,set] of series){title(list,name);if(l==='NBA')add(list,'p','Basketball-wide institution, not limited to NBA players.','muted');attribution(list,{...d,sourceUrl:set.sourceUrl},l);limitedList(list,[...set.rows].reverse().filter(row=>String(row.name).toLowerCase().includes(q.value.trim().toLowerCase())),(p,row)=>add(p,'div',[row.year,row.name,row.role].filter(v=>v!=null&&v!=='').join(' · ')));}} q.oninput=()=>{s.honorQuery=q.value;render()};render();
+}
+const mlbAnnual=['Most Valuable Player','Cy Young Award','Rookie of the Year','World Series MVP'];
+async function annualAwardSeries(league){
+  if(league==='NCAAB')return [];
+  if(league==='MLB'){
+    const d=await archive('awards/mlb.json');
+    return mlbAnnual.filter(name=>Array.isArray(d.series?.[name])).map(name=>({name,rows:d.series[name],doc:d}));
+  }
+  const [mvp,extended]=await Promise.all(['mvp','extended'].map(f=>archive('awards/'+f+'.json')));
+  const series=[];
+  const main=mvp.series?.[league];
+  if(main)series.push({name:main.award,rows:main.rows,doc:{...mvp,sourceUrl:main.sourceUrl}});
+  for(const s of Object.values(extended.series??{}))if(s.league===league)series.push({name:s.award,rows:s.rows,doc:{...extended,sourceUrl:s.sourceUrl}});
+  return series;
+}
+const early=[[1920,1959,'Early NFL'],[1960,1965,'NFL & AFL'],[1966,1969,'Road to the Merger']];
+const stack=[{type:'home'}];let sequence=0;
+function add(parent,tag,text,className){const e=document.createElement(tag);if(text!=null)e.textContent=String(text);if(className)e.className=className;parent.append(e);return e}
+function button(parent,label,action,sub){const b=add(parent,'button',label);b.type='button';if(sub)add(b,'small',sub);b.onclick=action;return b}
+function enter(type,props={}){stack.push({...stack.at(-1),...props,type});draw()}
+back.onclick=()=>{if(stack.length>1){stack.pop();draw()}};
+const label=(l,id)=>l==='NFL'?(id==='unlabeled'?'Week not recorded':'Week '+id):l==='NCAAF'?id.replace(/^REG-/,'Regular season · Week ').replace(/^POST-/,'Postseason · Group '):id;
+const show=v=>v==null?'—':String(v);
+function matchup(l,g){if(l==='NFL')return show(g.team2)+' '+show(g.score2)+(g.homeAwayVerified?' at ':' vs. ')+show(g.team1)+' '+show(g.score1);return show(g.away??g.awayId)+' '+show(g.awayScore)+' at '+show(g.home??g.homeId)+' '+show(g.homeScore)}
+const title=(r,t)=>add(r,'h2',t);
+function available(c,l){const b=c.leagues[l].gamebook;return b}
+function years(first,last){return Array.from({length:last-first+1},(_,i)=>first+i).reverse()}
+function summaryTable(root,items){const container=add(root,'div',null,'scroll'),t=add(container,'table');for(const [name,value] of items){const row=add(t,'tr');add(row,'th',name).scope='row';add(row,'td',show(value));}}
+function playerTable(root,players,l){
+  if(!Array.isArray(players)||!players.length){add(root,'p','No player box score in this archive view.','muted');return}
+  title(root,'Archived player rows');
+  const metrics=['NBA','NCAAB','WNBA'].includes(l)?[['Points',p=>p.pts??p.stats?.pts??p.stats?.points]]:l==='NFL'?[['Pass yards',p=>p.stats?.passing_yards],['Rush yards',p=>p.stats?.rushing_yards],['Receiving yards',p=>p.stats?.receiving_yards]]:l==='NCAAF'?[['Pass yards',p=>p.stats?.['passing:passing_yards']],['Rush yards',p=>p.stats?.['rushing:rushing_yards']],['Receiving yards',p=>p.stats?.['receiving:receiving_yards']]]:l==='NHL'?[['Goals',p=>p.sourceStats?.goals],['Assists',p=>p.sourceStats?.assists],['Points',p=>p.sourceStats?.points]]:[];
+  const wrapper=add(root,'div',null,'scroll'),table=add(wrapper,'table'),header=add(add(table,'thead'),'tr'),body=add(table,'tbody');
+  for(const label of ['Player','Team',...metrics.map(([label])=>label)])add(header,'th',label).scope='col';
+  for(const p of players){const row=add(body,'tr');for(const value of [p.name??p.playerName??p.player_name??p.player??p.playerId??p.player_id??p.id,p.team??p.teamName??p.teamId??p.team_id,...metrics.map(([,get])=>get(p))])add(row,'td',show(typeof value==='object'?null:value))}
+}
+async function draw(){
+  const ticket=++sequence,s=stack.at(-1);back.hidden=stack.length===1;status.textContent='Loading…';view.replaceChildren();
+  const r=document.createElement('section');
+  try{
+    if(s.type==='home'){
+      title(r,'Choose a league');const grid=add(r,'div',null,'grid');
+      for(const l of leagues){const b=button(grid,names[l],()=>enter('league',{l}));b.className='league';
+        if(l.startsWith('NCAA'))continue;
+        const logo=document.createElement('img');logo.alt='';logo.src='https://a.espncdn.com/i/teamlogos/leagues/500/'+l.toLowerCase()+'.png';logo.onerror=()=>logo.remove();b.prepend(logo);}
+    }else if(s.type==='league'){
+      title(r,names[s.l]);const grid=add(r,'div',null,'grid');
+      button(grid,'League Stats',()=>enter('stats'));button(grid,'Teams',()=>enter('teams'));
+    }else if(s.type==='teams'){
+      title(r,names[s.l]+' Teams');
+      const entries=await archive('reference/'+s.l.toLowerCase()+'/index.json');
+      const q=add(r,'input');q.type='search';q.placeholder='Find a team';q.setAttribute('aria-label','Find a team');q.value=s.teamQuery??'';
+      const list=add(r,'div');
+      const populate=()=>{list.replaceChildren();limitedList(list,entries.filter(e=>[e[1],...(e[2]??[])].join(' ').toLowerCase().includes(q.value.trim().toLowerCase())),(p,e)=>button(p,e[1],()=>enter('team-history',{teamId:e[0],teamName:e[1]}),e[3]+'–'+e[4]));};
+      q.oninput=()=>{s.teamQuery=q.value;populate()};populate();
+    }else if(s.type==='stats'){
+      title(r,names[s.l]+' League Stats');const grid=add(r,'div',null,'grid');
+      button(grid,'Record Book / All-Time Leaders',()=>enter('leaders'));button(grid,'Championship History',()=>enter('championship'));button(grid,'Awards & Honors',()=>enter('honors'));
+      button(grid,'Past Seasons',()=>enter('eras'));
+    }else if(s.type==='championship'){
+      title(r,names[s.l]+' Championship History');
+      const files=championshipFiles[s.l]??[];
+      if(!files.length)add(r,'p','No championship archive is connected for this league.');
+      for(const f of files){
+        const d=await archive('championships/'+f+'.json');
+        const rows=d.leagues?.[s.l]?.rows??d.rows??[];
+        if(files.length>1)title(r,{'nfl-super-bowl':'Super Bowls','nfl-early':'Early NFL titles','stanley-cup':'Stanley Cup Finals','stanley-challenge-era':'Challenge-era Cup holders'}[f]);
+        attribution(r,d,s.l);if(d.note)add(r,'p',d.note,'muted');
+        limitedList(r,[...rows].sort((a,b)=>b.year-a.year),(p,row)=>{
+          const winner=row.winner??row.school??row.holder;
+          const result=[row.runnerUp, row.winnerScore!=null&&row.loserScore!=null?row.winnerScore+'–'+row.loserScore:row.score??row.series, row.competition??row.selectors].filter(x=>x!=null&&x!=='').join(' · ');
+          const item=add(p,'div');add(item,'strong',row.year+' · '+(winner??row.status??'Not recorded'));if(result)add(item,'p',result,'muted');
+        });
+      }
+    }else if(s.type==='honors'){
+      title(r,names[s.l]+' Awards & Honors');
+      button(r,'Annual Awards',()=>enter('annual-awards'));
+      title(r,'Hall of Fame Inductions');
+      awardText(r,s.l,await archive('honors/expanded-halls.json'),s);
+    }else if(s.type==='annual-awards'||s.type==='annual-award'){
+      const sets=await annualAwardSeries(s.l);
+      title(r,names[s.l]+' Annual Awards');
+      if(!sets.length)add(r,'p','No annual award series is connected for this league. Hall of Fame inductions are separate.','muted');
+      else if(s.type==='annual-awards'){
+        const host=add(r,'div',null,'grid');
+        for(const set of sets)button(host,set.name,()=>enter('annual-award',{awardName:set.name}),set.rows.length+' archived recipient rows');
+      }else{
+        const set=sets.find(x=>x.name===s.awardName);
+        if(!set)throw Error('Award series unavailable');
+        title(r,set.name);attribution(r,set.doc,s.l);if(set.doc.note)add(r,'p',set.doc.note,'muted');
+        limitedList(r,[...set.rows].sort((a,b)=>b.year-a.year),(p,row)=>{
+          const entry=add(p,'div');
+          add(entry,'strong',row.year+' · '+row.player);
+          const scope=[row.team,s.l==='MLB'?row.league:null].filter(Boolean).join(' · ');
+          if(scope)add(entry,'p',scope,'muted');
+        });
+      }
+    }else if(s.type==='leaders'){
+      title(r,names[s.l]+' Record Book');
+      add(r,'p','Imported archive coverage only. These tables are not certified all-time records.','muted');
+      const sources=(await api.catalog()).leagues[s.l].recordbook?.sources??[];
+      const choices=[...new Set(sources.flatMap(source=>source.files??[]))].filter(f=>f.startsWith(s.l+'/')&&/^[A-Z]+\/[a-z0-9-]+\.json$/.test(f));
+      if(!choices.length)add(r,'p','No verified leader table is connected for this league.');
+      const arranged=choices.sort((a,b)=>Number(!/(career|archive-total)/.test(a))-Number(!/(career|archive-total)/.test(b))||a.localeCompare(b));
+      limitedList(r,arranged,(p,f)=>button(p,f.split('/')[1].replace('.json','').replaceAll('-',' '),()=>enter('metrics',{f})));
+    }else if(s.type==='metrics'||s.type==='ranking'||s.type==='compare'||s.type==='player'){
+      const d=await archive('encyclopedia-recordbook/'+s.f);
+      const categories=Object.entries(d.categories??{}).filter(([k,v])=>Array.isArray(v.rows)&&!(s.l==='NBA'&&(/reb|rebound/i.test(k)||/rebound/i.test(v.label??''))));
+      const scoped=categories.find(([key])=>key===s.metric)?.[1];
+      if(s.type==='metrics'){
+        title(r,names[s.l]+' Leader Categories');add(r,'p',d.coverageNote,'muted');
+        if(s.l==='NBA')add(r,'p','Rebound categories withheld pending verified reconciliation.','muted');
+        const grid=add(r,'div',null,'grid');for(const [key,v] of categories)button(grid,v.label,()=>enter('ranking',{metric:key}));
+      }else if(s.type==='ranking'){
+        if(!scoped)throw Error('Category unavailable');title(r,scoped.label);add(r,'p',d.coverageNote,'muted');
+        button(r,'Compare in this table',()=>enter('compare'));
+        limitedList(r,scoped.rows,(p,row)=>{
+          const caption=[row[0],row[2],show(row[3])].join(' · ');
+          if(s.l==='NFL'&&/^00-\d{7}$/.test(String(row[1])))button(p,caption,()=>enter('player',{playerId:row[1]}));else add(p,'div',caption);
+        });
+      }else if(s.type==='compare'){
+        if(!scoped)throw Error('Category unavailable');title(r,'Compare '+scoped.label);
+        add(r,'p','Both values come from the same metric, phase and period.','muted');
+        const picks=[0,1].map(index=>{
+          const wrap=add(r,'label',index?'Second entry ':'First entry '),sel=add(wrap,'select');
+          for(const [i,row] of scoped.rows.entries()){const opt=add(sel,'option',row[2]);opt.value=String(i)}
+          sel.value=String(Math.min(index,scoped.rows.length-1));return sel;
+        });
+        const table=add(r,'div');const display=()=>{table.replaceChildren();gridTable(table,['Entry',scoped.label],picks.map(p=>scoped.rows[Number(p.value)]).filter(Boolean).map(row=>[row[2],row[3]]));};
+        for(const p of picks)p.onchange=display;display();
+      }else{
+        const id=s.playerId;if(s.l!=='NFL'||!/^00-\d{7}$/.test(id))throw Error('No linked player profile');
+        const person=(await archive('nfl/players/'+id.slice(-2)+'.json'))[id];if(!person)throw Error('Player profile unavailable');
+        title(r,person.name);add(r,'p','NFL archive, 1999 onward. Earlier missing seasons are not inferred.','muted');
+        for(const [phase,block] of Object.entries(person.sections??{})){
+          title(r,phase==='REG'?'Regular season':phase==='POST'?'Postseason':phase);
+          const keys=Object.entries(block.totals??{}).filter(([,v])=>v!=null&&v!==0).map(([k])=>k).slice(0,5);
+          summaryTable(r,keys.map(k=>[k.replaceAll('_',' '),block.totals[k]]));
+          gridTable(r,['Season','Teams',...keys.map(k=>k.replaceAll('_',' '))],(block.seasons??[]).map(row=>[row.year,row.teams?.join(', '),...keys.map(k=>row[k])]));
+        }
+      }
+    }else if(s.type==='team-history'){
+      if(!/^[A-Za-z0-9_-]+$/.test(s.teamId))throw Error('Unknown team identifier');
+      const d=await archive('reference/'+s.l.toLowerCase()+'/teams/'+s.teamId+'.json');
+      title(r,s.teamName);add(r,'p','Historical team names and league alignment from the project reference archive.','muted');
+      gridTable(r,['Year','Historical name','Conference','Division'],[...(d.seasons??[])].reverse().map(row=>[row.year,row.name,row.conference,row.division]));
+    }else if(s.type==='eras'||s.type==='early'||s.type==='years'){
+      const b=available(await api.catalog(),s.l), first=b.firstYear,last=b.lastYear;
+      title(r,s.range?.[2]??'Past Seasons');const grid=add(r,'div',null,'grid');
+      if(s.type==='years'){
+        for(const year of years(Math.max(first,s.range[0]),Math.min(last,s.range[1])))button(grid,String(year),()=>enter('season',{year}));
+      }else{
+        const ranges=s.type==='early'?early:s.l==='NFL'?nflEras:Array.from({length:Math.floor(last/10)-Math.floor(first/10)+1},(_,i)=>{const d=(Math.floor(first/10)+i)*10;return [Math.max(first,d),Math.min(last,d+9),null]});
+        for(const range of ranges.filter(a=>a[0]<=last&&a[1]>=first)){
+          const span=Math.max(first,range[0])+'–'+Math.min(last,range[1]);
+          button(grid,range[2]??span,()=>enter(s.type==='eras'&&s.l==='NFL'&&range[0]===1920?'early':'years',{range}),range[2]?span:null);}
+      }
+    }else if(s.type==='season'){
+      const data=await api.season(s.l,s.year);title(r,names[s.l]+' '+s.year);add(r,'p',data.limitations,'muted');
+      if(data.attribution)add(r,'p',data.attribution,'muted');
+      const grid=add(r,'div',null,'grid');for(const group of data.groups)button(grid,label(s.l,group.id),()=>enter('games',{group:group.id}),group.count+' archived games').disabled=group.available===false;
+    }else if(s.type==='games'){
+      const rows=await api.games(s.l,s.year,s.group);title(r,names[s.l]+' '+s.year+' · '+label(s.l,s.group));
+      const q=add(r,'input');q.type='search';q.placeholder='Filter by team or date';q.setAttribute('aria-label','Filter by team or date');q.value=s.query??'';
+      const list=add(r,'div',null,'stack');
+      const populate=()=>{list.replaceChildren();const needle=q.value.toLowerCase(),hits=rows.filter(g=>(matchup(s.l,g)+' '+show(g.date)).toLowerCase().includes(needle));const cap=s.cap??40;
+        for(const g of hits.slice(0,cap))button(list,matchup(s.l,g),()=>enter('game',{id:g.id}),show(g.date));
+        if(!hits.length)add(list,'p','No archived games match.');
+        if(hits.length>cap)button(list,'Show more',()=>{s.cap=cap+40;populate()});};
+      q.oninput=()=>{s.query=q.value;s.cap=40;populate()};populate();
+    }else if(s.type==='game'){
+      const detail=await api.game(s.l,s.year,s.group,s.id);if(!detail)throw Error('Game unavailable in this archive');
+      const g=detail.game;title(r,matchup(s.l,g));summaryTable(r,[['Date',g.date],['Archived phase',g.phase],['Source game ID',g.id]]);
+      if(s.l==='NFL'&&!g.homeAwayVerified)add(r,'p','Home and away are not verified for this result.','muted');
+      if(s.l==='MLB')add(r,'p','Source: Retrosheet. This game-result view does not include the separate individual MLB gamebook.','muted');
+      if(s.l==='NHL'){playerTable(r,g.skaters,s.l);if(Array.isArray(g.goalies))add(r,'p',g.goalies.length+' archived goalie rows, detailed stats not connected yet.','muted');}
+      else playerTable(r,detail.players??g.players,s.l);
+    }
+    if(ticket!==sequence)return;view.replaceChildren(r);status.textContent='';
+  }catch(error){if(ticket!==sequence)return;status.textContent='Could not load this archive view. '+error.message;button(view,'Try again',draw);}
+}
+draw();
+</script>
+</html>

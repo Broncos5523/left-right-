@@ -1,0 +1,34 @@
+name: Stage NHL game statistics 1927 through 1931
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-nhl-1927-1931-game-staging.py
+      - .github/workflows/build-nhl-1927-1931-game-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-nhl-1927-1931-game-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-early-game-api-pilot
+          run-id: 48931937927
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-early-game-api-pilot
+      - run: python3 scripts/build-nhl-1927-1931-game-staging.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhl-1927-1931-game-staging
+          path: nhl-1927-1931-game-staging/
+          if-no-files-found: error

@@ -1,0 +1,2502 @@
+{
+  "schema": "mcsb.nfl.primary-gamebook-defense-reconciliation.v2",
+  "status": "source_review_staging",
+  "officialRecordEligible": false,
+  "productionIntegrated": false,
+  "sourceCommit": "19cd51c627128f02bf1dafe30b4833eecde14ccc",
+  "priorStaging": {
+    "path": "data/historical-source-pilots/nfl/super-bowls-xxi-xxv-defense-special-teams-staging.json",
+    "sha": "b49c8725a0ed3b54a74b0e175ede70fba180836e"
+  },
+  "notes": [
+    "Selected readable factual cells transcribed from visually inspected scans. Empty cells are not numerical zeros. Source section retained; unit-specific stats must not be merged indiscriminately. Printed totals are separate from player observations. Unofficial source designation preserved. No independent authentication, canonical identity or reuse permission claimed."
+  ],
+  "counts": {
+    "games": 5,
+    "sourceRows": 212,
+    "playerNumericObservations": 349,
+    "printedTeamNumericObservations": 14,
+    "checksPassed": 12,
+    "checksFailed": 2,
+    "unofficialGames": 2,
+    "completeBoxesCertified": 0
+  },
+  "games": [
+    {
+      "superBowl": 21,
+      "gameId": "early-1987-01-25-NYG-DEN",
+      "season": 1986,
+      "date": "1987-01-25",
+      "source": {
+        "url": "https://football-austria.com/wp-content/uploads/2021/02/SB21.pdf",
+        "pdfPage": 9,
+        "pageIndex": 8,
+        "sourceDesignation": "final"
+      },
+      "rows": [
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "Bell",
+          "sourceRow": 1,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 0,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "Dennison",
+          "sourceRow": 2,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 0,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "Wright",
+          "sourceRow": 3,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 5
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "Smith",
+          "sourceRow": 4,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 5
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "Foley",
+          "sourceRow": 5,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 5
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "Ryan",
+          "sourceRow": 6,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 6,
+            "assisted_tackles": 3
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "Wilson",
+          "sourceRow": 7,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "Mecklenburg",
+          "sourceRow": 8,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2,
+            "assisted_tackles": 3
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "Hunley",
+          "sourceRow": 9,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 7,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "Robbins",
+          "sourceRow": 10,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "Townsend",
+          "sourceRow": 11,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "Lilly",
+          "sourceRow": 12,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "Woodard",
+          "sourceRow": 13,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 8,
+            "assisted_tackles": 3,
+            "defensive_sacks": 0.5,
+            "defensive_sack_yards": 2.5
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "Jones",
+          "sourceRow": 14,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4,
+            "assisted_tackles": 2
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "Haynes",
+          "sourceRow": 15,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "Gilbert",
+          "sourceRow": 16,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1,
+            "assisted_tackles": 1,
+            "defensive_sacks": 0.5,
+            "defensive_sack_yards": 2.5
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "Harden",
+          "sourceRow": 17,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "Micho",
+          "sourceRow": 18,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "Hackett",
+          "sourceRow": 19,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 0
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "Watson",
+          "sourceRow": 20,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "Kragen",
+          "sourceRow": 21,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 0,
+            "assisted_tackles": 2
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "Fletcher",
+          "sourceRow": 22,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "Carson",
+          "sourceRow": 1,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 7
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "Flynn",
+          "sourceRow": 2,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "Hunt",
+          "sourceRow": 3,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "Marshall",
+          "sourceRow": 4,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4,
+            "assisted_tackles": 0,
+            "defensive_sacks": 2,
+            "defensive_sack_yards": 13,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "Collins",
+          "sourceRow": 5,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "Banks",
+          "sourceRow": 6,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 10,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "Reasons",
+          "sourceRow": 7,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "Patterson",
+          "sourceRow": 8,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3,
+            "assisted_tackles": 2,
+            "defensive_interceptions": 1
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "Taylor",
+          "sourceRow": 9,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "Welch",
+          "sourceRow": 10,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "P.Johnson",
+          "sourceRow": 11,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "Hill",
+          "sourceRow": 12,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "Williams",
+          "sourceRow": 13,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "Martin",
+          "sourceRow": 14,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1,
+            "assisted_tackles": 0,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 13,
+            "forced_fumbles": 1
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "Rouson",
+          "sourceRow": 15,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "Lasker",
+          "sourceRow": 16,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "Headen",
+          "sourceRow": 17,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "Jones",
+          "sourceRow": 18,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "Dorsey",
+          "sourceRow": 19,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1,
+            "assisted_tackles": 0,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 6
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "offensive_fumble_recovery",
+          "sourcePlayerLabel": "Elway",
+          "sourceRow": 1,
+          "canonicalPlayerId": null,
+          "stats": {
+            "fumble_recoveries": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "offensive_fumble_recovery",
+          "sourcePlayerLabel": "Hunley",
+          "sourceRow": 2,
+          "canonicalPlayerId": null,
+          "stats": {
+            "fumble_recoveries": 1
+          }
+        }
+      ],
+      "printedTeamTotals": [
+        {
+          "team": "DEN",
+          "stats": {
+            "tackles": 58,
+            "assisted_tackles": 20,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 3,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "fumble_recoveries": 0
+          }
+        },
+        {
+          "team": "NYG",
+          "stats": {
+            "tackles": 49,
+            "assisted_tackles": 6,
+            "defensive_sacks": 4,
+            "defensive_sack_yards": 32,
+            "defensive_interceptions": 1,
+            "passes_defended": 2,
+            "fumble_recoveries": 0
+          }
+        }
+      ],
+      "checks": [
+        {
+          "team": "DEN",
+          "metric": "tackles",
+          "printed": 58,
+          "observedRowSum": 58,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "assisted_tackles",
+          "printed": 20,
+          "observedRowSum": 20,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "defensive_sacks",
+          "printed": 1,
+          "observedRowSum": 1,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "defensive_sack_yards",
+          "printed": 3,
+          "observedRowSum": 5,
+          "match": false
+        },
+        {
+          "team": "DEN",
+          "metric": "defensive_interceptions",
+          "printed": 0,
+          "observedRowSum": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "passes_defended",
+          "printed": 0,
+          "observedRowSum": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "fumble_recoveries",
+          "printed": 0,
+          "observedRowSum": 0,
+          "match": true
+        },
+        {
+          "team": "NYG",
+          "metric": "tackles",
+          "printed": 49,
+          "observedRowSum": 49,
+          "match": true
+        },
+        {
+          "team": "NYG",
+          "metric": "assisted_tackles",
+          "printed": 6,
+          "observedRowSum": 5,
+          "match": false
+        },
+        {
+          "team": "NYG",
+          "metric": "defensive_sacks",
+          "printed": 4,
+          "observedRowSum": 4,
+          "match": true
+        },
+        {
+          "team": "NYG",
+          "metric": "defensive_sack_yards",
+          "printed": 32,
+          "observedRowSum": 32,
+          "match": true
+        },
+        {
+          "team": "NYG",
+          "metric": "defensive_interceptions",
+          "printed": 1,
+          "observedRowSum": 1,
+          "match": true
+        },
+        {
+          "team": "NYG",
+          "metric": "passes_defended",
+          "printed": 2,
+          "observedRowSum": 2,
+          "match": true
+        },
+        {
+          "team": "NYG",
+          "metric": "fumble_recoveries",
+          "printed": 0,
+          "observedRowSum": 0,
+          "match": true
+        }
+      ],
+      "reviewNotes": [
+        "Printed team totals retained separately; omitted explicit zero cells not treated as independently captured observations. Kicks blocked printed as a generic category, omitted from specific kick-block metrics. NYG Martin forced fumble listed below table. DEN sack yards printed 3.0, individual rows 2.5+2.5."
+      ]
+    },
+    {
+      "superBowl": 22,
+      "gameId": "early-1988-01-31-WSH-DEN",
+      "season": 1987,
+      "date": "1988-01-31",
+      "source": {
+        "url": "https://football-austria.com/wp-content/uploads/2021/02/SB22.pdf",
+        "pdfPage": 10,
+        "pageIndex": 9,
+        "sourceDesignation": "unofficial"
+      },
+      "rows": [
+        {
+          "team": "WAS",
+          "unit": "defense",
+          "sourcePlayerLabel": "23 Bowles",
+          "sourceRow": 1,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 5,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "WAS",
+          "unit": "defense",
+          "sourcePlayerLabel": "28 Green",
+          "sourceRow": 2,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "WAS",
+          "unit": "defense",
+          "sourcePlayerLabel": "31 Vaughn",
+          "sourceRow": 3,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "WAS",
+          "unit": "defense",
+          "sourcePlayerLabel": "34 Davis",
+          "sourceRow": 4,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1,
+            "defensive_interceptions": 1
+          }
+        },
+        {
+          "team": "WAS",
+          "unit": "defense",
+          "sourcePlayerLabel": "40 Walton",
+          "sourceRow": 5,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 7
+          }
+        },
+        {
+          "team": "WAS",
+          "unit": "defense",
+          "sourcePlayerLabel": "45 Wilburn",
+          "sourceRow": 6,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3,
+            "defensive_interceptions": 2
+          }
+        },
+        {
+          "team": "WAS",
+          "unit": "defense",
+          "sourcePlayerLabel": "50 Caldwell",
+          "sourceRow": 7,
+          "canonicalPlayerId": null,
+          "stats": {
+            "fumble_recoveries": 1
+          }
+        },
+        {
+          "team": "WAS",
+          "unit": "defense",
+          "sourcePlayerLabel": "51 Coleman",
+          "sourceRow": 8,
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 0.5,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "WAS",
+          "unit": "defense",
+          "sourcePlayerLabel": "52 Olkewicz",
+          "sourceRow": 9,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "WAS",
+          "unit": "defense",
+          "sourcePlayerLabel": "55 Kaufman",
+          "sourceRow": 10,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "WAS",
+          "unit": "defense",
+          "sourcePlayerLabel": "65 Butz",
+          "sourceRow": 11,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2,
+            "passes_defended": 2
+          }
+        },
+        {
+          "team": "WAS",
+          "unit": "defense",
+          "sourcePlayerLabel": "71 Mann",
+          "sourceRow": 12,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 10
+          }
+        },
+        {
+          "team": "WAS",
+          "unit": "defense",
+          "sourcePlayerLabel": "72 Manley",
+          "sourceRow": 13,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4
+          }
+        },
+        {
+          "team": "WAS",
+          "unit": "defense",
+          "sourcePlayerLabel": "74 Koch",
+          "sourceRow": 14,
+          "canonicalPlayerId": null,
+          "stats": {
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "WAS",
+          "unit": "defense",
+          "sourcePlayerLabel": "77 Grant",
+          "sourceRow": 15,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "22 Lilly",
+          "sourceRow": 1,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "28 Castille",
+          "sourceRow": 2,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1,
+            "defensive_interceptions": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "36 Haynes",
+          "sourceRow": 3,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "45 Wilson",
+          "sourceRow": 4,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "48 Robbins",
+          "sourceRow": 5,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "49 D.Smith",
+          "sourceRow": 6,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 7,
+            "assisted_tackles": 2
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "50 Ryan",
+          "sourceRow": 7,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "55 Dennison",
+          "sourceRow": 8,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "61 Townsend",
+          "sourceRow": 9,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "71 Kragen",
+          "sourceRow": 10,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "73 Fletcher",
+          "sourceRow": 11,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 6
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "75 R.Jones",
+          "sourceRow": 12,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 10
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "77 Mecklenburg",
+          "sourceRow": 13,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 7,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 8
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "90 Gilbert",
+          "sourceRow": 14,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "98 Hunley",
+          "sourceRow": 15,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "91 Klosterman",
+          "sourceRow": 16,
+          "canonicalPlayerId": null,
+          "stats": {
+            "forced_fumbles": 1
+          }
+        },
+        {
+          "team": "WAS",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "53 Bostic",
+          "sourceRow": 1,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "WAS",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "87 Orr",
+          "sourceRow": 2,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "WAS",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "78 Hamel",
+          "sourceRow": 3,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "WAS",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "31 Vaughn",
+          "sourceRow": 4,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "WAS",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "40 Walton",
+          "sourceRow": 5,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "WAS",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "32 Dean",
+          "sourceRow": 6,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "27 K.Clark",
+          "sourceRow": 1,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "46 Micho",
+          "sourceRow": 2,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "35 Bell",
+          "sourceRow": 3,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "WAS",
+          "unit": "miscellaneous",
+          "sourcePlayerLabel": "84 G.Clark",
+          "sourceRow": 1,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "miscellaneous",
+          "sourcePlayerLabel": "84 Nattiel",
+          "sourceRow": 1,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        }
+      ],
+      "printedTeamTotals": [],
+      "checks": [],
+      "reviewNotes": [
+        "Unclear handwritten sack fractions and yardage for Walton, Coleman yardage, and Manley omitted (not zero). Separate forced-fumble and tackle lists transcribed."
+      ]
+    },
+    {
+      "superBowl": 23,
+      "gameId": "early-1989-01-22-SF-CIN",
+      "season": 1988,
+      "date": "1989-01-22",
+      "source": {
+        "url": "https://football-austria.com/wp-content/uploads/2021/02/SB23.pdf",
+        "pdfPage": 10,
+        "pageIndex": 9,
+        "sourceDesignation": "unofficial"
+      },
+      "rows": [
+        {
+          "team": "CIN",
+          "unit": "defense",
+          "sourcePlayerLabel": "20 Horton",
+          "sourceRow": 1,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3,
+            "forced_fumbles": 1
+          }
+        },
+        {
+          "team": "CIN",
+          "unit": "defense",
+          "sourcePlayerLabel": "22 Thomas",
+          "sourceRow": 2,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "CIN",
+          "unit": "defense",
+          "sourcePlayerLabel": "24 Billups",
+          "sourceRow": 3,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 5,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "CIN",
+          "unit": "defense",
+          "sourcePlayerLabel": "27 Bussey",
+          "sourceRow": 4,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4,
+            "assisted_tackles": 1,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "CIN",
+          "unit": "defense",
+          "sourcePlayerLabel": "29 Dixon",
+          "sourceRow": 5,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "CIN",
+          "unit": "defense",
+          "sourcePlayerLabel": "33 Fulcher",
+          "sourceRow": 6,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 5,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 6,
+            "passes_defended": 1,
+            "forced_fumbles": 1
+          }
+        },
+        {
+          "team": "CIN",
+          "unit": "defense",
+          "sourcePlayerLabel": "41 Wilcots",
+          "sourceRow": 7,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 7
+          }
+        },
+        {
+          "team": "CIN",
+          "unit": "defense",
+          "sourcePlayerLabel": "51 L.White",
+          "sourceRow": 8,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "CIN",
+          "unit": "defense",
+          "sourcePlayerLabel": "53 Barker",
+          "sourceRow": 9,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "CIN",
+          "unit": "defense",
+          "sourcePlayerLabel": "57 R.Williams",
+          "sourceRow": 10,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 9,
+            "assisted_tackles": 1,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 3
+          }
+        },
+        {
+          "team": "CIN",
+          "unit": "defense",
+          "sourcePlayerLabel": "70 Skow",
+          "sourceRow": 11,
+          "canonicalPlayerId": null,
+          "stats": {
+            "fumble_recoveries": 1
+          }
+        },
+        {
+          "team": "CIN",
+          "unit": "defense",
+          "sourcePlayerLabel": "72 McClendon",
+          "sourceRow": 12,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "CIN",
+          "unit": "defense",
+          "sourcePlayerLabel": "91 Zander",
+          "sourceRow": 13,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4
+          }
+        },
+        {
+          "team": "CIN",
+          "unit": "defense",
+          "sourcePlayerLabel": "98 Grant",
+          "sourceRow": 14,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3
+          }
+        },
+        {
+          "team": "CIN",
+          "unit": "defense",
+          "sourcePlayerLabel": "99 Buck",
+          "sourceRow": 15,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3,
+            "assisted_tackles": 1,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 5
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "22 McKyer",
+          "sourceRow": 1,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 6
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "26 Pollard",
+          "sourceRow": 2,
+          "canonicalPlayerId": null,
+          "stats": {
+            "fumble_recoveries": 1
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "29 Griffin",
+          "sourceRow": 3,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "42 Lott",
+          "sourceRow": 4,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 5,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "49 Fuller",
+          "sourceRow": 5,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4,
+            "assisted_tackles": 1,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "53 Romanowski",
+          "sourceRow": 6,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1,
+            "defensive_interceptions": 1,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "55 Fahnhorst",
+          "sourceRow": 7,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "58 Turner",
+          "sourceRow": 8,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "75 Fagan",
+          "sourceRow": 9,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 6,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 0
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "78 Holt",
+          "sourceRow": 10,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "91 Roberts",
+          "sourceRow": 11,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "94 Haley",
+          "sourceRow": 12,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 6,
+            "defensive_sacks": 2,
+            "defensive_sack_yards": 10
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "95 Carter",
+          "sourceRow": 13,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 3
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "96 Stubbs",
+          "sourceRow": 14,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 8
+          }
+        },
+        {
+          "team": "CIN",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "86 Parker",
+          "sourceRow": 1,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "CIN",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "53 Barker",
+          "sourceRow": 2,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "CIN",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "20 Horton",
+          "sourceRow": 3,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "CIN",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "25 D.Smith",
+          "sourceRow": 4,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "CIN",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "55 Brady",
+          "sourceRow": 5,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "CIN",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "27 Bussey",
+          "sourceRow": 6,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "38 Cox",
+          "sourceRow": 1,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "46 Holmoe",
+          "sourceRow": 2,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "94 Haley",
+          "sourceRow": 3,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "CIN",
+          "unit": "miscellaneous",
+          "sourcePlayerLabel": "82 Holman",
+          "sourceRow": 1,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        }
+      ],
+      "printedTeamTotals": [],
+      "checks": [],
+      "reviewNotes": [
+        "Blank rows omitted. Unofficial source; jersey labels preserved."
+      ]
+    },
+    {
+      "superBowl": 24,
+      "gameId": "early-1990-01-28-SF-DEN",
+      "season": 1989,
+      "date": "1990-01-28",
+      "source": {
+        "url": "https://football-austria.com/wp-content/uploads/2021/02/SB24.pdf",
+        "pdfPage": 9,
+        "pageIndex": 8,
+        "sourceDesignation": "not_designated"
+      },
+      "rows": [
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "E.Wright",
+          "sourceRow": 1,
+          "canonicalPlayerId": null,
+          "stats": {
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "T.McKyer",
+          "sourceRow": 2,
+          "canonicalPlayerId": null,
+          "stats": {
+            "passes_defended": 2
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "D.Griffin",
+          "sourceRow": 3,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 6,
+            "passes_defended": 1,
+            "forced_fumbles": 1
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "C.Brooks",
+          "sourceRow": 4,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1,
+            "defensive_interceptions": 1,
+            "passes_defended": 1,
+            "fumble_recoveries": 1
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "J.Jackson",
+          "sourceRow": 5,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "R.Lott",
+          "sourceRow": 6,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "B.Romanowski",
+          "sourceRow": 7,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "M.Millen",
+          "sourceRow": 8,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 5,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "K.Turner",
+          "sourceRow": 9,
+          "canonicalPlayerId": null,
+          "stats": {
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "P.Kugler",
+          "sourceRow": 10,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 2
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "K.Fagan",
+          "sourceRow": 11,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 6,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 6,
+            "forced_fumbles": 1
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "P.Holt",
+          "sourceRow": 12,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "L.Roberts",
+          "sourceRow": 13,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 12
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "C.Haley",
+          "sourceRow": 14,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1,
+            "passes_defended": 2
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "D.Stubbs",
+          "sourceRow": 15,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2,
+            "defensive_sacks": 2,
+            "defensive_sack_yards": 7,
+            "fumble_recoveries": 1
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "defense",
+          "sourcePlayerLabel": "M.Walter",
+          "sourceRow": 16,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 5,
+            "defensive_interceptions": 1,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "W.Henderson",
+          "sourceRow": 1,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 5,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "K.Corrington",
+          "sourceRow": 2,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "S.Atwater",
+          "sourceRow": 3,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4,
+            "assisted_tackles": 4
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "D.Carrington",
+          "sourceRow": 4,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "T.Braxton",
+          "sourceRow": 5,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 8,
+            "defensive_sacks": 1,
+            "passes_defended": 2
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "D.Smith",
+          "sourceRow": 6,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1,
+            "assisted_tackles": 3
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "M.Mumford",
+          "sourceRow": 7,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 5,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "R.Dennison",
+          "sourceRow": 8,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 5
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "M.Brooks",
+          "sourceRow": 9,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "S.Curtis",
+          "sourceRow": 10,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "T.Lucas",
+          "sourceRow": 11,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "A.Townsend",
+          "sourceRow": 12,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "G.Kragen",
+          "sourceRow": 13,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "S.Fletcher",
+          "sourceRow": 14,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 5
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "K.Mecklenburg",
+          "sourceRow": 15,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "R.Holmes",
+          "sourceRow": 16,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "W.Powers",
+          "sourceRow": 17,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "defense",
+          "sourcePlayerLabel": "A.Carreker",
+          "sourceRow": 18,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "T.Flagler",
+          "sourceRow": 1,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "T.Rathman",
+          "sourceRow": 2,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "B.Romanowski",
+          "sourceRow": 3,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "S.Hendrickson",
+          "sourceRow": 4,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "M.Wilson",
+          "sourceRow": 5,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "SF",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "W.Walls",
+          "sourceRow": 6,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "K.Corrington",
+          "sourceRow": 1,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "D.Carrington",
+          "sourceRow": 2,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "T.Braxton",
+          "sourceRow": 3,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "R.Dennison",
+          "sourceRow": 4,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "T.Lucas",
+          "sourceRow": 5,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "miscellaneous",
+          "sourcePlayerLabel": "S.Sewell",
+          "sourceRow": 1,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "miscellaneous",
+          "sourcePlayerLabel": "J.Juriga",
+          "sourceRow": 2,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "miscellaneous",
+          "sourcePlayerLabel": "M.Jackson",
+          "sourceRow": 3,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "DEN",
+          "unit": "miscellaneous",
+          "sourcePlayerLabel": "J.Elway",
+          "sourceRow": 4,
+          "canonicalPlayerId": null,
+          "stats": {
+            "fumble_recoveries": 1
+          }
+        }
+      ],
+      "printedTeamTotals": [],
+      "checks": [],
+      "reviewNotes": [
+        "T.Braxton sack yardage blank; not inferred."
+      ]
+    },
+    {
+      "superBowl": 25,
+      "gameId": "early-1991-01-27-NYG-BUF",
+      "season": 1990,
+      "date": "1991-01-27",
+      "source": {
+        "url": "https://football-austria.com/wp-content/uploads/2021/02/SB25.pdf",
+        "pdfPage": 9,
+        "pageIndex": 8,
+        "sourceDesignation": "not_designated"
+      },
+      "rows": [
+        {
+          "team": "BUF",
+          "unit": "defense",
+          "sourcePlayerLabel": "C.Hicks",
+          "sourceRow": 1,
+          "canonicalPlayerId": null,
+          "stats": {
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "BUF",
+          "unit": "defense",
+          "sourcePlayerLabel": "J.Williams",
+          "sourceRow": 2,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "BUF",
+          "unit": "defense",
+          "sourcePlayerLabel": "N.Odomes",
+          "sourceRow": 3,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 5
+          }
+        },
+        {
+          "team": "BUF",
+          "unit": "defense",
+          "sourcePlayerLabel": "M.Kelso",
+          "sourceRow": 4,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4,
+            "assisted_tackles": 2
+          }
+        },
+        {
+          "team": "BUF",
+          "unit": "defense",
+          "sourcePlayerLabel": "D.Drane",
+          "sourceRow": 5,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "BUF",
+          "unit": "defense",
+          "sourcePlayerLabel": "L.Smith",
+          "sourceRow": 6,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 8
+          }
+        },
+        {
+          "team": "BUF",
+          "unit": "defense",
+          "sourcePlayerLabel": "K.Jackson",
+          "sourceRow": 7,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "BUF",
+          "unit": "defense",
+          "sourcePlayerLabel": "R.Bentley",
+          "sourceRow": 8,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "BUF",
+          "unit": "defense",
+          "sourcePlayerLabel": "C.Bailey",
+          "sourceRow": 9,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "BUF",
+          "unit": "defense",
+          "sourcePlayerLabel": "D.Talley",
+          "sourceRow": 10,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2,
+            "assisted_tackles": 2,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "BUF",
+          "unit": "defense",
+          "sourcePlayerLabel": "S.Conlan",
+          "sourceRow": 11,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 8
+          }
+        },
+        {
+          "team": "BUF",
+          "unit": "defense",
+          "sourcePlayerLabel": "M.Lodish",
+          "sourceRow": 12,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "BUF",
+          "unit": "defense",
+          "sourcePlayerLabel": "B.Smith",
+          "sourceRow": 13,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 7
+          }
+        },
+        {
+          "team": "BUF",
+          "unit": "defense",
+          "sourcePlayerLabel": "J.Wright",
+          "sourceRow": 14,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 6,
+            "assisted_tackles": 1,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 1
+          }
+        },
+        {
+          "team": "BUF",
+          "unit": "defense",
+          "sourcePlayerLabel": "G.Baldinger",
+          "sourceRow": 15,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "BUF",
+          "unit": "defense",
+          "sourcePlayerLabel": "L.Seals",
+          "sourceRow": 16,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 5,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "BUF",
+          "unit": "defense",
+          "sourcePlayerLabel": "C.Bennett",
+          "sourceRow": 17,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4,
+            "assisted_tackles": 1,
+            "passes_defended": 2
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "R.Thompson",
+          "sourceRow": 1,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "P.Williams",
+          "sourceRow": 2,
+          "canonicalPlayerId": null,
+          "stats": {
+            "assisted_tackles": 1,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "M.Collins",
+          "sourceRow": 3,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 6
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "E.Walls",
+          "sourceRow": 4,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2,
+            "assisted_tackles": 1,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "M.Guyton",
+          "sourceRow": 5,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2,
+            "passes_defended": 1
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "G.Jackson",
+          "sourceRow": 6,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 4
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "P.Johnson",
+          "sourceRow": 7,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "G.Reasons",
+          "sourceRow": 8,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 6
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "L.Taylor",
+          "sourceRow": 9,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "C.Banks",
+          "sourceRow": 10,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 3,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "L.Marshall",
+          "sourceRow": 11,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 7
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "J.Washington",
+          "sourceRow": 12,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "defense",
+          "sourcePlayerLabel": "E.Howard",
+          "sourceRow": 13,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 6,
+            "assisted_tackles": 1
+          }
+        },
+        {
+          "team": "BUF",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "R.Tuten",
+          "sourceRow": 1,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "BUF",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "D.Smith",
+          "sourceRow": 2,
+          "canonicalPlayerId": null,
+          "stats": {
+            "fumble_recoveries": 1
+          }
+        },
+        {
+          "team": "BUF",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "C.Gardner",
+          "sourceRow": 3,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "BUF",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "J.Mueller",
+          "sourceRow": 4,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "BUF",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "S.Tasker",
+          "sourceRow": 5,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "M.Bahr",
+          "sourceRow": 1,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "L.Rouson",
+          "sourceRow": 2,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 2
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "L.Tillman",
+          "sourceRow": 3,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        },
+        {
+          "team": "NYG",
+          "unit": "special_teams",
+          "sourcePlayerLabel": "R.Brown",
+          "sourceRow": 4,
+          "canonicalPlayerId": null,
+          "stats": {
+            "tackles": 1
+          }
+        }
+      ],
+      "printedTeamTotals": [],
+      "checks": [],
+      "reviewNotes": [
+        "Dashes omitted rather than made explicit zeros."
+      ]
+    }
+  ]
+}

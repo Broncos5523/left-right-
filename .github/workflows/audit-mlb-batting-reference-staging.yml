@@ -1,0 +1,33 @@
+name: Audit historical baseball batting against season reference
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/audit-mlb-batting-reference-staging.py
+      - .github/workflows/audit-mlb-batting-reference-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/audit-mlb-batting-reference-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: mlb-batting-franchise-career-staging
+          run-id: 48927033000
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: mlb-batting-franchise-career-staging
+      - run: python3 scripts/audit-mlb-batting-reference-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mlb-batting-reference-audit
+          path: mlb-batting-reference-audit/
+          if-no-files-found: error

@@ -1,0 +1,81 @@
+name: Reconcile 1987–88 playoff home-away indicators against archived team reports
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths: [".github/workflows/reconcile-nhl-1987-playoff-identities-staging.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1985-1989-index-goalie-playoffs-game-staging
+          run-id: 49035903706
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: source
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1987-playoff-identity-quarantine
+          run-id: 49039314439
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: quarantine
+      - name: Compare player team identities with paired game records
+        run: |
+          python3 - <<'PY'
+          import collections,hashlib,json,pathlib
+          p=pathlib.Path("source");m=json.loads((p/"manifest.json").read_text())
+          assert m["issues"]=={"invalid_identity":36} and not m["halted"]
+          teams=collections.defaultdict(list);valid=set();skaters=[];goalies=[]
+          for a in m["assets"]:
+              if (a["season"],a["gameType"])!=(1987,3):continue
+              b=(p/a["file"]).read_bytes();assert hashlib.sha256(b).hexdigest()==a["sha256"]
+              for r in json.loads(b)["data"]:
+                  if a["role"]=="team":teams[str(r["gameId"])].append(r)
+                  elif a["role"]=="skater":
+                      skaters.append(r)
+                      if r.get("homeRoad") in ("H","R"):valid.add((str(r["gameId"]),str(r["playerId"])))
+                  elif a["role"]=="goalie":goalies.append(r)
+          assert len(teams)==83 and len(skaters)==3021 and len(valid)==2985
+          raw=json.loads(pathlib.Path("quarantine/quarantined-records.json").read_text())
+          assert len(raw)==36
+          proposed=[];unresolved=[];seen=set(valid);reasons=collections.Counter()
+          for item in raw:
+              r=item["record"];g=str(r["gameId"]);pid=str(r["playerId"]);abbr=r.get("teamAbbrev");pair=teams.get(g,[])
+              matches=[t for t in pair if abbr and t.get("teamAbbrev")==abbr]
+              if len(pair)!=2 or {t.get("homeRoad") for t in pair}!={"H","R"} or len(matches)!=1 or (g,pid) in seen:
+                  reasons["no_unique_team_identity_or_duplicate"]+=1;unresolved.append(item);continue
+              t=matches[0]
+              if r.get("teamId") is not None and str(r["teamId"])!=str(t["teamId"]):
+                  reasons["team_id_conflict"]+=1;unresolved.append(item);continue
+              seen.add((g,pid))
+              proposed.append({"gameId":g,"playerId":pid,"teamAbbrev":abbr,"oldHomeRoad":r.get("homeRoad"),"proposedHomeRoad":t["homeRoad"],"teamId":t["teamId"],"sourceFile":item["sourceFile"],"status":"team_report_identity_candidate_not_promoted","record":r})
+          totals=collections.defaultdict(int)
+          for r in skaters:
+              if r.get("homeRoad") in ("H","R") and isinstance(r.get("goals"),int):totals[(str(r["gameId"]),r.get("homeRoad"))]+=r["goals"]
+          for item in proposed:
+              r=item["record"]
+              if isinstance(r.get("goals"),int):totals[(item["gameId"],item["proposedHomeRoad"])]+=r["goals"]
+          score_mismatches=[]
+          for g,pair in teams.items():
+              for t in pair:
+                  actual=totals[(g,t["homeRoad"])]
+                  if actual!=t["goalsFor"]:score_mismatches.append({"gameId":g,"side":t["homeRoad"],"expected":t["goalsFor"],"observed":actual})
+          out=pathlib.Path("reconciliation");out.mkdir()
+          (out/"proposed-corrections.json").write_text(json.dumps(proposed,indent=2))
+          (out/"unresolved.json").write_text(json.dumps(unresolved,indent=2))
+          (out/"scoring-discrepancies.json").write_text(json.dumps(score_mismatches,indent=2))
+          report={"sourceRun":49035903706,"quarantineRun":49039314439,"proposed":len(proposed),"unresolved":len(unresolved),"reasons":dict(reasons),"teamScoringChecks":sum(len(v) for v in teams.values()),"teamScoringMismatches":len(score_mismatches),"productionPromotionAllowed":False,"externalRequests":0}
+          (out/"manifest.json").write_text(json.dumps(report,indent=2))
+          print("NHL_1987_SIDE_RECONCILIATION",json.dumps(report))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-1987-playoff-side-reconciliation-staging
+          path: reconciliation/
+          if-no-files-found: error

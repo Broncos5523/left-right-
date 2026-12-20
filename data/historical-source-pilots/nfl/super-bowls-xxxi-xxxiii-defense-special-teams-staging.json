@@ -1,0 +1,1393 @@
+{
+  "schema": "mcsb.nfl.historical-superbowl-defense-special-teams-pilot.v1",
+  "status": "source_review_staging",
+  "officialRecordEligible": false,
+  "productionIntegrated": false,
+  "retrieved": "2026-12-12",
+  "notes": [
+    "Numerical observations taken from individually inspected Pro Football Archives pages, exact game IDs joined. No claim of complete box scores, verified canonical identities or reuse permission. Team totals for XXXII preserve source errors for audit; player observations separate. Kicking attempts not inferred; scoring summary for XXXI incomplete. Source arithmetic checks are not independent validation."
+  ],
+  "correctionCandidates": [
+    {
+      "superBowl": 33,
+      "team": "DEN",
+      "player": "Terrell Davis",
+      "metric": "receiving_long",
+      "previousValue": 39,
+      "sourceValue": 29,
+      "status": "review_only",
+      "sourceUrl": "https://www.profootballarchives.com/nflboxscores2/1998nfl251.html"
+    }
+  ],
+  "games": [
+    {
+      "gameId": "early-1997-01-26-NE-GB",
+      "superBowl": 31,
+      "season": 1996,
+      "date": "1997-01-26",
+      "phase": "POST",
+      "sourceUrl": "https://www.profootballarchives.com/nflboxscores2/1996nfl251.html",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1996.json",
+      "scheduleBlobSha": "e562b571e14ef744f0bb7ca44688d5b26fe2b97d",
+      "players": [
+        {
+          "name": "Tom Tupa",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punts": 8,
+            "punting_yards": 361,
+            "punting_long": 53,
+            "punting_touchbacks": 0,
+            "punts_inside_20": 3,
+            "punts_blocked": 0
+          },
+          "categories": [
+            "p"
+          ]
+        },
+        {
+          "name": "Dave Meggett",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punt_returns": 4,
+            "punt_return_yards": 30,
+            "punt_return_long": 20,
+            "punt_return_tds": 0,
+            "punt_return_fair_catches": 2,
+            "kickoff_returns": 5,
+            "kickoff_return_yards": 117,
+            "kickoff_return_long": 26,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "r",
+            "k"
+          ]
+        },
+        {
+          "name": "Ha'son Graham",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 1,
+            "kickoff_return_yards": 18,
+            "kickoff_return_long": 18,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "k"
+          ]
+        },
+        {
+          "name": "Tedy Bruschi",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 2,
+            "defensive_sack_yards": 14
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Ferric Collons",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 10
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Willie McGinest",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 7
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Otis Smith",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 7
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Adam Vinatieri",
+          "team": "NE",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoffs": 4,
+            "kickoff_yards": 265,
+            "kickoff_touchbacks": 0,
+            "extra_points_made": 3
+          },
+          "categories": [
+            "ko",
+            "f"
+          ]
+        },
+        {
+          "name": "Brian Williams",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 16,
+            "interception_return_long": 16,
+            "interception_return_tds": 0
+          },
+          "categories": [
+            "i"
+          ]
+        },
+        {
+          "name": "Mike Prior",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 8,
+            "interception_return_long": 8,
+            "interception_return_tds": 0
+          },
+          "categories": [
+            "i"
+          ]
+        },
+        {
+          "name": "Doug Evans",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 0,
+            "interception_return_long": 0,
+            "interception_return_tds": 0
+          },
+          "categories": [
+            "i"
+          ]
+        },
+        {
+          "name": "Craig Newsome",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 0,
+            "interception_return_long": 0,
+            "interception_return_tds": 0
+          },
+          "categories": [
+            "i"
+          ]
+        },
+        {
+          "name": "Craig Hentrich",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punts": 7,
+            "punting_yards": 299,
+            "punting_long": 58,
+            "punting_touchbacks": 0,
+            "punts_inside_20": 1,
+            "punts_blocked": 0,
+            "kickoffs": 7,
+            "kickoff_yards": 489,
+            "kickoff_touchbacks": 1
+          },
+          "categories": [
+            "p",
+            "ko"
+          ]
+        },
+        {
+          "name": "Desmond Howard",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punt_returns": 6,
+            "punt_return_yards": 90,
+            "punt_return_long": 34,
+            "punt_return_tds": 0,
+            "punt_return_fair_catches": 1,
+            "kickoff_returns": 4,
+            "kickoff_return_yards": 154,
+            "kickoff_return_long": 99,
+            "kickoff_return_tds": 1
+          },
+          "categories": [
+            "r",
+            "k"
+          ]
+        },
+        {
+          "name": "Reggie White",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 3,
+            "defensive_sack_yards": 23
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "LeRoy Butler",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 9
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Santana Dotson",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 7
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Chris Jacke",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "field_goals_made": 2,
+            "extra_points_made": 3,
+            "field_goal_long": 37
+          },
+          "categories": [
+            "f"
+          ]
+        }
+      ],
+      "teams": [
+        {
+          "team": "NE",
+          "archiveTeamCode": "NE",
+          "stats": {
+            "defensive_interceptions": 0,
+            "interception_return_yards": 0,
+            "punts": 8,
+            "punting_yards": 361,
+            "punt_returns": 4,
+            "punt_return_yards": 30,
+            "kickoff_returns": 6,
+            "kickoff_return_yards": 135,
+            "defensive_sacks": 5,
+            "defensive_sack_yards": 38,
+            "kickoffs": 4,
+            "kickoff_yards": 265,
+            "kickoff_touchbacks": 0
+          }
+        },
+        {
+          "team": "GB",
+          "archiveTeamCode": "GB",
+          "stats": {
+            "defensive_interceptions": 4,
+            "interception_return_yards": 24,
+            "punts": 7,
+            "punting_yards": 299,
+            "punt_returns": 6,
+            "punt_return_yards": 90,
+            "kickoff_returns": 4,
+            "kickoff_return_yards": 154,
+            "defensive_sacks": 5,
+            "defensive_sack_yards": 39,
+            "kickoffs": 7,
+            "kickoff_yards": 489,
+            "kickoff_touchbacks": 1
+          }
+        }
+      ],
+      "checks": [
+        {
+          "team": "NE",
+          "metric": "defensive_interceptions",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "interception_return_yards",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "punts",
+          "playerSum": 8,
+          "teamTotal": 8,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "punting_yards",
+          "playerSum": 361,
+          "teamTotal": 361,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "punt_returns",
+          "playerSum": 4,
+          "teamTotal": 4,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "punt_return_yards",
+          "playerSum": 30,
+          "teamTotal": 30,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "kickoff_returns",
+          "playerSum": 6,
+          "teamTotal": 6,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "kickoff_return_yards",
+          "playerSum": 135,
+          "teamTotal": 135,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "defensive_sacks",
+          "playerSum": 5,
+          "teamTotal": 5,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "defensive_sack_yards",
+          "playerSum": 38,
+          "teamTotal": 38,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "kickoffs",
+          "playerSum": 4,
+          "teamTotal": 4,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "kickoff_yards",
+          "playerSum": 265,
+          "teamTotal": 265,
+          "match": true
+        },
+        {
+          "team": "NE",
+          "metric": "kickoff_touchbacks",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "defensive_interceptions",
+          "playerSum": 4,
+          "teamTotal": 4,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "interception_return_yards",
+          "playerSum": 24,
+          "teamTotal": 24,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "punts",
+          "playerSum": 7,
+          "teamTotal": 7,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "punting_yards",
+          "playerSum": 299,
+          "teamTotal": 299,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "punt_returns",
+          "playerSum": 6,
+          "teamTotal": 6,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "punt_return_yards",
+          "playerSum": 90,
+          "teamTotal": 90,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "kickoff_returns",
+          "playerSum": 4,
+          "teamTotal": 4,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "kickoff_return_yards",
+          "playerSum": 154,
+          "teamTotal": 154,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "defensive_sacks",
+          "playerSum": 5,
+          "teamTotal": 5,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "defensive_sack_yards",
+          "playerSum": 39,
+          "teamTotal": 39,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "kickoffs",
+          "playerSum": 7,
+          "teamTotal": 7,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "kickoff_yards",
+          "playerSum": 489,
+          "teamTotal": 489,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "kickoff_touchbacks",
+          "playerSum": 1,
+          "teamTotal": 1,
+          "match": true
+        }
+      ],
+      "reviewFlags": [
+        "Scoring summary ends at 21–27 despite final 21–35; Vinatieri field goals made omitted rather than inferred from partial summary. Jacke successful kicks are explicit observations; no attempt totals."
+      ]
+    },
+    {
+      "gameId": "early-1998-01-25-GB-DEN",
+      "superBowl": 32,
+      "season": 1997,
+      "date": "1998-01-25",
+      "phase": "POST",
+      "sourceUrl": "https://www.profootballarchives.com/nflboxscores2/1997nfl251.html",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1997.json",
+      "scheduleBlobSha": "beccccd222d72b3afb920b76bcba9259460cca19",
+      "players": [
+        {
+          "name": "Eugene Robinson",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 17,
+            "interception_return_long": 17,
+            "interception_return_tds": 0
+          },
+          "categories": [
+            "i"
+          ]
+        },
+        {
+          "name": "Craig Hentrich",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punts": 4,
+            "punting_yards": 142,
+            "punting_long": 51,
+            "punting_touchbacks": 0,
+            "punts_inside_20": 2,
+            "punts_blocked": 0
+          },
+          "categories": [
+            "p"
+          ]
+        },
+        {
+          "name": "Robert Brooks",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "punt_return_tds": 0,
+            "punt_return_fair_catches": 1
+          },
+          "categories": [
+            "r"
+          ]
+        },
+        {
+          "name": "Antonio Freeman",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 6,
+            "kickoff_return_yards": 104,
+            "kickoff_return_long": 22,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "k"
+          ]
+        },
+        {
+          "name": "Ryan Longwell",
+          "team": "GB",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoffs": 5,
+            "kickoff_yards": 289,
+            "kickoff_touchbacks": 0,
+            "field_goals_made": 1,
+            "extra_points_made": 3,
+            "field_goal_long": 27
+          },
+          "categories": [
+            "ko",
+            "f"
+          ]
+        },
+        {
+          "name": "Tyrone Braxton",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 0,
+            "interception_return_long": 0,
+            "interception_return_tds": 0
+          },
+          "categories": [
+            "i"
+          ]
+        },
+        {
+          "name": "Tom Rouen",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punts": 4,
+            "punting_yards": 146,
+            "punting_long": 47,
+            "punting_touchbacks": 0,
+            "punts_inside_20": 2,
+            "punts_blocked": 0
+          },
+          "categories": [
+            "p"
+          ]
+        },
+        {
+          "name": "Darrien Gordon",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "punt_return_tds": 0,
+            "punt_return_fair_catches": 2
+          },
+          "categories": [
+            "r"
+          ]
+        },
+        {
+          "name": "Rod Smith",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "punt_return_tds": 0,
+            "punt_return_fair_catches": 1
+          },
+          "categories": [
+            "r"
+          ]
+        },
+        {
+          "name": "Vaughn Hebron",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 4,
+            "kickoff_return_yards": 79,
+            "kickoff_return_long": 32,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "k"
+          ]
+        },
+        {
+          "name": "Keith Burns",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 1,
+            "kickoff_return_yards": 16,
+            "kickoff_return_long": 16,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "k"
+          ]
+        },
+        {
+          "name": "Steve Atwater",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 1
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Jason Elam",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoffs": 6,
+            "kickoff_yards": 375,
+            "kickoff_touchbacks": 0,
+            "field_goals_made": 1,
+            "extra_points_made": 4,
+            "field_goal_long": 51
+          },
+          "categories": [
+            "ko",
+            "f"
+          ]
+        }
+      ],
+      "teams": [
+        {
+          "team": "GB",
+          "archiveTeamCode": "GB",
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 0,
+            "punts": 4,
+            "punting_yards": 146,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 5,
+            "kickoff_return_yards": 95,
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 1,
+            "kickoffs": 5,
+            "kickoff_yards": 289,
+            "kickoff_touchbacks": 0
+          },
+          "sourceTeamTotalsStatus": "quarantined_except_consistent_fields"
+        },
+        {
+          "team": "DEN",
+          "archiveTeamCode": "DEN",
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 17,
+            "punts": 4,
+            "punting_yards": 142,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 6,
+            "kickoff_return_yards": 104,
+            "defensive_sacks": 0,
+            "defensive_sack_yards": 0,
+            "kickoffs": 6,
+            "kickoff_yards": 375,
+            "kickoff_touchbacks": 0
+          },
+          "sourceTeamTotalsStatus": "quarantined_except_consistent_fields"
+        }
+      ],
+      "checks": [
+        {
+          "team": "GB",
+          "metric": "defensive_interceptions",
+          "playerSum": 1,
+          "teamTotal": 1,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "interception_return_yards",
+          "playerSum": 17,
+          "teamTotal": 0,
+          "match": false
+        },
+        {
+          "team": "GB",
+          "metric": "punts",
+          "playerSum": 4,
+          "teamTotal": 4,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "punting_yards",
+          "playerSum": 142,
+          "teamTotal": 146,
+          "match": false
+        },
+        {
+          "team": "GB",
+          "metric": "punt_returns",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "punt_return_yards",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "kickoff_returns",
+          "playerSum": 6,
+          "teamTotal": 5,
+          "match": false
+        },
+        {
+          "team": "GB",
+          "metric": "kickoff_return_yards",
+          "playerSum": 104,
+          "teamTotal": 95,
+          "match": false
+        },
+        {
+          "team": "GB",
+          "metric": "defensive_sacks",
+          "playerSum": 0,
+          "teamTotal": 1,
+          "match": false
+        },
+        {
+          "team": "GB",
+          "metric": "defensive_sack_yards",
+          "playerSum": 0,
+          "teamTotal": 1,
+          "match": false
+        },
+        {
+          "team": "GB",
+          "metric": "kickoffs",
+          "playerSum": 5,
+          "teamTotal": 5,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "kickoff_yards",
+          "playerSum": 289,
+          "teamTotal": 289,
+          "match": true
+        },
+        {
+          "team": "GB",
+          "metric": "kickoff_touchbacks",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "defensive_interceptions",
+          "playerSum": 1,
+          "teamTotal": 1,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "interception_return_yards",
+          "playerSum": 0,
+          "teamTotal": 17,
+          "match": false
+        },
+        {
+          "team": "DEN",
+          "metric": "punts",
+          "playerSum": 4,
+          "teamTotal": 4,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "punting_yards",
+          "playerSum": 146,
+          "teamTotal": 142,
+          "match": false
+        },
+        {
+          "team": "DEN",
+          "metric": "punt_returns",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "punt_return_yards",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "kickoff_returns",
+          "playerSum": 5,
+          "teamTotal": 6,
+          "match": false
+        },
+        {
+          "team": "DEN",
+          "metric": "kickoff_return_yards",
+          "playerSum": 95,
+          "teamTotal": 104,
+          "match": false
+        },
+        {
+          "team": "DEN",
+          "metric": "defensive_sacks",
+          "playerSum": 1,
+          "teamTotal": 0,
+          "match": false
+        },
+        {
+          "team": "DEN",
+          "metric": "defensive_sack_yards",
+          "playerSum": 1,
+          "teamTotal": 0,
+          "match": false
+        },
+        {
+          "team": "DEN",
+          "metric": "kickoffs",
+          "playerSum": 6,
+          "teamTotal": 6,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "kickoff_yards",
+          "playerSum": 375,
+          "teamTotal": 375,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "kickoff_touchbacks",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        }
+      ],
+      "reviewFlags": [
+        "Published team totals under opposite teams in multiple categories; retain raw reported totals as quarantined candidates, do not swap automatically. Individual rows preserved.",
+        "Team fair-catch totals also appear reversed (GB 3, DEN 1 versus individual sums GB 1, DEN 3)."
+      ]
+    },
+    {
+      "gameId": "early-1999-01-31-DEN-ATL",
+      "superBowl": 33,
+      "season": 1998,
+      "date": "1999-01-31",
+      "phase": "POST",
+      "sourceUrl": "https://www.profootballarchives.com/nflboxscores2/1998nfl251.html",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1998.json",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "players": [
+        {
+          "name": "Darrien Gordon",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 2,
+            "interception_return_yards": 108,
+            "interception_return_long": 58,
+            "interception_return_tds": 0
+          },
+          "categories": [
+            "i"
+          ]
+        },
+        {
+          "name": "Darrius Johnson",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 28,
+            "interception_return_long": 28,
+            "interception_return_tds": 0
+          },
+          "categories": [
+            "i"
+          ]
+        },
+        {
+          "name": "Tom Rouen",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punts": 1,
+            "punting_yards": 35,
+            "punting_long": 35,
+            "punting_touchbacks": 0,
+            "punts_inside_20": 1,
+            "punts_blocked": 0
+          },
+          "categories": [
+            "p"
+          ]
+        },
+        {
+          "name": "Vaughn Hebron",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 2,
+            "kickoff_return_yards": 42,
+            "kickoff_return_long": 26,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "k"
+          ]
+        },
+        {
+          "name": "Byron Chamberlain",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 1,
+            "kickoff_return_yards": 2,
+            "kickoff_return_long": 2,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "k"
+          ]
+        },
+        {
+          "name": "Bill Romanowski",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 7
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "John Mobley",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_sacks": 1,
+            "defensive_sack_yards": 6
+          },
+          "categories": [
+            "s"
+          ]
+        },
+        {
+          "name": "Jason Elam",
+          "team": "DEN",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoffs": 7,
+            "kickoff_yards": 421,
+            "kickoff_touchbacks": 0,
+            "field_goals_made": 2,
+            "extra_points_made": 4,
+            "field_goal_long": 37
+          },
+          "categories": [
+            "ko",
+            "f"
+          ]
+        },
+        {
+          "name": "Ronnie Bradford",
+          "team": "ATL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 1,
+            "interception_return_long": 1,
+            "interception_return_tds": 0
+          },
+          "categories": [
+            "i"
+          ]
+        },
+        {
+          "name": "Dan Stryzinski",
+          "team": "ATL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punts": 1,
+            "punting_yards": 39,
+            "punting_long": 39,
+            "punting_touchbacks": 0,
+            "punts_inside_20": 0,
+            "punts_blocked": 0
+          },
+          "categories": [
+            "p"
+          ]
+        },
+        {
+          "name": "Tim Dwight",
+          "team": "ATL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "punt_return_tds": 0,
+            "punt_return_fair_catches": 1,
+            "kickoff_returns": 5,
+            "kickoff_return_yards": 210,
+            "kickoff_return_long": 94,
+            "kickoff_return_tds": 1
+          },
+          "categories": [
+            "r",
+            "k"
+          ]
+        },
+        {
+          "name": "Brian Kozlowski",
+          "team": "ATL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoff_returns": 2,
+            "kickoff_return_yards": 17,
+            "kickoff_return_long": 16,
+            "kickoff_return_tds": 0
+          },
+          "categories": [
+            "k"
+          ]
+        },
+        {
+          "name": "Morten Andersen",
+          "team": "ATL",
+          "canonicalPlayerId": null,
+          "stats": {
+            "kickoffs": 5,
+            "kickoff_yards": 210,
+            "kickoff_touchbacks": 1,
+            "field_goals_made": 2,
+            "extra_points_made": 1,
+            "field_goal_long": 32
+          },
+          "categories": [
+            "ko",
+            "f"
+          ]
+        }
+      ],
+      "teams": [
+        {
+          "team": "DEN",
+          "archiveTeamCode": "DEN",
+          "stats": {
+            "defensive_interceptions": 3,
+            "interception_return_yards": 136,
+            "punts": 1,
+            "punting_yards": 35,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 3,
+            "kickoff_return_yards": 44,
+            "defensive_sacks": 2,
+            "defensive_sack_yards": 13,
+            "kickoffs": 7,
+            "kickoff_yards": 421,
+            "kickoff_touchbacks": 0
+          }
+        },
+        {
+          "team": "ATL",
+          "archiveTeamCode": "ATL",
+          "stats": {
+            "defensive_interceptions": 1,
+            "interception_return_yards": 1,
+            "punts": 1,
+            "punting_yards": 39,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 7,
+            "kickoff_return_yards": 227,
+            "defensive_sacks": 0,
+            "defensive_sack_yards": 0,
+            "kickoffs": 5,
+            "kickoff_yards": 210,
+            "kickoff_touchbacks": 1
+          }
+        }
+      ],
+      "checks": [
+        {
+          "team": "DEN",
+          "metric": "defensive_interceptions",
+          "playerSum": 3,
+          "teamTotal": 3,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "interception_return_yards",
+          "playerSum": 136,
+          "teamTotal": 136,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "punts",
+          "playerSum": 1,
+          "teamTotal": 1,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "punting_yards",
+          "playerSum": 35,
+          "teamTotal": 35,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "punt_returns",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "punt_return_yards",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "kickoff_returns",
+          "playerSum": 3,
+          "teamTotal": 3,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "kickoff_return_yards",
+          "playerSum": 44,
+          "teamTotal": 44,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "defensive_sacks",
+          "playerSum": 2,
+          "teamTotal": 2,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "defensive_sack_yards",
+          "playerSum": 13,
+          "teamTotal": 13,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "kickoffs",
+          "playerSum": 7,
+          "teamTotal": 7,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "kickoff_yards",
+          "playerSum": 421,
+          "teamTotal": 421,
+          "match": true
+        },
+        {
+          "team": "DEN",
+          "metric": "kickoff_touchbacks",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "defensive_interceptions",
+          "playerSum": 1,
+          "teamTotal": 1,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "interception_return_yards",
+          "playerSum": 1,
+          "teamTotal": 1,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "punts",
+          "playerSum": 1,
+          "teamTotal": 1,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "punting_yards",
+          "playerSum": 39,
+          "teamTotal": 39,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "punt_returns",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "punt_return_yards",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "kickoff_returns",
+          "playerSum": 7,
+          "teamTotal": 7,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "kickoff_return_yards",
+          "playerSum": 227,
+          "teamTotal": 227,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "defensive_sacks",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "defensive_sack_yards",
+          "playerSum": 0,
+          "teamTotal": 0,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "kickoffs",
+          "playerSum": 5,
+          "teamTotal": 5,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "kickoff_yards",
+          "playerSum": 210,
+          "teamTotal": 210,
+          "match": true
+        },
+        {
+          "team": "ATL",
+          "metric": "kickoff_touchbacks",
+          "playerSum": 1,
+          "teamTotal": 1,
+          "match": true
+        }
+      ],
+      "reviewFlags": []
+    }
+  ],
+  "counts": {
+    "games": 3,
+    "playerGameObservations": 44,
+    "playerValues": 192,
+    "teamGameObservations": 6,
+    "teamValues": 78,
+    "checksPassed": 66,
+    "checksFailed": 12,
+    "completeBoxscoresAdded": 0
+  }
+}

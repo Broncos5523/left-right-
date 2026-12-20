@@ -1,0 +1,51 @@
+name: Calculate first twenty NHL seasons
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-nhl-first-twenty-career-staging.py
+      - .github/workflows/build-nhl-first-twenty-career-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-nhl-first-twenty-career-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-inaugural-game-staging
+          run-id: 48932239556
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-inaugural-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1922-1926-game-staging
+          run-id: 48976329533
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1922-1926-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1927-1931-game-staging
+          run-id: 48976843481
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1927-1931-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-1932-1936-game-staging
+          run-id: 48987982506
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-1932-1936-game-staging
+      - run: python3 scripts/build-nhl-first-twenty-career-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-first-twenty-career-staging
+          path: nhl-first-twenty-career-staging/
+          if-no-files-found: error

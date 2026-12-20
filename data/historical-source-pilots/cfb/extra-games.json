@@ -1,0 +1,805 @@
+{
+  "version": 1,
+  "updated": "2026-09-29",
+  "note": "Games no bulk source lists, added to the payload by build-payload.mjs: wartime seasons the school counts but Howell doesn't list as major (1943-45, researched 2026-09-29 from Wikipedia season pages and the schools' media guides; each row's receipts carry the page and its verbatim line (scripts/data/check-receipts.mjs checks them against data/research/pages); source disagreements are in the row's note), and New Mexico State's spring 2021 schedule. home/away are canonical ids (x:<slug> for a team with none); info is the site as 'City ST'. A row that duplicates a game already in the data (a wartime game against a major, on the opponent's Howell page) is skipped at build time; a score disagreement fails the build.",
+  "games": [
+    {
+      "season": 1943,
+      "date": "1943-09-25",
+      "home": "washington",
+      "away": "whitman",
+      "homeName": "Washington",
+      "awayName": "Whitman",
+      "hs": 35,
+      "as": 6,
+      "neutral": false,
+      "info": "Seattle WA",
+      "receipts": [
+        {
+          "url": "https://en.wikipedia.org/wiki/1943_Washington_Huskies_football_team",
+          "quote": "September 25 Whitman* University of Washington Stadium Seattle, WA W 35–6 10,000",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-09-25",
+      "home": "colorado-college",
+      "away": "new-mexico",
+      "homeName": "Colorado College",
+      "awayName": "New Mexico",
+      "hs": 20,
+      "as": 7,
+      "neutral": false,
+      "info": "Colorado Springs CO",
+      "receipts": [
+        {
+          "url": "https://en.wikipedia.org/wiki/1943_New_Mexico_Lobos_football_team",
+          "quote": "September 25 at Colorado College Washburn Field Colorado Springs, CO L 7–20",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-10-02",
+      "home": "x:jacksonvillenattc",
+      "away": "miami-fl",
+      "homeName": "Jacksonville NATTC",
+      "awayName": "Miami (FL)",
+      "hs": 0,
+      "as": 6,
+      "neutral": false,
+      "info": "Jacksonville FL",
+      "note": "Service team (Naval Air Technical Training Center). Wikipedia: Cadet Field, Jacksonville, W 6-0.",
+      "receipts": [
+        {
+          "url": "https://miamihurricanes.com/boxscore/15620",
+          "quote": "Miami 6-0 at Jacksonville NATTC Date Sat, Oct. 2 (1943)",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-10-02",
+      "home": "new-mexico",
+      "away": "x:kirtlandfield",
+      "homeName": "New Mexico",
+      "awayName": "Kirtland Field",
+      "hs": 19,
+      "as": 13,
+      "neutral": false,
+      "info": "Albuquerque NM",
+      "receipts": [
+        {
+          "url": "https://en.wikipedia.org/wiki/1943_New_Mexico_Lobos_football_team",
+          "quote": "October 2 8:00 p.m. Kirtland Field Albuquerque, NM W 19–13 7,000",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-10-09",
+      "home": "x:spokaneairservicecommandos",
+      "away": "washington",
+      "homeName": "Spokane Air Service Commandos",
+      "awayName": "Washington",
+      "hs": 12,
+      "as": 47,
+      "neutral": false,
+      "info": "Spokane WA",
+      "receipts": [
+        {
+          "url": "https://en.wikipedia.org/wiki/1943_Washington_Huskies_football_team",
+          "quote": "October 9 1:30 p.m. at Spokane Air Service* Gonzaga Stadium Spokane, WA W 47–12 9,000",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-10-16",
+      "home": "miami-fl",
+      "away": "x:campgordon",
+      "homeName": "Miami (FL)",
+      "awayName": "Camp Gordon",
+      "hs": 52,
+      "as": 6,
+      "neutral": false,
+      "info": "Miami FL",
+      "note": "CONFLICT. School site: Sat Oct 16, 52-6. Wikipedia (citing Miami Herald preview of Oct 15 and report \"Hurricanes Crush Camp Gordon, 51-6\", Miami Herald Oct 16, 1943): Friday Oct 15, 8:15 p.m., 51-6, Burdine Stadium, 16,564. The newspaper evidence favors Oct 15 and 51-6; school values used per instruction.",
+      "receipts": [
+        {
+          "url": "https://miamihurricanes.com/boxscore/15657",
+          "quote": "Miami 52-6 vs. Camp Gordon Date Sat, Oct. 16 (1943)",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-10-16",
+      "home": "x:tennesseetech",
+      "away": "vanderbilt",
+      "homeName": "Tennessee Tech",
+      "awayName": "Vanderbilt",
+      "hs": 0,
+      "as": 30,
+      "neutral": false,
+      "info": "Cookeville TN",
+      "note": "SCORE CONFLICT: fact book says 30-0 (also in its Tennessee Tech series list: \"1943 W 30-0 Cookeville, Tenn.\"). Wikipedia says 20-0, citing The Chattanooga Times, Oct 17, 1943, headline \"Vanderbilt defeats Tennessee Tech, 20–0\". The contemporaneous headline favors 20-0; fact book value used per instruction. Dates are not given in the Vanderbilt fact book for 1943; date is from Wikipedia's 1943 Vanderbilt article (newspaper-cited).",
+      "receipts": [
+        {
+          "url": "https://storage.googleapis.com/vucommodores-prod/2025/10/Fact-Book-10.13.25.pdf",
+          "quote": "at Tennessee Tech..........W 30-0",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-10-16",
+      "home": "new-mexico",
+      "away": "northern-arizona",
+      "homeName": "New Mexico",
+      "awayName": "Northern Arizona",
+      "hs": 21,
+      "as": 6,
+      "neutral": false,
+      "info": "Albuquerque NM",
+      "note": "UNM year-by-year page instead reads 'Northern Arizona W, 26-6 Oct. 16 Albuquerque'. school_quote is from UNM's homecoming list (same book). See season note.",
+      "receipts": [
+        {
+          "url": "https://en.wikipedia.org/wiki/1943_New_Mexico_Lobos_football_team",
+          "quote": "October 16 Arizona State–Flagstaff Albuquerque, NM W 21–6 6,000",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-10-17",
+      "home": "boston-college",
+      "away": "x:bcarmytrainingbcarmyrotc",
+      "homeName": "Boston College",
+      "awayName": "BC Army Training (BC Army ROTC)",
+      "hs": 7,
+      "as": 0,
+      "neutral": false,
+      "info": "Chestnut Hill MA",
+      "note": "Opponent is an on-campus Army training unit, not a college. bceagles.com lists it as \"BC Army ROTC\", Chestnut Hill, Mass., Oct 17 (Sun).",
+      "receipts": [
+        {
+          "url": "https://web.archive.org/web/20160921194832/http://sidearm.sites.s3.amazonaws.com/bceagles.com/documents/2016/8/16/Boston_College_Media_Guide.pdf",
+          "quote": "Oct. 17 W BC Army Training 7-0 H",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-10-23",
+      "home": "miami-fl",
+      "away": "x:charlestoncoastguard",
+      "homeName": "Miami (FL)",
+      "awayName": "Charleston Coast Guard",
+      "hs": 13,
+      "as": 6,
+      "neutral": false,
+      "info": "Miami FL",
+      "note": "Service team. Burdine Stadium.",
+      "receipts": [
+        {
+          "url": "https://miamihurricanes.com/boxscore/15628",
+          "quote": "Miami 13-6 vs. Charleston CG Date Sat, Oct. 23 (1943)",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-10-23",
+      "home": "x:campcampbell",
+      "away": "vanderbilt",
+      "homeName": "Camp Campbell",
+      "awayName": "Vanderbilt",
+      "hs": 14,
+      "as": 40,
+      "neutral": false,
+      "info": null,
+      "note": "SITE CONFLICT: fact book says \"at Camp Campbell\" (away; the camp straddles Clarksville, TN / Hopkinsville, KY, so city left null). Wikipedia says home at Dudley Field, Nashville, 6,000 attendance, citing The Nashville Tennessean Oct 24, 1943 \"Commodores trample Camp Campbell Bombers 40 to 14\". Service team. Dates are not given in the Vanderbilt fact book for 1943; date is from Wikipedia's 1943 Vanderbilt article (newspaper-cited).",
+      "receipts": [
+        {
+          "url": "https://storage.googleapis.com/vucommodores-prod/2025/10/Fact-Book-10.13.25.pdf",
+          "quote": "at Camp Campbell..........W 40-14",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-10-23",
+      "home": "washington",
+      "away": "march-field",
+      "homeName": "Washington",
+      "awayName": "March Field",
+      "hs": 27,
+      "as": 7,
+      "neutral": false,
+      "info": "Seattle WA",
+      "receipts": [
+        {
+          "url": "https://en.wikipedia.org/wiki/1943_Washington_Huskies_football_team",
+          "quote": "October 23 March Field* University of Washington Stadium Seattle, WA W 27–7",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-10-24",
+      "home": "boston-college",
+      "away": "x:camphingham",
+      "homeName": "Boston College",
+      "awayName": "Camp Hingham",
+      "hs": 42,
+      "as": 6,
+      "neutral": false,
+      "info": "Boston MA",
+      "note": "Service team. Played at Fenway Park.",
+      "receipts": [
+        {
+          "url": "https://web.archive.org/web/20160921194832/http://sidearm.sites.s3.amazonaws.com/bceagles.com/documents/2016/8/16/Boston_College_Media_Guide.pdf",
+          "quote": "Oct. 24 W Camp Hingham 42-6 H-Fen. 10,000",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-10-30",
+      "home": "vanderbilt",
+      "away": "x:milligan",
+      "homeName": "Vanderbilt",
+      "awayName": "Milligan",
+      "hs": 26,
+      "as": 6,
+      "neutral": false,
+      "info": "Nashville TN",
+      "note": "Fact book Milligan series list: \"1943 W 26-6 Nashville, Tenn.\". Dates are not given in the Vanderbilt fact book for 1943; date is from Wikipedia's 1943 Vanderbilt article (newspaper-cited).",
+      "receipts": [
+        {
+          "url": "https://storage.googleapis.com/vucommodores-prod/2025/10/Fact-Book-10.13.25.pdf",
+          "quote": "Milligan............................W 26-6",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-10-30",
+      "home": "washington",
+      "away": "x:spokaneairservicecommandos",
+      "homeName": "Washington",
+      "awayName": "Spokane Air Service Commandos",
+      "hs": 41,
+      "as": 7,
+      "neutral": false,
+      "info": "Seattle WA",
+      "receipts": [
+        {
+          "url": "https://en.wikipedia.org/wiki/1943_Washington_Huskies_football_team",
+          "quote": "October 30 Spokane Air Service* No. 11 University of Washington Stadium Seattle, WA W 41–7 5,000",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-10-31",
+      "home": "boston-college",
+      "away": "x:brooklyncollege",
+      "homeName": "Boston College",
+      "awayName": "Brooklyn College",
+      "hs": 37,
+      "as": 6,
+      "neutral": false,
+      "info": "Boston MA",
+      "note": "Played at Fenway Park. Brooklyn College records (luckyshow.org) confirm \"10/31 L 6-37 at Boston College, at Fenway Park\" (attendance given there as 9,317).",
+      "receipts": [
+        {
+          "url": "https://web.archive.org/web/20160921194832/http://sidearm.sites.s3.amazonaws.com/bceagles.com/documents/2016/8/16/Boston_College_Media_Guide.pdf",
+          "quote": "Oct. 31 W Brooklyn College 37-6 H-Fen. 11,000",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-11-05",
+      "home": "miami-fl",
+      "away": "x:jacksonvillenattc",
+      "homeName": "Miami (FL)",
+      "awayName": "Jacksonville NATTC",
+      "hs": 0,
+      "as": 20,
+      "neutral": false,
+      "info": "Miami FL",
+      "note": "Service team. Burdine Stadium. Only loss.",
+      "receipts": [
+        {
+          "url": "https://miamihurricanes.com/boxscore/15635",
+          "quote": "Miami 0-20 vs. Jacksonville NATTC Date Fri, Nov. 5 (1943)",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-11-06",
+      "home": "vanderbilt",
+      "away": "x:carsonnewman",
+      "homeName": "Vanderbilt",
+      "awayName": "Carson-Newman",
+      "hs": 12,
+      "as": 6,
+      "neutral": false,
+      "info": "Nashville TN",
+      "note": "Fact book Carson-Newman series list: \"1943 W 12-6 Nashville, Tenn.\". Dates are not given in the Vanderbilt fact book for 1943; date is from Wikipedia's 1943 Vanderbilt article (newspaper-cited).",
+      "receipts": [
+        {
+          "url": "https://storage.googleapis.com/vucommodores-prod/2025/10/Fact-Book-10.13.25.pdf",
+          "quote": "Carson-Newman.............W 12-6",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-11-07",
+      "home": "boston-college",
+      "away": "x:romeairforceromearmyairbase",
+      "homeName": "Boston College",
+      "awayName": "Rome Air Force (Rome Army Air Base)",
+      "hs": 64,
+      "as": 0,
+      "neutral": false,
+      "info": "Boston MA",
+      "note": "Service team. Site conflict: the media guide says H-Fen. (Fenway Park, Boston) and Wikipedia agrees; the current bceagles.com schedule says Chestnut Hill, Mass. (and spells it \"Rome Labratory\"). Either way it is a BC home game.",
+      "receipts": [
+        {
+          "url": "https://web.archive.org/web/20160921194832/http://sidearm.sites.s3.amazonaws.com/bceagles.com/documents/2016/8/16/Boston_College_Media_Guide.pdf",
+          "quote": "Nov. 7 W Rome Air Force 64-0 H-Fen. 14,700",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-11-13",
+      "home": "denver",
+      "away": "new-mexico",
+      "homeName": "Denver",
+      "awayName": "New Mexico",
+      "hs": 13,
+      "as": 33,
+      "neutral": false,
+      "info": "Denver CO",
+      "receipts": [
+        {
+          "url": "https://en.wikipedia.org/wiki/1943_New_Mexico_Lobos_football_team",
+          "quote": "November 13 at Denver Hilltop Stadium Denver, CO W 33–13",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-11-13",
+      "home": "new-mexico-state",
+      "away": "x:elpasoallstars",
+      "homeName": "New Mexico State",
+      "awayName": "El Paso All-Stars",
+      "hs": 32,
+      "as": 6,
+      "neutral": false,
+      "info": "Las Cruces NM",
+      "receipts": [
+        {
+          "url": "https://en.wikipedia.org/wiki/1943_New_Mexico_A%26M_Aggies_football_team",
+          "quote": "November 13 El Paso All-Stars Quesenberry Field Las Cruces, NM W 32–6",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-11-20",
+      "home": "harvard",
+      "away": "boston-college",
+      "homeName": "Harvard",
+      "awayName": "Boston College",
+      "hs": 6,
+      "as": 6,
+      "neutral": false,
+      "info": "Boston MA",
+      "note": "DATE CONFLICT. BC media guide: \"Nov. 14 T Harvard 6-6 A 45,000\"; bceagles.com: Nov 14 (Sun). Harvard's official schedule and its timeline (\"November 20, 1943 ... Harvard and Boston College battle to a 6-6 draw\") give Nov 20. Harvard played Tufts at home Nov 13, and the AP/NYT report \"45,000 See Harvard Rally to Tie Boston College, 6-6\" is dated Nov 21, 1943. So Nov 20 is used against the school record book. Played at Harvard Stadium (Allston, Boston; BC's site says Cambridge).",
+      "receipts": [
+        {
+          "url": "https://gocrimson.com/sports/football/schedule/1943",
+          "quote": "Nov 20 (Sat) vs Boston College T, 6-6",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-11-20",
+      "home": "miami-fl",
+      "away": "presbyterian",
+      "homeName": "Miami (FL)",
+      "awayName": "Presbyterian",
+      "hs": 32,
+      "as": 13,
+      "neutral": false,
+      "info": "Miami FL",
+      "note": "Burdine Stadium. Only college opponent.",
+      "receipts": [
+        {
+          "url": "https://miamihurricanes.com/boxscore/15642",
+          "quote": "Miami 32-13 vs. Presbyterian Date Sat, Nov. 20 (1943)",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-11-20",
+      "home": "new-mexico-state",
+      "away": "x:fortblisscommandos",
+      "homeName": "New Mexico State",
+      "awayName": "Fort Bliss Commandos",
+      "hs": 21,
+      "as": 14,
+      "neutral": false,
+      "info": "Las Cruces NM",
+      "receipts": [
+        {
+          "url": "https://en.wikipedia.org/wiki/1943_New_Mexico_A%26M_Aggies_football_team",
+          "quote": "November 20 Fort Bliss Commandos Quesenberry Field Las Cruces, NM W 21–14",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-11-25",
+      "home": "vanderbilt",
+      "away": "x:tennesseetech",
+      "homeName": "Vanderbilt",
+      "awayName": "Tennessee Tech",
+      "hs": 47,
+      "as": 7,
+      "neutral": false,
+      "info": "Nashville TN",
+      "note": "Thanksgiving Day. Fact book series list: \"1943 W 47-7 Nashville, Tenn.\". Dates are not given in the Vanderbilt fact book for 1943; date is from Wikipedia's 1943 Vanderbilt article (newspaper-cited).",
+      "receipts": [
+        {
+          "url": "https://storage.googleapis.com/vucommodores-prod/2025/10/Fact-Book-10.13.25.pdf",
+          "quote": "Tennessee Tech...............W 47-7",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-11-25",
+      "home": "new-mexico-state",
+      "away": "x:51sthospitalfortbliss",
+      "homeName": "New Mexico State",
+      "awayName": "51st Hospital (Fort Bliss)",
+      "hs": 27,
+      "as": 0,
+      "neutral": false,
+      "info": "Las Cruces NM",
+      "receipts": [
+        {
+          "url": "https://en.wikipedia.org/wiki/1943_New_Mexico_A%26M_Aggies_football_team",
+          "quote": "November 25 51st Hospital, Fort Bliss Quesenberry Field Las Cruces, NM W 27–0",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-11-26",
+      "home": "miami-fl",
+      "away": "fort-benning",
+      "homeName": "Miami (FL)",
+      "awayName": "Fort Benning",
+      "hs": 21,
+      "as": 7,
+      "neutral": false,
+      "info": "Miami FL",
+      "note": "Service team. School calls it \"Fort Benning\"; Wikipedia calls it \"176th Infantry\" (the regiment's team from Fort Benning). Burdine Stadium.",
+      "receipts": [
+        {
+          "url": "https://miamihurricanes.com/boxscore/15647",
+          "quote": "Miami 21-7 vs. Fort Benning Date Fri, Nov. 26 (1943)",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1943-12-05",
+      "home": "x:51sthospitalfortbliss",
+      "away": "new-mexico-state",
+      "homeName": "51st Hospital (Fort Bliss)",
+      "awayName": "New Mexico State",
+      "hs": 0,
+      "as": 27,
+      "neutral": false,
+      "info": "El Paso TX",
+      "receipts": [
+        {
+          "url": "https://en.wikipedia.org/wiki/1943_New_Mexico_A%26M_Aggies_football_team",
+          "quote": "December 5 at 51st Hospital, Fort Bliss Austin HS Stadium El Paso, TX W 27–0",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1944-01-01",
+      "home": "washington",
+      "away": "usc",
+      "homeName": "Washington",
+      "awayName": "USC",
+      "hs": 0,
+      "as": 29,
+      "neutral": true,
+      "info": "Pasadena CA",
+      "receipts": [
+        {
+          "url": "https://en.wikipedia.org/wiki/1943_Washington_Huskies_football_team",
+          "quote": "January 1, 1944 vs. USC No. 12 Rose Bowl Pasadena, CA (Rose Bowl) L 0–29 68,000",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1943,
+      "date": "1944-01-01",
+      "home": "new-mexico",
+      "away": "southwestern-texas",
+      "homeName": "New Mexico",
+      "awayName": "Southwestern (Texas)",
+      "hs": 0,
+      "as": 7,
+      "neutral": true,
+      "info": "El Paso TX",
+      "note": "UNM record book's Sun Bowl recap gives attendance 18,000 vs Wikipedia's 12,000.",
+      "receipts": [
+        {
+          "url": "https://en.wikipedia.org/wiki/1943_New_Mexico_Lobos_football_team",
+          "quote": "January 1, 1944 vs. Southwestern (TX) Kidd Field El Paso, TX (Sun Bowl) L 0–7 12,000",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1944,
+      "date": "1944-10-07",
+      "home": "sewanee",
+      "away": "vanderbilt",
+      "homeName": "Sewanee",
+      "awayName": "Vanderbilt",
+      "hs": 0,
+      "as": 0,
+      "neutral": false,
+      "info": "Sewanee TN",
+      "note": "Sewanee fielded a Navy V-12 team. Hardee Field.",
+      "receipts": [
+        {
+          "url": "https://storage.googleapis.com/vucommodores-prod/2025/10/Fact-Book-10.13.25.pdf",
+          "quote": "10.7 at Sewanee...................... T 0-0",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1944,
+      "date": "1944-10-28",
+      "home": "vanderbilt",
+      "away": "x:tennesseetech",
+      "homeName": "Vanderbilt",
+      "awayName": "Tennessee Tech",
+      "hs": 19,
+      "as": 7,
+      "neutral": false,
+      "info": "Nashville TN",
+      "receipts": [
+        {
+          "url": "https://storage.googleapis.com/vucommodores-prod/2025/10/Fact-Book-10.13.25.pdf",
+          "quote": "10.28 Tennessee Tech...............W 19-7",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1944,
+      "date": "1944-11-04",
+      "home": "x:tennesseetech",
+      "away": "vanderbilt",
+      "homeName": "Tennessee Tech",
+      "awayName": "Vanderbilt",
+      "hs": 9,
+      "as": 20,
+      "neutral": false,
+      "info": "Cookeville TN",
+      "receipts": [
+        {
+          "url": "https://storage.googleapis.com/vucommodores-prod/2025/10/Fact-Book-10.13.25.pdf",
+          "quote": "11.4 at Tennessee Tech..........W 20-9",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1944,
+      "date": "1944-11-23",
+      "home": "vanderbilt",
+      "away": "sewanee",
+      "homeName": "Vanderbilt",
+      "awayName": "Sewanee",
+      "hs": 28,
+      "as": 7,
+      "neutral": false,
+      "info": "Nashville TN",
+      "note": "DATE CONFLICT: fact book says 11.23 (Thanksgiving). Wikipedia's 1944 Vanderbilt and 1944 Sewanee articles say Nov 11 at Dudley Field (5,000), citing The Jackson Sun, Nov 12, 1944, \"Vanderbilt finishes season with victory over Sewanee Tigers\"; Sewanee's schedule has it playing the Georgia Tech \"B\" team in Atlanta on Nov 23. The evidence favors 1944-11-11; fact book date used per instruction. Either date makes it the season finale.",
+      "receipts": [
+        {
+          "url": "https://storage.googleapis.com/vucommodores-prod/2025/10/Fact-Book-10.13.25.pdf",
+          "quote": "11.23 Sewanee..........................W 28-7",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1945,
+      "date": "1945-10-14",
+      "home": "arizona",
+      "away": "northern-arizona",
+      "homeName": "Arizona",
+      "awayName": "Northern Arizona",
+      "hs": 52,
+      "as": 6,
+      "neutral": false,
+      "info": "Tucson AZ",
+      "note": "Oct 14, 1945 was a Sunday; Wikipedia cites an Oct 15 newspaper. Date not independently confirmed.",
+      "receipts": [
+        {
+          "url": "https://en.wikipedia.org/wiki/1945_Arizona_Wildcats_football_team",
+          "quote": "October 14 Arizona State–Flagstaff Arizona Stadium Tucson, AZ W 52–6 9,500",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1945,
+      "date": "1945-10-20",
+      "home": "san-diego-state",
+      "away": "arizona",
+      "homeName": "San Diego State",
+      "awayName": "Arizona",
+      "hs": 0,
+      "as": 46,
+      "neutral": false,
+      "info": "San Diego CA",
+      "receipts": [
+        {
+          "url": "https://en.wikipedia.org/wiki/1945_Arizona_Wildcats_football_team",
+          "quote": "October 20 at San Diego State Balboa Stadium San Diego, CA W 46–0 25,000",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1945,
+      "date": "1945-10-27",
+      "home": "arizona",
+      "away": "x:williamsfield",
+      "homeName": "Arizona",
+      "awayName": "Williams Field",
+      "hs": 30,
+      "as": 0,
+      "neutral": false,
+      "info": "Tucson AZ",
+      "receipts": [
+        {
+          "url": "https://en.wikipedia.org/wiki/1945_Arizona_Wildcats_football_team",
+          "quote": "October 27 Williams Field Arizona Stadium Tucson, AZ W 30–0 7,500",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1945,
+      "date": "1945-11-10",
+      "home": "arizona",
+      "away": "x:calpoly",
+      "homeName": "Arizona",
+      "awayName": "Cal Poly",
+      "hs": 37,
+      "as": 6,
+      "neutral": false,
+      "info": "Tucson AZ",
+      "receipts": [
+        {
+          "url": "https://en.wikipedia.org/wiki/1945_Arizona_Wildcats_football_team",
+          "quote": "November 10 Cal Poly Arizona Stadium Tucson, AZ W 37–6 6,000",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 1945,
+      "date": "1945-11-17",
+      "home": "arizona",
+      "away": "san-diego-state",
+      "homeName": "Arizona",
+      "awayName": "San Diego State",
+      "hs": 28,
+      "as": 0,
+      "neutral": false,
+      "info": "Tucson AZ",
+      "receipts": [
+        {
+          "url": "https://en.wikipedia.org/wiki/1945_Arizona_Wildcats_football_team",
+          "quote": "November 17 San Diego State Arizona Stadium Tucson, AZ W 28–0 8,500",
+          "retrieved": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "season": 2020,
+      "date": "2021-02-21",
+      "home": "new-mexico-state",
+      "away": "x:tarletonstate",
+      "hs": 17,
+      "as": 43,
+      "neutral": true,
+      "info": "El Paso TX",
+      "receipts": [
+        {
+          "url": "https://en.wikipedia.org/wiki/2020_New_Mexico_State_Aggies_football_team",
+          "quote": "February 21, 2021 3:00 p.m. Tarleton State Sun Bowl El Paso, TX FSAZ, FloSports, Comcast L 17–43",
+          "note": "Revised (spring) schedule table; the Sun Bowl is a neutral site.",
+          "retrieved": "2026-10-10"
+        }
+      ]
+    },
+    {
+      "season": 2020,
+      "date": "2021-03-07",
+      "home": "new-mexico-state",
+      "away": "x:utahtech",
+      "hs": 36,
+      "as": 29,
+      "neutral": true,
+      "info": "El Paso TX",
+      "receipts": [
+        {
+          "url": "https://en.wikipedia.org/wiki/2020_New_Mexico_State_Aggies_football_team",
+          "quote": "March 7, 2021 3:00 p.m. Dixie State Sun Bowl El Paso, TX FSAZ+, FloSports/Comcast W 36–29",
+          "note": "Revised (spring) schedule table; Dixie State is now Utah Tech. The Sun Bowl is a neutral site.",
+          "retrieved": "2026-10-10"
+        }
+      ]
+    }
+  ]
+}

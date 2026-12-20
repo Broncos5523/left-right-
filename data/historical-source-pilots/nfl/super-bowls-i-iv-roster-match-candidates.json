@@ -1,0 +1,3896 @@
+{
+  "schema": "mcsb.nfl.superbowl-roster-match-candidates.v1",
+  "sourceLineups": {
+    "path": "data/historical-source-pilots/nfl/super-bowls-i-iv-starting-lineups-staging.json",
+    "blobSha": "cbaa9a514d6e677378a29095fe4b81e0f2830a40"
+  },
+  "rosterSources": [
+    {
+      "path": "historical-data/nfl-rosters/years/1966.json",
+      "blobSha": "5ed4bae3c739cdce3e6d5487f68ee42bfd956754",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/rosters/roster_1966.csv"
+    },
+    {
+      "path": "historical-data/nfl-rosters/years/1967.json",
+      "blobSha": "129c4c8a795cdd73a65992f1a0148781e48429a7",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/rosters/roster_1967.csv"
+    },
+    {
+      "path": "historical-data/nfl-rosters/years/1968.json",
+      "blobSha": "1a0c15ccb1cb949783dc50e6656d977f3ed26621",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/rosters/roster_1968.csv"
+    },
+    {
+      "path": "historical-data/nfl-rosters/years/1969.json",
+      "blobSha": "d99eca1294bf8300c7771d455529e28125dbea45",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/rosters/roster_1969.csv"
+    }
+  ],
+  "counts": {
+    "assignments": 176,
+    "uniqueRosterMatches": 152,
+    "ambiguous": 0,
+    "unmatched": 24,
+    "canonicalIdentitiesVerified": 0
+  },
+  "rows": [
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "offense",
+      "sourceOrder": 1,
+      "sourceName": "Chris Burford",
+      "sourcePosition": "SE",
+      "jerseyNumber": "88",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-KC-7eab584e2cc36a4f",
+          "name": "Chris Burford",
+          "position": "WR",
+          "historicalPosition": "WR",
+          "sourceRecord": "7eab584e2cc36a4f"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "offense",
+      "sourceOrder": 2,
+      "sourceName": "Jim Tyrer",
+      "sourcePosition": "LOT",
+      "jerseyNumber": "77",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-KC-e24af1a328a05f68",
+          "name": "Jim Tyrer",
+          "position": "OL",
+          "historicalPosition": "OT",
+          "sourceRecord": "e24af1a328a05f68"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "offense",
+      "sourceOrder": 3,
+      "sourceName": "Ed Budde",
+      "sourcePosition": "LOG",
+      "jerseyNumber": "71",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-KC-8bf6b1fb97ceb0ca",
+          "name": "Ed Budde",
+          "position": "OL",
+          "historicalPosition": "G",
+          "sourceRecord": "8bf6b1fb97ceb0ca"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "offense",
+      "sourceOrder": 4,
+      "sourceName": "Wayne Frazier",
+      "sourcePosition": "C",
+      "jerseyNumber": "66",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-KC-f28e816eda05070b",
+          "name": "Wayne Frazier",
+          "position": "OL",
+          "historicalPosition": "C",
+          "sourceRecord": "f28e816eda05070b"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "offense",
+      "sourceOrder": 5,
+      "sourceName": "Curt Merz",
+      "sourcePosition": "ROG",
+      "jerseyNumber": "64",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-KC-1895b516766228dd",
+          "name": "Curt Merz",
+          "position": "OL",
+          "historicalPosition": "G",
+          "sourceRecord": "1895b516766228dd"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "offense",
+      "sourceOrder": 6,
+      "sourceName": "Dave Hill",
+      "sourcePosition": "ROT",
+      "jerseyNumber": "73",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-KC-534a49cdd78a5d26",
+          "name": "Dave Hill",
+          "position": "OL",
+          "historicalPosition": "OT",
+          "sourceRecord": "534a49cdd78a5d26"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "offense",
+      "sourceOrder": 7,
+      "sourceName": "Fred Arbanas",
+      "sourcePosition": "TE",
+      "jerseyNumber": "84",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-KC-52d8b1c845b81a33",
+          "name": "Fred Arbanas",
+          "position": "TE",
+          "historicalPosition": "TE",
+          "sourceRecord": "52d8b1c845b81a33"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "offense",
+      "sourceOrder": 8,
+      "sourceName": "Len Dawson",
+      "sourcePosition": "QB",
+      "jerseyNumber": "16",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-KC-98696f06b7f8b9ca",
+          "name": "Len Dawson",
+          "position": "QB",
+          "historicalPosition": "QB",
+          "sourceRecord": "98696f06b7f8b9ca"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "offense",
+      "sourceOrder": 9,
+      "sourceName": "Mike Garrett",
+      "sourcePosition": "HB",
+      "jerseyNumber": "21",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-KC-fbbfab56bbff768d",
+          "name": "Mike Garrett",
+          "position": "RB",
+          "historicalPosition": "RB",
+          "sourceRecord": "fbbfab56bbff768d"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "offense",
+      "sourceOrder": 10,
+      "sourceName": "Otis Taylor",
+      "sourcePosition": "FL",
+      "jerseyNumber": "89",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-KC-acb28f735502068c",
+          "name": "Otis Taylor",
+          "position": "WR",
+          "historicalPosition": "WR",
+          "sourceRecord": "acb28f735502068c"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "offense",
+      "sourceOrder": 11,
+      "sourceName": "Curtis McClinton",
+      "sourcePosition": "FB",
+      "jerseyNumber": "32",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-KC-942ef9638f47a8c3",
+          "name": "Curtis McClinton",
+          "position": "RB",
+          "historicalPosition": "FB",
+          "sourceRecord": "942ef9638f47a8c3"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "defense",
+      "sourceOrder": 1,
+      "sourceName": "Jerry Mays",
+      "sourcePosition": "LDE",
+      "jerseyNumber": "75",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-KC-f3f7207acaf51c52",
+          "name": "Jerry Mays",
+          "position": "DL",
+          "historicalPosition": "DE",
+          "sourceRecord": "f3f7207acaf51c52"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "defense",
+      "sourceOrder": 2,
+      "sourceName": "Andy Rice",
+      "sourcePosition": "LDT",
+      "jerseyNumber": "58",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-KC-51fa759cb301459b",
+          "name": "Andy Rice",
+          "position": "DL",
+          "historicalPosition": "DT",
+          "sourceRecord": "51fa759cb301459b"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "defense",
+      "sourceOrder": 3,
+      "sourceName": "Buck Buchanan",
+      "sourcePosition": "RDT",
+      "jerseyNumber": "86",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-KC-0484942f0bfc3c90",
+          "name": "Buck Buchanan",
+          "position": "DL",
+          "historicalPosition": "DT",
+          "sourceRecord": "0484942f0bfc3c90"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "defense",
+      "sourceOrder": 4,
+      "sourceName": "Chuck Hurston",
+      "sourcePosition": "RDE",
+      "jerseyNumber": "85",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-KC-0d22291efa7c804c",
+          "name": "Chuck Hurston",
+          "position": "DL",
+          "historicalPosition": "DE",
+          "sourceRecord": "0d22291efa7c804c"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "defense",
+      "sourceOrder": 5,
+      "sourceName": "Bobby Bell",
+      "sourcePosition": "LLB",
+      "jerseyNumber": "78",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-KC-83405d6790d6bf29",
+          "name": "Bobby Bell",
+          "position": "LB",
+          "historicalPosition": "LB",
+          "sourceRecord": "83405d6790d6bf29"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "defense",
+      "sourceOrder": 6,
+      "sourceName": "Sherrill Headrick",
+      "sourcePosition": "MLB",
+      "jerseyNumber": "69",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-KC-8a8f173915d74f88",
+          "name": "Sherrill Headrick",
+          "position": "LB",
+          "historicalPosition": "LB",
+          "sourceRecord": "8a8f173915d74f88"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "defense",
+      "sourceOrder": 7,
+      "sourceName": "E.J. Holub",
+      "sourcePosition": "RLB",
+      "jerseyNumber": "55",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-KC-de3ccb3645e78665",
+          "name": "E.J. Holub",
+          "position": "LB",
+          "historicalPosition": "LB",
+          "sourceRecord": "de3ccb3645e78665"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "defense",
+      "sourceOrder": 8,
+      "sourceName": "Fred Williamson",
+      "sourcePosition": "LCB",
+      "jerseyNumber": "24",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-KC-0cd2154dee99876d",
+          "name": "Fred Williamson",
+          "position": "DB",
+          "historicalPosition": "DB",
+          "sourceRecord": "0cd2154dee99876d"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "defense",
+      "sourceOrder": 9,
+      "sourceName": "Bobby Hunt",
+      "sourcePosition": "LS",
+      "jerseyNumber": "20",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-KC-ec2a86fe9b7b1582",
+          "name": "Bobby Hunt",
+          "position": "DB",
+          "historicalPosition": "DB",
+          "sourceRecord": "ec2a86fe9b7b1582"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "defense",
+      "sourceOrder": 10,
+      "sourceName": "Johnny Robinson",
+      "sourcePosition": "RS",
+      "jerseyNumber": "42",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-KC-da69c61e1afbe27c",
+          "name": "Johnny Robinson",
+          "position": "DB",
+          "historicalPosition": "DB",
+          "sourceRecord": "da69c61e1afbe27c"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "defense",
+      "sourceOrder": 11,
+      "sourceName": "Willie Mitchell",
+      "sourcePosition": "RCB",
+      "jerseyNumber": "22",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-KC-374a278bdecb510e",
+          "name": "Willie Mitchell",
+          "position": "DB",
+          "historicalPosition": "DB",
+          "sourceRecord": "374a278bdecb510e"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "offense",
+      "sourceOrder": 1,
+      "sourceName": "Carroll Dale",
+      "sourcePosition": "SE",
+      "jerseyNumber": "84",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-GB-6c63e3410fc8b9d4",
+          "name": "Carroll Dale",
+          "position": "WR",
+          "historicalPosition": "WR",
+          "sourceRecord": "6c63e3410fc8b9d4"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "offense",
+      "sourceOrder": 2,
+      "sourceName": "Bob Skoronski",
+      "sourcePosition": "LOT",
+      "jerseyNumber": "76",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-GB-cfcbc4d90a085d26",
+          "name": "Bob Skoronski",
+          "position": "OL",
+          "historicalPosition": "OT",
+          "sourceRecord": "cfcbc4d90a085d26"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "offense",
+      "sourceOrder": 3,
+      "sourceName": "Fred Thurston",
+      "sourcePosition": "LOG",
+      "jerseyNumber": "63",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "offense",
+      "sourceOrder": 4,
+      "sourceName": "Bill Curry",
+      "sourcePosition": "C",
+      "jerseyNumber": "50",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-GB-3c5746bf9d0f9151",
+          "name": "Bill Curry",
+          "position": "OL",
+          "historicalPosition": "C",
+          "sourceRecord": "3c5746bf9d0f9151"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "offense",
+      "sourceOrder": 5,
+      "sourceName": "Jerry Kramer",
+      "sourcePosition": "ROG",
+      "jerseyNumber": "64",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-GB-322d7dd027f2f6f5",
+          "name": "Jerry Kramer",
+          "position": "OL",
+          "historicalPosition": "G",
+          "sourceRecord": "322d7dd027f2f6f5"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "offense",
+      "sourceOrder": 6,
+      "sourceName": "Forrest Gregg",
+      "sourcePosition": "ROT",
+      "jerseyNumber": "75",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-GB-d2258a73e0523132",
+          "name": "Forrest Gregg",
+          "position": "OL",
+          "historicalPosition": "OT",
+          "sourceRecord": "d2258a73e0523132"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "offense",
+      "sourceOrder": 7,
+      "sourceName": "Marv Fleming",
+      "sourcePosition": "TE",
+      "jerseyNumber": "81",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-GB-afd9e6dbe6dc4dc4",
+          "name": "Marv Fleming",
+          "position": "TE",
+          "historicalPosition": "TE",
+          "sourceRecord": "afd9e6dbe6dc4dc4"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "offense",
+      "sourceOrder": 8,
+      "sourceName": "Bart Starr",
+      "sourcePosition": "QB",
+      "jerseyNumber": "15",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-GB-343ac37e4206d378",
+          "name": "Bart Starr",
+          "position": "QB",
+          "historicalPosition": "QB",
+          "sourceRecord": "343ac37e4206d378"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "offense",
+      "sourceOrder": 9,
+      "sourceName": "Elijah Pitts",
+      "sourcePosition": "HB",
+      "jerseyNumber": "22",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-GB-092f3057f0db7b7a",
+          "name": "Elijah Pitts",
+          "position": "RB",
+          "historicalPosition": "RB",
+          "sourceRecord": "092f3057f0db7b7a"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "offense",
+      "sourceOrder": 10,
+      "sourceName": "Boyd Dowler",
+      "sourcePosition": "FL",
+      "jerseyNumber": "86",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-GB-1c2f756fd7032b25",
+          "name": "Boyd Dowler",
+          "position": "WR",
+          "historicalPosition": "WR",
+          "sourceRecord": "1c2f756fd7032b25"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "offense",
+      "sourceOrder": 11,
+      "sourceName": "Jim Taylor",
+      "sourcePosition": "FB",
+      "jerseyNumber": "31",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-GB-4fb8c46782b83232",
+          "name": "Jim Taylor",
+          "position": "RB",
+          "historicalPosition": "FB",
+          "sourceRecord": "4fb8c46782b83232"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "defense",
+      "sourceOrder": 1,
+      "sourceName": "Willie Davis",
+      "sourcePosition": "LDE",
+      "jerseyNumber": "87",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-GB-89e7888d8d0f7d6a",
+          "name": "Willie Davis",
+          "position": "DL",
+          "historicalPosition": "DE",
+          "sourceRecord": "89e7888d8d0f7d6a"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "defense",
+      "sourceOrder": 2,
+      "sourceName": "Ron Kostelnik",
+      "sourcePosition": "LDT",
+      "jerseyNumber": "77",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-GB-4aeb2ff54843310c",
+          "name": "Ron Kostelnik",
+          "position": "DL",
+          "historicalPosition": "DT",
+          "sourceRecord": "4aeb2ff54843310c"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "defense",
+      "sourceOrder": 3,
+      "sourceName": "Henry Jordan",
+      "sourcePosition": "RDT",
+      "jerseyNumber": "74",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-GB-8461b47bbbc0cfee",
+          "name": "Henry Jordan",
+          "position": "DL",
+          "historicalPosition": "DT",
+          "sourceRecord": "8461b47bbbc0cfee"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "defense",
+      "sourceOrder": 4,
+      "sourceName": "Lionel Aldridge",
+      "sourcePosition": "RDE",
+      "jerseyNumber": "82",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-GB-e8e915b6572ab5e6",
+          "name": "Lionel Aldridge",
+          "position": "DL",
+          "historicalPosition": "DE",
+          "sourceRecord": "e8e915b6572ab5e6"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "defense",
+      "sourceOrder": 5,
+      "sourceName": "Dave Robinson",
+      "sourcePosition": "LLB",
+      "jerseyNumber": "89",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-GB-e8d5ed204ed93afb",
+          "name": "Dave Robinson",
+          "position": "LB",
+          "historicalPosition": "OLB",
+          "sourceRecord": "e8d5ed204ed93afb"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "defense",
+      "sourceOrder": 6,
+      "sourceName": "Ray Nitschke",
+      "sourcePosition": "MLB",
+      "jerseyNumber": "66",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-GB-4257e986e69280f0",
+          "name": "Ray Nitschke",
+          "position": "LB",
+          "historicalPosition": "MLB",
+          "sourceRecord": "4257e986e69280f0"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "defense",
+      "sourceOrder": 7,
+      "sourceName": "Lee Roy Caffey",
+      "sourcePosition": "RLB",
+      "jerseyNumber": "60",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-GB-8c26f6d1d99ec20f",
+          "name": "Lee Roy Caffey",
+          "position": "LB",
+          "historicalPosition": "OLB",
+          "sourceRecord": "8c26f6d1d99ec20f"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "defense",
+      "sourceOrder": 8,
+      "sourceName": "Herb Adderley",
+      "sourcePosition": "LCB",
+      "jerseyNumber": "26",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-GB-919596705b7c94bc",
+          "name": "Herb Adderley",
+          "position": "DB",
+          "historicalPosition": "CB",
+          "sourceRecord": "919596705b7c94bc"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "defense",
+      "sourceOrder": 9,
+      "sourceName": "Tom Brown",
+      "sourcePosition": "LS",
+      "jerseyNumber": "40",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-GB-5e2bb42de31ab88e",
+          "name": "Tom Brown",
+          "position": "DB",
+          "historicalPosition": "DB",
+          "sourceRecord": "5e2bb42de31ab88e"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "defense",
+      "sourceOrder": 10,
+      "sourceName": "Willie Wood",
+      "sourcePosition": "RS",
+      "jerseyNumber": "24",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-GB-7fb2501809038f54",
+          "name": "Willie Wood",
+          "position": "DB",
+          "historicalPosition": "DB",
+          "sourceRecord": "7fb2501809038f54"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 1,
+      "season": 1966,
+      "gameId": "early-1967-01-15-KC-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "defense",
+      "sourceOrder": 11,
+      "sourceName": "Bob Jeter",
+      "sourcePosition": "RCB",
+      "jerseyNumber": "21",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1966-GB-6ec5b57a00c0b420",
+          "name": "Bob Jeter",
+          "position": "DB",
+          "historicalPosition": "CB",
+          "sourceRecord": "6ec5b57a00c0b420"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "offense",
+      "sourceOrder": 1,
+      "sourceName": "Boyd Dowler",
+      "sourcePosition": "SE",
+      "jerseyNumber": "86",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-GB-177f4e0b0a078237",
+          "name": "Boyd Dowler",
+          "position": "WR",
+          "historicalPosition": "WR",
+          "sourceRecord": "177f4e0b0a078237"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "offense",
+      "sourceOrder": 2,
+      "sourceName": "Bob Skoronski",
+      "sourcePosition": "LOT",
+      "jerseyNumber": "76",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-GB-fc952df7d6e5c18f",
+          "name": "Bob Skoronski",
+          "position": "OL",
+          "historicalPosition": "OT",
+          "sourceRecord": "fc952df7d6e5c18f"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "offense",
+      "sourceOrder": 3,
+      "sourceName": "Gale Gillingham",
+      "sourcePosition": "LOG",
+      "jerseyNumber": "68",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-GB-8138f4febd85f3e4",
+          "name": "Gale Gillingham",
+          "position": "OL",
+          "historicalPosition": "G",
+          "sourceRecord": "8138f4febd85f3e4"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "offense",
+      "sourceOrder": 4,
+      "sourceName": "Ken Bowman",
+      "sourcePosition": "C",
+      "jerseyNumber": "57",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-GB-1c768958fb949a64",
+          "name": "Ken Bowman",
+          "position": "OL",
+          "historicalPosition": "C",
+          "sourceRecord": "1c768958fb949a64"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "offense",
+      "sourceOrder": 5,
+      "sourceName": "Jerry Kramer",
+      "sourcePosition": "ROG",
+      "jerseyNumber": "64",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-GB-967831bc8dc0efda",
+          "name": "Jerry Kramer",
+          "position": "OL",
+          "historicalPosition": "G",
+          "sourceRecord": "967831bc8dc0efda"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "offense",
+      "sourceOrder": 6,
+      "sourceName": "Forrest Gregg",
+      "sourcePosition": "ROT",
+      "jerseyNumber": "75",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-GB-bec2add2097abc46",
+          "name": "Forrest Gregg",
+          "position": "OL",
+          "historicalPosition": "OT",
+          "sourceRecord": "bec2add2097abc46"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "offense",
+      "sourceOrder": 7,
+      "sourceName": "Marv Fleming",
+      "sourcePosition": "TE",
+      "jerseyNumber": "81",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-GB-3ad94f22c705cd58",
+          "name": "Marv Fleming",
+          "position": "TE",
+          "historicalPosition": "TE",
+          "sourceRecord": "3ad94f22c705cd58"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "offense",
+      "sourceOrder": 8,
+      "sourceName": "Bart Starr",
+      "sourcePosition": "QB",
+      "jerseyNumber": "15",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-GB-b1734278eae2d1e8",
+          "name": "Bart Starr",
+          "position": "QB",
+          "historicalPosition": "QB",
+          "sourceRecord": "b1734278eae2d1e8"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "offense",
+      "sourceOrder": 9,
+      "sourceName": "Donny Anderson",
+      "sourcePosition": "HB",
+      "jerseyNumber": "44",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-GB-472b867061b82681",
+          "name": "Donny Anderson",
+          "position": "RB",
+          "historicalPosition": "RB",
+          "sourceRecord": "472b867061b82681"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "offense",
+      "sourceOrder": 10,
+      "sourceName": "Ben Wilson",
+      "sourcePosition": "RB",
+      "jerseyNumber": "36",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-GB-3228ef62b6f92f45",
+          "name": "Ben Wilson",
+          "position": "RB",
+          "historicalPosition": "FB",
+          "sourceRecord": "3228ef62b6f92f45"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "offense",
+      "sourceOrder": 11,
+      "sourceName": "Carroll Dale",
+      "sourcePosition": "FL",
+      "jerseyNumber": "84",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-GB-bd7ad606e3d45b18",
+          "name": "Carroll Dale",
+          "position": "WR",
+          "historicalPosition": "WR",
+          "sourceRecord": "bd7ad606e3d45b18"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "defense",
+      "sourceOrder": 1,
+      "sourceName": "Willie Davis",
+      "sourcePosition": "LDE",
+      "jerseyNumber": "87",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-GB-0ed836b2989e711d",
+          "name": "Willie Davis",
+          "position": "DL",
+          "historicalPosition": "DE",
+          "sourceRecord": "0ed836b2989e711d"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "defense",
+      "sourceOrder": 2,
+      "sourceName": "Ron Kostelnik",
+      "sourcePosition": "LDT",
+      "jerseyNumber": "77",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-GB-25986db345c676a7",
+          "name": "Ron Kostelnik",
+          "position": "DL",
+          "historicalPosition": "DT",
+          "sourceRecord": "25986db345c676a7"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "defense",
+      "sourceOrder": 3,
+      "sourceName": "Henry Jordan",
+      "sourcePosition": "RDT",
+      "jerseyNumber": "74",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-GB-e90b7d25f6f697f0",
+          "name": "Henry Jordan",
+          "position": "DL",
+          "historicalPosition": "DT",
+          "sourceRecord": "e90b7d25f6f697f0"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "defense",
+      "sourceOrder": 4,
+      "sourceName": "Lionel Aldridge",
+      "sourcePosition": "RDE",
+      "jerseyNumber": "82",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-GB-7ff4865ee70717f1",
+          "name": "Lionel Aldridge",
+          "position": "DL",
+          "historicalPosition": "DE",
+          "sourceRecord": "7ff4865ee70717f1"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "defense",
+      "sourceOrder": 5,
+      "sourceName": "Dave Robinson",
+      "sourcePosition": "LLB",
+      "jerseyNumber": "89",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-GB-9d369d392d8d331f",
+          "name": "Dave Robinson",
+          "position": "LB",
+          "historicalPosition": "LB",
+          "sourceRecord": "9d369d392d8d331f"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "defense",
+      "sourceOrder": 6,
+      "sourceName": "Ray Nitschke",
+      "sourcePosition": "MLB",
+      "jerseyNumber": "66",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-GB-9ffc7a6ccc2cb880",
+          "name": "Ray Nitschke",
+          "position": "LB",
+          "historicalPosition": "MLB",
+          "sourceRecord": "9ffc7a6ccc2cb880"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "defense",
+      "sourceOrder": 7,
+      "sourceName": "Lee Roy Caffey",
+      "sourcePosition": "RLB",
+      "jerseyNumber": "60",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-GB-54b86458195b261b",
+          "name": "Lee Roy Caffey",
+          "position": "LB",
+          "historicalPosition": "LB",
+          "sourceRecord": "54b86458195b261b"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "defense",
+      "sourceOrder": 8,
+      "sourceName": "Herb Adderley",
+      "sourcePosition": "LCB",
+      "jerseyNumber": "26",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-GB-473e4dc0e014d3f0",
+          "name": "Herb Adderley",
+          "position": "DB",
+          "historicalPosition": "CB",
+          "sourceRecord": "473e4dc0e014d3f0"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "defense",
+      "sourceOrder": 9,
+      "sourceName": "Tom Brown",
+      "sourcePosition": "LS",
+      "jerseyNumber": "40",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-GB-5d0af7d392a31928",
+          "name": "Tom Brown",
+          "position": "DB",
+          "historicalPosition": "DB",
+          "sourceRecord": "5d0af7d392a31928"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "defense",
+      "sourceOrder": 10,
+      "sourceName": "Willie Wood",
+      "sourcePosition": "RS",
+      "jerseyNumber": "24",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-GB-7f2181845052abca",
+          "name": "Willie Wood",
+          "position": "DB",
+          "historicalPosition": "DB",
+          "sourceRecord": "7f2181845052abca"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "GB",
+      "rosterTeamCode": "GB",
+      "unit": "defense",
+      "sourceOrder": 11,
+      "sourceName": "Bob Jeter",
+      "sourcePosition": "RCB",
+      "jerseyNumber": "21",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-GB-4e6ccf230685d3f5",
+          "name": "Bob Jeter",
+          "position": "DB",
+          "historicalPosition": "DB",
+          "sourceRecord": "4e6ccf230685d3f5"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "OAK",
+      "rosterTeamCode": "OAK",
+      "unit": "offense",
+      "sourceOrder": 1,
+      "sourceName": "Bill Miller",
+      "sourcePosition": "SE",
+      "jerseyNumber": "89",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-OAK-9aeb3980ced3dc6f",
+          "name": "Bill Miller",
+          "position": "WR",
+          "historicalPosition": "WR",
+          "sourceRecord": "9aeb3980ced3dc6f"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "OAK",
+      "rosterTeamCode": "OAK",
+      "unit": "offense",
+      "sourceOrder": 2,
+      "sourceName": "Bob Svihus",
+      "sourcePosition": "LOT",
+      "jerseyNumber": "76",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-OAK-cc836b841dc2ef18",
+          "name": "Bob Svihus",
+          "position": "OL",
+          "historicalPosition": "OT",
+          "sourceRecord": "cc836b841dc2ef18"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "OAK",
+      "rosterTeamCode": "OAK",
+      "unit": "offense",
+      "sourceOrder": 3,
+      "sourceName": "Gene Upshaw",
+      "sourcePosition": "LOG",
+      "jerseyNumber": "63",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-OAK-1db5e5d978bbf59b",
+          "name": "Gene Upshaw",
+          "position": "OL",
+          "historicalPosition": "G",
+          "sourceRecord": "1db5e5d978bbf59b"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "OAK",
+      "rosterTeamCode": "OAK",
+      "unit": "offense",
+      "sourceOrder": 4,
+      "sourceName": "Jim Otto",
+      "sourcePosition": "C",
+      "jerseyNumber": "00",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-OAK-d015d59c503af4cc",
+          "name": "Jim Otto",
+          "position": "OL",
+          "historicalPosition": "C",
+          "sourceRecord": "d015d59c503af4cc"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "OAK",
+      "rosterTeamCode": "OAK",
+      "unit": "offense",
+      "sourceOrder": 5,
+      "sourceName": "Wayne Hawkins",
+      "sourcePosition": "ROG",
+      "jerseyNumber": "65",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-OAK-2ae434b88b6d8093",
+          "name": "Wayne Hawkins",
+          "position": "OL",
+          "historicalPosition": "G",
+          "sourceRecord": "2ae434b88b6d8093"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "OAK",
+      "rosterTeamCode": "OAK",
+      "unit": "offense",
+      "sourceOrder": 6,
+      "sourceName": "Harry Schuh",
+      "sourcePosition": "ROT",
+      "jerseyNumber": "79",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-OAK-18d4d071a5bfa380",
+          "name": "Harry Schuh",
+          "position": "OL",
+          "historicalPosition": "OT",
+          "sourceRecord": "18d4d071a5bfa380"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "OAK",
+      "rosterTeamCode": "OAK",
+      "unit": "offense",
+      "sourceOrder": 7,
+      "sourceName": "Billy Cannon",
+      "sourcePosition": "TE",
+      "jerseyNumber": "33",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-OAK-21a4a81c12e7ea56",
+          "name": "Billy Cannon",
+          "position": "TE",
+          "historicalPosition": "TE",
+          "sourceRecord": "21a4a81c12e7ea56"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "OAK",
+      "rosterTeamCode": "OAK",
+      "unit": "offense",
+      "sourceOrder": 8,
+      "sourceName": "Daryle Lamonica",
+      "sourcePosition": "QB",
+      "jerseyNumber": "3",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-OAK-6997edba9f8b8f85",
+          "name": "Daryle Lamonica",
+          "position": "QB",
+          "historicalPosition": "QB",
+          "sourceRecord": "6997edba9f8b8f85"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "OAK",
+      "rosterTeamCode": "OAK",
+      "unit": "offense",
+      "sourceOrder": 9,
+      "sourceName": "Pete Banaszak",
+      "sourcePosition": "HB",
+      "jerseyNumber": "40",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-OAK-8cd8a4bc9a9ab508",
+          "name": "Pete Banaszak",
+          "position": "RB",
+          "historicalPosition": "RB",
+          "sourceRecord": "8cd8a4bc9a9ab508"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "OAK",
+      "rosterTeamCode": "OAK",
+      "unit": "offense",
+      "sourceOrder": 10,
+      "sourceName": "Fred Biletnikoff",
+      "sourcePosition": "FL",
+      "jerseyNumber": "25",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-OAK-62ca53787fdc40b4",
+          "name": "Fred Biletnikoff",
+          "position": "WR",
+          "historicalPosition": "WR",
+          "sourceRecord": "62ca53787fdc40b4"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "OAK",
+      "rosterTeamCode": "OAK",
+      "unit": "offense",
+      "sourceOrder": 11,
+      "sourceName": "Hewritt Dixon",
+      "sourcePosition": "FB",
+      "jerseyNumber": "35",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-OAK-c122190d284f8a8c",
+          "name": "Hewritt Dixon",
+          "position": "RB",
+          "historicalPosition": "RB",
+          "sourceRecord": "c122190d284f8a8c"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "OAK",
+      "rosterTeamCode": "OAK",
+      "unit": "defense",
+      "sourceOrder": 1,
+      "sourceName": "Ike Lassiter",
+      "sourcePosition": "LDE",
+      "jerseyNumber": "77",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-OAK-1797cdac9349271f",
+          "name": "Ike Lassiter",
+          "position": "DL",
+          "historicalPosition": "DE",
+          "sourceRecord": "1797cdac9349271f"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "OAK",
+      "rosterTeamCode": "OAK",
+      "unit": "defense",
+      "sourceOrder": 2,
+      "sourceName": "Danny Birdwell",
+      "sourcePosition": "LDT",
+      "jerseyNumber": "53",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "OAK",
+      "rosterTeamCode": "OAK",
+      "unit": "defense",
+      "sourceOrder": 3,
+      "sourceName": "Tom Keating",
+      "sourcePosition": "RDT",
+      "jerseyNumber": "74",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-OAK-8c2bd5fe87f3ae24",
+          "name": "Tom Keating",
+          "position": "DL",
+          "historicalPosition": "DT",
+          "sourceRecord": "8c2bd5fe87f3ae24"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "OAK",
+      "rosterTeamCode": "OAK",
+      "unit": "defense",
+      "sourceOrder": 4,
+      "sourceName": "Ben Davidson",
+      "sourcePosition": "RDE",
+      "jerseyNumber": "83",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-OAK-652c88d28e7a753d",
+          "name": "Ben Davidson",
+          "position": "DL",
+          "historicalPosition": "DE",
+          "sourceRecord": "652c88d28e7a753d"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "OAK",
+      "rosterTeamCode": "OAK",
+      "unit": "defense",
+      "sourceOrder": 5,
+      "sourceName": "Bill Laskey",
+      "sourcePosition": "LLB",
+      "jerseyNumber": "42",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-OAK-a2aa228619132b47",
+          "name": "Bill Laskey",
+          "position": "LB",
+          "historicalPosition": "LB",
+          "sourceRecord": "a2aa228619132b47"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "OAK",
+      "rosterTeamCode": "OAK",
+      "unit": "defense",
+      "sourceOrder": 6,
+      "sourceName": "Dan Conners",
+      "sourcePosition": "MLB",
+      "jerseyNumber": "55",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-OAK-83cfc863c4508db8",
+          "name": "Dan Conners",
+          "position": "LB",
+          "historicalPosition": "LB",
+          "sourceRecord": "83cfc863c4508db8"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "OAK",
+      "rosterTeamCode": "OAK",
+      "unit": "defense",
+      "sourceOrder": 7,
+      "sourceName": "Gus Otto",
+      "sourcePosition": "RLB",
+      "jerseyNumber": "34",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-OAK-28424129476ec6fe",
+          "name": "Gus Otto",
+          "position": "LB",
+          "historicalPosition": "LB",
+          "sourceRecord": "28424129476ec6fe"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "OAK",
+      "rosterTeamCode": "OAK",
+      "unit": "defense",
+      "sourceOrder": 8,
+      "sourceName": "Kent McCloughan",
+      "sourcePosition": "LCB",
+      "jerseyNumber": "47",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-OAK-44f0c0039f3b0f7a",
+          "name": "Kent McCloughan",
+          "position": "DB",
+          "historicalPosition": "DB",
+          "sourceRecord": "44f0c0039f3b0f7a"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "OAK",
+      "rosterTeamCode": "OAK",
+      "unit": "defense",
+      "sourceOrder": 9,
+      "sourceName": "Warren Powers",
+      "sourcePosition": "LS",
+      "jerseyNumber": "20",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-OAK-90320679014e170f",
+          "name": "Warren Powers",
+          "position": "DB",
+          "historicalPosition": "DB",
+          "sourceRecord": "90320679014e170f"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "OAK",
+      "rosterTeamCode": "OAK",
+      "unit": "defense",
+      "sourceOrder": 10,
+      "sourceName": "Howie Williams",
+      "sourcePosition": "RS",
+      "jerseyNumber": "29",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-OAK-97b9bae2fa3cf5f6",
+          "name": "Howie Williams",
+          "position": "DB",
+          "historicalPosition": "DB",
+          "sourceRecord": "97b9bae2fa3cf5f6"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 2,
+      "season": 1967,
+      "gameId": "early-1968-01-14-OAK-GB",
+      "team": "OAK",
+      "rosterTeamCode": "OAK",
+      "unit": "defense",
+      "sourceOrder": 11,
+      "sourceName": "Willie Brown",
+      "sourcePosition": "RCB",
+      "jerseyNumber": "24",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1967-OAK-245267772d73d02d",
+          "name": "Willie Brown",
+          "position": "DB",
+          "historicalPosition": "CB",
+          "sourceRecord": "245267772d73d02d"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "NYJ",
+      "rosterTeamCode": "NYJ",
+      "unit": "offense",
+      "sourceOrder": 1,
+      "sourceName": "George Sauer",
+      "sourcePosition": "SE",
+      "jerseyNumber": "83",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1968-NYJ-412d109459cae2b8",
+          "name": "George Sauer",
+          "position": "WR",
+          "historicalPosition": "WR",
+          "sourceRecord": "412d109459cae2b8"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "NYJ",
+      "rosterTeamCode": "NYJ",
+      "unit": "offense",
+      "sourceOrder": 2,
+      "sourceName": "Winston Hill",
+      "sourcePosition": "LOT",
+      "jerseyNumber": "75",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1968-NYJ-469a04a67656b37b",
+          "name": "Winston Hill",
+          "position": "OL",
+          "historicalPosition": "OT",
+          "sourceRecord": "469a04a67656b37b"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "NYJ",
+      "rosterTeamCode": "NYJ",
+      "unit": "offense",
+      "sourceOrder": 3,
+      "sourceName": "Bob Talamini",
+      "sourcePosition": "LOG",
+      "jerseyNumber": "61",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1968-NYJ-38c2c25c0bd17026",
+          "name": "Bob Talamini",
+          "position": "OL",
+          "historicalPosition": "G",
+          "sourceRecord": "38c2c25c0bd17026"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "NYJ",
+      "rosterTeamCode": "NYJ",
+      "unit": "offense",
+      "sourceOrder": 4,
+      "sourceName": "John Schmitt",
+      "sourcePosition": "C",
+      "jerseyNumber": "52",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1968-NYJ-686b828f67345299",
+          "name": "John Schmitt",
+          "position": "OL",
+          "historicalPosition": "C",
+          "sourceRecord": "686b828f67345299"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "NYJ",
+      "rosterTeamCode": "NYJ",
+      "unit": "offense",
+      "sourceOrder": 5,
+      "sourceName": "Randy Rasmussen",
+      "sourcePosition": "ROG",
+      "jerseyNumber": "66",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1968-NYJ-497923f598b1b8e1",
+          "name": "Randy Rasmussen",
+          "position": "OL",
+          "historicalPosition": "G",
+          "sourceRecord": "497923f598b1b8e1"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "NYJ",
+      "rosterTeamCode": "NYJ",
+      "unit": "offense",
+      "sourceOrder": 6,
+      "sourceName": "Dave Herman",
+      "sourcePosition": "ROT",
+      "jerseyNumber": "67",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1968-NYJ-58674804f14c29bc",
+          "name": "Dave Herman",
+          "position": "OL",
+          "historicalPosition": "G",
+          "sourceRecord": "58674804f14c29bc"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "NYJ",
+      "rosterTeamCode": "NYJ",
+      "unit": "offense",
+      "sourceOrder": 7,
+      "sourceName": "Pete Lammons",
+      "sourcePosition": "TE",
+      "jerseyNumber": "87",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1968-NYJ-6218ed60a3f77496",
+          "name": "Pete Lammons",
+          "position": "TE",
+          "historicalPosition": "TE",
+          "sourceRecord": "6218ed60a3f77496"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "NYJ",
+      "rosterTeamCode": "NYJ",
+      "unit": "offense",
+      "sourceOrder": 8,
+      "sourceName": "Joe Namath",
+      "sourcePosition": "QB",
+      "jerseyNumber": "12",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1968-NYJ-7d0dc6d4682282d8",
+          "name": "Joe Namath",
+          "position": "QB",
+          "historicalPosition": "QB",
+          "sourceRecord": "7d0dc6d4682282d8"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "NYJ",
+      "rosterTeamCode": "NYJ",
+      "unit": "offense",
+      "sourceOrder": 9,
+      "sourceName": "Emerson Boozer",
+      "sourcePosition": "RB",
+      "jerseyNumber": "32",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1968-NYJ-ef5ee7040375d470",
+          "name": "Emerson Boozer",
+          "position": "RB",
+          "historicalPosition": "RB",
+          "sourceRecord": "ef5ee7040375d470"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "NYJ",
+      "rosterTeamCode": "NYJ",
+      "unit": "offense",
+      "sourceOrder": 10,
+      "sourceName": "Matt Snell",
+      "sourcePosition": "RB",
+      "jerseyNumber": "41",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1968-NYJ-541dd890f9a13a26",
+          "name": "Matt Snell",
+          "position": "RB",
+          "historicalPosition": "RB",
+          "sourceRecord": "541dd890f9a13a26"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "NYJ",
+      "rosterTeamCode": "NYJ",
+      "unit": "offense",
+      "sourceOrder": 11,
+      "sourceName": "Don Maynard",
+      "sourcePosition": "FL",
+      "jerseyNumber": "13",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1968-NYJ-1de39a99163cec63",
+          "name": "Don Maynard",
+          "position": "WR",
+          "historicalPosition": "WR",
+          "sourceRecord": "1de39a99163cec63"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "NYJ",
+      "rosterTeamCode": "NYJ",
+      "unit": "defense",
+      "sourceOrder": 1,
+      "sourceName": "Gerry Philbin",
+      "sourcePosition": "LDE",
+      "jerseyNumber": "81",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1968-NYJ-9852b0a782f28e44",
+          "name": "Gerry Philbin",
+          "position": "DL",
+          "historicalPosition": "DE",
+          "sourceRecord": "9852b0a782f28e44"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "NYJ",
+      "rosterTeamCode": "NYJ",
+      "unit": "defense",
+      "sourceOrder": 2,
+      "sourceName": "Paul Rochester",
+      "sourcePosition": "LDT",
+      "jerseyNumber": "72",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1968-NYJ-c189da13472634c1",
+          "name": "Paul Rochester",
+          "position": "DL",
+          "historicalPosition": "DT",
+          "sourceRecord": "c189da13472634c1"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "NYJ",
+      "rosterTeamCode": "NYJ",
+      "unit": "defense",
+      "sourceOrder": 3,
+      "sourceName": "John Elliott",
+      "sourcePosition": "RDT",
+      "jerseyNumber": "80",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1968-NYJ-a6e8a30de57897c9",
+          "name": "John Elliott",
+          "position": "DL",
+          "historicalPosition": "DT",
+          "sourceRecord": "a6e8a30de57897c9"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "NYJ",
+      "rosterTeamCode": "NYJ",
+      "unit": "defense",
+      "sourceOrder": 4,
+      "sourceName": "Verlon Biggs",
+      "sourcePosition": "RDE",
+      "jerseyNumber": "86",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1968-NYJ-fd90a659a94cc2fe",
+          "name": "Verlon Biggs",
+          "position": "DL",
+          "historicalPosition": "DE",
+          "sourceRecord": "fd90a659a94cc2fe"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "NYJ",
+      "rosterTeamCode": "NYJ",
+      "unit": "defense",
+      "sourceOrder": 5,
+      "sourceName": "Ralph Baker",
+      "sourcePosition": "LLB",
+      "jerseyNumber": "51",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1968-NYJ-bf1913cc1d48c0ef",
+          "name": "Ralph Baker",
+          "position": "LB",
+          "historicalPosition": "OLB",
+          "sourceRecord": "bf1913cc1d48c0ef"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "NYJ",
+      "rosterTeamCode": "NYJ",
+      "unit": "defense",
+      "sourceOrder": 6,
+      "sourceName": "Al Atkinson",
+      "sourcePosition": "MLB",
+      "jerseyNumber": "62",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1968-NYJ-df0f11ee9386f099",
+          "name": "Al Atkinson",
+          "position": "LB",
+          "historicalPosition": "MLB",
+          "sourceRecord": "df0f11ee9386f099"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "NYJ",
+      "rosterTeamCode": "NYJ",
+      "unit": "defense",
+      "sourceOrder": 7,
+      "sourceName": "Larry Grantham",
+      "sourcePosition": "RLB",
+      "jerseyNumber": "60",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1968-NYJ-95897f0c34f1a31e",
+          "name": "Larry Grantham",
+          "position": "LB",
+          "historicalPosition": "OLB",
+          "sourceRecord": "95897f0c34f1a31e"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "NYJ",
+      "rosterTeamCode": "NYJ",
+      "unit": "defense",
+      "sourceOrder": 8,
+      "sourceName": "Johnny Sample",
+      "sourcePosition": "LCB",
+      "jerseyNumber": "24",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1968-NYJ-08bcadba0cfa1ed3",
+          "name": "Johnny Sample",
+          "position": "DB",
+          "historicalPosition": "CB",
+          "sourceRecord": "08bcadba0cfa1ed3"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "NYJ",
+      "rosterTeamCode": "NYJ",
+      "unit": "defense",
+      "sourceOrder": 9,
+      "sourceName": "Jim Hudson",
+      "sourcePosition": "LS",
+      "jerseyNumber": "22",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1968-NYJ-a58d8302e0553cdb",
+          "name": "Jim Hudson",
+          "position": "DB",
+          "historicalPosition": "SAF",
+          "sourceRecord": "a58d8302e0553cdb"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "NYJ",
+      "rosterTeamCode": "NYJ",
+      "unit": "defense",
+      "sourceOrder": 10,
+      "sourceName": "Bill Baird",
+      "sourcePosition": "RS",
+      "jerseyNumber": "46",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1968-NYJ-db2c33e657d4394b",
+          "name": "Bill Baird",
+          "position": "DB",
+          "historicalPosition": "SAF",
+          "sourceRecord": "db2c33e657d4394b"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "NYJ",
+      "rosterTeamCode": "NYJ",
+      "unit": "defense",
+      "sourceOrder": 11,
+      "sourceName": "Randy Beverly",
+      "sourcePosition": "RCB",
+      "jerseyNumber": "42",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1968-NYJ-c29b5d134741e141",
+          "name": "Randy Beverly",
+          "position": "DB",
+          "historicalPosition": "CB",
+          "sourceRecord": "c29b5d134741e141"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "BAL_COLTS",
+      "rosterTeamCode": "IND",
+      "unit": "offense",
+      "sourceOrder": 1,
+      "sourceName": "Jimmy Orr",
+      "sourcePosition": "SE",
+      "jerseyNumber": "28",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "BAL_COLTS",
+      "rosterTeamCode": "IND",
+      "unit": "offense",
+      "sourceOrder": 2,
+      "sourceName": "Bob Vogel",
+      "sourcePosition": "LOT",
+      "jerseyNumber": "72",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "BAL_COLTS",
+      "rosterTeamCode": "IND",
+      "unit": "offense",
+      "sourceOrder": 3,
+      "sourceName": "Glenn Ressler",
+      "sourcePosition": "LOG",
+      "jerseyNumber": "62",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "BAL_COLTS",
+      "rosterTeamCode": "IND",
+      "unit": "offense",
+      "sourceOrder": 4,
+      "sourceName": "Bill Curry",
+      "sourcePosition": "C",
+      "jerseyNumber": "50",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "BAL_COLTS",
+      "rosterTeamCode": "IND",
+      "unit": "offense",
+      "sourceOrder": 5,
+      "sourceName": "Dan Sullivan",
+      "sourcePosition": "ROG",
+      "jerseyNumber": "71",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "BAL_COLTS",
+      "rosterTeamCode": "IND",
+      "unit": "offense",
+      "sourceOrder": 6,
+      "sourceName": "Sam Ball",
+      "sourcePosition": "ROT",
+      "jerseyNumber": "73",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "BAL_COLTS",
+      "rosterTeamCode": "IND",
+      "unit": "offense",
+      "sourceOrder": 7,
+      "sourceName": "John Mackey",
+      "sourcePosition": "TE",
+      "jerseyNumber": "88",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "BAL_COLTS",
+      "rosterTeamCode": "IND",
+      "unit": "offense",
+      "sourceOrder": 8,
+      "sourceName": "Earl Morrall",
+      "sourcePosition": "QB",
+      "jerseyNumber": "15",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "BAL_COLTS",
+      "rosterTeamCode": "IND",
+      "unit": "offense",
+      "sourceOrder": 9,
+      "sourceName": "Jerry Hill",
+      "sourcePosition": "RB",
+      "jerseyNumber": "45",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "BAL_COLTS",
+      "rosterTeamCode": "IND",
+      "unit": "offense",
+      "sourceOrder": 10,
+      "sourceName": "Tom Matte",
+      "sourcePosition": "RB",
+      "jerseyNumber": "41",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "BAL_COLTS",
+      "rosterTeamCode": "IND",
+      "unit": "offense",
+      "sourceOrder": 11,
+      "sourceName": "Willie Richardson",
+      "sourcePosition": "FL",
+      "jerseyNumber": "87",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "BAL_COLTS",
+      "rosterTeamCode": "IND",
+      "unit": "defense",
+      "sourceOrder": 1,
+      "sourceName": "Bubba Smith",
+      "sourcePosition": "LDE",
+      "jerseyNumber": "78",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "BAL_COLTS",
+      "rosterTeamCode": "IND",
+      "unit": "defense",
+      "sourceOrder": 2,
+      "sourceName": "Billy Ray Smith",
+      "sourcePosition": "LDT",
+      "jerseyNumber": "74",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "BAL_COLTS",
+      "rosterTeamCode": "IND",
+      "unit": "defense",
+      "sourceOrder": 3,
+      "sourceName": "Fred Miller",
+      "sourcePosition": "RDT",
+      "jerseyNumber": "76",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "BAL_COLTS",
+      "rosterTeamCode": "IND",
+      "unit": "defense",
+      "sourceOrder": 4,
+      "sourceName": "Ordell Braase",
+      "sourcePosition": "RDE",
+      "jerseyNumber": "81",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "BAL_COLTS",
+      "rosterTeamCode": "IND",
+      "unit": "defense",
+      "sourceOrder": 5,
+      "sourceName": "Mike Curtis",
+      "sourcePosition": "LLB",
+      "jerseyNumber": "32",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "BAL_COLTS",
+      "rosterTeamCode": "IND",
+      "unit": "defense",
+      "sourceOrder": 6,
+      "sourceName": "Dennis Gaubatz",
+      "sourcePosition": "MLB",
+      "jerseyNumber": "53",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "BAL_COLTS",
+      "rosterTeamCode": "IND",
+      "unit": "defense",
+      "sourceOrder": 7,
+      "sourceName": "Don Shinnick",
+      "sourcePosition": "RLB",
+      "jerseyNumber": "66",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "BAL_COLTS",
+      "rosterTeamCode": "IND",
+      "unit": "defense",
+      "sourceOrder": 8,
+      "sourceName": "Bobby Boyd",
+      "sourcePosition": "LCB",
+      "jerseyNumber": "40",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "BAL_COLTS",
+      "rosterTeamCode": "IND",
+      "unit": "defense",
+      "sourceOrder": 9,
+      "sourceName": "Jerry Logan",
+      "sourcePosition": "LS",
+      "jerseyNumber": "20",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "BAL_COLTS",
+      "rosterTeamCode": "IND",
+      "unit": "defense",
+      "sourceOrder": 10,
+      "sourceName": "Rick Volk",
+      "sourcePosition": "RS",
+      "jerseyNumber": "21",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 3,
+      "season": 1968,
+      "gameId": "early-1969-01-12-NYJ-IND",
+      "team": "BAL_COLTS",
+      "rosterTeamCode": "IND",
+      "unit": "defense",
+      "sourceOrder": 11,
+      "sourceName": "Lenny Lyles",
+      "sourcePosition": "RCB",
+      "jerseyNumber": "43",
+      "matchStatus": "unmatched",
+      "rosterCandidates": [],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "MIN",
+      "rosterTeamCode": "MIN",
+      "unit": "offense",
+      "sourceOrder": 1,
+      "sourceName": "John Henderson",
+      "sourcePosition": "WR",
+      "jerseyNumber": "80",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-MIN-44526d10dea8068d",
+          "name": "John Henderson",
+          "position": "WR",
+          "historicalPosition": "WR",
+          "sourceRecord": "44526d10dea8068d"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "MIN",
+      "rosterTeamCode": "MIN",
+      "unit": "offense",
+      "sourceOrder": 2,
+      "sourceName": "Gene Washington",
+      "sourcePosition": "WR",
+      "jerseyNumber": "84",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-MIN-7df9931494de6e71",
+          "name": "Gene Washington",
+          "position": "WR",
+          "historicalPosition": "WR",
+          "sourceRecord": "7df9931494de6e71"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "MIN",
+      "rosterTeamCode": "MIN",
+      "unit": "offense",
+      "sourceOrder": 3,
+      "sourceName": "Grady Alderman",
+      "sourcePosition": "LOT",
+      "jerseyNumber": "67",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-MIN-74da98985878bf3d",
+          "name": "Grady Alderman",
+          "position": "OL",
+          "historicalPosition": "OT",
+          "sourceRecord": "74da98985878bf3d"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "MIN",
+      "rosterTeamCode": "MIN",
+      "unit": "offense",
+      "sourceOrder": 4,
+      "sourceName": "Jim Vellone",
+      "sourcePosition": "LOG",
+      "jerseyNumber": "63",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-MIN-fbca306186dd70fa",
+          "name": "Jim Vellone",
+          "position": "OL",
+          "historicalPosition": "G",
+          "sourceRecord": "fbca306186dd70fa"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "MIN",
+      "rosterTeamCode": "MIN",
+      "unit": "offense",
+      "sourceOrder": 5,
+      "sourceName": "Mick Tingelhoff",
+      "sourcePosition": "C",
+      "jerseyNumber": "53",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-MIN-3e7435b34aac3f78",
+          "name": "Mick Tingelhoff",
+          "position": "OL",
+          "historicalPosition": "C",
+          "sourceRecord": "3e7435b34aac3f78"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "MIN",
+      "rosterTeamCode": "MIN",
+      "unit": "offense",
+      "sourceOrder": 6,
+      "sourceName": "Milt Sunde",
+      "sourcePosition": "ROG",
+      "jerseyNumber": "64",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-MIN-fbd508c179804d9f",
+          "name": "Milt Sunde",
+          "position": "OL",
+          "historicalPosition": "G",
+          "sourceRecord": "fbd508c179804d9f"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "MIN",
+      "rosterTeamCode": "MIN",
+      "unit": "offense",
+      "sourceOrder": 7,
+      "sourceName": "Ron Yary",
+      "sourcePosition": "ROT",
+      "jerseyNumber": "73",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-MIN-f34917e4e78b9104",
+          "name": "Ron Yary",
+          "position": "OL",
+          "historicalPosition": "OT",
+          "sourceRecord": "f34917e4e78b9104"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "MIN",
+      "rosterTeamCode": "MIN",
+      "unit": "offense",
+      "sourceOrder": 8,
+      "sourceName": "John Beasley",
+      "sourcePosition": "TE",
+      "jerseyNumber": "87",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-MIN-208ab4075dc90655",
+          "name": "John Beasley",
+          "position": "TE",
+          "historicalPosition": "TE",
+          "sourceRecord": "208ab4075dc90655"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "MIN",
+      "rosterTeamCode": "MIN",
+      "unit": "offense",
+      "sourceOrder": 9,
+      "sourceName": "Joe Kapp",
+      "sourcePosition": "QB",
+      "jerseyNumber": "11",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-MIN-31d60195208a1604",
+          "name": "Joe Kapp",
+          "position": "QB",
+          "historicalPosition": "QB",
+          "sourceRecord": "31d60195208a1604"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "MIN",
+      "rosterTeamCode": "MIN",
+      "unit": "offense",
+      "sourceOrder": 10,
+      "sourceName": "Bill Brown",
+      "sourcePosition": "RB",
+      "jerseyNumber": "30",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-MIN-9cb564f542936949",
+          "name": "Bill Brown",
+          "position": "RB",
+          "historicalPosition": "RB",
+          "sourceRecord": "9cb564f542936949"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "MIN",
+      "rosterTeamCode": "MIN",
+      "unit": "offense",
+      "sourceOrder": 11,
+      "sourceName": "Dave Osborn",
+      "sourcePosition": "RB",
+      "jerseyNumber": "41",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-MIN-31f1fb67e4509bc5",
+          "name": "Dave Osborn",
+          "position": "RB",
+          "historicalPosition": "RB",
+          "sourceRecord": "31f1fb67e4509bc5"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "MIN",
+      "rosterTeamCode": "MIN",
+      "unit": "defense",
+      "sourceOrder": 1,
+      "sourceName": "Carl Eller",
+      "sourcePosition": "LDE",
+      "jerseyNumber": "81",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-MIN-c387179854c9c22a",
+          "name": "Carl Eller",
+          "position": "DL",
+          "historicalPosition": "DE",
+          "sourceRecord": "c387179854c9c22a"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "MIN",
+      "rosterTeamCode": "MIN",
+      "unit": "defense",
+      "sourceOrder": 2,
+      "sourceName": "Gary Larsen",
+      "sourcePosition": "LDT",
+      "jerseyNumber": "77",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-MIN-f4a60afa96b8f278",
+          "name": "Gary Larsen",
+          "position": "DL",
+          "historicalPosition": "DT",
+          "sourceRecord": "f4a60afa96b8f278"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "MIN",
+      "rosterTeamCode": "MIN",
+      "unit": "defense",
+      "sourceOrder": 3,
+      "sourceName": "Alan Page",
+      "sourcePosition": "RDT",
+      "jerseyNumber": "88",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-MIN-124df5481511de1e",
+          "name": "Alan Page",
+          "position": "DL",
+          "historicalPosition": "DT",
+          "sourceRecord": "124df5481511de1e"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "MIN",
+      "rosterTeamCode": "MIN",
+      "unit": "defense",
+      "sourceOrder": 4,
+      "sourceName": "Jim Marshall",
+      "sourcePosition": "RDE",
+      "jerseyNumber": "70",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-MIN-3dfa87f98dfa3524",
+          "name": "Jim Marshall",
+          "position": "DL",
+          "historicalPosition": "DE",
+          "sourceRecord": "3dfa87f98dfa3524"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "MIN",
+      "rosterTeamCode": "MIN",
+      "unit": "defense",
+      "sourceOrder": 5,
+      "sourceName": "Roy Winston",
+      "sourcePosition": "LLB",
+      "jerseyNumber": "60",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-MIN-0437b4732f586a27",
+          "name": "Roy Winston",
+          "position": "LB",
+          "historicalPosition": "LB",
+          "sourceRecord": "0437b4732f586a27"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "MIN",
+      "rosterTeamCode": "MIN",
+      "unit": "defense",
+      "sourceOrder": 6,
+      "sourceName": "Lonnie Warwick",
+      "sourcePosition": "MLB",
+      "jerseyNumber": "59",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-MIN-2b1899465fa3dd4b",
+          "name": "Lonnie Warwick",
+          "position": "LB",
+          "historicalPosition": "LB",
+          "sourceRecord": "2b1899465fa3dd4b"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "MIN",
+      "rosterTeamCode": "MIN",
+      "unit": "defense",
+      "sourceOrder": 7,
+      "sourceName": "Wally Hilgenberg",
+      "sourcePosition": "RLB",
+      "jerseyNumber": "58",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-MIN-4aab3f59b40e8623",
+          "name": "Wally Hilgenberg",
+          "position": "LB",
+          "historicalPosition": "LB",
+          "sourceRecord": "4aab3f59b40e8623"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "MIN",
+      "rosterTeamCode": "MIN",
+      "unit": "defense",
+      "sourceOrder": 8,
+      "sourceName": "Earsell Mackbee",
+      "sourcePosition": "LCB",
+      "jerseyNumber": "46",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-MIN-1786db87c42250b4",
+          "name": "Earsell Mackbee",
+          "position": "DB",
+          "historicalPosition": "DB",
+          "sourceRecord": "1786db87c42250b4"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "MIN",
+      "rosterTeamCode": "MIN",
+      "unit": "defense",
+      "sourceOrder": 9,
+      "sourceName": "Karl Kassulke",
+      "sourcePosition": "LS",
+      "jerseyNumber": "29",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-MIN-d3a7f2c8cb395e7c",
+          "name": "Karl Kassulke",
+          "position": "DB",
+          "historicalPosition": "DB",
+          "sourceRecord": "d3a7f2c8cb395e7c"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "MIN",
+      "rosterTeamCode": "MIN",
+      "unit": "defense",
+      "sourceOrder": 10,
+      "sourceName": "Paul Krause",
+      "sourcePosition": "RS",
+      "jerseyNumber": "22",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-MIN-087dcce19f31986f",
+          "name": "Paul Krause",
+          "position": "DB",
+          "historicalPosition": "DB",
+          "sourceRecord": "087dcce19f31986f"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "MIN",
+      "rosterTeamCode": "MIN",
+      "unit": "defense",
+      "sourceOrder": 11,
+      "sourceName": "Ed Sharockman",
+      "sourcePosition": "RCB",
+      "jerseyNumber": "45",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-MIN-d7c07c7ad337de19",
+          "name": "Ed Sharockman",
+          "position": "DB",
+          "historicalPosition": "DB",
+          "sourceRecord": "d7c07c7ad337de19"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "offense",
+      "sourceOrder": 1,
+      "sourceName": "Frank Pitts",
+      "sourcePosition": "WR",
+      "jerseyNumber": "25",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-KC-92e2d28e98619249",
+          "name": "Frank Pitts",
+          "position": "WR",
+          "historicalPosition": "WR",
+          "sourceRecord": "92e2d28e98619249"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "offense",
+      "sourceOrder": 2,
+      "sourceName": "Otis Taylor",
+      "sourcePosition": "WR",
+      "jerseyNumber": "89",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-KC-1674896641a6a5de",
+          "name": "Otis Taylor",
+          "position": "WR",
+          "historicalPosition": "WR",
+          "sourceRecord": "1674896641a6a5de"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "offense",
+      "sourceOrder": 3,
+      "sourceName": "Jim Tyrer",
+      "sourcePosition": "LOT",
+      "jerseyNumber": "77",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-KC-4afb512647669392",
+          "name": "Jim Tyrer",
+          "position": "OL",
+          "historicalPosition": "OT",
+          "sourceRecord": "4afb512647669392"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "offense",
+      "sourceOrder": 4,
+      "sourceName": "Ed Budde",
+      "sourcePosition": "LOG",
+      "jerseyNumber": "71",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-KC-e8de5fd4870178a4",
+          "name": "Ed Budde",
+          "position": "OL",
+          "historicalPosition": "G",
+          "sourceRecord": "e8de5fd4870178a4"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "offense",
+      "sourceOrder": 5,
+      "sourceName": "E.J. Holub",
+      "sourcePosition": "C",
+      "jerseyNumber": "55",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-KC-58e6dc2e8ec9aaae",
+          "name": "E.J. Holub",
+          "position": "OL",
+          "historicalPosition": "C",
+          "sourceRecord": "58e6dc2e8ec9aaae"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "offense",
+      "sourceOrder": 6,
+      "sourceName": "Mo Moorman",
+      "sourcePosition": "ROG",
+      "jerseyNumber": "76",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-KC-9e48315e4ecbc0f5",
+          "name": "Mo Moorman",
+          "position": "OL",
+          "historicalPosition": "G",
+          "sourceRecord": "9e48315e4ecbc0f5"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "offense",
+      "sourceOrder": 7,
+      "sourceName": "Dave Hill",
+      "sourcePosition": "ROT",
+      "jerseyNumber": "73",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-KC-ec106512b0af8a6e",
+          "name": "Dave Hill",
+          "position": "OL",
+          "historicalPosition": "OT",
+          "sourceRecord": "ec106512b0af8a6e"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "offense",
+      "sourceOrder": 8,
+      "sourceName": "Fred Arbanas",
+      "sourcePosition": "TE",
+      "jerseyNumber": "84",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-KC-ec9267ecd37d0c4e",
+          "name": "Fred Arbanas",
+          "position": "TE",
+          "historicalPosition": "TE",
+          "sourceRecord": "ec9267ecd37d0c4e"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "offense",
+      "sourceOrder": 9,
+      "sourceName": "Len Dawson",
+      "sourcePosition": "QB",
+      "jerseyNumber": "16",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-KC-e530a7f92883b716",
+          "name": "Len Dawson",
+          "position": "QB",
+          "historicalPosition": "QB",
+          "sourceRecord": "e530a7f92883b716"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "offense",
+      "sourceOrder": 10,
+      "sourceName": "Mike Garrett",
+      "sourcePosition": "RB",
+      "jerseyNumber": "21",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-KC-1caf3dd0e089aed3",
+          "name": "Mike Garrett",
+          "position": "RB",
+          "historicalPosition": "RB",
+          "sourceRecord": "1caf3dd0e089aed3"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "offense",
+      "sourceOrder": 11,
+      "sourceName": "Robert Holmes",
+      "sourcePosition": "RB",
+      "jerseyNumber": "45",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-KC-36756ecc09dd6cb9",
+          "name": "Robert Holmes",
+          "position": "RB",
+          "historicalPosition": "RB",
+          "sourceRecord": "36756ecc09dd6cb9"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "defense",
+      "sourceOrder": 1,
+      "sourceName": "Jerry Mays",
+      "sourcePosition": "LDE",
+      "jerseyNumber": "75",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-KC-40564d9a8473fbb0",
+          "name": "Jerry Mays",
+          "position": "DL",
+          "historicalPosition": "DE",
+          "sourceRecord": "40564d9a8473fbb0"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "defense",
+      "sourceOrder": 2,
+      "sourceName": "Curley Culp",
+      "sourcePosition": "LDT",
+      "jerseyNumber": "61",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-KC-de8904ba96e94c2d",
+          "name": "Curley Culp",
+          "position": "DL",
+          "historicalPosition": "DT",
+          "sourceRecord": "de8904ba96e94c2d"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "defense",
+      "sourceOrder": 3,
+      "sourceName": "Buck Buchanan",
+      "sourcePosition": "RDT",
+      "jerseyNumber": "86",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-KC-eaf23df6e51fecdd",
+          "name": "Buck Buchanan",
+          "position": "DL",
+          "historicalPosition": "DT",
+          "sourceRecord": "eaf23df6e51fecdd"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "defense",
+      "sourceOrder": 4,
+      "sourceName": "Aaron Brown",
+      "sourcePosition": "RDE",
+      "jerseyNumber": "87",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-KC-88a7647732b45a46",
+          "name": "Aaron Brown",
+          "position": "DL",
+          "historicalPosition": "DE",
+          "sourceRecord": "88a7647732b45a46"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "defense",
+      "sourceOrder": 5,
+      "sourceName": "Bobby Bell",
+      "sourcePosition": "LLB",
+      "jerseyNumber": "78",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-KC-ae5feace026ec8ee",
+          "name": "Bobby Bell",
+          "position": "LB",
+          "historicalPosition": "OLB",
+          "sourceRecord": "ae5feace026ec8ee"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "defense",
+      "sourceOrder": 6,
+      "sourceName": "Willie Lanier",
+      "sourcePosition": "MLB",
+      "jerseyNumber": "63",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-KC-10524e82c7439385",
+          "name": "Willie Lanier",
+          "position": "LB",
+          "historicalPosition": "MLB",
+          "sourceRecord": "10524e82c7439385"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "defense",
+      "sourceOrder": 7,
+      "sourceName": "Jim Lynch",
+      "sourcePosition": "RLB",
+      "jerseyNumber": "51",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-KC-fb8ffa6933ccdef9",
+          "name": "Jim Lynch",
+          "position": "LB",
+          "historicalPosition": "LB",
+          "sourceRecord": "fb8ffa6933ccdef9"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "defense",
+      "sourceOrder": 8,
+      "sourceName": "Jim Marsalis",
+      "sourcePosition": "LCB",
+      "jerseyNumber": "40",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-KC-3c5ede22995d3638",
+          "name": "Jim Marsalis",
+          "position": "DB",
+          "historicalPosition": "DB",
+          "sourceRecord": "3c5ede22995d3638"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "defense",
+      "sourceOrder": 9,
+      "sourceName": "Jim Kearney",
+      "sourcePosition": "LS",
+      "jerseyNumber": "46",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-KC-1bb34f7f0cbf510a",
+          "name": "Jim Kearney",
+          "position": "DB",
+          "historicalPosition": "DB",
+          "sourceRecord": "1bb34f7f0cbf510a"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "defense",
+      "sourceOrder": 10,
+      "sourceName": "Johnny Robinson",
+      "sourcePosition": "RS",
+      "jerseyNumber": "42",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-KC-1d42da3765d78ccd",
+          "name": "Johnny Robinson",
+          "position": "DB",
+          "historicalPosition": "DB",
+          "sourceRecord": "1d42da3765d78ccd"
+        }
+      ],
+      "canonicalPlayerId": null
+    },
+    {
+      "superBowl": 4,
+      "season": 1969,
+      "gameId": "early-1970-01-11-MIN-KC",
+      "team": "KC",
+      "rosterTeamCode": "KC",
+      "unit": "defense",
+      "sourceOrder": 11,
+      "sourceName": "Emmitt Thomas",
+      "sourcePosition": "RCB",
+      "jerseyNumber": "18",
+      "matchStatus": "unique_normalized_name_team_season",
+      "rosterCandidates": [
+        {
+          "id": "row-1969-KC-0500a3dad43b85c9",
+          "name": "Emmitt Thomas",
+          "position": "DB",
+          "historicalPosition": "CB",
+          "sourceRecord": "0500a3dad43b85c9"
+        }
+      ],
+      "canonicalPlayerId": null
+    }
+  ],
+  "policy": "Unique normalized name within an exact team-season is a roster linkage candidate, not a career identity or independently verified starter. Historical row IDs must not be promoted as career IDs. No fuzzy matching, no automatic spelling corrections, no production writes.",
+  "productionIntegrated": false
+}

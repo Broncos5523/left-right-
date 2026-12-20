@@ -1,0 +1,51 @@
+name: Recover NBA missing team identity by game evidence
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-nba-priority-missing-team-recovery-staging.py
+      - .github/workflows/build-nba-priority-missing-team-recovery-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-nba-priority-missing-team-recovery-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-game-crosswalk-staging
+          run-id: 48928392920
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-game-crosswalk-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-priority-season-audit
+          run-id: 48929749729
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-priority-season-audit
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-priority-recovery-staging
+          run-id: 48929952003
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-priority-recovery-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-season-stats-staging
+          run-id: 48923217393
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-season-stats-staging
+      - run: python3 scripts/build-nba-priority-missing-team-recovery-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-priority-missing-team-recovery-staging
+          path: nba-priority-missing-team-recovery-staging/
+          if-no-files-found: error

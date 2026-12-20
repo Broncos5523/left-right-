@@ -1,0 +1,618 @@
+{
+  "schema": "mcsb.nfl.game-stat-correction-audit.v1",
+  "source": "https://puttingupnumbers.com/nfl/data/nflverse-corrections.json",
+  "credit": "Putting Up Numbers, https://puttingupnumbers.com/nfl/data/nflverse-corrections/, CC BY 4.0",
+  "license": "CC BY 4.0",
+  "retrieved": "2026-12-12",
+  "productionIntegrated": false,
+  "originalArchiveModified": false,
+  "notes": [
+    "Third-party corrections compared against repository records using exact game and GSIS player ID. Primary gamebook/ESPN citations retained; not independently verified in this pass. Never automatically apply stale corrections, third values or schema-missing fields. Rebuild affected derived records after review."
+  ],
+  "counts": {
+    "games": 4,
+    "playerGames": 13,
+    "fieldsCompared": 64,
+    "fieldsAgree": 36,
+    "fieldsDiffer": 26,
+    "fieldsUnavailable": 2,
+    "playerGamesWithDifferences": 9,
+    "oldValueGuardsMatch": 7,
+    "oldValueAlreadyCorrected": 4,
+    "thirdValueReview": 2
+  },
+  "records": [
+    {
+      "game": "2011_13_DET_NO",
+      "player": "00-0020531",
+      "name": "Drew Brees",
+      "archivePath": "historical-data/nfl-gamebook/boxscores/2011/2011_13_DET_NO.json",
+      "archiveBlobSha": "128958e9271165432b223c74dc7f0b1d8008cd16",
+      "sourceUrl": "https://static.www.nfl.com/image/upload/v1677630594/gamecenter/10012011-1204-0624-926c-bd13922150d0.pdf",
+      "reportedOldValue": {
+        "metric": "passing_yards",
+        "value": 401
+      },
+      "oldValueGuard": "already_corrected",
+      "comparisons": [
+        {
+          "metric": "completions",
+          "archived": 26,
+          "reference": 26,
+          "status": "agrees"
+        },
+        {
+          "metric": "attempts",
+          "archived": 36,
+          "reference": 36,
+          "status": "agrees"
+        },
+        {
+          "metric": "passing_yards",
+          "archived": 342,
+          "reference": 342,
+          "status": "agrees"
+        },
+        {
+          "metric": "passing_tds",
+          "archived": 3,
+          "reference": 3,
+          "status": "agrees"
+        },
+        {
+          "metric": "passing_interceptions",
+          "archived": 0,
+          "reference": 0,
+          "status": "agrees"
+        },
+        {
+          "metric": "sacks_suffered",
+          "archived": null,
+          "reference": 2,
+          "status": "not_in_archived_schema"
+        }
+      ],
+      "eligibleForAutomaticOverwrite": false
+    },
+    {
+      "game": "2011_13_DET_NO",
+      "player": "00-0027966",
+      "name": "Mark Ingram",
+      "archivePath": "historical-data/nfl-gamebook/boxscores/2011/2011_13_DET_NO.json",
+      "archiveBlobSha": "128958e9271165432b223c74dc7f0b1d8008cd16",
+      "sourceUrl": "https://static.www.nfl.com/image/upload/v1677630594/gamecenter/10012011-1204-0624-926c-bd13922150d0.pdf",
+      "reportedOldValue": {
+        "metric": "rushing_yards",
+        "value": 72
+      },
+      "oldValueGuard": "third_value_review",
+      "comparisons": [
+        {
+          "metric": "carries",
+          "archived": 17,
+          "reference": 16,
+          "status": "differs"
+        },
+        {
+          "metric": "rushing_yards",
+          "archived": 58,
+          "reference": 54,
+          "status": "differs"
+        },
+        {
+          "metric": "rushing_tds",
+          "archived": 1,
+          "reference": 1,
+          "status": "agrees"
+        },
+        {
+          "metric": "targets",
+          "archived": 1,
+          "reference": 1,
+          "status": "agrees"
+        },
+        {
+          "metric": "receptions",
+          "archived": 0,
+          "reference": 0,
+          "status": "agrees"
+        },
+        {
+          "metric": "receiving_yards",
+          "archived": 0,
+          "reference": 0,
+          "status": "agrees"
+        },
+        {
+          "metric": "receiving_tds",
+          "archived": 0,
+          "reference": 0,
+          "status": "agrees"
+        }
+      ],
+      "eligibleForAutomaticOverwrite": false
+    },
+    {
+      "game": "2011_13_DET_NO",
+      "player": "00-0023564",
+      "name": "Darren Sproles",
+      "archivePath": "historical-data/nfl-gamebook/boxscores/2011/2011_13_DET_NO.json",
+      "archiveBlobSha": "128958e9271165432b223c74dc7f0b1d8008cd16",
+      "sourceUrl": "https://static.www.nfl.com/image/upload/v1677630594/gamecenter/10012011-1204-0624-926c-bd13922150d0.pdf",
+      "reportedOldValue": {
+        "metric": "rushing_yards",
+        "value": 29
+      },
+      "oldValueGuard": "already_corrected",
+      "comparisons": [
+        {
+          "metric": "carries",
+          "archived": 4,
+          "reference": 4,
+          "status": "agrees"
+        },
+        {
+          "metric": "rushing_yards",
+          "archived": 28,
+          "reference": 28,
+          "status": "agrees"
+        },
+        {
+          "metric": "rushing_tds",
+          "archived": 0,
+          "reference": 0,
+          "status": "agrees"
+        },
+        {
+          "metric": "targets",
+          "archived": 5,
+          "reference": 5,
+          "status": "agrees"
+        },
+        {
+          "metric": "receptions",
+          "archived": 5,
+          "reference": 5,
+          "status": "agrees"
+        },
+        {
+          "metric": "receiving_yards",
+          "archived": 46,
+          "reference": 46,
+          "status": "agrees"
+        },
+        {
+          "metric": "receiving_tds",
+          "archived": 1,
+          "reference": 1,
+          "status": "agrees"
+        }
+      ],
+      "eligibleForAutomaticOverwrite": false
+    },
+    {
+      "game": "2011_13_DET_NO",
+      "player": "00-0025414",
+      "name": "Robert Meachem",
+      "archivePath": "historical-data/nfl-gamebook/boxscores/2011/2011_13_DET_NO.json",
+      "archiveBlobSha": "128958e9271165432b223c74dc7f0b1d8008cd16",
+      "sourceUrl": "https://static.www.nfl.com/image/upload/v1677630594/gamecenter/10012011-1204-0624-926c-bd13922150d0.pdf",
+      "reportedOldValue": {
+        "metric": "receiving_yards",
+        "value": 157
+      },
+      "oldValueGuard": "already_corrected",
+      "comparisons": [
+        {
+          "metric": "carries",
+          "archived": 1,
+          "reference": 1,
+          "status": "agrees"
+        },
+        {
+          "metric": "rushing_yards",
+          "archived": 8,
+          "reference": 8,
+          "status": "agrees"
+        },
+        {
+          "metric": "rushing_tds",
+          "archived": 0,
+          "reference": 0,
+          "status": "agrees"
+        },
+        {
+          "metric": "targets",
+          "archived": 6,
+          "reference": 6,
+          "status": "agrees"
+        },
+        {
+          "metric": "receptions",
+          "archived": 3,
+          "reference": 3,
+          "status": "agrees"
+        },
+        {
+          "metric": "receiving_yards",
+          "archived": 119,
+          "reference": 119,
+          "status": "agrees"
+        },
+        {
+          "metric": "receiving_tds",
+          "archived": 1,
+          "reference": 1,
+          "status": "agrees"
+        }
+      ],
+      "eligibleForAutomaticOverwrite": false
+    },
+    {
+      "game": "2011_13_DET_NO",
+      "player": "00-0024466",
+      "name": "Marques Colston",
+      "archivePath": "historical-data/nfl-gamebook/boxscores/2011/2011_13_DET_NO.json",
+      "archiveBlobSha": "128958e9271165432b223c74dc7f0b1d8008cd16",
+      "sourceUrl": "https://static.www.nfl.com/image/upload/v1677630594/gamecenter/10012011-1204-0624-926c-bd13922150d0.pdf",
+      "reportedOldValue": {
+        "metric": "receiving_yards",
+        "value": 75
+      },
+      "oldValueGuard": "already_corrected",
+      "comparisons": [
+        {
+          "metric": "targets",
+          "archived": 8,
+          "reference": 8,
+          "status": "agrees"
+        },
+        {
+          "metric": "receptions",
+          "archived": 6,
+          "reference": 6,
+          "status": "agrees"
+        },
+        {
+          "metric": "receiving_yards",
+          "archived": 54,
+          "reference": 54,
+          "status": "agrees"
+        },
+        {
+          "metric": "receiving_tds",
+          "archived": 0,
+          "reference": 0,
+          "status": "agrees"
+        }
+      ],
+      "eligibleForAutomaticOverwrite": false
+    },
+    {
+      "game": "2011_13_DET_NO",
+      "player": "00-0026498",
+      "name": "Matthew Stafford",
+      "archivePath": "historical-data/nfl-gamebook/boxscores/2011/2011_13_DET_NO.json",
+      "archiveBlobSha": "128958e9271165432b223c74dc7f0b1d8008cd16",
+      "sourceUrl": "https://static.www.nfl.com/image/upload/v1677630594/gamecenter/10012011-1204-0624-926c-bd13922150d0.pdf",
+      "reportedOldValue": {
+        "metric": "passing_yards",
+        "value": 461
+      },
+      "oldValueGuard": "matches_reported_old",
+      "comparisons": [
+        {
+          "metric": "completions",
+          "archived": 36,
+          "reference": 31,
+          "status": "differs"
+        },
+        {
+          "metric": "attempts",
+          "archived": 51,
+          "reference": 44,
+          "status": "differs"
+        },
+        {
+          "metric": "passing_yards",
+          "archived": 461,
+          "reference": 408,
+          "status": "differs"
+        },
+        {
+          "metric": "passing_tds",
+          "archived": 1,
+          "reference": 1,
+          "status": "agrees"
+        },
+        {
+          "metric": "passing_interceptions",
+          "archived": 1,
+          "reference": 1,
+          "status": "agrees"
+        },
+        {
+          "metric": "sacks_suffered",
+          "archived": null,
+          "reference": 3,
+          "status": "not_in_archived_schema"
+        }
+      ],
+      "eligibleForAutomaticOverwrite": false
+    },
+    {
+      "game": "2011_13_DET_NO",
+      "player": "00-0026204",
+      "name": "Kevin Smith",
+      "archivePath": "historical-data/nfl-gamebook/boxscores/2011/2011_13_DET_NO.json",
+      "archiveBlobSha": "128958e9271165432b223c74dc7f0b1d8008cd16",
+      "sourceUrl": "https://static.www.nfl.com/image/upload/v1677630594/gamecenter/10012011-1204-0624-926c-bd13922150d0.pdf",
+      "reportedOldValue": {
+        "metric": "rushing_yards",
+        "value": 42
+      },
+      "oldValueGuard": "third_value_review",
+      "comparisons": [
+        {
+          "metric": "carries",
+          "archived": 7,
+          "reference": 6,
+          "status": "differs"
+        },
+        {
+          "metric": "rushing_yards",
+          "archived": 40,
+          "reference": 34,
+          "status": "differs"
+        },
+        {
+          "metric": "rushing_tds",
+          "archived": 1,
+          "reference": 1,
+          "status": "agrees"
+        },
+        {
+          "metric": "targets",
+          "archived": 9,
+          "reference": 7,
+          "status": "differs"
+        },
+        {
+          "metric": "receptions",
+          "archived": 8,
+          "reference": 6,
+          "status": "differs"
+        },
+        {
+          "metric": "receiving_yards",
+          "archived": 69,
+          "reference": 46,
+          "status": "differs"
+        },
+        {
+          "metric": "receiving_tds",
+          "archived": 0,
+          "reference": 0,
+          "status": "agrees"
+        }
+      ],
+      "eligibleForAutomaticOverwrite": false
+    },
+    {
+      "game": "2011_13_DET_NO",
+      "player": "00-0021182",
+      "name": "Maurice Morris",
+      "archivePath": "historical-data/nfl-gamebook/boxscores/2011/2011_13_DET_NO.json",
+      "archiveBlobSha": "128958e9271165432b223c74dc7f0b1d8008cd16",
+      "sourceUrl": "https://static.www.nfl.com/image/upload/v1677630594/gamecenter/10012011-1204-0624-926c-bd13922150d0.pdf",
+      "reportedOldValue": {
+        "metric": "rushing_yards",
+        "value": 31
+      },
+      "oldValueGuard": "matches_reported_old",
+      "comparisons": [
+        {
+          "metric": "carries",
+          "archived": 13,
+          "reference": 12,
+          "status": "differs"
+        },
+        {
+          "metric": "rushing_yards",
+          "archived": 31,
+          "reference": 28,
+          "status": "differs"
+        },
+        {
+          "metric": "rushing_tds",
+          "archived": 0,
+          "reference": 0,
+          "status": "agrees"
+        },
+        {
+          "metric": "targets",
+          "archived": 8,
+          "reference": 7,
+          "status": "differs"
+        },
+        {
+          "metric": "receptions",
+          "archived": 6,
+          "reference": 5,
+          "status": "differs"
+        },
+        {
+          "metric": "receiving_yards",
+          "archived": 58,
+          "reference": 47,
+          "status": "differs"
+        },
+        {
+          "metric": "receiving_tds",
+          "archived": 1,
+          "reference": 1,
+          "status": "agrees"
+        }
+      ],
+      "eligibleForAutomaticOverwrite": false
+    },
+    {
+      "game": "2011_13_DET_NO",
+      "player": "00-0025389",
+      "name": "Calvin Johnson",
+      "archivePath": "historical-data/nfl-gamebook/boxscores/2011/2011_13_DET_NO.json",
+      "archiveBlobSha": "128958e9271165432b223c74dc7f0b1d8008cd16",
+      "sourceUrl": "https://static.www.nfl.com/image/upload/v1677630594/gamecenter/10012011-1204-0624-926c-bd13922150d0.pdf",
+      "reportedOldValue": {
+        "metric": "receiving_yards",
+        "value": 74
+      },
+      "oldValueGuard": "matches_reported_old",
+      "comparisons": [
+        {
+          "metric": "targets",
+          "archived": 10,
+          "reference": 8,
+          "status": "differs"
+        },
+        {
+          "metric": "receptions",
+          "archived": 7,
+          "reference": 6,
+          "status": "differs"
+        },
+        {
+          "metric": "receiving_yards",
+          "archived": 74,
+          "reference": 69,
+          "status": "differs"
+        },
+        {
+          "metric": "receiving_tds",
+          "archived": 0,
+          "reference": 0,
+          "status": "agrees"
+        }
+      ],
+      "eligibleForAutomaticOverwrite": false
+    },
+    {
+      "game": "2011_13_DET_NO",
+      "player": "00-0021999",
+      "name": "Nate Burleson",
+      "archivePath": "historical-data/nfl-gamebook/boxscores/2011/2011_13_DET_NO.json",
+      "archiveBlobSha": "128958e9271165432b223c74dc7f0b1d8008cd16",
+      "sourceUrl": "https://static.www.nfl.com/image/upload/v1677630594/gamecenter/10012011-1204-0624-926c-bd13922150d0.pdf",
+      "reportedOldValue": {
+        "metric": "receiving_yards",
+        "value": 107
+      },
+      "oldValueGuard": "matches_reported_old",
+      "comparisons": [
+        {
+          "metric": "targets",
+          "archived": 10,
+          "reference": 8,
+          "status": "differs"
+        },
+        {
+          "metric": "receptions",
+          "archived": 6,
+          "reference": 5,
+          "status": "differs"
+        },
+        {
+          "metric": "receiving_yards",
+          "archived": 107,
+          "reference": 93,
+          "status": "differs"
+        },
+        {
+          "metric": "receiving_tds",
+          "archived": 0,
+          "reference": 0,
+          "status": "agrees"
+        }
+      ],
+      "eligibleForAutomaticOverwrite": false
+    },
+    {
+      "game": "2004_02_NE_ARI",
+      "player": "00-0019596",
+      "name": "Tom Brady",
+      "archivePath": "historical-data/nfl-gamebook/boxscores/2004/2004_02_NE_ARI.json",
+      "archiveBlobSha": "072fe6fad74fdf79e2eb19031a1493aaa3bb10a0",
+      "sourceUrl": "https://www.espn.com/nfl/player/gamelog/_/id/2330/type/nfl/year/2004",
+      "reportedOldValue": {
+        "metric": "passing_yards",
+        "value": 217
+      },
+      "oldValueGuard": "matches_reported_old",
+      "comparisons": [
+        {
+          "metric": "passing_yards",
+          "archived": 217,
+          "reference": 219,
+          "status": "differs"
+        }
+      ],
+      "eligibleForAutomaticOverwrite": false
+    },
+    {
+      "game": "2006_10_NYJ_NE",
+      "player": "00-0019596",
+      "name": "Tom Brady",
+      "archivePath": "historical-data/nfl-gamebook/boxscores/2006/2006_10_NYJ_NE.json",
+      "archiveBlobSha": "1d328ac1644bc8a581e975c6e3b8634d61850ce2",
+      "sourceUrl": "https://www.espn.com/nfl/player/gamelog/_/id/2330/type/nfl/year/2006",
+      "reportedOldValue": {
+        "metric": "passing_yards",
+        "value": 255
+      },
+      "oldValueGuard": "matches_reported_old",
+      "comparisons": [
+        {
+          "metric": "completions",
+          "archived": 25,
+          "reference": 24,
+          "status": "differs"
+        },
+        {
+          "metric": "attempts",
+          "archived": 37,
+          "reference": 36,
+          "status": "differs"
+        },
+        {
+          "metric": "passing_yards",
+          "archived": 255,
+          "reference": 253,
+          "status": "differs"
+        }
+      ],
+      "eligibleForAutomaticOverwrite": false
+    },
+    {
+      "game": "2006_12_CHI_NE",
+      "player": "00-0019596",
+      "name": "Tom Brady",
+      "archivePath": "historical-data/nfl-gamebook/boxscores/2006/2006_12_CHI_NE.json",
+      "archiveBlobSha": "d207b9c981b07957409420c1cfc542e635b19c67",
+      "sourceUrl": "https://www.espn.com/nfl/player/gamelog/_/id/2330/type/nfl/year/2006",
+      "reportedOldValue": {
+        "metric": "passing_yards",
+        "value": 269
+      },
+      "oldValueGuard": "matches_reported_old",
+      "comparisons": [
+        {
+          "metric": "passing_yards",
+          "archived": 269,
+          "reference": 267,
+          "status": "differs"
+        }
+      ],
+      "eligibleForAutomaticOverwrite": false
+    }
+  ]
+}

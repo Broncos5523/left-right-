@@ -1,0 +1,23 @@
+name: Verify NFL derived statistical leaderboards
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-nfl-derived-leaderboards.py
+      - .github/workflows/verify-nfl-derived-leaderboards.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compute:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recalculate career and season records from linked NFL games
+        run: python3 scripts/build-nfl-derived-leaderboards.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nfl-derived-leaderboards
+          path: nfl-derived-leaderboards/

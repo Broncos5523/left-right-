@@ -1,0 +1,47 @@
+name: Audit historical NBA shooting inputs
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/audit-nba-historical-shooting-inputs.py
+      - .github/workflows/audit-nba-historical-shooting-inputs.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/audit-nba-historical-shooting-inputs.py
+            scripts/build-nba-priority-player-identity-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-priority-season-audit
+          run-id: 48929749729
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-priority-season-audit
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-unresolved-player-identity-staging
+          run-id: 48930822776
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-unresolved-player-identity-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-missing-player-games-staging
+          run-id: 48928732210
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nba-missing-player-games-staging
+      - run: python3 scripts/audit-nba-historical-shooting-inputs.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-shooting-input-audit
+          path: nba-shooting-input-audit/
+          if-no-files-found: error

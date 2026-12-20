@@ -1,0 +1,620 @@
+{
+  "schema": "mcsb.nfl.historical-player-game-reconciliation.v1",
+  "status": "source_review_staging",
+  "productionIntegrated": false,
+  "officialRecordEligible": false,
+  "notes": [
+    "Selected numerical receiving facts from public game logs; source reuse review pending. Only explicitly listed receiving lines are staged; missing lines do not mean no participation or zero catches. No inferred targets before 1999. Historical team labels assigned using player team history and exact schedule match; source game-log receiving table erroneously repeats opponent in year/team column. Modern checks are review-only, not additions."
+  ],
+  "sourceNotes": [
+    {
+      "url": "https://www.nfl.com/players/rod-smith-2/stats/logs/1997/",
+      "note": "Three listed 1997 receiving lines corroborate archive; Super Bowl receiving line is blank, not staged as zero."
+    },
+    {
+      "url": "https://www.profootballarchives.com/playoffteams/1997nflden.html",
+      "note": "Season totals agree with Denver receiving lines for 1997."
+    },
+    {
+      "url": "https://admin.profootballarchives.com/playoffteams/1998nflden.html",
+      "note": "Season totals agree with Denver receiving lines for 1998."
+    },
+    {
+      "url": "https://www.footballdb.com/players/ed-mccaffrey-mccafed01/gamelogs",
+      "note": "2003 postseason game lists McCaffrey inactive; no participation inferred."
+    }
+  ],
+  "counts": {
+    "newHistoricalPlayerGameRows": 17,
+    "newHistoricalNumericValues": 51,
+    "historicalGameIdsMatched": 10,
+    "modernRowsCompared": 6,
+    "modernFieldsMatched": 20,
+    "modernFieldDiscrepancies": 4,
+    "completeBoxscoresAdded": 0,
+    "newGameResultsAdded": 0
+  },
+  "totals": [
+    {
+      "id": "rod-smith",
+      "name": "Rod Smith",
+      "receivingRows": 12,
+      "receptions": 49,
+      "yards": 860,
+      "tds": 6
+    },
+    {
+      "id": "ed-mccaffrey",
+      "name": "Ed McCaffrey",
+      "receivingRows": 11,
+      "receptions": 42,
+      "yards": 554,
+      "tds": 2
+    }
+  ],
+  "records": [
+    {
+      "localResearchId": "rod-smith",
+      "canonicalPlayerId": null,
+      "season": 1996,
+      "date": "1997-01-04",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "JAX",
+      "sourceOpponent": "JAX",
+      "gameId": "early-1997-01-04-DEN-JAX",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1996.json",
+      "scheduleBlobSha": "e562b571e14ef744f0bb7ca44688d5b26fe2b97d",
+      "sourceUrls": [
+        "https://www.profootballarchives.com/gamelogs/s/smit34300.html"
+      ],
+      "stats": {
+        "receptions": 1,
+        "receiving_yards": 15,
+        "receiving_tds": 0
+      }
+    },
+    {
+      "localResearchId": "rod-smith",
+      "canonicalPlayerId": null,
+      "season": 1997,
+      "date": "1997-12-27",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "JAX",
+      "sourceOpponent": "JAX",
+      "gameId": "early-1997-12-27-DEN-JAX",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1997.json",
+      "scheduleBlobSha": "beccccd222d72b3afb920b76bcba9259460cca19",
+      "sourceUrls": [
+        "https://www.profootballarchives.com/gamelogs/s/smit34300.html"
+      ],
+      "stats": {
+        "receptions": 3,
+        "receiving_yards": 99,
+        "receiving_tds": 1
+      }
+    },
+    {
+      "localResearchId": "rod-smith",
+      "canonicalPlayerId": null,
+      "season": 1997,
+      "date": "1998-01-04",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "KC",
+      "sourceOpponent": "KC",
+      "gameId": "early-1998-01-04-KC-DEN",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1997.json",
+      "scheduleBlobSha": "beccccd222d72b3afb920b76bcba9259460cca19",
+      "sourceUrls": [
+        "https://www.profootballarchives.com/gamelogs/s/smit34300.html"
+      ],
+      "stats": {
+        "receptions": 2,
+        "receiving_yards": 19,
+        "receiving_tds": 0
+      }
+    },
+    {
+      "localResearchId": "rod-smith",
+      "canonicalPlayerId": null,
+      "season": 1997,
+      "date": "1998-01-11",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "PIT",
+      "sourceOpponent": "PIT",
+      "gameId": "early-1998-01-11-PIT-DEN",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1997.json",
+      "scheduleBlobSha": "beccccd222d72b3afb920b76bcba9259460cca19",
+      "sourceUrls": [
+        "https://www.profootballarchives.com/gamelogs/s/smit34300.html"
+      ],
+      "stats": {
+        "receptions": 6,
+        "receiving_yards": 87,
+        "receiving_tds": 0
+      }
+    },
+    {
+      "localResearchId": "rod-smith",
+      "canonicalPlayerId": null,
+      "season": 1998,
+      "date": "1999-01-09",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "MIA",
+      "sourceOpponent": "MIA",
+      "gameId": "early-1999-01-09-DEN-MIA",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1998.json",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "sourceUrls": [
+        "https://www.profootballarchives.com/gamelogs/s/smit34300.html"
+      ],
+      "stats": {
+        "receptions": 4,
+        "receiving_yards": 71,
+        "receiving_tds": 1
+      }
+    },
+    {
+      "localResearchId": "rod-smith",
+      "canonicalPlayerId": null,
+      "season": 1998,
+      "date": "1999-01-17",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "NYJ",
+      "sourceOpponent": "NYJ",
+      "gameId": "early-1999-01-17-DEN-NYJ",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1998.json",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "sourceUrls": [
+        "https://www.profootballarchives.com/gamelogs/s/smit34300.html"
+      ],
+      "stats": {
+        "receptions": 3,
+        "receiving_yards": 37,
+        "receiving_tds": 0
+      }
+    },
+    {
+      "localResearchId": "rod-smith",
+      "canonicalPlayerId": null,
+      "season": 1998,
+      "date": "1999-01-31",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "ATL",
+      "sourceOpponent": "ATL",
+      "gameId": "early-1999-01-31-DEN-ATL",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1998.json",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "sourceUrls": [
+        "https://www.profootballarchives.com/gamelogs/s/smit34300.html"
+      ],
+      "stats": {
+        "receptions": 5,
+        "receiving_yards": 152,
+        "receiving_tds": 1
+      }
+    },
+    {
+      "localResearchId": "ed-mccaffrey",
+      "canonicalPlayerId": null,
+      "season": 1993,
+      "date": "1994-01-15",
+      "phase": "POST",
+      "team": "NYG",
+      "opponent": "SF",
+      "sourceOpponent": "SF",
+      "gameId": "early-1994-01-15-SF-NYG",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1993.json",
+      "scheduleBlobSha": "403e79f0b8935f0187bdd1676b36b79c0b089339",
+      "sourceUrls": [
+        "https://www.profootballarchives.com/gamelogs/m/mcca01200.html"
+      ],
+      "stats": {
+        "receptions": 5,
+        "receiving_yards": 59,
+        "receiving_tds": 0
+      }
+    },
+    {
+      "localResearchId": "ed-mccaffrey",
+      "canonicalPlayerId": null,
+      "season": 1994,
+      "date": "1995-01-29",
+      "phase": "POST",
+      "team": "SF",
+      "opponent": "LAC",
+      "sourceOpponent": "SD",
+      "gameId": "early-1995-01-29-SF-LAC",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1994.json",
+      "scheduleBlobSha": "e41a096f337d01786de0cfc0b31d61f34542f7c9",
+      "sourceUrls": [
+        "https://www.profootballarchives.com/gamelogs/m/mcca01200.html"
+      ],
+      "stats": {
+        "receptions": 1,
+        "receiving_yards": 5,
+        "receiving_tds": 0
+      }
+    },
+    {
+      "localResearchId": "ed-mccaffrey",
+      "canonicalPlayerId": null,
+      "season": 1996,
+      "date": "1997-01-04",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "JAX",
+      "sourceOpponent": "JAX",
+      "gameId": "early-1997-01-04-DEN-JAX",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1996.json",
+      "scheduleBlobSha": "e562b571e14ef744f0bb7ca44688d5b26fe2b97d",
+      "sourceUrls": [
+        "https://www.profootballarchives.com/gamelogs/m/mcca01200.html"
+      ],
+      "stats": {
+        "receptions": 5,
+        "receiving_yards": 54,
+        "receiving_tds": 1
+      }
+    },
+    {
+      "localResearchId": "ed-mccaffrey",
+      "canonicalPlayerId": null,
+      "season": 1997,
+      "date": "1997-12-27",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "JAX",
+      "sourceOpponent": "JAX",
+      "gameId": "early-1997-12-27-DEN-JAX",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1997.json",
+      "scheduleBlobSha": "beccccd222d72b3afb920b76bcba9259460cca19",
+      "sourceUrls": [
+        "https://www.profootballarchives.com/gamelogs/m/mcca01200.html"
+      ],
+      "stats": {
+        "receptions": 2,
+        "receiving_yards": 33,
+        "receiving_tds": 0
+      }
+    },
+    {
+      "localResearchId": "ed-mccaffrey",
+      "canonicalPlayerId": null,
+      "season": 1997,
+      "date": "1998-01-04",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "KC",
+      "sourceOpponent": "KC",
+      "gameId": "early-1998-01-04-KC-DEN",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1997.json",
+      "scheduleBlobSha": "beccccd222d72b3afb920b76bcba9259460cca19",
+      "sourceUrls": [
+        "https://www.profootballarchives.com/gamelogs/m/mcca01200.html"
+      ],
+      "stats": {
+        "receptions": 3,
+        "receiving_yards": 56,
+        "receiving_tds": 0
+      }
+    },
+    {
+      "localResearchId": "ed-mccaffrey",
+      "canonicalPlayerId": null,
+      "season": 1997,
+      "date": "1998-01-11",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "PIT",
+      "sourceOpponent": "PIT",
+      "gameId": "early-1998-01-11-PIT-DEN",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1997.json",
+      "scheduleBlobSha": "beccccd222d72b3afb920b76bcba9259460cca19",
+      "sourceUrls": [
+        "https://www.profootballarchives.com/gamelogs/m/mcca01200.html"
+      ],
+      "stats": {
+        "receptions": 5,
+        "receiving_yards": 37,
+        "receiving_tds": 1
+      }
+    },
+    {
+      "localResearchId": "ed-mccaffrey",
+      "canonicalPlayerId": null,
+      "season": 1997,
+      "date": "1998-01-25",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "GB",
+      "sourceOpponent": "GB",
+      "gameId": "early-1998-01-25-GB-DEN",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1997.json",
+      "scheduleBlobSha": "beccccd222d72b3afb920b76bcba9259460cca19",
+      "sourceUrls": [
+        "https://www.profootballarchives.com/gamelogs/m/mcca01200.html"
+      ],
+      "stats": {
+        "receptions": 2,
+        "receiving_yards": 45,
+        "receiving_tds": 0
+      }
+    },
+    {
+      "localResearchId": "ed-mccaffrey",
+      "canonicalPlayerId": null,
+      "season": 1998,
+      "date": "1999-01-09",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "MIA",
+      "sourceOpponent": "MIA",
+      "gameId": "early-1999-01-09-DEN-MIA",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1998.json",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "sourceUrls": [
+        "https://www.profootballarchives.com/gamelogs/m/mcca01200.html"
+      ],
+      "stats": {
+        "receptions": 3,
+        "receiving_yards": 52,
+        "receiving_tds": 0
+      }
+    },
+    {
+      "localResearchId": "ed-mccaffrey",
+      "canonicalPlayerId": null,
+      "season": 1998,
+      "date": "1999-01-17",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "NYJ",
+      "sourceOpponent": "NYJ",
+      "gameId": "early-1999-01-17-DEN-NYJ",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1998.json",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "sourceUrls": [
+        "https://www.profootballarchives.com/gamelogs/m/mcca01200.html"
+      ],
+      "stats": {
+        "receptions": 3,
+        "receiving_yards": 66,
+        "receiving_tds": 0
+      }
+    },
+    {
+      "localResearchId": "ed-mccaffrey",
+      "canonicalPlayerId": null,
+      "season": 1998,
+      "date": "1999-01-31",
+      "phase": "POST",
+      "team": "DEN",
+      "opponent": "ATL",
+      "sourceOpponent": "ATL",
+      "gameId": "early-1999-01-31-DEN-ATL",
+      "schedulePath": "historical-data/nfl-gamebook/seasons/1998.json",
+      "scheduleBlobSha": "8986f021a61a0bea6c796c9984dba5a5da85761e",
+      "sourceUrls": [
+        "https://www.profootballarchives.com/gamelogs/m/mcca01200.html"
+      ],
+      "stats": {
+        "receptions": 5,
+        "receiving_yards": 72,
+        "receiving_tds": 0
+      }
+    }
+  ],
+  "modernArchiveChecks": [
+    {
+      "gameId": "2000_18_DEN_BAL",
+      "localResearchId": "rod-smith",
+      "boxPath": "historical-data/nfl-gamebook/boxscores/2000/2000_18_DEN_BAL.json",
+      "boxBlobSha": "df74ebcc552ff414140849607500768886d791a1",
+      "playerIdCandidate": "00-0015290",
+      "comparisons": [
+        {
+          "metric": "receptions",
+          "reference": 3,
+          "archived": 3,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "reference": 58,
+          "archived": 58,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "reference": 0,
+          "archived": 0,
+          "match": true
+        },
+        {
+          "metric": "targets",
+          "reference": 8,
+          "archived": 8,
+          "match": true
+        }
+      ],
+      "status": "candidate_match"
+    },
+    {
+      "gameId": "2003_18_DEN_IND",
+      "localResearchId": "rod-smith",
+      "boxPath": "historical-data/nfl-gamebook/boxscores/2003/2003_18_DEN_IND.json",
+      "boxBlobSha": "6f732747892064183e36f05a28dd3d656d97dfb0",
+      "playerIdCandidate": "00-0015290",
+      "comparisons": [
+        {
+          "metric": "receptions",
+          "reference": 5,
+          "archived": 5,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "reference": 66,
+          "archived": 66,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "reference": 1,
+          "archived": 1,
+          "match": true
+        },
+        {
+          "metric": "targets",
+          "reference": 7,
+          "archived": 0,
+          "match": false
+        }
+      ],
+      "status": "candidate_match"
+    },
+    {
+      "gameId": "2004_18_DEN_IND",
+      "localResearchId": "rod-smith",
+      "boxPath": "historical-data/nfl-gamebook/boxscores/2004/2004_18_DEN_IND.json",
+      "boxBlobSha": "6bda66d8ec6bf0999d9ec81923d619e18adcacd5",
+      "playerIdCandidate": "00-0015290",
+      "comparisons": [
+        {
+          "metric": "receptions",
+          "reference": 7,
+          "archived": 7,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "reference": 99,
+          "archived": 99,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "reference": 1,
+          "archived": 1,
+          "match": true
+        },
+        {
+          "metric": "targets",
+          "reference": 10,
+          "archived": 0,
+          "match": false
+        }
+      ],
+      "status": "candidate_match"
+    },
+    {
+      "gameId": "2005_19_NE_DEN",
+      "localResearchId": "rod-smith",
+      "boxPath": "historical-data/nfl-gamebook/boxscores/2005/2005_19_NE_DEN.json",
+      "boxBlobSha": "180fdf3f9c34624b5bfd9baebe6d653f6678858a",
+      "playerIdCandidate": "00-0015290",
+      "comparisons": [
+        {
+          "metric": "receptions",
+          "reference": 6,
+          "archived": 6,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "reference": 96,
+          "archived": 96,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "reference": 1,
+          "archived": 1,
+          "match": true
+        },
+        {
+          "metric": "targets",
+          "reference": 8,
+          "archived": 0,
+          "match": false
+        }
+      ],
+      "status": "candidate_match"
+    },
+    {
+      "gameId": "2005_20_PIT_DEN",
+      "localResearchId": "rod-smith",
+      "boxPath": "historical-data/nfl-gamebook/boxscores/2005/2005_20_PIT_DEN.json",
+      "boxBlobSha": "1c081c71f60ce9dc16df812ed50c1a9cf9151f99",
+      "playerIdCandidate": "00-0015290",
+      "comparisons": [
+        {
+          "metric": "receptions",
+          "reference": 4,
+          "archived": 4,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "reference": 61,
+          "archived": 61,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "reference": 0,
+          "archived": 0,
+          "match": true
+        },
+        {
+          "metric": "targets",
+          "reference": 7,
+          "archived": 0,
+          "match": false
+        }
+      ],
+      "status": "candidate_match"
+    },
+    {
+      "gameId": "2000_18_DEN_BAL",
+      "localResearchId": "ed-mccaffrey",
+      "boxPath": "historical-data/nfl-gamebook/boxscores/2000/2000_18_DEN_BAL.json",
+      "boxBlobSha": "df74ebcc552ff414140849607500768886d791a1",
+      "playerIdCandidate": "00-0010650",
+      "comparisons": [
+        {
+          "metric": "receptions",
+          "reference": 8,
+          "archived": 8,
+          "match": true
+        },
+        {
+          "metric": "receiving_yards",
+          "reference": 75,
+          "archived": 75,
+          "match": true
+        },
+        {
+          "metric": "receiving_tds",
+          "reference": 0,
+          "archived": 0,
+          "match": true
+        },
+        {
+          "metric": "targets",
+          "reference": 15,
+          "archived": 15,
+          "match": true
+        }
+      ],
+      "status": "candidate_match"
+    }
+  ]
+}

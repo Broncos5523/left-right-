@@ -1,0 +1,33 @@
+name: Calculate inaugural NHL observed career stats
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-nhl-inaugural-career-staging.py
+      - .github/workflows/build-nhl-inaugural-career-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-nhl-inaugural-career-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-inaugural-game-staging
+          run-id: 48932239556
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nhl-inaugural-game-staging
+      - run: python3 scripts/build-nhl-inaugural-career-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-inaugural-career-staging
+          path: nhl-inaugural-career-staging/
+          if-no-files-found: error

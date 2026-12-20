@@ -1,0 +1,32 @@
+name: Acquire historical Retrosheet transactions
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/acquire-retrosheet-transactions.py
+      - tests/test_historical_acquisition.py
+      - .github/workflows/acquire-retrosheet-transactions.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: historical-retrosheet-transactions-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  acquire:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify source parsing and uncertainty preservation
+        run: python3 -m unittest discover -s tests -p test_historical_acquisition.py -v
+      - name: Acquire and preserve historical transaction source records
+        run: python3 scripts/acquire-retrosheet-transactions.py --output retrosheet-transactions
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: retrosheet-historical-transactions-source-audit
+          path: retrosheet-transactions/
+          if-no-files-found: error
+          retention-days: 30

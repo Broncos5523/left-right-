@@ -1,0 +1,23 @@
+name: Verify seven league team statistical comparisons
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-team-metric-comparisons.py
+      - .github/workflows/verify-team-metric-comparisons.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compute:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Derive team metrics across all seven league archives
+        run: python3 scripts/build-team-metric-comparisons.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: team-metric-comparisons
+          path: team-metric-comparisons/

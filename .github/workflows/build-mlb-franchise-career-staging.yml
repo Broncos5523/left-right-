@@ -1,0 +1,44 @@
+name: Calculate historical baseball franchise and career leaders
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-mlb-franchise-career-staging.py
+      - .github/workflows/build-mlb-franchise-career-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [batting, pitching, fielding, teamstats]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-mlb-franchise-career-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: mlb-historical-identity-staging
+          run-id: 48926581014
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: mlb-historical-identity-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: mlb-${{ matrix.dataset }}-calculated-staging
+          run-id: 48925582657
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: mlb-${{ matrix.dataset }}-calculated-staging
+      - run: python3 scripts/build-mlb-franchise-career-staging.py ${{ matrix.dataset }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mlb-${{ matrix.dataset }}-franchise-career-staging
+          path: mlb-${{ matrix.dataset }}-franchise-career-staging/
+          compression-level: 0
+          if-no-files-found: error

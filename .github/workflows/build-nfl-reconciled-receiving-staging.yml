@@ -1,0 +1,39 @@
+name: Calculate reconciled NFL receiving rates
+on:
+  push:
+    branches: [encyclopedia-historical-data]
+    paths:
+      - scripts/build-nfl-reconciled-receiving-staging.py
+      - .github/workflows/build-nfl-reconciled-receiving-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/encyclopedia-historical-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build-nfl-reconciled-receiving-staging.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nfl-player-game-staging
+          run-id: 48925787894
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nfl-player-game-staging
+      - uses: actions/download-artifact@v4
+        with:
+          name: nfl-pbp-target-recovery-staging
+          run-id: 48931303653
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: nfl-pbp-target-recovery-staging
+      - run: python3 scripts/build-nfl-reconciled-receiving-staging.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nfl-reconciled-receiving-staging
+          path: nfl-reconciled-receiving-staging/
+          if-no-files-found: error
