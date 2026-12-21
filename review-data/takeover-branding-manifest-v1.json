@@ -3329,8 +3329,10 @@
         },
         "moniker": "Kings",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "GO KINGS GO",
+          "verified": true,
+          "type": "documented crowd chant",
+          "source": "https://www.nhl.com/news/topic/short-shifts/will-ferrell-mookie-betts-la-kings-chant"
         },
         "colors": {
           "primary": "#121212",
@@ -3348,6 +3350,38 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.nhl.com/kings/news/la-kings-unveil-brand-evolution",
+            "note": "Standalone Kings crown"
+          },
+          {
+            "url": "https://www.nhl.com/kings/news/kings-just-rolled-out-their-third-jerseys",
+            "note": "2024–25 brand update; related metallic crown appeared as the 2025–26 third-jersey crest."
+          }
+        ],
+        "separateAlternateCandidates": [
+          {
+            "label": "Standalone Kings crown",
+            "era": "2024–25 brand update; related metallic crown appeared as the 2025–26 third-jersey crest.",
+            "source": "https://www.nhl.com/kings/news/la-kings-unveil-brand-evolution",
+            "archive": "https://www.sportslogos.net/logos/view/1436752025/Los-Angeles-Kings-Logo/2025/Alternate-Logo",
+            "image": "https://content.sportslogos.net/logos/1/14/full/los_angeles_kings_logo_alternate_2025_sportslogosnet-3675.png",
+            "verification": "Official identity corroborated; standalone archive PNG opened. Size and alpha not independently measured.",
+            "allowReferencePreview": false,
+            "permission": "Reference link only; archive cannot grant rights. No reproduction permission established."
+          }
+        ],
+        "officialPalette": {
+          "verified": true,
+          "source": "https://www.nhl.com/kings/news/la-kings-unveil-brand-evolution",
+          "colorsNamed": [
+            "Black",
+            "Silver",
+            "White"
+          ],
+          "note": "Official color names; no hex values inferred."
         }
       }
     },
@@ -4057,8 +4091,10 @@
         },
         "moniker": "Sharks",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "LET’S GO SHARKS",
+          "verified": true,
+          "type": "documented crowd chant",
+          "source": "https://www.nhl.com/news/sharks-lose-first-stanley-cup-final-appearance-280953506"
         },
         "colors": {
           "primary": "#00788a",
@@ -4076,6 +4112,37 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.nhl.com/sharks/news/sharks-unveil-new-cali-fin-uniforms",
+            "note": "Cali Fin crest"
+          },
+          {
+            "url": "https://www.nhl.com/sharks/news/san-jose-sharks-turn-it-all-teal-community-culture-update-december-2026",
+            "note": "2023–24 debut; 2026–27 team schedule confirms continued use. The crest is not the California-outline shoulder patch."
+          }
+        ],
+        "separateAlternateCandidates": [
+          {
+            "label": "Cali Fin crest",
+            "era": "2023–24 debut; 2026–27 team schedule confirms continued use. The crest is not the California-outline shoulder patch.",
+            "source": "https://www.nhl.com/sharks/news/sharks-unveil-new-cali-fin-uniforms",
+            "archive": "https://www.sportslogos.net/logos/view/2639062024/San-Jose-Sharks-Logo/2024/Jersey-Logo",
+            "image": "https://content.sportslogos.net/logos/1/26/full/san-jose-sharks-jersey-2024-2639062024.png",
+            "verification": "Official identity corroborated; standalone archive PNG opened. Size and alpha not independently measured.",
+            "allowReferencePreview": false,
+            "permission": "Reference link only; archive cannot grant rights. No reproduction permission established."
+          }
+        ],
+        "officialPalette": {
+          "verified": true,
+          "source": "https://www.nhl.com/sharks/news/san-jose-sharks-introduce-new-evolve-uniform-335552846",
+          "colorsNamed": [
+            "Pacific Teal",
+            "White"
+          ],
+          "note": "Named uniform colors only, not the full palette."
         }
       }
     },
@@ -4179,8 +4246,10 @@
         },
         "moniker": "Lightning",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "LET’S GO BOLTS",
+          "verified": true,
+          "type": "documented crowd chant",
+          "source": "https://www.nhl.com/lightning/news/how-phil-esposito-named-the-tampa-bay-lightning-293511432"
         },
         "colors": {
           "primary": "#003e7e",
@@ -4198,7 +4267,29 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.nhl.com/news/tampa-bay-unveils-throwback-third-jerseys",
+            "note": "Legacy third-jersey roundel"
+          },
+          {
+            "url": "https://www.nhl.com/lightning/news/topic/press-releases/tampa-bay-lightning-unveil-hometown-remix-uniform-set-to-debut-on-november-14-2026",
+            "note": "February 2024 debut and confirmed through 2025–26; current 2026–27 on-ice use unverified. Not the Hometown Remix skull."
+          }
+        ],
+        "separateAlternateCandidates": [
+          {
+            "label": "Legacy third-jersey roundel",
+            "era": "February 2024 debut and confirmed through 2025–26; current 2026–27 on-ice use unverified. Not the Hometown Remix skull.",
+            "source": "https://www.nhl.com/news/tampa-bay-unveils-throwback-third-jerseys",
+            "archive": "https://www.sportslogos.net/logos/view/2743272024/Tampa-Bay-Lightning-Logo/2024/Jersey-Logo",
+            "image": "https://content.sportslogos.net/logos/1/27/full/tampa-bay-lightning-jersey-2024-2743272024.png",
+            "verification": "Official identity corroborated; standalone archive PNG opened. Size and alpha not independently measured.",
+            "allowReferencePreview": false,
+            "permission": "Reference link only; archive cannot grant rights. No reproduction permission established."
+          }
+        ]
       }
     },
     {
@@ -17156,13 +17247,13 @@
     ]
   },
   "latestFirstPartyProvenancePass": {
-    "asOf": "2026-12-20",
-    "scope": "NFL / NFC North",
-    "rallyReferencesVerified": 4,
-    "officialAlternateIdentitiesFound": 2,
+    "asOf": "2026-12-21",
+    "scope": "NHL / Los Angeles, San Jose, Tampa Bay",
+    "rallyReferencesVerified": 3,
+    "officialAlternateIdentitiesFound": 3,
     "selectedAssetsReplaced": 0,
     "newStandaloneAssetsCleared": 0,
-    "notes": "Bears C and Packers 2026 interlocking GB confirmed as identities only. Chicago official hex palette and other named palettes stored for reference. Detroit DFC and Minnesota horned V remain unverified; approved picks and counts unchanged."
+    "notes": "Three separate reference candidates and three documented crowd chants. Approved artwork and counts unchanged."
   },
   "firstPartyProvenanceBatches": [
     {
@@ -17207,6 +17298,15 @@
       "selectedAssetsReplaced": 0,
       "newStandaloneAssetsCleared": 0,
       "notes": "Bears C and Packers 2026 interlocking GB confirmed as identities only. Chicago official hex palette and other named palettes stored for reference. Detroit DFC and Minnesota horned V remain unverified; approved picks and counts unchanged."
+    },
+    {
+      "asOf": "2026-12-21",
+      "scope": "NHL / Los Angeles, San Jose, Tampa Bay",
+      "rallyReferencesVerified": 3,
+      "officialAlternateIdentitiesFound": 3,
+      "selectedAssetsReplaced": 0,
+      "newStandaloneAssetsCleared": 0,
+      "notes": "Three separate reference candidates and three documented crowd chants. Approved artwork and counts unchanged."
     }
   ]
 }
