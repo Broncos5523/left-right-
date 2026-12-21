@@ -752,38 +752,6 @@
     ]
   },
   {
-    "id": "d28d51649a924354adb0",
-    "sport": "baseball",
-    "league": "MLB",
-    "team": "BOS",
-    "teamId": "BOS",
-    "venue": "Fenway Park",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "1ea40422c754600296f5",
-    "sport": "baseball",
-    "league": "MLB",
-    "team": "CHC",
-    "teamId": "CHC",
-    "venue": "Wrigley Field",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
     "id": "518b2454356634be65cd",
     "sport": "baseball",
     "league": "MLB",
@@ -812,22 +780,6 @@
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "79b6755b11a19ee50838",
-    "sport": "baseball",
-    "league": "MLB",
-    "team": "COL",
-    "teamId": "COL",
-    "venue": "Coors Field",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
       }
     ]
   },
@@ -928,60 +880,12 @@
     ]
   },
   {
-    "id": "07f1f9f2321a65305cac",
-    "sport": "baseball",
-    "league": "MLB",
-    "team": "NYY",
-    "teamId": "NYY",
-    "venue": "Yankee Stadium",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "8a942b00580b76df4397",
-    "sport": "baseball",
-    "league": "MLB",
-    "team": "SEA",
-    "teamId": "SEA",
-    "venue": "T-Mobile Park",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
     "id": "b68fb170c25eda90dd7f",
     "sport": "baseball",
     "league": "MLB",
     "team": "TB",
     "teamId": "TB",
     "venue": "Tropicana Field",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "92099b644bfcabc6ec34",
-    "sport": "baseball",
-    "league": "MLB",
-    "team": "TOR",
-    "teamId": "TOR",
-    "venue": "Rogers Centre",
     "conference": null,
     "status": "missing",
     "researchAttempts": [

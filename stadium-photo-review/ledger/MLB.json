@@ -725,13 +725,48 @@
     "venue": "Yankee Stadium",
     "aliases": [],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:yankee-stadium-view-from-420-section-jpg",
+        "title": "Yankee Stadium view from 420 section.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yankee_Stadium_view_from_420_section.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Yankee_Stadium_view_from_420_section.jpg",
+        "width": 4032,
+        "height": 3024,
+        "photographer": "Adc95",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "aspectRatio": 1.3333,
+        "captureDateSource": "2022-04-13",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 25,
+          "notes": "Elevated game view with the diamond, outfield and distinctive Yankee Stadium frieze. A foreground railing crosses the lower seating; preserve the frame."
+        },
+        "usageRestrictions": "Credit Adc95, link to the source and CC BY-SA 4.0, and indicate changes. Share-alike applies to adaptations. Display complete and unchanged with padding; review only.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "Elevated game view with the diamond, outfield and distinctive Yankee Stadium frieze. A foreground railing crosses the lower seating; preserve the frame.",
+        "eventSourceUrl": "https://www.mlb.com/gameday/blue-jays-vs-yankees/2022/04/13/661313",
+        "visualReviewDate": "2026-12-21",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "primary-candidate"
+      }
+    ],
     "sourceLeads": [],
-    "status": "missing",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "date": "2026-12-21",
+        "type": "full-frame visual, native dimensions, license and MLB event audit",
+        "result": "Elevated game view with the diamond, outfield and distinctive Yankee Stadium frieze. A foreground railing crosses the lower seating; preserve the frame.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yankee_Stadium_view_from_420_section.jpg"
       }
     ],
     "sport": "baseball"
@@ -989,13 +1024,82 @@
       "Safeco Field"
     ],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:t-mobile-park-2026-jpg",
+        "title": "T-Mobile Park 2026.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:T-Mobile_Park_2026.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/79/T-Mobile_Park_2026.jpg",
+        "width": 4032,
+        "height": 3024,
+        "photographer": "Seth Tisue",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "aspectRatio": 1.3333,
+        "captureDateSource": "2026-05-20",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 25,
+          "notes": "2026 White Sox–Mariners game from the right-field side. Clear field identity and visible infield; slight foreground obstruction and less elevated than the 2021 alternate."
+        },
+        "usageRestrictions": "Credit Seth Tisue, link to the source and CC BY-SA 4.0, and indicate changes. Share-alike applies to adaptations. Display complete and unchanged with padding; review only.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "2026 White Sox–Mariners game from the right-field side. Clear field identity and visible infield; slight foreground obstruction and less elevated than the 2021 alternate.",
+        "eventSourceUrl": "https://www.mlb.com/video/game/823134",
+        "visualReviewDate": "2026-12-21",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate"
+      },
+      {
+        "id": "commons:t-mobile-park-jpg",
+        "title": "T-Mobile Park.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:T-Mobile_Park.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/T-Mobile_Park.jpg",
+        "width": 6000,
+        "height": 4000,
+        "photographer": "Ian D’Andrea",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "aspectRatio": 1.5,
+        "captureDateSource": "2021-06-23",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 15.6,
+          "notes": "Elevated view behind home plate, full diamond and most of the seating and roof structure, with the Rockies–Mariners game underway. Older signage; preserve full 3:2 frame."
+        },
+        "usageRestrictions": "Credit Ian D’Andrea, link to the source and CC BY-SA 2.0, and indicate changes. Share-alike applies to adaptations. Display complete and unchanged with padding; review only.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "Elevated view behind home plate, full diamond and most of the seating and roof structure, with the Rockies–Mariners game underway. Older signage; preserve full 3:2 frame.",
+        "eventSourceUrl": "https://www.mlb.com/amp/news/german-marquez-trevor-story-lead-rockies-past-mariners.html",
+        "visualReviewDate": "2026-12-21",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "primary-candidate"
+      }
+    ],
     "sourceLeads": [],
-    "status": "missing",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "date": "2026-12-21",
+        "type": "full-frame visual, native dimensions, license and MLB event audit",
+        "result": "2026 White Sox–Mariners game from the right-field side. Clear field identity and visible infield; slight foreground obstruction and less elevated than the 2021 alternate.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:T-Mobile_Park_2026.jpg"
+      },
+      {
+        "date": "2026-12-21",
+        "type": "full-frame visual, native dimensions, license and MLB event audit",
+        "result": "Elevated view behind home plate, full diamond and most of the seating and roof structure, with the Rockies–Mariners game underway. Older signage; preserve full 3:2 frame.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:T-Mobile_Park.jpg"
       }
     ],
     "sport": "baseball"
@@ -1180,13 +1284,48 @@
       "SkyDome"
     ],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:interior-of-rogers-centre-roof-open-2024-jpg",
+        "title": "Interior of Rogers Centre (Roof Open) 2024.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Interior_of_Rogers_Centre_(Roof_Open)_2024.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/Interior_of_Rogers_Centre_(Roof_Open)_2024.jpg",
+        "width": 6000,
+        "height": 3376,
+        "photographer": "JFVoll",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "aspectRatio": 1.7773,
+        "captureDateSource": "2024-09-11",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 0,
+          "notes": "Near-native 16:9, open roof, full diamond and outfield, with Blue Jays signage and remodeled stands visible. Captured on Mets–Jays game day before first pitch, not in play."
+        },
+        "usageRestrictions": "Credit JFVoll, link to the source and CC BY-SA 4.0, and indicate changes. Share-alike applies to adaptations. Display complete and unchanged with padding; review only.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "Near-native 16:9, open roof, full diamond and outfield, with Blue Jays signage and remodeled stands visible. Captured on Mets–Jays game day before first pitch, not in play.",
+        "eventSourceUrl": "https://www.mlb.com/stories/game/744881",
+        "visualReviewDate": "2026-12-21",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "primary-candidate"
+      }
+    ],
     "sourceLeads": [],
-    "status": "missing",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "date": "2026-12-21",
+        "type": "full-frame visual, native dimensions, license and MLB event audit",
+        "result": "Near-native 16:9, open roof, full diamond and outfield, with Blue Jays signage and remodeled stands visible. Captured on Mets–Jays game day before first pitch, not in play.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Interior_of_Rogers_Centre_(Roof_Open)_2024.jpg"
       }
     ],
     "sport": "baseball"
