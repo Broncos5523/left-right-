@@ -16,7 +16,7 @@ export function model(data,league,id,footballHelper=null){
  const raw=direct.length?direct:drives;
  const plays=raw.filter(p=>txt(p.text));
  const latest=plays[plays.length-1];
- const situation=c.situation||data.situation||{};
+ const situation=leagues[league][2]==='field'?reportedFootballSituation(c.situation||data.situation,data,teams.map(team),latest,status):(c.situation||data.situation||{});
  const result={league,surface:leagues[league][2],id:String(id),teams:teams.map(team),phase,clock:txt(status.type?.shortDetail)||txt(status.displayClock)||'—',venue:txt(data.gameInfo?.venue?.fullName||c.venue?.fullName),latest:live||phase==='post'?txt(latest?.text)||'Waiting for reported plays':'Scheduled matchup',recent:live||phase==='post'?plays.slice(-3,-1).reverse().map(p=>txt(p.text)):[],detail:'',baseState:null,counts:null,position:null,shot:null,ballSpot:null,featured:[],lineups:[null,null],baseballPersonnel:null,footballPersonnel:null,playId:latest?.id==null?null:String(latest.id),scoring:latest?.scoringPlay===true&&latest?.id!=null&&latest?.team?.id!=null?{id:String(latest.id),teamId:String(latest.team.id)}:null};
  if(result.surface==='field'&&live){
   result.detail=txt(situation.downDistanceText||situation.shortDownDistanceText)||'Down and distance unavailable';
@@ -67,20 +67,43 @@ export function fieldSpot(value,teams){
  if(yard>50||yard<1||matches.length!==1)return null;
  return {yard,side:matches[0],fromAwayEnd:matches[0]===0?yard:100-yard};
 }
+// Summary feeds often omit situation entirely. The latest play's explicit end
+// state is the next snap's reported down, distance, possession and yard line.
+// Never use the previous play's start, or carry a scrimmage state across a score,
+// kick, turnover, drive change or period change.
+export function reportedFootballSituation(primary,data,teams,latest,status={}){
+ const supplied=primary&&typeof primary==='object'?primary:{};
+ if(txt(supplied.downDistanceText||supplied.shortDownDistanceText))return supplied;
+ const end=latest?.end,drive=data.drives?.current;
+ const terminal=latest?.scoringPlay===true||latest?.isTurnover===true||/kickoff|punt|field goal|extra point|two.point|touchdown|safety|end (?:of )?(?:period|quarter|half|game)/i.test(latest?.type?.text||'');
+ const period=finite(status.period),playPeriod=finite(latest?.period?.number);
+ const id=String(end?.team?.id||''),owner=String(drive?.team?.id||'');
+ if(!end||terminal||period!==null&&playPeriod!==null&&period!==playPeriod||!teams.some(t=>t.id===id)||owner&&owner!==id)return supplied;
+ const down=finite(end.down),distance=finite(end.distance);
+ const label=txt(end.shortDownDistanceText||end.downDistanceText);
+ if(!Number.isInteger(down)||down<1||down>4||!label)return supplied;
+ return {...end,...supplied,down:supplied.down??down,distance:supplied.distance??distance,
+   downDistanceText:txt(supplied.downDistanceText)||label,
+   possessionText:txt(supplied.possessionText)||txt(end.possessionText||end.yardLineText),
+   possession:supplied.possession||id,source:'reported-play-end'};
+}
 export function playAthletes(p,data,teams){
  const map=new Map();
  for(const t of list(data.boxscore?.players)){
   const side=teams.findIndex(x=>x.id===String(t.team?.id||''));
   if(side<0)continue;
   for(const g of list(t.statistics))for(const row of list(g.athletes)){
-   const a=row.athlete;if(a?.id!=null)map.set(String(a.id),{a,side});
+   const a=row.athlete;if(a?.id!=null){const id=String(a.id),old=map.get(id);if(old&&old.side!==side){map.set(id,{side:-1,a:{}});continue}map.set(id,{a:{...old?.a,...a},side});}
   }
  }
  const seen=new Set(),out=[];
  for(const v of list(p.participants)){
   const id=String(v.athlete?.id||'');if(!id||seen.has(id))continue;
-  const match=map.get(id);if(!match)continue;
-  const a=match.a,name=txt(a.displayName||a.fullName||a.shortName);
+  const reported=v.athlete||{},owner=reported.team||v.team||{};
+  const reportedSide=teams.findIndex(t=>String(t.id)===String(owner.id||'')||!!owner.abbreviation&&String(t.abbr).toUpperCase()===String(owner.abbreviation).toUpperCase());
+  const match=map.get(id)|| (reportedSide>=0?{a:reported,side:reportedSide}:null);
+  if(!match||match.side<0||reportedSide>=0&&reportedSide!==match.side)continue;
+  const a={...reported,...match.a},name=txt(a.displayName||a.fullName||a.shortName);
   if(!name)continue;
   seen.add(id);out.push({id,name,side:match.side,role:txt(v.type?.text||v.type?.name||v.role||v.type),jersey:txt(a.jersey),headshot:[a.headshot?.href,v.athlete?.headshot?.href].find(u=>typeof u==='string'&&/^https:\/\/a\.espncdn\.com\//i.test(u))||''});
   if(out.length===4)break;
@@ -179,7 +202,7 @@ export function driveDetails(situation,data,teams,latest){
  const rawType=String(latest?.type?.text||latest?.type?.abbreviation||''),type=/sack/i.test(rawType)?'SACK':/pass/i.test(rawType)?(/incomplet/i.test(rawType)?'INCOMPLETE PASS':'PASS'):/rush|run/i.test(rawType)?'RUN':rawType,yards=finite(latest?.statYardage),points=[];
  if(side>=0&&owner===ids[side])for(const p of list(drive?.plays)){const start=fieldSpot(p.start?.yardLineText||p.start?.possessionText,teams),end=fieldSpot(p.end?.yardLineText||p.end?.possessionText,teams);if(start&&end)points.push({start:start.fromAwayEnd,end:end.fromAwayEnd});}
  const current=side>=0&&owner===ids[side]?drive:null;
- const driveYards=finite(current?.yards),driveTime=txt(current?.timeElapsed?.displayValue),drivePlays=Array.isArray(current?.plays)?current.plays.length:null;
+ const driveYards=finite(current?.yards),driveTime=txt(current?.timeElapsed?.displayValue),drivePlays=finite(current?.offensivePlays)??(Array.isArray(current?.plays)?current.plays.length:null);
  // Explicit play classification; distinguish attempts from confirmed scores.
  const description=String(latest?.text||''),eventText=rawType+' '+description;
  let eventKind='normal';
@@ -238,3 +261,4 @@ export function projectBasketballAttempt(p,league){
  if((points===3)!==outside)return {points,point:null,reason:'location-conflict'};
  return {points,point:{x:px(x),y:py(y)},reason:null};
 }
+

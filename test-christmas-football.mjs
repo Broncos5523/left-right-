@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import {model,playAthletes} from './virtual-playing-surface-model-v2.mjs';
+const teams=[{homeAway:'away',team:{id:'9',displayName:'Green Bay Packers',abbreviation:'GB'},score:'0'},{homeAway:'home',team:{id:'3',displayName:'Chicago Bears',abbreviation:'CHI'},score:'7'}];
+const passer={id:'10',displayName:'Reported QB',team:{abbreviation:'GB'},headshot:{href:'https://a.espncdn.com/i/headshots/nfl/players/full/10.png'}};
+const receiver={id:'20',displayName:'Reported Receiver',team:{abbreviation:'GB'},headshot:{href:'https://a.espncdn.com/i/headshots/nfl/players/full/20.png'}};
+const play={id:'play1',text:'Reported QB completes a pass',type:{text:'Pass Reception'},period:{number:1},statYardage:13,start:{down:1,distance:10,possessionText:'GB 25',team:{id:'9'}},end:{down:1,distance:10,shortDownDistanceText:'1st & 10',possessionText:'GB 38',team:{id:'9'}},participants:[{athlete:passer,type:'passer'},{athlete:receiver,type:'receiver'}]};
+const fixture=(p=play)=>({header:{id:'123456',competitions:[{competitors:teams,status:{period:1,type:{state:'in'}}}]},drives:{current:{team:{id:'9'},offensivePlays:1,yards:13,plays:[p]}}});
+let m=model(fixture(),'NFL','123456');assert.equal(m.detail,'1st & 10');assert.equal(m.position,'GB 38');assert.equal(m.ballSpot.fromAwayEnd,38);assert.equal(m.drive.target,48);assert.equal(m.drive.drivePlays,1);assert.deepEqual(m.featured.map(p=>p.id),['10','20']);assert(m.featured.every(p=>p.headshot));
+for(const patch of [{scoringPlay:true},{isTurnover:true},{type:{text:'Kickoff'}},{type:{text:'Punt'}}])assert.equal(model(fixture({...play,...patch}),'NFL','123456').position,null);
+let d=fixture();d.header.competitions[0].status.period=2;assert.equal(model(d,'NFL','123456').position,null);
+d=fixture();d.drives.current.team.id='3';assert.equal(model(d,'NFL','123456').position,null);
+d=fixture();d.header.competitions[0].situation={downDistanceText:'2nd & 3',possessionText:'CHI 25',possession:'9',distance:3};m=model(d,'NFL','123456');assert.equal(m.detail,'2nd & 3');assert.equal(m.position,'CHI 25');
+assert.equal(playAthletes({participants:[{athlete:{id:'99',displayName:'No Team'}}]}, {},m.teams).length,0);
+const source=readFileSync(new URL('./wing-christmas-20261225.js',import.meta.url),'utf8');
+function holiday({upper=false,day='2026-12-25T18:00:00Z',reduced=false}={}){
+ let tick,observer,now=Date.parse(day);const nodes=[];
+ const make=tag=>{const e={tag,children:[],dataset:{},textContent:'',className:'',style:{setProperty(){}},setAttribute(){},appendChild(c){this.children.push(c)},append(...cs){this.children.push(...cs)},remove(){this.removed=true},querySelectorAll(){return [band]}};e.classList={contains:n=>e.className.split(' ').includes(n),add(...ns){e.className=[...new Set([...e.className.split(' ').filter(Boolean),...ns])].join(' ')},remove(...ns){e.className=e.className.split(' ').filter(n=>!ns.includes(n)).join(' ')},toggle(n,on){if(on===undefined)on=!this.contains(n);on?this.add(n):this.remove(n)}};nodes.push(e);return e};
+ const band=make('band');band.textContent='ON COURT';const app=upper?null:make('main'),stage=make('stage');stage.className='stage stadium';const body=make('body'),head=make('head');
+ const DateMock=class extends Date{};DateMock.now=()=>now;
+ const doc={hidden:false,head,body,getElementById:id=>id==='app'?app:null,querySelectorAll:()=>upper?[stage]:[],createElement:make,addEventListener(){},removeEventListener(){}};
+ vm.runInNewContext(source,{window:{},document:doc,location:{search:'?side=left&sport=nba'},Date:DateMock,URLSearchParams,encodeURIComponent,MutationObserver:class{constructor(cb){observer=cb}observe(){}disconnect(){}},setInterval(cb){tick=cb;return 1},clearInterval(){}});
+ return {nodes,band,update:()=>observer(),expire(){now=Date.parse('2026-12-26T05:00:01Z');tick()}};
+}
+let f=holiday();let snow=f.nodes.find(n=>n.className==='christmas-snowfall');assert.equal(snow.children.length,84);assert(f.nodes.some(n=>n.className==='christmas-frost-frame'));assert(f.band.classList.contains('wing-christmas-band'));
+f.band.textContent='4TH DOWN';f.update();assert(!f.band.classList.contains('wing-christmas-band'));f.expire();assert(snow.removed);assert(!f.band.classList.contains('wing-christmas-band'));
+f=holiday({upper:true});assert.equal(f.nodes.find(n=>n.className==='christmas-snowfall').children.length,110);assert.equal(f.nodes.find(n=>n.className==='christmas-lights').children.length,48);assert(f.nodes.some(n=>n.className==='christmas-greeting'));
+f=holiday({day:'2026-12-26T05:00:01Z'});assert(!f.nodes.some(n=>n.className==='christmas-snowfall'));
+for(const file of ['upper-football-dark-turf-live-review.html','stadium-seven-league-no-crop-review.html'])assert(readFileSync(new URL('./'+file,import.meta.url),'utf8').includes('data-christmas="broadcast-v2"'));
+const field=readFileSync(new URL('./upper-football-dark-turf-live-review.html',import.meta.url),'utf8');assert(!field.includes("footballBannerTimer=setTimeout"));assert(!field.includes("if(['sack','interception','fumble'].includes"));
+console.log('PASS: football situation and identity guards; visible frost/snow on wings and uppers; critical alerts; midnight expiry; persistent defensive-play cards');
