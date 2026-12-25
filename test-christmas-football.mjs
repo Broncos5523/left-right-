@@ -15,18 +15,20 @@ d=fixture();d.header.competitions[0].situation={downDistanceText:'2nd & 3',posse
 assert.equal(playAthletes({participants:[{athlete:{id:'99',displayName:'No Team'}}]}, {},m.teams).length,0);
 const source=readFileSync(new URL('./wing-christmas-20261225.js',import.meta.url),'utf8');
 function holiday({upper=false,day='2026-12-25T18:00:00Z',reduced=false}={}){
- let tick,observer,now=Date.parse(day);const nodes=[];
- const make=tag=>{const e={tag,children:[],dataset:{},textContent:'',className:'',style:{setProperty(){}},setAttribute(){},appendChild(c){this.children.push(c)},append(...cs){this.children.push(...cs)},remove(){this.removed=true},querySelectorAll(){return [band]}};e.classList={contains:n=>e.className.split(' ').includes(n),add(...ns){e.className=[...new Set([...e.className.split(' ').filter(Boolean),...ns])].join(' ')},remove(...ns){e.className=e.className.split(' ').filter(n=>!ns.includes(n)).join(' ')},toggle(n,on){if(on===undefined)on=!this.contains(n);on?this.add(n):this.remove(n)}};nodes.push(e);return e};
+ let tick,observer,raf,now=Date.parse(day);const nodes=[];const points=[];
+ const make=tag=>{const e={tag,clientWidth:1600,clientHeight:900,getContext(){return {clearRect(){points.length=0},beginPath(){},arc(x,y){points.push([x,y])},fill(){}}},children:[],dataset:{},textContent:'',className:'',style:{setProperty(){}},setAttribute(){},appendChild(c){this.children.push(c)},append(...cs){this.children.push(...cs)},remove(){this.removed=true},querySelectorAll(){return [band]}};e.classList={contains:n=>e.className.split(' ').includes(n),add(...ns){e.className=[...new Set([...e.className.split(' ').filter(Boolean),...ns])].join(' ')},remove(...ns){e.className=e.className.split(' ').filter(n=>!ns.includes(n)).join(' ')},toggle(n,on){if(on===undefined)on=!this.contains(n);on?this.add(n):this.remove(n)}};nodes.push(e);return e};
  const band=make('band');band.textContent='ON COURT';const app=upper?null:make('main'),stage=make('stage');stage.className='stage stadium';const body=make('body'),head=make('head');
  const DateMock=class extends Date{};DateMock.now=()=>now;
- const doc={hidden:false,head,body,getElementById:id=>id==='app'?app:null,querySelectorAll:()=>upper?[stage]:[],createElement:make,addEventListener(){},removeEventListener(){}};
- vm.runInNewContext(source,{window:{},document:doc,location:{search:'?side=left&sport=nba'},Date:DateMock,URLSearchParams,encodeURIComponent,MutationObserver:class{constructor(cb){observer=cb}observe(){}disconnect(){}},setInterval(cb){tick=cb;return 1},clearInterval(){}});
- return {nodes,band,update:()=>observer(),expire(){now=Date.parse('2026-12-26T05:00:01Z');tick()}};
+ const doc={documentElement:{clientWidth:720},hidden:false,head,body,getElementById:id=>id==='app'?app:null,querySelectorAll:()=>upper?[stage]:[],createElement:make,addEventListener(){},removeEventListener(){}};
+ vm.runInNewContext(source,{window:{innerHeight:1280,matchMedia:()=>({matches:reduced}),addEventListener(){},removeEventListener(){}},requestAnimationFrame(cb){raf=cb;return 1},cancelAnimationFrame(){},document:doc,location:{search:'?side=left&sport=nba'},Date:DateMock,URLSearchParams,encodeURIComponent,MutationObserver:class{constructor(cb){observer=cb}observe(){}disconnect(){}},setInterval(cb){tick=cb;return 1},clearInterval(){}});
+ return {nodes,band,points,draw:(t)=>raf(t),update:()=>observer(),expire(){now=Date.parse('2026-12-26T05:00:01Z');tick()}};
 }
-let f=holiday();let snow=f.nodes.find(n=>n.className==='christmas-snowfall');assert.equal(snow.children.length,84);assert(f.nodes.some(n=>n.className==='christmas-frost-frame'));assert(f.band.classList.contains('wing-christmas-band'));
-f.band.textContent='4TH DOWN';f.update();assert(!f.band.classList.contains('wing-christmas-band'));f.expire();assert(snow.removed);assert(!f.band.classList.contains('wing-christmas-band'));
-f=holiday({upper:true});assert.equal(f.nodes.find(n=>n.className==='christmas-snowfall').children.length,110);assert.equal(f.nodes.find(n=>n.className==='christmas-lights').children.length,48);assert(f.nodes.some(n=>n.className==='christmas-greeting'));
-f=holiday({day:'2026-12-26T05:00:01Z'});assert(!f.nodes.some(n=>n.className==='christmas-snowfall'));
-for(const file of ['upper-football-dark-turf-live-review.html','stadium-seven-league-no-crop-review.html'])assert(readFileSync(new URL('./'+file,import.meta.url),'utf8').includes('data-christmas="broadcast-v2"'));
+let f=holiday();const snow=f.nodes.find(n=>n.tag==='canvas');assert(snow);assert(!f.nodes.some(n=>n.className==='christmas-frost-frame'));assert(f.band.classList.contains('wing-christmas-band'));
+f.draw(1000);const before=f.points[0][1];assert.equal(f.points.length,95);f.draw(1100);assert(f.points[0][1]>before,'flakes actually move downward between frames');
+f.band.textContent='4TH DOWN';f.update();assert(!f.band.classList.contains('wing-christmas-band'));f.expire();assert(snow.removed);
+f=holiday({upper:true});f.draw(1000);assert.equal(f.points.length,135);assert.equal(f.nodes.find(n=>n.className==='christmas-lights').children.length,48);assert(f.nodes.some(n=>n.className==='christmas-greeting'));
+f=holiday({reduced:true});f.draw(1000);const reducedBefore=f.points[0][1];assert.equal(f.points.length,45);f.draw(1100);assert(f.points[0][1]>reducedBefore,'explicitly requested animation remains visible with gentler reduced motion');
+f=holiday({day:'2026-12-26T05:00:01Z'});assert(!f.nodes.some(n=>n.tag==='canvas'));
+for(const file of ['upper-football-dark-turf-live-review.html','stadium-seven-league-no-crop-review.html'])assert(readFileSync(new URL('./'+file,import.meta.url),'utf8').includes('data-christmas="falling-v3"'));
 const field=readFileSync(new URL('./upper-football-dark-turf-live-review.html',import.meta.url),'utf8');assert(!field.includes("footballBannerTimer=setTimeout"));assert(!field.includes("if(['sack','interception','fumble'].includes"));
-console.log('PASS: football situation and identity guards; visible frost/snow on wings and uppers; critical alerts; midnight expiry; persistent defensive-play cards');
+console.log('PASS: football situation and identity guards; falling canvas snow on wings and uppers; critical alerts; midnight expiry; persistent defensive-play cards');
