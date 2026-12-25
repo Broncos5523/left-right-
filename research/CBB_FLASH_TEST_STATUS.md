@@ -1,6 +1,6 @@
 # CBB Scoring Flash — Regression Results
 
-Run UTC: 2026-12-25T18:54:07.118Z
+Run UTC: 2026-12-25T18:57:39.348Z
 Test status: **FAIL**
 Node tests passed: unknown
 Node tests failed: unknown
