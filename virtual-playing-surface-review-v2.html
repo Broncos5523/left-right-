@@ -361,7 +361,7 @@ function startSnow(root){
 const added=[];
 for(const root of roots){
  root.classList.add(wing?'christmas-wing':'christmas-stage');if(analytics)root.classList.add('christmas-analytics');
- const snow=startSnow(root);if(snow)added.push(snow);
+ const receiverOwnsSnow=window.parent!==window&&new URLSearchParams(location.search).get('league')==='NBA';const snow=receiverOwnsSnow?null:startSnow(root);if(snow)added.push(snow);
  {const lights=document.createElement('div');lights.className='christmas-lights';lights.setAttribute('aria-hidden','true');for(let i=0;i<(wing?20:48);i++)lights.appendChild(document.createElement('b'));root.appendChild(lights);added.push(lights);
  if(analytics){const header=root.querySelector('.head,.header');if(header){const greeting=document.createElement('div');greeting.className='christmas-greeting';greeting.textContent='MERRY CHRISTMAS';header.appendChild(greeting);added.push(greeting);}}
  if(root.classList.contains('stadium')){const greeting=document.createElement('div');greeting.className='christmas-greeting';greeting.textContent='MERRY CHRISTMAS';root.appendChild(greeting);added.push(greeting);}}
