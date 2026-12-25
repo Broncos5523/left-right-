@@ -21,14 +21,15 @@ function holiday({upper=false,day='2026-12-25T18:00:00Z',reduced=false}={}){
  const DateMock=class extends Date{};DateMock.now=()=>now;
  const doc={documentElement:{clientWidth:720},hidden:false,head,body,getElementById:id=>id==='app'?app:null,querySelectorAll:()=>upper?[stage]:[],createElement:make,addEventListener(){},removeEventListener(){}};
  vm.runInNewContext(source,{window:{innerHeight:1280,matchMedia:()=>({matches:reduced}),addEventListener(){},removeEventListener(){}},requestAnimationFrame(cb){raf=cb;return 1},cancelAnimationFrame(){},document:doc,location:{search:'?side=left&sport=nba'},Date:DateMock,URLSearchParams,encodeURIComponent,MutationObserver:class{constructor(cb){observer=cb}observe(){}disconnect(){}},setInterval(cb){tick=cb;return 1},clearInterval(){}});
- return {nodes,band,points,draw:(t)=>raf(t),update:()=>observer(),expire(){now=Date.parse('2026-12-26T05:00:01Z');tick()}};
+ return {nodes,band,stage,points,draw:(t)=>raf(t),update:()=>observer(),expire(){now=Date.parse('2026-12-26T05:00:01Z');tick()}};
 }
 let f=holiday();const snow=f.nodes.find(n=>n.tag==='canvas');assert(snow);assert(!f.nodes.some(n=>n.className==='christmas-frost-frame'));assert(f.band.classList.contains('wing-christmas-band'));
 f.draw(1000);const before=f.points[0][1];assert.equal(f.points.length,95);f.draw(1100);assert(f.points[0][1]>before,'flakes actually move downward between frames');
 f.band.textContent='4TH DOWN';f.update();assert(!f.band.classList.contains('wing-christmas-band'));f.expire();assert(snow.removed);
 f=holiday({upper:true});f.draw(1000);assert.equal(f.points.length,135);assert.equal(f.nodes.find(n=>n.className==='christmas-lights').children.length,48);assert(f.nodes.some(n=>n.className==='christmas-greeting'));
 f=holiday({reduced:true});f.draw(1000);const reducedBefore=f.points[0][1];assert.equal(f.points.length,45);f.draw(1100);assert(f.points[0][1]>reducedBefore,'explicitly requested animation remains visible with gentler reduced motion');
+f=holiday({upper:true});f.stage.clientWidth=0;f.stage.clientHeight=0;f.draw(1000);assert.equal(f.points.length,0);f.stage.clientWidth=1600;f.stage.clientHeight=900;f.draw(1100);assert.equal(f.points.length,135,'snow starts when initially hidden stadium becomes visible');
 f=holiday({day:'2026-12-26T05:00:01Z'});assert(!f.nodes.some(n=>n.tag==='canvas'));
-for(const file of ['upper-football-dark-turf-live-review.html','stadium-seven-league-no-crop-review.html'])assert(readFileSync(new URL('./'+file,import.meta.url),'utf8').includes('data-christmas="falling-v3"'));
+for(const file of ['upper-football-dark-turf-live-review.html','stadium-seven-league-no-crop-review.html'])assert(readFileSync(new URL('./'+file,import.meta.url),'utf8').includes('data-christmas="falling-v4"'));
 const field=readFileSync(new URL('./upper-football-dark-turf-live-review.html',import.meta.url),'utf8');assert(!field.includes("footballBannerTimer=setTimeout"));assert(!field.includes("if(['sack','interception','fumble'].includes"));
 console.log('PASS: football situation and identity guards; falling canvas snow on wings and uppers; critical alerts; midnight expiry; persistent defensive-play cards');

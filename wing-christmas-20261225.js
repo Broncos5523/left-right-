@@ -33,6 +33,8 @@ function startSnow(root){
  function resize(){width=wing?document.documentElement.clientWidth:root.clientWidth;height=wing?window.innerHeight:root.clientHeight;if(width>0&&height>0){snow.width=width;snow.height=height;}}
  function draw(now){
   if(closed)return;
+  const w=wing?document.documentElement.clientWidth:root.clientWidth,h=wing?window.innerHeight:root.clientHeight;
+  if(w!==width||h!==height)resize();
   const dt=last?Math.min(.06,(now-last)/1000):0;last=now;
   if(!document.hidden&&width&&height){
    ctx.clearRect(0,0,width,height);ctx.fillStyle='#fff';

@@ -9,7 +9,14 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-REVISION = "65869ea618de0bd0032d6d3c874ff35c3e3cb72b"
+# Resolve an immutable revision before changing any local launch settings.
+request = urllib.request.Request(
+    "https://api.github.com/repos/Broncos5523/left-right-/git/ref/heads/main",
+    headers={"User-Agent": "ManCave-Christmas-Refresh"})
+with urllib.request.urlopen(request, timeout=15) as response:
+    REVISION = json.load(response)["object"]["sha"]
+if not re.fullmatch(r"[0-9a-f]{40}", REVISION):
+    raise SystemExit("Could not verify the current board revision.")
 home = Path.home()
 base = home / ".man-cave-upper-tv"
 gateway = base / "gateway-corrected.cjs"
@@ -53,7 +60,7 @@ for attempt in range(15):
     try:
         with urllib.request.urlopen(url, timeout=2) as response:
             page = response.read().decode()
-        if 'data-christmas="falling-v3"' in page:
+        if 'data-christmas="falling-v4"' in page:
             break
     except Exception:
         pass
@@ -64,7 +71,7 @@ for device in config["devices"]:
     parts = urllib.parse.urlsplit(device["url"])
     query = [(k, v) for k, v in urllib.parse.parse_qsl(parts.query)
              if k != "christmas"]
-    query.append(("christmas", "falling-v3"))
+    query.append(("christmas", "falling-v4"))
     target = urllib.parse.urlunsplit(parts._replace(
         query=urllib.parse.urlencode(query)))
     try:

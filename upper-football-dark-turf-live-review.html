@@ -316,7 +316,7 @@ function basketballDemo(league){
  draw({league,id:'basketball-demo',surface:'court',phase:'in',teams,clock:'Q3 · 6:24',latest:'Illustrative shooting data · not a live game',recent:[],detail:'',shotCards:cards,featured:[]});$('status').textContent=league+' · DEMO / NOT LIVE';$('disc').textContent='ILLUSTRATIVE SHOTS · NO REAL PLAYER STATISTICS';
 }
 window.addEventListener('resize',fit);window.addEventListener('pagehide',()=>{unfollow();stop()});window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});if(q.get('screen')==='tv')document.body.classList.add('tv');const initial=normalizeLeague(q.get('league'));if(leagues[initial])$('league').value=initial;clear($('league').value,'NO GAME SELECTED');fit();if(q.get('demo')==='basketball'&&['NBA','WNBA','CBB'].includes(initial)&&q.get('roomSync')!=='1'&&q.get('follow')!=='1')basketballDemo(initial);else if(q.get('demo')==='football'&&q.get('roomSync')!=='1'&&q.get('follow')!=='1'){const demoPlay=q.get('play')||'pass';if(q.get('picker')==='1'){document.body.classList.remove('tv');document.body.classList.add('demo-picker-mode');const select=play=>{document.querySelectorAll('.demo-picker button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.play===play)));footballDemo(play,initial);fit()};document.querySelectorAll('.demo-picker button').forEach(b=>b.onclick=()=>select(b.dataset.play));select(demoPlay)}else footballDemo(demoPlay,initial);}else if(q.get('follow')==='1')follow();else if(/^\d{5,15}$/.test(q.get('eventId')||''))start({league:$('league').value,id:q.get('eventId')});
-</script><script data-christmas="falling-v3">
+</script><script data-christmas="falling-v4">
 /* Christmas broadcast trim: automatically expires at midnight Eastern. */
 (()=>{
 'use strict';
@@ -352,6 +352,8 @@ function startSnow(root){
  function resize(){width=wing?document.documentElement.clientWidth:root.clientWidth;height=wing?window.innerHeight:root.clientHeight;if(width>0&&height>0){snow.width=width;snow.height=height;}}
  function draw(now){
   if(closed)return;
+  const w=wing?document.documentElement.clientWidth:root.clientWidth,h=wing?window.innerHeight:root.clientHeight;
+  if(w!==width||h!==height)resize();
   const dt=last?Math.min(.06,(now-last)/1000):0;last=now;
   if(!document.hidden&&width&&height){
    ctx.clearRect(0,0,width,height);ctx.fillStyle='#fff';
