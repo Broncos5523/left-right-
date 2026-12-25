@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T00:15:51.320Z",
+  "generatedAt": "2026-12-25T19:20:01.326Z",
   "history": {
     "NBA-401909100": [
       {
@@ -87,6 +87,50 @@
             "overUnder": "223.5",
             "overPrice": "-112",
             "underPrice": "-108"
+          }
+        ]
+      },
+      {
+        "at": "2026-12-25T19:20:01.326Z",
+        "books": [
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": "+155",
+            "moneyHome": "-185",
+            "spreadAway": "+4.5",
+            "spreadHome": "-4.5",
+            "spreadPriceAway": "-109",
+            "spreadPriceHome": "-111",
+            "overUnder": "223.5",
+            "overPrice": "-107",
+            "underPrice": "-113"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "+154",
+            "moneyHome": "-184",
+            "spreadAway": "+4.5",
+            "spreadHome": "-4.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "223.5",
+            "overPrice": "-104",
+            "underPrice": "-118"
+          },
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": null,
+            "moneyHome": null,
+            "spreadAway": null,
+            "spreadHome": null,
+            "spreadPriceAway": null,
+            "spreadPriceHome": null,
+            "overUnder": "223.5",
+            "overPrice": "-105",
+            "underPrice": "-112"
           }
         ]
       }
@@ -177,6 +221,50 @@
             "overUnder": "235.5",
             "overPrice": "-114",
             "underPrice": "-106"
+          }
+        ]
+      },
+      {
+        "at": "2026-12-25T19:20:01.326Z",
+        "books": [
+          {
+            "provider": "DraftKings",
+            "source": "TheRundown",
+            "moneyAway": "-185",
+            "moneyHome": "+155",
+            "spreadAway": "-4.5",
+            "spreadHome": "+4.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "235.5",
+            "overPrice": "-113",
+            "underPrice": "-107"
+          },
+          {
+            "provider": "BetMGM",
+            "source": "TheRundown",
+            "moneyAway": "-185",
+            "moneyHome": "+150",
+            "spreadAway": "-4.5",
+            "spreadHome": "+4.5",
+            "spreadPriceAway": "-108",
+            "spreadPriceHome": "-112",
+            "overUnder": "235.5",
+            "overPrice": "-110",
+            "underPrice": "-108"
+          },
+          {
+            "provider": "FanDuel",
+            "source": "TheRundown",
+            "moneyAway": "-180",
+            "moneyHome": "+152",
+            "spreadAway": "-4.5",
+            "spreadHome": "+4.5",
+            "spreadPriceAway": "-110",
+            "spreadPriceHome": "-110",
+            "overUnder": "235.5",
+            "overPrice": "-115",
+            "underPrice": "-105"
           }
         ]
       }
@@ -22026,126 +22114,126 @@
       }
     ]
   },
-  "validUntil": "2026-12-26T06:15:45.927Z",
+  "validUntil": "2026-12-27T01:19:54.686Z",
   "source": "TheRundown pre-match odds (5-minute-delayed free tier)",
   "games": {
     "NBA-401909100": {
       "provider": "DraftKings",
       "source": "TheRundown",
-      "moneyAway": "+177",
-      "moneyHome": "-213",
-      "spreadAway": "+5.5",
-      "spreadHome": "-5.5",
+      "moneyAway": "+155",
+      "moneyHome": "-185",
+      "spreadAway": "+4.5",
+      "spreadHome": "-4.5",
       "spreadPriceAway": "-109",
       "spreadPriceHome": "-111",
       "overUnder": "223.5",
-      "overPrice": "-110",
-      "underPrice": "-110",
+      "overPrice": "-107",
+      "underPrice": "-113",
       "books": [
         {
           "provider": "DraftKings",
           "source": "TheRundown",
-          "moneyAway": "+177",
-          "moneyHome": "-213",
-          "spreadAway": "+5.5",
-          "spreadHome": "-5.5",
+          "moneyAway": "+155",
+          "moneyHome": "-185",
+          "spreadAway": "+4.5",
+          "spreadHome": "-4.5",
           "spreadPriceAway": "-109",
           "spreadPriceHome": "-111",
           "overUnder": "223.5",
-          "overPrice": "-110",
-          "underPrice": "-110"
-        },
-        {
-          "provider": "BetMGM",
-          "source": "TheRundown",
-          "moneyAway": "+175",
-          "moneyHome": "-210",
-          "spreadAway": "+5.5",
-          "spreadHome": "-5.5",
-          "spreadPriceAway": "-110",
-          "spreadPriceHome": "-108",
-          "overUnder": "223.5",
-          "overPrice": "-110",
-          "underPrice": "-108"
+          "overPrice": "-107",
+          "underPrice": "-113"
         },
         {
           "provider": "FanDuel",
           "source": "TheRundown",
-          "moneyAway": "+176",
-          "moneyHome": "-210",
+          "moneyAway": "+154",
+          "moneyHome": "-184",
           "spreadAway": "+4.5",
           "spreadHome": "-4.5",
-          "spreadPriceAway": "+100",
-          "spreadPriceHome": "-122",
+          "spreadPriceAway": "-110",
+          "spreadPriceHome": "-110",
           "overUnder": "223.5",
-          "overPrice": "-112",
-          "underPrice": "-108"
+          "overPrice": "-104",
+          "underPrice": "-118"
+        },
+        {
+          "provider": "BetMGM",
+          "source": "TheRundown",
+          "moneyAway": null,
+          "moneyHome": null,
+          "spreadAway": null,
+          "spreadHome": null,
+          "spreadPriceAway": null,
+          "spreadPriceHome": null,
+          "overUnder": "223.5",
+          "overPrice": "-105",
+          "underPrice": "-112"
         }
       ]
     },
     "NBA-401909101": {
       "provider": "DraftKings",
       "source": "TheRundown",
-      "moneyAway": "-156",
-      "moneyHome": "+132",
-      "spreadAway": "-3.5",
-      "spreadHome": "+3.5",
+      "moneyAway": "-185",
+      "moneyHome": "+155",
+      "spreadAway": "-4.5",
+      "spreadHome": "+4.5",
       "spreadPriceAway": "-110",
       "spreadPriceHome": "-110",
-      "overUnder": "236.5",
-      "overPrice": "-115",
-      "underPrice": "-105",
+      "overUnder": "235.5",
+      "overPrice": "-113",
+      "underPrice": "-107",
       "books": [
         {
           "provider": "DraftKings",
           "source": "TheRundown",
-          "moneyAway": "-156",
-          "moneyHome": "+132",
-          "spreadAway": "-3.5",
-          "spreadHome": "+3.5",
+          "moneyAway": "-185",
+          "moneyHome": "+155",
+          "spreadAway": "-4.5",
+          "spreadHome": "+4.5",
           "spreadPriceAway": "-110",
           "spreadPriceHome": "-110",
-          "overUnder": "236.5",
-          "overPrice": "-115",
-          "underPrice": "-105"
+          "overUnder": "235.5",
+          "overPrice": "-113",
+          "underPrice": "-107"
         },
         {
           "provider": "BetMGM",
           "source": "TheRundown",
-          "moneyAway": "-155",
-          "moneyHome": "+130",
-          "spreadAway": "-3.5",
-          "spreadHome": "+3.5",
+          "moneyAway": "-185",
+          "moneyHome": "+150",
+          "spreadAway": "-4.5",
+          "spreadHome": "+4.5",
           "spreadPriceAway": "-108",
-          "spreadPriceHome": "-110",
-          "overUnder": "236.5",
+          "spreadPriceHome": "-112",
+          "overUnder": "235.5",
           "overPrice": "-110",
           "underPrice": "-108"
         },
         {
           "provider": "FanDuel",
           "source": "TheRundown",
-          "moneyAway": "-154",
-          "moneyHome": "+130",
-          "spreadAway": "-3.5",
-          "spreadHome": "+3.5",
+          "moneyAway": "-180",
+          "moneyHome": "+152",
+          "spreadAway": "-4.5",
+          "spreadHome": "+4.5",
           "spreadPriceAway": "-110",
           "spreadPriceHome": "-110",
           "overUnder": "235.5",
-          "overPrice": "-114",
-          "underPrice": "-106"
+          "overPrice": "-115",
+          "underPrice": "-105"
         }
       ]
     }
   },
   "stats": {
-    "espnUpcoming": 53,
-    "needsSecondary": 9,
-    "candidates": 3,
-    "queried": 3,
-    "matched": 8,
+    "espnUpcoming": 68,
+    "needsSecondary": 20,
+    "candidates": 4,
+    "queried": 4,
+    "matched": 15,
     "quoted": 2,
-    "unmatched": 12,
+    "unmatched": 21,
     "errors": []
   }
 }
