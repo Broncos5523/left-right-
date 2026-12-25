@@ -60,7 +60,7 @@ for attempt in range(15):
     try:
         with urllib.request.urlopen(url, timeout=2) as response:
             page = response.read().decode()
-        if 'data-christmas="falling-v4"' in page:
+        if 'data-christmas="falling-v5"' in page:
             break
     except Exception:
         pass
@@ -71,7 +71,7 @@ for device in config["devices"]:
     parts = urllib.parse.urlsplit(device["url"])
     query = [(k, v) for k, v in urllib.parse.parse_qsl(parts.query)
              if k != "christmas"]
-    query.append(("christmas", "falling-v4"))
+    query.append(("christmas", "falling-v5"))
     target = urllib.parse.urlunsplit(parts._replace(
         query=urllib.parse.urlencode(query)))
     try:

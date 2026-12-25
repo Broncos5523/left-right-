@@ -30,8 +30,10 @@ f=holiday({upper:true});f.draw(1000);assert.equal(f.points.length,135);assert.eq
 f=holiday({reduced:true});f.draw(1000);const reducedBefore=f.points[0][1];assert.equal(f.points.length,45);f.draw(1100);assert(f.points[0][1]>reducedBefore,'explicitly requested animation remains visible with gentler reduced motion');
 f=holiday({upper:true});f.stage.clientWidth=0;f.stage.clientHeight=0;f.draw(1000);assert.equal(f.points.length,0);f.stage.clientWidth=1600;f.stage.clientHeight=900;f.draw(1100);assert.equal(f.points.length,135,'snow starts when initially hidden stadium becomes visible');
 f=holiday({day:'2026-12-26T05:00:01Z'});assert(!f.nodes.some(n=>n.tag==='canvas'));
-for(const file of ['upper-football-dark-turf-live-review.html','stadium-seven-league-no-crop-review.html'])assert(readFileSync(new URL('./'+file,import.meta.url),'utf8').includes('data-christmas="falling-v4"'));
+for(const file of ['upper-football-dark-turf-live-review.html','stadium-seven-league-no-crop-review.html'])assert(readFileSync(new URL('./'+file,import.meta.url),'utf8').includes('data-christmas="falling-v5"'));
 const field=readFileSync(new URL('./upper-football-dark-turf-live-review.html',import.meta.url),'utf8');assert(!field.includes("footballBannerTimer=setTimeout"));assert(!field.includes("if(['sack','interception','fumble'].includes"));
 console.log('PASS: football situation and identity guards; falling canvas snow on wings and uppers; critical alerts; midnight expiry; persistent defensive-play cards');
 
 f=holiday({analytics:true});f.draw(1000);const analyticsBefore=f.points[0][1];f.draw(1100);assert(f.points[0][1]>analyticsBefore);assert(f.stage.classList.contains('christmas-analytics'));assert(f.nodes.some(n=>n.className==='christmas-greeting'));assert.equal(f.nodes.find(n=>n.className==='christmas-lights').children.length,48);f.expire();assert(!f.stage.classList.contains('christmas-analytics'));console.log('PASS: analytics snowfall, greeting, lights and expiry');
+
+assert(source.includes('viewBox%3D%220%200%2090%2070%22'));assert(source.includes('(wing?20:48)'));console.log('PASS: Santa sleigh, reindeer and wing lights included');
