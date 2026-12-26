@@ -1,5 +1,6 @@
 // Read-only game model for the non-NHL virtual playing surface review.
 export const leagues=Object.freeze({NFL:['football','nfl','field'],CFB:['football','college-football','field'],NBA:['basketball','nba','court'],WNBA:['basketball','wnba','court'],CBB:['basketball','mens-college-basketball','court'],MLB:['baseball','mlb','diamond']});
+export const FOOTBALL_FIELD_REVISION='20261226-drive-recovery-r2';
 export const normalizeLeague=v=>({NCAAF:'CFB',NCAAB:'CBB',NCAAM:'CBB'})[String(v||'').toUpperCase()]||String(v||'').toUpperCase();
 const list=v=>Array.isArray(v)?v:[];
 const txt=v=>typeof v==='string'?v.trim():'';
@@ -21,7 +22,7 @@ export function model(data,league,id,footballHelper=null){
  result.halftime=footballHalftime(data,league,id);
  if(result.halftime)result.scoring=null;
  if(result.surface==='field'&&live&&!result.halftime){
-  result.detail=txt(situation.downDistanceText||situation.shortDownDistanceText)||'Down and distance unavailable';
+  result.detail=txt(situation.shortDownDistanceText||situation.downDistanceText)||'Down and distance unavailable';
   // Only reported team-relative yard line text; no invented physical orientation.
   result.position=txt(situation.possessionText||situation.yardLineText)||null;
  }
@@ -176,12 +177,12 @@ export function basketballCards(data,teams,lineups,plays){
  return five.map(p=>({...p,...rows.get(p.id),shots:shotMap.get(side+':'+p.id)||[]}));});
 }
 export function driveDetails(situation,data,teams,latest){
- const poss=situation.possession,raw=String(poss?.team?.id??poss?.id??situation.possessionId??(typeof poss==='object'?'':poss??'')),drive=data.drives?.current,driveId=String(drive?.team?.id??''),ids=teams.map(t=>t.id),explicit=ids.includes(raw)?raw:null,owner=ids.includes(driveId)?driveId:null,side=explicit&&owner&&explicit!==owner?-1:ids.indexOf(explicit||owner);
+ const poss=situation.possession,raw=String(poss?.team?.id??poss?.id??situation.possessionId??(typeof poss==='object'?'':poss??'')),drive=data.drives?.current,driveId=String(drive?.team?.id??''),ids=teams.map(t=>t.id),explicit=ids.includes(raw)?raw:null,owner=ids.includes(driveId)?driveId:null,side=ids.indexOf(explicit||owner);
  const spot=fieldSpot(situation.possessionText||situation.yardLineText,teams),distance=finite(situation.distance??situation.yardsToGo),target=spot&&side>=0&&distance!==null&&distance>=0&&distance<=100?Math.max(0,Math.min(100,spot.fromAwayEnd+(side===0?distance:-distance))):null;
  const rawType=String(latest?.type?.text||latest?.type?.abbreviation||''),type=/sack/i.test(rawType)?'SACK':/pass/i.test(rawType)?(/incomplet/i.test(rawType)?'INCOMPLETE PASS':'PASS'):/rush|run/i.test(rawType)?'RUN':rawType,yards=finite(latest?.statYardage),points=[];
- if(side>=0&&owner===ids[side])for(const p of list(drive?.plays)){const start=fieldSpot(p.start?.yardLineText||p.start?.possessionText,teams),end=fieldSpot(p.end?.yardLineText||p.end?.possessionText,teams);if(start&&end)points.push({start:start.fromAwayEnd,end:end.fromAwayEnd});}
+ if(side>=0&&owner===ids[side])for(const p of list(drive?.plays)){const start=fieldSpot(p.start?.yardLineText||p.start?.possessionText,teams),end=fieldSpot(p.end?.yardLineText||p.end?.possessionText,teams),startTeam=String(p.start?.team?.id||''),endTeam=String(p.end?.team?.id||'');if(start&&end&&(!startTeam||startTeam===owner)&&(!endTeam||endTeam===owner))points.push({id:String(p.id||''),start:start.fromAwayEnd,end:end.fromAwayEnd});}
  const current=side>=0&&owner===ids[side]?drive:null;
- const driveYards=finite(current?.yards),driveTime=txt(current?.timeElapsed?.displayValue),drivePlays=Array.isArray(current?.plays)?current.plays.length:null;
+ const driveYards=finite(current?.yards),driveTime=txt(current?.timeElapsed?.displayValue),drivePlays=finite(current?.offensivePlays)??(Array.isArray(current?.plays)?current.plays.length:null);
  // Explicit play classification; distinguish attempts from confirmed scores.
  const description=String(latest?.text||''),eventText=rawType+' '+description;
  let eventKind='normal';
@@ -248,19 +249,27 @@ export function projectBasketballAttempt(p,league){
 export function footballSituation(data,competition,latest){
  const reported=competition?.situation||data?.situation||{};
  const label=s=>txt(s?.shortDownDistanceText||s?.downDistanceText);
- if(label(reported))return reported;
+ const normalize=s=>{
+  const text=label(s),match=text.match(/^([1-4])(?:st|nd|rd|th)\s*(?:&|and)\s*(\d+|goal)\b/i);
+  const down=finite(s?.down)??(match?Number(match[1]):null),distance=finite(s?.distance??s?.yardsToGo)??(match&&/^\d+$/.test(match[2])?Number(match[2]):null);
+  const position=txt(s?.possessionText||s?.yardLineText)||txt(s?.downDistanceText).match(/\bat\s+([A-Z0-9]{1,6}\s+\d{1,2})\b/i)?.[1];
+  return {...s,down,distance,possessionText:position||s?.possessionText,shortDownDistanceText:text||(Number.isInteger(down)?down+(['','st','nd','rd','th'][down])+' & '+distance:'')};
+ };
  const numeric=s=>Number.isInteger(s?.down)&&s.down>=1&&s.down<=4&&Number.isFinite(s?.distance)&&s.distance>=0&&s.distance<=100;
- const format=s=>({...s,shortDownDistanceText:s.down+(['','st','nd','rd','th'][s.down])+' & '+s.distance});
- if(numeric(reported))return format(reported);
+ const direct=normalize(reported);
+ if(label(reported)||numeric(direct))return direct;
  const drive=data?.drives?.current,last=list(drive?.plays).at(-1),end=last?.end;
  const ids=list(competition?.competitors).map(t=>String(t.team?.id||''));
- const teamId=String(end?.team?.id||''),driveTeam=String(drive?.team?.id||'');
+ const teamId=String(end?.team?.id||'');
  const period=competition?.status?.period;
- if(!last?.id||String(last.id)!==String(latest?.id)||last.scoringPlay===true||!numeric(end)||!ids.includes(teamId)||driveTeam!==teamId||
+ const next=normalize(end);
+ // ESPN may leave drives.current.team on the punting side while the latest
+ // reported end state already identifies the receiving team's next possession.
+ if(!last?.id||String(last.id)!==String(latest?.id)||last.scoringPlay===true||!numeric(next)||!ids.includes(teamId)||
     (Number.isInteger(period)&&last.period?.number!==period))return reported;
  const owner=String(reported.possession?.team?.id??reported.possession?.id??reported.possessionId??(typeof reported.possession==='object'?'':reported.possession??''));
  if(owner&&owner!==teamId)return reported;
- return {...end,possession:teamId,shortDownDistanceText:label(end)||format(end).shortDownDistanceText};
+ return {...next,possession:teamId};
 }
 
 /* Game-only halftime data; never infer halftime from a zero clock or period 2. */
