@@ -16,7 +16,7 @@ export function model(data,league,id,footballHelper=null){
  const raw=direct.length?direct:drives;
  const plays=raw.filter(p=>txt(p.text));
  const latest=plays[plays.length-1];
- const situation=c.situation||data.situation||{};
+ const situation=leagues[league][2]==='field'&&live?footballSituation(data,c,latest):(c.situation||data.situation||{});
  const result={league,surface:leagues[league][2],id:String(id),teams:teams.map(team),phase,clock:txt(status.type?.shortDetail)||txt(status.displayClock)||'—',venue:txt(data.gameInfo?.venue?.fullName||c.venue?.fullName),latest:live||phase==='post'?txt(latest?.text)||'Waiting for reported plays':'Scheduled matchup',recent:live||phase==='post'?plays.slice(-3,-1).reverse().map(p=>txt(p.text)):[],detail:'',baseState:null,counts:null,position:null,shot:null,ballSpot:null,featured:[],lineups:[null,null],baseballPersonnel:null,footballPersonnel:null,playId:latest?.id==null?null:String(latest.id),scoring:latest?.scoringPlay===true&&latest?.id!=null&&latest?.team?.id!=null?{id:String(latest.id),teamId:String(latest.team.id)}:null};
  if(result.surface==='field'&&live){
   result.detail=txt(situation.downDistanceText||situation.shortDownDistanceText)||'Down and distance unavailable';
@@ -239,4 +239,24 @@ export function projectBasketballAttempt(p,league){
  const outside=clearance>0;
  if((points===3)!==outside)return {points,point:null,reason:'location-conflict'};
  return {points,point:{x:px(x),y:py(y)},clearance,reason:null};
+}
+
+/* Current situations are sometimes omitted from ESPN summaries. The matching
+   current-drive play's reported end state provides the next down and spot. */
+export function footballSituation(data,competition,latest){
+ const reported=competition?.situation||data?.situation||{};
+ const label=s=>txt(s?.shortDownDistanceText||s?.downDistanceText);
+ if(label(reported))return reported;
+ const numeric=s=>Number.isInteger(s?.down)&&s.down>=1&&s.down<=4&&Number.isFinite(s?.distance)&&s.distance>=0&&s.distance<=100;
+ const format=s=>({...s,shortDownDistanceText:s.down+(['','st','nd','rd','th'][s.down])+' & '+s.distance});
+ if(numeric(reported))return format(reported);
+ const drive=data?.drives?.current,last=list(drive?.plays).at(-1),end=last?.end;
+ const ids=list(competition?.competitors).map(t=>String(t.team?.id||''));
+ const teamId=String(end?.team?.id||''),driveTeam=String(drive?.team?.id||'');
+ const period=competition?.status?.period;
+ if(!last?.id||String(last.id)!==String(latest?.id)||last.scoringPlay===true||!numeric(end)||!ids.includes(teamId)||driveTeam!==teamId||
+    (Number.isInteger(period)&&last.period?.number!==period))return reported;
+ const owner=String(reported.possession?.team?.id??reported.possession?.id??reported.possessionId??(typeof reported.possession==='object'?'':reported.possession??''));
+ if(owner&&owner!==teamId)return reported;
+ return {...end,possession:teamId,shortDownDistanceText:label(end)||format(end).shortDownDistanceText};
 }
