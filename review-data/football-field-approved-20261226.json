@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "status": "approved-locked",
+  "approvedOn": "2026-12-26",
+  "approval": "User confirmed the field recovery worked on the top-right TV and requested this be locked for all football games.",
+  "scope": {
+    "screen": "top-right",
+    "leagues": [
+      "NFL",
+      "CFB"
+    ],
+    "allMatchups": true
+  },
+  "source": {
+    "repository": "Broncos5523/left-right-",
+    "commit": "a111d8f453a2634bc4516d313b597480aa2e013f",
+    "fieldRevision": "20261226-drive-recovery-r2",
+    "renderer": "upper-football-dark-turf-live-review.html",
+    "model": "virtual-playing-surface-model-v2.mjs",
+    "tests": [
+      "tests/football-drive-recovery.test.mjs",
+      "tests/football-halftime.test.mjs"
+    ]
+  },
+  "preserve": {
+    "live": [
+      "Approved field, scoreboard, turf, end-zone branding and team colors",
+      "Reported down and distance with team-relative ball position",
+      "Blue scrimmage line and ball marker",
+      "Yellow first-down line",
+      "Static drive trail from reported play start/end yard lines",
+      "Possession-change recovery without previous-team drive carryover",
+      "Existing play-result cards and room takeovers"
+    ],
+    "halftime": [
+      "Approved comparison overlay over the existing field",
+      "Game-only team comparison statistics and real player headshots/team logos",
+      "Passing, rushing and receiving leaders alternating teams every 8 seconds",
+      "Explicit halftime detection; clear stale live situation",
+      "Automatic return to live field when play resumes"
+    ]
+  },
+  "changePolicy": {
+    "redesignRequiresExplicitUserApproval": true,
+    "noAdditionalPlayTypeAnimations": true,
+    "retainMissingDataAsUnknown": true,
+    "noInventedRoutesOrPositions": true
+  },
+  "gateway": {
+    "workingDirectory": "$HOME/.man-cave-upper-tv",
+    "entrypoint": "gateway-corrected.cjs",
+    "receiver": "http://192.168.4.27:8794/follow.html",
+    "environment": {
+      "UPPER_TV_REVISION": "a111d8f453a2634bc4516d313b597480aa2e013f",
+      "UPPER_TV_INTEGRATED": "1",
+      "UPPER_TV_FOOTBALL_PREVIEW": "1",
+      "UPPER_TV_LOCAL_SCENES": "1",
+      "UPPER_TV_LOCAL_FX": "1"
+    },
+    "verifiedRestorer": "https://raw.githubusercontent.com/Broncos5523/left-right-/4a72a4efbe52b2b77ee04c33949f26f4bf5d5357/scripts/update-field-20261226-r2.cjs",
+    "restorerScope": "Existing upper-TV gateway file only; verifies served field-revision marker before READY.",
+    "hostAutostartVerified": false
+  },
+  "validation": {
+    "realGame": "401873145",
+    "verifiedPlay": "Richardson scramble: 4th & 5 at IND 32, followed by receiving-team possession after punt",
+    "checks": [
+      "Reported situation and marker positions",
+      "Static drive rendering and possession reset",
+      "Halftime statistics, team identity, missing values and live return",
+      "Browser-rendered lines, ball and drive segments"
+    ],
+    "userConfirmedWorking": true
+  }
+}
