@@ -1,6 +1,6 @@
 // Read-only game model for the non-NHL virtual playing surface review.
 export const leagues=Object.freeze({NFL:['football','nfl','field'],CFB:['football','college-football','field'],NBA:['basketball','nba','court'],WNBA:['basketball','wnba','court'],CBB:['basketball','mens-college-basketball','court'],MLB:['baseball','mlb','diamond']});
-export const FOOTBALL_FIELD_REVISION='20261226-drive-recovery-r2';
+export const FOOTBALL_FIELD_REVISION='20261226-field-clean-r3';
 export const normalizeLeague=v=>({NCAAF:'CFB',NCAAB:'CBB',NCAAM:'CBB'})[String(v||'').toUpperCase()]||String(v||'').toUpperCase();
 const list=v=>Array.isArray(v)?v:[];
 const txt=v=>typeof v==='string'?v.trim():'';
