@@ -13,8 +13,8 @@
   },
   "source": {
     "repository": "Broncos5523/left-right-",
-    "commit": "a111d8f453a2634bc4516d313b597480aa2e013f",
-    "fieldRevision": "20261226-drive-recovery-r2",
+    "commit": "97626913a2b78b48e87c11ab08b3c28385143699",
+    "fieldRevision": "20261226-field-clean-r3",
     "renderer": "upper-football-dark-turf-live-review.html",
     "model": "virtual-playing-surface-model-v2.mjs",
     "tests": [
@@ -28,9 +28,9 @@
       "Reported down and distance with team-relative ball position",
       "Blue scrimmage line and ball marker",
       "Yellow first-down line",
-      "Static drive trail from reported play start/end yard lines",
       "Possession-change recovery without previous-team drive carryover",
-      "Existing play-result cards and room takeovers"
+      "Existing play-result cards and room takeovers",
+      "Drive totals remain in the information banner; no on-field drive-trail arrows or dots"
     ],
     "halftime": [
       "Approved comparison overlay over the existing field",
@@ -51,13 +51,13 @@
     "entrypoint": "gateway-corrected.cjs",
     "receiver": "http://192.168.4.27:8794/follow.html",
     "environment": {
-      "UPPER_TV_REVISION": "a111d8f453a2634bc4516d313b597480aa2e013f",
+      "UPPER_TV_REVISION": "97626913a2b78b48e87c11ab08b3c28385143699",
       "UPPER_TV_INTEGRATED": "1",
       "UPPER_TV_FOOTBALL_PREVIEW": "1",
       "UPPER_TV_LOCAL_SCENES": "1",
       "UPPER_TV_LOCAL_FX": "1"
     },
-    "verifiedRestorer": "https://raw.githubusercontent.com/Broncos5523/left-right-/4a72a4efbe52b2b77ee04c33949f26f4bf5d5357/scripts/update-field-20261226-r2.cjs",
+    "verifiedRestorer": "https://raw.githubusercontent.com/Broncos5523/left-right-/454bc5ca3e631557f258f93745af069875b44e93/scripts/update-field-20261226-r3.cjs",
     "restorerScope": "Existing upper-TV gateway file only; verifies served field-revision marker before READY.",
     "hostAutostartVerified": false
   },
@@ -71,5 +71,18 @@
       "Browser-rendered lines, ball and drive segments"
     ],
     "userConfirmedWorking": true
+  },
+  "previousWorkingCommit": "a111d8f453a2634bc4516d313b597480aa2e013f",
+  "latestUserAdjustment": {
+    "date": "2026-12-26",
+    "request": "Remove the red on-field drive-trail graphic",
+    "keep": [
+      "Ball marker",
+      "Blue scrimmage line",
+      "Yellow first-down line",
+      "Drive totals",
+      "Approved halftime layout"
+    ],
+    "installationConfirmed": false
   }
 }
