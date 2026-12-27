@@ -1,0 +1,32 @@
+name: Refresh NFL pregame intelligence
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '25 11 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: nfl-pregame-snapshot
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Calculate NFL season and build
+        shell: bash
+        run: |
+          SEASON=$(python -c 'from datetime import date; d=date.today(); print(d.year if d.month>=9 else d.year-1)')
+          python scripts/build_nfl_matchup.py --season "$SEASON"
+          python -m unittest discover -s tests -p 'test_nfl_matchup.py'
+      - name: Commit refreshed snapshot
+        run: |
+          git add data/nfl-matchup-pregame.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh NFL pregame matchup intelligence'
+          git push
