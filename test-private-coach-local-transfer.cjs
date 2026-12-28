@@ -19,7 +19,7 @@ test('tokens scoped to one side, LAN, sequential transfer; completion consumes t
   assert.equal((await fetch(base+'/transfer/left/'+'0'.repeat(48)+'/0')).status,403);
   assert.equal((await fetch(base+'/transfer/right/'+token+'/0')).status,403);
   assert.equal((await fetch(base+'/transfer/left/'+token+'/5')).status,409);
-  const r=await fetch(link);assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store, private');const html=await r.text();
+  assert.equal((await fetch(base+'/s/l/'+'0'.repeat(12))).status,403);const r=await fetch(tr.shortLinks().left);assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store, private');const html=await r.text();
   assert.match(html,/private-coach-transfer\.html#/);assert.ok(html.includes('data='));
   assert.equal((await fetch(base+'/done/left/'+token)).status,200);assert.deepEqual(done,['left']);assert.equal((await fetch(link)).status,403);
   clock+=21*60*1000;assert.equal((await fetch(tr.links().right)).status,410);

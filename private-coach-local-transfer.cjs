@@ -12,13 +12,20 @@ function safeReturn(x,side){try{const u=new URL(x,PUBLIC);if(u.origin===new URL(
 function browserHTML(title,url){const js=JSON.stringify(url).replace(/</g,'\\u003c').replace(/>/g,'\\u003e');return '<!doctype html><html><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>Private coach setup</title><body style="background:#000;color:white;font:22px Arial"><h1>'+title+'</h1><script>location.replace('+js+')</script></body></html>'}
 function makeTransfer(pack,{host=HOST,port=PORT,origin=PUBLIC,now=()=>Date.now(),onDone=()=>{}}={}){
  const raw=validatePack(pack),chunks=[];for(let k=0;k<raw.length;k+=SIZE)chunks.push(raw.slice(k,k+SIZE));
- const local='http://'+host+':'+port,limit=now()+20*60*1000,state=Object.fromEntries(['left','right'].map(side=>[side,{token:crypto.randomBytes(24).toString('hex'),returnURL:safeReturn('',side),ip:null,next:0,done:false}]));
+ const local='http://'+host+':'+port,limit=now()+20*60*1000,state=Object.fromEntries(['left','right'].map(side=>[side,{token:crypto.randomBytes(24).toString('hex'),code:crypto.randomBytes(6).toString('hex'),returnURL:safeReturn('',side),ip:null,next:0,done:false}]));
  function send(res,code,mime,data){res.writeHead(code,{'Content-Type':mime,'Cache-Control':'no-store, private','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY'});res.end(data)}
  function handle(req,res){
   const ip=(req.socket.remoteAddress||'').replace(/^::ffff:/,'');
   if(req.method!=='GET'||req.headers.host!==host+':'+port||(!/^192\.168\.(?:4|5|6|7)\.\d+$/.test(ip)&&ip!=='127.0.0.1'))return send(res,403,'text/plain','Local setup only.');
   if(now()>limit)return send(res,410,'text/plain','Private setup window expired. Return to your original board.');
-  const u=new URL(req.url,local),m=u.pathname.match(/^\/(transfer|done)\/(left|right)\/([a-f0-9]{48})(?:\/(\d+))?$/);
+  const u=new URL(req.url,local);
+  const short=u.pathname.match(/^\/s\/(l|r)\/([a-f0-9]{12})$/);
+  if(short){
+   const side=short[1]==='l'?'left':'right',s=state[side];
+   if(s.code!==short[2]||s.done)return send(res,403,'text/plain','Invalid or used private setup link.');
+   u.pathname='/transfer/'+side+'/'+s.token+'/0';
+  }
+  const m=u.pathname.match(/^\/(transfer|done)\/(left|right)\/([a-f0-9]{48})(?:\/(\d+))?$/);
   if(!m)return send(res,404,'text/plain','Private setup link required.');
   const [,action,side,token,index]=m,s=state[side];if(s.token!==token||s.done||s.ip&&s.ip!==ip)return send(res,403,'text/plain','Invalid or used private setup link.');if(!s.ip)s.ip=ip;
   if(action==='done'){
@@ -31,7 +38,7 @@ function makeTransfer(pack,{host=HOST,port=PORT,origin=PUBLIC,now=()=>Date.now()
   const target=origin+'private-coach-transfer.html#'+params.toString();
   send(res,200,'text/html',browserHTML('Private coach setup · '+(i+1)+' / '+chunks.length,target));
  }
- return {handle,state,links:()=>Object.fromEntries(Object.entries(state).map(([side,s])=>[side,local+'/transfer/'+side+'/'+s.token+'/0'])),complete:()=>Object.values(state).every(s=>s.done)};
+ return {handle,state,links:()=>Object.fromEntries(Object.entries(state).map(([side,s])=>[side,local+'/transfer/'+side+'/'+s.token+'/0'])),shortLinks:()=>Object.fromEntries(Object.entries(state).map(([side,s])=>[side,local+'/s/'+side[0]+'/'+s.code])),complete:()=>Object.values(state).every(s=>s.done)};
 }
 function findAssignedADB(){
  try{
@@ -63,7 +70,7 @@ if(require.main===module){
    console.log('Private image transfer ready for 20 minutes; existing gateway unchanged.');
    const links=service.links(),devices=findAssignedADB();
    for(const side of ['left','right']){
-    console.log(side.toUpperCase()+' SETUP: '+links[side]);const d=devices[side];if(!d)continue;
+    console.log(side.toUpperCase()+' SETUP: '+service.shortLinks()[side]);const d=devices[side];if(!d)continue;
     service.state[side].returnURL=d.returnURL;
     try{cp.execFileSync('adb',['-s',d.id,'shell','am','start','-a','android.intent.action.VIEW','-d',links[side],'-p','com.amazon.cloud9'],{timeout:8000,stdio:'ignore'});console.log(side.toUpperCase()+' wing setup opened automatically.')}catch{console.log(side.toUpperCase()+' wing needs its setup link opened in Silk.')}
    }
