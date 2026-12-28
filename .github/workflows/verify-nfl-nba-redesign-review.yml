@@ -38,6 +38,8 @@ jobs:
           node test-phase-router.mjs
           node --test tests/core-shadow-receiver.test.mjs
           node tests/game-day-fx-unit.mjs
+          node --check scripts/install-nfl-nba-local-gateway.cjs
+          node --test tests/nfl-nba-local-gateway.test.cjs
       - name: Install browser test tools
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1 @sparticuz/chromium
