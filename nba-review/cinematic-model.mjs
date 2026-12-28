@@ -101,7 +101,7 @@ export function recentProfile(entries,verifiedSummaries,team){
  return {...result,points:ratio(score,data.length),allowed:ratio(opp,data.length),offRating:ratio(score,p,100),defRating:ratio(opp,p,100),netRating:Number.isFinite(ratio(score,p,100))&&Number.isFinite(ratio(opp,p,100))?ratio(score-opp,p,100):null,
  fgPct:ratio(total('fg'),total('fga'),100),twoPct:ratio(total('two'),total('twoA'),100),threePct:ratio(total('three'),total('threeA'),100),threeMix:ratio(total('threeA'),total('fga'),100),twoA:total('twoA'),threeA:total('threeA'),
  efg:ratio(sum(total('fg'),scale(total('three'),.5)),total('fga'),100),oppEfg:ratio(sum(op('fg'),scale(op('three'),.5)),op('fga'),100),astTo:ratio(total('ast'),total('to')),astFg:ratio(total('ast'),total('fg'),100),ast:ratio(total('ast'),data.length),turnovers:ratio(total('to'),data.length),forced:ratio(op('to'),data.length),
- oreb:ratio(total('oreb'),data.length),dreb:ratio(total('dreb'),data.length),reb:ratio(total('reb'),data.length),orbRate:ratio(total('oreb'),sum(total('oreb'),op('dreb')),100),twoPoints:ratio(scale(total('two'),2),score,100),threePoints:ratio(scale(total('three'),3),score,100),ftPoints:ratio(total('ft'),score,100),paint:ratio(total('paint'),data.length),fast:ratio(total('fast'),data.length)};
+ oreb:ratio(total('oreb'),data.length),dreb:ratio(total('dreb'),data.length),reb:ratio(total('reb'),data.length),reboundMargin:Number.isFinite(total('reb'))&&Number.isFinite(op('reb'))?ratio(total('reb')-op('reb'),data.length):null,astTotal:total('ast'),fgTotal:total('fg'),turnoverMargin:Number.isFinite(op('to'))&&Number.isFinite(total('to'))?ratio(op('to')-total('to'),data.length):null,twoPPG:ratio(scale(total('two'),2),data.length),threePPG:ratio(scale(total('three'),3),data.length),ftPPG:ratio(total('ft'),data.length),orbRate:ratio(total('oreb'),sum(total('oreb'),op('dreb')),100),twoPoints:ratio(scale(total('two'),2),score,100),threePoints:ratio(scale(total('three'),3),score,100),ftPoints:ratio(total('ft'),score,100),paint:ratio(total('paint'),data.length),fast:ratio(total('fast'),data.length)};
 }
 function lastPlayers(j,team){
  if(!j)return [];return Array.from(athletes(j).values()).filter(p=>p.team===id(team)&&number(p.stats.PTS)!==null&&number(p.stats.MIN)!==0&&!/^0:00$/.test(p.stats.MIN||''));
@@ -116,28 +116,35 @@ function seasonLeader(j,t){
 }
 const timeOf=p=>{const q=pk(p),clock=p.clock?.displayValue;if(!q||typeof clock!=='string')return null;const m=clock.match(/^(\d+):(\d{2})(?:\.\d+)?$/);const total=m?Number(m[1])*60+Number(m[2]):/^\d+(?:\.\d+)?$/.test(clock)?Number(clock):NaN;if(!Number.isFinite(total))return null;const duration=q<=4?720:300;return total<=duration?(q<=4?(q-1)*720:2880+(q-5)*300)+duration-total:null};
 export function gameStory(j,team){
- const c=competition(j,j.header.id),side=c.competitors.find(t=>id(t.id)===id(team))?.homeAway,roster=athletes(j);if(!side)return {moments:[],decisions:[]};
+ const c=competition(j,j.header.id),tid=id(team),t=c.competitors.find(x=>id(x.id)===tid),side=t?.homeAway,opp=c.competitors.find(x=>id(x.id)!==tid),roster=athletes(j);if(!side||!opp)return {moments:[],decisions:[]};
+ const short=(tm)=>code(tm.team?.abbreviation)||tm.team?.abbreviation||'TEAM';
  const points=p=>side==='home'?[exactScore(p.homeScore),exactScore(p.awayScore)]:[exactScore(p.awayScore),exactScore(p.homeScore)];
- const make=(p,label)=>{const s=points(p);return {id:id(p.id),period:pk(p),clock:p.clock?.displayValue,label,score:s.every(v=>v!==null)?s.join('–'):'—',detail:p.text,time:timeOf(p)}};
- let moments=[],decisions=[],run={team:'',points:0,start:null},best=null,last=null;
- const plays=orderedPlays(j);
- for(const p of plays){const e=classifyPlay(p,roster),s=points(p),t=id(p.team?.id);
-  if(/^End Period$/i.test(p.type?.text||'')){moments.push(make(p,pk(p)===2?'HALFTIME':'END OF Q'+pk(p)))}
-  if(e.scored&&[1,2,3].includes(e.scored)&&t){if(run.team!==t)run={team:t,points:0,start:p};run.points+=e.scored;
-    if(!best||run.points>best.points)best={...run,end:p};
-    if(last&&s.every(v=>v!==null)&&Math.sign(s[0]-s[1])!==Math.sign(last[0]-last[1])&&Math.sign(s[0]-s[1])!==0)moments.push(make(p,s[0]>s[1]?'TEAM TAKES LEAD':'OPPONENT TAKES LEAD'));
-  }
-  if(s.every(v=>v!==null))last=s;
-  if(t===id(team)&&/timeout|challenge|substitution/i.test(p.type?.text||'')){
-   const title=/timeout/i.test(p.type.text)?'TIMEOUT':/challenge/i.test(p.type.text)?e.title:'SUBSTITUTION';
-   const previous=decisions.at(-1);if(title==='SUBSTITUTION'&&previous?.label===title&&previous.clock===p.clock?.displayValue&&previous.period===pk(p)){previous.detail+=' · '+p.text;continue}
-   decisions.push(make(p,title));
+ const scoreLabel=s=>s.every(v=>v!==null)?s.join('–'):'—';
+ const marginTag=(s,final=false)=>{if(!s.every(v=>v!==null))return 'SCORE NOT REPORTED';const diff=s[0]-s[1];return diff===0?(final?'TIE':'TIED'):(diff>0?(final?'WIN BY ':'LEAD BY '):(final?'LOSS BY ':'TRAIL BY '))+Math.abs(diff)};
+ const make=(p,label,tag='')=>{const s=points(p);return {id:id(p.id),period:pk(p),clock:p.clock?.displayValue,label,score:scoreLabel(s),tag:tag||marginTag(s),detail:p.text,time:timeOf(p)}};
+ let ends=[],decisions=[],run={team:'',points:0,start:null},best=null,tally=new Map(),seen=new Set();
+ for(const p of orderedPlays(j)){
+  const k=id(p.id||p.sequenceNumber);if(k&&seen.has(k))continue;if(k)seen.add(k);
+  const e=classifyPlay(p,roster),s=points(p),rawTeam=id(p.team?.id);
+  if(/^End Period$/i.test(p.type?.text||'')){ends.push(make(p,pk(p)===2?'HALFTIME':'Q'+pk(p)+' END'))}
+  if(e.scored&&[1,2,3].includes(e.scored)&&rawTeam){tally.set(rawTeam,(tally.get(rawTeam)||0)+e.scored);if(run.team!==rawTeam)run={team:rawTeam,points:0,start:p};run.points+=e.scored;if(!best||run.points>best.points)best={...run,end:p};}
+  if(rawTeam===tid&&/timeout|challenge|substitution/i.test(p.type?.text||'')){
+   const title=/timeout/i.test(p.type.text)?'TIMEOUT':/challenge/i.test(p.type.text)?e.title:'SUBSTITUTION',previous=decisions.at(-1);
+   if(title==='SUBSTITUTION'&&previous?.label===title&&previous.clock===p.clock?.displayValue&&previous.period===pk(p)){previous.detail+=' · '+p.text;previous.count++;continue;}
+   const choice=make(p,title);choice.count=1;decisions.push(choice);
   }
  }
- if(best&&best.points>=8)moments.push(make(best.end,best.points+'–0 '+(best.team===id(team)?'TEAM':'OPPONENT')+' RUN'));
- const ends=moments.filter(m=>m.label.startsWith('END')||m.label==='HALFTIME'),runMom=moments.find(m=>m.label.includes(' RUN')),leads=moments.filter(m=>m.label.includes('LEAD'));let keep=[...ends.slice(0,3),...(runMom?[runMom]:[])];if(keep.length<4)keep.push(...leads.slice(-4+keep.length));keep=keep.sort((a,b)=>(a.time??0)-(b.time??0)).slice(0,4);
+ const finals=[exactScore(t.score),exactScore(opp.score)];
+ const final=phaseOf(c)==='post'&&finals.every(v=>v!==null)?{label:'FINAL',score:scoreLabel(finals),tag:marginTag(finals,true),period:null,clock:'',time:Math.max(2880,...ends.map(e=>e.time||0)),detail:'ESPN FINAL SCORE'}:null;
  const timeouts=decisions.filter(d=>d.label==='TIMEOUT'),challenge=decisions.find(d=>d.label!=='SUBSTITUTION'&&d.label!=='TIMEOUT'),sub=decisions.find(d=>d.label==='SUBSTITUTION'&&d.period>=3&&d.clock!=='12:00')||decisions.find(d=>d.label==='SUBSTITUTION');
- let sel=[timeouts[0],challenge||timeouts.at(-1),sub].filter(Boolean);sel=Array.from(new Set(sel)).sort((a,b)=>(a.time??0)-(b.time??0));
+ const laterTimeout=timeouts.find(d=>d.period>=3)||timeouts.at(-1);
+ const q1=ends.find(m=>m.period===1),half=ends.find(m=>m.period===2);
+ if(q1){const s=periodStats(j,[1]),st=s.teams.find(r=>r.team===tid);if(s.verified&&st?.three>0)q1.tag=st.three+' MADE THREES'}
+ const first=finals.every(v=>v!==null)&&finals[0]<finals[1]&&timeouts[0]?{...timeouts[0],label:'Q'+timeouts[0].period+' '+timeouts[0].clock,tag:'FIRST TIMEOUT'}:q1;
+ const runMoment=best&&best.points>=8&&tally.get(tid)===finals[0]&&tally.get(id(opp.id))===finals[1]?make(best.end,'Q'+pk(best.end)+' '+(best.end.clock?.displayValue||'—'),best.points+'–0 '+short(best.team===tid?t:opp)+' RUN'):null;
+ let keep=[first,half,runMoment,final].filter(Boolean);if(keep.length<4)for(const end of ends){if(!keep.some(x=>x.id&&x.id===end.id)){keep.push(end);if(keep.length===4)break}}
+ keep.sort((a,b)=>(a.time??0)-(b.time??0));keep=keep.slice(0,4);
+ const sel=Array.from(new Set([timeouts[0],challenge||laterTimeout,sub].filter(Boolean))).sort((a,b)=>(a.time??0)-(b.time??0));
  const ps=lastPlayers(j,team),bench=ps.filter(p=>!p.starter).map(p=>number(p.stats.PTS));return {moments:keep,decisions:sel,bench:bench.length&&bench.every(Number.isFinite)?bench.reduce((a,b)=>a+b,0):null};
 }
 const recentCache=new Map();

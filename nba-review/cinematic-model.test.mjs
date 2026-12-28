@@ -37,3 +37,11 @@ test('actual final game story and timeline use real clock, final score and confi
  const m=await cinematicGame(j);assert.equal(m.phase,'post');assert.deepEqual(m.teams.map(t=>t.gamePlayers[0].name),['Giannis Antetokounmpo','Jayson Tatum']);assert.deepEqual(m.teams.map(t=>t.story.bench),[44,50]);assert.ok(m.teams.every(t=>t.story.moments.length===4&&t.story.decisions.length>0));assert.equal(m.margin.at(-1).margin,46);assert.ok(m.margin.every(p=>p.index>=0&&p.index<=2880));assert.ok(m.win.every(p=>p.chance>=0&&p.chance<=100&&p.index<=2880));
 });
 test('all 30 coach identities verified; restricted photos never published',()=>{const coaches=read('coach-headshots.json');assert.deepEqual(Object.keys(coaches).sort(),CODES.slice().sort());assert.ok(Object.values(coaches).every(c=>c.name&&c.verifiedAsOf==='2026-12-28'&&c.identitySource.startsWith('https://www.nba.com/')&&c.photoPath===null&&c.publicRedistributionPermitted===false));});
+test('locked pregame insights and exact four postgame story cards are data-derived',async()=>{
+ const m=await cinematicGame(pre,{fetchSummary:async id=>recent[id]});
+ assert.deepEqual(m.teams.map(t=>t.profile.reboundMargin),[0,11.2]);
+ assert.deepEqual(m.teams.map(t=>[t.profile.twoPPG,t.profile.threePPG,t.profile.ftPPG,t.profile.astTotal,t.profile.fgTotal]),[[52,45.6,19,143,206],[50,55.2,18.6,138,217]]);
+ assert.deepEqual(m.teams.map(t=>t.profile.turnoverMargin),[2.4,1.2]);
+ const x=await cinematicGame(j);assert.deepEqual(x.teams.map(t=>t.story.moments.map(p=>[p.label,p.score,p.tag])),[[['Q1 6:46','7–14','FIRST TIMEOUT'],['HALFTIME','41–60','TRAIL BY 19'],['Q3 7:53','41–73','17–0 BOS RUN'],['FINAL','85–131','LOSS BY 46']],[['Q1 END','33–24','9 MADE THREES'],['HALFTIME','60–41','LEAD BY 19'],['Q3 7:53','73–41','17–0 BOS RUN'],['FINAL','131–85','WIN BY 46']]]);
+ assert.deepEqual(x.teams.map(t=>t.story.decisions.at(-1).count),[3,2]);
+});
