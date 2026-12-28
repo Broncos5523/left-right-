@@ -42,3 +42,8 @@ html.nfl-stadium-wing .header:not(.right-side){grid-template-columns:39% 30% 31%
 html.nfl-stadium-wing .header:not(.right-side) .score{grid-column:3}
 html.nfl-stadium-wing .header:not(.right-side) .logo-group{grid-column:1}
 @media(prefers-reduced-motion:reduce){html.nfl-stadium-wing *{animation:none!important;transition:none!important}}
+
+/* Cinematic style, no geometry/player-engine changes. */
+html.nfl-stadium-wing .band{position:relative;background:linear-gradient(100deg,#000b,var(--stadium-band,#273b4f9c) 20%,var(--stadium-band,#273b4f9c) 80%,#000b)}
+html.nfl-stadium-wing .row{border-bottom-color:#d5e4ee80;background:linear-gradient(105deg,#0001,#0009 41%,#000c 72%,#0007);position:relative}
+html.nfl-stadium-wing .row:before{content:'';position:absolute;left:0;top:0;width:5vw;height:2px;background:var(--accent);clip-path:polygon(0 0,100% 0,76% 100%,0 100%);pointer-events:none}
