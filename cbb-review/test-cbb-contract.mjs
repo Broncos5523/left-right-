@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {court,wingArt,competition,phaseOf} from './cbb-model.mjs';
+import {periodLabel,breakScope} from './cinematic-model.mjs';
+import {artwork} from './cbb-artwork.mjs';
+test('exact art inventory',()=>{const records=Object.values(artwork);assert.equal(records.filter(t=>t.court).length,88);assert.equal(records.filter(t=>t.wing).length,96);assert.equal(court('238'),'../assets/cbb-courts/238.jpg');assert.equal(wingArt('2250'),'../assets/cbb-wings/2250.jpg');assert.equal(court('unknown'),'./asset/generic-court.svg');assert.equal(court('12',true),'./asset/generic-court.svg');assert.equal(wingArt('unknown'),'')});
+test('only college basketball, exact event',()=>{const fixture={header:{id:'12345',league:{id:'41'},competitions:[{competitors:[{homeAway:'away'},{homeAway:'home'}]}]}};assert.ok(competition(fixture,'12345'));assert.throws(()=>competition(fixture,'54321'));fixture.header.league.id='46';assert.throws(()=>competition(fixture,'12345'))});
+test('two halves and optional overtime',()=>{assert.equal(periodLabel(1),'1H');assert.equal(periodLabel(2),'2H');assert.equal(periodLabel(3),'OT1');assert.equal(periodLabel(4),'OT2')});
+test('event phase reflects report; delayed and cancelled games not live',()=>{assert.equal(phaseOf({status:{type:{state:'pre',name:'STATUS_SCHEDULED'}}}),'pre');assert.equal(phaseOf({status:{type:{state:'pre',name:'STATUS_DELAYED'}}}),'unknown');assert.equal(phaseOf({status:{type:{state:'in',name:'STATUS_HALFTIME'}}}),'half');assert.equal(phaseOf({status:{type:{state:'post',name:'STATUS_CANCELED',completed:true}}}),'unknown')});
