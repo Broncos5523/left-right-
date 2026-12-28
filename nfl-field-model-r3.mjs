@@ -189,15 +189,23 @@ export function driveDetails(situation,data,teams,latest,league){
  const driveYards=safe?safe.yards:finite(current?.yards),driveTime=safe?safe.time:txt(current?.timeElapsed?.displayValue),drivePlays=safe?safe.plays:finite(current?.offensivePlays)??(Array.isArray(current?.plays)?current.plays.length:null);
  // Explicit play classification; distinguish attempts from confirmed scores.
  const description=String(latest?.text||''),eventText=rawType+' '+description;
- let eventKind='normal';
- if(/intercept/i.test(rawType)||/\bintercepted\b/i.test(description))eventKind='interception';
- else if(/fumble/i.test(rawType)||/\bfumbles?\b/i.test(description))eventKind='fumble';
- else if(latest?.scoringPlay===true&&/touchdown|\bTD\b/i.test(eventText))eventKind='touchdown';
- else if(/sack/i.test(rawType)||/\bsacked\b/i.test(description))eventKind='sack';
- else if(/field goal/i.test(eventText))eventKind=latest?.scoringPlay===true?'field-goal-good':/miss|no good|blocked/i.test(eventText)?'field-goal-missed':'field-goal-attempt';
+ let eventKind='normal',label=type||'PLAY RESULT',validYards=yards;
+ if(league==='NFL'&&/\bno play\b/i.test(description)){eventKind='penalty';label='PENALTY · NO PLAY';validYards=null}
+ else if(/intercept/i.test(rawType)||/\bintercepted\b/i.test(description)){eventKind='interception';label=latest?.scoringPlay===true&&/touchdown/i.test(eventText)?'INTERCEPTION RETURN TD':'INTERCEPTION';validYards=null}
+ else if(/fumble/i.test(rawType)||/\bfumbles?\b/i.test(description)){eventKind='fumble';label=/Fumble Recovery \(Opponent\)/i.test(rawType)?'FUMBLE RECOVERY':/Fumble Recovery \(Own\)/i.test(rawType)?'FUMBLE · RETAINED':'FUMBLE';validYards=null}
+ else if(latest?.scoringPlay===true&&/touchdown|\bTD\b/i.test(eventText)){eventKind='touchdown';label='TOUCHDOWN'}
+ else if(/sack/i.test(rawType)||/\bsacked\b/i.test(description)){eventKind='sack';label='SACK'}
+ else if(/field goal/i.test(eventText)){eventKind=latest?.scoringPlay===true?'field-goal-good':/miss|no good|blocked/i.test(eventText)?'field-goal-missed':'field-goal-attempt';label=/blocked/i.test(eventText)?'BLOCKED FIELD GOAL':eventKind==='field-goal-good'?'FIELD GOAL GOOD':eventKind==='field-goal-missed'?'FIELD GOAL MISSED':'FIELD GOAL ATTEMPT';validYards=null}
+ else if(league==='NFL'){
+  if(/safety/i.test(rawType)&&latest?.scoringPlay===true){eventKind='safety';label='SAFETY'}
+  else if(/two.point/i.test(rawType)){eventKind='conversion';label=/good|succeed/i.test(eventText)?'TWO-POINT CONVERSION GOOD':/fail|miss/i.test(eventText)?'TWO-POINT CONVERSION FAILED':'TWO-POINT TRY'}
+  else if(/extra point/i.test(rawType)){eventKind='extra-point';label=/good/i.test(eventText)?'EXTRA POINT GOOD':/miss|no good|blocked/i.test(eventText)?'EXTRA POINT MISSED':'EXTRA POINT'}
+  else if(/penalty|timeout|review|challenge|end period|official timeout|injury|two-minute warning/i.test(rawType))validYards=null;
+  else if(/turnover on downs/i.test(eventText)){eventKind='downs';label='TURNOVER ON DOWNS';validYards=null}
+ }
  const actualEventTeam=league==='NFL'?(latest?.team?.id??latest?.start?.team?.id):latest?.team?.id;
  const eventSide=ids.indexOf(String(actualEventTeam??''));
- return {side,target,points,type:type||'PLAY RESULT',yards,driveYards,driveTime,drivePlays,eventKind,eventSide};
+ return {side,target,points,type:league==='NFL'?label:type||'PLAY RESULT',yards:league==='NFL'?validYards:yards,driveYards,driveTime,drivePlays,eventKind,eventSide};
 }
 
 
