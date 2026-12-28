@@ -41,7 +41,7 @@ function wingContent(d,t){
  const recent=pane(d.phase==='pre'?'LAST FIVE GAMES':'HOW THE GAME TURNED',t);
  if(d.phase==='pre'){
   const r=el('div','last5');for(const g of t.lastFive){const box=el('div');box.append(photo(g.logo),el('b','',g.result+' '+(g.opponent||'')),el('small','',safe(g.score)));r.append(box)}recent.append(r.childElementCount?r:no('RECENT RESULTS NOT REPORTED'));
- }else for(const p of t.story?.moments||[])recent.append(el('div','play','Q'+safe(p.period)+' '+safe(p.clock)+' · '+p.description));
+ }else for(const p of t.story?.moments||[])recent.append(el('div','play','Q'+safe(p.period)+' '+safe(p.clock)+' · '+(p.ownScore!=null&&p.oppScore!=null?t.abbr+' '+p.ownScore+'–'+p.oppScore+' · ':'')+p.description));
  if(d.phase==='post'&&!recent.querySelector('.play'))recent.append(no('KEY MOMENTS NOT REPORTED'));
  const playcall=pane('PLAY CALLING',t),rows=el('div','rows2'),ctx=t.recent,story=t.story,total=Number(t.stats.totalOffensivePlays),rush=Number(t.stats.rushingAttempts),net=Number(t.stats.netPassingYards),ry=Number(t.stats.rushingYards);
  if(d.phase==='pre')for(const [k,v] of [['RUN',pct(ctx?.run)],['PASS / DROPBACK',pct(ctx?.pass)],['YDS / RUSH',dec(ctx?.ypRush)],['NET YDS / DROPBACK',dec(ctx?.ypPass)],['YDS / PLAY',dec(ctx?.ypPlay)],['SAMPLE',ctx?ctx.games+' GAMES':'—']])rows.append(stat(k,v));
