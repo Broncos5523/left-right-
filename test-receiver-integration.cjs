@@ -33,7 +33,15 @@ const cases=[
  {path:'upper-screen-nfl-nba-integration-review.html?boardRelease=nfl-nba-v1&side=top-left',assignment:upper(A('NFL',nflId)),payload:fixtures[nflId],expected:'stadium-nfl-nba-phase-review.html'},
  {path:'upper-screen-nfl-nba-integration-review.html?boardRelease=nfl-nba-v1&side=top-right',assignment:upper(A('NFL',nflId)),payload:nflLive,expected:'nfl-field-art-review.html'},
  {path:'upper-screen-nfl-nba-integration-review.html?boardRelease=nfl-nba-v1&side=top-right',assignment:upper(A('NBA',nbaId)),payload:nbaLive,expected:'nba-review/court-preview.html'},
- {path:'upper-screen-nfl-nba-integration-review.html?boardRelease=nfl-nba-v1&side=top-right',assignment:upper(A('NCAAB','401909748')),payload:fixtures[nbaId],expected:'top-right-surface-router-review-v2.html'}
+ {path:'upper-screen-nfl-nba-integration-review.html?boardRelease=nfl-nba-v1&side=top-right',assignment:upper(A('NCAAB','401909748')),payload:fixtures[nbaId],expected:'top-right-surface-router-review-v2.html'},
+ {path:'left.html',assignment:{'screens/left':T('nfl',nflId,'Denver Broncos')},payload:nflLive,expected:'wingArt=stadium-v1'},
+ {path:'right.html',assignment:{'screens/right':T('nba',nbaId,'Miami Heat')},payload:fixtures[nbaId],expected:'teamSide=away'},
+ {path:'left.html?boardRelease=legacy',assignment:{'screens/left':T('nfl',nflId,'Denver Broncos')},payload:fixtures[nflId],expected:'team-board.html'},
+ {path:'analytics-tv.html',assignment:{'screens/analytics':A('NBA',nbaId)},payload:fixtures[nbaId],expected:'nba-review/analytics-phase-six-tile-preview.html'},
+ {path:'analytics-tv.html?boardRelease=legacy',assignment:{'screens/analytics':A('NBA',nbaId)},payload:fixtures[nbaId],expected:'analytics-32-inch-nba-v3-locked.html'},
+ {path:'upper-screen-integrated-review.html?side=top-left',assignment:upper(A('NFL',nflId)),payload:fixtures[nflId],expected:'stadium-nfl-nba-phase-review.html'},
+ {path:'upper-screen-integrated-review.html?side=top-right',assignment:upper(A('NBA',nbaId)),payload:nbaLive,expected:'nba-review/court-preview.html'},
+ {path:'upper-screen-integrated-review.html?side=top-right&boardRelease=legacy',assignment:upper(A('NBA',nbaId)),payload:nbaLive,expected:'top-right-surface-router-review-v2.html'}
 ];
 const ctx=await b.newContext({viewport:{width:1280,height:720}});const anchor=await ctx.newPage();for(let i=0;i<cases.length;i++){const page=await ctx.newPage();const r=await run({page,...cases[i]});console.log(i+1,cases[i].expected,r.got,r.remoteRequests);await page.close();}
-await b.close();console.log('12 mocked parent entrypoint scenarios passed. No Firebase or device writes. Live V5 direct route survives; transitions and disabled flag preserved.');})().catch(e=>{console.error(e);process.exit(1)})
+await b.close();console.log('20 mocked parent entrypoint scenarios passed (including existing TV URLs and legacy rollback). No Firebase or device writes. Live V5 direct route survives; transitions and disabled flag preserved.');})().catch(e=>{console.error(e);process.exit(1)})
