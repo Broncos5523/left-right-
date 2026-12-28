@@ -74,7 +74,7 @@ try{
  const tvs={};for(const side of sides){const h=await context(side==='analytics'?{width:1280,height:720}:{width:1920,height:1080});tvs[side]=h;await h.page.goto(base+'/'+(side==='analytics'?'analytics-tv.html':side+'.html')+(side==='right'?'?rotate=ccw':''));}
  const controller=await context({width:390,height:844});await controller.page.goto(base+'/command-center-2-controls.html?tab=presets');
  await controller.page.locator('[data-custom-scene]:enabled').first().waitFor();
- assert.equal(await controller.page.locator('[data-custom-scene]').count(),6);assert.equal(await controller.page.locator('[data-custom-scene-sports]').count(),2);assert.equal(await controller.page.locator('.customSceneTile img').count(),8);
+ assert.deepEqual((await controller.page.locator('[data-custom-scene]').evaluateAll(items=>items.map(e=>e.dataset.customScene))).sort(),[...manifest.scenes.map(s=>s.id),'gta6','playstation-5'].sort());assert.equal(await controller.page.locator('[data-custom-scene-sports]').count(),2);assert.equal(await controller.page.locator('.customSceneTile img').count(),manifest.scenes.length+4);
  for(const scene of manifest.scenes){
   const before=writes.filter(w=>w.path==='screens').length;
   await controller.page.locator('[data-custom-scene="'+scene.id+'"]').click();
@@ -151,7 +151,7 @@ try{
  const patch=await controller.page.evaluate(()=>ManCaveSceneCatalog.assignments('nba-2k27',{now:Date.now(),transitionId:'scene-stale-transition-check',transitionAt:Date.now()+400}));
  await publish('screens',patch,true);await publish('screens',Object.fromEntries(sides.map(s=>[s,original[s]])),true);
  await new Promise(r=>setTimeout(r,650));for(const side of sides)assert.equal(await tvs[side].page.locator('html').getAttribute('data-static-scene'),null);
- const hub=await context({width:390,height:844});await hub.page.goto(base+'/command-center-2-preview.html?view=scenes');await hub.page.locator('[data-custom-scene]:enabled').first().waitFor();assert.equal(await hub.page.locator('[data-custom-scene]').count(),6);assert.equal(await hub.page.locator('[data-custom-scene-sports]').count(),2);
+ const hub=await context({width:390,height:844});await hub.page.goto(base+'/command-center-2-preview.html?view=scenes');await hub.page.locator('[data-custom-scene]:enabled').first().waitFor();assert.deepEqual((await hub.page.locator('[data-custom-scene]').evaluateAll(items=>items.map(e=>e.dataset.customScene))).sort(),[...manifest.scenes.map(s=>s.id),'gta6','playstation-5'].sort());assert.equal(await hub.page.locator('[data-custom-scene-sports]').count(),2);
  if(await hub.page.locator('#skip').isVisible())await hub.page.locator('#skip').click();
  await publish('receiverStatus',Object.fromEntries(sides.map(side=>[side,{revision:'R8',seenAt:Date.now()}])),false);
  await hub.page.locator('[data-custom-scene="nba-2k27"]').click();await Promise.all(sides.map(side=>loaded(tvs[side].page,'nba-2k27',manifest.receivers[side])));
