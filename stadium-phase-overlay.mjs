@@ -1,37 +1,89 @@
+// Cinematic top-left overlay for the existing NFL/NBA stadium receiver.
+// The venue asset, provenance label, sizing and caller are left intact.
 const create=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined&&text!==null)n.textContent=text;return n;};
-const text=(root,sel,val)=>{const el=root.querySelector(sel);if(el&&el.textContent!==String(val??''))el.textContent=String(val??'');};
-function icon(url,name){const n=create('img','phase-logo');n.alt=name;n.hidden=true;const fallback=create('span','phase-abbr');fallback.textContent=name?.slice(0,3)||'—';const wrap=create('div','phase-icon');wrap.append(n,fallback);n.onload=()=>{n.hidden=false;fallback.hidden=true};n.onerror=()=>{n.hidden=true;fallback.hidden=false};if(url)n.src=url;return wrap;}
+const set=(root,sel,val)=>{const n=root.querySelector(sel);const t=String(val??'');if(n&&n.textContent!==t)n.textContent=t;};
 const safeLogo=u=>typeof u==='string'&&(/^https:\/\/(?:a\.espncdn\.com|assets\.nhle\.com)\//i.test(u)||/^fixtures\/logos\/[A-Z0-9-]+\.png$/.test(u))?u:'';
-function teamBlock(t,side,phase,logo){
- const box=create('section','phase-team '+side);box.style.setProperty('--team',t.color);box.style.setProperty('--accent',t.accent);
- const role=create('span','phase-role',side==='away'?'AWAY TEAM':'HOME TEAM');const mark=icon(safeLogo(logo),t.abbr||t.name);
- const name=create('strong','phase-name',t.name.toUpperCase()),record=create('span','phase-record',t.record?'RECORD '+t.record:'RECORD UNAVAILABLE');
- box.append(role,mark,name);if(phase==='postgame')box.append(create('b','phase-score',String(t.score)));box.append(record);return box;
+const upper=s=>String(s??'').toUpperCase();
+const states=new WeakMap();
+function mark(t,url){
+ const el=create('div','phase-icon'),img=create('img','phase-logo'),fallback=create('b','phase-abbr',t.abbr||'—');
+ img.alt=t.name;img.hidden=true;img.onload=()=>{img.hidden=false;fallback.hidden=true};img.onerror=()=>{img.hidden=true;fallback.hidden=false};
+ el.append(img,fallback);if(safeLogo(url))img.src=url;return el;
 }
-let lastSignature='';
+function teamBlock(t,side,url){
+ const b=create('section','phase-team '+side);b.style.setProperty('--team',t.color);b.style.setProperty('--accent',t.accent);
+ const role=create('span','phase-role'),flank=create('div','phase-flank'),outline=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ outline.setAttribute('viewBox','0 0 490 600');outline.setAttribute('preserveAspectRatio','none');outline.setAttribute('aria-hidden','true');outline.classList.add('phase-outline');
+ const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M 0 2 H 372 L 483 399 L 381 598');outline.append(path);
+ const details=create('div','phase-team-details');
+ details.append(create('span','phase-location',upper(t.location)),create('b','phase-name',upper(t.nickname||t.name)),create('span','phase-record'));
+ b.append(flank,outline,role,mark(t,url),create('b','phase-team-score'),details);return b;
+}
+function stat(side,t){
+ const b=create('div','phase-stat '+side);
+ b.style.setProperty('--team',t.color);b.style.setProperty('--accent',t.accent);
+ b.append(create('strong','phase-code',upper(t.abbr)),create('b','phase-value'),create('small','phase-stat-label'));return b;
+}
+function networkBar(network){
+ const b=create('div','phase-broadcast'),logos=create('div','phase-net-logos'),label=create('div','phase-net-label');
+ // Use existing controller's transparent logos, never introduce a white tile.
+ const names=[...new Set(String(network||'').split(/\s+\/\s+|,\s*/).map(x=>x.trim()).filter(x=>x&&x!=='NETWORK TBD'))];
+ for(const name of names.slice(0,3)){
+  const item=globalThis.ManCaveNetworkLogos?.resolved(name);
+  if(item){const img=create('img','phase-network-logo');img.alt=item.name;img.onerror=()=>{img.hidden=true};img.src=item.src;logos.append(img);}
+ }
+ if(names.length){label.append(create('strong','',upper(names.join(' / '))),create('small','','BROADCAST'));b.append(logos,label)}else b.hidden=true;
+ return b;
+}
+function createLayer(stage,model,phase,league,logos){
+ const e=create('div','phase-overlay');e.id='phaseOverlay';
+ const head=create('header','phase-header');
+ const brand=create('div','phase-brand');brand.append(create('b','','MAN CAVE SPORTS BOOK'),create('small','',league+' / STADIUM EXPERIENCE'));
+ const schedule=create('div','phase-schedule');schedule.append(create('b','phase-season'),create('small','phase-date'));head.append(brand,schedule);
+ const venue=create('div','phase-venue');venue.append(create('h2','',upper(model.venue)),create('div','',upper(model.city)));
+ const center=create('div','phase-center');center.append(venue,networkBar(model.network));
+ const scorebar=create('div','phase-scorebar'),mid=create('div','phase-middle');mid.append(create('strong','phase-state'),create('b','phase-clock'),create('small','phase-detail'));
+ scorebar.append(stat('away',phase.teams[0]),mid,stat('home',phase.teams[1]));
+ const winner=create('div','phase-winner'),final=create('div','phase-final-message');final.append(create('b','','FINAL'),create('small','phase-final-season'));
+ e.append(head,teamBlock(phase.teams[0],'away',logos[model.away.logo]||model.away.logo),teamBlock(phase.teams[1],'home',logos[model.home.logo]||model.home.logo),center,scorebar,final,winner,create('div','phase-review-label'),create('div','phase-retry','LAST REPORTED GAME STATE · FEED RETRYING'));
+ stage.append(e);return e;
+}
+function fitText(node,size,min=17){
+ if(!node)return;node.style.fontSize=size+'px';while((node.scrollWidth>node.clientWidth||node.scrollHeight>node.clientHeight)&&size>min)node.style.fontSize=(--size)+'px';
+}
+function periodLabel(p){return p>4?(p===5?'OVERTIME':(p-4)+'OT'):p?['','1ST QUARTER','2ND QUARTER','3RD QUARTER','4TH QUARTER'][p]:'GAME IN PROGRESS';}
 export function drawStadiumPhase(stage,model,phase,league,{fixture=false,logos={}}={}){
- let layer=stage.querySelector('#phaseOverlay');if(!layer){layer=create('div','phase-overlay');layer.id='phaseOverlay';stage.append(layer);}
- stage.classList.toggle('phase-active',phase.phase==='pregame'||phase.phase==='postgame');
- stage.classList.toggle('phase-final',phase.phase==='postgame');
- stage.classList.toggle('phase-pre',phase.phase==='pregame');
- layer.hidden=phase.phase==='matchup';
- if(layer.hidden){layer.replaceChildren();lastSignature='';return;}
- const sig=JSON.stringify([league,model.venue,model.city,model.dateText,model.timeText,model.network,phase,fixture]);if(sig===lastSignature){const retry=layer.querySelector('.phase-retry');if(retry)retry.hidden=true;return;}
- lastSignature=sig;layer.replaceChildren();
- const hdr=create('div','phase-header');hdr.append(create('div','phase-brand','MAN CAVE SPORTS BOOK'),create('div','phase-league',league==='NBA'?'NBA BASKETBALL':'NFL FOOTBALL'));layer.append(hdr);
- const venue=create('div','phase-venue');venue.append(create('h2','',model.venue.toUpperCase()),create('div','',model.city.toUpperCase()));layer.append(venue);
- const panel=create('div','phase-panel');const a=teamBlock(phase.teams[0],'away',phase.phase,logos[model.away.logo]||model.away.logo),h=teamBlock(phase.teams[1],'home',phase.phase,logos[model.home.logo]||model.home.logo);
- if(phase.winner===0)a.classList.add('winning');if(phase.winner===1)h.classList.add('winning');
- const mid=create('section','phase-middle');
- if(phase.phase==='postgame')mid.append(create('strong','','FINAL'),create('small','',model.dateText.toUpperCase()));
- else mid.append(create('strong','',(league==='NBA'?'TIPOFF':'KICKOFF')),create('b','',model.timeText),create('small','',model.dateText.toUpperCase()),create('small','phase-network',model.network.toUpperCase()));
- panel.append(a,mid,h);layer.append(panel);
- if(phase.phase==='postgame'){const band=create('div','phase-winner',phase.result||'FINAL');const t=phase.winner===null?null:phase.teams[phase.winner];band.style.setProperty('--winner',t?.color||'#23354a');band.style.setProperty('--winner-accent',t?.accent||'#b7c6d2');layer.append(band);}
- const caption=create('div','phase-review-label',fixture?'RECORDED / SCHEDULED SNAPSHOT · REVIEW BUILD':'READ-ONLY DESIGN REVIEW');layer.append(caption);
- const retry=create('div','phase-retry','LAST REPORTED MATCHUP · FEED RETRYING');retry.hidden=true;layer.append(retry);
- // Avoid obscured long venue names: preserve complete name, shrink if necessary.
- const title=venue.querySelector('h2');let size=phase.phase==='postgame'?44:58;title.style.fontSize=size+'px';while((title.scrollWidth>title.clientWidth||title.scrollHeight>70)&&size>22)title.style.fontSize=(--size)+'px';
- for(const b of [a,h]){let n=b.querySelector('.phase-name'),size=phase.phase==='postgame'?34:26;n.style.fontSize=size+'px';while((n.scrollWidth>n.clientWidth||n.scrollHeight>74)&&size>17)n.style.fontSize=(--size)+'px';}
- return layer;
+ const active=['pregame','live','postgame'].includes(phase.phase);
+ for(const name of ['phase-active','phase-pre','phase-live','phase-final'])stage.classList.toggle(name,name==='phase-active'?active:name==='phase-pre'?phase.phase==='pregame':name==='phase-live'?phase.phase==='live':phase.phase==='postgame');
+ let e=stage.querySelector('#phaseOverlay');if(!active){e?.remove();states.delete(stage);return;}
+ const identity=JSON.stringify([league,model.venue,model.city,model.network,model.away.logo,model.home.logo,phase.teams.map(t=>[t.id,t.name,t.color,t.accent])]);
+ const previous=states.get(stage);if(!e||previous?.identity!==identity){e?.remove();e=createLayer(stage,model,phase,league,logos);states.set(stage,{identity});}
+ e.hidden=false;
+ set(e,'.phase-season',model.weekText||model.seasonText||league);
+ set(e,'.phase-date',upper(model.dateText));
+ const final=phase.phase==='postgame',live=phase.phase==='live',pre=phase.phase==='pregame';
+ for(const [idx,side] of ['away','home'].entries()){
+  const t=phase.teams[idx],team=e.querySelector('.phase-team.'+side),statBox=e.querySelector('.phase-stat.'+side);
+  team.classList.toggle('winning',final&&phase.winner===idx);
+  set(team,'.phase-role',upper(side)+(final&&phase.winner===idx?' · WINNER':''));
+  set(team,'.phase-record',t.record?'RECORD '+t.record:'');
+  set(team,'.phase-team-score',final?(t.score??'—'):'');
+  set(statBox,'.phase-value',pre?t.record||'—':t.score??'—');
+  set(statBox,'.phase-stat-label',pre?'RECORD':upper(side));
+  fitText(team.querySelector('.phase-name'),40,17);
+  fitText(statBox.querySelector('.phase-value'),pre?76:91,30);
+ }
+ const delayed=pre&&(phase.delayed||(!fixture&&Number.isFinite(model.startAt)&&Date.now()>=model.startAt));
+ set(e,'.phase-state',pre?(delayed?'AWAITING '+(league==='NFL'?'KICKOFF':'TIP-OFF'):'PREGAME / '+(league==='NFL'?'KICKOFF':'TIP-OFF')):live?(phase.breakStatus||'LIVE  ·  '+periodLabel(phase.period)):'FINAL');
+ set(e,'.phase-clock',pre?(delayed?'START DELAYED':model.timeText):live?(phase.breakStatus?'—':phase.clock||'—'):'');
+ set(e,'.phase-detail',pre?'SCHEDULED START':live?(phase.possession?upper(phase.possession)+' POSSESSION':periodLabel(phase.period)):'');
+ set(e,'.phase-final-season',model.seasonText||'');
+ const banner=e.querySelector('.phase-winner');banner.textContent=phase.result||'FINAL';const win=phase.winner===null?null:phase.teams[phase.winner];
+ banner.style.setProperty('--winner',win?.color||'#26384a');banner.style.setProperty('--winner-accent',win?.accent||'#aac1d5');
+ e.querySelector('.phase-retry').hidden=true;
+ set(e,'.phase-review-label',fixture?'RECORDED / SCHEDULED SNAPSHOT':'');
+ fitText(e.querySelector('.phase-venue h2'),final?47:70,24);
+ fitText(e.querySelector('.phase-clock'),pre?61:76,25);
+ fitText(banner,49,20);return e;
 }
 export function markStadiumRetry(stage){const e=stage.querySelector('.phase-retry');if(e)e.hidden=false;}

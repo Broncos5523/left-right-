@@ -1,0 +1,31 @@
+name: Verify cinematic top-left staging
+on:
+  push:
+    branches: [nfl-nba-cinematic-redesign-20261228]
+    paths: ['stadium-phase-*','stadium-nfl-nba-phase-review.html','test-stadium-*','.github/workflows/verify-cinematic-top-left.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stadium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node test-stadium-phase.mjs
+          node test-stadium-art-map.mjs
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8902 --bind 127.0.0.1 >/tmp/stadium-server.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8902/ >/dev/null && break; sleep 1; done
+          node test-stadium-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cinematic-stadium-browser
+          path: /tmp/combined-*.png
