@@ -11,7 +11,7 @@ try {
  let args=new URLSearchParams({event,league:'cbb',tv:q.get('tv')||'1',phase});let path;
  if(screen==='top-left'){path='../stadium-cbb-phase-review.html';args.set('league','CBB');args.delete('phase');}else if(screen==='top-right')path=(phase==='pre'||phase==='post')?'basketball-phase-preview.html':'court-preview.html';
  else if(screen==='analytics'||screen==='32-inch')path=(phase==='pre'||phase==='post')?'analytics-phase-six-tile-preview.html':'../cbb-live-analytics-review.html';
- else if(phase==='pre'||phase==='post'){path='wing-phases-preview.html';args.set('side',side);}
+ else if(phase==='pre'||phase==='post'){path='wing-phases-preview.html';args.set('side',side);if(q.get('privateCoach')==='1')args.set('privateCoach','1');if(q.get('privateCoachPreview')==='1')args.set('privateCoachPreview','1');}
  else {const team=c.competitors.find(t=>t.homeAway===(side==='right'?'home':'away'));path='../cbb-live-wing-review.html';args=new URLSearchParams({sport:'cbb',team:team.team.displayName,eventId:event,side,tv:'1',wingArt:'cbb-arena-v1',teamId:String(team.team.id),arenaPreview:'1',build:'20261228-arena-r1'});}
  const url=path+'?'+args.toString();if(url!==current){frame.src=url;current=url;}status.textContent='NCAA MBB REVIEW · '+phase.toUpperCase();status.hidden=true;
  }catch(e){status.hidden=false;status.textContent='NCAA MBB REVIEW · FEED UNAVAILABLE: '+e.message+(current?' · last verified board retained':'');}finally{busy=false}}

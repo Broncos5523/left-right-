@@ -1,3 +1,4 @@
+import {loadCbbCoach} from './cbb-private-coaches.mjs';
 import {parseQuery,summary,competition,phaseOf,unavailable,court,wingArt,cdn,val} from './cbb-model.mjs';
 import {cinematicGame,number,supports,periodLabel} from './cinematic-model.mjs?v=20261228-r3';
 const $=x=>document.getElementById(x);
@@ -55,8 +56,8 @@ function wingHead(m,t,right){
 function coachCard(t,data,post,m){
  const coach=el('section','pane coach'),received=data[t.id],valid=received&&received.verifiedAsOf&&received.name;
  // Coach identities are independently verified; no substitution or unapproved public portraits.
- const fallback=el('div','photo-unavailable',valid?'COACH PORTRAIT PENDING':'COACH IDENTITY NOT VERIFIED');coach.append(fallback);
- const copy=el('div','');if(valid)copy.title='Coach identity verified '+received.verifiedAsOf;copy.append(el('small','',valid?(received.role||'HEAD COACH').toUpperCase():'HEAD COACH'));const nm=el('h3','');if(post&&valid){const names=received.name.trim().split(/\s+/);if(names.length>1){nm.append(el('small','coach-first',names.slice(0,-1).join(' ')),el('span','coach-last',names.at(-1)))}else nm.textContent=received.name;}else nm.textContent=valid?received.name:'NOT VERIFIED';copy.append(nm);
+ const fallback=el('div','photo-unavailable',valid?'COACH PORTRAIT PENDING':'COACH IDENTITY NOT VERIFIED');coach.append(fallback);if(valid)loadCbbCoach(t.id,received.name).then(url=>{if(!url||!fallback.isConnected)return;const face=img(url,received.name,'coach-photo');face.onload=()=>{if(fallback.isConnected)fallback.replaceWith(face)};face.onerror=()=>{};}).catch(()=>{});
+ const copy=el('div','');if(valid)copy.title='Coach identity verified '+received.verifiedAsOf;copy.append(el('small','',valid?(received.role||'HEAD COACH').toUpperCase():'HEAD COACH'));const nm=el('h3','');if(post&&valid){const names=received.name.trim().split(/\s+/);if(names.length>1){nm.append(el('small','coach-first',names.slice(0,-1).join(' ')),el('span','coach-last',names.at(-1)))}else nm.textContent=received.name;}else nm.textContent=valid?received.name:'NOT VERIFIED';if(valid&&received.name.split(/\s+/).some(x=>x.length>=10))nm.classList.add('coach-long-name');copy.append(nm);
  if(post){const stamp=Number.isFinite(Date.parse(m.date))?new Date(m.date).toLocaleDateString('en-US',{month:'long',day:'numeric',timeZone:'America/New_York'}).toUpperCase():dateLabel(m.date);copy.append(el('div','poststamp',stamp+' / POSTGAME'))}
  else{const st=el('div','coachStat',t.side==='home'?'HOME RECORD':'ROAD RECORD');st.append(el('b','',val(t.splitRecord)));copy.append(st)}coach.append(copy);return coach;
 }
