@@ -1,0 +1,858 @@
+{
+  "333": {
+    "id": "333",
+    "school": "Alabama Crimson Tide",
+    "abbr": "ALA",
+    "primary": "9e1b32",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/333.jpg",
+    "wing": "assets/cbb-wings/333.jpg"
+  },
+  "12": {
+    "id": "12",
+    "school": "Arizona Wildcats",
+    "abbr": "ARIZ",
+    "primary": "cc0033",
+    "secondary": "003366",
+    "court": "assets/cbb-courts/12.jpg",
+    "wing": "assets/cbb-wings/12.jpg"
+  },
+  "9": {
+    "id": "9",
+    "school": "Arizona State Sun Devils",
+    "abbr": "ASU",
+    "primary": "ffc627",
+    "secondary": "8c1d40",
+    "court": "assets/cbb-courts/9.jpg",
+    "wing": "assets/cbb-wings/9.jpg"
+  },
+  "8": {
+    "id": "8",
+    "school": "Arkansas Razorbacks",
+    "abbr": "ARK",
+    "primary": "a32136",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/8.jpg",
+    "wing": "assets/cbb-wings/8.jpg"
+  },
+  "2": {
+    "id": "2",
+    "school": "Auburn Tigers",
+    "abbr": "AUB",
+    "primary": "002b5c",
+    "secondary": "f26522",
+    "court": "assets/cbb-courts/2.jpg",
+    "wing": "assets/cbb-wings/2.jpg"
+  },
+  "252": {
+    "id": "252",
+    "school": "BYU Cougars",
+    "abbr": "BYU",
+    "primary": "0047ba",
+    "secondary": "002e5d",
+    "court": "assets/cbb-courts/252.jpg",
+    "wing": "assets/cbb-wings/252.jpg"
+  },
+  "239": {
+    "id": "239",
+    "school": "Baylor Bears",
+    "abbr": "BAY",
+    "primary": "154734",
+    "secondary": "ffb81c",
+    "court": "assets/cbb-courts/239.jpg",
+    "wing": "assets/cbb-wings/239.jpg"
+  },
+  "68": {
+    "id": "68",
+    "school": "Boise State Broncos",
+    "abbr": "BOIS",
+    "primary": "0033a0",
+    "secondary": "d64309",
+    "court": "assets/cbb-courts/68.jpg",
+    "wing": "assets/cbb-wings/68.jpg"
+  },
+  "103": {
+    "id": "103",
+    "school": "Boston College Eagles",
+    "abbr": "BC",
+    "primary": "8c2232",
+    "secondary": "dbcca6",
+    "court": "assets/cbb-courts/103.jpg",
+    "wing": "assets/cbb-wings/103.jpg"
+  },
+  "2086": {
+    "id": "2086",
+    "school": "Butler Bulldogs",
+    "abbr": "BTLR",
+    "primary": "0d1361",
+    "secondary": "00a3e0",
+    "court": "assets/cbb-courts/2086.jpg",
+    "wing": "assets/cbb-wings/2086.jpg"
+  },
+  "25": {
+    "id": "25",
+    "school": "California Golden Bears",
+    "abbr": "CAL",
+    "primary": "041e42",
+    "secondary": "ffc72c",
+    "court": "assets/cbb-courts/25.jpg",
+    "wing": "assets/cbb-wings/25.jpg"
+  },
+  "2132": {
+    "id": "2132",
+    "school": "Cincinnati Bearcats",
+    "abbr": "CIN",
+    "primary": "000000",
+    "secondary": "e00122",
+    "court": "assets/cbb-courts/2132.jpg",
+    "wing": "assets/cbb-wings/2132.jpg"
+  },
+  "228": {
+    "id": "228",
+    "school": "Clemson Tigers",
+    "abbr": "CLEM",
+    "primary": "f56600",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/228.jpg",
+    "wing": "assets/cbb-wings/228.jpg"
+  },
+  "38": {
+    "id": "38",
+    "school": "Colorado Buffaloes",
+    "abbr": "COLO",
+    "primary": "cfb87c",
+    "secondary": "000000",
+    "court": "assets/cbb-courts/38.jpg",
+    "wing": "assets/cbb-wings/38.jpg"
+  },
+  "36": {
+    "id": "36",
+    "school": "Colorado State Rams",
+    "abbr": "CSU",
+    "primary": "004c23",
+    "secondary": "c8c372",
+    "court": "assets/cbb-courts/36.jpg",
+    "wing": "assets/cbb-wings/36.jpg"
+  },
+  "156": {
+    "id": "156",
+    "school": "Creighton Bluejays",
+    "abbr": "CREI",
+    "primary": "005ca9",
+    "secondary": "6cadde",
+    "court": "assets/cbb-courts/156.jpg",
+    "wing": "assets/cbb-wings/156.jpg"
+  },
+  "305": {
+    "id": "305",
+    "school": "DePaul Blue Demons",
+    "abbr": "DEP",
+    "primary": "2d649c",
+    "secondary": "ce1125",
+    "court": "assets/cbb-courts/305.jpg",
+    "wing": "assets/cbb-wings/305.jpg"
+  },
+  "150": {
+    "id": "150",
+    "school": "Duke Blue Devils",
+    "abbr": "DUKE",
+    "primary": "00539b",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/150.jpg",
+    "wing": "assets/cbb-wings/150.jpg"
+  },
+  "57": {
+    "id": "57",
+    "school": "Florida Gators",
+    "abbr": "FLA",
+    "primary": "0021a5",
+    "secondary": "fa4616",
+    "court": "assets/cbb-courts/57.jpg",
+    "wing": "assets/cbb-wings/57.jpg"
+  },
+  "52": {
+    "id": "52",
+    "school": "Florida State Seminoles",
+    "abbr": "FSU",
+    "primary": "782f40",
+    "secondary": "ceb888",
+    "court": "assets/cbb-courts/52.jpg",
+    "wing": "assets/cbb-wings/52.jpg"
+  },
+  "278": {
+    "id": "278",
+    "school": "Fresno State Bulldogs",
+    "abbr": "FRES",
+    "primary": "b1102b",
+    "secondary": "13284c",
+    "court": "assets/cbb-courts/278.jpg",
+    "wing": "assets/cbb-wings/278.jpg"
+  },
+  "46": {
+    "id": "46",
+    "school": "Georgetown Hoyas",
+    "abbr": "GTWN",
+    "primary": "110E42",
+    "secondary": "001c58",
+    "court": "assets/cbb-courts/46.jpg",
+    "wing": "assets/cbb-wings/46.jpg"
+  },
+  "61": {
+    "id": "61",
+    "school": "Georgia Bulldogs",
+    "abbr": "UGA",
+    "primary": "ba0c2f",
+    "secondary": "2c2a29",
+    "court": "assets/cbb-courts/61.jpg",
+    "wing": "assets/cbb-wings/61.jpg"
+  },
+  "59": {
+    "id": "59",
+    "school": "Georgia Tech Yellow Jackets",
+    "abbr": "GT",
+    "primary": "b3a369",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/59.jpg",
+    "wing": "assets/cbb-wings/59.jpg"
+  },
+  "2250": {
+    "id": "2250",
+    "school": "Gonzaga Bulldogs",
+    "abbr": "GONZ",
+    "primary": "041e42",
+    "secondary": "c8102e",
+    "court": "assets/cbb-courts/2250.jpg",
+    "wing": "assets/cbb-wings/2250.jpg"
+  },
+  "248": {
+    "id": "248",
+    "school": "Houston Cougars",
+    "abbr": "HOU",
+    "primary": "c8102e",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/248.jpg",
+    "wing": "assets/cbb-wings/248.jpg"
+  },
+  "356": {
+    "id": "356",
+    "school": "Illinois Fighting Illini",
+    "abbr": "ILL",
+    "primary": "ff5f05",
+    "secondary": "13294b",
+    "court": "assets/cbb-courts/356.jpg",
+    "wing": "assets/cbb-wings/356.jpg"
+  },
+  "84": {
+    "id": "84",
+    "school": "Indiana Hoosiers",
+    "abbr": "IU",
+    "primary": "970310",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/84.jpg",
+    "wing": "assets/cbb-wings/84.jpg"
+  },
+  "2294": {
+    "id": "2294",
+    "school": "Iowa Hawkeyes",
+    "abbr": "IOWA",
+    "primary": "231f20",
+    "secondary": "fcd116",
+    "court": "assets/cbb-courts/2294.jpg",
+    "wing": "assets/cbb-wings/2294.jpg"
+  },
+  "66": {
+    "id": "66",
+    "school": "Iowa State Cyclones",
+    "abbr": "ISU",
+    "primary": "ae192d",
+    "secondary": "ffc72a",
+    "court": "assets/cbb-courts/66.jpg",
+    "wing": "assets/cbb-wings/66.jpg"
+  },
+  "2305": {
+    "id": "2305",
+    "school": "Kansas Jayhawks",
+    "abbr": "KU",
+    "primary": "0051ba",
+    "secondary": "e8000d",
+    "court": "assets/cbb-courts/2305.jpg",
+    "wing": "assets/cbb-wings/2305.jpg"
+  },
+  "2306": {
+    "id": "2306",
+    "school": "Kansas State Wildcats",
+    "abbr": "KSU",
+    "primary": "330a57",
+    "secondary": "e2e3e4",
+    "court": "assets/cbb-courts/2306.jpg",
+    "wing": "assets/cbb-wings/2306.jpg"
+  },
+  "96": {
+    "id": "96",
+    "school": "Kentucky Wildcats",
+    "abbr": "UK",
+    "primary": "0033a0",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/96.jpg",
+    "wing": "assets/cbb-wings/96.jpg"
+  },
+  "99": {
+    "id": "99",
+    "school": "LSU Tigers",
+    "abbr": "LSU",
+    "primary": "461d76",
+    "secondary": "fdd023",
+    "court": "assets/cbb-courts/99.jpg",
+    "wing": "assets/cbb-wings/99.jpg"
+  },
+  "97": {
+    "id": "97",
+    "school": "Louisville Cardinals",
+    "abbr": "LOU",
+    "primary": "c9001f",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/97.jpg",
+    "wing": "assets/cbb-wings/97.jpg"
+  },
+  "269": {
+    "id": "269",
+    "school": "Marquette Golden Eagles",
+    "abbr": "MARQ",
+    "primary": "003366",
+    "secondary": "ffcc00",
+    "court": "assets/cbb-courts/269.jpg",
+    "wing": "assets/cbb-wings/269.jpg"
+  },
+  "120": {
+    "id": "120",
+    "school": "Maryland Terrapins",
+    "abbr": "MD",
+    "primary": "ce1126",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/120.jpg",
+    "wing": "assets/cbb-wings/120.jpg"
+  },
+  "2390": {
+    "id": "2390",
+    "school": "Miami Hurricanes",
+    "abbr": "MIA",
+    "primary": "f47423",
+    "secondary": "035131",
+    "court": "assets/cbb-courts/2390.jpg",
+    "wing": "assets/cbb-wings/2390.jpg"
+  },
+  "130": {
+    "id": "130",
+    "school": "Michigan Wolverines",
+    "abbr": "MICH",
+    "primary": "00274c",
+    "secondary": "ffcb05",
+    "court": "assets/cbb-courts/130.jpg",
+    "wing": "assets/cbb-wings/130.jpg"
+  },
+  "127": {
+    "id": "127",
+    "school": "Michigan State Spartans",
+    "abbr": "MSU",
+    "primary": "173f35",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/127.jpg",
+    "wing": "assets/cbb-wings/127.jpg"
+  },
+  "135": {
+    "id": "135",
+    "school": "Minnesota Golden Gophers",
+    "abbr": "MINN",
+    "primary": "5e0a2f",
+    "secondary": "fab41c",
+    "court": "assets/cbb-courts/135.jpg",
+    "wing": "assets/cbb-wings/135.jpg"
+  },
+  "344": {
+    "id": "344",
+    "school": "Mississippi State Bulldogs",
+    "abbr": "MSST",
+    "primary": "5d1725",
+    "secondary": "c1c6c8",
+    "court": "assets/cbb-courts/344.jpg",
+    "wing": "assets/cbb-wings/344.jpg"
+  },
+  "142": {
+    "id": "142",
+    "school": "Missouri Tigers",
+    "abbr": "MIZ",
+    "primary": "f1b82d",
+    "secondary": "000000",
+    "court": "assets/cbb-courts/142.jpg",
+    "wing": "assets/cbb-wings/142.jpg"
+  },
+  "152": {
+    "id": "152",
+    "school": "NC State Wolfpack",
+    "abbr": "NCSU",
+    "primary": "cc0000",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/152.jpg",
+    "wing": "assets/cbb-wings/152.jpg"
+  },
+  "158": {
+    "id": "158",
+    "school": "Nebraska Cornhuskers",
+    "abbr": "NEB",
+    "primary": "e31937",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/158.jpg",
+    "wing": "assets/cbb-wings/158.jpg"
+  },
+  "153": {
+    "id": "153",
+    "school": "North Carolina Tar Heels",
+    "abbr": "UNC",
+    "primary": "7bafd4",
+    "secondary": "13294b",
+    "court": "assets/cbb-courts/153.jpg",
+    "wing": "assets/cbb-wings/153.jpg"
+  },
+  "77": {
+    "id": "77",
+    "school": "Northwestern Wildcats",
+    "abbr": "NU",
+    "primary": "492f92",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/77.jpg",
+    "wing": "assets/cbb-wings/77.jpg"
+  },
+  "87": {
+    "id": "87",
+    "school": "Notre Dame Fighting Irish",
+    "abbr": "ND",
+    "primary": "062340",
+    "secondary": "c99700",
+    "court": "assets/cbb-courts/87.jpg",
+    "wing": "assets/cbb-wings/87.jpg"
+  },
+  "194": {
+    "id": "194",
+    "school": "Ohio State Buckeyes",
+    "abbr": "OSU",
+    "primary": "ba0c2f",
+    "secondary": "a8adb4",
+    "court": "assets/cbb-courts/194.jpg",
+    "wing": "assets/cbb-wings/194.jpg"
+  },
+  "201": {
+    "id": "201",
+    "school": "Oklahoma Sooners",
+    "abbr": "OU",
+    "primary": "990000",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/201.jpg",
+    "wing": "assets/cbb-wings/201.jpg"
+  },
+  "197": {
+    "id": "197",
+    "school": "Oklahoma State Cowboys",
+    "abbr": "OKST",
+    "primary": "fe5c00",
+    "secondary": "000000",
+    "court": "assets/cbb-courts/197.jpg",
+    "wing": "assets/cbb-wings/197.jpg"
+  },
+  "145": {
+    "id": "145",
+    "school": "Ole Miss Rebels",
+    "abbr": "MISS",
+    "primary": "13294b",
+    "secondary": "cf142b",
+    "court": "assets/cbb-courts/145.jpg",
+    "wing": "assets/cbb-wings/145.jpg"
+  },
+  "2483": {
+    "id": "2483",
+    "school": "Oregon Ducks",
+    "abbr": "ORE",
+    "primary": "00934b",
+    "secondary": "fff41b",
+    "court": "assets/cbb-courts/2483.jpg",
+    "wing": "assets/cbb-wings/2483.jpg"
+  },
+  "204": {
+    "id": "204",
+    "school": "Oregon State Beavers",
+    "abbr": "ORST",
+    "primary": "dc4405",
+    "secondary": "000000",
+    "court": "assets/cbb-courts/204.jpg",
+    "wing": "assets/cbb-wings/204.jpg"
+  },
+  "213": {
+    "id": "213",
+    "school": "Penn State Nittany Lions",
+    "abbr": "PSU",
+    "primary": "061440",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/213.jpg",
+    "wing": "assets/cbb-wings/213.jpg"
+  },
+  "221": {
+    "id": "221",
+    "school": "Pittsburgh Panthers",
+    "abbr": "PITT",
+    "primary": "003594",
+    "secondary": "ffb81c",
+    "court": "assets/cbb-courts/221.jpg",
+    "wing": "assets/cbb-wings/221.jpg"
+  },
+  "2507": {
+    "id": "2507",
+    "school": "Providence Friars",
+    "abbr": "PROV",
+    "primary": "000000",
+    "secondary": "a3a19e",
+    "court": "assets/cbb-courts/2507.jpg",
+    "wing": "assets/cbb-wings/2507.jpg"
+  },
+  "2509": {
+    "id": "2509",
+    "school": "Purdue Boilermakers",
+    "abbr": "PUR",
+    "primary": "ceb888",
+    "secondary": "000000",
+    "court": "assets/cbb-courts/2509.jpg",
+    "wing": "assets/cbb-wings/2509.jpg"
+  },
+  "164": {
+    "id": "164",
+    "school": "Rutgers Scarlet Knights",
+    "abbr": "RUTG",
+    "primary": "ce0e2d",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/164.jpg",
+    "wing": "assets/cbb-wings/164.jpg"
+  },
+  "2567": {
+    "id": "2567",
+    "school": "SMU Mustangs",
+    "abbr": "SMU",
+    "primary": "a80000",
+    "secondary": "0033a1",
+    "court": "assets/cbb-courts/2567.jpg",
+    "wing": "assets/cbb-wings/2567.jpg"
+  },
+  "21": {
+    "id": "21",
+    "school": "San Diego State Aztecs",
+    "abbr": "SDSU",
+    "primary": "a6192e",
+    "secondary": "000000",
+    "court": "assets/cbb-courts/21.jpg",
+    "wing": "assets/cbb-wings/21.jpg"
+  },
+  "2550": {
+    "id": "2550",
+    "school": "Seton Hall Pirates",
+    "abbr": "HALL",
+    "primary": "0857B1",
+    "secondary": "8a8d8f",
+    "court": "assets/cbb-courts/2550.jpg",
+    "wing": "assets/cbb-wings/2550.jpg"
+  },
+  "2579": {
+    "id": "2579",
+    "school": "South Carolina Gamecocks",
+    "abbr": "SC",
+    "primary": "73000a",
+    "secondary": "000000",
+    "court": "assets/cbb-courts/2579.jpg",
+    "wing": "assets/cbb-wings/2579.jpg"
+  },
+  "2599": {
+    "id": "2599",
+    "school": "St. John's Red Storm",
+    "abbr": "SJU",
+    "primary": "d10000",
+    "secondary": "101010",
+    "court": "assets/cbb-courts/2599.jpg",
+    "wing": "assets/cbb-wings/2599.jpg"
+  },
+  "24": {
+    "id": "24",
+    "school": "Stanford Cardinal",
+    "abbr": "STAN",
+    "primary": "8c1515",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/24.jpg",
+    "wing": "assets/cbb-wings/24.jpg"
+  },
+  "183": {
+    "id": "183",
+    "school": "Syracuse Orange",
+    "abbr": "SYR",
+    "primary": "000e54",
+    "secondary": "ff431b",
+    "court": "assets/cbb-courts/183.jpg",
+    "wing": "assets/cbb-wings/183.jpg"
+  },
+  "2628": {
+    "id": "2628",
+    "school": "TCU Horned Frogs",
+    "abbr": "TCU",
+    "primary": "4d1979",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/2628.jpg",
+    "wing": "assets/cbb-wings/2628.jpg"
+  },
+  "2633": {
+    "id": "2633",
+    "school": "Tennessee Volunteers",
+    "abbr": "TENN",
+    "primary": "ff8200",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/2633.jpg",
+    "wing": "assets/cbb-wings/2633.jpg"
+  },
+  "251": {
+    "id": "251",
+    "school": "Texas Longhorns",
+    "abbr": "TEX",
+    "primary": "af5c37",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/251.jpg",
+    "wing": "assets/cbb-wings/251.jpg"
+  },
+  "245": {
+    "id": "245",
+    "school": "Texas A&M Aggies",
+    "abbr": "TA&M",
+    "primary": "500000",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/245.jpg",
+    "wing": "assets/cbb-wings/245.jpg"
+  },
+  "326": {
+    "id": "326",
+    "school": "Texas State Bobcats",
+    "abbr": "TXST",
+    "primary": "501214",
+    "secondary": "6a5638",
+    "court": "assets/cbb-courts/326.jpg",
+    "wing": "assets/cbb-wings/326.jpg"
+  },
+  "2641": {
+    "id": "2641",
+    "school": "Texas Tech Red Raiders",
+    "abbr": "TTU",
+    "primary": "da291c",
+    "secondary": "000000",
+    "court": "assets/cbb-courts/2641.jpg",
+    "wing": "assets/cbb-wings/2641.jpg"
+  },
+  "2116": {
+    "id": "2116",
+    "school": "UCF Knights",
+    "abbr": "UCF",
+    "primary": "000000",
+    "secondary": "b4a169",
+    "court": "assets/cbb-courts/2116.jpg",
+    "wing": "assets/cbb-wings/2116.jpg"
+  },
+  "26": {
+    "id": "26",
+    "school": "UCLA Bruins",
+    "abbr": "UCLA",
+    "primary": "2774ae",
+    "secondary": "f2a900",
+    "court": "assets/cbb-courts/26.jpg",
+    "wing": "assets/cbb-wings/26.jpg"
+  },
+  "41": {
+    "id": "41",
+    "school": "UConn Huskies",
+    "abbr": "CONN",
+    "primary": "0c2340",
+    "secondary": "a2aaad",
+    "court": "assets/cbb-courts/41.jpg",
+    "wing": "assets/cbb-wings/41.jpg"
+  },
+  "30": {
+    "id": "30",
+    "school": "USC Trojans",
+    "abbr": "USC",
+    "primary": "9d2235",
+    "secondary": "ffc72c",
+    "court": "assets/cbb-courts/30.jpg",
+    "wing": "assets/cbb-wings/30.jpg"
+  },
+  "254": {
+    "id": "254",
+    "school": "Utah Utes",
+    "abbr": "UTAH",
+    "primary": "be0000",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/254.jpg",
+    "wing": "assets/cbb-wings/254.jpg"
+  },
+  "328": {
+    "id": "328",
+    "school": "Utah State Aggies",
+    "abbr": "USU",
+    "primary": "0f2439",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/328.jpg",
+    "wing": "assets/cbb-wings/328.jpg"
+  },
+  "238": {
+    "id": "238",
+    "school": "Vanderbilt Commodores",
+    "abbr": "VAN",
+    "primary": "000000",
+    "secondary": "cfae70",
+    "court": "assets/cbb-courts/238.jpg",
+    "wing": "assets/cbb-wings/238.jpg"
+  },
+  "222": {
+    "id": "222",
+    "school": "Villanova Wildcats",
+    "abbr": "VILL",
+    "primary": "00205b",
+    "secondary": "13b5ea",
+    "court": "assets/cbb-courts/222.jpg",
+    "wing": "assets/cbb-wings/222.jpg"
+  },
+  "258": {
+    "id": "258",
+    "school": "Virginia Cavaliers",
+    "abbr": "UVA",
+    "primary": "232d4b",
+    "secondary": "f84c1e",
+    "court": "assets/cbb-courts/258.jpg",
+    "wing": "assets/cbb-wings/258.jpg"
+  },
+  "259": {
+    "id": "259",
+    "school": "Virginia Tech Hokies",
+    "abbr": "VT",
+    "primary": "6a2c3e",
+    "secondary": "cf4520",
+    "court": "assets/cbb-courts/259.jpg",
+    "wing": "assets/cbb-wings/259.jpg"
+  },
+  "154": {
+    "id": "154",
+    "school": "Wake Forest Demon Deacons",
+    "abbr": "WAKE",
+    "primary": "ceb888",
+    "secondary": "2c2a29",
+    "court": "assets/cbb-courts/154.jpg",
+    "wing": "assets/cbb-wings/154.jpg"
+  },
+  "264": {
+    "id": "264",
+    "school": "Washington Huskies",
+    "abbr": "WASH",
+    "primary": "33006f",
+    "secondary": "e8d3a2",
+    "court": "assets/cbb-courts/264.jpg",
+    "wing": "assets/cbb-wings/264.jpg"
+  },
+  "265": {
+    "id": "265",
+    "school": "Washington State Cougars",
+    "abbr": "WSU",
+    "primary": "a60f2d",
+    "secondary": "4d4d4d",
+    "court": "assets/cbb-courts/265.jpg",
+    "wing": "assets/cbb-wings/265.jpg"
+  },
+  "277": {
+    "id": "277",
+    "school": "West Virginia Mountaineers",
+    "abbr": "WVU",
+    "primary": "eaaa00",
+    "secondary": "002855",
+    "court": "assets/cbb-courts/277.jpg",
+    "wing": "assets/cbb-wings/277.jpg"
+  },
+  "275": {
+    "id": "275",
+    "school": "Wisconsin Badgers",
+    "abbr": "WIS",
+    "primary": "a00000",
+    "secondary": "ffffff",
+    "court": "assets/cbb-courts/275.jpg",
+    "wing": "assets/cbb-wings/275.jpg"
+  },
+  "2752": {
+    "id": "2752",
+    "school": "Xavier Musketeers",
+    "abbr": "XAV",
+    "primary": "21304e",
+    "secondary": "a5a7a8",
+    "court": "assets/cbb-courts/2752.jpg",
+    "wing": "assets/cbb-wings/2752.jpg"
+  },
+  "2168": {
+    "id": "2168",
+    "school": "Dayton Flyers",
+    "abbr": "DAY",
+    "primary": "004B8D",
+    "secondary": "ffffff",
+    "wing": "assets/cbb-wings/2168.jpg"
+  },
+  "235": {
+    "id": "235",
+    "school": "Memphis Tigers",
+    "abbr": "MEM",
+    "primary": "004991",
+    "secondary": "8e908f",
+    "wing": "assets/cbb-wings/235.jpg"
+  },
+  "2440": {
+    "id": "2440",
+    "school": "Nevada Wolf Pack",
+    "abbr": "NEV",
+    "primary": "041e42",
+    "secondary": "8a8d8f",
+    "wing": "assets/cbb-wings/2440.jpg"
+  },
+  "167": {
+    "id": "167",
+    "school": "New Mexico Lobos",
+    "abbr": "UNM",
+    "primary": "ba0c2f",
+    "secondary": "a7a8aa",
+    "wing": "assets/cbb-wings/167.jpg"
+  },
+  "139": {
+    "id": "139",
+    "school": "Saint Louis Billikens",
+    "abbr": "SLU",
+    "primary": "00539C",
+    "secondary": "ebebeb",
+    "wing": "assets/cbb-wings/139.jpg"
+  },
+  "2439": {
+    "id": "2439",
+    "school": "UNLV Rebels",
+    "abbr": "UNLV",
+    "primary": "cf0a2c",
+    "secondary": "cac8c8",
+    "wing": "assets/cbb-wings/2439.jpg"
+  },
+  "2670": {
+    "id": "2670",
+    "school": "VCU Rams",
+    "abbr": "VCU",
+    "primary": "ffaf00",
+    "secondary": "000000",
+    "wing": "assets/cbb-wings/2670.jpg"
+  },
+  "2724": {
+    "id": "2724",
+    "school": "Wichita State Shockers",
+    "abbr": "WICH",
+    "primary": "ffcd00",
+    "secondary": "27251f",
+    "wing": "assets/cbb-wings/2724.jpg"
+  }
+}

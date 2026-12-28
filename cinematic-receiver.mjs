@@ -1,9 +1,11 @@
+import {isCbb,makeCbbPhaseFollower} from './cbb-review/cbb-phase-router.mjs';
+import {createCbbReceiverFX} from './cbb-review/cbb-receiver-fx.mjs';
 import {makePhaseFollower} from './nfl-nba-phase-router.mjs';
 import {cinematicBranding,nbaRecord} from './cinematic-team-branding.mjs';
 
 // Lifecycle lives in the receiver, not the changing iframe. Only an actual
 // NFL/NBA assignment can opt into the new five-screen package.
-export function makeCinematicFollower({
+function makeLegacyCinematicFollower({
  apply,mount=globalThis.document?.body,global=globalThis,
  loadFX=()=>import('./five-board-fx.mjs'),legacyFollower=makePhaseFollower,
  params=new URLSearchParams(globalThis.location?.search||'')
@@ -34,4 +36,13 @@ export function makeCinematicFollower({
   }).catch(()=>{if(mine===gen&&key===identity){disposeFX();}});
  }
  return {load,cancel,getFXState:()=>fx?.getState()||null};
+}
+
+// Dispatch only NCAA basketball. Existing NFL/NBA and all other assignments
+// retain the original follower unchanged. College uses the established room journal.
+export function makeCinematicFollower(options={}){
+ const legacy=makeLegacyCinematicFollower(options),g=options.global||globalThis,params=options.params||new URLSearchParams(g.location?.search||''),college=(options.collegeFollower||makeCbbPhaseFollower)({apply:options.apply});let fx=null,stop=null,key='';
+ function cancelCollege(){college.cancel();stop?.();fx?.dispose();stop=null;fx=null;key=''}
+ function load(spec){if(!isCbb(spec?.league)){cancelCollege();legacy.load(spec);return;}legacy.cancel();const k=[spec.league,spec.event,spec.screen,spec.team].join(':');if(k===key)return;cancelCollege();key=k;college.load(spec);if(params.get('cinematicFx')==='0')return;fx=(options.collegeFXFactory||createCbbReceiverFX)({eventId:spec.event,role:spec.screen,mount:options.mount||g.document?.body,shared:g.ManCaveSharedSports,enabled:()=>!g.ManCaveStaticScene,delaySeconds:()=>Number.isFinite(g.ManCaveSync?.delay)&&g.ManCaveSync.managed?g.ManCaveSync.delay:Number(g.ManCaveSyncSeconds||0)});stop=fx.startJournal({onSnapshot:j=>college.report(j),onError:()=>{}})}
+ function cancel(){cancelCollege();legacy.cancel()}return {load,cancel,getFXState:()=>fx?.getState?.()||legacy.getFXState()}
 }
