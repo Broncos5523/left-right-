@@ -67,46 +67,123 @@ function fitText(el){
 function label(p,cls,t){const el=add(p,'div',cls,t);fitText(el);return el;}
 function applyColors(el,b,e){const color=b?.color||'#26334d';const rgb=color.slice(1).match(/../g)?.map(x=>parseInt(x,16))||[38,51,77];const bright='#'+rgb.map(x=>Math.round(x*.65+255*.35).toString(16).padStart(2,'0')).join('');el.style.setProperty('--fb-primary',color);el.style.setProperty('--fb-secondary',b?.accent||'#182033');el.style.setProperty('--fb-highlight',e.kind==='record'?'#f7be40':bright);}
 function wordsForPeriod(p){return p===1?'1ST QUARTER':p===2?'2ND QUARTER':p===3?'3RD QUARTER':'4TH QUARTER'}
-function phaseTitle(e,league){return e.kind==='intro'?[ 'GAME','TIME']:e.kind==='half'?['HALF','TIME']:e.kind==='break'?['END OF',wordsForPeriod(e.period)]:e.kind==='start'?['START OF',e.period===3?'SECOND HALF':wordsForPeriod(e.period)]:e.kind==='ot'?['OVER','TIME']:['FINAL',e.tie?'TIE GAME':(e.team?.name||e.team?.displayName||'WINNER')+' WIN'];}
+
+/* Phase graphics deliberately separate from major-event FX. They reproduce the approved
+ * five-screen transition gallery, while the underlying live and postgame boards stay mounted. */
+function phaseTitle(e){
+ return e.kind==='intro'?['GAME','TIME']:e.kind==='half'?['HALF','TIME']:e.kind==='break'?['END OF',wordsForPeriod(e.period)]:e.kind==='ot'?['OVER','TIME']:['FINAL',e.tie?'TIE GAME':(e.team?.name||e.team?.displayName||'WINNER')+' WIN'];
+}
 function periodTotal(t,e){
- const vals=e.kind==='half'?t.linescores?.slice(0,2):t.linescores?.slice(e.period-1,e.period);
+ const vals=e.kind==='half'?t?.linescores?.slice(0,2):t?.linescores?.slice(e.period-1,e.period);
  return vals?.length===(e.kind==='half'?2:1)&&vals.every(x=>x!==null&&Number.isFinite(x))?vals.reduce((a,b)=>a+b,0):null;
 }
-function phaseInfo(e,league){
- if(e.kind==='intro'){
-  const when=Number.isFinite(e.scheduled)?new Date(e.scheduled).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'';
-  return [(league==='nba'?'TIP-OFF':'KICKOFF')+' APPROACHING',when,e.venue].filter(Boolean).join('  •  ');
+const phaseReferencePalette={nfl:{JAX:['#003034','#54d8c7'],DAL:['#101d39','#b8caff']},nba:{MIA:['#4b0b20','#f58f7d'],BOS:['#00381e','#79e3a1']}};
+function phasePalette(league,b){
+ const locked=phaseReferencePalette[league]?.[b.abbr];if(locked)return locked;
+ const rgb=b.color.slice(1).match(/../g)?.map(x=>parseInt(x,16))||[38,51,77];
+ const make=channels=>'#'+channels.map(x=>Math.round(Math.max(0,Math.min(255,x))).toString(16).padStart(2,'0')).join('');
+ return [make(rgb.map(x=>x*.45+5)),make(rgb.map(x=>x*.58+255*.42))];
+}
+function phaseColor(el,league,b){
+ const [dark,highlight]=phasePalette(league,b);
+ el.style.setProperty('--phase-dark',dark);el.style.setProperty('--phase-highlight',highlight);return {dark,highlight};
+}
+function phaseLogo(parent,league,b,where='upper'){
+ const box=add(parent,'div','fbfx-phase-logo fbfx-phase-logo-'+where);
+ const im=img(box,b.primary,b.name,b.primary);
+ // ESPN transparent edges vary. The locked gallery uses the same visible size for
+ // the approved four example logos rather than a uniform padded 500px square.
+ const scale=({nfl:{JAX:where==='wing'?1.42:where==='upper'?1.48:1.43,DAL:where==='wing'?1.24:where==='upper'?1.16:1.12},nba:{MIA:where==='wing'?1.15:where==='upper'?1.13:1.10,BOS:where==='upper'?1.13:1.10}}[league]?.[b.abbr])||1.10;
+ if(/\/i\/teamlogos\//.test(b.primary||''))im.style.setProperty('--phase-logo-scale',scale);
+ return box;
+}
+function phaseDecor(el){
+ add(el,'div','fbfx-phase-rule fbfx-phase-rule-top');add(el,'div','fbfx-phase-rule fbfx-phase-rule-bottom');
+ add(el,'div','fbfx-phase-shape fbfx-phase-shape-left');add(el,'div','fbfx-phase-shape fbfx-phase-shape-right');
+}
+function phaseStart(el,e,role,league,branding,a,h,current){
+ el.classList.add('fbfx-banner');
+ const ab=brand(league,a,branding),hb=brand(league,h,branding),time=league==='nba'?'12:00':'15:00';
+ const text=e.period===3?'SECOND HALF':wordsForPeriod(e.period);
+ if(role.endsWith('wing')){
+  const b=brand(league,current,branding);phaseColor(el,league,b);
+  label(el,'fbfx-phase-start-wing',text);return;
  }
- if(e.kind==='break'||e.kind==='half'){
-  const a=e.teams.find(t=>t.side==='away'),h=e.teams.find(t=>t.side==='home'),av=periodTotal(a,e),hv=periodTotal(h,e);
-  return av!==null&&hv!==null?(e.kind==='half'?'FIRST HALF':'QUARTER')+'  •  '+a.abbreviation+' '+av+'  |  '+h.abbreviation+' '+hv:scoreLines(e,league);
+ const ar=phasePalette(league,ab),hr=phasePalette(league,hb);
+ el.style.setProperty('--phase-away-dark',ar[0]);el.style.setProperty('--phase-away-highlight',ar[1]);el.style.setProperty('--phase-home-dark',hr[0]);el.style.setProperty('--phase-home-highlight',hr[1]);
+ const bar=add(el,'div','fbfx-phase-start-bar');
+ for(const [team,b,side,color] of [[a,ab,'away',ar[1]],[h,hb,'home',hr[1]]]){
+  const cell=add(bar,'div','fbfx-phase-start-team fbfx-phase-start-'+side);cell.style.setProperty('--phase-start-score-color',color);
+  img(cell,b.primary,b.name,b.primary);
+  const n=score(e,team);label(cell,'fbfx-phase-start-score',Number.isFinite(n)?n:'—');
  }
- if(e.kind==='final'&&e.tie)return 'TIE GAME';
- if(e.kind==='final'&&e.team){const loser=e.teams.find(t=>t.id!==e.team.id);if(loser?.score!==null&&e.team.score!==null)return e.team.score-loser.score+'-POINT WIN';}
- return e.kind==='ot'?'EXTRA PERIOD':scoreLines(e,league);
+ const middle=add(bar,'div','fbfx-phase-start-center');label(middle,'fbfx-phase-start-label',text);label(middle,'fbfx-phase-start-clock',time);
+}
+function introTime(e){
+ if(!Number.isFinite(e.scheduled))return '';
+ const when=new Date(e.scheduled);
+ // The approved gallery labels Eastern time, independent of the TV's locale.
+ try{return when.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET'}
+ catch{return ''}
 }
 function renderPhase(el,e,role,league,branding){
- const doc=el.ownerDocument,ts=e.teams||[],a=ts.find(t=>t.side==='away'),h=ts.find(t=>t.side==='home'),left=['top-left','left-wing'].includes(role),wing=role.endsWith('wing'),[first,second]=phaseTitle(e,league),current=left?a:h;
- if(e.kind==='start'){
-  el.classList.add('fbfx-banner');
-  const b=brand(league,current||a,branding);applyColors(el,b,e);
-  label(el,'fbfx-banner-title',first+' '+second);return;
- }
- const t=e.kind==='final'&&!wing&&e.team?e.team:current,b=brand(league,t||a,branding);
- applyColors(el,b,e);
+ const ts=e.teams||[],a=ts.find(t=>t.side==='away'),h=ts.find(t=>t.side==='home'),left=['top-left','left-wing'].includes(role),wing=role.endsWith('wing'),current=left?a:h;
+ if(!a||!h)return;
+ if(e.kind==='start'){phaseStart(el,e,role,league,branding,a,h,current);return;}
+ el.classList.add('fbfx-phase');
+ const t=e.kind==='final'&&!wing&&e.team?e.team:current,b=brand(league,t,branding);
+ phaseColor(el,league,b);phaseDecor(el);
  if(role==='analytics'){
+  const ab=brand(league,a,branding),hb=brand(league,h,branding),ar=phasePalette(league,ab),hr=phasePalette(league,hb);
+  el.style.setProperty('--phase-highlight','#b4c3d6');
+  el.style.setProperty('--phase-away-dark',ar[0]);el.style.setProperty('--phase-away-highlight',ar[1]);
+  el.style.setProperty('--phase-home-dark',hr[0]);el.style.setProperty('--phase-home-highlight',hr[1]);
+  const isPeriod=e.kind==='break'||e.kind==='half',showScore=isPeriod||e.kind==='final';
+  const av=isPeriod?periodTotal(a,e):score(e,a),hv=isPeriod?periodTotal(h,e):score(e,h);
   const both=add(el,'div','fbfx-phase-pair');
-  for(const p of [a,h]){const x=add(both,'div','fbfx-phase-team');const bb=brand(league,p,branding);img(x,bb.primary,bb.name);const n=score(e,p);if(e.kind!=='intro'&&n!==null&&n!==undefined)label(x,'fbfx-phase-score',n);}
-  label(el,'fbfx-phase-title',first+' '+(second==='TIME'?'TIME':e.kind==='final'?(e.tie?'TIE GAME':''):second));
-  label(el,'fbfx-phase-detail',phaseInfo(e,league));return;
+  for(const [team,bb,side,color,val] of [[a,ab,'away',ar[1],av],[h,hb,'home',hr[1],hv]]){
+   const x=add(both,'div','fbfx-phase-team fbfx-phase-team-'+side);x.style.setProperty('--phase-team-highlight',color);
+   phaseLogo(x,league,bb,'analytics');
+   if(showScore)label(x,'fbfx-phase-score',Number.isFinite(val)?val:'—');
+  }
+  if(e.kind==='intro'){
+   label(el,'fbfx-phase-title','MAN CAVE SPORTS BOOK');label(el,'fbfx-phase-center','GAME TIME');
+   label(el,'fbfx-phase-scope',league==='nba'?'TIP-OFF APPROACHING':'KICKOFF APPROACHING');
+   label(el,'fbfx-phase-detail',[introTime(e),e.venue].filter(Boolean).join('  /  '));
+  }else if(e.kind==='ot'){
+   label(el,'fbfx-phase-title','OVERTIME');label(el,'fbfx-phase-center','TIED GAME');label(el,'fbfx-phase-detail','EXTRA PERIOD COMING UP');
+  }else{
+   const headline=e.kind==='final'?'FINAL SCORE':e.kind==='half'?'FIRST HALF SCORING':wordsForPeriod(e.period)+' SCORING';
+   const scope=e.kind==='final'?'GAME TOTAL':e.kind==='half'?'FIRST HALF ONLY':'Q'+e.period+' ONLY';
+   let margin='SCORING UNAVAILABLE';
+   if(Number.isFinite(av)&&Number.isFinite(hv))margin=av===hv?'TIED GAME':(av>hv?ab.abbr:hb.abbr)+' +'+Math.abs(av-hv);
+   label(el,'fbfx-phase-title',headline);label(el,'fbfx-phase-center',margin);label(el,'fbfx-phase-scope',scope);
+   label(el,'fbfx-phase-detail',e.kind==='final'?'POSTGAME REPORT':e.kind==='half'?'SECOND HALF COMING UP':wordsForPeriod(e.period+1)+' COMING UP');
+  }
+  return;
  }
  if(wing){
-  label(el,'fbfx-wing-cry',b.name.toUpperCase());img(add(el,'div','fbfx-wing-art'),b.primary,b.name);
-  const n=score(e,current),tag=e.kind==='final'?(e.tie?'TIE GAME':e.team?.id===current?.id?'WINNER':'FINAL'):e.kind==='intro'?b.cry:e.kind==='ot'?'TIE GAME':e.kind==='half'?'HALFTIME':'AFTER '+wordsForPeriod(e.period);
-  label(el,'fbfx-wing-event',e.kind==='intro'?tag:(n===null||n===undefined?'':n+'  ')+tag);return;
+  phaseLogo(el,league,b,'wing');
+  if(e.kind==='intro'){
+   const cry=b.cry.trim(),words=cry.split(/\s+/),pair=words.length>1?split(cry):[cry];
+   const rally=add(el,'div','fbfx-phase-wing-rally');
+   for(const [i,line] of pair.entries()){const l=label(rally,'fbfx-phase-rally-line',line.toUpperCase());l.style.setProperty('--phase-rally-size',(line.length<=7?23.6:line.length<=10?21:170/line.length)+'cqw');if(i===1)l.classList.add('fbfx-phase-rally-accent');}
+   label(el,'fbfx-phase-wing-foot','GAME TIME');return;
+  }
+  if(e.kind==='ot'){
+   const rally=add(el,'div','fbfx-phase-wing-rally');label(rally,'fbfx-phase-rally-line','TIE');label(rally,'fbfx-phase-rally-line fbfx-phase-rally-accent','GAME');
+   label(el,'fbfx-phase-wing-foot','OVERTIME');return;
+  }
+  const city=current?.location||b.name;
+  label(el,'fbfx-phase-wing-name',String(city).toUpperCase());
+  const n=score(e,current);label(el,'fbfx-phase-wing-score',Number.isFinite(n)?n:'—');
+  label(el,'fbfx-phase-wing-foot',e.kind==='final'?(e.tie?'TIE GAME':e.team?.id===current?.id?'WINNER':'FINAL'):e.kind==='half'?'HALFTIME':'AFTER '+wordsForPeriod(e.period));
+  return;
  }
- img(add(el,'div','fbfx-upper-art'),b.primary,b.name);
- label(el,'fbfx-upper-title',left?first:second);
+ const [first,second]=phaseTitle(e);
+ phaseLogo(el,league,b);
+ label(el,'fbfx-phase-upper-title',left?first:second);
+ label(el,'fbfx-phase-upper-foot',e.kind==='ot'?'REGULATION TIED':e.kind==='final'&&left?'GAME COMPLETE':b.name.toUpperCase());
 }
 function ensureStyle(doc){if(!doc.querySelector('link[data-five-board-fx-css]')){const link=doc.createElement('link');link.rel='stylesheet';link.href=new URL('./five-board-fx.css',import.meta.url).href;link.dataset.fiveBoardFxCss='1';doc.head.appendChild(link);}}
 export function renderTakeover(host,event,role,league,options={}){
