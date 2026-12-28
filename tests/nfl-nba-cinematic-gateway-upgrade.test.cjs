@@ -90,8 +90,8 @@ test('mock HTTP gateway serves exact cinematic files with MIME, guards LAN GET, 
  const status=await request(server,'/nfl-nba-release-status');assert.deepEqual(JSON.parse(status.body),{enabled:true,revision:target,cinematic:true});
  const assignment=await request(server,'/assignment');assert.deepEqual(JSON.parse(assignment.body),a);
  const page=await request(server,'/follow.html');assert.match(String(page.body),/cinematic-gateway-fx-bootstrap\.mjs/);assert.match(String(page.body),/syncFX\(a\)/);
- for(const p of g.EXTRA){const r=await request(server,'/'+p);assert.equal(r.status,200);assert.match(r.headers['Content-Type'],p.endsWith('.css')?/text\/css/:/javascript/);}
- assert.equal((await request(server,'/five-board-fx.mjs','POST')).status,403);
+ for(const p of g.EXTRA){const r=await request(server,'/'+p);assert.equal(r.status,200);assert.match(r.headers['Content-Type'],p.endsWith('.css')?/text\/css/:p.endsWith('.ttf')?/font\/ttf/:/javascript/);}
+ assert.equal((await request(server,'/five-board-fx.mjs','POST')).status,403);const coachStatus=await request(server,'/private-coach/status');assert.equal(coachStatus.status,200);assert.equal(typeof JSON.parse(coachStatus.body).installed,'boolean');
  assert.equal((await request(server,'/five-board-unknown.mjs')).status,404);
  assert.equal((await request(server,'/nba-review/asset/courts/non-team.jpg')).status,404);
  const nba=await request(server,'/nba-review/nba-model.mjs');assert.match(String(nba.body),/\/summary\?league=NBA&event=/);

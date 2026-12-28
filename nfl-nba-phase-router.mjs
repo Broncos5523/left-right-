@@ -39,7 +39,7 @@ export function phaseTarget({league,event,screen,team,baseUrl},reported){
   const t=assignedTeam(league,competition,team);
   if(!t)return baseUrl; // ambiguous/nonmatching assignment must never silently switch team
   const homeAway=t.homeAway,teamId=String(t.team.id);
-  return league==='NFL'?append('nfl-phase-review.html',{...q,eventId:String(event),view:screen,side,teamId,teamSide:homeAway}):append('nba-review/wing-phases-preview.html',{...q,side,teamId,teamSide:homeAway});
+  return league==='NFL'?append('nfl-phase-review.html',{...q,eventId:String(event),view:screen,side,teamId,teamSide:homeAway,privateCoach:'1'}):append('nba-review/wing-phases-preview.html',{...q,side,teamId,teamSide:homeAway,privateCoach:'1'});
  }
  return baseUrl;
 }

@@ -59,3 +59,8 @@
 .phase-final .phase-overlay[data-league="NBA"] .phase-final-message b{font-size:73px;line-height:1}
 .phase-final .phase-overlay[data-league="NBA"] .phase-final-message small{font-size:20px}
 .phase-final .phase-overlay[data-league="NBA"] .phase-winner{font-style:italic;font-weight:900}
+
+.phase-final .phase-team .phase-icon,.phase-final .phase-overlay[data-league="NBA"] .phase-team .phase-icon{left:58px}
+.phase-final .phase-team.home .phase-icon,.phase-final .phase-overlay[data-league="NBA"] .phase-team.home .phase-icon{left:auto;right:58px}
+.phase-final .phase-team-score,.phase-final .phase-team-details{left:41px}
+.phase-final .phase-team.home .phase-team-score,.phase-final .phase-team.home .phase-team-details{left:auto;right:41px}

@@ -7,7 +7,8 @@ const upper=s=>String(s??'').toUpperCase();
 const states=new WeakMap();
 const rgb=x=>/^#[0-9a-f]{6}$/i.test(x||'')?[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)):[130,152,175];
 const saturation=a=>Math.max(...a)-Math.min(...a);
-function edgeColor(t){
+const lockedAccent={NFL:{JAX:'#40d3c5',JAC:'#40d3c5',DAL:'#98b6e7',DEN:'#ff9355',NE:'#acc8ff',BUF:'#f98686'},NBA:{MIA:'#ff9d89',BOS:'#70e6a5',CLE:'#efb979'}};
+function edgeColor(t,league){if(lockedAccent[league]?.[t.abbr])return lockedAccent[league][t.abbr];
  const a=rgb(t.accent),c=rgb(t.color),v=saturation(a)>30?a:c;
  const mixed=v.map(n=>Math.round(n*.55+255*.45));return '#'+mixed.map(n=>n.toString(16).padStart(2,'0')).join('');
 }
@@ -16,8 +17,8 @@ function mark(t,url){
  img.alt=t.name;img.hidden=true;img.onload=()=>{img.hidden=false;fallback.hidden=true};img.onerror=()=>{img.hidden=true;fallback.hidden=false};
  el.append(img,fallback);if(safeLogo(url))img.src=url;return el;
 }
-function teamBlock(t,side,url){
- const b=create('section','phase-team '+side);b.style.setProperty('--team',t.color);b.style.setProperty('--accent',edgeColor(t));
+function teamBlock(t,side,url,league){
+ const b=create('section','phase-team '+side);b.style.setProperty('--team',t.color);b.style.setProperty('--accent',edgeColor(t,league));
  const role=create('span','phase-role'),flank=create('div','phase-flank'),outline=document.createElementNS('http://www.w3.org/2000/svg','svg');
  outline.setAttribute('viewBox','0 0 490 600');outline.setAttribute('preserveAspectRatio','none');outline.setAttribute('aria-hidden','true');outline.classList.add('phase-outline');
  const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M 0 2 H 372 L 483 399 L 381 598');outline.append(path);
@@ -25,9 +26,9 @@ function teamBlock(t,side,url){
  details.append(create('span','phase-location',upper(t.location)),create('b','phase-name',upper(t.nickname||t.name)),create('span','phase-record'));
  b.append(flank,outline,role,mark(t,url),create('b','phase-team-score'),details);return b;
 }
-function stat(side,t){
+function stat(side,t,league){
  const b=create('div','phase-stat '+side);
- b.style.setProperty('--team',t.color);b.style.setProperty('--accent',edgeColor(t));
+ b.style.setProperty('--team',t.color);b.style.setProperty('--accent',edgeColor(t,league));
  b.append(create('strong','phase-code',upper(t.abbr)),create('b','phase-value'),create('small','phase-stat-label'));return b;
 }
 function networkBar(network,market){
@@ -49,9 +50,9 @@ function createLayer(stage,model,phase,league,logos){
  const venue=create('div','phase-venue');venue.append(create('h2','',upper(model.venue)),create('div','',upper(model.city)));
  const center=create('div','phase-center');center.append(venue,networkBar(model.network,model.networkMarket));
  const scorebar=create('div','phase-scorebar'),mid=create('div','phase-middle');mid.append(create('strong','phase-state'),create('b','phase-clock'),create('small','phase-detail'));
- scorebar.append(stat('away',phase.teams[0]),mid,stat('home',phase.teams[1]));
+ scorebar.append(stat('away',phase.teams[0],league),mid,stat('home',phase.teams[1],league));
  const winner=create('div','phase-winner'),final=create('div','phase-final-message');final.append(create('b','','FINAL'),create('small','phase-final-season'));
- e.append(head,teamBlock(phase.teams[0],'away',logos[model.away.logo]||model.away.logo),teamBlock(phase.teams[1],'home',logos[model.home.logo]||model.home.logo),center,scorebar,final,winner,create('div','phase-review-label'),create('div','phase-retry','LAST REPORTED GAME STATE · FEED RETRYING'));
+ e.append(head,teamBlock(phase.teams[0],'away',logos[model.away.logo]||model.away.logo,league),teamBlock(phase.teams[1],'home',logos[model.home.logo]||model.home.logo,league),center,scorebar,final,winner,create('div','phase-review-label'),create('div','phase-retry','LAST REPORTED GAME STATE · FEED RETRYING'));
  stage.append(e);return e;
 }
 function fitText(node,size,min=17){
@@ -85,7 +86,7 @@ export function drawStadiumPhase(stage,model,phase,league,{fixture=false,logos={
  set(e,'.phase-detail',pre?'SCHEDULED START':live?(phase.possession?upper(phase.possession)+' POSSESSION':periodLabel(phase.period)):'');
  set(e,'.phase-final-season',model.seasonText||'');set(e,'.phase-venue div',upper(final?model.cityFull||model.city:model.city));
  const banner=e.querySelector('.phase-winner');const win=phase.winner===null?null:phase.teams[phase.winner];banner.textContent=win?(upper(win.nickname||win.name)+' WIN'):phase.result||'FINAL';
- banner.style.setProperty('--winner',win?.color||'#26384a');banner.style.setProperty('--winner-accent',win?.accent||'#aac1d5');
+ banner.style.setProperty('--winner',win?.color||'#26384a');banner.style.setProperty('--winner-accent',win?edgeColor(win,league):'#aac1d5');
  e.querySelector('.phase-retry').hidden=true;
  set(e,'.phase-review-label',fixture?'RECORDED / SCHEDULED SNAPSHOT':'');
  fitText(e.querySelector('.phase-venue h2'),final?(league==='NBA'?50:40):70,24);
