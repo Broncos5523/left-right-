@@ -75,7 +75,7 @@ export function drawStadiumPhase(stage,model,phase,league,{fixture=false,logos={
  }
  const delayed=pre&&(phase.delayed||(!fixture&&Number.isFinite(model.startAt)&&Date.now()>=model.startAt));
  set(e,'.phase-state',pre?(delayed?'AWAITING '+(league==='NFL'?'KICKOFF':'TIP-OFF'):'PREGAME / '+(league==='NFL'?'KICKOFF':'TIP-OFF')):live?(phase.breakStatus||'LIVE  ·  '+periodLabel(phase.period)):'FINAL');
- set(e,'.phase-clock',pre?(delayed?'START DELAYED':model.timeText):live?(phase.breakStatus?'—':phase.clock||'—'):'');
+ set(e,'.phase-clock',pre?model.timeText:live?(phase.breakStatus?'—':phase.clock||'—'):'');
  set(e,'.phase-detail',pre?'SCHEDULED START':live?(phase.possession?upper(phase.possession)+' POSSESSION':periodLabel(phase.period)):'');
  set(e,'.phase-final-season',model.seasonText||'');
  const banner=e.querySelector('.phase-winner');banner.textContent=phase.result||'FINAL';const win=phase.winner===null?null:phase.teams[phase.winner];

@@ -1,0 +1,68 @@
+name: Verify full cinematic board staging
+on:
+  push:
+    branches: [nfl-nba-cinematic-redesign-20261228]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  models:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Models and safe rollback
+        run: |
+          fail=0
+          check(){ echo "::group::$*"; "$@" || fail=1; echo "::endgroup::"; }
+          check node test-nfl-field-art.mjs
+          check node test-nfl-phase-data.mjs fixtures/nfl-pre.json fixtures/nfl-final.json
+          check node scripts/test-nfl-cinematic.mjs fixtures/nfl-final.json
+          check node --test nba-review/nba-model.test.mjs
+          check node test-stadium-art-map.mjs
+          check node test-stadium-phase.mjs
+          check node test-phase-router.mjs
+          check node test-cinematic-receiver.mjs
+          check node --test tests/five-board-fx.test.mjs
+          check node --test tests/nfl-nba-cinematic-gateway-upgrade.test.cjs
+          check node --test tests/core-shadow-receiver.test.mjs
+          check node tests/game-day-fx-unit.mjs
+          check node --test tests/nfl-nba-local-gateway.test.cjs
+          exit "$fail"
+  browsers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --no-package-lock playwright@1.56.1 @sparticuz/chromium
+          npx playwright install --with-deps chromium
+      - name: Original entrypoint and fixture browser tests
+        run: |
+          for port in 8902 8903 8904 8877; do
+            python3 -m http.server "$port" --bind 127.0.0.1 > "/tmp/review-$port.log" 2>&1 &
+          done
+          for port in 8902 8903 8904 8877; do
+            for i in {1..20}; do curl -fsS "http://127.0.0.1:$port/" >/dev/null && break; sleep 1; done
+          done
+          fail=0
+          check(){ echo "::group::$*"; "$@" || fail=1; echo "::endgroup::"; }
+          check node test-stadium-browser.cjs
+          check node scripts/test-nfl-cinematic-browser.mjs fixtures/nfl-pre.json fixtures/nfl-final.json
+          check node test-receiver-integration.cjs
+          check node test-swapped-wing.cjs
+          check node nba-review/browser-test.cjs
+          ln -s . left-right-
+          check env TEST_BASE_URL=http://127.0.0.1:8877/left-right- node tests/game-day-fx-browser.mjs
+          exit "$fail"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-cinematic-fixture-captures
+          path: /tmp/combined-*.png

@@ -126,7 +126,21 @@ export function teamStory(data,teamId){
  const plays=own.filter(({p})=>offensiveKind(p)),runs=plays.filter(({p})=>offensiveKind(p)==='rush'),passes=plays.filter(({p})=>offensiveKind(p)!=='rush');
  const statSum=(rows,kind)=>rows.every(({p})=>scrimmageYards(p,offensiveKind(p))!=null)?rows.reduce((a,{p})=>a+scrimmageYards(p,offensiveKind(p)),0):null;
  const rushYds=statSum(runs,false),passYds=statSum(passes,true);
- const moments=rows.filter(({p,owner})=>p.scoringPlay===true||/^Fumble Recovery \(Opponent\)|^Pass Interception Return/i.test(type(p))||n(p.start?.down)===4&&offensiveKind(p)&&id(p.end?.team?.id)!==id(p.start?.team?.id)).map(({p,owner})=>({period:p.period?.number,clock:p.clock?.displayValue,description:p.text,id:id(p.id)})).slice(-4);
+ const isHome=arr(data.header?.competitions?.[0]?.competitors).find(c=>id(c.team?.id)===tid)?.homeAway==='home';
+ let prior=null;const momentRows=[];
+ rows.forEach(({p,owner},index)=>{
+  const ownScore=n(p[isHome?'homeScore':'awayScore']),oppScore=n(p[isHome?'awayScore':'homeScore']),margin=ownScore!=null&&oppScore!=null?ownScore-oppScore:null;
+  const lost=/^Fumble Recovery \(Opponent\)|^Pass Interception Return/i.test(type(p)),turnOnDown=n(p.start?.down)===4&&offensiveKind(p)&&id(p.end?.team?.id)&&id(p.end.team.id)!==id(p.start?.team?.id),score=p.scoringPlay===true;
+  const changed=margin!=null&&prior!=null&&margin*prior<0, tied=margin===0&&prior!=null&&prior!==0;
+  const team=id(p.team?.id||p.start?.team?.id||owner),endTeam=id(p.end?.team?.id);
+  if(!/\bno play\b/i.test(desc(p))&&(score||lost||turnOnDown)){
+   const tag=changed?'LEAD CHANGE':tied?'TIED GAME':lost&&endTeam===tid?'TAKEAWAY':lost&&team===tid&&endTeam&&endTeam!==tid?'GIVEAWAY':turnOnDown?'FOURTH DOWN':score?'SCORING PLAY':'TURNOVER';
+   const rank=(changed||tied?8:0)+(lost||turnOnDown?4:0)+(team===tid||endTeam===tid?2:0)+(n(p.period?.number)===4?1:0);
+   momentRows.push({index,rank,period:p.period?.number,clock:p.clock?.displayValue,description:tag+' · '+p.text,id:id(p.id),ownScore,oppScore});
+  }
+  if(margin!=null)prior=margin;
+ });
+ const moments=momentRows.sort((a,b)=>b.rank-a.rank||b.index-a.index).slice(0,4).sort((a,b)=>a.index-b.index);
  const club=arr(data.header?.competitions?.[0]?.competitors).find(c=>id(c.team?.id)===tid)?.team?.abbreviation;
  const decisions=rows.filter(({p,owner})=>/^Timeout$/i.test(type(p))?!!club&&desc(p).match(/\bby\s+([A-Z0-9]{2,4})\b/i)?.[1]?.toUpperCase()===club.toUpperCase():id(p.start?.team?.id||p.team?.id||owner)===tid&&n(p.start?.down)===4&&offensiveKind(p)).map(({p})=>({period:p.period?.number,clock:p.clock?.displayValue,description:p.text})).slice(-3);
  const downs=[1,2,3,4].map(d=>{const rows=plays.filter(({p})=>n(p.start?.down)===d);return {down:d,run:rows.filter(({p})=>offensiveKind(p)==='rush').length,pass:rows.filter(({p})=>offensiveKind(p)!=='rush').length}});
