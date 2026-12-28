@@ -1,0 +1,58 @@
+name: Verify NFL NBA redesign staging
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'nfl-nba-*.mjs'
+      - 'nfl-nba-*.html'
+      - '*-nfl-nba-integration-review.html'
+      - 'nba-review/**'
+      - 'nfl-field-*'
+      - 'nfl-phase-*'
+      - 'stadium-*-review*.html'
+      - 'stadium-phase-*'
+      - 'test-*.mjs'
+      - 'test-*.cjs'
+      - '.github/workflows/verify-nfl-nba-redesign-review.yml'
+  push:
+    branches: [nfl-nba-board-redesign-review-20261228]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify field/court artwork, phase model and receiver routing
+        run: |
+          node test-nfl-field-art.mjs
+          node test-nfl-phase-data.mjs fixtures/nfl-pre.json fixtures/nfl-final.json
+          node --test nba-review/nba-model.test.mjs
+          node test-stadium-art-map.mjs
+          node test-stadium-phase.mjs
+          node test-phase-router.mjs
+          node --test tests/core-shadow-receiver.test.mjs
+          node tests/game-day-fx-unit.mjs
+      - name: Install browser test tools
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1 @sparticuz/chromium
+          npx playwright install --with-deps chromium
+      - name: Verify review receivers, actual phase children and old Game Day effects
+        run: |
+          for port in 8902 8903 8904 8877; do
+            python3 -m http.server "$port" --bind 127.0.0.1 > "/tmp/review-$port.log" 2>&1 &
+          done
+          for port in 8902 8903 8904 8877; do
+            for i in {1..20}; do curl -fsS "http://127.0.0.1:$port/" >/dev/null && break; sleep 1; done
+          done
+          node test-stadium-browser.cjs
+          node test-receiver-integration.cjs
+          node test-swapped-wing.cjs
+          node nba-review/browser-test.cjs
+          ln -s . left-right-
+          TEST_BASE_URL=http://127.0.0.1:8877/left-right- node tests/game-day-fx-browser.mjs
