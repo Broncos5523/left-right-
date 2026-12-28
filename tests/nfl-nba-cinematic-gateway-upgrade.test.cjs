@@ -118,3 +118,29 @@ test('receiver keeps direct child, accepts delayed pregame, transitions monotoni
  context.location.search='?boardRelease=legacy';a={mode:'sports',league:'NBA',event:'401909098'};elapsed+=14000;timers.shift()();await flush();await flush();
  assert.match(frame.src,/virtual-playing-surface-review-v2/);
 });
+
+test('bootstrap uses shared journal, lowercase league, local fallback, one adapter per assignment and no old engine on active NFL/NBA',async()=>{
+ const source=fs.readFileSync(path.join(__dirname,'../cinematic-gateway-fx-bootstrap.mjs'),'utf8').replace(/^import .*;\r?\n/gm,'');
+ const listeners=new Map(),instances=[],routes=[],requests=[];
+ let a={mode:'sports',league:'NFL',event:'401873142',fx:{touchdownFX:{enabled:true},liveSync:4}};
+ const ctx={URLSearchParams,location:{search:''},document:{body:{}},Event:class{constructor(type){this.type=type;}},ManCaveCinematicAssignment:a,ManCaveSharedSports:{journal(){}},ManCaveSync:{managed:true,delay:5},
+ cinematicBranding:{},nbaRecord:{points:100},addEventListener(n,cb){listeners.set(n,cb)},dispatchEvent(e){if(e.type!=='mancave-td-config')listeners.get(e.type)?.(e)},
+ ManCaveGatewayRouteSnapshot(a,d){routes.push({a,d})},fetch:async(url,opts)=>{requests.push({url,opts});return {ok:true,json:async()=>({header:{id:'401873142'}})}},
+ createFiveBoardFX(options){const instance={options,ops:null,disposed:0,startJournal(ops){this.ops=ops},dispose(){this.disposed++}};instances.push(instance);return instance}
+ };
+ vm.runInNewContext(source,ctx);
+ assert.equal(instances.length,1);assert.equal(instances[0].options.league,'nfl');assert.equal(instances[0].options.role,'top-right');
+ assert.equal(instances[0].options.delaySeconds(),5);assert.equal(instances[0].options.config.enabled(),true);
+ assert.equal(ctx.ManCaveCinematicReady,true);assert.equal(ctx.ManCaveTDConfig.enabled,false);
+ assert.equal(instances[0].ops.shared,ctx.ManCaveSharedSports);
+ await instances[0].ops.fallbackRead();assert.equal(requests[0].url,'/summary?league=NFL&event=401873142');
+ instances[0].ops.onSnapshot({header:{id:a.event}},{});assert.equal(routes.length,1);
+ ctx.ManCaveCinematicAssignment={...a,fx:{touchdownFX:{enabled:false},liveSync:4}};listeners.get('mancave-cinematic-assignment')();
+ assert.equal(instances.length,1);assert.equal(instances[0].options.config.enabled(),false);
+ ctx.ManCaveCinematicAssignment={mode:'sports',league:'NBA',event:'401909098',fx:{touchdownFX:{enabled:true}}};listeners.get('mancave-cinematic-assignment')();
+ assert.equal(instances[0].disposed,1);assert.equal(instances[1].options.league,'nba');assert.equal(instances[1].options.verifiedLeagueRecord,100);
+ instances[0].ops.onSnapshot({header:{id:a.event}},{});assert.equal(routes.length,1); // stale callback
+ ctx.ManCaveCinematicAssignment={mode:'sports',league:'CFB',event:'401873143',fx:{touchdownFX:{enabled:true}}};listeners.get('mancave-cinematic-assignment')();
+ assert.equal(instances[1].disposed,1);assert.equal(ctx.ManCaveCinematicReady,false);assert.equal(ctx.ManCaveTDConfig.enabled,true);
+ listeners.get('pagehide')();
+});
