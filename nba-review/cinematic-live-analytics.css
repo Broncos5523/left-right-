@@ -1,0 +1,21 @@
+/* NBA-only styling. The original A2 six-grid positions and model are unchanged. */
+html,body,.frame,.board{background:#000!important}
+.board .panel{border-radius:0!important;border-color:#425d6c!important;background:linear-gradient(120deg,#101620,#061015)!important;background:linear-gradient(120deg,color-mix(in srgb,var(--away,#a02e44),#071019 93%),color-mix(in srgb,var(--home,#008348),#071019 91%))!important;clip-path:polygon(0 0,97.7% 0,100% 3.1%,100% 100%,0 100%);position:relative;box-shadow:none!important}
+.board .panel:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--away,#d87779) 0 34%,#67808e 34% 68%,var(--home,#7dddaf) 68%);pointer-events:none;z-index:2}
+.board .panel-title{font-family:'Roboto Condensed','Arial Narrow',Arial,sans-serif;font-style:italic;font-weight:900;border-left:7px solid var(--away,#eea08c);padding-left:10px;border-bottom:1px solid #5d7580;border-radius:0;color:#fff}
+.board .v2row,.board .zones2>div,.board .speed,.board .lineupTeam,.board .face img{background:#0e202c!important;border-radius:0}
+.board .v2row.factor2{background:#0e202c!important}
+.board .speed,.board .lineupDial{border:1px solid #405e6b;border-radius:0}
+.board .lineupTeam{box-shadow:none!important}
+.board .v2row label,.board .recentLabel,.board .sixNote,.board .lineupMetric span{font-family:'Roboto Condensed','Arial Narrow',Arial,sans-serif;font-style:italic;color:#bfd2dc}
+.board .speed h3,.board .moment2 label{font-style:italic;color:#bfd2dc}
+#board>.mc-broadcast[data-league="NBA"]>.match{width:1120px!important;max-width:calc(100% - 680px)!important;grid-template-columns:76px 144px minmax(0,1fr) 144px 76px!important;gap:4px!important;height:92px!important;left:49.4%!important}
+#board>.mc-broadcast[data-league="NBA"]>.match>img{width:76px!important;height:76px!important}
+#board>.mc-broadcast[data-league="NBA"] .mc-nba-score{display:flex;align-items:center;gap:12px;justify-content:space-between;height:100%;padding:0 5px}
+#board>.mc-broadcast[data-league="NBA"] .mc-nba-score b{font-size:56px;line-height:1;font-family:'Roboto Condensed','Arial Narrow',Arial,sans-serif;font-weight:900;color:white}
+#board>.mc-broadcast[data-league="NBA"] .mc-nba-score small{font-size:22px;font-style:italic;font-weight:900}
+#board>.mc-broadcast[data-league="NBA"].mc-has-win-probability::before{width:490px!important;left:49.4%!important}
+#board>.mc-broadcast[data-league="NBA"]>#wp2{left:auto!important;right:10px!important;transform:none!important;bottom:8px!important;width:330px!important;max-width:330px!important}
+#board>.mc-broadcast[data-league="NBA"]>#meta[hidden]{right:12px!important;top:8px!important;transform:none!important;width:330px!important;max-width:330px!important;font-size:22px!important;font-style:italic;font-weight:900}
+#board>.mc-broadcast[data-league="NBA"]>#meta small{font-size:12px!important}
+#board>.mc-broadcast[data-league="NBA"]>.league-slot{display:none!important}
