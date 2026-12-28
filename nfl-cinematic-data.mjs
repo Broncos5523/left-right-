@@ -108,19 +108,50 @@ export function periodBreak(data){
 export function currentDriveStats(d){if(!d)return {plays:null,yards:null,time:null};return {plays:n(d.offensivePlays)??(Array.isArray(d.plays)?d.plays.filter(p=>offensiveKind(p)).length:null),yards:n(d.yards),time:d.timeElapsed?.displayValue??null};}
 export function reportedPlayActor(p,data,teams){
  const kind=offensiveKind(p),tid=id(p.start?.team?.id||p.team?.id||''),side=teams.findIndex(t=>t.id===tid);
- if(side<0||!kind)return [];
- const a=resolveActor(p,data,tid,kind);if(!a)return [];
- return [{id:id(a.id),name:a.displayName||a.fullName,headshot:a.headshot?.href||'',side,jersey:a.jersey||'',role:kind==='sack'?'QUARTERBACK':kind==='incomplete'?'PASSER':'PASSER'}]
+ if(side<0)return [];
+ const rs=roster(data,tid),lookup=token=>{const hits=rs.filter(a=>alias(a).some(v=>v.toLowerCase()===String(token||'').toLowerCase()));return hits.length===1?hits[0]:null};
+ const rows=[],add=(a,role)=>{if(a&& !rows.some(x=>x.id===id(a.id)))rows.push({id:id(a.id),name:a.displayName||a.fullName,headshot:a.headshot?.href||'',side,jersey:a.jersey||'',role});};
+ if(['pass','incomplete','interception','sack'].includes(kind)){
+  add(resolveActor(p,data,tid,kind),kind==='sack'?'QUARTERBACK':'PASSER');
+  if(kind!=='sack'){const receiver=desc(p).match(/\b(?:intended for|to)\s+([A-Z]\.[A-Za-z'-]+)\b/i)?.[1];add(lookup(receiver),kind==='pass'?'RECEIVER':'INTENDED TARGET')}
+ }else if(kind==='rush'||/^(Field Goal|Punt|Kickoff)/i.test(type(p))){
+  const d=desc(p).replace(/^\s*(?:\([^)]*\)\s*)*/,'').replace(/^[^.]+reported in as eligible\.\s*/i,'');
+  const token=d.match(/^([A-Z]\.[A-Za-z'-]+)\s+(?:left|right|up|scrambles?|kneels?|rushes?|punts?|kicks?|(?:\d+\s+yard\s+field goal)|field goal)\b/i)?.[1];
+  add(lookup(token),kind==='rush'?'BALL CARRIER':'KICKER / PUNTER');
+ }
+ return rows;
 }
 export function teamStory(data,teamId){
  const tid=id(teamId),rows=playRows(data),own=rows.filter(({p,owner})=>id(p.start?.team?.id||p.team?.id||owner)===tid);
  const plays=own.filter(({p})=>offensiveKind(p)),runs=plays.filter(({p})=>offensiveKind(p)==='rush'),passes=plays.filter(({p})=>offensiveKind(p)!=='rush');
- const statSum=(rows,kind)=>rows.every(({p})=>n(p.statYardage)!=null)?rows.reduce((a,{p})=>a+((kind&&(offensiveKind(p)==='incomplete'||offensiveKind(p)==='interception'))?0:n(p.statYardage)),0):null;
+ const statSum=(rows,kind)=>rows.every(({p})=>scrimmageYards(p,offensiveKind(p))!=null)?rows.reduce((a,{p})=>a+scrimmageYards(p,offensiveKind(p)),0):null;
  const rushYds=statSum(runs,false),passYds=statSum(passes,true);
  const moments=rows.filter(({p,owner})=>p.scoringPlay===true||/^Fumble Recovery \(Opponent\)|^Pass Interception Return/i.test(type(p))||n(p.start?.down)===4&&offensiveKind(p)&&id(p.end?.team?.id)!==id(p.start?.team?.id)).map(({p,owner})=>({period:p.period?.number,clock:p.clock?.displayValue,description:p.text,id:id(p.id)})).slice(-4);
- const decisions=own.filter(({p})=>/^Timeout$/i.test(type(p))||n(p.start?.down)===4&&offensiveKind(p)).map(({p})=>({period:p.period?.number,clock:p.clock?.displayValue,description:p.text})).slice(-3);
+ const club=arr(data.header?.competitions?.[0]?.competitors).find(c=>id(c.team?.id)===tid)?.team?.abbreviation;
+ const decisions=rows.filter(({p,owner})=>/^Timeout$/i.test(type(p))?!!club&&desc(p).match(/\bby\s+([A-Z0-9]{2,4})\b/i)?.[1]?.toUpperCase()===club.toUpperCase():id(p.start?.team?.id||p.team?.id||owner)===tid&&n(p.start?.down)===4&&offensiveKind(p)).map(({p})=>({period:p.period?.number,clock:p.clock?.displayValue,description:p.text})).slice(-3);
  const downs=[1,2,3,4].map(d=>{const rows=plays.filter(({p})=>n(p.start?.down)===d);return {down:d,run:rows.filter(({p})=>offensiveKind(p)==='rush').length,pass:rows.filter(({p})=>offensiveKind(p)!=='rush').length}});
  const dr=reportedDriveRows(data).filter(d=>id(d.team?.id)===tid);
  const finished=dr.filter(d=>d.result&&n(d.offensivePlays)>0),scoring=finished.filter(d=>/^(TD|FG)$/i.test(d.result));
- return {plays:plays.length,runs:runs.length,passes:passes.length,rushYds,passYds,moments,decisions,downs,explosive:plays.filter(({p})=>['pass','rush'].includes(offensiveKind(p))&&(n(p.statYardage)??-1)>=20).length,drives:finished.length,scoringDrives:scoring.length};
+ return {pointsOffTurnovers:turnoverPoints(data,tid),plays:plays.length,runs:runs.length,passes:passes.length,rushYds,passYds,moments,decisions,downs,explosive:plays.filter(({p})=>['pass','rush'].includes(offensiveKind(p))).some(({p})=>scrimmageYards(p,offensiveKind(p))==null)?null:plays.filter(({p})=>['pass','rush'].includes(offensiveKind(p))&&(scrimmageYards(p,offensiveKind(p))??-1)>=20).length,drives:finished.length,scoringDrives:scoring.length};
+}
+function turnoverPoints(data,tid){
+ const c=data?.header?.competitions?.[0],cs=arr(c?.competitors),team=cs.find(x=>id(x.team?.id)===tid),opp=cs.find(x=>id(x.team?.id)!==tid);
+ if(!team||!opp||c.status?.type?.completed!==true)return null;
+ const reported=arr(arr(data.boxscore?.teams).find(x=>id(x.team?.id)===id(opp.team.id))?.statistics).find(x=>x.name==='turnovers');
+ const expected=n(reported?.displayValue);if(expected==null)return null;
+ const ds=reportedDriveRows(data),scoreKey=team.homeAway==='home'?'homeScore':'awayScore';let count=0,total=0;
+ for(let i=0;i<ds.length;i++)for(const p of arr(ds[i].plays)){
+  if(/\bno play\b/i.test(desc(p)))continue;
+  if(!/^Pass Interception Return|^Fumble Recovery \(Opponent\)$/i.test(type(p)))continue;
+  const k=offensiveKind(p),special=!k&&/\bpunt[s]?\b|kickoff/i.test(desc(p)),owner=id(p.start?.team?.id||ds[i].team?.id),receiver=id(p.end?.team?.id);
+  if(receiver!==tid||(!special&&owner===tid))continue;
+  count++;
+  if(p.scoringPlay===true)continue; // Return touchdown isn't points on an ensuing offensive drive.
+  const next=ds.slice(i+1).find(d=>n(d.offensivePlays)>0);
+  if(!next||id(next.team?.id)!==tid)continue;
+  if(!/^(TD|FG)$/i.test(next.result||''))continue;
+  const before=n(p[scoreKey]),after=n(arr(next.plays).at(-1)?.[scoreKey]);
+  if(before==null||after==null||after<before||after-before>8)return null;total+=after-before;
+ }
+ return count===expected?total:null;
 }
