@@ -1,0 +1,36 @@
+/* Opt-in NBA venue presentation. Full-height five-player layout; native takeovers remain above it. */
+.nba-arena-backdrop,.arena-game-state,.arena-lineup-state,.arena-review-label{display:none}
+html.nba-arena-wing,html.nba-arena-wing body{width:100%;height:100%;overflow:hidden;background:#080b10}
+html.nba-arena-wing body{position:relative}
+html.nba-arena-wing .nba-arena-backdrop{display:block;position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:0;pointer-events:none}
+html.nba-arena-wing body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#000c 0%,#000b 18%,#0009 35%,#0008 100%)}
+html.nba-arena-wing #app{position:relative;z-index:2;display:flex;flex-direction:column;width:100%;max-width:none;height:100%;min-height:100%;margin:0;padding:2vh 4.2vw 1.5vh;background:transparent;overflow:hidden;color:#fff;text-shadow:0 1px 3px #000}
+html.nba-arena-wing .header{display:grid;grid-template-columns:30% 26% 44%;align-items:center;gap:0;flex:0 0 14vh;height:14vh;min-height:0;padding:0 0 .7vh;border:0;background:none}
+html.nba-arena-wing .header.right-side{grid-template-columns:44% 26% 30%}
+html.nba-arena-wing .header .score{grid-column:3;grid-row:1;justify-self:center;align-self:center;text-align:center;font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:clamp(70px,15vh,220px);font-weight:900;letter-spacing:-.05em;line-height:.95;padding:0;white-space:nowrap}
+html.nba-arena-wing .header .score.triple{font-size:clamp(60px,12vh,180px)}
+html.nba-arena-wing .header.right-side .score{grid-column:1;justify-self:center;text-align:center;padding:0}
+html.nba-arena-wing .header .team,html.nba-arena-wing .header.right-side .team{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:center;gap:.3vh;padding:0;margin:0;min-width:0}
+html.nba-arena-wing .team-abbr{font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:clamp(35px,6.5vh,94px);letter-spacing:-.03em;line-height:1}
+html.nba-arena-wing .side-label{font-size:clamp(11px,1.5vh,22px);letter-spacing:.16em;color:#fff}
+html.nba-arena-wing .team-record{font-size:clamp(12px,1.7vh,25px);color:#fff}
+html.nba-arena-wing .header .logo-group{grid-column:1;grid-row:1;justify-self:center;display:flex;align-items:center;width:100%;min-width:0;max-width:none;gap:0}
+html.nba-arena-wing .header.right-side .logo-group{grid-column:3;justify-self:center}
+html.nba-arena-wing .logo-wrap{height:12vh;min-height:0}
+html.nba-arena-wing .header .logo-group .logo{width:100%;height:12vh;max-width:none;object-fit:contain;filter:drop-shadow(0 2px 2px #000)}
+html.nba-arena-wing .arena-game-state{display:flex;align-items:center;justify-content:center;flex:0 0 3vh;min-height:0;font-size:clamp(10px,1.45vh,21px);font-weight:800;letter-spacing:.04em;white-space:nowrap}
+html.nba-arena-wing .arena-game-state[hidden]{display:none!important}
+html.nba-arena-wing .band{display:flex;align-items:center;justify-content:center;flex:0 0 4.8vh;min-height:0;margin:.5vh 0 .3vh;padding:0 .5vw;border-top:1px solid var(--accent);border-bottom:1px solid var(--accent);font-size:clamp(18px,3.2vh,46px)!important;letter-spacing:-.02em;line-height:1.05;background:linear-gradient(90deg,transparent,var(--arena-band,#ffffff20),transparent);box-shadow:0 -1px 0 #ffffff50,0 1px 0 #ffffff50}
+html.nba-arena-wing .arena-lineup-state{display:flex;align-items:center;justify-content:center;flex:0 0 2.7vh;font-size:clamp(11px,1.55vh,22px);font-weight:900;font-style:italic;letter-spacing:.08em}
+html.nba-arena-wing #app .row{flex:1 1 0;min-height:0;height:auto;display:grid;grid-template-columns:30% 30% 40%;gap:0;align-items:center;border-bottom:1px solid #e5e5e5b0;background:linear-gradient(90deg,#00000005,#00000025 30%,#00000045 65%,#00000020);overflow:hidden}
+html.nba-arena-wing .portrait{height:100%;min-height:0;display:flex;align-items:flex-end;justify-content:center;font-size:clamp(9px,1.1vh,16px)}
+html.nba-arena-wing .portrait img{height:100%!important;max-height:100%!important;width:100%;max-width:100%!important;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 1px 2px #000)}
+html.nba-arena-wing .player{font-family:'Arial Narrow',Arial,sans-serif;font-size:clamp(13px,2.2vh,32px)!important;font-weight:900;line-height:1.08;letter-spacing:-.045em;padding:0 1vw 0 .5vw;overflow-wrap:normal;word-break:normal}
+html.nba-arena-wing .wing-foul,html.nba-arena-wing .wing-state{font-size:clamp(10px,1.4vh,20px);margin-top:.6vh}
+html.nba-arena-wing .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7vw;min-width:0;border-left:2px solid var(--accent);padding-left:1vw;text-align:center}
+html.nba-arena-wing .stats>div{min-width:0}
+html.nba-arena-wing .stats small{font-size:clamp(10px,1.45vh,21px);line-height:1.3;color:#fff;font-weight:700;white-space:nowrap}
+html.nba-arena-wing .stats b{font-size:clamp(21px,3.6vh,52px);line-height:1.2;letter-spacing:-.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+html.nba-arena-wing .arena-review-label{display:block;position:fixed;z-index:4;bottom:.2vh;left:0;right:0;text-align:center;font:700 clamp(8px,1vh,14px) Arial;letter-spacing:.08em;text-shadow:0 1px 4px #000;pointer-events:none}
+html.nba-arena-wing .arena-review-label:empty{display:none}
+@media(prefers-reduced-motion:reduce){html.nba-arena-wing *{animation:none!important;transition:none!important}}
