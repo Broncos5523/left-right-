@@ -4,6 +4,13 @@
  const q=new URLSearchParams(location.search);
  if(q.get('sport')!=='nba'||q.get('wingArt')!=='arena-v1')return;
  const app=document.getElementById('app');if(!app)return;
+ // Load neon only inside this already-opted-in sport-specific presentation adapter.
+ const neonEnabled=q.get('neonWing')!=='0';
+ if(neonEnabled){
+  const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href='./wing-neon-theme.css?v=1';document.head.append(sheet);
+  const script=document.createElement('script');script.src='./wing-neon-theme.js?v=1';script.onload=()=>refresh();document.head.append(script);
+ }
+
  const aliases={GS:'GSW',SA:'SAS',NY:'NYK',NO:'NOP',BRK:'BKN',PHO:'PHX',UTAH:'UTA',WSH:'WAS'};
  const names={atlantahawks:'ATL',bostonceltics:'BOS',brooklynnets:'BKN',charlottehornets:'CHA',chicagobulls:'CHI',clevelandcavaliers:'CLE',dallasmavericks:'DAL',denvernuggets:'DEN',detroitpistons:'DET',goldenstatewarriors:'GSW',houstonrockets:'HOU',indianapacers:'IND',laclippers:'LAC',losangelesclippers:'LAC',losangeleslakers:'LAL',memphisgrizzlies:'MEM',miamiheat:'MIA',milwaukeebucks:'MIL',minnesotatimberwolves:'MIN',neworleanspelicans:'NOP',newyorkknicks:'NYK',oklahomacitythunder:'OKC',orlandomagic:'ORL',philadelphia76ers:'PHI',phoenixsuns:'PHX',portlandtrailblazers:'POR',sacramentokings:'SAC',sanantoniospurs:'SAS',torontoraptors:'TOR',utahjazz:'UTA',washingtonwizards:'WAS'};
  const norm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -25,6 +32,7 @@
   const preview=q.get('arenaPreview')==='1';
   const active=!!key&&loaded===key&&failed!==key&&(state==='in'||preview);
   document.documentElement.classList.toggle('nba-arena-wing',active);
+  if(neonEnabled&&key)globalThis.ManCaveWingNeon?.apply(document.documentElement,'nba',{abbr:key});
   const side=(latest?.boxscore?.players||[]).find(x=>String(x.team?.id)===String(match?.team?.id));
   const people=(side?.statistics||[]).flatMap(x=>(x.athletes||[]).filter(a=>!a.didNotPlay&&!a.athlete?.didNotPlay));
   const five=people.filter(a=>a.active===true||a.athlete?.active===true).length===5;

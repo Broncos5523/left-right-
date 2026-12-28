@@ -4,6 +4,13 @@
  const q=new URLSearchParams(location.search);
  if(q.get('sport')!=='nfl'||q.get('wingArt')!=='stadium-v1')return;
  const app=document.getElementById('app');if(!app)return;
+ // Load neon only inside this already-opted-in sport-specific presentation adapter.
+ const neonEnabled=q.get('neonWing')!=='0';
+ if(neonEnabled){
+  const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href='./wing-neon-theme.css?v=1';document.head.append(sheet);
+  const script=document.createElement('script');script.src='./wing-neon-theme.js?v=1';script.onload=()=>update();document.head.append(script);
+ }
+
  const codeAliases={WSH:'WAS',JAC:'JAX',LA:'LAR',OAK:'LV',SD:'LAC',STL:'LAR'};
  const names={'arizonacardinals':'ARI','atlantafalcons':'ATL','baltimoreravens':'BAL','buffalobills':'BUF','carolinapanthers':'CAR','chicagobears':'CHI','cincinnatibengals':'CIN','clevelandbrowns':'CLE','dallascowboys':'DAL','denverbroncos':'DEN','detroitlions':'DET','greenbaypackers':'GB','houstontexans':'HOU','indianapoliscolts':'IND','jacksonvillejaguars':'JAX','kansascitychiefs':'KC','lasvegasraiders':'LV','losangeleschargers':'LAC','losangelesrams':'LAR','miamidolphins':'MIA','minnesotavikings':'MIN','newenglandpatriots':'NE','neworleanssaints':'NO','newyorkgiants':'NYG','newyorkjets':'NYJ','philadelphiaeagles':'PHI','pittsburghsteelers':'PIT','sanfrancisco49ers':'SF','seattleseahawks':'SEA','tampabaybuccaneers':'TB','tennesseetitans':'TEN','washingtoncommanders':'WAS'};
  const norm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -28,6 +35,7 @@
   // Never substitute this live design for separately approved pre/postgame layouts.
   const enabled=!!club&&loaded===club&&failed!==club&&(isLive||preview);
   active(enabled);
+  if(neonEnabled&&club)globalThis.ManCaveWingNeon?.apply(document.documentElement,'nfl',{abbr:club});
   role.textContent=state.mode==='offense'?'OFFENSE':state.mode==='defense'?'DEFENSE':'POSSESSION PENDING';
   review.textContent=preview?'DESIGN REVIEW • '+(state.state==='post'?'FINAL GAME DATA':state.state==='pre'?'PREGAME DATA':'GAME DATA'):'';
   const indicators=app.querySelector('.nfl-indicators');
