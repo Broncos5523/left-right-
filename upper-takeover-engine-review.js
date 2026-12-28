@@ -11,6 +11,7 @@ let lastPollAt=0,lastSuccessAt=0,lastDetected='',lastFailure='',transport='poll'
 function identify(href){
  if(g.ManCaveStaticScene||!g.ManCaveUpperGame)return null;
  const selected=g.ManCaveUpperGame;
+ if(selected.league==='nfl'&&g.ManCaveFiveBoardFXActive?.league==='nfl'&&g.ManCaveFiveBoardFXActive?.event===String(selected.event))return null;
  if(href){try{const u=new URL(href,location.href);if(u.origin!==location.origin||u.href!==frame.src)return null}catch{return null}}
  return ['nfl','cfb','nhl'].includes(selected.league)?selected:null;
 }

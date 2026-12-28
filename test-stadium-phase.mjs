@@ -8,9 +8,11 @@ assert.throws(()=>stadiumPhase(n,'00000','NBA'));assert.throws(()=>stadiumPhase(
 const clone=()=>structuredClone(f);
 let x=clone();x.header.competitions[0].competitors[0].score=null;assert.equal(stadiumPhase(x,'401873142','NFL').phase,'matchup');
 x=clone();x.header.competitions[0].status.type={state:'post',name:'STATUS_CANCELED',completed:true};assert.equal(stadiumPhase(x,'401873142','NFL').phase,'matchup');
-x=clone();x.header.competitions[0].status.type={state:'in',name:'STATUS_IN_PROGRESS',completed:false};assert.equal(stadiumPhase(x,'401873142','NFL').phase,'matchup');
+x=clone();x.header.competitions[0].status.type={state:'in',name:'STATUS_IN_PROGRESS',completed:false};assert.equal(stadiumPhase(x,'401873142','NFL').phase,'live');
+x.header.competitions[0].status.period=4;x.header.competitions[0].status.displayClock='10:40';x.situation={possession:'7'};let live=stadiumPhase(x,'401873142','NFL');assert.equal(live.period,4);assert.equal(live.clock,'10:40');assert.equal(live.possession,'Denver Broncos');
+x.header.competitions[0].status.displayClock='garbage';assert.equal(stadiumPhase(x,'401873142','NFL').clock,null);
 x=clone();for(const t of x.header.competitions[0].competitors){t.score='20';t.winner=false}assert.equal(stadiumPhase(x,'401873142','NFL').result,'TIE GAME');
 x=clone();for(const t of x.header.competitions[0].competitors)t.winner=t.homeAway==='home';assert.equal(stadiumPhase(x,'401873142','NFL').winner,null);
 x=clone();delete x.header.competitions[0].competitors[0].record;assert.equal(stadiumPhase(x,'401873142','NFL').teams[1].record,null);
 x=clone();x.header.competitions[0].competitors[0].team.color='bad<script>';assert.equal(stadiumPhase(x,'401873142','NFL').teams[1].color,'#26384a');
-console.log('15 assertions passed: final home/away, pregame, missing, cancellation, live, tie, contradictory winner, record, wrong event, invalid color');
+console.log('19 assertions passed: final home/away, pregame, missing, cancellation, live, tie, contradictory winner, record, wrong event, invalid color');
