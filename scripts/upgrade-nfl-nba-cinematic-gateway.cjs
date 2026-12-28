@@ -227,13 +227,13 @@ function atomic(file,bytes,mode){
 }
 // Termux/Android may deny /proc/<pid>/exe even when the same UID can
 // read cmdline, cwd, stat and environ. The previous V1 installer launches
-// process.execPath with exactly one absolute gateway script argument.
+// process.execPath with the gateway script argument; Termux may include a Node option or a script argument.
 // Only accept that exact executable path as the fallback; all other
 // proc identity, script path, source, pointer and health gates remain.
 function recognizeGatewayProcess(pid,file,{readFile=fs.readFileSync,readLink=fs.readlinkSync,realPath=fs.realpathSync,stat=fs.statSync,execPath=process.execPath,uid=process.getuid?.()}={}){
  try{
   const root='/proc/'+pid,args=readFile(root+'/cmdline','utf8').split('\0').filter(Boolean);
-  if(args.length!==2||!/^node(?:js)?$/.test(path.basename(args[0]))||!/^\d+$/.test(String(pid)))return null;
+  if(args.length<2||args.length>32||!/^node(?:js)?$/.test(path.basename(args[0]))||!/^\d+$/.test(String(pid)))return null;
   if(uid==null)return null;
   if(stat(root).uid!==uid){
    // Some Android kernels label the /proc directory root-owned even when
@@ -242,7 +242,19 @@ function recognizeGatewayProcess(pid,file,{readFile=fs.readFileSync,readLink=fs.
    if(!match||Number(match[1])!==uid||Number(match[2])!==uid)return null;
   }
   const cwd=readLink(root+'/cwd');
-  if(realPath(path.resolve(cwd,args[1]))!==realPath(file))return null;
+  // Resolve the actual script Node is executing, rather than merely
+  // searching its command line for a gateway filename. A single -- is
+  // a valid delimiter, normal non-code-loading runtime options can
+  // precede the script, and args after the script are passed to the
+  // gateway rather than executed by Node. Preserve all exact args.
+  let scriptIndex=1;
+  const harmless=/^--(?:no-warnings|trace-warnings|trace-deprecation|no-deprecation|enable-source-maps|disable-warning=DEP[0-9]+|max[-_]old[-_]space[-_]size=[0-9]+)$/;
+  while(scriptIndex<args.length&&harmless.test(args[scriptIndex]))scriptIndex++;
+  if(args[scriptIndex]==='--')scriptIndex++;
+  if(scriptIndex>=args.length||args[scriptIndex].startsWith('-')||realPath(path.resolve(cwd,args[scriptIndex]))!==realPath(file))return null;
+  // Never mistake an argument to a different program for this server.
+  // Fail closed on additional instances of the gateway script token.
+  if(args.slice(scriptIndex+1).some(arg=>path.basename(arg)==='gateway-corrected.cjs'))return null;
   let exe;
   try{exe=readLink(root+'/exe');}
   catch(e){
@@ -275,7 +287,7 @@ function makeSystemIO({home=os.homedir()}={}){
     const args=fs.readFileSync(p+'/cmdline','utf8').split('\0').filter(Boolean);
     if(!args.slice(1).some(x=>path.basename(x)==='gateway-corrected.cjs'))continue;
     const probe=(fn)=>{try{fn();return 'ok'}catch(e){return e?.code||'unavailable'}};
-    candidates.push('pid '+n+' argc '+args.length+' cwd '+probe(()=>fs.readlinkSync(p+'/cwd'))+' exe '+probe(()=>fs.readlinkSync(p+'/exe'))+' stat '+probe(()=>fs.readFileSync(p+'/stat'))+' env '+probe(()=>fs.readFileSync(p+'/environ')));
+    candidates.push('pid '+n+' argc '+args.length+' layout '+args.map(x=>/^node(?:js)?$/.test(path.basename(x))?'node':path.basename(x)==='gateway-corrected.cjs'?'gateway':x==='--'?'delimiter':x.startsWith('-')?'option':'argument').join(',')+' cwd '+probe(()=>fs.readlinkSync(p+'/cwd'))+' exe '+probe(()=>fs.readlinkSync(p+'/exe'))+' stat '+probe(()=>fs.readFileSync(p+'/stat'))+' env '+probe(()=>fs.readFileSync(p+'/environ')));
    }catch{}
   }
   throw Error('Expected exactly one recognized running gateway process ('+list.length+' recognized; '+(candidates.join('; ')||'no gateway script process visible')+')');

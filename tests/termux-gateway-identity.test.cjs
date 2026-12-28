@@ -13,13 +13,18 @@ test('Termux restriction: same UID, exact V1 launcher path, script, PID start ti
  assert.equal(recognizeGatewayProcess(1234,name,fake({err:null})).exe,exe);assert.equal(recognizeGatewayProcess(1234,name,fake({owner:0,statusOwner:uid})).exe,exe);
 });
 test('do not accept wrong process, UID, script, extra args, ambiguous executable or invalid PID birth token',()=>{
- for(const o of [{owner:10216},{args:['node',name]},{args:[exe,name,'--unverified']},{args:[exe,'/tmp/gateway-corrected.cjs']},{args:['/other/node',name]},{err:'EIO'},{started:'bad'},{err:null,actualExe:'/other/node'}]){
+ for(const o of [{owner:10216},{args:['node',name]},{args:[exe,'-e',name]}, {args:[exe,'--require',name]}, {args:[exe,'/tmp/other-script.js',name]}, {args:[exe,name,name]},{args:[exe,'/tmp/gateway-corrected.cjs']},{args:['/other/node',name]},{err:'EIO'},{started:'bad'},{err:null,actualExe:'/other/node'}]){
   assert.equal(recognizeGatewayProcess(1234,name,fake(o)),null,JSON.stringify(o));
+ }
+});
+test('Termux argc=3: exact script after a non-loading node option or delimiter, or script argument, with original args retained',()=>{
+ for(const args of [[exe,name,'--legacy'],[exe,'--',name],[exe,'--no-warnings',name],[exe,'--enable-source-maps',name],[exe,'--max-old-space-size=512',name]]){
+  const p=recognizeGatewayProcess(1234,name,fake({args,err:null}));assert.deepEqual(p?.args,args);
  }
 });
 test('recognize a real same-UID child by exact script and start identity, including emulated Android EACCES',async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'mancave-identity-'));const file=path.join(dir,'gateway-corrected.cjs');fs.writeFileSync(file,'setTimeout(()=>{},30000);');
- const child=cp.spawn(process.execPath,[file],{cwd:dir,env:{...process.env,UPPER_TV_INTEGRATED:'1'},stdio:'ignore'});
+ const child=cp.spawn(process.execPath,['--no-warnings',file],{cwd:dir,env:{...process.env,UPPER_TV_INTEGRATED:'1'},stdio:'ignore'});
  try{
   await new Promise(r=>setTimeout(r,100));const p=recognizeGatewayProcess(child.pid,file);assert.ok(p);assert.equal(p.pid,child.pid);assert.equal(p.env.UPPER_TV_INTEGRATED,'1');
   const q=recognizeGatewayProcess(child.pid,file,{readLink:x=>{if(x.endsWith('/exe'))throw Object.assign(Error('Android'),{code:'EACCES'});return fs.readlinkSync(x)}});assert.equal(q.identity,p.identity);
