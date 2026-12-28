@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {makeCinematicFollower} from './cinematic-receiver.mjs';
+const g={ManCaveSyncSeconds:0,ManCaveTDConfig:{enabled:true,delay:5},dispatchEvent(){}};
+const running=[],reported=[],loaded=[];let cancelled=0;
+const fake=()=>({load:s=>loaded.push(s),cancel:()=>cancelled++,report:s=>reported.push(s)});
+const loadFX=async()=>({createFiveBoardFX:o=>{
+ const data={o,closed:false,stopped:false};running.push(data);
+ return {startJournal(args){data.args=args;return ()=>{data.stopped=true}},dispose(){data.closed=true},getState(){return {ready:true}}};
+}});
+const flush=async()=>{for(let i=0;i<5;i++)await Promise.resolve()};
+const r=makeCinematicFollower({apply(){},global:g,mount:{},loadFX,legacyFollower:fake,params:new URLSearchParams('')});
+const nfl={league:'NFL',event:'401873142',screen:'left-wing',team:'DEN',baseUrl:'old'};
+r.load(nfl);await flush();assert.equal(running.length,1);assert.deepEqual(g.ManCaveFiveBoardFXActive,{league:'nfl',event:'401873142'});
+assert.equal(running[0].o.delaySeconds(),0);assert.equal(running[0].o.config.enabled(),true);
+running[0].args.onSnapshot({header:{id:nfl.event}});assert.equal(reported.length,1);
+r.load({...nfl,baseUrl:'changed'});await flush();assert.equal(running.length,1);
+r.load({...nfl,league:'NHL'});assert.equal(g.ManCaveFiveBoardFXActive,null);assert.equal(running[0].closed,true);assert.equal(running[0].stopped,true);
+running[0].args.onSnapshot({stale:true});assert.equal(reported.length,1);
+r.load({league:'NBA',screen:'analytics',event:'401909098',baseUrl:'nba'});await flush();assert.equal(running.length,2);assert.equal(running[1].o.verifiedLeagueRecord,100);r.cancel();assert.equal(g.ManCaveFiveBoardFXActive,null);assert.equal(cancelled,1);
+const f=makeCinematicFollower({apply(){},global:g,mount:{},loadFX,legacyFollower:fake,params:new URLSearchParams('cinematicFx=0')});f.load(nfl);await flush();assert.equal(running.length,2);
+console.log('Cinematic receiver lifecycle, same game, stale callback, unrelated league, opt-out and delay tests passed.');

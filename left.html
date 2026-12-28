@@ -12,7 +12,7 @@
  html[data-rotation="cw"] .fallback{transform:translate(-50%,-50%) rotate(90deg)}
  html[data-rotation="ccw"][data-board-mode="team"] iframe,
  html[data-rotation="ccw"] .fallback{transform:translate(-50%,-50%) rotate(-90deg)}
- }</style></head><body>
+ }</style><link rel="stylesheet" href="./five-board-fx.css"></head><body>
 <div id="fallback" class="fallback"><h1>LEFT TV</h1><p>MAN CAVE SPORTS BOOK · Player ready</p><p>Waiting for remote control setup</p></div><iframe id="board" class="hidden" title="Sports board" allowfullscreen></iframe>
 <script src="./custom-scenes-catalog.js?v=20261213-r1"></script><script src="./custom-scene-receiver.js?v=20261214-wing-visibility" data-receiver="left"></script><script>
 const board=document.getElementById('board'),fallback=document.getElementById('fallback');
@@ -32,9 +32,9 @@ function display(value){const url=urls[value];document.documentElement.dataset.b
 const params=new URLSearchParams(location.search);const rotate=params.get('rotate');if(['cw','ccw','off'].includes(rotate))document.documentElement.dataset.rotation=rotate;display(params.get('board')||'');
 </script><script type="module">
 import {db,auth,ref,onValue,signInAnonymously} from './firebase.js';
-import {makePhaseFollower} from './nfl-nba-phase-router.mjs';
+import {makeCinematicFollower} from './cinematic-receiver.mjs';
 const releaseEnabled=new URLSearchParams(location.search).get('boardRelease')!=='legacy';
-const releaseFollower=makePhaseFollower({apply:url=>{if(board.getAttribute('src')!==url)board.setAttribute('src',url)}});
+const releaseFollower=makeCinematicFollower({apply:url=>{if(board.getAttribute('src')!==url)board.setAttribute('src',url)}});
 function startMaintenance(){const m=window.ManCaveReceiverMaintenance;if(!m||m.status().side)return;m.start('left',async data=>{const fb=await import('./firebase.js');if(typeof fb.set!=='function')throw Error('Receiver status unavailable');await fb.set(fb.ref(fb.db,'receiverStatus/left'),data)});try{onValue(ref(db,'.info/connected'),s=>m.setConnected(s.val()===true),()=>m.setConnected(false))}catch(e){m.setConnected(false)}}
 try{onValue(ref(db,'.info/serverTimeOffset'),s=>{window.ManCaveTakeoverTest?.setClockOffset(s.val());window.ManCaveSceneReceiver?.setClockOffset(s.val())},()=>{})}catch(e){console.warn('FX clock unavailable',e)}
 import {legendsPlayerURL} from './broncos-legends-shared.js?v=20261208-1';

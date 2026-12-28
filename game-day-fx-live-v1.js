@@ -20,6 +20,7 @@ function identify(href){
    league=url.pathname.endsWith('/analytics-32-inch-football-v5-live.html')?(url.searchParams.get('league')==='cfb'?'cfb':'nfl'):routes[Object.keys(routes).find(path=>url.pathname.endsWith(path))];event=url.searchParams.get('event');
   }
   if(!['nfl','cfb','nhl'].includes(league)||!/^\d{5,15}$/.test(event||''))return null;
+  if(league==='nfl'&&g.ManCaveFiveBoardFXActive?.league==='nfl'&&g.ManCaveFiveBoardFXActive?.event===String(event))return null;
   return {league,event,key:league+':'+event};
  }catch{return null}
 }
