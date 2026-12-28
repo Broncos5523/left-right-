@@ -4,7 +4,7 @@ html.nfl-stadium-wing body{position:relative}
 .nfl-stadium-backdrop{display:none}
 html.nfl-stadium-wing .nfl-stadium-backdrop{display:block;position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:0;pointer-events:none}
 html.nfl-stadium-wing body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.69) 17%,rgba(0,0,0,.52) 25%,rgba(0,0,0,.50) 76%,rgba(0,0,0,.04) 85%,rgba(0,0,0,.10) 100%)}
-html.nfl-stadium-wing #app{position:relative;z-index:2;display:flex;flex-direction:column;width:100%;max-width:none;margin:0;height:100%;min-height:100%;padding:2vh 4.2vw 18vh;background:transparent;overflow:hidden;color:#fff;text-shadow:0 1px 3px #000}
+html.nfl-stadium-wing #app{position:relative;z-index:2;display:flex;flex-direction:column;width:100%;max-width:none;margin:0;height:100%;min-height:100%;padding:2vh 4.2vw 1.5vh;background:transparent;overflow:hidden;color:#fff;text-shadow:0 1px 3px #000}
 html.nfl-stadium-wing .header,html.nfl-stadium-wing .header.right-side{display:grid;grid-template-columns:31% 30% 39%;align-items:center;flex:0 0 14vh;min-height:0;height:14vh;padding:0 0 .7vh;gap:0;border:0;background:none}
 html.nfl-stadium-wing .header .score,html.nfl-stadium-wing .header.right-side .score{grid-column:1;grid-row:1;justify-self:center;align-self:center;text-align:center;font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:clamp(70px,15vh,220px);font-weight:900;letter-spacing:-.05em;line-height:.95;padding:0}
 html.nfl-stadium-wing .header .score.triple{font-size:clamp(60px,12vh,180px)}
