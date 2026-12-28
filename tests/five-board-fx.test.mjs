@@ -194,3 +194,37 @@ test('shared sequence reset recovery baseline suppresses historic events and res
  const t=shot(2,2,3,3,3,4,'0:07');
  assert.equal(m.ingest(fixture({period:4,clock:'0:07',plays:[p,t],score:[3,3]}),{seq:11,now:NOW})[0].kind,'tie');
 });
+
+test('eligible NFL reuses parent realtime stream, local release is preserved, fallbacks and recovery baseline do not duplicate',async()=>{
+ let now=NOW,callbacks=new Map(),n=0,journalCalls=[],listener,statusCallback,unsub=0,snapshots=[],onPackets=[];
+ const host=mockHost();
+ const timer=(fn,ms)=>{const k=++n;callbacks.set(k,{fn,when:now+ms});return k},cancel=k=>callbacks.delete(k);
+ const advance=t=>{now=t;for(const [k,v] of [...callbacks])if(v.when<=now){callbacks.delete(k);v.fn();}};
+ const rt={eligible:(league,event)=>league==='nfl'&&event===GAME,subscribe(league,event,p,s){listener=p;statusCallback=s;s('connecting');return ()=>{unsub++;};}};
+ const shared={journal:async (league,event,cursor,signal)=>{journalCalls.push(cursor);return snapshots;}};
+ const api=createFiveBoardFX({mount:host,role:'top-left',league:'nfl',eventId:GAME,clock:()=>now,delaySeconds:()=>0,setTimer:timer,clearTimer:cancel});
+ const stop=api.startJournal({realtime:rt,shared,onSnapshot:(summary,packet)=>onPackets.push(packet)});
+ assert.equal(journalCalls.length,0);assert.equal(api.getState().transport,'connecting');
+ const base=fixture({league:'nfl',clock:'8:00'}),fg=football('Field Goal Good',1,3,'Scorer 32 Yd Field Goal'),update=fixture({league:'nfl',clock:'8:00',score:[3,0],scoringPlays:[fg]});
+ statusCallback('push');
+ listener({summary:base,seq:NOW+30000,releaseAt:NOW+30100,localReleaseAt:NOW+100,localObservedAt:NOW});
+ listener({summary:update,seq:NOW+30001,releaseAt:NOW+30400,localReleaseAt:NOW+400,localObservedAt:NOW+1});
+ assert.ok(api.getState().pending);assert.equal(journalCalls.length,0);
+ advance(NOW+399);assert.equal(host.children.length,0);
+ advance(NOW+400);assert.equal(host.children.length,1);
+ advance(NOW+2800);assert.equal(host.children.length,0);
+ // Journal returns already-seen scoring row, baseline with zero cursor.
+ snapshots=[{summary:update,seq:NOW+30100,releaseAt:NOW+30101,localReleaseAt:now}];
+ statusCallback('fallback','provider reconnect');await Promise.resolve();await Promise.resolve();
+ assert.deepEqual(journalCalls,[0]);assert.equal(onPackets.at(-1).recoveryBaseline,true);assert.equal(host.children.length,0);
+ statusCallback('push');
+ listener({summary:update,seq:NOW+30101,releaseAt:NOW+30102,localReleaseAt:now,recoveryBaseline:true});
+ assert.equal(api.getState().pending,null);assert.equal(api.getState().consumed,1);
+ const count=journalCalls.length;advance(now+5000);assert.equal(journalCalls.length,count);
+ stop();assert.equal(unsub,1);api.dispose();assert.equal(unsub,1);
+});
+test('NBA does not opt into NFL realtime adapter',async()=>{
+ let attempts=0,journal=0;const api=createFiveBoardFX({mount:mockHost(),role:'top-left',league:'nba',eventId:GAME,setTimer:()=>1,clearTimer:()=>{}});
+ api.startJournal({realtime:{eligible:()=>true,subscribe:()=>{attempts++;return ()=>{};}},shared:{journal:async()=>{journal++;return [];}}});
+ await Promise.resolve();assert.equal(attempts,0);assert.equal(journal,1);api.dispose();
+});
