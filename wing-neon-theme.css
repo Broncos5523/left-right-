@@ -1,0 +1,59 @@
+/* Approved postgame wing ONLY. Existing geometry, contents and event meaning unchanged. */
+body.wing #stage.neon-wing.locked-wing-post>.bg{opacity:.83!important}
+body.wing #stage.neon-wing.locked-wing-post:before{background:linear-gradient(180deg,#0005 0%,#0004 25%,#0007 55%,#0009 100%)}
+.neon-wing.locked-wing-post .sideline-grid .turn-tile,
+.neon-wing.locked-wing-post .sideline-grid .playcall-box,
+.neon-wing.locked-wing-post .sideline-grid .yard-metrics .metric-tile,
+.neon-wing.locked-wing-post .sideline-grid .down-row,
+.neon-wing.locked-wing-post .sideline-grid .decision-card,
+.neon-wing.locked-wing-post .sideline-grid .situation-tiles .metric-tile{background:linear-gradient(120deg,rgba(3,8,15,.56),rgba(2,5,10,.50));border-color:var(--neon-primary);box-shadow:inset 0 0 10px var(--neon-edge),0 0 6px var(--neon-edge)}
+.neon-wing.locked-wing-post .sideline-grid .pane h2{color:#fff;text-shadow:0 1px 4px #000,0 0 7px var(--neon-edge)}
+.neon-wing.locked-wing-post .sideline-grid .pane h2:before,.neon-wing.locked-wing-post .sideline-grid .pane h2:after{background:var(--neon-secondary);box-shadow:0 0 7px var(--neon-edge)}
+.neon-wing.locked-wing-post .sideline-title,.wing .neon-wing.locked-wing-post .sideline-final-head{border-color:var(--neon-primary);box-shadow:0 0 8px var(--neon-edge),inset 0 0 8px var(--neon-edge)}
+.neon-wing.locked-wing-post .playcall-box .pass-label,.neon-wing.locked-wing-post .playcall-box .bigp,.neon-wing.locked-wing-post .playcall-box .pcnt,.neon-wing.locked-wing-post .down-row .p,.neon-wing.locked-wing-post .yard-metrics .metric-tile:nth-child(1) b{color:var(--neon-primary)}
+.neon-wing.locked-wing-post .playcall-box .rush-label,.neon-wing.locked-wing-post .playcall-box .bigr,.neon-wing.locked-wing-post .playcall-box .rcnt,.neon-wing.locked-wing-post .down-row .r,.neon-wing.locked-wing-post .yard-metrics .metric-tile:nth-child(2) b{color:var(--neon-secondary)}
+.neon-wing.locked-wing-post .mixbar{background:#111b25a8;border-radius:2px}
+.neon-wing.locked-wing-post .mixbar i:first-child{background:var(--neon-primary);box-shadow:inset 0 0 8px #fff7}
+.neon-wing.locked-wing-post .mixbar i:last-child{background:var(--neon-secondary);box-shadow:inset 0 0 8px #fff7}
+.neon-wing.locked-wing-post .sideline-grid .decision-card.pos{border-left-color:#54dbb3}
+.neon-wing.locked-wing-post .sideline-grid .decision-card.neg{border-left-color:#ee8e96}
+.neon-wing.locked-wing-post .sideline-grid{color:#fff;text-shadow:0 1px 3px #000}
+.neon-wing.locked-wing-post .coach-info{text-shadow:0 2px 5px #000}
+
+/* NFL pregame: same geometry and opaque coach/score; sections are dark glass. */
+body.wing.pre #stage.neon-wing>.bg{opacity:.83}
+body.wing.pre #stage.neon-wing .pane:not(.coach-pane){background:linear-gradient(120deg,rgba(3,8,15,.56),rgba(2,5,10,.50));border-color:var(--neon-primary);box-shadow:inset 0 0 10px var(--neon-edge)}
+body.wing.pre #stage.neon-wing .wing-banner,body.wing.pre #stage.neon-wing header,body.wing.pre #stage.neon-wing .coach-pane{border-color:var(--neon-primary);box-shadow:inset 0 0 7px var(--neon-edge)}
+body.wing.pre #stage.neon-wing .formcard{background:rgba(3,8,15,.52);box-shadow:inset 0 0 5px var(--neon-edge)}
+body.wing.pre #stage.neon-wing .meter-labels span:first-child,body.wing.pre #stage.neon-wing .three-metrics>div:nth-child(1) b{color:var(--neon-primary)}
+body.wing.pre #stage.neon-wing .meter-labels span:last-child,body.wing.pre #stage.neon-wing .three-metrics>div:nth-child(2) b{color:var(--neon-secondary)}
+body.wing.pre #stage.neon-wing .meter i:first-child{background:var(--neon-primary)}
+body.wing.pre #stage.neon-wing .meter i:last-child{background:var(--neon-secondary)}
+body.wing.pre #stage.neon-wing .pane h2,body.wing.pre #stage.neon-wing .sideline-kicker{text-shadow:0 1px 4px #000,0 0 7px var(--neon-edge)}
+
+/* NBA pre/post: preserve the approved dimensional layout and coach portraits. */
+body[data-view=wing] .wing.neon-wing:after{background:linear-gradient(180deg,#0005,#0006 48%,#0009)}
+body[data-view=wing] .wing.neon-wing .pane:not(.coach),
+body[data-view=wing] .wing.neon-wing .storyline,
+body[data-view=wing] .wing.neon-wing .postshotstrip,
+body[data-view=wing] .wing.neon-wing .postmetrics>div,
+body[data-view=wing] .wing.neon-wing .decisionline{background:linear-gradient(120deg,rgba(3,8,15,.56),rgba(2,5,10,.50));border-top-color:var(--neon-primary);box-shadow:inset 0 0 9px var(--neon-edge)}
+body[data-view=wing] .wing.neon-wing .head,body[data-view=wing] .wing.neon-wing .banner{border-top-color:var(--neon-primary);box-shadow:inset 0 0 8px var(--neon-edge)}
+body[data-view=wing] .wing.neon-wing .formcard{background:rgba(3,8,15,.52)}
+body[data-view=wing] .wing.neon-wing .wingsectiontitle:before,body[data-view=wing] .wing.neon-wing .wingsectiontitle:after{background:var(--neon-secondary);box-shadow:0 0 6px var(--neon-edge)}
+body[data-view=wing] .wing.neon-wing .postmixrow .twoattempt,body[data-view=wing] .wing.neon-wing .shootmix span:last-child{color:var(--neon-primary)}
+body[data-view=wing] .wing.neon-wing .postmixrow .threeattempt,body[data-view=wing] .wing.neon-wing .shootmix span:first-child{color:var(--neon-secondary)}
+body[data-view=wing] .wing.neon-wing .postshottrack .two,body[data-view=wing] .wing.neon-wing .track:not(.unknown){background:var(--neon-primary)}
+body[data-view=wing] .wing.neon-wing .postshottrack .three,body[data-view=wing] .wing.neon-wing .track:not(.unknown) i{background:var(--neon-secondary)}
+body[data-view=wing] .wing.neon-wing .breakdown,body[data-view=wing] .wing.neon-wing .rows{text-shadow:0 1px 3px #000}
+
+/* In-game live player panels: no opacity on players/text, no dimensions changed.
+   Retain existing hot/cold color and animation; no backdrop-filter on TV hardware. */
+html.neon-wing.nfl-stadium-wing body:before,html.neon-wing.nba-arena-wing body:before{background:linear-gradient(180deg,#0008 0%,#0005 45%,#0008 100%)}
+html.neon-wing.nfl-stadium-wing #app .row,html.neon-wing.nba-arena-wing #app .row:not(.wing-hot):not(.wing-cold){background:linear-gradient(115deg,rgba(3,8,15,.56),rgba(2,5,10,.50));border-bottom-color:var(--neon-primary);border-top-color:var(--neon-primary);box-shadow:inset 0 0 7px var(--neon-edge)}
+html.neon-wing.nfl-stadium-wing #app .row:before{background:var(--neon-primary)}
+html.neon-wing.nfl-stadium-wing #app .stats,html.neon-wing.nba-arena-wing #app .stats{border-left-color:var(--neon-secondary)}
+html.neon-wing.nfl-stadium-wing #app .band,html.neon-wing.nba-arena-wing #app .band{border-top-color:var(--neon-primary);border-bottom-color:var(--neon-primary);box-shadow:inset 0 0 8px var(--neon-edge)}
+body.wing.pre #stage.neon-wing .coach-pane{background:linear-gradient(120deg,rgba(3,8,15,.34),rgba(2,5,10,.53))}
+body[data-view=wing] .wing.neon-wing:not(.postwing) .coach{background:linear-gradient(120deg,rgba(3,8,15,.34),rgba(2,5,10,.53));border-top-color:var(--neon-primary)}
+body[data-view=wing] .wing.neon-wing:not(.postwing) .coach img{background:none}

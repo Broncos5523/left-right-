@@ -76,7 +76,7 @@ function renderWing(m,root,coaches){
  const side=new URLSearchParams(location.search).get('side'),tid=new URLSearchParams(location.search).get('teamId'),chosen=side==='left'||side==='right'?(tid?m.teams.find(t=>String(t.id)===tid):m.teams[side==='left'?0:1]):null;if((side==='left'||side==='right')&&!chosen)throw Error('Assigned team unavailable');
  root.classList.toggle('single',!!chosen);root.replaceChildren();
  const post=isPost(m),teams=chosen?[chosen]:m.teams;
- for(const t of teams){const right=side?side==='right':t.side==='home',w=themed(el('section','wing'+(post?' postwing':'')),t);const p=t.profile||{};
+ for(const t of teams){const right=side?side==='right':t.side==='home',w=themed(el('section','wing'+(post?' postwing':'')),t);const p=t.profile||{};if(new URLSearchParams(location.search).get('neonWing')!=='0')globalThis.ManCaveWingNeon?.apply(w,'nba',t);
   const finalWon=post&&Number(t.score)>Number(m.teams.find(x=>x.id!==t.id).score);
   w.append(img('../assets/nba-wing-arenas/'+t.abbr.toLowerCase()+'.jpg','Approved '+t.name+' arena artwork','art'),wingHead(m,t,right),el('div','wingstatus',post?'FINAL · '+(finalWon?'WIN':'LOSS'):'PREGAME · TIPOFF '+dateTime(m.kickoff)),el('div','banner',(post&&t.abbr==='BOS'?'CELTICS PRIDE':rally[t.abbr])||t.name.toUpperCase()),el('div','role',post?'THE SIDELINE':'THE SIDELINE / PREGAME SCOUTING REPORT'));
   const body=el('section',post?'breakdown postbody':'rows');body.append(coachCard(t,coaches,post,m));
