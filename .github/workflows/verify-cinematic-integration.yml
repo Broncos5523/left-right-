@@ -57,6 +57,7 @@ jobs:
           check node scripts/test-nfl-cinematic-browser.mjs fixtures/nfl-pre.json fixtures/nfl-final.json
           check node test-receiver-integration.cjs
           check node test-swapped-wing.cjs
+          check node tests/five-board-fx-browser.mjs
           check node nba-review/browser-test.cjs
           ln -s . left-right-
           check env TEST_BASE_URL=http://127.0.0.1:8877/left-right- node tests/game-day-fx-browser.mjs
