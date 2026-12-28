@@ -151,19 +151,78 @@
       "New Highmark Stadium"
     ],
     "conference": null,
-    "candidates": [],
-    "sourceLeads": [
+    "candidates": [
       {
+        "id": "commons:highmarkday-jpg",
+        "title": "HighmarkDay.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HighmarkDay.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/HighmarkDay.jpg",
+        "width": 7921,
+        "height": 5941,
+        "photographer": "Dekema",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "aspectRatio": 1.3333,
+        "captureDateSource": "2026-10-04",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 25,
+          "notes": "Elevated regular-season photo at NEW 2026 Highmark Stadium. Bills red end zones, marking and packed seating; scoreboard partly clipped, foreground spectators at lower edge. Date corroborated against Patriots fixture; preserve full 4:3."
+        },
+        "usageRestrictions": "Credit Dekema, original photo and license links; indicate changes. Preserve full image unchanged with padding; review only.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing and era caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "preferred",
+        "venueEvidenceUrl": "https://www.buffalobills.com/game-day/2026/reg-week4/patriots-at-bills/"
+      },
+      {
+        "id": "commons:highmarkpractice-jpg",
         "title": "HighmarkPractice.jpg",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:HighmarkPractice.jpg",
-        "status": "source-lead"
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/HighmarkPractice.jpg",
+        "width": 5712,
+        "height": 4284,
+        "photographer": "Dekema",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "aspectRatio": 1.3333,
+        "captureDateSource": "2026-08-08",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 25,
+          "notes": "First team event at new Highmark Stadium, Blue & Red practice, not regular-season game. Elevated wide view with foreground spectators and partly obscured near boundary."
+        },
+        "usageRestrictions": "Credit Dekema, original photo and license links; indicate changes. Preserve full image unchanged with padding; review only.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing and era caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate",
+        "venueEvidenceUrl": "https://www.buffalobills.com/news/return-of-blue-red-bills-players-reaction-to-highmark-stadium-practice-observations-and-more"
       }
     ],
-    "status": "source-lead",
+    "sourceLeads": [],
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "source-lead"
+      },
+      {
+        "type": "original Commons metadata, rights and full-frame visual inspection, official fixture corroboration",
+        "result": "visually verified with documented exceptions",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HighmarkDay.jpg"
+      },
+      {
+        "type": "original Commons metadata, rights and full-frame visual inspection, official fixture corroboration",
+        "result": "visually verified with documented exceptions",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HighmarkPractice.jpg"
       }
     ],
     "sport": "football"
@@ -419,19 +478,83 @@
     "venue": "Lambeau Field",
     "aliases": [],
     "conference": null,
-    "candidates": [],
-    "sourceLeads": [
+    "candidates": [
       {
+        "id": "commons:lambeau-field-in-december-2016-during-a-game-versus-the-seattle-seahawks-jpg",
+        "title": "Lambeau Field in December 2016 during a game versus the Seattle Seahawks.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lambeau_Field_in_December_2016_during_a_game_versus_the_Seattle_Seahawks.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Lambeau_Field_in_December_2016_during_a_game_versus_the_Seattle_Seahawks.jpg",
+        "width": 5257,
+        "height": 1830,
+        "photographer": "Mtyson84",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "aspectRatio": 2.8727,
+        "captureDateSource": "2016-12-11",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 38.1,
+          "notes": "Historical packed Lambeau game against Seattle, end-zone viewpoint, strong foreground crowd, goalposts and foreshortened far end. Wide panorama requires padding. Not current configuration."
+        },
+        "usageRestrictions": "CC0 public domain dedication; retain source credit, unchanged frame with padding; review only.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing and era caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate",
+        "venueEvidenceUrl": "https://www.packers.com/news/packers-impressive-in-38-10-blowout-of-seahawks-18250672"
+      },
+      {
+        "id": "commons:lambeau-field-panorama-jpg",
         "title": "Lambeau Field panorama.jpg",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lambeau_Field_panorama.jpg",
-        "status": "source-lead"
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Lambeau_Field_panorama.jpg",
+        "width": 6287,
+        "height": 1516,
+        "photographer": "Lordmontu",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "aspectRatio": 4.1471,
+        "captureDateSource": "2004-10-03",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 57.1,
+          "notes": "Historical game against Giants. Wide sideline panorama mostly shows field and seating; spectators obscure bottom edge and 4.15:1 requires heavy padding. Predates later renovations."
+        },
+        "usageRestrictions": "Credit Lordmontu, original photo and license links; indicate changes. Preserve full image unchanged with padding; review only.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing and era caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate",
+        "venueEvidenceUrl": "https://www.packers.com/news/2004-season-in-review-1st-quarter-2458558"
       }
     ],
-    "status": "source-lead",
+    "sourceLeads": [],
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "source-lead"
+      },
+      {
+        "type": "original Commons metadata, rights and full-frame visual inspection, official fixture corroboration",
+        "result": "visually verified with documented exceptions",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lambeau_Field_in_December_2016_during_a_game_versus_the_Seattle_Seahawks.jpg"
+      },
+      {
+        "type": "original Commons metadata, rights and full-frame visual inspection, official fixture corroboration",
+        "result": "visually verified with documented exceptions",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lambeau_Field_panorama.jpg"
+      },
+      {
+        "type": "current option inspected",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Empty_Lambeau_Field_from_the_field_2026.jpg",
+        "result": "4000×2252 CC BY 4.0 Gonzo fan2007, 2026-12-19, edge-of-field view of empty stadium lacks entire playing surface; reject as preferred."
       }
     ],
     "sport": "football"
@@ -786,19 +909,63 @@
     "venue": "Gillette Stadium",
     "aliases": [],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:patriots-bills-jpg",
+        "title": "Patriots bills.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Patriots_bills.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Patriots_bills.jpg",
+        "width": 1024,
+        "height": 768,
+        "photographer": "Thalan",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "aspectRatio": 1.3333,
+        "captureDateSource": "2007-09-23",
+        "quality": {
+          "landscape": true,
+          "native1080": false,
+          "paddingPercent": 25,
+          "notes": "Historical elevated in-game Patriots vs Bills view; field and seating visibly correct, slight foreground spectators. Predates 2023 renovation; below 1080p, explicit fallback exception; modern wide NFL photo still needed."
+        },
+        "usageRestrictions": "Credit Thalan, original photo and license links; indicate changes. Preserve full image unchanged with padding; review only.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing and era caveats",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate",
+        "venueEvidenceUrl": "https://www.patriots.com/news/brady-moss-maroney-roll-in-38-7-win-138611"
+      }
+    ],
     "sourceLeads": [
       {
         "title": "Gillette Stadium panorama.jpg",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gillette_Stadium_panorama.jpg",
-        "status": "source-lead"
+        "status": "excluded",
+        "reason": "Soccer configuration, not NFL."
       }
     ],
-    "status": "source-lead",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "source-lead"
+      },
+      {
+        "type": "original Commons metadata, rights and full-frame visual inspection, official fixture corroboration",
+        "result": "visually verified with documented exceptions",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Patriots_bills.jpg"
+      },
+      {
+        "type": "existing panorama visually inspected",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gillette_Stadium_panorama.jpg",
+        "result": "6000×2434 CC BY-SA 4.0 Kenneth C. Zirkel, 2025-03-15; stadium from lighthouse, soccer markings, not NFL configuration; reject."
+      },
+      {
+        "type": "historical image search",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Panoramics_of_Gillette_Stadium",
+        "result": "Gillette Stadium1 (5172×1256) near field clipped and net, 2007; aerial Top View (2560×1920) not interior seat view; Pats-Eagles 2007 (1024×589) cropped field. Current wide NFL photo still needed."
       }
     ],
     "sport": "football"
