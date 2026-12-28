@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {phaseData} from './nfl-phase-data.mjs';
+const v=JSON.parse(gunzipSync(fs.readFileSync(new URL('./fixtures/nfl-locked-postgame.json.gz',import.meta.url))));
+const m=phaseData(v,'401873154');
+assert.equal(m.phase,'post');
+const [jax,dal]=m.teams;
+assert.deepEqual(m.teams.map(t=>[t.abbr,t.score,t.starts.length,+t.averageStart.toFixed(1),t.story.drives,t.story.scoringDrives,t.story.explosive,t.story.pointsOffTurnovers]),[['JAX','30',11,30.8,11,6,2,10],['DAL','24',10,29.6,10,4,4,0]]);
+assert.deepEqual(dal.story.downs.map(x=>[x.down,x.pass,x.run]),[[1,15,13],[2,14,6],[3,9,2],[4,5,0]]);
+assert.deepEqual(dal.story.highLeverage.map(x=>[x.period,x.clock,x.label]),[[2,'6:50','PASS TD · CONVERTED'],[3,'2:05','TIMEOUT → INCOMPLETE'],[4,'1:03','TIMEOUT → INCOMPLETE']]);
+assert.deepEqual(m.teams.map(t=>[t.scoringDrivePoints,t.story.drives]),[[30,11],[24,10]]);
+assert.ok(m.winProbability.length>100);
+console.log('Locked JAX–DAL reference: recorded final, drive/turnover/yard-line metrics, play mix, and three actual high-leverage decisions verified.');

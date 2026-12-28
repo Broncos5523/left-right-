@@ -26,6 +26,10 @@ jobs:
           check node test-stadium-phase.mjs
           check node test-phase-router.mjs
           check node test-cinematic-receiver.mjs
+          check node test-nfl-sideline-data.mjs
+          check node test-nfl-locked-postgame.mjs
+          check node --test test-private-coach-vault.cjs
+          check node test-private-coach-assets.mjs
           check node --test tests/five-board-fx.test.mjs
           check node --test tests/nfl-nba-cinematic-gateway-upgrade.test.cjs
           check node --test tests/core-shadow-receiver.test.mjs

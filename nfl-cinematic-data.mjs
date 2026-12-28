@@ -146,26 +146,51 @@ export function teamStory(data,teamId){
  const downs=[1,2,3,4].map(d=>{const rows=plays.filter(({p})=>n(p.start?.down)===d);return {down:d,run:rows.filter(({p})=>offensiveKind(p)==='rush').length,pass:rows.filter(({p})=>offensiveKind(p)!=='rush').length}});
  const dr=reportedDriveRows(data).filter(d=>id(d.team?.id)===tid);
  const finished=dr.filter(d=>d.result&&n(d.offensivePlays)>0),scoring=finished.filter(d=>/^(TD|FG)$/i.test(d.result));
- return {pointsOffTurnovers:turnoverPoints(data,tid),plays:plays.length,runs:runs.length,passes:passes.length,rushYds,passYds,moments,decisions,downs,explosive:plays.filter(({p})=>['pass','rush'].includes(offensiveKind(p))).some(({p})=>scrimmageYards(p,offensiveKind(p))==null)?null:plays.filter(({p})=>['pass','rush'].includes(offensiveKind(p))&&(scrimmageYards(p,offensiveKind(p))??-1)>=20).length,drives:finished.length,scoringDrives:scoring.length};
+ return {turnoverDetail:turnoverReport(data,tid),pointsOffTurnovers:turnoverPoints(data,tid),plays:plays.length,runs:runs.length,passes:passes.length,rushYds,passYds,moments,decisions,highLeverage:highLeverage(data,tid),downs,explosive:plays.filter(({p})=>['pass','rush'].includes(offensiveKind(p))).some(({p})=>scrimmageYards(p,offensiveKind(p))==null)?null:plays.filter(({p})=>['pass','rush'].includes(offensiveKind(p))&&(scrimmageYards(p,offensiveKind(p))??-1)>=20).length,drives:finished.length,scoringDrives:scoring.length};
 }
-function turnoverPoints(data,tid){
+function turnoverReport(data,tid){
  const c=data?.header?.competitions?.[0],cs=arr(c?.competitors),team=cs.find(x=>id(x.team?.id)===tid),opp=cs.find(x=>id(x.team?.id)!==tid);
  if(!team||!opp||c.status?.type?.completed!==true)return null;
  const reported=arr(arr(data.boxscore?.teams).find(x=>id(x.team?.id)===id(opp.team.id))?.statistics).find(x=>x.name==='turnovers');
  const expected=n(reported?.displayValue);if(expected==null)return null;
- const ds=reportedDriveRows(data),scoreKey=team.homeAway==='home'?'homeScore':'awayScore';let count=0,total=0;
+ const ds=reportedDriveRows(data),scoreKey=team.homeAway==='home'?'homeScore':'awayScore';let count=0,total=0,details=[];
  for(let i=0;i<ds.length;i++)for(const p of arr(ds[i].plays)){
   if(/\bno play\b/i.test(desc(p)))continue;
   if(!/^Pass Interception Return|^Fumble Recovery \(Opponent\)$/i.test(type(p)))continue;
   const k=offensiveKind(p),special=!k&&/\bpunt[s]?\b|kickoff/i.test(desc(p)),owner=id(p.start?.team?.id||ds[i].team?.id),receiver=id(p.end?.team?.id);
   if(receiver!==tid||(!special&&owner===tid))continue;
   count++;
-  if(p.scoringPlay===true)continue; // Return touchdown isn't points on an ensuing offensive drive.
+  const event={period:p.period?.number,kind:/interception/i.test(type(p))?'INTERCEPTION':'FUMBLE',points:0,result:'NO OFFENSIVE DRIVE'};details.push(event);
+  if(p.scoringPlay===true){event.result='RETURN TD · EXCLUDED';continue;} // Return TD is not an ensuing offensive drive.
   const next=ds.slice(i+1).find(d=>n(d.offensivePlays)>0);
   if(!next||id(next.team?.id)!==tid)continue;
-  if(!/^(TD|FG)$/i.test(next.result||''))continue;
+  event.result=next.result||'UNREPORTED';if(!/^(TD|FG)$/i.test(next.result||''))continue;
   const before=n(p[scoreKey]),after=n(arr(next.plays).at(-1)?.[scoreKey]);
-  if(before==null||after==null||after<before||after-before>8)return null;total+=after-before;
+  if(before==null||after==null||after<before||after-before>8)return null;event.points=after-before;total+=event.points;
  }
- return count===expected?total:null;
+ return count===expected?{total,count,details}:null;
+}
+function turnoverPoints(data,tid){return turnoverReport(data,tid)?.total??null;}
+// Positive scrimmage gains only. PBP may disagree with an accepted foul; report
+// the verified minimum rather than treating disputed yardage as confirmed.
+export function explosiveBreakdown(data,tid){
+ const rows=playRows(data).filter(({p,owner})=>id(p.start?.team?.id||p.team?.id||owner)===id(tid)&&['pass','rush'].includes(offensiveKind(p)));
+ if(!rows.length)return null;
+ let pass=0,rush=0,longest=0,uncertain=0;
+ for(const {p} of rows){const k=offensiveKind(p),v=scrimmageYards(p,k);if(v==null){const raw=n(p.statYardage),before=desc(p).split(/\bPENALTY\b/i)[0],m=before.match(/\bfor (-?\d+) yards?\b/i);if(raw==null||!m||Math.max(raw,Number(m[1]))>=20)uncertain++;continue;}if(v>=20){if(k==='pass')pass++;else rush++;longest=Math.max(longest,v)}}
+ return {pass,rush,total:pass+rush,longest:longest||null,uncertain};
+}
+
+function highLeverage(data,tid){
+ const club=arr(data.header?.competitions?.[0]?.competitors).find(c=>id(c.team?.id)===tid)?.team?.abbreviation,rows=playRows(data),out=[];
+ rows.forEach(({p,owner},idx)=>{
+ const team=id(p.start?.team?.id||p.team?.id||owner),k=offensiveKind(p);if(team!==tid||n(p.start?.down)!==4||!k)return;
+ const prev=rows[idx-1]?.p,called=!!(prev&&/^Timeout$/i.test(type(prev))&&prev.period?.number===p.period?.number&&prev.clock?.displayValue===p.clock?.displayValue&&desc(prev).match(/\bby\s+([A-Z0-9]{2,4})\b/i)?.[1]?.toUpperCase()===club?.toUpperCase());
+ const converted=(p.scoringPlay===true&&/Touchdown/i.test(type(p)))||id(p.end?.team?.id)===tid&&n(p.end?.down)===1;
+ const touchdown=p.scoringPlay===true&&/Touchdown/i.test(type(p));
+ const result=touchdown?(k==='rush'?'RUSH TD':'PASS TD'):k==='incomplete'?'INCOMPLETE':k==='pass'?'COMPLETION':k==='rush'?'RUSH':k==='sack'?'SACK':'INTERCEPTION';
+ const label=called?'TIMEOUT → '+result:result+' · '+(converted?'CONVERTED':'NO CONVERSION');
+ const down=p.start?.shortDownDistanceText||p.start?.downDistanceText,spot=p.start?.possessionText;
+ if(!down||!spot)return;out.push({idx,period:p.period?.number,clock:p.clock?.displayValue,down:down.toUpperCase(),spot,label,converted,rank:(touchdown?10:0)+(called?8:0)+(!converted?3:0)});
+ });return out.sort((a,b)=>b.rank-a.rank||b.idx-a.idx).slice(0,3).sort((a,b)=>a.idx-b.idx);
 }
