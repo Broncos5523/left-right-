@@ -231,3 +231,10 @@ body[data-view=wing] .wing.neon-wing .banner{
 body[data-view=wing] .wing.postwing.neon-wing .head{background:#07131b9e;}
 body[data-view=wing] .wing.postwing.neon-wing .head:before{background:color-mix(in srgb,color-mix(in srgb,var(--accent),black 26%) 59%,transparent)}
 body[data-view=wing] .wing.neon-wing .head .nm,body[data-view=wing] .wing.neon-wing .head .score,body[data-view=wing] .wing.neon-wing .banner{ text-shadow:0 2px 4px #000,0 0 10px #0008; }
+/* Two actual team colors fade across translucent masthead and rally banner.
+   No element geometry changes; logo/score stay opaque. Direction mirrors away/home. */
+body[data-view=wing] .wing.neon-wing{--fade-direction:90deg;--glass-primary:color-mix(in srgb,color-mix(in srgb,var(--team-fade-primary,var(--accent)),black 24%) 68%,transparent);--glass-secondary:color-mix(in srgb,color-mix(in srgb,var(--team-fade-secondary,var(--accent)),black 35%) 68%,transparent);}
+body[data-view=wing] .wing.neon-wing:has(.head.right){--fade-direction:270deg}
+body[data-view=wing] .wing.neon-wing .head,body[data-view=wing] .wing.postwing.neon-wing .head{background:linear-gradient(var(--fade-direction),var(--glass-secondary),var(--glass-primary));}
+body[data-view=wing] .wing.neon-wing .banner{background:linear-gradient(var(--fade-direction),color-mix(in srgb,var(--glass-secondary) 88%,transparent),color-mix(in srgb,var(--glass-primary) 88%,transparent));}
+body[data-view=wing] .wing.postwing.neon-wing .head:before{background:transparent}

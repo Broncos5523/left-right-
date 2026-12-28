@@ -1,5 +1,5 @@
 
-const ROLES=['top-left','top-right','left-wing','right-wing','analytics'];const LABELS={gameWinner:['GAME WINNER','GAME','WINNER'],buzzerBeater:['BUZZER BEATER','BUZZER','BEATER'],lateGoAhead:['GO-AHEAD BASKET','GO','AHEAD'],lateTie:['GAME TYING BASKET','TIE','GAME']};
+const ROLES=['top-left','top-right','left-wing','right-wing','analytics'];const LABELS={gameWinner:['GAME WINNER','GAME','WINNER'],buzzerBeater:['BUZZER BEATER','BUZZER','BEATER'],lateGoAhead:['GO-AHEAD SCORE','GO','AHEAD'],lateTie:['GAME-TYING SCORE','TIE','GAME']};
 const alias=(league,abbr)=>({nfl:{JAC:'JAX',WAS:'WSH',OAK:'LV',LVR:'LV',SD:'LAC',STL:'LAR',LA:'LAR'},nba:{GS:'GSW',NY:'NYK',NO:'NOP',SA:'SAS',WAS:'WSH',UTAH:'UTA',BRK:'BKN'}}[league]?.[abbr]||abbr);
 const validColor=(x,fallback)=>/^#?[0-9a-f]{6}$/i.test(x||'')?'#'+x.replace('#',''):fallback;
 const safeImage=x=>typeof x==='string'&&(/^(https:\/\/|\.?\.?\/|assets\/)/.test(x))&&!/[\s<>"']/.test(x)?x:'';

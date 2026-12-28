@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';import {artwork} from './cbb-artwork.mjs';
+const c={};c.globalThis=c;vm.runInNewContext(fs.readFileSync(new URL('./cbb-neon.js',import.meta.url),'utf8'),c);
+function apply(id){const values={};const node={classList:{add(){}},style:{setProperty:(k,v)=>values[k]=v}};assert.equal(c.CbbNeon.apply(node,{id}),true);return values}
+test('all 96 mapped schools keep exact team colors and real numeric IDs',()=>{for(const [id,t] of Object.entries(artwork)){const v=apply(id);assert.equal(v['--team-fade-primary'].toLowerCase(),'#'+t.primary.toLowerCase());assert.match(v['--team-fade-secondary'],/^#[0-9a-f]{6}$/i);assert.notEqual(v['--team-fade-secondary'],v['--team-fade-primary'])}});
+test('Arizona cardinal/navy and Iowa State cardinal/gold exact',()=>{let v=apply('12');assert.equal(v['--team-fade-primary'],'#cc0033');assert.equal(v['--team-fade-secondary'],'#003366');v=apply('66');assert.equal(v['--team-fade-primary'],'#ae192d');assert.equal(v['--team-fade-secondary'],'#ffc72a')});

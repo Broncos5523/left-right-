@@ -3,7 +3,7 @@ import {parseQuery,summary,competition,phaseOf,unavailable,court,wingArt,cdn,val
 import {cinematicGame,number,supports,periodLabel} from './cinematic-model.mjs?v=20261228-r3';
 const $=x=>document.getElementById(x);
 const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;return x};
-const img=(u,alt='',cls='')=>{const im=el('img',cls);if(u)im.src=u;im.alt=alt;im.decoding='async';return im};
+const img=(u,alt='',cls='')=>{const im=el('img',cls);if(u)im.src=u;im.alt=alt;im.decoding='async';im.onerror=()=>{im.style.visibility='hidden'};return im};
 const dateTime=d=>Number.isFinite(Date.parse(d))?new Date(d).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET':'TIME NOT REPORTED';
 const dateLabel=d=>Number.isFinite(Date.parse(d))?new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'America/New_York'}).toUpperCase():'DATE NOT REPORTED';
 const fm=(v,d=1,s='')=>number(v)===null?'—':Number(v).toFixed(d)+s;

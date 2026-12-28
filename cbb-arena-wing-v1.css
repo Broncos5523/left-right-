@@ -62,3 +62,11 @@ html.neon-wing.cbb-arena-wing #app .band{
  box-shadow:inset 0 0 10px var(--neon-edge),inset 0 -1px 0 var(--neon-primary);
 }
 html.neon-wing.cbb-arena-wing #app .header .score,html.neon-wing.cbb-arena-wing #app .header .team,html.neon-wing.cbb-arena-wing #app .band{text-shadow:0 2px 4px #000,0 0 10px #0008}
+html.neon-wing.cbb-arena-wing{
+ --fade-direction:90deg;
+ --glass-primary:color-mix(in srgb,color-mix(in srgb,var(--team-fade-primary,var(--accent)),black 24%) 68%,transparent);
+ --glass-secondary:color-mix(in srgb,color-mix(in srgb,var(--team-fade-secondary,var(--accent)),black 35%) 68%,transparent)
+}
+html.neon-wing.cbb-arena-wing:has(.header.right-side){--fade-direction:270deg}
+html.neon-wing.cbb-arena-wing #app .header{background:linear-gradient(var(--fade-direction),var(--glass-secondary),var(--glass-primary))}
+html.neon-wing.cbb-arena-wing #app .band{background:linear-gradient(var(--fade-direction),color-mix(in srgb,var(--glass-secondary) 88%,transparent),color-mix(in srgb,var(--glass-primary) 88%,transparent))}
