@@ -2647,7 +2647,12 @@
       "rights": "reference-only; reproduction and production use not cleared",
       "sources": [
         "https://www.sportslogos.net/",
-        "https://sportslogohistory.com/buffalo-sabres-alternate-logo/"
+        "https://sportslogohistory.com/buffalo-sabres-alternate-logo/",
+        "https://www.nhl.com/sabres/news/buffalo-sabres-reveal-unveil-new-third-jersey-black-and-red-goathead-n-337227796",
+        "https://www.nhl.com/sabres/news/2026-27-buffalo-sabres-alternate-jersey-schedule",
+        "https://www.nhl.com/news/buffalo-sabres-bills-good-luck-drum-pregame",
+        "https://www.nhl.com/sabres/team/uniforms",
+        "https://www.nhl.com/info/terms-of-service"
       ],
       "research": {
         "stage": "candidate",
@@ -2670,8 +2675,10 @@
         },
         "moniker": "Sabres",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "LET’S GO BUFFALO",
+          "verified": true,
+          "type": "documented crowd chant",
+          "source": "https://www.nhl.com/news/buffalo-sabres-bills-good-luck-drum-pregame"
         },
         "colors": {
           "primary": "#00468b",
@@ -2684,9 +2691,40 @@
           "era": "2022–23 revival",
           "image": "https://content.sportslogos.net/logos/1/4/full/buffalo_sabres_logo_jersey_2023_sportslogosnet-7392.png",
           "source": "https://www.sportslogos.net/",
-          "technical": "Archive candidate only; current designation and use permission not established",
+          "technical": "HTTP 200 PNG 843×547. Visual identity is Goathead, but archive has an opaque black presentation panel and watermark; alpha outside panel does not make this a usable transparent crest. ESPN alternate is 4096×4096 with alpha but depicts gold/blue charging bison SABRES wordmark rather than approved Goathead; not substituted. First-party standalone not established.",
           "allowReferencePreview": false,
-          "permission": "not granted or verified"
+          "permission": "Reference only; no grant found. NHL terms §7 restrict logo reproduction; no production clearance.",
+          "fileAudit": {
+            "asOf": "2026-12-28",
+            "files": [
+              {
+                "source": "archive",
+                "dimensions": [
+                  843,
+                  547
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "identity matched, background and watermark; review link only"
+              },
+              {
+                "source": "ESPN partner",
+                "dimensions": [
+                  4096,
+                  4096
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "different mark; not the selected Goathead"
+              }
+            ],
+            "rightsSource": "https://www.nhl.com/info/terms-of-service",
+            "standaloneFirstPartyVerified": false
+          }
         },
         "archiveIndex": {
           "name": "Sports Logo History",
@@ -2698,6 +2736,25 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.nhl.com/sabres/news/buffalo-sabres-reveal-unveil-new-third-jersey-black-and-red-goathead-n-337227796",
+            "note": "Redesigned white bison head crest announced for 2022–23, based on 1996–2006 uniforms."
+          },
+          {
+            "url": "https://www.nhl.com/sabres/news/2026-27-buffalo-sabres-alternate-jersey-schedule",
+            "note": "Red-and-black alternate remains in 2026–27 rotation; not the new Hometown Remix."
+          }
+        ],
+        "officialPalette": {
+          "named": [
+            "royal blue",
+            "gold",
+            "white"
+          ],
+          "source": "https://www.nhl.com/sabres/team/uniforms",
+          "status": "official uniform color names; hex values not verified"
         }
       }
     },
@@ -2845,7 +2902,13 @@
       "rights": "reference-only; reproduction and production use not cleared",
       "sources": [
         "https://www.sportslogos.net/",
-        "https://sportslogohistory.com/calgary-flames-alternate-logo/"
+        "https://sportslogohistory.com/calgary-flames-alternate-logo/",
+        "https://www.nhl.com/news/nhl-adidas-reverse-retro-jerseys-social-media-reaction-319648864",
+        "https://www.nhl.com/flames/news/dube-having-a-blast-in-alternate-uniform",
+        "https://www.nhl.com/flames/news/topic/game-day/5-things-flames-vs-wild-04-12-25",
+        "https://www.nhl.com/flames/video/go-flames-go-306642900",
+        "https://www.nhl.com/flames/news/flames-going-full-retro-319298278",
+        "https://www.nhl.com/info/terms-of-service"
       ],
       "research": {
         "stage": "candidate",
@@ -2868,8 +2931,10 @@
         },
         "moniker": "Flames",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "GO FLAMES GO",
+          "verified": true,
+          "type": "club-published rally phrase",
+          "source": "https://www.nhl.com/flames/video/go-flames-go-306642900"
         },
         "colors": {
           "primary": "#dd1a32",
@@ -2882,9 +2947,28 @@
           "era": "1998–2007 range for this rendition; current use not verified",
           "image": "https://content.sportslogos.net/logos/1/5/full/kohc3s8yz5fi74z6ojk1od6ah.png",
           "source": "https://www.sportslogos.net/",
-          "technical": "Archive candidate only; current designation and use permission not established",
+          "technical": "HTTP 200 PNG 585×665, alpha 0–255; visual inspection shows standalone yellow/red/black flame horse head with white outline matching historic Blasty identity. Exact vintage vs revived detail not independently matched, below high-resolution target and no first-party standalone rights.",
           "allowReferencePreview": false,
-          "permission": "not granted or verified"
+          "permission": "Reference only; no grant found. NHL terms §7 restrict logo reproduction; no production clearance.",
+          "fileAudit": {
+            "asOf": "2026-12-28",
+            "files": [
+              {
+                "source": "archive",
+                "dimensions": [
+                  585,
+                  665
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "standalone transparent horse mark, historic reference, low resolution; exact era pending"
+              }
+            ],
+            "rightsSource": "https://www.nhl.com/info/terms-of-service",
+            "standaloneFirstPartyVerified": false
+          }
         },
         "archiveIndex": {
           "name": "Sports Logo History",
@@ -2896,6 +2980,29 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.nhl.com/news/nhl-adidas-reverse-retro-jerseys-social-media-reaction-319648864",
+            "note": "Blasty flame horse first worn in 1998; revived in the 2020–21 Reverse Retro program."
+          },
+          {
+            "url": "https://www.nhl.com/flames/news/dube-having-a-blast-in-alternate-uniform",
+            "note": "Club confirms the horse head on its 2023–24 alternate."
+          },
+          {
+            "url": "https://www.nhl.com/flames/news/topic/game-day/5-things-flames-vs-wild-04-12-25",
+            "note": "Club confirms Blasty appearance in 2025–26; exact archived rendition's era and 2026–27 use not confirmed."
+          }
+        ],
+        "officialPalette": {
+          "named": [
+            "red",
+            "yellow",
+            "white"
+          ],
+          "source": "https://www.nhl.com/flames/news/flames-going-full-retro-319298278",
+          "status": "official primary palette names from 2020 branding return; hex values not verified"
         }
       }
     },
@@ -4003,7 +4110,13 @@
       "rights": "reference-only; reproduction and production use not cleared",
       "sources": [
         "https://www.sportslogos.net/",
-        "https://sportslogohistory.com/seattle-kraken-alternate-logo/"
+        "https://sportslogohistory.com/seattle-kraken-alternate-logo/",
+        "https://www.nhl.com/kraken/news/seattle-kraken-colors-317634474",
+        "https://www.nhl.com/news/seattle-kraken-nhl-jerseys-revealed-325698098",
+        "https://www.nhl.com/news/nhl-fanatics-hometown-remix-jersey-descriptions",
+        "https://www.nhl.com/kraken/news/the-final-buzzer-dream-deferred-327189766",
+        "https://www.nhl.com/news/seattle-kraken-nickname-for-nhl-expansion-team-317588092",
+        "https://www.nhl.com/info/terms-of-service"
       ],
       "research": {
         "stage": "candidate",
@@ -4026,8 +4139,10 @@
         },
         "moniker": "Kraken",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "LET’S GO KRAKEN",
+          "verified": true,
+          "type": "documented crowd chant",
+          "source": "https://www.nhl.com/kraken/news/the-final-buzzer-dream-deferred-327189766"
         },
         "colors": {
           "primary": "#000d33",
@@ -4040,9 +4155,40 @@
           "era": "2021–22 onward",
           "image": "https://content.sportslogos.net/logos/1/6740/full/seattle_kraken_logo_alternate_20223969.png",
           "source": "https://www.sportslogos.net/",
-          "technical": "Archive candidate only; current designation and use permission not established",
+          "technical": "HTTP 200 PNG 843×547 archive image matches anchor identity but has dark navy background panel and watermark. ESPN 4096×4096 alpha PNG is same anchor silhouette in dark-on-light colorway; separate rendition, inadequate dark-mode contrast, no first-party standalone permission; do not replace approved reference.",
           "allowReferencePreview": false,
-          "permission": "not granted or verified"
+          "permission": "Reference only; no grant found. NHL terms §7 restrict logo reproduction; no production clearance.",
+          "fileAudit": {
+            "asOf": "2026-12-28",
+            "files": [
+              {
+                "source": "archive",
+                "dimensions": [
+                  843,
+                  547
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "identity matched, background and watermark; review link only"
+              },
+              {
+                "source": "ESPN partner",
+                "dimensions": [
+                  4096,
+                  4096
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "distinct anchor, different dark colorway, review reference only"
+              }
+            ],
+            "rightsSource": "https://www.nhl.com/info/terms-of-service",
+            "standaloneFirstPartyVerified": false
+          }
         },
         "archiveIndex": {
           "name": "Sports Logo History",
@@ -4054,6 +4200,31 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.nhl.com/kraken/news/seattle-kraken-colors-317634474",
+            "note": "Club confirms Space Needle anchor as secondary shoulder identity."
+          },
+          {
+            "url": "https://www.nhl.com/news/seattle-kraken-nhl-jerseys-revealed-325698098",
+            "note": "2021–22 game sweater secondary crest confirmed."
+          },
+          {
+            "url": "https://www.nhl.com/news/nhl-fanatics-hometown-remix-jersey-descriptions",
+            "note": "2026–27 special edition incorporates the anchor on front; this is not proof of identical rendition."
+          }
+        ],
+        "officialPalette": {
+          "named": [
+            "Deep Sea Blue",
+            "Ice Blue",
+            "Shadow Blue",
+            "Boundless Blue",
+            "Red Alert"
+          ],
+          "source": "https://www.nhl.com/news/seattle-kraken-nickname-for-nhl-expansion-team-317588092",
+          "status": "official names; hex values not verified"
         }
       }
     },
@@ -17247,13 +17418,15 @@
     ]
   },
   "latestFirstPartyProvenancePass": {
-    "asOf": "2026-12-21",
-    "scope": "NHL / Los Angeles, San Jose, Tampa Bay",
+    "asOf": "2026-12-28",
+    "scope": "NHL / Buffalo, Calgary, Seattle",
     "rallyReferencesVerified": 3,
     "officialAlternateIdentitiesFound": 3,
+    "officialNamedPalettes": 3,
+    "inspectedAssetFiles": 5,
     "selectedAssetsReplaced": 0,
     "newStandaloneAssetsCleared": 0,
-    "notes": "Three separate reference candidates and three documented crowd chants. Approved artwork and counts unchanged."
+    "notes": "Confirmed approved mark identities independently; visually inspected five references with measured dimensions and alpha. Buffalo and Seattle archive panels are watermarked/non-standalone; Calgary is small vintage art. Provider Buffalo is a different mark; provider Seattle a different colorway. Keep approved picks and source-verified/rights-cleared counts unchanged pending standalone verification."
   },
   "firstPartyProvenanceBatches": [
     {
@@ -17307,6 +17480,17 @@
       "selectedAssetsReplaced": 0,
       "newStandaloneAssetsCleared": 0,
       "notes": "Three separate reference candidates and three documented crowd chants. Approved artwork and counts unchanged."
+    },
+    {
+      "asOf": "2026-12-28",
+      "scope": "NHL / Buffalo, Calgary, Seattle",
+      "rallyReferencesVerified": 3,
+      "officialAlternateIdentitiesFound": 3,
+      "officialNamedPalettes": 3,
+      "inspectedAssetFiles": 5,
+      "selectedAssetsReplaced": 0,
+      "newStandaloneAssetsCleared": 0,
+      "notes": "Confirmed approved mark identities independently; visually inspected five references with measured dimensions and alpha. Buffalo and Seattle archive panels are watermarked/non-standalone; Calgary is small vintage art. Provider Buffalo is a different mark; provider Seattle a different colorway. Keep approved picks and source-verified/rights-cleared counts unchanged pending standalone verification."
     }
   ]
 }
