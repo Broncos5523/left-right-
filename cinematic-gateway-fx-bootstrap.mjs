@@ -37,14 +37,20 @@ function reconcile(){
  const token=++generation;
  try{
   fx=createFiveBoardFX({
-   mount:document.body,role:'top-right',league:assignment.league,eventId:String(assignment.event),
+   mount:document.body,role:'top-right',league:assignment.league.toLowerCase(),eventId:String(assignment.event),
    config:{enabled},delaySeconds,teamBranding:cinematicBranding,
    verifiedLeagueRecord:assignment.league==='NBA'?nbaRecord?.points:undefined
   });
   key=next;
-  fx.startJournal({pollMs:4000,shared:globalThis.ManCaveSharedSports,onSnapshot(snapshot){
+  const eventId=String(assignment.event),league=assignment.league;
+  fx.startJournal({pollMs:4000,shared:globalThis.ManCaveSharedSports,
+  fallbackRead:async signal=>{
+   const r=await fetch('/summary?league='+encodeURIComponent(league)+'&event='+encodeURIComponent(eventId),{cache:'no-store',signal});
+   if(!r.ok)throw Error('Gateway summary '+r.status);
+   return r.json();
+  },onSnapshot(summary,packet){
    if(disposed||token!==generation||key!==next)return;
-   globalThis.ManCaveGatewayRouteSnapshot?.(assignment,snapshot.summary);
+   globalThis.ManCaveGatewayRouteSnapshot?.(assignment,summary);
   },onError(){/* Receiver keeps its existing direct summary/last board fallback. */}});
   legacyGuard(true);
  }catch{
