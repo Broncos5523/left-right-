@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NCAA takeover review</title><style>body{background:#000;color:#fff;margin:0;font:16px system-ui}#notice{position:fixed;bottom:0;left:0;z-index:2147483500;padding:4px;background:#000;color:#bbb;font:11px system-ui}</style><div id="notice">NCAA TAKEOVER · RECORDED EXAMPLE · REVIEW ONLY</div><script type="module">
+import {renderTakeover} from './cbb-five-board-fx.mjs';
+const q=new URLSearchParams(location.search),role=q.get('screen')||'top-left',kind=q.get('example')||'intro',data=await fetch('./cbb-takeover-examples.json').then(r=>r.json());if(!data[kind])throw Error('No recorded example');
+if(kind==='secondHalf'){document.body.style.background='black url(./asset/review-beneath/'+role+'.jpg) center/contain no-repeat fixed';document.body.style.minHeight='100vh';document.querySelector('#notice').textContent='SECOND HALF BANNER · OVER RECORDED SAMPLE BOARD · REVIEW ONLY';}
+renderTakeover(document.body,data[kind],role,'cbb',{elapsedMs:750});
+</script></html>

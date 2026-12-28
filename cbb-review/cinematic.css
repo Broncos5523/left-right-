@@ -219,3 +219,15 @@ body[data-view=wing] .wing .banner{font-size:4.5cqw;white-space:normal;text-alig
 .wing .coach img.coach-photo{width:100%;height:100%;object-fit:contain;object-position:center bottom;background:none;clip-path:none;padding:0 .35cqw;min-height:0}
 
 .wing:not(.postwing) .coach{grid-template-columns:minmax(0,55%) minmax(0,45%)}.wing .coach>div{min-width:0}.wing:not(.postwing) .coach h3.coach-long-name{font-size:4.55cqw}.wing.postwing .coach h3.coach-long-name .coach-last{font-size:5.6cqw}
+/* NCAA-only reviewed header transparency. Preserve score/logo/banner geometry. */
+body[data-view=wing] .wing.neon-wing .head{
+ background:linear-gradient(145deg,color-mix(in srgb,color-mix(in srgb,var(--accent),black 20%) 64%,transparent),color-mix(in srgb,color-mix(in srgb,var(--accent),black 42%) 57%,transparent));
+ box-shadow:inset 0 0 11px var(--neon-edge),inset 0 -1px 0 var(--neon-primary);
+}
+body[data-view=wing] .wing.neon-wing .banner{
+ background:linear-gradient(130deg,color-mix(in srgb,color-mix(in srgb,var(--accent),black 18%) 56%,transparent),color-mix(in srgb,color-mix(in srgb,var(--accent),black 38%) 52%,transparent));
+ box-shadow:inset 0 0 10px var(--neon-edge),inset 0 -1px 0 var(--neon-primary);
+}
+body[data-view=wing] .wing.postwing.neon-wing .head{background:#07131b9e;}
+body[data-view=wing] .wing.postwing.neon-wing .head:before{background:color-mix(in srgb,color-mix(in srgb,var(--accent),black 26%) 59%,transparent)}
+body[data-view=wing] .wing.neon-wing .head .nm,body[data-view=wing] .wing.neon-wing .head .score,body[data-view=wing] .wing.neon-wing .banner{ text-shadow:0 2px 4px #000,0 0 10px #0008; }
