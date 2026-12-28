@@ -247,7 +247,15 @@ function recognizeGatewayProcess(pid,file,{readFile=fs.readFileSync,readLink=fs.
   // a valid delimiter, normal non-code-loading runtime options can
   // precede the script, and args after the script are passed to the
   // gateway rather than executed by Node. Preserve all exact args.
-  let scriptIndex=1;
+  // Google Play Termux's Android linker wrapper exposes a duplicated Node
+  // path in the kernel cmdline: node, /data/.../bin/node, gateway.cjs.
+  // Recognize only the exact current Termux Node executable as that
+  // duplicate. On restart Node's own launcher recreates the wrapper.
+  const trustedNode=realPath(execPath);
+  const termuxNode=/^\/data\/(?:data|user\/\d+)\/[^/]+\/files\/usr\/bin\/node(?:js)?$/.test(trustedNode);
+  const duplicate=termuxNode&&args.length>=3&&path.isAbsolute(args[1])&&/^node(?:js)?$/.test(path.basename(args[1]))&&realPath(args[1])===trustedNode;
+  const launchArgStart=duplicate?2:1;
+  let scriptIndex=launchArgStart;
   const harmless=/^--(?:no-warnings|trace-warnings|trace-deprecation|no-deprecation|enable-source-maps|disable-warning=DEP[0-9]+|max[-_]old[-_]space[-_]size=[0-9]+)$/;
   while(scriptIndex<args.length&&harmless.test(args[scriptIndex]))scriptIndex++;
   if(args[scriptIndex]==='--')scriptIndex++;
@@ -261,14 +269,21 @@ function recognizeGatewayProcess(pid,file,{readFile=fs.readFileSync,readLink=fs.
    if(!['EACCES','EPERM','ENOENT'].includes(e?.code)||!path.isAbsolute(args[0])||realPath(args[0])!==realPath(execPath))return null;
    exe=execPath;
   }
-  if(!/^node(?:js)?$/.test(path.basename(exe)))return null;
-  // A readable executable must agree with the actual current Node binary
-  // or the absolute path from the verified launch command.
-  if(realPath(exe)!==realPath(execPath)&&(!path.isAbsolute(args[0])||realPath(exe)!==realPath(args[0])))return null;
+  if(duplicate){
+   const actual=realPath(exe);
+   const linker=/^\/(?:system\/bin|apex\/com\.android\.runtime\/bin)\/linker(?:64)?$/.test(actual);
+   if(actual!==trustedNode&&!linker)return null;
+   // Spawn the verified Node executable with the normalized arguments,
+   // not the Android linker, and not a second Node path.
+   exe=execPath;
+  }else{
+   if(!/^node(?:js)?$/.test(path.basename(exe)))return null;
+   if(realPath(exe)!==trustedNode&&(!path.isAbsolute(args[0])||realPath(exe)!==realPath(args[0])))return null;
+  }
   const raw=readFile(root+'/stat','utf8'),fields=raw.slice(raw.lastIndexOf(')')+2).split(' '),started=fields[19];
   if(!/^\d+$/.test(started))return null;
   const env=Object.fromEntries(readFile(root+'/environ','utf8').split('\0').filter(x=>x.includes('=')).map(x=>[x.slice(0,x.indexOf('=')),x.slice(x.indexOf('=')+1)]));
-  return {pid,identity:pid+':'+started,args,cwd,exe,env};
+  return {pid,identity:pid+':'+started,args,launchArgs:args.slice(launchArgStart),cwd,exe,env};
  }catch{return null}
 }
 function makeSystemIO({home=os.homedir()}={}){
@@ -360,7 +375,7 @@ function makeSystemIO({home=os.homedir()}={}){
   const fd=fs.openSync(path.join(dir,'gateway-restart.log'),'a',0o600);
   try{
    const env={...before.env};if(before.revision!==(before.env.UPPER_TV_NFL_NBA_REVISION||before.pointer))env.UPPER_TV_NFL_NBA_REVISION=before.revision;
-   const child=cp.spawn(before.exe,before.args.slice(1),{cwd:before.cwd,env,detached:true,stdio:['ignore',fd,fd]});
+   const child=cp.spawn(before.exe,before.launchArgs||before.args.slice(1),{cwd:before.cwd,env,detached:true,stdio:['ignore',fd,fd]});
    let spawnError=null;child.on('error',e=>{spawnError=e});child.unref();
    for(let i=0;i<40;i++){if(spawnError)throw spawnError;const p=proc(child.pid);if(p){if(active().length!==1)throw Error('Duplicate gateway process');return p.identity;}await wait(100);}
    throw Error('Gateway failed to start');

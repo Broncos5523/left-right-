@@ -22,6 +22,15 @@ test('Termux argc=3: exact script after a non-loading node option or delimiter, 
   const p=recognizeGatewayProcess(1234,name,fake({args,err:null}));assert.deepEqual(p?.args,args);
  }
 });
+test('actual observed termux node,node,gateway: normalized restart never passes a duplicate executable as the script',()=>{
+ for(const actualExe of [exe,'/system/bin/linker64','/apex/com.android.runtime/bin/linker64']){
+  const args=[exe,exe,name],p=recognizeGatewayProcess(1234,name,fake({args,err:null,actualExe}));
+  assert.ok(p,actualExe);assert.deepEqual(p.args,args);assert.deepEqual(p.launchArgs,[name]);assert.equal(p.exe,exe);
+ }
+ assert.equal(recognizeGatewayProcess(1234,name,fake({args:[exe,'/other/node',name],err:null,actualExe:'/system/bin/linker64'})),null);
+ assert.equal(recognizeGatewayProcess(1234,name,fake({args:[exe,exe,name],err:null,actualExe:'/other/linker64'})),null);
+ const flags=[exe,exe,'--no-warnings',name,'--legacy'];assert.deepEqual(recognizeGatewayProcess(1234,name,fake({args:flags,err:null,actualExe:'/system/bin/linker64'})).launchArgs,['--no-warnings',name,'--legacy']);
+});
 test('recognize a real same-UID child by exact script and start identity, including emulated Android EACCES',async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'mancave-identity-'));const file=path.join(dir,'gateway-corrected.cjs');fs.writeFileSync(file,'setTimeout(()=>{},30000);');
  const child=cp.spawn(process.execPath,['--no-warnings',file],{cwd:dir,env:{...process.env,UPPER_TV_INTEGRATED:'1'},stdio:'ignore'});
