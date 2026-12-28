@@ -167,7 +167,9 @@ export function createFiveBoardFX({mount,role,league,eventId,config={},clock=()=
  ensureStyle(mount.ownerDocument);
  const detector=createDetector({league,eventId,verifiedLeagueRecord});
  const releaseLocal=s=>Number.isFinite(s.localReleaseAt)?s.localReleaseAt:globalThis.ManCaveSharedSports?.localAt?.(s.releaseAt)??s.releaseAt;
- const serverLocal=t=>globalThis.ManCaveSharedSports?.localAt?.(t)??t;
+ const observedLocal=s=>Number.isFinite(s.localObservedAt)?s.localObservedAt:Number.isFinite(s.localReleaseAt)&&Number.isFinite(s.releaseAt)?s.localReleaseAt-(s.releaseAt-s.seq):globalThis.ManCaveSharedSports?.localAt?.(s.seq)??s.seq;
+ const serverLocal=(t,s)=>observedLocal(s)+(t-s.seq);
+ let cleanupJournal=null,transport='inactive';
  let alive=true,lastSeq=-Infinity,lastPacket=null,lastSeenAt=0,queue=null,timer=null,introTimer=null,endTimer=null,remove=null,pollTimer=null,abort=null;
  const consumed=new Set();
  const enabled=()=>typeof config.enabled==='function'?config.enabled():config.enabled!==false;
@@ -194,18 +196,18 @@ export function createFiveBoardFX({mount,role,league,eventId,config={},clock=()=
   }
   const now=clock();
   const localRelease=releaseLocal(s);
-  const serverNow=s.seq+(now-(globalThis.ManCaveSharedSports?.localAt?.(s.seq)??s.seq));
+  const serverNow=s.seq+(now-observedLocal(s));
   const stale=!intro&&Number.isFinite(localRelease)&&now-localRelease>30000;
   const result=detector.ingest(s.summary,{seq:s.seq,now:serverNow,recoveryBaseline:!!s.recoveryBaseline||stale});
   if(s.recoveryBaseline||stale)clear();
   if(!enabled()){clear();stop();}
   else for(const e of result){
    if(stale||s.recoveryBaseline)continue;
-   const start=e.kind==='intro'?serverLocal(e.startAt):localRelease+Math.max(0,Math.min(120,Number(delaySeconds())||0))*1000;
+   const start=e.kind==='intro'?serverLocal(e.startAt,s):localRelease+Math.max(0,Math.min(120,Number(delaySeconds())||0))*1000;
    schedule(e,start);
   }
   if(introTimer!==null)clearTimer(introTimer);introTimer=null;
-  const target=detector.nextIntroAt(),localTarget=Number.isFinite(target)?serverLocal(target):null;
+  const target=detector.nextIntroAt(),localTarget=Number.isFinite(target)?serverLocal(target,s):null;
   if(!intro&&Number.isFinite(localTarget)&&localTarget>clock()&&localTarget-clock()<60000){
    introTimer=setTimer(()=>{
     // The latest sample must still be recent and pregame at the scheduled intro time.
@@ -214,43 +216,97 @@ export function createFiveBoardFX({mount,role,league,eventId,config={},clock=()=
   }
   return result;
  }
- function startJournal({pollMs=4000,shared=globalThis.ManCaveSharedSports,onError=()=>{},onSnapshot=()=>{},fallbackRead}={}){
-  let active=true,needsBaseline=false,misses=0;
+ function startJournal({pollMs=4000,shared=globalThis.ManCaveSharedSports,realtime=globalThis.ManCaveRealtimeFeed,onError=()=>{},onSnapshot=()=>{},fallbackRead}={}){
+  // Reuse the receiver's existing parent-owned realtime subscription, not a new SSE stream.
+  // This retains the faster NFL confirmed/core event path and its server-local release clock.
+  cleanupJournal?.();
+  let active=true,polling=false,pollGeneration=0,needsBaseline=false,misses=0,unsubscribe=null,source='none';
   const direct=typeof fallbackRead==='function'?fallbackRead:async signal=>{
    const sport=league==='nba'?'basketball/nba':'football/nfl';
    const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/'+sport+'/summary?event='+encodeURIComponent(eventId),{cache:'no-store',signal});
    if(!r.ok)throw Error('ESPN fallback '+r.status);
    return r.json();
   };
-  const tick=async()=>{
-   if(!alive||!active)return;
+  function validPacket(s){return idString(s?.summary?.header?.id)===idString(eventId)&&Number.isFinite(s?.seq)&&Number.isFinite(s?.releaseAt)&&s.releaseAt>=s.seq;}
+  function accept(s,baseline=false){
+   if(!active||!alive||!validPacket(s))return;
+   const packet=baseline?{...s,recoveryBaseline:true}:s;
+   if(!packet.recoveryBaseline&&packet.seq<=lastSeq)return;
+   handle(packet);onSnapshot(packet.summary,packet);
+  }
+  function stopPoll(){
+   polling=false;pollGeneration++;
+   if(pollTimer!==null)clearTimer(pollTimer);pollTimer=null;abort?.abort();abort=null;
+  }
+  const tick=async(gen)=>{
+   if(!alive||!active||!polling||gen!==pollGeneration)return;
    const request=new AbortController();abort=request;
+   const current=()=>alive&&active&&polling&&gen===pollGeneration&&!request.signal.aborted;
    try{
     if(!shared?.journal)throw Error('Shared clock unavailable');
-    const snapshots=await shared.journal(league,eventId,lastSeq===-Infinity?0:lastSeq,request.signal);
+    const snapshots=await shared.journal(league,eventId,needsBaseline||lastSeq===-Infinity?0:lastSeq,request.signal);
+    if(!current())return;
     misses=0;
-    for(const s of snapshots){
-     if(idString(s.summary?.header?.id)!==idString(eventId)||!Number.isFinite(s.seq)||!Number.isFinite(s.releaseAt))continue;
-     const packet=needsBaseline?{...s,recoveryBaseline:true}:s;
-     if(handle(packet)!==undefined&&s.seq>=lastSeq){needsBaseline=false;onSnapshot(packet.summary,packet);}
+    const records=(Array.isArray(snapshots)?snapshots:[]).filter(validPacket);
+    // A transport handoff always establishes the latest baseline, never backfills an
+    // accumulated sequence of old scoring events. Existing consumed IDs survive both sources.
+    for(const s of needsBaseline?records.slice(-1):records){
+     if(!current())return;
+     accept(s,needsBaseline);needsBaseline=false;
     }
    }catch(e){
-    if(active&&!request.signal.aborted){onError(e);misses++;
-     // Without a shared release clock, preserve phase routing via direct data but do not
-     // play unsynchronized full-wall FX. Re-baseline on the next real shared snapshot.
+    if(current()){
+     onError(e);misses++;
      if(misses>=2||!shared?.journal){
       needsBaseline=true;clear();stop();
       try{
        const summary=await direct(request.signal);
-       if(alive&&active&&idString(summary?.header?.id)===idString(eventId))onSnapshot(summary,{summary,seq:clock(),fallback:true,recoveryBaseline:true});
-      }catch(error){if(active&&!request.signal.aborted)onError(error);}
+       if(current()&&idString(summary?.header?.id)===idString(eventId))onSnapshot(summary,{summary,seq:clock(),fallback:true,recoveryBaseline:true});
+      }catch(error){if(current())onError(error);}
      }
     }
    }
-   finally{if(abort===request)abort=null;if(alive&&active)pollTimer=setTimer(tick,pollMs);}
+   finally{
+    if(abort===request)abort=null;
+    if(current())pollTimer=setTimer(()=>tick(gen),pollMs);
+   }
   };
-  tick();return ()=>{active=false;if(pollTimer!==null)clearTimer(pollTimer);abort?.abort();};
+  function beginJournal(){
+   if(!active||!alive||polling)return;
+   // A fallback to the journal must never replay what the realtime feed already delivered.
+   if(source==='push'||source==='waiting-push')needsBaseline=true;
+   clear();source='journal';transport='journal';polling=true;const gen=++pollGeneration;tick(gen);
+  }
+  function pushed(packet){
+   if(!active||!alive||!validPacket(packet)||!Number.isFinite(packet.localReleaseAt))return;
+   const resumed=source==='journal'||source==='waiting-push'&&lastSeq!==-Infinity;
+   if(polling)stopPoll();
+   source='push';transport='push';
+   accept(packet,resumed||needsBaseline||packet.recoveryBaseline===true);needsBaseline=false;
+  }
+  function pushStatus(state,reason){
+   if(!active||!alive)return;
+   if(state==='fallback'){if(reason)onError(Error(reason));beginJournal();return;}
+   if(state==='connecting'||state==='reconnecting'||state==='push'){
+    // No duplicate requests while a healthy existing realtime transport is delivering.
+    // The subscription's own watchdog will explicitly request journal fallback if needed.
+    if(source==='journal'){needsBaseline=true;stopPoll();source='waiting-push';}
+    if(state!=='push'&&source==='push'){needsBaseline=true;source='waiting-push';}
+    transport=state;
+   }
+  }
+  if(league==='nfl'&&realtime?.eligible?.(league,eventId)&&typeof realtime.subscribe==='function'){
+   source='waiting-push';transport='connecting';
+   try{unsubscribe=realtime.subscribe(league,eventId,pushed,pushStatus);}catch(error){onError(error);}
+   if(typeof unsubscribe!=='function')beginJournal();
+  }else beginJournal();
+  const cleanup=()=>{
+   if(!active)return;active=false;stopPoll();
+   try{unsubscribe?.()}finally{unsubscribe=null;transport='inactive';}
+   if(cleanupJournal===cleanup)cleanupJournal=null;
+  };
+  cleanupJournal=cleanup;return cleanup;
  }
- return {ingest:s=>handle(s),startJournal,dispose(){alive=false;clear();stop();if(introTimer!==null)clearTimer(introTimer);if(pollTimer!==null)clearTimer(pollTimer);abort?.abort();},getState:()=>({enabled:enabled(),role,league,eventId,lastSeq,showing:!!remove,pending:queue?.e.id||null,consumed:consumed.size})};
+ return {ingest:s=>handle(s),startJournal,dispose(){alive=false;cleanupJournal?.();clear();stop();if(introTimer!==null)clearTimer(introTimer);if(pollTimer!==null)clearTimer(pollTimer);abort?.abort();},getState:()=>({enabled:enabled(),role,league,eventId,lastSeq,transport,showing:!!remove,pending:queue?.e.id||null,consumed:consumed.size})};
 }
 const idString=x=>String(x??'');

@@ -34,3 +34,15 @@ html.nba-arena-wing .stats b{font-size:clamp(21px,3.6vh,52px);line-height:1.2;le
 html.nba-arena-wing .arena-review-label{display:block;position:fixed;z-index:4;bottom:.2vh;left:0;right:0;text-align:center;font:700 clamp(8px,1vh,14px) Arial;letter-spacing:.08em;text-shadow:0 1px 4px #000;pointer-events:none}
 html.nba-arena-wing .arena-review-label:empty{display:none}
 @media(prefers-reduced-motion:reduce){html.nba-arena-wing *{animation:none!important;transition:none!important}}
+/* Dec 28 approved dark angular restyle. Keep the existing 14vh header, score size,
+   mounted player rows and live band/temperature/foul/lineup animations intact. */
+html.nba-arena-wing body:before{background:linear-gradient(180deg,#0008 0%,#0009 33%,#000b 100%)}
+html.nba-arena-wing .header{background:#07111a;background:linear-gradient(135deg,color-mix(in srgb,var(--accent),#000 25%),color-mix(in srgb,var(--accent),#000 50%));border-top:3px solid var(--accent);clip-path:polygon(0 0,96% 0,100% 10%,100% 100%,4% 100%,0 90%)}
+html.nba-arena-wing .header .logo-group{padding:0 .6vw}
+html.nba-arena-wing .arena-game-state{font-style:italic}
+html.nba-arena-wing .band{border-top:3px solid var(--accent);border-bottom:0;font-style:italic;clip-path:polygon(0 0,96% 0,100% 25%,100% 100%,4% 100%,0 75%);background:#07111a;background:linear-gradient(130deg,color-mix(in srgb,var(--accent),black 25%),color-mix(in srgb,var(--accent),black 48%))}
+html.nba-arena-wing .arena-lineup-state{font-style:italic;color:#c2d3de}
+html.nba-arena-wing #app .row{background:linear-gradient(110deg,#07151eeb,#020b11af);border-top:1px solid #7795a45e;border-bottom:0;isolation:isolate}
+html.nba-arena-wing #app .row:last-of-type{border-bottom:1px solid #7795a49c}
+html.nba-arena-wing .player{font-family:'Roboto Condensed','Arial Narrow',Arial,sans-serif;font-weight:900}
+html.nba-arena-wing .stats{border-left:1px solid #6c8a987f}

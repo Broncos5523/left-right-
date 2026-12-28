@@ -21,7 +21,7 @@ jobs:
           check node test-nfl-field-art.mjs
           check node test-nfl-phase-data.mjs fixtures/nfl-pre.json fixtures/nfl-final.json
           check node scripts/test-nfl-cinematic.mjs fixtures/nfl-final.json
-          check node --test nba-review/nba-model.test.mjs
+          check node --test nba-review/nba-model.test.mjs nba-review/cinematic-model.test.mjs
           check node test-stadium-art-map.mjs
           check node test-stadium-phase.mjs
           check node test-phase-router.mjs

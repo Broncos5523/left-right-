@@ -349,13 +349,15 @@ function getModel(d,id){
  const away=teams.find(x=>x.homeAway==='away')?.team,home=teams.find(x=>x.homeAway==='home')?.team;
  if(!away||!home||!clean(away.displayName)||!clean(home.displayName))throw Error('Missing teams');
  const venue=d.gameInfo?.venue||c.venue||{},v=clean(venue.fullName||venue.name),a=venue.address||{},city=[clean(a.city),clean(a.state||a.country)].filter(Boolean).join(', ');
- const networks=[...(Array.isArray(c.broadcasts)?c.broadcasts:[]),...(Array.isArray(d.broadcasts)?d.broadcasts:[])].flatMap(b=>[...(Array.isArray(b.names)?b.names:[]),b.media?.shortName,b.media?.name,b.name]).map(clean).filter(Boolean);
+ const broadcasts=[...(Array.isArray(c.broadcasts)?c.broadcasts:[]),...(Array.isArray(d.broadcasts)?d.broadcasts:[])].filter(b=>!/(?:radio|audio)/i.test([b.type?.shortName,b.type?.longName,b.type?.slug,b.media?.name].filter(Boolean).join(' '))&&(!b.region||String(b.region).toLowerCase()==='us'));
+ const networks=broadcasts.flatMap(b=>Array.isArray(b.names)&&b.names.length?b.names:[b.media?.shortName||b.media?.name||b.name]).map(clean).filter(Boolean);
+ const networkMarket=broadcasts.length&&broadcasts.every(b=>b.isNational===true||b.market?.type==='National')?'NATIONAL BROADCAST':'BROADCAST';
  const date=new Date(c.date||d.header?.date||''),valid=Number.isFinite(date.getTime());
  const dateText=valid?new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'America/New_York'}).format(date):'DATE UNAVAILABLE';
  const timeText=valid&&c.timeValid!==false?new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'}).format(date)+' ET':'TIME TBD';
  const season=Number(d.header?.season?.type),seasonText=({1:'PRESEASON',2:'REGULAR SEASON',3:'PLAYOFFS'})[season]||'';
  const team=t=>({name:clean(t.displayName),short:clean(t.shortDisplayName||t.name),code:clean(t.abbreviation),logo:[t.logo,...(Array.isArray(t.logos)?t.logos.map(x=>x.href):[])].find(u=>typeof u==='string'&&/^https:\/\/(?:a\.espncdn\.com|assets\.nhle\.com)\//i.test(u))||''});
- return {startAt:valid?date.getTime():null,weekText:Number.isInteger(d.header?.week)?'WEEK '+d.header.week:'',away:team(away),home:team(home),venue:v||'VENUE UNAVAILABLE',city:city||'LOCATION UNAVAILABLE',seasonText,dateText,timeText,network:[...new Set(networks)].join(' / ')||'NETWORK TBD',tdGarden:/^td garden$/i.test(v),status:c.status?.type?.state==='post'?'FINAL MATCHUP':c.status?.type?.state==='in'?'GAME IN PROGRESS':'SCHEDULED MATCHUP'};
+ return {startAt:valid?date.getTime():null,weekText:Number.isInteger(d.header?.week)?'WEEK '+d.header.week:'',away:team(away),home:team(home),venue:v||'VENUE UNAVAILABLE',city:city||'LOCATION UNAVAILABLE',seasonText,dateText,timeText,network:[...new Set(networks)].join(' / ')||'NETWORK TBD',networkMarket,tdGarden:/^td garden$/i.test(v),status:c.status?.type?.state==='post'?'FINAL MATCHUP':c.status?.type?.state==='in'?'GAME IN PROGRESS':'SCHEDULED MATCHUP'};
 }
 
 const $=s=>document.querySelector(s),stage=$('#stadium'),wait=$('#wait'),frame=$('#stadiumFrame');

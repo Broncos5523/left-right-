@@ -5,13 +5,19 @@ const set=(root,sel,val)=>{const n=root.querySelector(sel);const t=String(val??'
 const safeLogo=u=>typeof u==='string'&&(/^https:\/\/(?:a\.espncdn\.com|assets\.nhle\.com)\//i.test(u)||/^fixtures\/logos\/[A-Z0-9-]+\.png$/.test(u))?u:'';
 const upper=s=>String(s??'').toUpperCase();
 const states=new WeakMap();
+const rgb=x=>/^#[0-9a-f]{6}$/i.test(x||'')?[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)):[130,152,175];
+const saturation=a=>Math.max(...a)-Math.min(...a);
+function edgeColor(t){
+ const a=rgb(t.accent),c=rgb(t.color),v=saturation(a)>30?a:c;
+ const mixed=v.map(n=>Math.round(n*.55+255*.45));return '#'+mixed.map(n=>n.toString(16).padStart(2,'0')).join('');
+}
 function mark(t,url){
  const el=create('div','phase-icon'),img=create('img','phase-logo'),fallback=create('b','phase-abbr',t.abbr||'—');
  img.alt=t.name;img.hidden=true;img.onload=()=>{img.hidden=false;fallback.hidden=true};img.onerror=()=>{img.hidden=true;fallback.hidden=false};
  el.append(img,fallback);if(safeLogo(url))img.src=url;return el;
 }
 function teamBlock(t,side,url){
- const b=create('section','phase-team '+side);b.style.setProperty('--team',t.color);b.style.setProperty('--accent',t.accent);
+ const b=create('section','phase-team '+side);b.style.setProperty('--team',t.color);b.style.setProperty('--accent',edgeColor(t));
  const role=create('span','phase-role'),flank=create('div','phase-flank'),outline=document.createElementNS('http://www.w3.org/2000/svg','svg');
  outline.setAttribute('viewBox','0 0 490 600');outline.setAttribute('preserveAspectRatio','none');outline.setAttribute('aria-hidden','true');outline.classList.add('phase-outline');
  const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M 0 2 H 372 L 483 399 L 381 598');outline.append(path);
@@ -21,10 +27,10 @@ function teamBlock(t,side,url){
 }
 function stat(side,t){
  const b=create('div','phase-stat '+side);
- b.style.setProperty('--team',t.color);b.style.setProperty('--accent',t.accent);
+ b.style.setProperty('--team',t.color);b.style.setProperty('--accent',edgeColor(t));
  b.append(create('strong','phase-code',upper(t.abbr)),create('b','phase-value'),create('small','phase-stat-label'));return b;
 }
-function networkBar(network){
+function networkBar(network,market){
  const b=create('div','phase-broadcast'),logos=create('div','phase-net-logos'),label=create('div','phase-net-label');
  // Use existing controller's transparent logos, never introduce a white tile.
  const names=[...new Set(String(network||'').split(/\s+\/\s+|,\s*/).map(x=>x.trim()).filter(x=>x&&x!=='NETWORK TBD'))];
@@ -32,7 +38,7 @@ function networkBar(network){
   const item=globalThis.ManCaveNetworkLogos?.resolved(name);
   if(item){const img=create('img','phase-network-logo');img.alt=item.name;img.onerror=()=>{img.hidden=true};img.src=item.src;logos.append(img);}
  }
- if(names.length){label.append(create('strong','',upper(names.join(' / '))),create('small','','BROADCAST'));b.append(logos,label)}else b.hidden=true;
+ if(names.length){label.append(create('strong','',upper(names.join(' / '))),create('small','',market||'BROADCAST'));b.append(logos,label)}else b.hidden=true;
  return b;
 }
 function createLayer(stage,model,phase,league,logos){
@@ -41,7 +47,7 @@ function createLayer(stage,model,phase,league,logos){
  const brand=create('div','phase-brand');brand.append(create('b','','MAN CAVE SPORTS BOOK'),create('small','',league+' / STADIUM EXPERIENCE'));
  const schedule=create('div','phase-schedule');schedule.append(create('b','phase-season'),create('small','phase-date'));head.append(brand,schedule);
  const venue=create('div','phase-venue');venue.append(create('h2','',upper(model.venue)),create('div','',upper(model.city)));
- const center=create('div','phase-center');center.append(venue,networkBar(model.network));
+ const center=create('div','phase-center');center.append(venue,networkBar(model.network,model.networkMarket));
  const scorebar=create('div','phase-scorebar'),mid=create('div','phase-middle');mid.append(create('strong','phase-state'),create('b','phase-clock'),create('small','phase-detail'));
  scorebar.append(stat('away',phase.teams[0]),mid,stat('home',phase.teams[1]));
  const winner=create('div','phase-winner'),final=create('div','phase-final-message');final.append(create('b','','FINAL'),create('small','phase-final-season'));
@@ -56,7 +62,7 @@ export function drawStadiumPhase(stage,model,phase,league,{fixture=false,logos={
  const active=['pregame','live','postgame'].includes(phase.phase);
  for(const name of ['phase-active','phase-pre','phase-live','phase-final'])stage.classList.toggle(name,name==='phase-active'?active:name==='phase-pre'?phase.phase==='pregame':name==='phase-live'?phase.phase==='live':phase.phase==='postgame');
  let e=stage.querySelector('#phaseOverlay');if(!active){e?.remove();states.delete(stage);return;}
- const identity=JSON.stringify([league,model.venue,model.city,model.network,model.away.logo,model.home.logo,phase.teams.map(t=>[t.id,t.name,t.color,t.accent])]);
+ const identity=JSON.stringify([league,model.venue,model.city,model.network,model.networkMarket,model.away.logo,model.home.logo,phase.teams.map(t=>[t.id,t.name,t.color,t.accent])]);
  const previous=states.get(stage);if(!e||previous?.identity!==identity){e?.remove();e=createLayer(stage,model,phase,league,logos);states.set(stage,{identity});}
  e.hidden=false;
  set(e,'.phase-season',model.weekText||model.seasonText||league);
