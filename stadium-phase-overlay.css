@@ -1,0 +1,35 @@
+/* Review-only overlay: exact existing stadium image remains mounted and no-crop. */
+.stadium.phase-active>.mast,.stadium.phase-active>.match,.stadium.phase-active>.matchup-details{display:none}
+.stadium.phase-active>.shade{background:linear-gradient(180deg,#000a 0%,#0001 30%,transparent 45%,#0003 65%,#000c 100%)}
+.stadium.phase-active>.demo{position:absolute;bottom:3px;z-index:5;font-size:10px;letter-spacing:.5px}
+.phase-overlay{position:absolute;inset:0;z-index:4;color:white;pointer-events:none;font-family:Arial,Helvetica,sans-serif}
+.phase-overlay[hidden],.phase-overlay [hidden]{display:none!important}
+.phase-header{position:absolute;top:24px;left:35px;right:35px;display:flex;justify-content:space-between;font-size:18px;font-weight:900;letter-spacing:3px;text-shadow:0 3px 10px black}
+.phase-brand{max-width:345px;line-height:1.2}.phase-league{max-width:345px;text-align:right}
+.phase-venue{position:absolute;top:28px;left:385px;right:385px;text-align:center;text-shadow:0 4px 10px black;line-height:1.07}
+.phase-venue h2{font-size:48px;margin:0;font-style:italic;font-weight:900;letter-spacing:1px;line-height:1.08;overflow-wrap:anywhere}
+.phase-venue div{font-size:18px;letter-spacing:4px;font-weight:900;margin-top:9px}
+.phase-panel{position:absolute;left:50px;right:50px;bottom:96px;height:250px;display:grid;grid-template-columns:minmax(0,1fr) 370px minmax(0,1fr);gap:3px;isolation:isolate}
+.phase-team{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;isolation:isolate;min-width:0;padding:18px 20px;text-align:center;background:linear-gradient(145deg,#172737e8,#080d16e6);border:2px solid #8095a9;overflow:hidden}
+.phase-team:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,var(--team),transparent 72%);opacity:.66}
+.phase-icon{width:135px;height:135px;display:grid;place-items:center;position:relative}.phase-icon img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px #0009)}.phase-abbr{font-size:54px;font-weight:900;text-shadow:0 4px 10px #000}
+.phase-role{position:absolute;top:12px;font-size:13px;color:#c4d6e5;letter-spacing:3px;font-weight:900}
+.phase-name{font-size:29px;line-height:1.07;text-shadow:0 4px 6px #000;max-width:100%;overflow-wrap:anywhere}
+.phase-record{font-size:17px;letter-spacing:2px;color:#ccd9e4;font-weight:800}
+.phase-middle{display:grid;place-content:center;text-align:center;gap:10px;min-width:0;padding:12px;background:linear-gradient(180deg,#66798b 0%,#152639 16%,#071322 70%,#425769 100%);border:2px solid #899da9}
+.phase-middle strong{font-size:28px;font-style:italic;letter-spacing:4px}
+.phase-middle b{font-size:39px;line-height:1.05}.phase-middle small{font-size:17px;font-weight:800;color:#d2dfe8;overflow-wrap:anywhere}.phase-network{max-width:330px}
+.phase-pre .phase-venue{top:52px}.phase-pre .phase-panel{height:280px;bottom:68px}.phase-pre .phase-team{padding-top:23px}
+.phase-final .phase-panel{top:118px;bottom:137px;height:auto;grid-template-columns:minmax(0,1fr) 31% minmax(0,1fr);gap:0}
+.phase-final .phase-team{border:0;clip-path:polygon(0 0,90% 0,100% 16%,100% 83%,88% 100%,0 100%,3% 50%);background:linear-gradient(150deg,#bdc9d8,#263749 12%,#e0e5ec 15%,#101a26 19%,#bcc9d8 100%);padding:60px 30px 20px 15px;gap:10px;overflow:visible}
+.phase-final .phase-team.home{clip-path:polygon(10% 0,100% 0,97% 50%,100% 100%,12% 100%,0 83%,0 16%);padding:60px 15px 20px 30px}
+.phase-final .phase-team:after{inset:3px;clip-path:inherit;opacity:1;background:linear-gradient(155deg,var(--team),transparent 62%),repeating-linear-gradient(135deg,#ffffff06 0,#ffffff06 2px,transparent 2px,transparent 14px),#08121deb}
+.phase-final .phase-icon{width:245px;height:245px}.phase-final .phase-role{top:24px;font-size:16px}.phase-final .phase-name{font-size:36px}
+.phase-final .phase-score{display:block;font-size:137px;letter-spacing:-5px;line-height:.96;text-shadow:0 5px 8px #000;border-top:1px solid #aec3d777;padding-top:4px;width:90%}
+.phase-final .phase-team.winning .phase-logo{filter:drop-shadow(0 0 15px var(--accent)) drop-shadow(0 6px 9px #000)}
+.phase-final .phase-team.winning .phase-score{border-color:var(--accent);text-shadow:0 0 12px var(--accent),0 5px 8px #000}
+.phase-final .phase-middle{align-self:start;height:91px;clip-path:polygon(0 0,100% 0,91% 100%,9% 100%);background:linear-gradient(180deg,#b7c4d0,#35495d 13%,#101c2c 25%,#040a12 75%,#758c9c);border:0;gap:4px}
+.phase-final .phase-middle strong{font-size:47px;line-height:1.01}.phase-final .phase-middle small{font-size:17px}
+.phase-winner{position:absolute;left:90px;right:90px;bottom:37px;height:93px;display:grid;place-items:center;font-size:48px;font-weight:900;font-style:italic;text-align:center;letter-spacing:1px;clip-path:polygon(0 0,100% 0,96% 100%,4% 100%);background:linear-gradient(180deg,#c4d0d7 0%,var(--winner-accent) 5%,var(--winner) 22%,#07101c 38%,var(--winner) 62%,#07101c 92%,#bfcbd3 100%);text-shadow:0 3px 9px #000;line-height:1.1}
+.phase-review-label{position:absolute;bottom:17px;left:0;right:0;text-align:center;font-size:10px;font-weight:900;letter-spacing:1.2px;color:#f2f4fa;text-shadow:0 2px 5px #000}
+.phase-pre .phase-review-label{bottom:25px}.phase-retry{position:absolute;right:35px;top:67px;background:#03080ddc;color:#ffd992;padding:8px;font-size:16px;font-weight:900}

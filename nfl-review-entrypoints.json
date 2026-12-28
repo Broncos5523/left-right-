@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "league": "NFL",
+  "base": "01a143a34518c4f3d5954fc0ed24e6a97480c24f",
+  "lockedFieldBase": "97626913a2b78b48e87c11ab08b3c28385143699",
+  "overlayPaths": [
+    "nfl-field-art-review.html",
+    "nfl-field-model-r3.mjs",
+    "nfl-field-art.mjs",
+    "nfl-field-catalog.mjs",
+    "nfl-field-assets/",
+    "nfl-phase-data.mjs",
+    "nfl-phase-review.html",
+    "test-nfl-field-art.mjs",
+    "nfl-review-entrypoints.json",
+    "NFL-REVIEW-NOTES.md",
+    "test-nfl-phase-data.mjs"
+  ],
+  "existingDependencies": [
+    "upper-summary-feed.mjs",
+    "football-personnel.js",
+    "team-board.html",
+    "analytics-32-inch-football-v5-live.html"
+  ],
+  "queryKeys": {
+    "league": "NFL (lowercase nfl for existing analytics)",
+    "event": "ESPN event ID",
+    "eventId": "ESPN event ID alias accepted by new files",
+    "phase": "auto|pre|in|post; only actual phase shown",
+    "side": "left|right",
+    "tv": "1",
+    "view": "top-right|left-wing|right-wing|32-inch"
+  },
+  "entrypoints": {
+    "top-left": {
+      "pre": null,
+      "in": null,
+      "post": null,
+      "owner": "Common root phase/stadium overlay"
+    },
+    "top-right": {
+      "pre": "nfl-phase-review.html?league=NFL&eventId={event}&phase=pre&view=top-right&tv=1",
+      "in": "nfl-field-art-review.html?league=NFL&eventId={event}&tv=1",
+      "half": "nfl-field-art-review.html?league=NFL&eventId={event}&tv=1",
+      "post": "nfl-phase-review.html?league=NFL&eventId={event}&phase=post&view=top-right&tv=1"
+    },
+    "left-wing": {
+      "pre": "nfl-phase-review.html?league=NFL&eventId={event}&phase=pre&view=left-wing&side=left&tv=1",
+      "in": "team-board.html?sport=nfl&team={awayDisplayNameUrlEncoded}&eventId={event}&side=left&tv=1&wingArt=stadium-v1&stadiumPreview=1&build=20261228-mirrored",
+      "post": "nfl-phase-review.html?league=NFL&eventId={event}&phase=post&view=left-wing&side=left&tv=1"
+    },
+    "right-wing": {
+      "pre": "nfl-phase-review.html?league=NFL&eventId={event}&phase=pre&view=right-wing&side=right&tv=1",
+      "in": "team-board.html?sport=nfl&team={homeDisplayNameUrlEncoded}&eventId={event}&side=right&tv=1&wingArt=stadium-v1&stadiumPreview=1&build=20261228-mirrored",
+      "post": "nfl-phase-review.html?league=NFL&eventId={event}&phase=post&view=right-wing&side=right&tv=1"
+    },
+    "32-inch": {
+      "pre": "nfl-phase-review.html?league=NFL&eventId={event}&phase=pre&view=32-inch&tv=1",
+      "in": "analytics-32-inch-football-v5-live.html?league=nfl&event={event}&tv=1",
+      "post": "nfl-phase-review.html?league=NFL&eventId={event}&phase=post&view=32-inch&tv=1"
+    }
+  },
+  "limitations": [
+    "Direct preview paths; automatic phase orchestration and receiver FX integration not validated.",
+    "Phase candidate displays reported data, but exact pre/post mockup pixel match and rotation not verified.",
+    "Physical playing-end orientation not supplied by ESPN. Team-side schematic explicitly labeled; no physical coordinates claimed.",
+    "Root owns top-left stadium phase overlay; no top-left changes."
+  ]
+}
