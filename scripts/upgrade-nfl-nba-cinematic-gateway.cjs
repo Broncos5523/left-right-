@@ -225,22 +225,61 @@ function atomic(file,bytes,mode){
  try{fd=fs.openSync(tmp,'wx',mode);fs.writeFileSync(fd,bytes);fs.fsyncSync(fd);fs.closeSync(fd);fd=null;fs.renameSync(tmp,file);}
  finally{if(fd!==undefined&&fd!==null)fs.closeSync(fd);if(fs.existsSync(tmp))fs.unlinkSync(tmp);}
 }
+// Termux/Android may deny /proc/<pid>/exe even when the same UID can
+// read cmdline, cwd, stat and environ. The previous V1 installer launches
+// process.execPath with exactly one absolute gateway script argument.
+// Only accept that exact executable path as the fallback; all other
+// proc identity, script path, source, pointer and health gates remain.
+function recognizeGatewayProcess(pid,file,{readFile=fs.readFileSync,readLink=fs.readlinkSync,realPath=fs.realpathSync,stat=fs.statSync,execPath=process.execPath,uid=process.getuid?.()}={}){
+ try{
+  const root='/proc/'+pid,args=readFile(root+'/cmdline','utf8').split('\0').filter(Boolean);
+  if(args.length!==2||!/^node(?:js)?$/.test(path.basename(args[0]))||!/^\d+$/.test(String(pid)))return null;
+  if(uid==null)return null;
+  if(stat(root).uid!==uid){
+   // Some Android kernels label the /proc directory root-owned even when
+   // its status shows the same actual and effective application UID.
+   const match=readFile(root+'/status','utf8').match(/^Uid:\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)/m);
+   if(!match||Number(match[1])!==uid||Number(match[2])!==uid)return null;
+  }
+  const cwd=readLink(root+'/cwd');
+  if(realPath(path.resolve(cwd,args[1]))!==realPath(file))return null;
+  let exe;
+  try{exe=readLink(root+'/exe');}
+  catch(e){
+   if(!['EACCES','EPERM','ENOENT'].includes(e?.code)||!path.isAbsolute(args[0])||realPath(args[0])!==realPath(execPath))return null;
+   exe=execPath;
+  }
+  if(!/^node(?:js)?$/.test(path.basename(exe)))return null;
+  // A readable executable must agree with the actual current Node binary
+  // or the absolute path from the verified launch command.
+  if(realPath(exe)!==realPath(execPath)&&(!path.isAbsolute(args[0])||realPath(exe)!==realPath(args[0])))return null;
+  const raw=readFile(root+'/stat','utf8'),fields=raw.slice(raw.lastIndexOf(')')+2).split(' '),started=fields[19];
+  if(!/^\d+$/.test(started))return null;
+  const env=Object.fromEntries(readFile(root+'/environ','utf8').split('\0').filter(x=>x.includes('=')).map(x=>[x.slice(0,x.indexOf('=')),x.slice(x.indexOf('=')+1)]));
+  return {pid,identity:pid+':'+started,args,cwd,exe,env};
+ }catch{return null}
+}
 function makeSystemIO({home=os.homedir()}={}){
  const dir=path.join(home,'.man-cave-upper-tv'),file=path.join(dir,'gateway-corrected.cjs'),pointer=path.join(dir,'nfl-nba-release-revision.txt');
  function regular(p){const st=fs.lstatSync(p);if(!st.isFile()||st.isSymbolicLink())throw Error('Unexpected gateway file type');return st;}
- function proc(pid){
-  try{const root='/proc/'+pid,args=fs.readFileSync(root+'/cmdline','utf8').split('\0').filter(Boolean),cwd=fs.readlinkSync(root+'/cwd'),exe=fs.readlinkSync(root+'/exe');
-    if(args.length!==2||!/^node(?:js)?$/.test(path.basename(args[0]))||!/^node(?:js)?$/.test(path.basename(exe))||fs.realpathSync(path.resolve(cwd,args[1]))!==fs.realpathSync(file))return null;
-    const raw=fs.readFileSync(root+'/stat','utf8'),fields=raw.slice(raw.lastIndexOf(')')+2).split(' '),started=fields[19];
-    if(!/^\d+$/.test(started))return null;
-    // Preserve the original process environment exactly, except the selected release key.
-    // Never print or serialize this environment to a backup.
-    const env=Object.fromEntries(fs.readFileSync(root+'/environ','utf8').split('\0').filter(x=>x.includes('=')).map(x=>[x.slice(0,x.indexOf('=')),x.slice(x.indexOf('=')+1)]));
-    return {pid,identity:pid+':'+started,args,cwd,exe,env};
-  }catch{return null}
- }
+ function proc(pid){return recognizeGatewayProcess(pid,file);}
  function active(){return fs.readdirSync('/proc').filter(x=>/^\d+$/.test(x)).map(x=>proc(Number(x))).filter(Boolean);}
- function sole(){const list=active();if(list.length!==1)throw Error('Expected exactly one recognized running gateway process');return list[0];}
+ function sole(){
+  const list=active();if(list.length===1)return list[0];
+  // Report only diagnostic presence and permission codes, never cmdline
+  // contents, paths of other processes, or environment variable values.
+  const candidates=[];
+  for(const n of fs.readdirSync('/proc').filter(x=>/^\d+$/.test(x))){
+   const p='/proc/'+n;
+   try{
+    const args=fs.readFileSync(p+'/cmdline','utf8').split('\0').filter(Boolean);
+    if(!args.slice(1).some(x=>path.basename(x)==='gateway-corrected.cjs'))continue;
+    const probe=(fn)=>{try{fn();return 'ok'}catch(e){return e?.code||'unavailable'}};
+    candidates.push('pid '+n+' argc '+args.length+' cwd '+probe(()=>fs.readlinkSync(p+'/cwd'))+' exe '+probe(()=>fs.readlinkSync(p+'/exe'))+' stat '+probe(()=>fs.readFileSync(p+'/stat'))+' env '+probe(()=>fs.readFileSync(p+'/environ')));
+   }catch{}
+  }
+  throw Error('Expected exactly one recognized running gateway process ('+list.length+' recognized; '+(candidates.join('; ')||'no gateway script process visible')+')');
+ }
  async function inspect(){
   regular(file);regular(pointer);
   const p=sole();
@@ -327,7 +366,7 @@ function makeSystemIO({home=os.homedir()}={}){
  }
  return {inspect,health,checkRelease,backup,stop,install,restore,start,recoverStoppedOriginal};
 }
-module.exports={patchInstalled,validateCandidate,runUpgrade,makeSystemIO,EXTRA,REQUIRED,CURRENT_RELEASE,FALLBACK,MARKER,createPrivateCoachVault};
+module.exports={recognizeGatewayProcess,patchInstalled,validateCandidate,runUpgrade,makeSystemIO,EXTRA,REQUIRED,CURRENT_RELEASE,FALLBACK,MARKER,createPrivateCoachVault};
 if(require.main===module){
  const [revision,flag,...extra]=process.argv.slice(2);
  if(extra.length||flag!==undefined&&flag!=='--apply'){console.error('Usage: node upgrade-nfl-nba-cinematic-gateway.cjs <tested-commit> [--apply]');process.exitCode=2;}
