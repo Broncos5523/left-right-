@@ -33,7 +33,7 @@ try{
   await page.goto(url+'/nfl-phase-review.html?'+q);await page.locator('main .pane').first().waitFor({timeout:15000});
   assert.equal(errors.length,0,errors.join('; '));
   assert.equal(await page.locator('main .pane').count(),wing?4:view==='32-inch'?6:5);
-  if(wing){const header=await page.locator('header').evaluate(el=>({a:el.querySelector('.logo-group').getBoundingClientRect().x,b:el.querySelector('.wing-value').getBoundingClientRect().x}));assert.equal(header.a<header.b,view==='left-wing','score mirrors toward center');}
+  if(wing){await page.waitForFunction(expected=>{const h=document.querySelector('#stage header'),a=h?.querySelector('.logo-group')?.getBoundingClientRect(),b=h?.querySelector('.wing-value')?.getBoundingClientRect();return a?.width>0&&b?.width>0&&(a.x<b.x)===expected;},view==='left-wing');const header=await page.evaluate(()=>{const h=document.querySelector('#stage header');return {a:h.querySelector('.logo-group').getBoundingClientRect().x,b:h.querySelector('.wing-value').getBoundingClientRect().x}});assert.equal(header.a<header.b,view==='left-wing','score mirrors toward center');}
   const o=await page.locator('#stage').evaluate(el=>{const s=el.getBoundingClientRect();return [...el.querySelectorAll('main .pane')].filter(p=>{const r=p.getBoundingClientRect();return r.bottom>s.bottom+2||r.top<s.top-2||r.right>s.right+2||r.left<s.left-2}).length;});assert.equal(o,0);
   console.log('PASS',phase,view);count++;await page.close();
  }
