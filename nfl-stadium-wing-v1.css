@@ -37,4 +37,8 @@ html.nfl-stadium-wing .stats b{font-size:clamp(18px,3.1vh,45px);line-height:1.2;
 html.nfl-stadium-wing .stats.compact-stats b{font-size:clamp(16px,2.65vh,39px)}
 html.nfl-stadium-wing .stadium-review-label{display:block;position:fixed;z-index:4;bottom:.7vh;left:0;right:0;text-align:center;font:700 clamp(9px,1.1vh,16px) Arial;letter-spacing:.1em;text-shadow:0 1px 4px #000;pointer-events:none}
 html.nfl-stadium-wing .stadium-review-label:empty{display:none}
+/* Mirror only the left receiver: score toward the center TV, logo outside. */
+html.nfl-stadium-wing .header:not(.right-side){grid-template-columns:39% 30% 31%}
+html.nfl-stadium-wing .header:not(.right-side) .score{grid-column:3}
+html.nfl-stadium-wing .header:not(.right-side) .logo-group{grid-column:1}
 @media(prefers-reduced-motion:reduce){html.nfl-stadium-wing *{animation:none!important;transition:none!important}}
