@@ -185,3 +185,12 @@ test('NFL actual varying provider id lengths are ordered and fumble credit uses 
  ]});
  assert.deepEqual(nflCandidates(d,teams(d)).map(x=>x.kind),['fieldgoal','touchdown']);
 });
+
+test('shared sequence reset recovery baseline suppresses historic events and restarts safely',()=>{
+ const m=det();ingest(m,fixture({period:4,clock:'0:08'}),100);
+ const p=shot(1,1,3,3,0,4,'0:08');
+ const d=fixture({period:4,clock:'0:08',plays:[p],score:[3,0]});
+ assert.deepEqual(m.ingest(d,{seq:10,now:NOW,recoveryBaseline:true}),[]);
+ const t=shot(2,2,3,3,3,4,'0:07');
+ assert.equal(m.ingest(fixture({period:4,clock:'0:07',plays:[p,t],score:[3,3]}),{seq:11,now:NOW})[0].kind,'tie');
+});

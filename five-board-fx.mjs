@@ -188,7 +188,7 @@ export function createFiveBoardFX({mount,role,league,eventId,config={},clock=()=
   clear();emit(e,start);
  }
  function handle(s,intro=false){
-  if(!alive||!s?.summary||idString(s.summary?.header?.id)!==idString(eventId)||!Number.isFinite(s.seq)||(!intro&&s.seq<=lastSeq))return [];
+  if(!alive||!s?.summary||idString(s.summary?.header?.id)!==idString(eventId)||!Number.isFinite(s.seq)||(!intro&&!s.recoveryBaseline&&s.seq<=lastSeq))return [];
   if(!intro){lastSeq=s.seq;lastPacket=s;lastSeenAt=clock();
    if(queue&&!queue.e.phase){const updated=confirmedCandidate(queue.e,s.summary,league,verifiedLeagueRecord);if(!updated)clear();else if(updated.combinedConversion)Object.assign(queue.e,updated);}
   }

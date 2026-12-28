@@ -235,12 +235,12 @@ export function createDetector({league,eventId,verifiedLeagueRecord=null}={}){
  if(!['nfl','nba'].includes(league))throw Error('Unsupported five-board league');
  let previous=null,seen=new Set(),sequence=-Infinity,lastRaw=null;
  function ingest(d,{now=Date.now(),seq=now,recoveryBaseline=false}={}){
-  if(id(d?.header?.id)!==id(eventId)||!Number.isFinite(seq)||seq<sequence)return [];
+  if(id(d?.header?.id)!==id(eventId)||!Number.isFinite(seq)||(!recoveryBaseline&&seq<sequence))return [];
   const ts=teams(d);if(ts.length!==2)return [];
   const st=phaseState(d,league,ts);if(!st.state)return [];
   const candidates=league==='nfl'?nflCandidates(d,ts):NBA(d,ts,verifiedLeagueRecord);
   const selected=[];
-  const newSnapshot=seq>sequence;sequence=Math.max(sequence,seq);lastRaw=d;
+  const newSnapshot=recoveryBaseline||seq>sequence;sequence=recoveryBaseline?seq:Math.max(sequence,seq);lastRaw=d;
   // Pre-game intro is schedule-based and not a fake game-start signal. A recent pregame
   // sample can display only in the window before the scheduled time, even on initial load.
   const scheduled=scheduleDate(d);
