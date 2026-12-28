@@ -323,13 +323,13 @@ function showDrive(m){const d=m?.drive,stage=document.querySelector('.stage'),ba
  const special=specialLabels[d.eventKind]||'',eventTeam=teams[d.eventSide],eventPalette=teamPalette(eventTeam||teams[d.side],m.league);
  stage.style.setProperty('--result-accent',eventPalette.accent);stage.style.setProperty('--result-tint-35',eventPalette.accent+'59');root.dataset.special=String(!!special&&d.eventKind!=='field-goal-attempt');
  Array.from(root.querySelectorAll('article')).forEach((card,i)=>{const t=teams[m.featured?.[i]?.side];if(t?.logo){const mark=el('div','player-watermark');mark.style.backgroundImage='url("'+t.logo+'")';card.append(mark)}});
- const tile=el('div','resulttile'),title=el('strong','',special||d.type.toUpperCase());tile.append(title);
- if(d.eventKind==='touchdown')tile.append(el('b','','+6 PTS'));
+ const tile=el('div','resulttile'),title=el('strong','',(m.league==='NFL'?d.type:special||d.type).toUpperCase());tile.append(title);
+ if(d.eventKind==='touchdown'&&m.league!=='NFL')tile.append(el('b','','+6 PTS'));
  else if(d.eventKind==='field-goal-good')tile.append(el('b','','+3 PTS'));
  else if(d.eventKind==='field-goal-missed')tile.append(el('b','','NO GOOD'));
  else if(d.eventKind==='interception')tile.append(el('b','','PICK'));
  else if(d.eventKind==='fumble')tile.append(el('b','','FUMBLE'));
- else if(d.yards!=null&&d.eventKind!=='field-goal-attempt'&&d.eventKind!=='interception'&&d.eventKind!=='fumble')tile.append(el('b','',(d.yards>0?'+':'')+d.yards+' YDS'));
+ else if(d.yards!=null&&d.eventKind!=='field-goal-attempt'&&d.eventKind!=='interception'&&d.eventKind!=='fumble'&&d.eventKind!=='touchdown')tile.append(el('b','',(d.yards>0?'+':'')+d.yards+' YDS'));
  root.append(tile);root.hidden=false;
  // Retain the demo result for review. Live results clear after seven seconds.
  if(m.league!=='NFL'&&q.get('demo')!=='football')footballBannerTimer=setTimeout(()=>{root.classList.add('exiting');footballExitTimer=setTimeout(()=>{root.hidden=true;root.classList.remove('exiting')},360)},6640);
