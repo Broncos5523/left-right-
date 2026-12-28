@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Man Cave • NBA Court Preview</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#07090b;color:#fff;font:16px Arial,Helvetica,sans-serif}header.controls{max-width:1200px;margin:auto;padding:18px}h1{font-size:22px;margin:0 0 6px}.controls p{color:#aeb8c2;font-size:13px;line-height:1.5;margin:6px 0 12px}nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}button,select,input{font:700 14px Arial;background:#181e24;color:#fff;border:1px solid #515861;padding:11px;border-radius:7px;cursor:pointer}button.active{background:#fff;color:#111}input{width:150px}.frame{width:100%;max-width:1920px;margin:auto;aspect-ratio:16/9;position:relative;overflow:hidden;background:#000;container-type:inline-size}.stage{position:absolute;inset:0;overflow:hidden;background:#000}.court{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}.shade{position:absolute;inset:0;background:linear-gradient(180deg,#000e 0%,#0002 17%,#0001 35%,#0008 57%,#000f 100%)}.scorebar{position:absolute;top:0;left:0;right:0;display:grid;grid-template-columns:1fr 30% 1fr;align-items:center;height:12%;background:linear-gradient(180deg,#020304,#030405e6);border-bottom:1px solid #ffffff55;padding:0 4cqw;z-index:3}.team{display:flex;align-items:center;gap:1.4cqw;min-width:0}.team.home{justify-content:flex-end}.team img{width:5cqw;height:5cqw;object-fit:contain}.team .name{font-size:2.25cqw;font-weight:900;text-transform:uppercase;letter-spacing:.15cqw}.team b{font-size:4.5cqw;line-height:1}.clock{text-align:center;text-transform:uppercase;font-weight:900;font-size:1.95cqw;letter-spacing:.12cqw}.clock small{display:block;font-size:1.05cqw;color:#bbc5be;margin-top:.3cqw;letter-spacing:.22cqw}.hero{position:absolute;bottom:2%;left:0;right:0;height:62%;display:flex;align-items:end;z-index:2;filter:drop-shadow(0 8px 20px #0009)}.portrait{width:44%;height:100%;object-fit:contain;object-position:center bottom;flex:none;align-self:end;filter:drop-shadow(0 8px 12px #0008)}.copy{width:56%;padding:0 4cqw 4cqw 0;min-width:0;align-self:end;text-shadow:0 3px 12px #000}.kicker{font-weight:900;color:#fff;font-size:1.7cqw;letter-spacing:.32cqw;border-left:.4cqw solid var(--accent,#00b56a);padding-left:1.3cqw;margin-bottom:.65cqw}.player{font-size:3.05cqw;font-weight:800;text-transform:uppercase;letter-spacing:.08cqw;line-height:1.1}.result{font-size:clamp(10px,6.5cqw,125px);font-weight:1000;font-stretch:condensed;letter-spacing:-.22cqw;line-height:.92;text-transform:uppercase;overflow-wrap:normal;margin:.6cqw 0 1.2cqw}.detail{font-size:1.7cqw;line-height:1.24;color:#f1f1f1;max-width:95%;font-weight:500}.hero.no-player{justify-content:center;text-align:center}.hero.no-player .copy{width:90%;padding:4cqw}.hero.no-player .portrait{display:none}.hero.no-player .kicker{border:0;padding:0}.hero.enter{animation:enter .45s ease-out}@keyframes enter{from{opacity:0;transform:translateY(1.4cqw)}to{opacity:1;transform:translateY(0)}}.preview-label{position:absolute;bottom:.5%;right:1%;font-size:.7cqw;font-weight:700;letter-spacing:.12cqw;color:#aab7b0;z-index:5}.artonly .hero,.artonly .scorebar,.artonly .shade{display:none}html.tv header.controls{display:none}html.tv .frame{max-width:none;width:100vw;height:100vh;aspect-ratio:auto}.hidden{display:none!important}
+@media(prefers-reduced-motion:reduce){.hero.enter{animation:none}}
+
+.halfview{position:absolute;inset:12% 0 0;z-index:4;pointer-events:none}.halfview[hidden]{display:none}.halfview h2,.halfview h3,.halfheading{margin:0;color:#fff;font-weight:900;background:linear-gradient(#08264b,#03132b);text-align:center;border-bottom:2px solid #e4edf5;letter-spacing:.1cqw}.halfheading{position:absolute;top:2%;left:27%;right:27%;height:7%;font-size:2.1cqw;font-style:italic;display:grid;place-items:center;border:2px solid #fff;border-left:.55cqw solid #98002e;border-right:.55cqw solid #007a33}.halfcomparison{position:absolute;left:21%;right:21%;top:12%;height:41%;background:#020e19eb;border:2px solid #fff}.halfcomparison h2{height:17%;font-size:2.2cqw;display:grid;place-items:center}.halfrow{display:grid;grid-template-columns:1fr 1.65fr 1fr;align-items:center;text-align:center;margin:0 1.3cqw;border-bottom:1px solid #ffffff9a;height:13.5%;font-weight:800;font-size:1.6cqw}.halfrow strong{font-size:2.15cqw}.halfrow img{height:2.7cqw;vertical-align:middle;width:3.6cqw;object-fit:contain}.halfrow:last-child{border:0}.halfleaders{position:absolute;left:17%;right:17%;top:56%;height:30%;border:2px solid #fff;background:#020e19f0}.halfleaders h3{height:23%;font-size:1.9cqw;display:grid;place-items:center}.halfgrid{height:77%;display:grid;grid-template-columns:repeat(3,1fr)}.halfcard{display:flex;position:relative;border-right:2px solid #fff;overflow:hidden;background:linear-gradient(110deg,#122c44b0,#030d16);align-items:center;min-width:0}.halfcard:last-child{border:0}.halfcard img{width:43%;height:100%;object-fit:cover;object-position:center 20%}.halfcard .hc{width:57%;padding:.4cqw;text-align:center;font-weight:900;text-transform:uppercase;font-size:1.35cqw;line-height:1.15}.halfcard b{display:block;font-size:2.8cqw;border-top:.28cqw solid var(--half-team,#007a33);margin-top:.45cqw}.halfcard small{font-size:1.1cqw;display:block}.halffooter{position:absolute;bottom:0;left:0;right:0;height:10%;background:#031329;border-top:2px solid #e4edf5;font-size:2.45cqw;font-weight:900;font-style:italic;display:grid;place-items:center}.halfmode .hero{display:none}.halfmode .shade{background:#0004}.artonly .halfview{display:none}
+</style></head><body><header class="controls"><h1>NBA top-right · Court preview</h1><p>Recorded Christmas Celtics–Heat play. The 30 court backgrounds are your supplied artwork; choose a team for an artwork-only review. No screen assignments or live board changes.</p><nav><button id="play">Latest play</button><button id="last">Last play</button><button id="timeout">Timeout</button><button id="half">Halftime</button><button id="final">Final</button><select id="arts" aria-label="Review court artwork"><option value="">All 30 courts</option></select><form id="live"><input id="event" placeholder="ESPN event ID" inputmode="numeric"><button>Load game</button></form></nav><p id="status" role="status"></p></header><div class="frame"><main class="stage" id="stage" style="--accent:#00b56a"><img class="court" id="court" alt="Home team court artwork"><div class="shade"></div><div class="scorebar"><div class="team"><img id="awayLogo" alt=""><span class="name" id="awayName">MIA</span><b id="awayScore"></b></div><div class="clock"><span id="clock"></span><small id="phase"></small></div><div class="team home"><b id="homeScore"></b><span class="name" id="homeName">BOS</span><img id="homeLogo" alt=""></div></div><div class="hero" id="hero"><img class="portrait" id="portrait" alt=""><div class="copy"><div class="kicker" id="label"></div><div class="player" id="player"></div><div class="result" id="result"></div><div class="detail" id="detail"></div></div></div><section id="halfview" class="halfview" hidden aria-label="First-half team comparison and leaders"></section><div class="preview-label" id="watermark">RECORDED PLAY REVIEW</div></main></div>
+<script type="module">
+import {parseQuery,competition,latestPlay,isTimeout,summary,unavailable} from "./nba-model.mjs";
+const $=id=>document.getElementById(id);
+const text=(id,t)=>{$(id).textContent=t??''};
+const img=(id,src)=>{const el=$(id);if(src&&el.dataset.source!==src){el.dataset.source=src;el.src=src}};
+const safe=s=>String(s??'').trim();const abbr=a=>({BKN:'BKN',BRK:'BKN',GS:'GSW',GSW:'GSW',NO:'NOP',NY:'NYK',SA:'SAS',UTAH:'UTA',WSH:'WAS',PHO:'PHX'})[a]||a;
+const courtCodes='ATL BOS BKN CHA CHI CLE DAL DEN DET GSW HOU IND LAC LAL MEM MIA MIL MIN NOP NYK OKC ORL PHI PHX POR SAC SAS TOR UTA WAS'.split(' ');
+const artFor=t=>courtCodes.includes(abbr(t))?'asset/courts/'+abbr(t).toLowerCase()+'.jpg':'';
+const logo=t=>t?.logos?.[0]?.href||t?.logo||'';
+const cdn=u=>typeof u==='string'&&/^https:\/\/a\.espncdn\.com\//.test(u)?u:'';
+let halfTimer=null,halfSide=1,halfData=null;let sample,interval=null,seq=0,lastKey='',settle=null,polling=false,mode='recorded';
+function setScore(teams,away,home,clock,phase){
+ let a=teams.find(t=>t.homeAway==='away'),h=teams.find(t=>t.homeAway==='home');
+ text('awayName',a.abbreviation);text('homeName',h.abbreviation);
+ text('awayScore',away??'—');text('homeScore',home??'—');
+ text('clock',clock);text('phase',phase);
+ img('awayLogo',a.logo||cdn(logo(a)));img('homeLogo',h.logo||cdn(logo(h)));
+ const art=artFor(h.abbreviation);if(art)img('court',art);else{$('court').removeAttribute('src');$('court').dataset.source='';}
+ $('stage').style.setProperty('--accent',/^([0-9a-f]{6})$/i.test(h.color||'')?'#'+h.color:'#008f52');
+}
+function show({label,name,result,detail,portrait,key,animate=false}){
+ clearHalf();
+ text('label',label);text('player',name);text('result',result);text('detail',detail);
+ const has=!!portrait;$('hero').classList.toggle('no-player',!has);if(has)img('portrait',portrait);else{$('portrait').removeAttribute('src');$('portrait').dataset.source='';}
+ $('stage').classList.remove('artonly');
+ if(animate&&key!==lastKey){$('hero').classList.remove('enter');void $('hero').offsetWidth;$('hero').classList.add('enter')}
+ lastKey=key||'';clearTimeout(settle);
+ if(label==='LATEST PLAY')settle=setTimeout(()=>text('label','LAST PLAY'),5000);
+}
+function stop(){clearHalf();mode='recorded';seq++;clearInterval(interval);interval=null;clearTimeout(settle)}
+
+function clearHalf(){clearInterval(halfTimer);halfTimer=null;halfData=null;$('halfview').hidden=true;$('stage').classList.remove('halfmode')}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function renderHalf(){
+ let {teams,stats}=halfData,root=$('halfview');root.replaceChildren();root.hidden=false;$('stage').classList.add('halfmode');
+ root.append(el('div','halfheading','FIRST HALF AT A GLANCE'));
+ let comp=el('section','halfcomparison');comp.append(el('h2','','TEAM COMPARISON'));let logos=el('div','halfrow');
+ for(const team of [teams[0],null,teams[1]]){const cell=el('div');if(team){const im=el('img');im.src=team.logo||cdn(logo(team));im.alt='';cell.append(im,el('span','',team.abbreviation))}logos.append(cell)}comp.append(logos);
+ for(const row of stats.rows){const d=el('div','halfrow');d.append(el('strong','',row.values[0]),el('span','',row.label),el('strong','',row.values[1]));comp.append(d)}root.append(comp);
+ const team=teams[halfSide],section=el('section','halfleaders');section.style.setProperty('--half-team',/^([0-9a-f]{6})$/i.test(team.color||'')?'#'+team.color:'#007a33');section.append(el('h3','',team.displayName.toUpperCase()+' FIRST-HALF LEADERS'));const grid=el('div','halfgrid');
+ for(const lead of stats.leaders[halfSide]){let card=el('article','halfcard'),im=el('img');if(lead.photo)im.src=lead.photo;im.alt='';const copy=el('div','hc',lead.name||'Unavailable');copy.append(el('b','',lead.value??'—'),el('small','',lead.label+(lead.ties>1?' (TIED)':'')));card.append(im,copy);grid.append(card)}section.append(grid);root.append(section,el('div','halffooter','SECOND HALF COMING UP'));
+}
+function showHalf(teams,stats,key){
+ teams=[teams.find(t=>t.homeAway==='away'),teams.find(t=>t.homeAway==='home')]; const stamp=JSON.stringify([key,stats]);
+ if(halfData?.stamp===stamp)return;
+ const first=!halfData;halfData={teams,stats,stamp};if(first)halfSide=1;clearTimeout(settle);renderHalf();if(!halfTimer)halfTimer=setInterval(()=>{halfSide=1-halfSide;renderHalf()},8000)
+}
+function halftimeBox(data,teams){
+ const order=[teams.find(t=>t.homeAway==='away'),teams.find(t=>t.homeAway==='home')];
+ const rows=[['FG %','fieldGoalPct'],['3PT %','threePointFieldGoalPct'],['REBOUNDS','totalRebounds'],['ASSISTS','assists'],['TURNOVERS','turnovers']].map(([label,key])=>({label,values:order.map(t=>{const r=data.boxscore?.teams?.find(x=>String(x.team?.id)===String(t.id))?.statistics?.find(x=>x.name===key);return r?.displayValue!=null?r.displayValue+(label.includes('%')?'%':''):'—'})}));
+ const leaders=order.map(t=>['PTS','REB','AST'].map((code,i)=>{const rows=data.boxscore?.players?.find(x=>String(x.team?.id)===String(t.id))?.statistics||[];let best=null,ties=0;for(const g of rows){const j=g.labels?.indexOf(code);if(j==null||j<0)continue;for(const r of g.athletes||[]){let raw=r.stats?.[j];if(raw==null||raw===''||!/^\d+$/.test(String(raw)))continue;const v=Number(raw);if(!best||v>best.value){best={name:r.athlete?.displayName,photo:cdn(r.athlete?.headshot?.href),value:v};ties=1}else if(v===best.value)ties++}}return {...best,label:['POINTS','REBOUNDS','ASSISTS'][i],ties}}));
+ return {rows,leaders};
+}
+function recorded(which){stop();$('arts').value='';const p=which==='timeout'?sample.timeout:which==='half'?sample.halftime:sample.play;
+ const isFinal=which==='final';const teams=sample.teams.map(t=>({...t,logo:'asset/'+t.abbreviation.toLowerCase()+'.png'}));
+ setScore(teams,isFinal?teams.find(t=>t.homeAway==='away').score:p?.awayScore,isFinal?teams.find(t=>t.homeAway==='home').score:p?.homeScore,isFinal?'FINAL':p?.clock?.displayValue||'—',isFinal?'RECORDED FINAL':which==='half'?'HALFTIME':p?.period?.displayValue||'RECORDED');
+ text('watermark','RECORDED GAME REVIEW');
+ if(which==='play'||which==='last')show({label:which==='play'?'LATEST PLAY':'LAST PLAY',name:'Jayson Tatum',result:'THREE POINTER',detail:p.text,portrait:'asset/tatum.png',key:which,animate:which==='play'});
+ else if(which==='half'){showHalf(teams,sample.halfStats,'recorded-half');text('clock','HALFTIME');text('phase','FIRST HALF');}
+ else show({label:'GAME STATUS',result:which==='timeout'?'TIMEOUT':which==='half'?'HALFTIME':'FINAL',detail:isFinal?'Recorded Christmas game':p?.text||'',key:which});
+ text('status','Recorded ESPN event '+sample.game+' • '+which.toUpperCase()+(which==='half'?' • First-half play-by-play tallies, not final totals':''));
+}
+function headline(p){if(p.scoringPlay===true&&Number(p.scoreValue)===3)return 'THREE POINTER';if(p.scoringPlay===true&&Number(p.scoreValue)===2)return 'TWO POINTS';if(p.scoringPlay===true&&Number(p.scoreValue)===1)return 'FREE THROW';return safe(p.shortDescription||p.type?.text||'PLAY UPDATE').toUpperCase()}
+function describe(data,id){
+ if(String(data.header?.id)!==String(id))throw Error('Unexpected game response');
+ const c=competition(data,id);
+ const teams=(c?.competitors||[]).map(t=>({...t.team,homeAway:t.homeAway,score:t.score}));
+ if(teams.length!==2||!teams.some(t=>t.homeAway==='home')||!teams.some(t=>t.homeAway==='away'))throw Error('Missing teams');
+ const h=teams.find(t=>t.homeAway==='home'),a=teams.find(t=>t.homeAway==='away'),status=c.status||{},state=status.type?.state;
+ setScore(teams,a.score,h.score,status.displayClock||status.type?.shortDetail||'—',status.type?.shortDetail||'');
+ if(state==='pre'||state==='post'||state!=='in'){show({label:'GAME STATUS',result:state==='pre'?'PREGAME':state==='post'?'FINAL':'WAITING',detail:status.type?.detail||'',key:'status:'+state});return}
+ const plays=Array.isArray(data.plays)?data.plays:[];
+ const p=latestPlay(data);
+ if(!p){show({label:'GAME STATUS',result:'WAITING FOR PLAY',detail:'No reported play yet.',key:'waiting'});return;}
+ const key=id+':'+String(p.id||p.sequenceNumber||p.text);
+ if(key===lastKey&&!halfData&&!/halftime/i.test([status.type?.description,status.type?.name,status.type?.detail].join(' ')))return;
+ const typ=(p.type?.text||'')+' '+p.text;
+ const phase=status.type?.description||'';
+ if(/halftime/i.test([phase,status.type?.name,status.type?.detail].join(' '))){showHalf(teams,halftimeBox(data,teams),id);text('clock','HALFTIME');text('phase','FIRST HALF');return}
+ if(isTimeout(p)||/^End Period$/i.test(p.type?.text||'')){show({label:'GAME STATUS',result:isTimeout(p)?'TIMEOUT':'QUARTER BREAK',detail:p.text,key});return}
+ const who=p.participants?.[0]?.athlete?.id;let athlete;
+ for(const t of data.boxscore?.players||[])for(const g of t.statistics||[])for(const row of g.athletes||[])if(String(row.athlete?.id)===String(who)&&who!=null)athlete=row.athlete;
+ show({label:'LATEST PLAY',name:athlete?.displayName||'',result:headline(p),detail:p.text,portrait:cdn(athlete?.headshot?.href),key,animate:true});
+}
+async function fetchGame(id,n){if(polling)return;polling=true;try{const j=await summary(id);if(n!==seq)return;describe(j,id);text('status','ESPN event '+id+' • read-only preview');text('watermark','DESIGN REVIEW')}catch(e){if(n===seq){text('status','Feed unavailable: '+e.message);text('watermark','FEED UNAVAILABLE · LAST VERIFIED PLAY');if(!lastKey){show({label:'GAME STATUS',result:'FEED UNAVAILABLE',detail:'No verified data for this event',key:'unavailable'});text('awayScore','—');text('homeScore','—')}}}finally{polling=false}}
+async function boot(){sample=await (await fetch('sample.json')).json();for(const t of courtCodes){const opt=new Option(t,t);$('arts').append(opt)}$('arts').onchange=()=>{if(!$('arts').value)return;stop();img('court',artFor($('arts').value));$('stage').classList.add('artonly');text('watermark','TEAM COURT ARTWORK REVIEW');text('status',$('arts').value+' • artwork only; no matchup represented')};for(const [id,which] of [['play','play'],['last','last'],['timeout','timeout'],['half','half'],['final','final']])$(id).onclick=()=>recorded(which);$('live').onsubmit=e=>{e.preventDefault();const id=$('event').value.trim();if(!/^\d{5,15}$/.test(id))return;stop();$('arts').value='';mode='live';const n=++seq;lastKey='';fetchGame(id,n);interval=setInterval(()=>fetchGame(id,n),10000)};const {q,event}=parseQuery();if(event){stop();mode='live';$('event').value=event;const n=++seq;lastKey='';await fetchGame(event,n);interval=setInterval(()=>fetchGame(event,n),10000)}else recorded(q.get('phase')==='half'?'half':q.get('phase')==='timeout'?'timeout':q.get('phase')==='last'?'last':'play');if(q.get('tv')==='1')document.documentElement.classList.add('tv');}
+boot().catch(e=>text('status',e.message));
+</script></body></html>

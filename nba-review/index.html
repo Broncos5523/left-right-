@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NBA Board Review</title><style>html,body,iframe{width:100%;height:100%;margin:0;border:0;background:#000;overflow:hidden}#status{position:fixed;z-index:99;bottom:0;left:0;background:#000;color:white;font:700 12px system-ui;padding:6px}</style><body><div id="status">NBA REVIEW · READING EVENT</div><iframe id="board" title="NBA review board"></iframe><script type="module">
+import {parseQuery,summary,competition,phaseOf,code} from './nba-model.mjs';
+const status=document.querySelector('#status'),frame=document.querySelector('#board');let current='',busy=false;
+try {
+ let {event,q}=parseQuery(),screen=q.get('screen')||'top-right',side=screen==='right-wing'?'right':'left',req=q.get('phase')||'auto';if(!['top-right','left-wing','right-wing','analytics','32-inch'].includes(screen))throw Error('Unknown NBA review screen');
+ if(!event)throw Error('Event ID required. For recorded layouts, use direct preview path.');
+ async function poll(){
+ if(busy)return;busy=true;
+ try{const j=await summary(event),c=competition(j,event),phase=phaseOf(c);if(phase==='unknown')throw Error('Reported phase unavailable');
+ if(req!=='auto'&&req!==phase)throw Error('Requested phase '+req+' differs from reported '+phase);
+ let args=new URLSearchParams({event,league:'nba',tv:q.get('tv')||'1',phase});let path;
+ if(screen==='top-right')path=(phase==='pre'||phase==='post')?'basketball-phase-preview.html':'court-preview.html';
+ else if(screen==='analytics'||screen==='32-inch')path=(phase==='pre'||phase==='post')?'analytics-phase-six-tile-preview.html':'../analytics-32-inch-nba-v3-locked.html';
+ else if(phase==='pre'||phase==='post'){path='wing-phases-preview.html';args.set('side',side);}
+ else {const team=c.competitors.find(t=>t.homeAway===(side==='right'?'home':'away'));path='../team-board-basketball-fx-v1-test.html';args=new URLSearchParams({sport:'nba',team:team.team.abbreviation.toLowerCase(),eventId:event,side,tv:'1',wingArt:'arena-v1',arenaPreview:'1',build:'20261228-arena-r1'});}
+ const url=path+'?'+args.toString();if(url!==current){frame.src=url;current=url;}status.textContent='NBA REVIEW · '+phase.toUpperCase();status.hidden=true;
+ }catch(e){status.hidden=false;status.textContent='NBA REVIEW · FEED UNAVAILABLE: '+e.message+(current?' · last verified board retained':'');}finally{busy=false}}
+ await poll();setInterval(poll,12000);
+}catch(e){status.textContent=e.message;}
+</script></body></html>

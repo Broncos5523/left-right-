@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import {stadiumPhase} from './stadium-phase-model.mjs';
+const load=n=>JSON.parse(fs.readFileSync(new URL('./fixtures/'+n+'.json',import.meta.url)));
+const n=load('nba-final'),f=load('nfl-final'),p=load('nfl-pre'),q=load('nba-pre');
+assert.equal(stadiumPhase(n,'401909098','NBA').winner,1);assert.equal(stadiumPhase(f,'401873142','NFL').winner,0);
+assert.equal(stadiumPhase(n,'401909098','NBA').teams[0].score,85);assert.equal(stadiumPhase(f,'401873142','NFL').teams[1].record,'11-4');
+assert.equal(stadiumPhase(p,'401873157','NFL').phase,'pregame');assert.equal(stadiumPhase(q,'401910208','NBA').phase,'pregame');
+assert.throws(()=>stadiumPhase(n,'00000','NBA'));assert.throws(()=>stadiumPhase(n,'401909098','CBB'));
+const clone=()=>structuredClone(f);
+let x=clone();x.header.competitions[0].competitors[0].score=null;assert.equal(stadiumPhase(x,'401873142','NFL').phase,'matchup');
+x=clone();x.header.competitions[0].status.type={state:'post',name:'STATUS_CANCELED',completed:true};assert.equal(stadiumPhase(x,'401873142','NFL').phase,'matchup');
+x=clone();x.header.competitions[0].status.type={state:'in',name:'STATUS_IN_PROGRESS',completed:false};assert.equal(stadiumPhase(x,'401873142','NFL').phase,'matchup');
+x=clone();for(const t of x.header.competitions[0].competitors){t.score='20';t.winner=false}assert.equal(stadiumPhase(x,'401873142','NFL').result,'TIE GAME');
+x=clone();for(const t of x.header.competitions[0].competitors)t.winner=t.homeAway==='home';assert.equal(stadiumPhase(x,'401873142','NFL').winner,null);
+x=clone();delete x.header.competitions[0].competitors[0].record;assert.equal(stadiumPhase(x,'401873142','NFL').teams[1].record,null);
+x=clone();x.header.competitions[0].competitors[0].team.color='bad<script>';assert.equal(stadiumPhase(x,'401873142','NFL').teams[1].color,'#26384a');
+console.log('15 assertions passed: final home/away, pregame, missing, cancellation, live, tie, contradictory winner, record, wrong event, invalid color');

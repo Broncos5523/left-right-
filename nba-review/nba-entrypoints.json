@@ -1,0 +1,12 @@
+{
+ "league":"NBA","mode":"read-only-review","overlayRoot":"nba-review/",
+ "supportedQueryKeys":{"league":"NBA only","event":"ESPN numeric ID","eventId":"alias of event","phase":"auto, pre, live, half, post; mismatches fail closed","screen":"top-right, left-wing, right-wing, analytics, 32-inch","side":"left or right direct wing preview","tv":"1 for full-screen"},
+ "paths":{
+ "top-left":{"owner":"common parent-owned staging board"},
+ "top-right":{"auto":"nba-review/index.html?screen=top-right&league=NBA&event=ID&tv=1","pre":"nba-review/basketball-phase-preview.html?phase=pre&event=ID&tv=1","live":"nba-review/court-preview.html?event=ID&tv=1","half":"nba-review/court-preview.html?event=ID&tv=1","post":"nba-review/basketball-phase-preview.html?phase=post&event=ID&tv=1"},
+ "left-wing":{"auto":"nba-review/index.html?screen=left-wing&event=ID&tv=1","pre":"nba-review/wing-phases-preview.html?side=left&phase=pre&event=ID&tv=1","live":"team-board-basketball-fx-v1-test.html?sport=nba&team=AWAY&eventId=ID&side=left&tv=1&wingArt=arena-v1&arenaPreview=1&build=20261228-arena-r1","half":"existing live wing","post":"nba-review/wing-phases-preview.html?side=left&phase=post&event=ID&tv=1"},
+ "right-wing":{"auto":"nba-review/index.html?screen=right-wing&event=ID&tv=1","pre":"nba-review/wing-phases-preview.html?side=right&phase=pre&event=ID&tv=1","live":"team-board-basketball-fx-v1-test.html?sport=nba&team=HOME&eventId=ID&side=right&tv=1&wingArt=arena-v1&arenaPreview=1&build=20261228-arena-r1","half":"existing live wing","post":"nba-review/wing-phases-preview.html?side=right&phase=post&event=ID&tv=1"},
+ "32-inch":{"auto":"nba-review/index.html?screen=32-inch&event=ID&tv=1","pre":"nba-review/analytics-phase-six-tile-preview.html?phase=pre&event=ID&tv=1","live":"analytics-32-inch-nba-v3-locked.html?event=ID&tv=1","half":"existing live analytics","post":"nba-review/analytics-phase-six-tile-preview.html?phase=post&event=ID&tv=1"}
+ },
+ "recordedExample":{"event":"401909098","topRight":"nba-review/court-preview.html?phase=last&tv=1","halftime":"nba-review/court-preview.html?phase=half&tv=1","pregame":"nba-review/basketball-phase-preview.html?phase=pre&tv=1"}
+}

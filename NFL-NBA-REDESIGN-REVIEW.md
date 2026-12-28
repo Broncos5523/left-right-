@@ -1,0 +1,26 @@
+# NFL + NBA board redesign — staged review release
+Base repository: 01a143a34518c4f3d5954fc0ed24e6a97480c24f. NFL and NBA only; no other league, existing live TV address, scene, Harmony/remote configuration, or controller assignment changed by this review commit.
+
+## Source and coverage
+- NFL: 32 original team field mappings with 21 calibrated 5-yard anchors each (672 total), one alternate Colts image. All retain original proportions. The calibrated overlay is explicitly a team-side schematic, not physical tracking; lines are withheld when reported situation is missing. Approved existing R3 halftime and field logic retained, no drive trails.
+- NBA: 30 original user-supplied overhead court images, no live shot/position markers. Oversized latest/last-play layout, NFL-family halftime with reported comparison + rotating leaders, dynamic pregame and final phase candidates. Existing in-game wing and analytics renderer paths remain the direct live fallback.
+- Top-left: copy of existing venue selection, no cropping, all 62 current team catalog mappings verified including same-building Houston aliases (legacy artwork may depict old branding). This is approved legacy illustrative venue artwork, not a new photo claim. Actual final home/away winner and records rendered dynamically. Full-screen final design is staged.
+- Existing approved portrait background assets are already in the main repo: 32 NFL, 30 NBA.
+
+## Review entry points
+`nfl-nba-review-index.html` is a standalone review launcher; it does not control TVs or write Firebase. Read-only actual event pages and explicit recorded/scheduled fixtures are separate.
+- `stadium-nfl-nba-phase-review.html?league=NBA&eventId=401909098` or `?fixture=nba-final`.
+- `nfl-field-art-review.html?league=NFL&eventId=401873142&screen=tv` (in-game reported situation).
+- `nfl-phase-review.html?league=NFL&eventId=401873142&phase=post&view=top-right`; other views are left-wing, right-wing, 32-inch.
+- `nba-review/index.html?screen=top-right&league=NBA&event=401909098&tv=1` direct isolated review wrapper. For production integration use the parent-owned controller route, not this nested wrapper.
+- The four `*-nfl-nba-integration-review.html` copies contain the existing receiver assignment handlers and an opt-in `boardRelease=nfl-nba-v1` flag. They keep the old default, use direct child URLs, and cancel asynchronous phase selection when the assignment changes. They are not activated by the current controller. The exact active local gateway must be verified before applying those paths.
+
+## Validation performed
+- NFL field model: all 32 teams/672 mapped anchors, alternate, two directions, missing state, phase clearing; Chromium verified retained SVG art and no false lines. Final and pregame sample tests, four views each, no pane overflow.
+- NBA: 8 model checks, 7 browser scenarios; all 30 unique original court files verified, including alias mapping; recorded final, live-like controlled fixture, half and no stale pregame totals.
+- Top-left model: 15 checks; 62 team venue mappings, shared stadium and aliases; 4 real pre/final browser samples, 1920×1080 and phone, no crop or score overflow.
+- Receiver route model plus 12 mocked parent-entrypoint browser scenarios: safe direct live fallback, phase transition, disabled release flag, unrelated sport untouched, correctly swapped wing assignments, current upper routes. Actual swapped NFL/NBA phase child rendering verified reported team ID plus mirrored side.
+- All artwork bytes are preserved in this review commit. Remote CI and physical TV/host service verification are separate.
+
+## Release gates / rollback
+Do not replace the active receiver files from this branch until the consolidated physical receiver/gateway compatibility and existing room FX regression suites pass. NFL pre/post candidate has not been compared pixel-for-pixel against the locked approved design; production integration of advanced pregame analytics PR #13 is separate. Existing locally pinned upper gateway must be inspected for allowlists, asset paths, summaries, current service launcher and the R3 field restore. Do not introduce nested live V5 iframe (Game Day FX identification relies on the direct URL). Ensure no new Firebase assignment/control paths. Rollback: omit the review flag, keep the original receivers and previous gateway revision. No production checkout, TV assignment or local gateway files modified.
