@@ -59,6 +59,10 @@ function patch(source){
       src=src.replace('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/','/nba-release-schedule?team=').replace("+'/schedule?season='+y","+'&season='+y");
    }
    if(name==='nba-review/nba-model.mjs'||name==='nba-review/court-preview.html')src=src.replace("?u:''","?u.replace('https://a.espncdn.com','/espn-image'):''");
+   if(name==='nba-review/court-preview.html'){
+      src=src.replace('const img=(id,src)=>{','const gatewayPhoto=u=>typeof u==="string"&&u.indexOf("https://a.espncdn.com/i/")===0?u.replace("https://a.espncdn.com","/espn-image"):u;const img=(id,src)=>{src=gatewayPhoto(src);');
+      src=src.replace('im.src=team.logo||cdn(logo(team))','im.src=gatewayPhoto(team.logo||cdn(logo(team)))');
+   }
    if(name==='nfl-field-art-review.html'){
       src=src.replace('function image(id,url){','function localImage(u){return typeof u==="string"&&u.indexOf("https://a.espncdn.com/i/")===0?u.replace("https://a.espncdn.com","/espn-image"):u;}\\nfunction image(id,url){').replace('el.src=url','el.src=localImage(url)').split('img.src=photo').join('img.src=localImage(photo)');
    }
