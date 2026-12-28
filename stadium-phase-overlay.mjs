@@ -42,7 +42,7 @@ function networkBar(network,market){
  return b;
 }
 function createLayer(stage,model,phase,league,logos){
- const e=create('div','phase-overlay');e.id='phaseOverlay';
+ const e=create('div','phase-overlay');e.id='phaseOverlay';e.dataset.league=league;
  const head=create('header','phase-header');
  const brand=create('div','phase-brand');brand.append(create('b','','MAN CAVE SPORTS BOOK'),create('small','',league+' / STADIUM EXPERIENCE'));
  const schedule=create('div','phase-schedule');schedule.append(create('b','phase-season'),create('small','phase-date'));head.append(brand,schedule);
@@ -65,9 +65,9 @@ export function drawStadiumPhase(stage,model,phase,league,{fixture=false,logos={
  const identity=JSON.stringify([league,model.venue,model.city,model.network,model.networkMarket,model.away.logo,model.home.logo,phase.teams.map(t=>[t.id,t.name,t.color,t.accent])]);
  const previous=states.get(stage);if(!e||previous?.identity!==identity){e?.remove();e=createLayer(stage,model,phase,league,logos);states.set(stage,{identity});}
  e.hidden=false;
- set(e,'.phase-season',model.weekText||model.seasonText||league);
- set(e,'.phase-date',upper(model.dateText));
  const final=phase.phase==='postgame',live=phase.phase==='live',pre=phase.phase==='pregame';
+ set(e,'.phase-season',final?upper(model.dateText).replace(/,?\s+\d{4}$/,''):model.weekText||model.seasonText||league);set(e,'.phase-brand small',final&&league==='NFL'&&model.weekText?'NFL · '+model.weekText:league+' / STADIUM EXPERIENCE');
+ set(e,'.phase-date',final?(model.seasonYear||model.seasonText||league):upper(model.dateText));
  for(const [idx,side] of ['away','home'].entries()){
   const t=phase.teams[idx],team=e.querySelector('.phase-team.'+side),statBox=e.querySelector('.phase-stat.'+side);
   team.classList.toggle('winning',final&&phase.winner===idx);
@@ -76,20 +76,20 @@ export function drawStadiumPhase(stage,model,phase,league,{fixture=false,logos={
   set(team,'.phase-team-score',final?(t.score??'—'):'');
   set(statBox,'.phase-value',pre?t.record||'—':t.score??'—');
   set(statBox,'.phase-stat-label',pre?'RECORD':upper(side));
-  fitText(team.querySelector('.phase-name'),40,17);
+  fitText(team.querySelector('.phase-name'),league==='NBA'&&final?50:40,17);
   fitText(statBox.querySelector('.phase-value'),pre?76:91,30);
  }
  const delayed=pre&&(phase.delayed||(!fixture&&Number.isFinite(model.startAt)&&Date.now()>=model.startAt));
  set(e,'.phase-state',pre?(delayed?'AWAITING '+(league==='NFL'?'KICKOFF':'TIP-OFF'):'PREGAME / '+(league==='NFL'?'KICKOFF':'TIP-OFF')):live?(phase.breakStatus||'LIVE  ·  '+periodLabel(phase.period)):'FINAL');
  set(e,'.phase-clock',pre?model.timeText:live?(phase.breakStatus?'—':phase.clock||'—'):'');
  set(e,'.phase-detail',pre?'SCHEDULED START':live?(phase.possession?upper(phase.possession)+' POSSESSION':periodLabel(phase.period)):'');
- set(e,'.phase-final-season',model.seasonText||'');
- const banner=e.querySelector('.phase-winner');banner.textContent=phase.result||'FINAL';const win=phase.winner===null?null:phase.teams[phase.winner];
+ set(e,'.phase-final-season',model.seasonText||'');set(e,'.phase-venue div',upper(final?model.cityFull||model.city:model.city));
+ const banner=e.querySelector('.phase-winner');const win=phase.winner===null?null:phase.teams[phase.winner];banner.textContent=win?(upper(win.nickname||win.name)+' WIN'):phase.result||'FINAL';
  banner.style.setProperty('--winner',win?.color||'#26384a');banner.style.setProperty('--winner-accent',win?.accent||'#aac1d5');
  e.querySelector('.phase-retry').hidden=true;
  set(e,'.phase-review-label',fixture?'RECORDED / SCHEDULED SNAPSHOT':'');
- fitText(e.querySelector('.phase-venue h2'),final?47:70,24);
+ fitText(e.querySelector('.phase-venue h2'),final?(league==='NBA'?50:40):70,24);
  fitText(e.querySelector('.phase-clock'),pre?61:76,25);
- fitText(banner,49,20);return e;
+ fitText(banner,league==='NBA'?53:43,20);return e;
 }
 export function markStadiumRetry(stage){const e=stage.querySelector('.phase-retry');if(e)e.hidden=false;}

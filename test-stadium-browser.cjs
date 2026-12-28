@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');const sp=null;const assert=require('node:assert/strict');
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,headless:true,args:['--no-sandbox']});
 const p=await b.newPage({viewport:{width:1920,height:1080}});p.on('pageerror',e=>console.log('ERR',e.message));
-const cases=[['nba-final','postgame','BOSTON CELTICS WIN','NBA-BOS.webp'],['nfl-final','postgame','BUFFALO BILLS WIN','NFL-DEN.webp'],['nfl-pre','pregame',null,'NFL-NE.webp'],['nba-pre','pregame',null,'NBA-BOS.webp']];
+const cases=[['nba-final','postgame','CELTICS WIN','NBA-BOS.webp'],['nfl-final','postgame','BILLS WIN','NFL-DEN.webp'],['nfl-pre','pregame',null,'NFL-NE.webp'],['nba-pre','pregame',null,'NBA-BOS.webp']];
 for(const [fixture,phase,winner,art] of cases){await p.goto('http://127.0.0.1:8902/stadium-nfl-nba-phase-review.html?fixture='+fixture);
 await p.waitForFunction(a=>document.querySelector('#stadium').style.backgroundImage.includes(a)&&document.querySelectorAll('.phase-team').length===2&&[...document.querySelectorAll('.phase-logo')].every(i=>i.naturalWidth>0),art);
 assert.equal(await p.locator('#stadium').getAttribute('data-artwork-kind'),'legacy-artwork');

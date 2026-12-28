@@ -31,3 +31,31 @@
 .phase-final .phase-winner{display:grid;position:absolute;bottom:29px;left:408px;right:408px;height:56px;place-content:center;text-align:center;font-size:49px;font-weight:900;background:var(--winner);border-top:4px solid var(--winner-accent);clip-path:polygon(0 0,100% 0,95% 100%,5% 100%);text-shadow:0 2px 6px #000;white-space:nowrap}
 .phase-review-label{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-size:11px;font-weight:bold;color:#d3dfe6;text-shadow:0 2px 5px #000}
 .phase-final .phase-review-label{bottom:18px}.phase-retry{position:absolute;right:36px;top:80px;background:#050a10ee;color:#ffdd9a;padding:9px;font-size:18px;font-weight:900}
+
+/* Exact locked final-stage treatment: season under date, compact venue stack, and dominant marks/score.
+   NBA uses the approved athletic condensed type; NFL uses the broader approved broadcast face. */
+@font-face{font-family:ManCaveStage;src:url("./assets/fonts/barlow-condensed-bold.ttf") format("truetype");font-style:normal;font-weight:700 1000;font-display:swap}
+@font-face{font-family:ManCaveStage;src:url("./assets/fonts/barlow-condensed-bold-italic.ttf") format("truetype");font-style:italic;font-weight:700 1000;font-display:swap}
+.phase-final .phase-header b{font-style:normal;font-size:19px}
+.phase-final .phase-header small{font-size:15px}
+.phase-final .phase-team-score{font-weight:900;color:#fff;-webkit-text-stroke:1.25px #020304;paint-order:stroke fill;text-shadow:0 3px 7px #000}
+.phase-final .phase-team.winning .phase-team-score{color:#fff;text-shadow:0 2px 5px #000,0 0 12px var(--accent)}
+.phase-final .phase-team-details .phase-record{color:var(--accent)}
+.phase-final .phase-role{color:var(--accent);font-style:normal}
+.phase-final .phase-team.winning .phase-icon img{filter:drop-shadow(0 0 10px var(--accent)) drop-shadow(0 3px 5px #000)}
+.phase-final .phase-winner{height:56px;bottom:29px;background:var(--winner);border-color:var(--winner-accent);font-style:normal}
+.phase-final .phase-overlay[data-league="NBA"]{font-family:ManCaveStage,"Arial Narrow",Arial,sans-serif}
+.phase-final .phase-overlay[data-league="NBA"] .phase-header b{font-size:25px;font-style:italic}
+.phase-final .phase-overlay[data-league="NBA"] .phase-header small{font-size:19px}
+.phase-final .phase-overlay[data-league="NBA"] .phase-role{font-size:24px;font-style:italic}
+.phase-final .phase-overlay[data-league="NBA"] .phase-team .phase-icon{top:35px;height:323px;width:323px;left:44px}
+.phase-final .phase-overlay[data-league="NBA"] .phase-team.home .phase-icon{left:auto;right:44px}
+.phase-final .phase-overlay[data-league="NBA"] .phase-team-score{font-size:198px;top:345px;-webkit-text-stroke:2px #000;line-height:.94}
+.phase-final .phase-overlay[data-league="NBA"] .phase-team-details{top:550px}
+.phase-final .phase-overlay[data-league="NBA"] .phase-location{font-size:30px;font-style:italic}
+.phase-final .phase-overlay[data-league="NBA"] .phase-name{height:46px}
+.phase-final .phase-overlay[data-league="NBA"] .phase-record{font-size:23px;margin-top:4px}
+.phase-final .phase-overlay[data-league="NBA"] .phase-venue div{font-size:25px}
+.phase-final .phase-overlay[data-league="NBA"] .phase-final-message b{font-size:73px;line-height:1}
+.phase-final .phase-overlay[data-league="NBA"] .phase-final-message small{font-size:20px}
+.phase-final .phase-overlay[data-league="NBA"] .phase-winner{font-style:italic;font-weight:900}
