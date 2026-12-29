@@ -1,5 +1,6 @@
 
 import {db,auth,ref,set,update,onValue,signInWithEmailAndPassword,onAuthStateChanged,signOut} from './firebase.js';
+import {gameTarget as clockTarget,observation as clockObservation,record as clockRecord,match as clockMatch} from './clock-calibration.mjs';
 import {ROLES,clampDelay as syncClamp,clampOffset,offsets as normalizeSyncOffsets,delay as effectiveSync,syncFields,syncPatch,isGame as syncTargets} from './board-sync-settings.mjs';
 try{onValue(ref(db,'.info/serverTimeOffset'),s=>window.ManCaveTakeoverTest?.setClockOffset(s.val()),()=>{})}catch(e){console.warn('FX clock unavailable',e)}
 const state={user:null,busy:false,message:'Checking Firebase session...',left:null,right:null,third:null,analytics:null,thirdMode:'keep',
@@ -187,11 +188,61 @@ function syncHydrate(a){
  if(Number.isFinite(a.masterLiveSync)||!syncHas&&Number.isFinite(a.liveSync)){syncSeconds=syncSaved=syncClamp(a.masterLiveSync??a.liveSync);syncHas=true}
  if(a.boardSyncOffsets&&typeof a.boardSyncOffsets==='object')syncOffsets=offsetsSaved=normalizeSyncOffsets(a.boardSyncOffsets);
 }
+// Sampling runs only when explicitly opened; a fixed reference avoids typing lag.
+// No new database paths, assignment changes or automatic changes to saved sync.
+let clockSession=null,clockPanel=null,clockTimer=null;
+function clockStop(message=''){
+ clearTimeout(clockTimer);clockTimer=null;
+ if(clockSession)clockSession.stopped=true;
+ clockSession=null;
+ if(clockPanel){clockPanel.querySelector('[data-clock-fields]').hidden=true;clockPanel.querySelector('[data-clock-start]').hidden=false;clockPanel.querySelector('[data-clock-status]').textContent=message;}
+}
+function clockStatus(message){if(clockPanel)clockPanel.querySelector('[data-clock-status]').textContent=message;}
+function clockSessionValid(s){return clockSession===s&&!s.stopped&&clockTarget(state)?.key===s.target.key&&!!state.user&&!state.user.isAnonymous&&!document.hidden;}
+async function clockPoll(s){
+ if(!clockSessionValid(s)||!clockPanel?.getClientRects().length){if(clockSession===s)clockStop('Calibration stopped. Start again for the current game.');return;}
+ if(Date.now()-s.started>180000){clockStop('Calibration window ended. Start again for a fresh reference.');return;}
+ try{
+  const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/'+s.target.path+'/summary?event='+encodeURIComponent(s.target.id),{cache:'no-store',signal:globalThis.AbortSignal?.timeout?.(6000)});
+  if(!r.ok)throw Error('Feed unavailable');
+  const j=await r.json();
+  if(!clockSessionValid(s))return;
+  const o=clockObservation(j,s.target,Date.now());
+  s.history=clockRecord(s.history,o);
+  const latest=s.history.filter(x=>x.eligible).at(-1);
+  s.latest=latest&&Date.now()-latest.at<=120000?latest:null;
+  const live=clockPanel.querySelector('[data-clock-live]');
+  live.textContent=o?'Data feed: Period '+o.period+' · '+o.label:'Game clock not running or feed unavailable';
+  clockPanel.querySelector('[data-clock-reference]').disabled=!s.latest;
+  if(!s.captured&&!s.targetSet)clockStatus(s.latest?'Use the feed clock as a reference, or enter a period and clock already observed.':'Waiting for an observed clock change. Stay on this screen.');
+ }catch(e){if(clockSession===s){s.history=[];s.latest=null;clockPanel.querySelector('[data-clock-reference]').disabled=true;clockStatus('Feed unavailable. Waiting for fresh observations.');}}
+ finally{if(clockSessionValid(s))clockTimer=setTimeout(()=>clockPoll(s),3000);}
+}
+function clockMount(node,disabled){
+ if(!clockPanel){
+  clockPanel=document.createElement('section');
+  clockPanel.style.cssText='border:1px solid #395b78;background:#07131f;border-radius:10px;padding:12px;margin:12px 0;display:grid;gap:8px';
+  clockPanel.innerHTML='<style>#masterLiveSync [hidden]{display:none!important}</style><strong>SYNC TO GAME CLOCK</strong><p style="font-size:12px;color:#b4c9dc;margin:0">Match the main TV clock against observed live data. No guessing during stoppages.</p><button class="btn primary" type="button" data-clock-start>Start clock calibration</button><div data-clock-fields hidden><p data-clock-live style="font-size:12px;color:#b4c9dc">Waiting for game data…</p><button class="btn subtle" type="button" data-clock-reference disabled style="width:100%">Use feed clock as reference</button><div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;margin:9px 0"><label>Period<input data-clock-period type="number" min="1" max="20" inputmode="numeric" style="width:100%;box-sizing:border-box"></label><label>Clock (MM:SS)<input data-clock-value type="text" placeholder="5:22" inputmode="text" style="width:100%;box-sizing:border-box"></label></div><p style="font-size:12px;color:#b4c9dc">Tap exactly when your TV first reaches this clock. Avoid timeouts, replays and stopped clocks.</p><button type="button" class="btn primary" data-clock-capture style="width:100%">Capture broadcast clock now</button><button type="button" class="btn primary" data-clock-apply hidden style="width:100%;margin-top:7px">Apply calculated delay</button><button type="button" class="btn subtle" data-clock-cancel style="width:100%;margin-top:7px">Cancel calibration</button></div><p data-clock-status role="status" style="font-size:12px;color:#b4c9dc;margin:0"></p>';
+  const q=k=>clockPanel.querySelector('[data-clock-'+k+']');
+  q('start').onclick=()=>{const target=clockTarget(state);if(!target||syncBusy||!state.user||state.user.isAnonymous){clockStatus('Send the same clock-based game to your boards first. Baseball uses manual delay.');return;}clockStop();clockSession={target,history:[],started:Date.now(),latest:null,captured:null,targetSet:false};q('start').hidden=true;q('fields').hidden=false;q('apply').hidden=true;q('reference').disabled=true;q('value').value='';q('period').value='';q('live').textContent='Waiting for game data…';clockStatus('Collecting feed observations…');clockPoll(clockSession);};
+  q('reference').onclick=()=>{const s=clockSession;if(!s?.latest||!clockSessionValid(s))return;q('period').value=s.latest.period;q('value').value=s.latest.label;s.targetSet=true;s.captured=null;q('apply').hidden=true;clockStatus('Watch your TV. Tap Capture as soon as it reaches this reference.');};
+  for(const k of ['period','value'])q(k).oninput=()=>{if(clockSession){clockSession.captured=null;clockSession.targetSet=true;q('apply').hidden=true;}};
+  q('capture').onclick=()=>{const s=clockSession;if(!s||!clockSessionValid(s))return;const m=clockMatch(s.history,{key:s.target.key,period:q('period').value,clock:q('value').value,at:Date.now()});s.captured=m.error?null:m;q('apply').hidden=!!m.error;clockStatus(m.error||'Estimated delay: '+m.delay+'s (feed sampling uncertainty up to '+m.uncertainty+'s). Individual board offsets are preserved.');};
+  q('apply').onclick=()=>{const s=clockSession;if(!s?.captured||!clockSessionValid(s)||syncBusy)return;const delay=s.captured.delay;clockStop('Calculated '+delay+'s master delay. Applying…');syncSave(delay,'master');};
+  q('cancel').onclick=()=>clockStop('Calibration cancelled. Existing delay unchanged.');
+ }
+ if(clockSession&&!clockSessionValid(clockSession))clockStop('Game or connection changed. Start a new calibration.');
+ clockPanel.querySelector('[data-clock-start]').disabled=!!disabled;
+ node.insertBefore(clockPanel,node.querySelector('[data-sync-role="left"]')?.closest('section')?.parentElement||null);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&clockSession)clockStop('Calibration paused when you left the screen. Start again.');});
 function syncRender(){
  const node=document.getElementById('masterLiveSync');if(!node)return;
  const disabled=(!state.user||state.user.isAnonymous||syncBusy)?' disabled':'';
+ if(clockPanel?.parentNode===node)clockPanel.remove();
  const buttons=(role,reset)=>'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px">'+[-5,-1,1,5].map(n=>'<button type="button" class="btn subtle" data-sync-role="'+role+'" data-sync-step="'+n+'"'+disabled+'>'+ (n>0?'+':'−')+Math.abs(n)+'s</button>').join('')+'</div><button type="button" class="btn subtle" style="width:100%;margin-top:5px" data-sync-role="'+role+'" data-sync-step="reset"'+disabled+'>'+reset+'</button>';
  node.innerHTML='<div class="settingsHeading"><strong>LIVE SYNC</strong><span>All 5 game boards</span></div><div style="text-align:center;font-size:34px;font-weight:900;color:#ff9854;margin:4px 0">'+syncSeconds+'s</div>'+buttons('master','Reset master / Catch up')+'<p style="font-size:11px;color:#b4c9dc;margin:7px 0">Boards ahead? Add seconds. Behind? Subtract. Master moves all boards; individual trims remain independent. Effective delay: 0–120 seconds.</p><div style="display:grid;gap:9px;margin-top:12px">'+ROLES.map(role=>{const trim=syncOffsets[role],effective=effectiveSync(syncSeconds,syncOffsets,role),assigned=syncReadback(role);return '<section style="border:1px solid #32475a;border-radius:9px;padding:9px;background:#07131f"><div style="display:flex;justify-content:space-between;align-items:center"><strong>'+syncNames[role]+'</strong><strong style="font-size:23px;color:#ff9854">'+effective+'s</strong></div><p style="font-size:11px;color:#b4c9dc;margin:3px 0">Offset '+(trim>=0?'+':'')+trim+'s'+(assigned===null?' · No current assignment':' · Assigned '+assigned+'s')+'</p>'+buttons(role,'Follow master')+'</section>'}).join('')+'</div><p style="font-size:11px;color:#b4c9dc;margin:7px 0" role="status">'+safe(syncStatus||(!state.user?'Connect Firebase to adjust timing.':'Receiver updates apply without changing game assignments. A higher delay can hold the last play until the broadcast catches up.'))+'</p>';
+ clockMount(node,disabled);
  node.querySelectorAll('[data-sync-step]').forEach(b=>b.onclick=()=>{const role=b.dataset.syncRole,step=b.dataset.syncStep;syncSave(step==='reset'?0:(role==='master'?syncSeconds:effectiveSync(syncSeconds,syncOffsets,role)-syncSeconds)+Number(step),role)});
 }
 async function syncSave(value,role='master'){
