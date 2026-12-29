@@ -3084,7 +3084,10 @@
       "rights": "reference-only; reproduction and production use not cleared",
       "sources": [
         "https://www.sportslogos.net/",
-        "https://sportslogohistory.com/colorado-avalanche-alternate-logo/"
+        "https://sportslogohistory.com/colorado-avalanche-alternate-logo/",
+        "https://www.nhl.com/avalanche/news/nhl-reveals-new-avalanche-jerseys-289999592",
+        "https://www.nhl.com/news/avalanche-hold-next-generation-night-330355938",
+        "https://www.nhl.com/info/terms-of-service"
       ],
       "research": {
         "stage": "candidate",
@@ -3107,8 +3110,10 @@
         },
         "moniker": "Avalanche",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "GO AVS GO",
+          "verified": true,
+          "type": "documented crowd chant",
+          "source": "https://www.nhl.com/news/avalanche-hold-next-generation-night-330355938"
         },
         "colors": {
           "primary": "#860038",
@@ -3121,9 +3126,43 @@
           "era": "2017–18 onward",
           "image": "https://content.sportslogos.net/logos/1/8/full/2480_colorado_avalanche-secondary-2018.png",
           "source": "https://www.sportslogos.net/",
-          "technical": "Archive candidate only; current designation and use permission not established",
+          "technical": "Approved Colorado C confirmed in 2017 first-party shoulder photograph. Archive PNG is opaque; ESPN 4096×4096 alpha file is a matching distinct emblem, reference-only, not a first-party grant.",
           "allowReferencePreview": false,
-          "permission": "not granted or verified"
+          "permission": "Reference only; no reproduction or production permission established. NHL terms and club page reserve rights.",
+          "fileAudit": {
+            "asOf": "2026-12-29",
+            "files": [
+              {
+                "source": "archive",
+                "url": "https://content.sportslogos.net/logos/1/8/full/2480_colorado_avalanche-secondary-2018.png",
+                "dimensions": [
+                  816,
+                  845
+                ],
+                "alphaRange": [
+                  255,
+                  255
+                ],
+                "disposition": "Opaque white presentation; approved C reference only."
+              },
+              {
+                "source": "ESPN partner",
+                "url": "https://a.espncdn.com/guid/65489e39-7ab7-70da-94bc-adcc6f0aa1c6/logos/secondary_logo_on_white_color.png",
+                "dimensions": [
+                  4096,
+                  4096
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "Standalone alpha PNG visually matches burgundy C, white/silver trim and dark center; separate reference, no usage grant."
+              }
+            ],
+            "rightsSource": "https://www.nhl.com/info/terms-of-service",
+            "standaloneFirstPartyVerified": false,
+            "highResolutionFirstPartyVerified": false
+          }
         },
         "archiveIndex": {
           "name": "Sports Logo History",
@@ -3135,6 +3174,22 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.nhl.com/avalanche/news/nhl-reveals-new-avalanche-jerseys-289999592",
+            "note": "2017 redesign confirms Colorado flag C shoulder patch; official photo shows burgundy C with white/silver outline, not the triangular third-jersey crest."
+          }
+        ],
+        "officialPalette": {
+          "named": [
+            "burgundy",
+            "blue",
+            "white",
+            "silver accent"
+          ],
+          "source": "https://www.nhl.com/avalanche/news/nhl-reveals-new-avalanche-jerseys-289999592",
+          "status": "official named colors; exact hex values not verified"
         }
       }
     },
@@ -3766,7 +3821,14 @@
       "rights": "reference-only; reproduction and production use not cleared",
       "sources": [
         "https://www.sportslogos.net/",
-        "https://sportslogohistory.com/new-york-islanders-alternate-logo/"
+        "https://sportslogohistory.com/new-york-islanders-alternate-logo/",
+        "https://www.nhl.com/islanders/news/behind-the-navy-lighthouse-jersey-design",
+        "https://www.nhl.com/islanders/fans/hometown-remix-jersey",
+        "https://www.nhl.com/islanders/info/logos",
+        "https://www.nhl.com/islanders/news/isles-revved-up-and-ready-for-playoffs-at-ubs-arena",
+        "https://www.nhl.com/islanders/news/new-york-islanders-ahl-affiliate-renamed-bridgeport-islanders-324528366",
+        "https://media.d3.nhle.com/image/private/t_q-best/prd/zbtgzqoyyt0mgf9x8hlc.png",
+        "https://www.nhl.com/info/terms-of-service"
       ],
       "research": {
         "stage": "candidate",
@@ -3789,8 +3851,10 @@
         },
         "moniker": "Islanders",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "LET’S GO ISLANDERS",
+          "verified": true,
+          "type": "documented crowd chant",
+          "source": "https://www.nhl.com/islanders/news/isles-revved-up-and-ready-for-playoffs-at-ubs-arena"
         },
         "colors": {
           "primary": "#00529b",
@@ -3803,9 +3867,56 @@
           "era": "1995–98 historical",
           "image": "https://content.sportslogos.net/logos/1/19/full/mjfh90bxecszrp1vt74hjs3jc.png",
           "source": "https://www.sportslogos.net/",
-          "technical": "Archive candidate only; current designation and use permission not established",
+          "technical": "Official history verifies vintage Lighthouse identity; archive opaque 720×635. Official secondary download is a different NY/stick mark, 8334×6344 alpha; no standalone first-party historic lighthouse found. Keep approved lighthouse unchanged.",
           "allowReferencePreview": false,
-          "permission": "not granted or verified"
+          "permission": "Reference only; no reproduction or production permission established. NHL terms and club page reserve rights.",
+          "fileAudit": {
+            "asOf": "2026-12-29",
+            "files": [
+              {
+                "source": "archive",
+                "url": "https://content.sportslogos.net/logos/1/19/full/mjfh90bxecszrp1vt74hjs3jc.png",
+                "dimensions": [
+                  720,
+                  635
+                ],
+                "alphaRange": [
+                  255,
+                  255
+                ],
+                "disposition": "Opaque white background; historic lighthouse review reference."
+              },
+              {
+                "source": "ESPN partner",
+                "url": "https://a.espncdn.com/guid/dab46111-bd72-868c-eff2-340e3cfc4d62/logos/secondary_logo_on_white_color.png",
+                "dimensions": [
+                  4096,
+                  4096
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "Blue NY hockey-stick mark, not lighthouse; not substituted."
+              },
+              {
+                "source": "official secondary download",
+                "url": "https://media.d3.nhle.com/image/private/t_q-best/prd/zbtgzqoyyt0mgf9x8hlc.png",
+                "dimensions": [
+                  8334,
+                  6344
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "White/orange NY hockey-stick secondary, separate officially designated alternative, not approved lighthouse; no use grant."
+              }
+            ],
+            "rightsSource": "https://www.nhl.com/info/terms-of-service",
+            "standaloneFirstPartyVerified": false,
+            "highResolutionFirstPartyVerified": false
+          }
         },
         "archiveIndex": {
           "name": "Sports Logo History",
@@ -3817,6 +3928,28 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.nhl.com/islanders/news/behind-the-navy-lighthouse-jersey-design",
+            "note": "Official team article identifies the mid-1990s Lighthouse shoulder crest on Fisherman-era jerseys. New 2027–28 fan-designed crest is different; not substituted."
+          },
+          {
+            "url": "https://www.nhl.com/islanders/fans/hometown-remix-jersey",
+            "note": "2026–27 updated lighthouse shoulder patches have LI/NY lettering; distinct from approved historical reference."
+          },
+          {
+            "url": "https://www.nhl.com/islanders/info/logos",
+            "note": "Official secondary download is NY/hockey-stick mark, not vintage lighthouse. Page expressly reserves reproduction rights."
+          }
+        ],
+        "officialPalette": {
+          "named": [
+            "blue",
+            "orange"
+          ],
+          "source": "https://www.nhl.com/islanders/news/new-york-islanders-ahl-affiliate-renamed-bridgeport-islanders-324528366",
+          "status": "official named colors; exact hex values not verified"
         }
       }
     },
@@ -3832,7 +3965,12 @@
       "rights": "reference-only; reproduction and production use not cleared",
       "sources": [
         "https://www.sportslogos.net/",
-        "https://sportslogohistory.com/new-york-rangers-alternate-logo/"
+        "https://sportslogohistory.com/new-york-rangers-alternate-logo/",
+        "https://www.nhl.com/rangers/team/history/crest",
+        "https://www.nhl.com/rangers/news/liberty-jersey-fun-facts-337122324",
+        "https://www.nhl.com/news/new-york-vs-new-jersey-battle-of-the-hudson-rivalry-to-be-renewed-firs-343608806",
+        "https://media.d3.nhle.com/image/private/t_ratio1_1-size30/f_png/prd/qd4c03jwscgpy3mj1gxv.png",
+        "https://www.nhl.com/info/terms-of-service"
       ],
       "research": {
         "stage": "candidate",
@@ -3855,8 +3993,10 @@
         },
         "moniker": "Rangers",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "LET’S GO RANGERS",
+          "verified": true,
+          "type": "documented crowd chant",
+          "source": "https://www.nhl.com/news/new-york-vs-new-jersey-battle-of-the-hudson-rivalry-to-be-renewed-firs-343608806"
         },
         "colors": {
           "primary": "#0056ae",
@@ -3869,9 +4009,56 @@
           "era": "1996–2007 range for this rendition",
           "image": "https://content.sportslogos.net/logos/1/20/full/145.gif",
           "source": "https://www.sportslogos.net/",
-          "technical": "Archive candidate only; current designation and use permission not established",
+          "technical": "Official 624×624 transparent PNG visually matches Lady Liberty; below high-resolution target and no reproduction permission. Archive GIF opaque; ESPN file is primary shield, not Liberty. Preserve chosen artwork; official file separate reference.",
           "allowReferencePreview": false,
-          "permission": "not granted or verified"
+          "permission": "Reference only; no reproduction or production permission established. NHL terms and club page reserve rights.",
+          "fileAudit": {
+            "asOf": "2026-12-29",
+            "files": [
+              {
+                "source": "archive",
+                "url": "https://content.sportslogos.net/logos/1/20/full/145.gif",
+                "dimensions": [
+                  545,
+                  539
+                ],
+                "alphaRange": [
+                  255,
+                  255
+                ],
+                "disposition": "Opaque GIF; matches historical Lady Liberty mark."
+              },
+              {
+                "source": "ESPN partner",
+                "url": "https://a.espncdn.com/guid/4e807ac9-f3b7-8e3b-8549-441c1e604c17/logos/secondary_logo_on_white_color.png",
+                "dimensions": [
+                  4096,
+                  4096
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "Actually primary Rangers shield; reject as Liberty"
+              },
+              {
+                "source": "official standalone",
+                "url": "https://media.d3.nhle.com/image/private/t_ratio1_1-size30/f_png/prd/qd4c03jwscgpy3mj1gxv.png",
+                "dimensions": [
+                  624,
+                  624
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "First-party transparent Lady Liberty; visually matches approved design, below 800px target; reference only."
+              }
+            ],
+            "rightsSource": "https://www.nhl.com/info/terms-of-service",
+            "standaloneFirstPartyVerified": true,
+            "highResolutionFirstPartyVerified": false
+          }
         },
         "archiveIndex": {
           "name": "Sports Logo History",
@@ -3883,6 +4070,25 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.nhl.com/rangers/team/history/crest",
+            "note": "Official history includes a standalone Liberty illustration, visually matches approved historic red/blue/silver mark."
+          },
+          {
+            "url": "https://www.nhl.com/rangers/news/liberty-jersey-fun-facts-337122324",
+            "note": "Team confirms original 1996–2007 alternate (white variant 1998–99) and later 2020–21 and 2022–23 revivals; do not conflate variants."
+          }
+        ],
+        "officialPalette": {
+          "named": [
+            "blue",
+            "red",
+            "white"
+          ],
+          "source": "https://www.nhl.com/rangers/team/history/crest",
+          "status": "official named colors; exact hex values not verified"
         }
       }
     },
@@ -4673,7 +4879,11 @@
       "rights": "reference-only; reproduction and production use not cleared",
       "sources": [
         "https://www.sportslogos.net/",
-        "https://sportslogohistory.com/vegas-golden-knights-alternate-logo/"
+        "https://sportslogohistory.com/vegas-golden-knights-alternate-logo/",
+        "https://www.nhl.com/goldenknights/news/introducing-the-vegas-golden-knights-newest-nhl-franchise-283997132",
+        "https://www.nhl.com/goldenknights/news/the-golden-knights-debut-their-jerseys-photos-290028756",
+        "https://www.nhl.com/goldenknights/news/vgk-road-trip-blog-bozeman-mt-345661180",
+        "https://www.nhl.com/info/terms-of-service"
       ],
       "research": {
         "stage": "candidate",
@@ -4696,8 +4906,10 @@
         },
         "moniker": "Golden Knights",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "GO KNIGHTS GO",
+          "verified": true,
+          "type": "documented crowd chant",
+          "source": "https://www.nhl.com/goldenknights/news/vgk-road-trip-blog-bozeman-mt-345661180"
         },
         "colors": {
           "primary": "#344043",
@@ -4710,9 +4922,43 @@
           "era": "2017–18 onward",
           "image": "https://content.sportslogos.net/logos/1/6114/full/2909_vegas_golden_knights-alternate_on_dark-2018.png",
           "source": "https://www.sportslogos.net/",
-          "technical": "Archive candidate only; current designation and use permission not established",
+          "technical": "Official inaugural identity confirmed. Archive sits on opaque gold panel; transparent ESPN 4096×4096 matching star/swords reference is not first-party permission. Preserve approved reference.",
           "allowReferencePreview": false,
-          "permission": "not granted or verified"
+          "permission": "Reference only; no reproduction or production permission established. NHL terms and club page reserve rights.",
+          "fileAudit": {
+            "asOf": "2026-12-29",
+            "files": [
+              {
+                "source": "archive",
+                "url": "https://content.sportslogos.net/logos/1/6114/full/2909_vegas_golden_knights-alternate_on_dark-2018.png",
+                "dimensions": [
+                  843,
+                  547
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "Alpha around opaque gold presentation panel; not standalone."
+              },
+              {
+                "source": "ESPN partner",
+                "url": "https://a.espncdn.com/guid/dd8e7d92-918d-4ec1-4e50-c328fc09467a/logos/secondary_logo_on_white_color.png",
+                "dimensions": [
+                  4096,
+                  4096
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "Transparent standalone crossed swords and red/white/gold star; visually matches shape and colors; separate reference only."
+              }
+            ],
+            "rightsSource": "https://www.nhl.com/info/terms-of-service",
+            "standaloneFirstPartyVerified": false,
+            "highResolutionFirstPartyVerified": false
+          }
         },
         "archiveIndex": {
           "name": "Sports Logo History",
@@ -4724,6 +4970,26 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.nhl.com/goldenknights/news/introducing-the-vegas-golden-knights-newest-nhl-franchise-283997132",
+            "note": "Club launch identifies swords forming the Las Vegas sign star as the secondary mark, with named franchise palette."
+          },
+          {
+            "url": "https://www.nhl.com/goldenknights/news/the-golden-knights-debut-their-jerseys-photos-290028756",
+            "note": "Inaugural 2017-18 uniforms confirmed secondary shoulder patch."
+          }
+        ],
+        "officialPalette": {
+          "named": [
+            "steel grey",
+            "gold",
+            "red",
+            "black"
+          ],
+          "source": "https://www.nhl.com/goldenknights/news/introducing-the-vegas-golden-knights-newest-nhl-franchise-283997132",
+          "status": "official named colors; exact hex values not verified"
         }
       }
     },
@@ -17418,15 +17684,16 @@
     ]
   },
   "latestFirstPartyProvenancePass": {
-    "asOf": "2026-12-28",
-    "scope": "NHL / Buffalo, Calgary, Seattle",
-    "rallyReferencesVerified": 3,
-    "officialAlternateIdentitiesFound": 3,
-    "officialNamedPalettes": 3,
-    "inspectedAssetFiles": 5,
+    "asOf": "2026-12-29",
+    "scope": "NHL / Colorado, NY Islanders, NY Rangers, Vegas",
+    "rallyReferencesVerified": 4,
+    "officialAlternateIdentitiesFound": 4,
+    "officialNamedPalettes": 4,
+    "inspectedAssetFiles": 10,
+    "firstPartyStandaloneIdentityMatches": 1,
     "selectedAssetsReplaced": 0,
     "newStandaloneAssetsCleared": 0,
-    "notes": "Confirmed approved mark identities independently; visually inspected five references with measured dimensions and alpha. Buffalo and Seattle archive panels are watermarked/non-standalone; Calgary is small vintage art. Provider Buffalo is a different mark; provider Seattle a different colorway. Keep approved picks and source-verified/rights-cleared counts unchanged pending standalone verification."
+    "notes": "Four approved identities corroborated; ten actual files opened and alpha audited. Colorado/Vegas ESPN alpha renditions match approved marks, no first-party grant. Rangers official 624px Liberty PNG matches but below size target; NYI official secondary NY/stick is different from approved vintage lighthouse. Choices and production clearance counts unchanged."
   },
   "firstPartyProvenanceBatches": [
     {
@@ -17491,6 +17758,26 @@
       "selectedAssetsReplaced": 0,
       "newStandaloneAssetsCleared": 0,
       "notes": "Confirmed approved mark identities independently; visually inspected five references with measured dimensions and alpha. Buffalo and Seattle archive panels are watermarked/non-standalone; Calgary is small vintage art. Provider Buffalo is a different mark; provider Seattle a different colorway. Keep approved picks and source-verified/rights-cleared counts unchanged pending standalone verification."
+    },
+    {
+      "asOf": "2026-12-29",
+      "scope": "NHL / Colorado, NY Islanders, NY Rangers, Vegas",
+      "rallyReferencesVerified": 4,
+      "officialAlternateIdentitiesFound": 4,
+      "officialNamedPalettes": 4,
+      "inspectedAssetFiles": 10,
+      "firstPartyStandaloneIdentityMatches": 1,
+      "selectedAssetsReplaced": 0,
+      "newStandaloneAssetsCleared": 0,
+      "notes": "Four approved identities corroborated; ten actual files opened and alpha audited. Colorado/Vegas ESPN alpha renditions match approved marks, no first-party grant. Rangers official 624px Liberty PNG matches but below size target; NYI official secondary NY/stick is different from approved vintage lighthouse. Choices and production clearance counts unchanged."
     }
-  ]
+  ],
+  "researchVerificationTotals": {
+    "asOf": "2026-12-29",
+    "sourceVerifiedRows": 37,
+    "officialCorroborationRows": 22,
+    "verifiedRallyRows": 33,
+    "officialNamedPaletteRows": 7,
+    "rightsClearedRows": 0
+  }
 }
