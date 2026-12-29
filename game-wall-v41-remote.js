@@ -1,5 +1,6 @@
 
 import {db,auth,ref,set,update,onValue,signInWithEmailAndPassword,onAuthStateChanged,signOut} from './firebase.js';
+import {ROLES,clampDelay as syncClamp,clampOffset,offsets as normalizeSyncOffsets,delay as effectiveSync,syncFields,syncPatch,isGame as syncTargets} from './board-sync-settings.mjs';
 try{onValue(ref(db,'.info/serverTimeOffset'),s=>window.ManCaveTakeoverTest?.setClockOffset(s.val()),()=>{})}catch(e){console.warn('FX clock unavailable',e)}
 const state={user:null,busy:false,message:'Checking Firebase session...',left:null,right:null,third:null,analytics:null,thirdMode:'keep',
  leftMode:'keep',rightMode:'keep',games:[],gameId:'',swap:false,gamesStatus:'Use Refresh to load actual ESPN games.'};
@@ -37,7 +38,7 @@ async function tdSave(){
  tdSaved=tdNorm(next);td=tdNorm(next);tdMessage=Object.keys(patch).length?'Saved to '+Object.keys(patch).length+' current football receivers. Future football assignments inherit this setting.':'Saved on this controller. Send a football game to apply it to the TVs.';return true;
  }catch(e){tdMessage='Settings not saved: '+(e.code||e.message);return false}finally{tdBusy=false;tdRender()}
 }
-function tdFor(v){return syncFor(nhlFor(nflAssignment(v)?{...v,touchdownFX:tdNorm(tdSaved)}:v))}
+function tdFor(v,role){return syncFor(nhlFor(nflAssignment(v)?{...v,touchdownFX:tdNorm(tdSaved)}:v),role)}
 window.ManCaveTouchdownSettings={render:tdRender};
 
 
@@ -172,27 +173,36 @@ window.ManCaveNHLSettings={render:nhlRender};
 
 
 
-const liveSyncKey='mancave-master-live-sync-v1';
-const syncClamp=n=>Math.max(0,Math.min(120,Math.round(Number(n)||0)));
-let syncSeconds=0,syncSaved=0,syncHas=false,syncBusy=false,syncStatus='';
-try{const raw=localStorage.getItem(liveSyncKey);if(raw!==null){syncSeconds=syncSaved=syncClamp(raw);syncHas=true}}catch(e){}
-const syncTargets=v=>v?.type==='team'||v?.type==='analytics';
-const syncReadback=()=>['left','right','analytics'].filter(side=>syncTargets(state[side])).map(side=>({side,seconds:syncClamp(state[side]?.liveSync)}));
+const liveSyncKey='mancave-master-live-sync-v1',boardSyncKey='mancave-board-sync-offsets-v1';
+let syncSeconds=0,syncSaved=0,syncHas=false,syncBusy=false,syncStatus='',syncOffsets=normalizeSyncOffsets(null),offsetsSaved=normalizeSyncOffsets(null);
+try{const raw=localStorage.getItem(liveSyncKey);if(raw!==null){syncSeconds=syncSaved=syncClamp(raw);syncHas=true}const o=localStorage.getItem(boardSyncKey);if(o){syncOffsets=offsetsSaved=normalizeSyncOffsets(JSON.parse(o))}}catch(e){}
+const syncNames={left:'Left wing',right:'Right wing','top-left':'Top left','top-right':'Top right',analytics:'32″ Live Game Center'};
+function syncReadback(role){
+ const a=state.analytics;
+ if(role==='top-left'||role==='top-right'){if(!syncTargets(a))return null;const f=role==='top-left'?'topLeftLiveSync':'topRightLiveSync';return syncClamp(Number.isFinite(a[f])?a[f]:a.liveSync)}
+ return syncTargets(state[role])?syncClamp(state[role].liveSync):null;
+}
+function syncHydrate(a){
+ if(syncBusy||!syncTargets(a))return;
+ if(Number.isFinite(a.masterLiveSync)||!syncHas&&Number.isFinite(a.liveSync)){syncSeconds=syncSaved=syncClamp(a.masterLiveSync??a.liveSync);syncHas=true}
+ if(a.boardSyncOffsets&&typeof a.boardSyncOffsets==='object')syncOffsets=offsetsSaved=normalizeSyncOffsets(a.boardSyncOffsets);
+}
 function syncRender(){
  const node=document.getElementById('masterLiveSync');if(!node)return;
  const disabled=(!state.user||state.user.isAnonymous||syncBusy)?' disabled':'';
- node.innerHTML='<div class="settingsHeading"><strong>LIVE SYNC</strong><span>Wing TVs + Analytics</span></div><div style="text-align:center;font-size:34px;font-weight:900;color:#ff9854;margin:4px 0">'+syncSeconds+'s</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">'+[-1,1,-5,5].map(n=>'<button type="button" class="btn subtle" data-sync-step="'+n+'"'+disabled+'>'+ (n>0?'+':'−')+Math.abs(n)+' second'+(Math.abs(n)===1?'':'s')+'</button>').join('')+'</div><div style="display:flex;justify-content:space-between;font-size:11px;color:#b4c9dc;padding:7px 0"><span>Boards behind? Subtract.</span><span>Boards ahead? Add.</span></div><button type="button" class="btn primary" style="width:100%" data-sync-step="reset"'+disabled+'>Reset / Catch up</button><p style="font-size:11px;color:#b4c9dc;margin:7px 0 0" role="status">'+safe(syncStatus||(!state.user?'Connect Firebase to adjust timing.':'One delay for active game boards and celebrations. Shared-clock effects include a 6.5-second delivery buffer; subtract delay if the boards trail your broadcast.'))+'</p>';
- const actual=syncReadback();if(actual.length){const p=document.createElement('p');p.style.cssText='font-size:12px;color:#b4c9dc;margin:6px 0';p.textContent='Assigned delay: '+actual.map(x=>({left:'Left',right:'Right',analytics:'32″'}[x.side])+': '+x.seconds+'s').join(' · ');node.appendChild(p);}
- node.querySelectorAll('[data-sync-step]').forEach(b=>b.onclick=()=>syncSave(b.dataset.syncStep==='reset'?0:syncSeconds+Number(b.dataset.syncStep)));
+ const buttons=(role,reset)=>'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px">'+[-5,-1,1,5].map(n=>'<button type="button" class="btn subtle" data-sync-role="'+role+'" data-sync-step="'+n+'"'+disabled+'>'+ (n>0?'+':'−')+Math.abs(n)+'s</button>').join('')+'</div><button type="button" class="btn subtle" style="width:100%;margin-top:5px" data-sync-role="'+role+'" data-sync-step="reset"'+disabled+'>'+reset+'</button>';
+ node.innerHTML='<div class="settingsHeading"><strong>LIVE SYNC</strong><span>All 5 game boards</span></div><div style="text-align:center;font-size:34px;font-weight:900;color:#ff9854;margin:4px 0">'+syncSeconds+'s</div>'+buttons('master','Reset master / Catch up')+'<p style="font-size:11px;color:#b4c9dc;margin:7px 0">Boards ahead? Add seconds. Behind? Subtract. Master moves all boards; individual trims remain independent. Effective delay: 0–120 seconds.</p><div style="display:grid;gap:9px;margin-top:12px">'+ROLES.map(role=>{const trim=syncOffsets[role],effective=effectiveSync(syncSeconds,syncOffsets,role),assigned=syncReadback(role);return '<section style="border:1px solid #32475a;border-radius:9px;padding:9px;background:#07131f"><div style="display:flex;justify-content:space-between;align-items:center"><strong>'+syncNames[role]+'</strong><strong style="font-size:23px;color:#ff9854">'+effective+'s</strong></div><p style="font-size:11px;color:#b4c9dc;margin:3px 0">Offset '+(trim>=0?'+':'')+trim+'s'+(assigned===null?' · No current assignment':' · Assigned '+assigned+'s')+'</p>'+buttons(role,'Follow master')+'</section>'}).join('')+'</div><p style="font-size:11px;color:#b4c9dc;margin:7px 0" role="status">'+safe(syncStatus||(!state.user?'Connect Firebase to adjust timing.':'Receiver updates apply without changing game assignments. A higher delay can hold the last play until the broadcast catches up.'))+'</p>';
+ node.querySelectorAll('[data-sync-step]').forEach(b=>b.onclick=()=>{const role=b.dataset.syncRole,step=b.dataset.syncStep;syncSave(step==='reset'?0:(role==='master'?syncSeconds:effectiveSync(syncSeconds,syncOffsets,role)-syncSeconds)+Number(step),role)});
 }
-async function syncSave(value){
- if(syncBusy||!state.user||state.user.isAnonymous)return;
- const next=syncClamp(value),patch={};syncBusy=true;syncSeconds=next;syncStatus='Applying…';syncRender();
- for(const side of ['left','right','analytics'])if(syncTargets(state[side]))patch[side+'/liveSync']=next;
- try{if(Object.keys(patch).length)await update(ref(db,'screens'),patch);syncHas=true;syncSaved=next;try{localStorage.setItem(liveSyncKey,String(next))}catch(e){}syncStatus=Object.keys(patch).length?'Saved · '+Object.keys(patch).length+' assignments updated':'Saved · applies when you send a game';}
- catch(e){syncSeconds=syncSaved;syncStatus='Not saved: '+(e.code||e.message)}finally{syncBusy=false;syncRender()}
+async function syncSave(value,role='master'){
+ if(syncBusy||!state.user||state.user.isAnonymous||!['master',...ROLES].includes(role))return;
+ const nextMaster=role==='master'?syncClamp(value):syncSaved,nextOffsets=normalizeSyncOffsets(offsetsSaved);if(role!=='master')nextOffsets[role]=Math.max(-nextMaster,Math.min(120-nextMaster,clampOffset(value)));
+ const patch=syncPatch(state,nextMaster,nextOffsets,role);
+ syncBusy=true;syncSeconds=nextMaster;syncOffsets=nextOffsets;syncStatus='Applying…';syncRender();
+ try{if(Object.keys(patch).length)await update(ref(db,'screens'),patch);syncHas=true;syncSaved=nextMaster;offsetsSaved=normalizeSyncOffsets(nextOffsets);try{localStorage.setItem(liveSyncKey,String(nextMaster));localStorage.setItem(boardSyncKey,JSON.stringify(nextOffsets))}catch(e){}syncStatus=Object.keys(patch).length?'Saved · '+(role==='master'?'all active game boards':syncNames[role])+' updated':'Saved · applies when you send a game';}
+ catch(e){syncSeconds=syncSaved;syncOffsets=normalizeSyncOffsets(offsetsSaved);syncStatus='Not saved: '+(e.code||e.message)}finally{syncBusy=false;syncRender()}
 }
-function syncFor(v){return syncTargets(v)?{...v,liveSync:syncHas?syncSaved:0}:v}
+function syncFor(v,role){return syncTargets(v)&&['left','right','analytics'].includes(role)?{...v,...syncFields(role,syncHas?syncSaved:0,offsetsSaved)}:v}
 
 const el=()=>document.getElementById('liveBridge');
 const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -266,7 +276,7 @@ async function sendAnalyticsGame(game){
  if(!['NFL','NBA','NHL','MLB','WNBA','NCAAF','NCAAB'].includes(league)||!/^\d{5,15}$/.test(eventId))throw Error('Invalid analytics matchup.');
  const away=String(game.away?.fullName||''),home=String(game.home?.fullName||'');
  if(!away||!home||away.length>140||home.length>140)throw Error('Invalid matchup teams.');
- await set(ref(db,'screens/analytics'),tdFor({type:'analytics',league,eventId,away,home,updatedAt:Date.now()}));
+ await set(ref(db,'screens/analytics'),tdFor({type:'analytics',league,eventId,away,home,updatedAt:Date.now()},'analytics'));
  return {saved:true};
 }
 window.ManCaveBridge={render,renderBoardExtras,openScreenAssignment,openLibraryBoard,sendAnalyticsGame,
@@ -286,7 +296,7 @@ function listen(){
  try{unsubs.push(onValue(ref(db,'receiverStatus'),snap=>{const v=snap.val()||{};for(const side of Object.keys(receiverNames))receiverReports[side]=v[side]||null;receiverRender()},err=>{receiverStatusError='TV status unavailable: '+String(err.code||err.message||err);receiverRender()}))}catch(e){receiverStatusError='TV status unavailable';}
  [['left','left'],['right','right'],['third','third'],['analytics','analytics']].forEach(([side,path])=>{
   unsubs.push(onValue(ref(db,'screens/'+path),snap=>{
-    state[side]=snap.val();
+    state[side]=snap.val();if(side==='analytics')syncHydrate(state.analytics);
     window.dispatchEvent(new CustomEvent('man-cave-board-update',{
       detail:{side,label:side==='third'?thirdLabel(state[side]):side==='analytics'?(state.analytics?.type==='scene-artwork'?label(state.analytics):state.analytics?.type==='broncos-moments'?'Broncos Greatest Moments':state.analytics?.type==='gta-map'?'GTA VI · Leonida Map':state.analytics?.type==='analytics'?'Sports analytics · '+String(state.analytics.league||''):'No assignment'):label(state[side]),
      assignment:state[side]}
@@ -305,7 +315,7 @@ onAuthStateChanged(auth,user=>{
 },err=>{state.message='Auth error: '+(err.code||err.message);render();});
 async function send(patch,msg){
  if(!state.user||state.busy||!Object.keys(patch).length)return;
- patch=Object.fromEntries(Object.entries(patch).map(([k,v])=>[k,tdFor(v)]));
+ patch=Object.fromEntries(Object.entries(patch).map(([k,v])=>[k,tdFor(v,k)]));
  state.busy=true;state.message='Saving assignments to Firebase...';render();
  try{
   // Target TV3 directly when sending a single 32-inch board assignment.

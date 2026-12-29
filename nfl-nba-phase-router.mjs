@@ -46,19 +46,26 @@ export function phaseTarget({league,event,screen,team,baseUrl},reported){
 // Parent-owned polling: a cold-start or failed fetch retains direct existing renderer.
 // On a new assignment cancel the old request, don't let stale results cross games.
 // No requests for scenes/other sports. Cache final phase just once; no continuous polling on final.
-export function makePhaseFollower({fetcher=fetch,apply,interval=20000,setTimer=setTimeout,clearTimer=clearTimeout}={}){
- let generation=0,abort=null,timer=null,identity='',last='',current=null,externalAt=0,knownRank=-1;
- const cancel=()=>{generation++;abort?.abort();abort=null;if(timer!=null)clearTimer(timer);timer=null;identity='';last='';current=null;externalAt=0;knownRank=-1};
+export function makePhaseFollower({fetcher=fetch,apply,interval=20000,setTimer=setTimeout,clearTimer=clearTimeout,delaySeconds=()=>0,now=()=>Date.now()}={}){
+ let generation=0,abort=null,timer=null,identity='',last='',current=null,externalAt=0,knownRank=-1,pendingFinal=null,finalTimer=null;
+ const cancel=()=>{if(finalTimer!==null)clearTimer(finalTimer);finalTimer=null;pendingFinal=null;generation++;abort?.abort();abort=null;if(timer!=null)clearTimer(timer);timer=null;identity='';last='';current=null;externalAt=0;knownRank=-1};
  const phaseRank=p=>p==='pre'?0:p==='post'?2:p==='live'||p==='half'?1:-1;
- function accept(spec,data,commit,external=false){
+ function pumpFinal(){if(finalTimer!==null){clearTimer(finalTimer);finalTimer=null}const p=pendingFinal;if(!p||p.g!==generation)return;const remaining=p.at+Math.max(0,Math.min(120,Number(delaySeconds())||0))*1000-now();if(remaining>0){finalTimer=setTimer(pumpFinal,Math.max(1,Math.min(1000,remaining)));return}pendingFinal=null;p.commit(p.target)}
+ function accept(spec,data,commit,external=false,releaseLocal=null){
    const reported=reportedPhase(data,spec.event);if(!reported)return false;
    const rank=phaseRank(reported.phase);if(rank<knownRank)return false;
-   knownRank=rank;if(external)externalAt=Date.now();
-   commit(phaseTarget(spec,reported));return reported.phase==='post';
+   const previous=knownRank;knownRank=rank;if(external)externalAt=now();
+   const target=phaseTarget(spec,reported);
+   if(rank===2&&(previous===1||pendingFinal)){
+     if(!pendingFinal)pendingFinal={g:generation,at:Number.isFinite(releaseLocal)?releaseLocal:now(),external:Number.isFinite(releaseLocal),target,commit};
+     else if(!pendingFinal.external&&Number.isFinite(releaseLocal)){pendingFinal.at=releaseLocal;pendingFinal.external=true}
+     pumpFinal();return true;
+   }
+   commit(target);return rank===2;
  }
- function report(data){
+ function report(data,releaseLocal=null){
    const active=current;if(!active||active.generation!==generation)return false;
-   return accept(active.spec,data,active.commit,true);
+   return accept(active.spec,data,active.commit,true,releaseLocal);
  }
  function load(spec){
    const k=[spec?.league,spec?.event,spec?.screen,spec?.team,spec?.baseUrl].join('|');
@@ -69,7 +76,7 @@ export function makePhaseFollower({fetcher=fetch,apply,interval=20000,setTimer=s
    current={spec,commit,generation:g};commit(phaseTarget(spec,null));
    if(spec.screen==='top-left')return; // direct page already handles phases
    async function poll(){
-    if(g!==generation)return;if(externalAt&&Date.now()-externalAt<45000){if(knownRank<2)timer=setTimer(poll,interval);return;}abort=new AbortController();const ctl=abort;
+    if(g!==generation)return;if(externalAt&&now()-externalAt<45000){if(knownRank<2)timer=setTimer(poll,interval);return;}abort=new AbortController();const ctl=abort;
     timeout=setTimeout(()=>ctl.abort(),12000);
     let done=false;
     try{const r=await fetcher('https://site.api.espn.com/apis/site/v2/sports/'+scope(spec.league)+'/summary?event='+encodeURIComponent(spec.event),{cache:'no-store',signal:ctl.signal});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(g!==generation||ctl.signal.aborted)return;done=accept(spec,d,commit);}

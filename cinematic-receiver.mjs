@@ -10,7 +10,7 @@ function makeLegacyCinematicFollower({
  loadFX=()=>import('./five-board-fx.mjs'),legacyFollower=makePhaseFollower,
  params=new URLSearchParams(globalThis.location?.search||'')
 }={}){
- const follower=legacyFollower({apply});let key='',gen=0,fx=null,stop=null,selected=null;
+ const follower=legacyFollower({apply,delaySeconds:()=>Number(global.ManCaveSyncSeconds||0)});let key='',gen=0,fx=null,stop=null,selected=null;
  function signal(enabled){
    global.ManCaveFiveBoardFXActive=enabled&&selected?{league:selected.league.toLowerCase(),event:String(selected.event)}:null;
    // Existing NFL effects re-check the gate on this config event; CFB/NHL remain untouched.
@@ -31,7 +31,7 @@ function makeLegacyCinematicFollower({
    const enabled=()=>!global.ManCaveStaticScene&&(l!=='NFL'||params.get('tdfx')==='1'||(params.get('tdfx')!=='0'&&global.ManCaveTDConfig?.enabled!==false));
    const delay=()=>Number.isFinite(global.ManCaveSync?.delay)&&global.ManCaveSync.managed?global.ManCaveSync.delay:Number(global.ManCaveSyncSeconds??global.ManCaveTDConfig?.delay??0);
    fx=module.createFiveBoardFX({mount,role:role==='32-inch'?'analytics':role,league:l.toLowerCase(),eventId:id,config:{enabled},delaySeconds:delay,teamBranding:cinematicBranding,verifiedLeagueRecord:nbaRecord.points});
-   stop=fx.startJournal({onSnapshot:summary=>{if(mine===gen&&key===identity)follower.report(summary);},onError:()=>{}});
+   stop=fx.startJournal({onSnapshot:(summary,packet)=>{if(mine===gen&&key===identity)follower.report(summary,Number.isFinite(packet?.releaseAt)?global.ManCaveSharedSports?.localAt(packet.releaseAt):null);},onError:()=>{}});
    signal(true);
   }).catch(()=>{if(mine===gen&&key===identity){disposeFX();}});
  }
@@ -41,7 +41,7 @@ function makeLegacyCinematicFollower({
 // Dispatch only NCAA basketball. Existing NFL/NBA and all other assignments
 // retain the original follower unchanged. College uses the established room journal.
 export function makeCinematicFollower(options={}){
- const legacy=makeLegacyCinematicFollower(options),g=options.global||globalThis,params=options.params||new URLSearchParams(g.location?.search||''),college=(options.collegeFollower||makeCbbPhaseFollower)({apply:options.apply});let fx=null,stop=null,key='';
+ const legacy=makeLegacyCinematicFollower(options),g=options.global||globalThis,params=options.params||new URLSearchParams(g.location?.search||''),college=(options.collegeFollower||makeCbbPhaseFollower)({apply:options.apply,delaySeconds:()=>Number(g.ManCaveSyncSeconds||0)});let fx=null,stop=null,key='';
  function cancelCollege(){college.cancel();stop?.();fx?.dispose();stop=null;fx=null;key=''}
  function load(spec){if(!isCbb(spec?.league)){cancelCollege();legacy.load(spec);return;}legacy.cancel();const k=[spec.league,spec.event,spec.screen,spec.team].join(':');if(k===key)return;cancelCollege();key=k;college.load(spec);if(params.get('cinematicFx')==='0')return;fx=(options.collegeFXFactory||createCbbReceiverFX)({eventId:spec.event,role:spec.screen,mount:options.mount||g.document?.body,shared:g.ManCaveSharedSports,enabled:()=>!g.ManCaveStaticScene,delaySeconds:()=>Number.isFinite(g.ManCaveSync?.delay)&&g.ManCaveSync.managed?g.ManCaveSync.delay:Number(g.ManCaveSyncSeconds||0)});stop=fx.startJournal({onSnapshot:j=>college.report(j),onError:()=>{}})}
  function cancel(){cancelCollege();legacy.cancel()}return {load,cancel,getFXState:()=>fx?.getState?.()||legacy.getFXState()}

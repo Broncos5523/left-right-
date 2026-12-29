@@ -19,6 +19,7 @@
 <script type="module">
 import {parseQuery,competition,latestPlay,isTimeout,summary,unavailable,orderedPlays} from "./nba-model.mjs";
 import {athletes,classifyPlay,breakScope,periodStats} from "./cinematic-model.mjs";
+import {createBoardPlayback,readBoardSnapshot} from "../board-playback-sync.mjs";
 const $=id=>document.getElementById(id);
 const text=(id,t)=>{$(id).textContent=t??''};
 const img=(id,src)=>{const el=$(id);if(src&&el.dataset.source!==src){el.dataset.source=src;el.src=src}};
@@ -52,7 +53,8 @@ function show({label,name,result,detail,portrait,key,animate=false,teamLogo=fals
  lastKey=key||'';clearTimeout(settle);
  if(label==='LATEST PLAY')settle=setTimeout(()=>text('label','LAST PLAY'),5000);
 }
-function stop(){clearHalf();mode='recorded';seq++;clearInterval(interval);interval=null;clearTimeout(settle)}
+const playback=createBoardPlayback({paint:(j,p)=>{if(p.generation!==seq)return;describe(j,p.event);text('status','ESPN event '+p.event+' · synchronized');text('watermark','TEAM COURT ARTWORK')}});
+function stop(){playback.clear();clearHalf();mode='recorded';seq++;clearInterval(interval);interval=null;clearTimeout(settle)}
 
 function clearHalf(){clearInterval(halfTimer);halfTimer=null;halfData=null;$('halfview').hidden=true;$('stage').classList.remove('halfmode')}
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
@@ -96,7 +98,7 @@ function describe(data,id){
  const other=double?e.other:null;const portrait=who?.photo||cdn(logo(team))||'';const actorLabel=who?(e.title==='SUBSTITUTION'?'IN · ':e.kind==='block'?'BLOCK · ':e.kind==='steal'?'STEAL · ':'')+who.name:'';
  show({label:'LATEST PLAY',name:who?.name||team?.displayName||'',result:e.title,detail:detail,portrait,teamLogo:!who?.photo&&!!portrait,otherPortrait:other?.photo||'',actorLabel,auxLabel:other?(e.title==='SUBSTITUTION'?'OUT · ':'')+other.name:'',key,animate:true,kind:e.kind,teamColor:team?.color||''});
 }
-async function fetchGame(id,n){if(polling)return;polling=true;try{const j=await summary(id);if(n!==seq)return;describe(j,id);text('status','ESPN event '+id+' • read-only preview');text('watermark','TEAM COURT ARTWORK')}catch(e){if(n===seq){text('status','Feed unavailable: '+e.message);text('watermark','FEED UNAVAILABLE · LAST VERIFIED PLAY');if(!lastKey){show({label:'GAME STATUS',result:'FEED UNAVAILABLE',detail:'No verified data for this event',key:'unavailable'});text('awayScore','—');text('homeScore','—')}}}finally{polling=false}}
-async function boot(){const query=parseQuery();if(!query.event)sample=await (await fetch('sample.json')).json();for(const t of courtCodes){const opt=new Option(t,t);$('arts').append(opt)}$('arts').onchange=()=>{if(!$('arts').value)return;stop();img('court',artFor($('arts').value));$('stage').classList.add('artonly');text('watermark','TEAM COURT ARTWORK REVIEW');text('status',$('arts').value+' • artwork only; no matchup represented')};for(const [id,which] of [['play','play'],['last','last'],['timeout','timeout'],['half','half'],['final','final']])$(id).onclick=()=>recorded(which);$('live').onsubmit=e=>{e.preventDefault();const id=$('event').value.trim();if(!/^\d{5,15}$/.test(id))return;stop();$('arts').value='';mode='live';const n=++seq;lastKey='';fetchGame(id,n);interval=setInterval(()=>fetchGame(id,n),10000)};const {q,event}=parseQuery();if(event){stop();mode='live';$('event').value=event;const n=++seq;lastKey='';await fetchGame(event,n);interval=setInterval(()=>fetchGame(event,n),10000)}else recorded(q.get('phase')==='half'?'half':q.get('phase')==='timeout'?'timeout':q.get('phase')==='last'?'last':'play');if(q.get('tv')==='1')document.documentElement.classList.add('tv');}
-boot().catch(e=>text('status',e.message));
+async function fetchGame(id,n){if(polling)return;polling=true;try{const packet=await readBoardSnapshot('nba',id,()=>summary(id));if(n!==seq)return;competition(packet.data,id);if(!lastKey)text('watermark','SYNCING TO BROADCAST');playback.submit({...packet,event:id,generation:n})}catch(e){if(n===seq){text('status','Feed unavailable: '+e.message);text('watermark','FEED UNAVAILABLE · LAST VERIFIED PLAY');if(!lastKey){show({label:'GAME STATUS',result:'FEED UNAVAILABLE',detail:'No verified data for this event',key:'unavailable'});text('awayScore','—');text('homeScore','—')}}}finally{polling=false}}
+async function boot(){const query=parseQuery();if(!query.event)sample=await (await fetch('sample.json')).json();for(const t of courtCodes){const opt=new Option(t,t);$('arts').append(opt)}$('arts').onchange=()=>{if(!$('arts').value)return;stop();img('court',artFor($('arts').value));$('stage').classList.add('artonly');text('watermark','TEAM COURT ARTWORK REVIEW');text('status',$('arts').value+' • artwork only; no matchup represented')};for(const [id,which] of [['play','play'],['last','last'],['timeout','timeout'],['half','half'],['final','final']])$(id).onclick=()=>recorded(which);$('live').onsubmit=e=>{e.preventDefault();const id=$('event').value.trim();if(!/^\d{5,15}$/.test(id))return;stop();$('arts').value='';mode='live';const n=++seq;lastKey='';fetchGame(id,n);interval=setInterval(()=>fetchGame(id,n),4000)};const {q,event}=parseQuery();if(event){stop();mode='live';$('event').value=event;const n=++seq;lastKey='';await fetchGame(event,n);interval=setInterval(()=>fetchGame(event,n),4000)}else recorded(q.get('phase')==='half'?'half':q.get('phase')==='timeout'?'timeout':q.get('phase')==='last'?'last':'play');if(q.get('tv')==='1')document.documentElement.classList.add('tv');}
+window.addEventListener('pagehide',()=>{stop();playback.dispose()},{once:true});boot().catch(e=>text('status',e.message));
 </script></body></html>
