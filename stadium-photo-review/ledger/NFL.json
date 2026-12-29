@@ -9,13 +9,80 @@
       "University of Phoenix Stadium"
     ],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:packers-vs-cardinals-october-19-2025-state-farm-stadium-jpg",
+        "title": "Packers vs Cardinals October 19, 2025 State Farm Stadium.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Packers_vs_Cardinals_October_19%2C_2025_State_Farm_Stadium.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Packers_vs_Cardinals_October_19%2C_2025_State_Farm_Stadium.jpg",
+        "width": 4000,
+        "height": 2252,
+        "photographer": "Gonzo fan2007",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "aspectRatio": 1.7762,
+        "captureDateSource": "2025-10-19",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 0.09,
+          "notes": "In-game Cardinals vs Packers, recognizable Arizona end-zone and crowd; near-native 16:9, only left half and midfield visible, low angle, full stadium roof/other end omitted. Alternate pending wider modern image."
+        },
+        "usageRestrictions": "Keep original frame unchanged and padded; credit photographer, source and applicable license; mark changes if any. CC0 photo copyright dedication does not grant third-party rights. Review only.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing, event and era exceptions",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate",
+        "venueEvidenceUrl": "https://www.azcardinals.com/news/how-to-watch-cardinals-vs-packers-week-7"
+      },
+      {
+        "id": "commons:u-of-p-stadium-2009-11-15-pre-game-pano-jpg",
+        "title": "U of P Stadium - 2009-11-15 - Pre Game Pano.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:U_of_P_Stadium_-_2009-11-15_-_Pre_Game_Pano.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/U_of_P_Stadium_-_2009-11-15_-_Pre_Game_Pano.jpg",
+        "width": 9031,
+        "height": 3589,
+        "photographer": "Cygnusloop99",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "aspectRatio": 2.5163,
+        "captureDateSource": "2009-11-15",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 29.35,
+          "notes": "Historical same building under University of Phoenix naming, elevated full field with both end zones during Seahawks/Cardinals warmups. Mostly empty seats, historic signage, stitched ultrawide composition and padding required. Not current configuration."
+        },
+        "usageRestrictions": "Keep original frame unchanged and padded; credit photographer, source and applicable license; mark changes if any. CC0 photo copyright dedication does not grant third-party rights. Review only.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing, event and era exceptions",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate",
+        "venueEvidenceUrl": "https://www.azcardinals.com/news/a-dramatic-rally-885106"
+      }
+    ],
     "sourceLeads": [],
-    "status": "missing",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "date": "2026-12-29",
+        "type": "400m geosearch, venue/category and exact fixture follow-up; Commons metadata and full uncropped preview visibly inspected; official team corroboration",
+        "result": "visually verified alternate with documented caveats",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Packers_vs_Cardinals_October_19%2C_2025_State_Farm_Stadium.jpg"
+      },
+      {
+        "date": "2026-12-29",
+        "type": "400m geosearch, venue/category and exact fixture follow-up; Commons metadata and full uncropped preview visibly inspected; official team corroboration",
+        "result": "visually verified alternate with documented caveats",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:U_of_P_Stadium_-_2009-11-15_-_Pre_Game_Pano.jpg"
       }
     ],
     "sport": "football"
@@ -238,12 +305,83 @@
     ],
     "conference": null,
     "candidates": [],
-    "sourceLeads": [],
-    "status": "missing",
+    "sourceLeads": [
+      {
+        "title": "Panthers-Broncos During the 2012 Season.JPG",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panthers-Broncos_During_the_2012_Season.JPG",
+        "status": "rejected-framing",
+        "details": {
+          "width": 3264,
+          "height": 2448,
+          "photographer": "Jd8ellington",
+          "license": "CC BY-SA 3.0",
+          "captureDateSource": "2012-11-11",
+          "notes": "Excessive foreground heads obscure near end zone and field, historic scoreboard."
+        }
+      },
+      {
+        "title": "Panther Broncos- Prestation of Colors.JPG",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panther_Broncos-_Prestation_of_Colors.JPG",
+        "status": "rejected-framing",
+        "details": {
+          "width": 3264,
+          "height": 2448,
+          "photographer": "Jd8ellington",
+          "license": "CC BY-SA 3.0",
+          "captureDateSource": "2012-11-11",
+          "notes": "Historic pregame flag ceremony; foreground spectators obscure near end zone and flag obscures surface."
+        }
+      },
+      {
+        "title": "Welcome Ladies and Gentlemen (39962367).jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Welcome_Ladies_and_Gentlemen_(39962367).jpg",
+        "status": "rejected-framing",
+        "details": {
+          "width": 2048,
+          "height": 1536,
+          "photographer": "Chris Bennett",
+          "license": "CC BY 2.0",
+          "captureDateSource": "2005-09-01",
+          "notes": "Entire field broadly visible, but significant exposure/glare and blur, historic configuration; unsuitable."
+        }
+      },
+      {
+        "title": "Tiger-Band-Mayo-Classic-2021.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tiger-Band-Mayo-Classic-2021.jpg",
+        "status": "rejected-framing",
+        "details": {
+          "width": 4032,
+          "height": 3024,
+          "photographer": "TheChanmanz",
+          "license": "CC BY-SA 4.0",
+          "captureDateSource": "2021-09-04",
+          "notes": "College band pregame, different branding and partial surface; not Panthers configuration. Exclude."
+        }
+      },
+      {
+        "title": "Bank of america stadium 2023.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bank_of_america_stadium_2023.jpg",
+        "status": "rejected-framing",
+        "details": {
+          "width": 2048,
+          "height": 1152,
+          "photographer": "Carlos.dkfi",
+          "license": "CC0 1.0",
+          "captureDateSource": "2024-02-17",
+          "notes": "Exterior only; title year differs from metadata. Exclude."
+        }
+      }
+    ],
+    "status": "source-lead",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "date": "2026-12-29",
+        "type": "400m Commons location survey (40 files) plus NFL game-category inspection",
+        "result": "five photo identities examined; no suitable current Panthers interior; documented rejected leads"
       }
     ],
     "sport": "football"
@@ -256,13 +394,47 @@
     "venue": "Soldier Field",
     "aliases": [],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:soldier-field-51762250554-jpg",
+        "title": "Soldier Field (51762250554).jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Soldier_Field_(51762250554).jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Soldier_Field_%2851762250554%29.jpg",
+        "width": 4800,
+        "height": 3000,
+        "photographer": "Ryan Dickey",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "aspectRatio": 1.6,
+        "captureDateSource": "2021-12-20",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 10,
+          "notes": "Vikings at Bears MNF; elevated end-zone angle includes nearly entire field, packed seating and Bears signage. Foreground spectators at lower edge and far end-zone small/oblique, 2021 framing/branding. Keep full 16:10; alternate."
+        },
+        "usageRestrictions": "Keep original frame unchanged and padded; credit photographer, source and applicable license; mark changes if any. CC0 photo copyright dedication does not grant third-party rights. Review only.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing, event and era exceptions",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate",
+        "venueEvidenceUrl": "https://www.chicagobears.com/news/game-recap-bears-fall-to-4-10-with-loss-to-vikings-monday-night-football"
+      }
+    ],
     "sourceLeads": [],
-    "status": "missing",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "date": "2026-12-29",
+        "type": "400m geosearch, venue/category and exact fixture follow-up; Commons metadata and full uncropped preview visibly inspected; official team corroboration",
+        "result": "visually verified alternate with documented caveats",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Soldier_Field_(51762250554).jpg"
       }
     ],
     "sport": "football"
@@ -459,13 +631,47 @@
     "venue": "Ford Field",
     "aliases": [],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:new-york-jets-vs-detroit-lions-2026-04-opening-kickoff-jpg",
+        "title": "New York Jets vs. Detroit Lions 2026 04 (opening kickoff).jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_York_Jets_vs._Detroit_Lions_2026_04_(opening_kickoff).jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/New_York_Jets_vs._Detroit_Lions_2026_04_%28opening_kickoff%29.jpg",
+        "width": 4032,
+        "height": 3024,
+        "photographer": "Michael Barera",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "aspectRatio": 1.3333,
+        "captureDateSource": "2026-09-27",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 25,
+          "notes": "Actual opening kickoff, Ford Field and Lions logo/signage clearly visible. One end zone clipped and foreground spectators occupy lower part; playing surface largely visible but not a full-field elevated view. Alternate pending better angle; source carries personality rights notice."
+        },
+        "usageRestrictions": "Keep original frame unchanged and padded; credit photographer, source and applicable license; mark changes if any. CC0 photo copyright dedication does not grant third-party rights. Review only.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing, event and era exceptions",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate",
+        "venueEvidenceUrl": "https://www.detroitlions.com/game-day/2026/reg-week3/jets-vs-lions/"
+      }
+    ],
     "sourceLeads": [],
-    "status": "missing",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "date": "2026-12-29",
+        "type": "400m geosearch, venue/category and exact fixture follow-up; Commons metadata and full uncropped preview visibly inspected; official team corroboration",
+        "result": "visually verified alternate with documented caveats",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_York_Jets_vs._Detroit_Lions_2026_04_(opening_kickoff).jpg"
       }
     ],
     "sport": "football"
