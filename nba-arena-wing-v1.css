@@ -90,3 +90,43 @@ html.nba-formation-v2.nba-arena-wing #app .row.wing-hot,html.nba-formation-v2.nb
 html.nba-formation-v2.nba-arena-wing #app .row[data-long-name="1"] .player{font-size:clamp(10px,1.4vh,20px)!important}
 html:not(.nba-arena-wing) .arena-formation{display:contents}
 html:not(.nba-arena-wing) .arena-formation-label,html:not(.nba-arena-wing) .arena-card-meta{display:none}
+/* Physical 32-inch portrait TV legibility: retain the exact mast and five equal
+   tile dimensions. Allocate more of each tile to the eight live statistics. */
+html.nba-formation-v2.nba-arena-wing #app .arena-formation .row {
+  grid-template-rows:minmax(0,46fr) minmax(0,12fr) minmax(0,42fr);
+}
+html.nba-formation-v2.nba-arena-wing .arena-formation .arena-shotstrip {
+  top:calc(46% - 1.6vh);
+}
+html.nba-formation-v2.nba-arena-wing #app .arena-formation .stats {
+  background:#000;
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  padding:.12vh .25vw;
+}
+html.nba-formation-v2.nba-arena-wing .arena-formation .stats>div {
+  border-right:1px solid #ffffff24;
+  justify-content:center;
+}
+html.nba-formation-v2.nba-arena-wing .arena-formation .stats>div:nth-child(4n) {border-right:0}
+html.nba-formation-v2.nba-arena-wing .arena-formation .stats>div:nth-child(n+5) {border-top:1px solid #ffffff24}
+html.nba-formation-v2.nba-arena-wing .arena-formation .stats b {
+  font-family:'Roboto Condensed','Arial Narrow',Arial,sans-serif;
+  font-size:clamp(12px,2.50vh,48px);line-height:1;font-weight:900;
+  font-variant-numeric:tabular-nums;color:#fff;text-shadow:none;
+  letter-spacing:-.04em;
+}
+html.nba-formation-v2.nba-arena-wing .arena-formation .stats>div:nth-child(4) b,
+html.nba-formation-v2.nba-arena-wing .arena-formation .stats>div:nth-child(5) b,
+html.nba-formation-v2.nba-arena-wing .arena-formation .stats>div:nth-child(6) b {
+  font-size:clamp(11px,2.10vh,42px);
+}
+html.nba-formation-v2.nba-arena-wing .arena-formation .stats small {
+  font-size:clamp(8px,1.04vh,20px);line-height:1.05;
+  font-weight:800;color:#e6e6e6;text-shadow:none;
+}
+html.nba-formation-v2.nba-arena-wing .arena-formation .stats>div:first-child b {
+  color:#fff;
+}
+html.nba-formation-v2.nba-arena-wing .arena-formation .stats>div:first-child small {
+  color:var(--neon-primary,var(--accent));
+}
