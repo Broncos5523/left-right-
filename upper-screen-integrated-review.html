@@ -16,7 +16,7 @@ function stopSports(){releaseFollower.cancel();window.ManCaveUpperManualFX?.canc
 function draw(){
  if(closed||ready.size!==3)return;
  const a=snapshot.analytics,r=route(a,snapshot.left,snapshot.right,side),next=r.mode+':'+(r.key||'');
- window.ManCaveTDConfig=a?.touchdownFX||null;window.ManCaveNHLConfig=a?.nhlGoalFX||null;window.ManCaveSyncSeconds=Number.isFinite(a?.liveSync)?a.liveSync:0;window.ManCaveSync?.configure(window.ManCaveSyncSeconds);
+ window.ManCaveTDConfig=a?.touchdownFX||null;window.ManCaveNHLConfig=a?.nhlGoalFX||null;const boardDelay=side==='top-right'?a?.topRightLiveSync:a?.topLeftLiveSync;window.ManCaveSyncSeconds=Number.isFinite(boardDelay)?boardDelay:Number.isFinite(a?.liveSync)?a.liveSync:0;window.ManCaveSync?.configure(window.ManCaveSyncSeconds);
  if(next===key){notify();window.ManCaveUpperManualFX?.receive(a);return}
  key=next;const g=++generation;clearTimeout(timer);
  if(r.mode==='sports'){clearArt();wait.hidden=true;window.ManCaveStaticScene=false;window.ManCaveUpperGame={league:r.league.toLowerCase(),event:r.event,key:r.league.toLowerCase()+':'+r.event};const target='./'+r.url+'?v=christmas20261225-v5';if(releaseEnabled&&['NFL','NBA','CBB','NCAAB','NCAAM'].includes(r.league)){releaseFollower.load({league:r.league,event:r.event,screen:side,baseUrl:target})}else{releaseFollower.cancel();frame.src=target;}frame.hidden=false;notify();window.ManCaveUpperManualFX?.receive(a);return}
