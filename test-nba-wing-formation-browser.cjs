@@ -8,8 +8,8 @@ function snap(period,half=false){
  f.plays=f.plays.filter(p=>p.period.number<=(half?2:period));
  const cutoff=f.plays.at(-1);
  for(const t of c.competitors){t.linescores=t.linescores.slice(0,period);t.score=String(t.homeAway==='home'?cutoff.homeScore:cutoff.awayScore)}
- for(const team of f.boxscore.players){const s=team.statistics[0],eligible=s.athletes.filter(x=>!x.didNotPlay);const pts=new Map();for(const p of f.plays){if(p.scoringPlay){const id=p.participants?.[0]?.athlete?.id;if(id)pts.set(id,(pts.get(id)||0)+Number(p.scoreValue||0))}}for(const [i,x] of eligible.entries()){
- x.active=i<5; x.stats[s.labels.indexOf('PTS')]=String(pts.get(x.athlete.id)||0);
+ for(const team of f.boxscore.players){const s=team.statistics[0],eligible=s.athletes.filter(x=>!x.didNotPlay);const pts=new Map(),shots=new Map();for(const p of f.plays){const id=p.participants?.[0]?.athlete?.id;if(!id)continue;const m=shots.get(id)||{fg:[0,0],three:[0,0],ft:[0,0]};if(p.scoringPlay)pts.set(id,(pts.get(id)||0)+Number(p.scoreValue||0));if(/free[\s-]?throw/i.test(p.text+' '+p.type?.text)){m.ft[1]++;m.ft[0]+=p.scoringPlay?1:0}else if(p.shootingPlay===true){m.fg[1]++;m.fg[0]+=p.scoringPlay?1:0;if(Number(p.pointsAttempted)===3||Number(p.scoreValue)===3){m.three[1]++;m.three[0]+=p.scoringPlay?1:0}}shots.set(id,m)}for(const [i,x] of eligible.entries()){
+ x.active=i<5; x.stats[s.labels.indexOf('PTS')]=String(pts.get(x.athlete.id)||0);const m=shots.get(x.athlete.id)||{fg:[0,0],three:[0,0],ft:[0,0]};for(const [key,lab] of [['fg','FG'],['three','3PT'],['ft','FT']])x.stats[s.labels.indexOf(lab)]=m[key].join('-');
  // Minute totals are synthetic here to test the halftime consistency gate; this is a QA-only fixture.
  x.stats[s.labels.indexOf('MIN')]=String(i<5?24:0);
  }}
