@@ -130,3 +130,18 @@ html.nba-formation-v2.nba-arena-wing .arena-formation .stats>div:first-child b {
 html.nba-formation-v2.nba-arena-wing .arena-formation .stats>div:first-child small {
   color:var(--neon-primary,var(--accent));
 }
+/* Jason approved the large stat typography. Keep its exact font sizes and
+   depth, remove the redundant bottom bar, and put recovered height into faces. */
+html.nba-formation-v2.nba-arena-wing .arena-formation-footer {display:none!important}
+html.nba-formation-v2.nba-arena-wing #app .arena-formation .row {
+  grid-template-rows:minmax(0,1fr) minmax(0,2.3vh) minmax(0,8.1vh);
+}
+html.nba-formation-v2.nba-arena-wing .arena-formation .portrait {
+  padding-bottom:0;overflow:hidden;
+}
+html.nba-formation-v2.nba-arena-wing .arena-formation .portrait img {
+  transform:scale(1.13);transform-origin:center top;
+}
+html.nba-formation-v2.nba-arena-wing .arena-formation .arena-shotstrip {
+  top:auto;bottom:10.4vh;
+}
