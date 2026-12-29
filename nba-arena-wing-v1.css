@@ -145,3 +145,23 @@ html.nba-formation-v2.nba-arena-wing .arena-formation .portrait img {
 html.nba-formation-v2.nba-arena-wing .arena-formation .arena-shotstrip {
   top:auto;bottom:10.4vh;
 }
+/* A confirmed five-player NBA live lineup does not need the duplicate
+   ON COURT / LIVE PLAYER STATS strip. Keep explicit unverified and halftime
+   notices when they carry essential information. Reclaim the strip's height. */
+html.nba-formation-v2.nba-arena-wing:not(.nba-halftime-v2) #app[data-formation-status="verified"] .arena-lineup-state {
+  display:none!important;
+}
+html.nba-formation-v2.nba-arena-wing:not(.nba-halftime-v2) #app[data-formation-status="verified"] .arena-formation .row {
+  grid-template-rows:minmax(0,1fr) minmax(0,2.3vh) minmax(0,8.65vh);
+}
+html.nba-formation-v2.nba-arena-wing:not(.nba-halftime-v2) #app[data-formation-status="verified"] .arena-formation .arena-shotstrip {
+  bottom:10.95vh;
+}
+html.nba-formation-v2.nba-arena-wing:not(.nba-halftime-v2) #app[data-formation-status="verified"] .arena-formation .stats b {
+  font-size:clamp(12px,2.65vh,51px);
+}
+html.nba-formation-v2.nba-arena-wing:not(.nba-halftime-v2) #app[data-formation-status="verified"] .arena-formation .stats>div:nth-child(4) b,
+html.nba-formation-v2.nba-arena-wing:not(.nba-halftime-v2) #app[data-formation-status="verified"] .arena-formation .stats>div:nth-child(5) b,
+html.nba-formation-v2.nba-arena-wing:not(.nba-halftime-v2) #app[data-formation-status="verified"] .arena-formation .stats>div:nth-child(6) b {
+  font-size:clamp(11px,2.23vh,43px);
+}
