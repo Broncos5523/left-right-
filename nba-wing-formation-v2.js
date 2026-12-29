@@ -22,6 +22,11 @@ function halfVerified(d,match,items){
  const points=lines.slice(0,2).map(x=>number(x.displayValue??x.value));const score=number(match.score);
  if(points.some(x=>x===null)||score===null||points[0]+points[1]!==score)return false;
  const totals=items.map(x=>number(val(x,0)));if(totals.some(x=>x===null)||totals.reduce((a,b)=>a+b,0)!==score)return false;
+ // Each player's shooting totals must independently reconcile to his reported points.
+ // Reject mixed-period box rows even when the team scoreboard happens to match.
+ for(const item of items){const pair=i=>{const m=val(item,i).match(/^(\d+)\/(\d+)$/);return m?[Number(m[1]),Number(m[2])]:null};const fg=pair(3),three=pair(4),ft=pair(5);if(!fg||!three||!ft||[fg,three,ft].some(x=>x[0]>x[1])||three[0]>fg[0]||three[1]>fg[1]||2*fg[0]+three[0]+ft[0]!==number(val(item,0)))return false}
+ const end=playList(d).slice().reverse().find(p=>period(p)===2&&/end of (?:the )?2nd quarter|halftime/i.test([p.text,p.shortDescription].join(' ')));
+ if(end){const v=number(match.homeAway==='home'?end.homeScore:match.homeAway==='away'?end.awayScore:null);if(v!==null&&v!==score)return false}
  // Check that the total playing time is consistent with 24 minutes of team play.
  // ESPN often rounds individual minute totals; allow one minute per participant.
  const mins=items.map(x=>{const v=stat(x,'MIN')==='—'?stat(x,'minutes'):stat(x,'MIN');const m=v.match(/^(\d+):(\d{2})$/);return m?Number(m[1])+Number(m[2])/60:number(v)});
@@ -38,7 +43,7 @@ function makePlan(){let prior=[],maxPeriod=0,lastState='',wasHalf=false;return {
  result=result.filter(Boolean);if(!p.half&&result.length===5)prior=result.map(id);
  return {ranked:result,active,verified,half:p.half,pending,period:p.period,state:p.state};
  }}}
-function shots(d,player,stopAt){const seen=new Set(),out=[];if(!player)return out;for(const p of playList(d)){if(stopAt&&period(p)>stopAt)continue;const k=String(p.id||p.sequenceNumber||'');if(!k||seen.has(k))continue;seen.add(k);const aid=String(p.participants?.[0]?.athlete?.id||p.athlete?.id||'');if(aid!==player)continue;const text=[p.text,p.type?.text].join(' ');if(/free[\s-]?throw/i.test(text)||p.shootingPlay!==true||typeof p.scoringPlay!=='boolean')continue;out.push({seq:Number(p.sequenceNumber)||out.length,make:p.scoringPlay&&[2,3].includes(Number(p.scoreValue))})}return out.sort((a,b)=>a.seq-b.seq).slice(-3).map(x=>x.make)}
+function shots(d,player,stopAt){const seen=new Set(),out=[];if(!player)return out;for(const p of playList(d)){if(stopAt&&period(p)>stopAt)continue;const k=String(p.id||p.sequenceNumber||'');if(!k||seen.has(k))continue;seen.add(k);const aid=String(p.participants?.[0]?.athlete?.id||p.athlete?.id||'');if(aid!==player)continue;const text=[p.text,p.type?.text].join(' ');if(/free[\s-]?throw/i.test(text)||p.shootingPlay!==true||typeof p.scoringPlay!=='boolean')continue;if(p.scoringPlay&&![2,3].includes(Number(p.scoreValue)))continue;out.push({seq:Number(p.sequenceNumber)||out.length,make:p.scoringPlay})}return out.sort((a,b)=>a.seq-b.seq).slice(-3).map(x=>x.make)}
 function renderRow(row,item,d,plan){
  // The existing row and portrait remain mounted; only new player identity changes image.
  const portrait=row.querySelector('.portrait'),name=row.querySelector('.player'),stats=row.querySelector('.stats');
