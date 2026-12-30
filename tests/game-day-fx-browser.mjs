@@ -690,14 +690,14 @@ try{
  await phone.locator('[data-sync-role="master"][data-sync-step="5"]').click();await phone.waitForFunction(()=>window.__MOCK_WRITES__.length===2);
  write=await phone.evaluate(()=>window.__MOCK_WRITES__[1]);
  assert.deepEqual(write.value,{
-  'left/liveSync':5,'left/masterLiveSync':5,'left/liveSyncOffset':0,
-  'right/liveSync':5,'right/masterLiveSync':5,'right/liveSyncOffset':0,
-  'analytics/liveSync':5,'analytics/masterLiveSync':5,'analytics/liveSyncOffset':0,
+  'left/liveSync':15,'left/masterLiveSync':15,'left/liveSyncOffset':0,
+  'right/liveSync':15,'right/masterLiveSync':15,'right/liveSyncOffset':0,
+  'analytics/liveSync':15,'analytics/masterLiveSync':15,'analytics/liveSyncOffset':0,
   'analytics/boardSyncOffsets':{'left':0,'right':0,'top-left':0,'top-right':0,'analytics':0},
-  'analytics/topLeftLiveSync':5,'analytics/topRightLiveSync':5
+  'analytics/topLeftLiveSync':15,'analytics/topRightLiveSync':15
  });
  await phone.evaluate(()=>window.ManCaveBridge.sendWingGame({league:'NFL',eventId:'401999003',away:{fullName:'Denver Broncos'},home:{fullName:'New York Jets'}},{left:true,right:false}));
- write=await phone.evaluate(()=>window.__MOCK_WRITES__.at(-1));assert.deepEqual(Object.keys(write.value),['left']);assert.equal(write.value.left.touchdownFX.enabled,true);assert.equal(write.value.left.liveSync,5);
+ write=await phone.evaluate(()=>window.__MOCK_WRITES__.at(-1));assert.deepEqual(Object.keys(write.value),['left']);assert.equal(write.value.left.touchdownFX.enabled,true);assert.equal(write.value.left.liveSync,15);
  for(const side of ['left','right','analytics'])await phone.evaluate(({side,value})=>window.__MOCK_ASSIGN__['screens/'+side](value),{side,value:hockeyAssignment(side)});
  await phone.locator('#nhlfxEnable').uncheck();await phone.waitForFunction(()=>window.__MOCK_WRITES__.length===4);
  write=await phone.evaluate(()=>window.__MOCK_WRITES__.at(-1));assert.deepEqual(Object.keys(write.value),['left/nhlGoalFX','right/nhlGoalFX','analytics/nhlGoalFX']);assert.ok(Object.values(write.value).every(x=>x.enabled===false));
