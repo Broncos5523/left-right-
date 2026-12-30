@@ -2766,14 +2766,18 @@
       "primaryLogo": "https://assets.nhle.com/logos/nhl/svg/CAR_light.svg",
       "secondaryLogo": null,
       "secondaryLabel": "Stormy alternate",
-      "status": "research-candidate",
+      "status": "source-verified-review-only",
       "rights": "reference-only; reproduction and production use not cleared",
       "sources": [
         "https://www.sportslogos.net/",
-        "https://sportslogohistory.com/carolina-hurricanes-alternate-logo/"
+        "https://sportslogohistory.com/carolina-hurricanes-alternate-logo/",
+        "https://www.nhl.com/hurricanes/news/struttin-stormy-why",
+        "https://www.nhl.com/hurricanes/news/topic/press-releases/stormy-city-state-take-center-stage-on-hometown-remix-sweater",
+        "https://www.nhl.com/hurricanes/news/fans-storm-surge-return-to-pnc-arena-322134826",
+        "https://www.nhl.com/hurricanes/news/this-day-in-canes-history-june-16-317174348"
       ],
       "research": {
-        "stage": "candidate",
+        "stage": "verified",
         "primarySource": "https://api-web.nhle.com/v1/standings/now",
         "primaryProvenance": "official NHL feed",
         "partner": {
@@ -2793,8 +2797,10 @@
         },
         "moniker": "Hurricanes",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "LET’S GO CANES",
+          "verified": true,
+          "type": "documented crowd chant",
+          "source": "https://www.nhl.com/hurricanes/news/fans-storm-surge-return-to-pnc-arena-322134826"
         },
         "colors": {
           "primary": "#e30426",
@@ -2807,9 +2813,52 @@
           "era": "2025–26 onward",
           "image": "https://content.sportslogos.net/logos/1/6/full/carolina-hurricanes-alternate-logo-2026-622992026.png",
           "source": "https://www.sportslogos.net/",
-          "technical": "Archive candidate only; current designation and use permission not established",
+          "technical": "Approved Struttin’ Stormy identity verified against official jersey photograph; archive alpha PNG 488×750 is low-resolution and rights-restricted. ESPN alternate is storm flags, not Stormy.",
           "allowReferencePreview": false,
-          "permission": "not granted or verified"
+          "permission": "Reference only; no reproduction or production permission established. NHL terms reserve rights.",
+          "fileAudit": {
+            "asOf": "2026-12-30",
+            "files": [
+              {
+                "source": "archive",
+                "url": "https://content.sportslogos.net/logos/1/6/full/carolina-hurricanes-alternate-logo-2026-622992026.png",
+                "dimensions": [
+                  488,
+                  750
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "Standalone alpha reference, visually matches official 2025 shoulder patch; below 800px target."
+              },
+              {
+                "source": "ESPN partner",
+                "url": "https://a.espncdn.com/guid/b7b7b58e-e579-b39d-fb2d-70213dd93502/logos/secondary_logo_on_white_color.png",
+                "dimensions": [
+                  4096,
+                  4096
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "Different official-style storm-flag emblem, not Stormy; not substituted."
+              },
+              {
+                "source": "official jersey detail",
+                "url": "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_png/prd/yafcavjxcctwsai5c7cg.png",
+                "dimensions": [
+                  416,
+                  234
+                ],
+                "disposition": "Official photograph showing the embroidered Stormy patch; confirms archive identity. Not standalone artwork."
+              }
+            ],
+            "rightsSource": "https://www.nhl.com/info/terms-of-service",
+            "standaloneFirstPartyVerified": false,
+            "highResolutionFirstPartyVerified": false
+          }
         },
         "archiveIndex": {
           "name": "Sports Logo History",
@@ -2821,6 +2870,24 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.nhl.com/hurricanes/news/struttin-stormy-why",
+            "note": "Team's 2025 article explicitly confirms Struttin’ Stormy’s use as right shoulder patch; 416×234 first-party patch photograph visibly matches the approved red/white mascot with C sweater and CANES cap. 2026 Hometown Remix uses a version on the main crest."
+          },
+          {
+            "url": "https://www.nhl.com/hurricanes/news/topic/press-releases/stormy-city-state-take-center-stage-on-hometown-remix-sweater",
+            "note": "2026 special-edition team release confirms ongoing use of the Struttin’ Stormy mark; not a blanket usage grant."
+          }
+        ],
+        "officialPalette": {
+          "named": [
+            "red",
+            "black"
+          ],
+          "source": "https://www.nhl.com/hurricanes/news/this-day-in-canes-history-june-16-317174348",
+          "status": "official named uniform or identity colors; exact hex values not verified"
         }
       }
     },
@@ -2836,7 +2903,10 @@
       "rights": "reference-only; reproduction and production use not cleared",
       "sources": [
         "https://www.sportslogos.net/",
-        "https://sportslogohistory.com/columbus-blue-jackets-alternate-logo/"
+        "https://sportslogohistory.com/columbus-blue-jackets-alternate-logo/",
+        "https://www.nhl.com/bluejackets/news/cbj-introduce-new-reverse-retro-jersey-for-2022-23-season-336579392",
+        "https://www.nhl.com/bluejackets/news/rabbi-kaltmann-blue-jackets-jewish-heritage-night-339101718",
+        "https://www.nhl.com/bluejackets/news/cbj-introduce-new-look-as-part-of-nhl-adidas-reverse-retro-program-319635376"
       ],
       "research": {
         "stage": "candidate",
@@ -2859,8 +2929,10 @@
         },
         "moniker": "Blue Jackets",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "LET’S GO JACKETS",
+          "verified": true,
+          "type": "documented crowd chant",
+          "source": "https://www.nhl.com/bluejackets/news/rabbi-kaltmann-blue-jackets-jewish-heritage-night-339101718"
         },
         "colors": {
           "primary": "#002d62",
@@ -2873,9 +2945,43 @@
           "era": "2003–15 historical",
           "image": "https://content.sportslogos.net/logos/1/9/full/43.png",
           "source": "https://www.sportslogos.net/",
-          "technical": "Archive candidate only; current designation and use permission not established",
+          "technical": "Team confirms Kepi patch identity and 2022–23 revival. 545×382 archive opaque; exact historic oval rendition needs first-party visual match. ESPN alpha file is cannon logo, not the cap.",
           "allowReferencePreview": false,
-          "permission": "not granted or verified"
+          "permission": "Reference only; no reproduction or production permission established. NHL terms reserve rights.",
+          "fileAudit": {
+            "asOf": "2026-12-30",
+            "files": [
+              {
+                "source": "archive",
+                "url": "https://content.sportslogos.net/logos/1/9/full/43.png",
+                "dimensions": [
+                  545,
+                  382
+                ],
+                "alphaRange": [
+                  255,
+                  255
+                ],
+                "disposition": "Opaque white background around historic oval Kepi crest; low-resolution."
+              },
+              {
+                "source": "ESPN partner",
+                "url": "https://a.espncdn.com/guid/724d5dd5-197c-6f1d-29ca-a0b4f25eb1b6/logos/secondary_logo_on_white_color.png",
+                "dimensions": [
+                  4096,
+                  4096
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "Cannon roundel rather than approved Kepi mark; separate reference only."
+              }
+            ],
+            "rightsSource": "https://www.nhl.com/info/terms-of-service",
+            "standaloneFirstPartyVerified": false,
+            "highResolutionFirstPartyVerified": false
+          }
         },
         "archiveIndex": {
           "name": "Sports Logo History",
@@ -2887,6 +2993,21 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.nhl.com/bluejackets/news/cbj-introduce-new-reverse-retro-jersey-for-2022-23-season-336579392",
+            "note": "Team confirms historical Kepi cap shoulder patch returned for 2022–23 Reverse Retro. Standalone archive oval cap crest is visually distinct but exact historic oval and color rendition not independently established from first-party image."
+          }
+        ],
+        "officialPalette": {
+          "named": [
+            "red",
+            "white",
+            "blue"
+          ],
+          "source": "https://www.nhl.com/bluejackets/news/cbj-introduce-new-look-as-part-of-nhl-adidas-reverse-retro-program-319635376",
+          "status": "official named uniform or identity colors; exact hex values not verified"
         }
       }
     },
@@ -3018,7 +3139,9 @@
       "rights": "reference-only; reproduction and production use not cleared",
       "sources": [
         "https://www.sportslogos.net/",
-        "https://sportslogohistory.com/chicago-blackhawks-alternate-logo/"
+        "https://sportslogohistory.com/chicago-blackhawks-alternate-logo/",
+        "https://www.nhl.com/news/best-nhl-jerseys-friday-four-316505168",
+        "https://www.nhl.com/news/colton-parayko-winter-classic-blog-december-31"
       ],
       "research": {
         "stage": "candidate",
@@ -3041,8 +3164,10 @@
         },
         "moniker": "Blackhawks",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "LET’S GO HAWKS",
+          "verified": true,
+          "type": "documented crowd chant",
+          "source": "https://www.nhl.com/news/colton-parayko-winter-classic-blog-december-31"
         },
         "colors": {
           "primary": "#e31937",
@@ -3055,9 +3180,43 @@
           "era": "1959–89 range for this rendition",
           "image": "https://content.sportslogos.net/logos/1/7/full/7610_chicago_blackhawks-alternate-1987.png",
           "source": "https://www.sportslogos.net/",
-          "technical": "Archive candidate only; current designation and use permission not established",
+          "technical": "League confirms C-and-crossed-tomahawks identity. Archive 771×768 alpha historic rendition, exact era unconfirmed; modern ESPN variant differs by color and linework.",
           "allowReferencePreview": false,
-          "permission": "not granted or verified"
+          "permission": "Reference only; no reproduction or production permission established. NHL terms reserve rights.",
+          "fileAudit": {
+            "asOf": "2026-12-30",
+            "files": [
+              {
+                "source": "archive",
+                "url": "https://content.sportslogos.net/logos/1/7/full/7610_chicago_blackhawks-alternate-1987.png",
+                "dimensions": [
+                  771,
+                  768
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "Historic yellow C with green shafts; alpha PNG below target; visually distinct from modern version."
+              },
+              {
+                "source": "ESPN partner",
+                "url": "https://a.espncdn.com/guid/e1595aca-83a9-f0b3-5621-0ef78e76d097/logos/secondary_logo_on_white_color.png",
+                "dimensions": [
+                  4096,
+                  4096
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "4096px transparent modern alternate with red shafts and green blades; visually distinct color/linework rendition, not silently replaced."
+              }
+            ],
+            "rightsSource": "https://www.nhl.com/info/terms-of-service",
+            "standaloneFirstPartyVerified": false,
+            "highResolutionFirstPartyVerified": false
+          }
         },
         "archiveIndex": {
           "name": "Sports Logo History",
@@ -3069,6 +3228,21 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.nhl.com/news/best-nhl-jerseys-friday-four-316505168",
+            "note": "League identifies C with crossed tomahawks as longstanding jersey shoulder patch; archive green shafts and yellow C differ from modern red-shaft design. Exact historical color era not corroborated."
+          }
+        ],
+        "officialPalette": {
+          "named": [
+            "red",
+            "black",
+            "white"
+          ],
+          "source": "https://www.nhl.com/news/best-nhl-jerseys-friday-four-316505168",
+          "status": "official named uniform or identity colors; exact hex values not verified"
         }
       }
     },
@@ -4813,7 +4987,9 @@
       "rights": "reference-only; reproduction and production use not cleared",
       "sources": [
         "https://www.sportslogos.net/",
-        "https://sportslogohistory.com/vancouver-canucks-alternate-logo/"
+        "https://sportslogohistory.com/vancouver-canucks-alternate-logo/",
+        "https://www.nhl.com/canucks/news/canucks-50th-jersey-collection-307841626",
+        "https://www.nhl.com/canucks/news/j-t-miller-calls-energy-at-rogers-arena-in-game-1-everything"
       ],
       "research": {
         "stage": "candidate",
@@ -4836,8 +5012,10 @@
         },
         "moniker": "Canucks",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "GO CANUCKS GO",
+          "verified": true,
+          "type": "documented crowd chant",
+          "source": "https://www.nhl.com/canucks/news/j-t-miller-calls-energy-at-rogers-arena-in-game-1-everything"
         },
         "colors": {
           "primary": "#003e7e",
@@ -4850,9 +5028,43 @@
           "era": "2003–07 range for this rendition",
           "image": "https://content.sportslogos.net/logos/1/29/full/209.png",
           "source": "https://www.sportslogos.net/",
-          "technical": "Archive candidate only; current designation and use permission not established",
+          "technical": "Official 2019–20 heritage revival confirmed; 545×370 red-bordered archive is opaque and exact era remains unconfirmed. ESPN modern blue/green alpha crest is separate reference.",
           "allowReferencePreview": false,
-          "permission": "not granted or verified"
+          "permission": "Reference only; no reproduction or production permission established. NHL terms reserve rights.",
+          "fileAudit": {
+            "asOf": "2026-12-30",
+            "files": [
+              {
+                "source": "archive",
+                "url": "https://content.sportslogos.net/logos/1/29/full/209.png",
+                "dimensions": [
+                  545,
+                  370
+                ],
+                "alphaRange": [
+                  255,
+                  255
+                ],
+                "disposition": "Opaque low-resolution red-bordered historic rink; exact era unconfirmed."
+              },
+              {
+                "source": "ESPN partner",
+                "url": "https://a.espncdn.com/guid/64856285-41c1-61e8-4b7f-72a347c8c018/logos/secondary_logo_on_white_color.png",
+                "dimensions": [
+                  4096,
+                  4096
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "Standalone alpha blue/green modern stick-and-rink crest, distinct rendition; preserve archive pick."
+              }
+            ],
+            "rightsSource": "https://www.nhl.com/info/terms-of-service",
+            "standaloneFirstPartyVerified": false,
+            "highResolutionFirstPartyVerified": false
+          }
         },
         "archiveIndex": {
           "name": "Sports Logo History",
@@ -4864,6 +5076,20 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.nhl.com/canucks/news/canucks-50th-jersey-collection-307841626",
+            "note": "Team confirms modern stick-and-rink crest on 2019–20 heritage jersey honoring the original 1970–71 logo; approved archive is a different red-bordered historical rendition whose exact 2003–07 dates remain unconfirmed."
+          }
+        ],
+        "officialPalette": {
+          "named": [
+            "blue",
+            "green"
+          ],
+          "source": "https://www.nhl.com/canucks/news/canucks-50th-jersey-collection-307841626",
+          "status": "official named uniform or identity colors; exact hex values not verified"
         }
       }
     },
@@ -17311,8 +17537,8 @@
     },
     "NHL": {
       "total": 32,
-      "sourceVerified": 2,
-      "candidates": 30,
+      "sourceVerified": 3,
+      "candidates": 29,
       "unresolved": 0,
       "exceptions": 0,
       "officialPalettes": 0,
@@ -17684,16 +17910,16 @@
     ]
   },
   "latestFirstPartyProvenancePass": {
-    "asOf": "2026-12-29",
-    "scope": "NHL / Colorado, NY Islanders, NY Rangers, Vegas",
+    "asOf": "2026-12-30",
+    "scope": "NHL / Carolina, Columbus, Chicago, Vancouver",
     "rallyReferencesVerified": 4,
     "officialAlternateIdentitiesFound": 4,
     "officialNamedPalettes": 4,
-    "inspectedAssetFiles": 10,
-    "firstPartyStandaloneIdentityMatches": 1,
+    "inspectedAssetFiles": 9,
+    "firstPartyStandaloneIdentityMatches": 0,
     "selectedAssetsReplaced": 0,
     "newStandaloneAssetsCleared": 0,
-    "notes": "Four approved identities corroborated; ten actual files opened and alpha audited. Colorado/Vegas ESPN alpha renditions match approved marks, no first-party grant. Rangers official 624px Liberty PNG matches but below size target; NYI official secondary NY/stick is different from approved vintage lighthouse. Choices and production clearance counts unchanged."
+    "notes": "Stormy exact archive identity visually verified against first-party 2025 patch photo; 488×750 transparent archive only. Columbus Kepi, Chicago C, Vancouver stick-and-rink identities corroborated but exact approved historic variants remain candidate. All eight archive/ESPN files inspected; modern or different marks kept separate. No new production clearance."
   },
   "firstPartyProvenanceBatches": [
     {
@@ -17770,14 +17996,27 @@
       "selectedAssetsReplaced": 0,
       "newStandaloneAssetsCleared": 0,
       "notes": "Four approved identities corroborated; ten actual files opened and alpha audited. Colorado/Vegas ESPN alpha renditions match approved marks, no first-party grant. Rangers official 624px Liberty PNG matches but below size target; NYI official secondary NY/stick is different from approved vintage lighthouse. Choices and production clearance counts unchanged."
+    },
+    {
+      "asOf": "2026-12-30",
+      "scope": "NHL / Carolina, Columbus, Chicago, Vancouver",
+      "rallyReferencesVerified": 4,
+      "officialAlternateIdentitiesFound": 4,
+      "officialNamedPalettes": 4,
+      "inspectedAssetFiles": 9,
+      "firstPartyStandaloneIdentityMatches": 0,
+      "selectedAssetsReplaced": 0,
+      "newStandaloneAssetsCleared": 0,
+      "notes": "Stormy exact archive identity visually verified against first-party 2025 patch photo; 488×750 transparent archive only. Columbus Kepi, Chicago C, Vancouver stick-and-rink identities corroborated but exact approved historic variants remain candidate. All eight archive/ESPN files inspected; modern or different marks kept separate. No new production clearance."
     }
   ],
   "researchVerificationTotals": {
-    "asOf": "2026-12-29",
-    "sourceVerifiedRows": 37,
-    "officialCorroborationRows": 22,
-    "verifiedRallyRows": 33,
-    "officialNamedPaletteRows": 7,
+    "asOf": "2026-12-30",
+    "sourceVerifiedRows": 38,
+    "officialCorroborationRows": 26,
+    "verifiedRallyRows": 37,
+    "officialNamedPaletteRows": 11,
+    "officialPaletteEvidenceRows": 20,
     "rightsClearedRows": 0
   }
 }
