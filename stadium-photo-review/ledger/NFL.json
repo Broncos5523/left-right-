@@ -775,13 +775,61 @@
       "Reliant Stadium"
     ],
     "conference": null,
-    "candidates": [],
-    "sourceLeads": [],
-    "status": "missing",
+    "candidates": [
+      {
+        "id": "commons:reliantstadium-jpg",
+        "title": "Reliantstadium.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reliantstadium.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Reliantstadium.jpg",
+        "width": 2560,
+        "height": 1422,
+        "photographer": "Ed Schipul (eschipul)",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "aspectRatio": 1.8003,
+        "captureDateSource": "2007-11-18",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 1.25,
+          "notes": "Elevated wide view of whole Texans field and both end zones with packed seats, near-native 16:9. Historic Reliant name, old scoreboards/branding; source capture date and closed roof match 2007 Saints fixture, not independently proven exact play. Historic alternate pending modern NRG view."
+        },
+        "usageRestrictions": "Review only. Preserve original proportions and complete frame; credit photographer, original source and license, indicate changes and comply with applicable share-alike terms. Third-party rights not granted by photo license.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing, event and era exceptions",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate",
+        "venueEvidenceUrl": "https://www.houstontexans.com/news/roof-closed-texans-vs-saints-2666885"
+      }
+    ],
+    "sourceLeads": [
+      {
+        "title": "The Texans at Reliant Park 2012.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Texans_at_Reliant_Park_2012.jpg",
+        "status": "rejected-framing",
+        "details": {
+          "width": 4000,
+          "height": 2667,
+          "photographer": "Ed Schipul",
+          "license": "CC BY 2.0",
+          "captureDateSource": "2012-01-01",
+          "notes": "Obstructing ceiling and overhead TVs, extensive foreground spectators and small distant field. Prefer HOU2."
+        }
+      }
+    ],
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "date": "2026-12-30",
+        "type": "Venue aliases, fixture searches, Commons original-file metadata and full-frame preview audit; official venue or fixture corroboration",
+        "result": "Visually verified alternate with documented exceptions; preferred current full-field view pending",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reliantstadium.jpg"
       }
     ],
     "sport": "football"
@@ -794,13 +842,80 @@
     "venue": "Lucas Oil Stadium",
     "aliases": [],
     "conference": null,
-    "candidates": [],
-    "sourceLeads": [],
-    "status": "missing",
+    "candidates": [
+      {
+        "id": "commons:lucas-oil-stadium-preseason-colts-game-jpg",
+        "title": "Lucas Oil Stadium preseason Colts game.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lucas_Oil_Stadium_preseason_Colts_game.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Lucas_Oil_Stadium_preseason_Colts_game.jpg",
+        "width": 4032,
+        "height": 3024,
+        "photographer": "Momoneymoproblemz",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "aspectRatio": 1.3333,
+        "captureDateSource": "2017-08-13",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 25,
+          "notes": "Actual 2017 Colts–Lions preseason game; Colts field, banners and indoor architecture clearly visible. Near end zone and part of field outside original frame; roof-heavy view. Historic partial-field alternate only; retain full frame, find newer full-field replacement."
+        },
+        "usageRestrictions": "Review only. Preserve original proportions and complete frame; credit photographer, original source and license, indicate changes and comply with applicable share-alike terms. Third-party rights not granted by photo license.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing, event and era exceptions",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate",
+        "venueEvidenceUrl": "https://www.colts.com/news/colts-fall-to-the-lions-24-10-19183137"
+      }
+    ],
+    "sourceLeads": [
+      {
+        "title": "New Orleans Saints at Indianapolis - October 29 2023 - Sarah Stierch 04.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_Orleans_Saints_at_Indianapolis_-_October_29_2023_-_Sarah_Stierch_04.jpg",
+        "status": "rejected-framing",
+        "details": {
+          "width": 3024,
+          "height": 4032,
+          "photographer": "Sarah Stierch (Missvain)",
+          "license": "CC BY 4.0",
+          "captureDateSource": "2023-10-29",
+          "notes": "Portrait concourse, no playing surface."
+        }
+      },
+      {
+        "title": "2023 Las Vegas Raiders at Lucas Oil Stadium.png",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Las_Vegas_Raiders_at_Lucas_Oil_Stadium.png",
+        "status": "rejected-framing",
+        "details": {
+          "width": 709,
+          "height": 950,
+          "photographer": "LuckyNS",
+          "license": "CC0",
+          "captureDateSource": "2023-12-31",
+          "notes": "Portrait low-resolution, close warmup view."
+        }
+      }
+    ],
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "date": "2026-12-30",
+        "type": "Venue aliases, fixture searches, Commons original-file metadata and full-frame preview audit; official venue or fixture corroboration",
+        "result": "Visually verified alternate with documented exceptions; preferred current full-field view pending",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lucas_Oil_Stadium_preseason_Colts_game.jpg"
+      },
+      {
+        "date": "2026-12-30",
+        "type": "Four additional Commons historical leads",
+        "result": "429 rate limit; no retrieval attempted again. Revisit newer full-field fixture sources next pass.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Interior_of_Lucas_Oil_Stadium"
       }
     ],
     "sport": "football"
@@ -1043,13 +1158,61 @@
       "Sun Life Stadium"
     ],
     "conference": null,
-    "candidates": [],
-    "sourceLeads": [],
-    "status": "missing",
+    "candidates": [
+      {
+        "id": "commons:interior-of-updated-hard-rock-stadium-jpg",
+        "title": "Interior of updated Hard Rock Stadium.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Interior_of_updated_Hard_Rock_Stadium.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Interior_of_updated_Hard_Rock_Stadium.jpg",
+        "width": 4032,
+        "height": 3024,
+        "photographer": "Gatorfan252525",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "aspectRatio": 1.3333,
+        "captureDateSource": "2022-12-06 (Commons date; fixture not identified)",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 25,
+          "notes": "Elevated corner view of modern canopy, full seating, visible MIAMI end zone and substantial playing surface. Crowd fills stadium; far end zone small in frame; exact fixture/capture date not independently established beyond upload metadata. Alternate until current full-field game view found."
+        },
+        "usageRestrictions": "Review only. Preserve original proportions and complete frame; credit photographer, original source and license, indicate changes and comply with applicable share-alike terms. Third-party rights not granted by photo license.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing, event and era exceptions",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate",
+        "venueEvidenceUrl": "https://media.miamidolphins.com/wp-content/uploads/Weekly-Release-18-N.Y.-Jets.pdf#page=24"
+      }
+    ],
+    "sourceLeads": [
+      {
+        "title": "Hard Rock Stadium during the national anthem before a Miami Dolphins game.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hard_Rock_Stadium_during_the_national_anthem_before_a_Miami_Dolphins_game.jpg",
+        "status": "rejected-framing",
+        "details": {
+          "width": 4032,
+          "height": 3024,
+          "photographer": "Gatorfan252525",
+          "license": "CC BY-SA 4.0",
+          "captureDateSource": "2022-12-06 (Commons date; fixture not identified)",
+          "notes": "Pregame national anthem flag obscures much of playing surface, lower foreground heads. Prefer MIA1."
+        }
+      }
+    ],
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "date": "2026-12-30",
+        "type": "Venue aliases, fixture searches, Commons original-file metadata and full-frame preview audit; official venue or fixture corroboration",
+        "result": "Visually verified alternate with documented exceptions; preferred current full-field view pending",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Interior_of_updated_Hard_Rock_Stadium.jpg"
       }
     ],
     "sport": "football"
@@ -1290,13 +1453,74 @@
     "venue": "Lincoln Financial Field",
     "aliases": [],
     "conference": null,
-    "candidates": [],
-    "sourceLeads": [],
-    "status": "missing",
+    "candidates": [
+      {
+        "id": "commons:lincoln-financial-field-philadelphia-2024-jpg",
+        "title": "Lincoln Financial Field, Philadelphia, 2024.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lincoln_Financial_Field,_Philadelphia,_2024.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Lincoln_Financial_Field%2C_Philadelphia%2C_2024.jpg",
+        "width": 4000,
+        "height": 1865,
+        "photographer": "JJonahJackalope",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "aspectRatio": 2.1448,
+        "captureDateSource": "2024-09-16",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 17.11,
+          "notes": "Elevated broad panoramic view of both end zones and full field, unobstructed Eagles branding. Mostly empty pregame seating ahead of 2024 Falcons opener; native wide aspect ratio, preserve with black padding; review alternate pending packed-game view."
+        },
+        "usageRestrictions": "Review only. Preserve original proportions and complete frame; credit photographer, original source and license, indicate changes and comply with applicable share-alike terms. Third-party rights not granted by photo license.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing, event and era exceptions",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate",
+        "venueEvidenceUrl": "https://www.philadelphiaeagles.com/news/how-to-watch-stream-falcons-vs-eagles-week-2-2024"
+      }
+    ],
+    "sourceLeads": [
+      {
+        "title": "2017-18 NFC championship game.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-18_NFC_championship_game.jpg",
+        "status": "rejected-framing",
+        "details": {
+          "width": 4032,
+          "height": 3024,
+          "photographer": "Quintin3265",
+          "license": "CC BY-SA 4.0",
+          "captureDateSource": "2018-01-21",
+          "notes": "Historic photo; foreground spectators obscure near field and right end zone clipped. Prefer unobstructed 2024 shot."
+        }
+      },
+      {
+        "title": "Washington Commanders vs Philadelphia Eagles, 2022.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Washington_Commanders_vs_Philadelphia_Eagles,_2022.jpg",
+        "status": "rejected-framing",
+        "details": {
+          "width": 7247,
+          "height": 4831,
+          "photographer": "All-Pro Reels / Joe Glorioso",
+          "license": "CC BY-SA 2.0",
+          "captureDateSource": "2022-11-14",
+          "notes": "Close-up action, not venue view."
+        }
+      }
+    ],
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "date": "2026-12-30",
+        "type": "Venue aliases, fixture searches, Commons original-file metadata and full-frame preview audit; official venue or fixture corroboration",
+        "result": "Visually verified alternate with documented exceptions; preferred current full-field view pending",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lincoln_Financial_Field,_Philadelphia,_2024.jpg"
       }
     ],
     "sport": "football"
