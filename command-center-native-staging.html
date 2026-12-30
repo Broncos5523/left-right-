@@ -741,13 +741,15 @@ const boards=[
 {id:'gta-gallery',name:'GTA VI · Gallery',short:'GTA VI GALLERY',sub:'MAN CAVE SPECIAL SHOWCASE',detail:'Gallery, Leonida map & upper TV artwork'},
 {id:'glance-zone',name:'GLANCE Zone',short:'GLANCE ZONE',sub:'MAN CAVE SPORTS BOOK',detail:'Left 19″ · Right 19″ · Corner 32″'},
 {id:'xbox-and-chill',name:'Xbox & Chill',detail:'Xbox, Madden 27 & NBA 2K27'},
-{id:'first-amendment-audits',name:'First Amendment Audits',detail:'Wings, Analytics & upper TVs'}
+{id:'first-amendment-audits',name:'First Amendment Audits',detail:'Wings, Analytics & upper TVs'},
+{id:'player-central',name:'Player Central',detail:'Live player stats · 32″ portrait'}
 ];
 const boardBannerArtwork=Object.freeze({
  'live-lookin':'./assets/gamecenter/live-lookin-banner.jpg',
  'upcoming':'./assets/gamecenter/upcoming-games-banner.jpg',
  'wrestling':'./assets/gamecenter/inside-squared-circle-banner.jpg',
  'deep-dive':'./assets/gamecenter/league-deep-dive-banner.jpg',
+ 'player-central':'./assets/gamecenter/player-central-banner.svg',
  'broncos-history':'./assets/gamecenter/broncos-history.webp',
  'xbox-and-chill':'./assets/scenes/xbox-and-chill/landscape-32.jpeg',
  'first-amendment-audits':'./assets/scenes/first-amendment-audits/landscape-32.png',
@@ -957,7 +959,7 @@ function closeModal(){$('modalShade').classList.remove('open');modalMode=null;ch
 $('closeModal').addEventListener('click',closeModal);$('modalShade').addEventListener('click',e=>{if(e.target===$('modalShade'))closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 function openAssignment(item){if(item?.type==='game'){window.ManCaveRealGames?.openAssign?.(item.id);return;}
 if(item?.type==='board'){
-  if(window.ManCaveBridge?.openLibraryBoard?.(item.id)){const target=window.CCNative?.boardTarget();if(target&&!['broncos-history','xbox-and-chill'].includes(item.id)){const mapped={topl:'top-left',topr:'top-right',left:'left',right:'right',analytics:'analytics',portrait:'third',left19:'left-19',right19:'right-19',corner:'apple-tv'}[target];const started=Date.now();const timer=setInterval(()=>{const nodes=[...document.querySelectorAll('#modalBody [data-board-target],#modalBody [data-legends-target],#modalBody [data-gallery-target],#modalBody [data-glance-target]')];if(nodes.length){clearInterval(timer);for(const el of nodes){const key=el.dataset.boardTarget||el.dataset.legendsTarget||el.dataset.galleryTarget||el.dataset.glanceTarget;el.checked=!!mapped&&key===mapped;el.dispatchEvent(new Event('change',{bubbles:true}))}}else if(Date.now()-started>3000)clearInterval(timer)},100)}return;}
+  if(window.ManCaveBridge?.openLibraryBoard?.(item.id)){const target=window.CCNative?.boardTarget();if(target&&!['broncos-history','xbox-and-chill','player-central'].includes(item.id)){const mapped={topl:'top-left',topr:'top-right',left:'left',right:'right',analytics:'analytics',portrait:'third',left19:'left-19',right19:'right-19',corner:'apple-tv'}[target];const started=Date.now();const timer=setInterval(()=>{const nodes=[...document.querySelectorAll('#modalBody [data-board-target],#modalBody [data-legends-target],#modalBody [data-gallery-target],#modalBody [data-glance-target]')];if(nodes.length){clearInterval(timer);for(const el of nodes){const key=el.dataset.boardTarget||el.dataset.legendsTarget||el.dataset.galleryTarget||el.dataset.glanceTarget;el.checked=!!mapped&&key===mapped;el.dispatchEvent(new Event('change',{bubbles:true}))}}else if(Date.now()-started>3000)clearInterval(timer)},100)}return;}
   toast('Live controller loading. Try again in a moment.');return;
 }
 if(!item && chosen.size && [...chosen].every(id=>['left-wing','right-wing','portrait-32','landscape-32'].includes(id))){
@@ -986,7 +988,7 @@ render();
 <script src="./custom-scenes-catalog.js?v=20261213-r1"></script>
 <script src="./command-center-wall-readback.js?v=20261215-r5"></script>
 <script src="./takeover-test-v1.js?v=20261212-r7-delivery-check"></script>
-<script type="module" src="./game-wall-v41-remote.js?v=player-central-pair-v1"></script>
+<script type="module" src="./game-wall-v41-remote.js?v=player-central-pair-v2"></script>
 <script src="./game-wall-v12-tune.js" defer></script>
 <script type="module" src="./game-wall-v42-logo-lineup.js"></script>
 <script type="module" src="./game-wall-v47-streaming-cloudflare.js?v=20261214-audit-r3"></script>

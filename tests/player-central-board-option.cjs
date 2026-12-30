@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('command-center-native-staging.html','utf8'),source=fs.readFileSync('game-wall-v41-remote.js','utf8');
+assert.match(html,/id:'player-central',name:'Player Central'/);assert.match(html,/'player-central':'\.\/assets\/gamecenter\/player-central-banner\.svg'/);assert.match(html,/game-wall-v41-remote\.js\?v=player-central-pair-v2/);assert.ok(fs.existsSync('assets/gamecenter/player-central-banner.svg'));
+const declarations=source.match(/const thirdBoards=.*?;\n/)[0]+source.slice(source.indexOf('function buildThirdCommand('),source.indexOf('async function submitBridgeModal('))+source.slice(source.indexOf('function openLibraryBoard('),source.indexOf('// GTA VI Gallery'));
+let selected=[],captured,handler,patch;const status={textContent:''};
+const ctx={openCollection:()=>false,Date,liveModalBase(title,desc,markup){captured={title,desc,markup};return true;},boardDestinationTiles(targets,attribute,defaults){captured={targets,defaults};return JSON.stringify({targets,defaults})},document:{getElementById(id){return id==='liveModalSend'?{addEventListener(_,fn){handler=fn}}:status},querySelectorAll(){return selected.map(boardTarget=>({dataset:{boardTarget}}))}},submitBridgeModal(p){patch=p}};
+vm.runInNewContext(declarations+'\nthis.run=openLibraryBoard;',ctx);
+assert.equal(ctx.run('player-central'),true);assert.equal(captured.title,'Player Central');
+assert.match(captured.markup,/"targets":\[\["third","32″ Portrait · Onn"\]\],"defaults":\["third"\]/);assert.equal(patch,undefined);
+selected=['third'];handler();assert.equal(JSON.stringify(Object.keys(patch)),'["third"]');assert.equal(patch.third.type,'board');assert.equal(patch.third.board,'player-central');assert.ok(Number.isInteger(patch.third.updatedAt));
+patch=undefined;selected=[];handler();assert.equal(patch,undefined);
+ctx.run('deep-dive');selected=['third'];handler();assert.equal(patch.third.type,'rotation');
+console.log('PASS: visible Board Library entry; portrait-only default; no write on open, exact third assignment on Send, existing Deep Dive unchanged.');
