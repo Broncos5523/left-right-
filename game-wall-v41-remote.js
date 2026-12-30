@@ -691,6 +691,9 @@ function openLibraryBoard(boardId,pageId){
   title=namedBoards[boardId][0];desc='Send '+namedBoards[boardId][1]+' to the selected portrait TVs. Other displays are unchanged.';
   targets=boardId.startsWith('gta-')?[['left','Left Wing'],['right','Right Wing']]:[['left','Left Wing'],['right','Right Wing'],['third','32″ Portrait · Onn']];
   if(boardId==='wrestling'){targets.push(...upperTargets('Inside','The Squared Circle'));desc='Wrestling boards and upper TV artwork';}
+ }else if(boardId==='player-central'){
+  title='Player Central';desc='Follow the shared Live Game Center on your 32″ portrait Onn. All other displays remain unchanged.';
+  targets=[['third','32″ Portrait · Onn']];
  }else if(boardId==='team-page'&&thirdBoards.some(([id])=>id===pageId)){
   title=thirdBoards.find(([id])=>id===pageId)[1];
   desc='Send this approved individual sports page to the 32″ Onn display.';
@@ -710,7 +713,7 @@ function openLibraryBoard(boardId,pageId){
    if(!selected.length){document.getElementById('liveModalStatus').textContent='Select a destination first.';return;}
    const patch={},now=Date.now();
    selected.forEach(side=>{
-     const choice=boardId==='live-lookin'?'live':boardId==='upcoming'?'upcoming':boardId==='wrestling'?'wrestling':boardId==='deep-dive'?'rotation':({'gta-vi':'gta6','gta-neon':'gta-neon','gta-street':'gta-street','gta-crew':'gta-crew','gta-firefight':'gta-firefight'}[boardId]||pageId);
+     const choice=boardId==='player-central'?'player-central':boardId==='live-lookin'?'live':boardId==='upcoming'?'upcoming':boardId==='wrestling'?'wrestling':boardId==='deep-dive'?'rotation':({'gta-vi':'gta6','gta-neon':'gta-neon','gta-street':'gta-street','gta-crew':'gta-crew','gta-firefight':'gta-firefight'}[boardId]||pageId);
      const command=choiceFor(side,choice,now);
      if(command)patch[side]=command;
    });
