@@ -8,10 +8,12 @@ const rokuAppIds=Object.freeze({glance:'883742',xfinity:'123132',youtube:'837'})
 import {executeXboxCommand} from './hardware-xbox-network-adapter.mjs';
 const sceneGames=Object.freeze({'nba-2k27':'9N3D82TFF6C4','play-madden':'9NJ6F163VF8C','gta6':'9NL3WWNZLZZN'});
 const xboxScenes=new Set(['xbox-and-chill','nba-2k27','play-madden','gta6','watch-wwe']);
+import {executeFranchiseScene,configReady,activeRoles} from './madden-franchise-scene.mjs';
+const franchiseCommands=new Set(['madden-franchise','madden-franchise-restore']);
 import {sceneIds,validateRequest} from './hardware-scene-protocol.mjs';
 export function sceneSteps(scene){
  if(!sceneIds.includes(scene))throw Error('Unsupported scene');
- if(scene==='playstation-5')return [];
+ if(scene==='playstation-5'||franchiseCommands.has(scene))return [];
  const step=(label,path,body)=>({label,path,body});
  const sound=step('Soundbar','/command',{command:['game-time','nfl-game-day','first-amendment-audits'].includes(scene)?'InputHdmi2':'InputHdmi3'});
  if(!['game-time','nfl-game-day'].includes(scene))return [sound];
@@ -22,7 +24,7 @@ export function sceneSteps(scene){
  step('Right 19 GLANCE','/roku',{device:'right19',app:'glance'}),
  step('Right 65','/roku',{device:'right65',app:scene==='nfl-game-day'?'youtube':'xfinity'})];
 }
-export async function executeSceneRequest(request,{uid,now=Date.now(),seen,token,fetcher=fetch,xboxEnabled=false,xboxExecutor=executeXboxCommand,sideTVEnabled=false,roomScenesEnabled=true,sideTVExecutor=executeSideTVCommand}){
+export async function executeSceneRequest(request,{uid,now=Date.now(),seen,token,fetcher=fetch,xboxEnabled=false,xboxExecutor=executeXboxCommand,sideTVEnabled=false,roomScenesEnabled=true,sideTVExecutor=executeSideTVCommand,franchiseExecutor=executeFranchiseScene,franchiseReady=configReady,franchiseActive=activeRoles}){
  if(!validateRequest(request,uid,now))throw Error('Invalid or expired scene request');
  if(!(seen instanceof Map))throw Error('Replay protection required');
  if(request.scene!=='playstation-5'&&!roomScenesEnabled)throw Error('Room scenes are not enabled');
@@ -34,6 +36,17 @@ export async function executeSceneRequest(request,{uid,now=Date.now(),seen,token
   if(!sideTVEnabled)throw Error('Side TV control is not enabled');
   const result=await executePlayStationTVScene({tv:key=>sideTVExecutor(key,{enabled:true})});
   return {...result,id:request.id};
+ }
+ if(franchiseCommands.has(request.scene)){
+  if(!franchiseReady())throw Error('Install and configure the local Madden Franchise board map first');
+  const result=await franchiseExecutor({restore:request.scene==='madden-franchise-restore'});
+  return {...result,id:request.id,scene:request.scene};
+ }
+ // Leaving franchise mode must bring the five original receiver URLs back.
+ // The regular scene request and assignment then function exactly as before.
+ if(franchiseActive().length){
+  const result=await franchiseExecutor({restore:true});
+  if(result.status!=='accepted')return {...result,id:request.id,scene:request.scene,status:'rejected',message:'Original boards not fully restored; retry Return to previous layout.'};
  }
  const steps=[];
  for(const step of sceneSteps(request.scene)){
