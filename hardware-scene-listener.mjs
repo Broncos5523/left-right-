@@ -1,3 +1,4 @@
+import {configReady,activeRoles} from './madden-franchise-scene.mjs';
 import {executeSceneRequest} from './hardware-scene-executor.mjs';
 // Single existing request slot; remove transactionally only if it still holds the handled ID.
 export function startSceneListener({db,uid,token,xboxEnabled=false,sideTVEnabled=false,roomScenesEnabled=true,onError=console.error,schedule=fn=>fn()}){
@@ -13,7 +14,7 @@ export function startSceneListener({db,uid,token,xboxEnabled=false,sideTVEnabled
   await slot.transaction(current=>current?.id===request.id?null:undefined);
  })).catch(onError)};
  slot.on('value',listener,onError);
- const beat=()=>root.child('heartbeat').set({version:1,at:Date.now(),sideTV:sideTVEnabled===true,roomScenes:roomScenesEnabled===true}).catch(onError);
+ const beat=()=>root.child('heartbeat').set({version:1,at:Date.now(),sideTV:sideTVEnabled===true,roomScenes:roomScenesEnabled===true,franchiseBoards:roomScenesEnabled===true&&configReady(),franchiseActive:activeRoles().length>0}).catch(onError);
  beat();const timer=setInterval(beat,5000);
  return async()=>{stopped=true;clearInterval(timer);slot.off('value',listener);await chain;await root.child('heartbeat').remove()};
 }
