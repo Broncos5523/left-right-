@@ -12,7 +12,8 @@ const roleLabels=Object.freeze({'top-left':'Franchise HQ','top-right':'League Le
 const pathRoot=join(homedir(),'.man-cave','madden-franchise');
 const configPath=join(pathRoot,'scene-targets.json'),activePath=join(pathRoot,'scene-active.json');
 const validTarget=t=>t==='emulator-5554'||(/^192\.168\.4\.(?:[1-9]|[1-9]\d|1\d\d|2[0-4]\d|25[0-4]):[1-9]\d{0,4}$/.test(t||'')&&Number(t.split(':')[1])<=65535);
-const validIdentity=t=>/^[a-f\d]{16}$/i.test(t||'')&&!/^0+$/.test(t);
+const validIdentity=t=>typeof t==='string'&&/^[a-f\d]{1,16}$/i.test(t)&&!/^0+$/.test(t);
+const canonicalIdentity=t=>validIdentity(t)?t.toLowerCase().padStart(16,'0'):null;
 function isOrigin(v){try{const u=new URL(v);return u.protocol==='http:'&&/^192\.168\.4\.(?:[1-9]|[1-9]\d|1\d\d|2[0-4]\d|25[0-4])$/.test(u.hostname)&&u.port==='8796'&&u.pathname==='/'&&!u.search&&!u.hash&&!u.username&&!u.password;}catch{return false}}
 function validRestore(v,origin,role){try{
  const u=new URL(v),o=new URL(origin);
@@ -28,7 +29,7 @@ function validateConfig(c,{pin=true}={}){
   if(!validTarget(d.target)||!allowedPkgs.includes(d.pkg)||!validRestore(d.restoreUrl,c.origin,d.role)||(pin&&!validIdentity(d.identity)))throw Error('Invalid display map: '+d.role);
   if((d.role==='bottom')!==(d.target==='emulator-5554'))throw Error('Unexpected local display role');
  }
- if(pin&&new Set(c.targets.map(d=>d.identity)).size!==5)throw Error('Duplicate Android identity');
+ if(pin&&new Set(c.targets.map(d=>canonicalIdentity(d.identity))).size!==5)throw Error('Duplicate Android identity');
  return c;
 }
 const readJSON=p=>JSON.parse(readFileSync(p,'utf8'));
@@ -42,11 +43,11 @@ const adb=async args=>(await run('adb',args,{timeout:12000,maxBuffer:1024*1024})
 export function systemIO(){return {
  async ready(url){const r=await fetch(url,{method:'GET',redirect:'error',signal:AbortSignal.timeout(7000)});if(r.body)await r.body.cancel().catch(()=>{});return r.ok},
  async connect(t){try{if(t!=='emulator-5554'&&await adb(['-s',t,'get-state']).catch(()=>null)!=='device')await adb(['connect',t]);return await adb(['-s',t,'get-state'])==='device'}catch{return false}},
- async identity(t){try{const v=(await adb(['-s',t,'shell','settings','get','secure','android_id'])).toLowerCase();return validIdentity(v)?v:null}catch{return null}},
+ async identity(t){try{const v=(await adb(['-s',t,'shell','settings','get','secure','android_id'])).toLowerCase();return canonicalIdentity(v)}catch{return null}},
  async hasBrowser(d){try{return /^package:/.test(await adb(['-s',d.target,'shell','pm','path',d.pkg]))}catch{return false}},
  async launch(d,url){const v=await adb(launchArgs(d,url));if(!v||/error|unable to resolve|exception/i.test(v))throw Error('Browser launch not acknowledged')}
 }}
-async function eligible(d,io){return await io.connect(d.target)&&await io.identity(d.target)===d.identity&&await io.hasBrowser(d)}
+async function eligible(d,io){return await io.connect(d.target)&&canonicalIdentity(await io.identity(d.target))===canonicalIdentity(d.identity)&&await io.hasBrowser(d)}
 export async function executeFranchiseScene({restore=false,config=readJSON(configPath),io=systemIO(),loadActive=readActive,saveActive=a=>atomic(activePath,a)}={}){
  validateConfig(config);const active=new Set(loadActive());
  const selected=config.targets.filter(d=>!restore||active.has(d.role));
@@ -73,7 +74,7 @@ export async function executeFranchiseScene({restore=false,config=readJSON(confi
 export async function configureFranchiseScene({origin,targets,io=systemIO(),save=c=>atomic(configPath,c)}) {
  const c=validateConfig({origin,targets},{pin:false});
  const pinned=[];
- for(const role of roles){const d=c.targets.find(x=>x.role===role);if(!await io.connect(d.target)||!await io.hasBrowser(d))throw Error(role+' browser unavailable; map not saved');const identity=await io.identity(d.target);if(!validIdentity(identity))throw Error(role+' Android identity unavailable');pinned.push({...d,identity})}
+ for(const role of roles){const d=c.targets.find(x=>x.role===role);if(!await io.connect(d.target)||!await io.hasBrowser(d))throw Error(role+' browser unavailable; map not saved');const identity=await io.identity(d.target);if(!validIdentity(identity))throw Error(role+' Android identity unavailable');pinned.push({...d,identity:canonicalIdentity(identity)})}
  const cfg=validateConfig({origin,targets:pinned}); save(cfg);return {roles:roles.slice(),saved:true};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
