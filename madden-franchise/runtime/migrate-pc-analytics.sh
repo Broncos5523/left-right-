@@ -46,4 +46,4 @@ if ! sv status "$SVC" | grep -q '^run:';then rollback;exit 1;fi
 H="$(node -e 'console.log(new URL(require(process.argv[1]).origin).origin)' "$CFG")"
 curl -fsS --max-time 5 "$H/pc-analytics" >/dev/null
 echo 'PC ANALYTICS ROUTING INSTALLED — other displays unchanged.'
-echo "Open $H/pc-analytics once on the PC connected to the 32-inch analytics TV."
+echo "Refresh the existing GitHub analytics TV page; allow local network access if requested."
