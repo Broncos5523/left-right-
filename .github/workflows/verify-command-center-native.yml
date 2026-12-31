@@ -94,7 +94,7 @@ jobs:
             await intro.waitFor({state:'detached'});
             await page.locator('#ccApproved main').waitFor();
             assert.equal(await page.locator('#ccApproved main .tv').count(),13);
-            assert.equal(await page.locator('#ccApproved main .scene').count(),8);
+            assert.deepEqual((await page.locator('#ccApproved main .scene').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label')).sort())),['GTA 6','Game Time','Madden 27','Madden Franchise','NBA 2K 27','NFL Game Day','PlayStation 5','Time to Audit','Wrestling','Xbox and Chill']);
             assert.equal(await page.locator('#customScenes').count(),1);
             assert.equal(await page.locator('body>.bottomNav').evaluate(e=>getComputedStyle(e).display),'none');
             for(const tab of ['Games','Boards','Sync','Control','Encyclopedia','Settings','Home']){
@@ -280,7 +280,7 @@ jobs:
         run: |
           url="https://broncos5523.github.io/left-right-/command-center-native-staging.html"
           for attempt in $(seq 1 12); do
-            if curl --fail --silent --show-error --location --max-time 15 "$url?verify=${GITHUB_SHA}-$attempt" -o /tmp/published-controller.html && grep -Fq "id:'glance-zone'" /tmp/published-controller.html && ! grep -Fq "id:'gta-leonida-map'" /tmp/published-controller.html && grep -Fq 'game-wall-v41-remote.js?v=upper-library-v1' /tmp/published-controller.html && grep -Fq 'command-center-2-intro-portrait-review.js?v=1' /tmp/published-controller.html && grep -Fq 'mcsb-native-awakening-v1' /tmp/published-controller.html && curl --fail --silent --show-error --location --max-time 15 "${url%/*}/command-center-2-awakening-portrait.html?verify=${GITHUB_SHA}" -o /tmp/published-intro.html && grep -Fq 'awakening-portrait-approved.png' /tmp/published-intro.html && curl --fail --silent --show-error --location --max-time 15 "${url%/*}/assets/gamecenter/awakening-portrait-approved.png?verify=${GITHUB_SHA}" -o /tmp/published-intro.png && cmp -s /tmp/published-intro.png assets/gamecenter/awakening-portrait-approved.png; then
+            if curl --fail --silent --show-error --location --max-time 15 "$url?verify=${GITHUB_SHA}-$attempt" -o /tmp/published-controller.html && grep -Fq "id:'glance-zone'" /tmp/published-controller.html && ! grep -Fq "id:'gta-leonida-map'" /tmp/published-controller.html && grep -Fq 'game-wall-v41-remote.js?v=upper-library-v1' /tmp/published-controller.html && grep -Fq 'command-center-2-intro-portrait-review.js?v=1' /tmp/published-controller.html && grep -Fq 'mcsb-native-awakening-v1' /tmp/published-controller.html && grep -Fq 'custom-scenes-controller.js?v=madden-franchise-1' /tmp/published-controller.html && curl --fail --silent --show-error --location --max-time 15 "${url%/*}/command-center-2-awakening-portrait.html?verify=${GITHUB_SHA}" -o /tmp/published-intro.html && grep -Fq 'awakening-portrait-approved.png' /tmp/published-intro.html && curl --fail --silent --show-error --location --max-time 15 "${url%/*}/assets/gamecenter/awakening-portrait-approved.png?verify=${GITHUB_SHA}" -o /tmp/published-intro.png && cmp -s /tmp/published-intro.png assets/gamecenter/awakening-portrait-approved.png; then
               echo 'Published controller contains updated GTA, GLANCE and exact approved startup intro artwork.'
               exit 0
             fi
