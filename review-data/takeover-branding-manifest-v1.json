@@ -3402,8 +3402,10 @@
         },
         "moniker": "Stars",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "LET’S GO STARS",
+          "verified": true,
+          "type": "documented crowd chant",
+          "source": "https://www.nhl.com/news/t-mobile-arena-welcomes-nhl-hockey-to-las-vegas-282487384"
         },
         "colors": {
           "primary": "#20864c",
@@ -3416,9 +3418,62 @@
           "era": "2003–06 historical",
           "image": "https://content.sportslogos.net/logos/1/10/full/8558_dallas_stars-alternate-2004.png",
           "source": "https://www.sportslogos.net/",
-          "technical": "Archive candidate only; current designation and use permission not established",
+          "technical": "2003–06 Mooterus identity corroborated visually in league jersey photo. Approved archive is an opaque 674×433 PNG; ESPN alpha PNG is modern roundel, not Mooterus. Team's downloadable Texas and roundel marks are different candidates, not substitutions. No standalone first-party Mooterus established.",
           "allowReferencePreview": false,
-          "permission": "not granted or verified"
+          "permission": "Reference only; no reproduction or production permission established. NHL and club pages reserve rights.",
+          "fileAudit": {
+            "asOf": "2026-12-31",
+            "files": [
+              {
+                "source": "archive",
+                "url": "https://content.sportslogos.net/logos/1/10/full/8558_dallas_stars-alternate-2004.png",
+                "dimensions": [
+                  674,
+                  433
+                ],
+                "alphaRange": [
+                  255,
+                  255
+                ],
+                "disposition": "Opaque white background; exact historic identity matches league photograph; not usable standalone."
+              },
+              {
+                "source": "ESPN partner",
+                "url": "https://a.espncdn.com/guid/165c24ec-4c6b-36f2-b276-3169cf6ab8f7/logos/secondary_logo_on_white_color.png",
+                "dimensions": [
+                  4096,
+                  4096
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "Modern Dallas Stars roundel; not selected Mooterus."
+              },
+              {
+                "source": "NHL historical jersey photograph",
+                "url": "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_auto/prd/o8zlgjygue5dhpsva0q3.jpg",
+                "dimensions": [
+                  416,
+                  234
+                ],
+                "disposition": "Visible Mooterus front crest; official historical corroboration, not standalone graphic."
+              },
+              {
+                "source": "team brand gallery Texas outline",
+                "url": "https://media.d3.nhle.com/image/private/fl_attachment/prd/cybxkm4e9zxugwhrbjlu",
+                "disposition": "Visually inspected first-party mark, distinct modern alternative; original download blocked in audit, dimensions/alpha not verified."
+              },
+              {
+                "source": "team brand gallery roundel",
+                "url": "https://media.d3.nhle.com/image/private/fl_attachment/prd/vzbf52olhs4jwwc6soym",
+                "disposition": "Visually inspected first-party roundel matches the provider variant; not approved Mooterus. Original download blocked, dimensions/alpha unverified."
+              }
+            ],
+            "rightsSource": "https://www.nhl.com/info/terms-of-service",
+            "standaloneFirstPartyVerified": false,
+            "highResolutionFirstPartyVerified": false
+          }
         },
         "archiveIndex": {
           "name": "Sports Logo History",
@@ -3430,7 +3485,31 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "officialPalette": {
+          "named": [
+            "Victory Green",
+            "Silver",
+            "Skyline Green"
+          ],
+          "colors": {
+            "Victory Green": "#00843D",
+            "Silver": "#A7A9AC",
+            "Skyline Green": "#00FA00"
+          },
+          "source": "https://www.nhl.com/stars/multimedia/brand-assets",
+          "status": "official published hex values; preserve existing provider palette used in approved designs"
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.nhl.com/fr/news/le-top-10-des-troisiemes-uniformes-les-plus-marquants-317086634",
+            "note": "League's uniform retrospective identifies the Taurus constellation crest and exact 2003–06 historical era; photo visibly matches green bull head, star constellation and red streak."
+          },
+          {
+            "url": "https://www.nhl.com/stars/multimedia/brand-assets",
+            "note": "Official gallery shows modern standalone roundel and Texas outline secondary art, neither Mooterus. The site explicitly reserves reproduction rights."
+          }
+        ]
       }
     },
     {
@@ -3468,8 +3547,10 @@
         },
         "moniker": "Red Wings",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "LET’S GO RED WINGS",
+          "verified": true,
+          "type": "documented crowd chant",
+          "source": "https://www.nhl.com/redwings/news/red-wings-prospects-traverse-city-335658192"
         },
         "colors": {
           "primary": "#e30526",
@@ -3482,9 +3563,39 @@
           "era": "2016 event-specific alternate",
           "image": null,
           "source": "https://www.nhl.com/news/petr-mrazek-of-detroit-red-wings-stadium-series-gear-279127526",
-          "technical": "Official event mark; standalone file not verified",
+          "technical": "2016 angled D confirmed by NHL gear photo and game-issued jersey listing; archive's 2009 D is not the same mark. ESPN is primary winged wheel. Standalone 2016 exact file absent.",
           "allowReferencePreview": false,
-          "permission": "not granted or verified"
+          "permission": "Reference only; no reproduction or production permission established. NHL and club pages reserve rights.",
+          "fileAudit": {
+            "asOf": "2026-12-31",
+            "files": [
+              {
+                "source": "ESPN partner",
+                "url": "https://a.espncdn.com/guid/285ae6e1-8408-88cf-50ad-1a1e7be66658/logos/secondary_logo_on_white_color.png",
+                "dimensions": [
+                  4096,
+                  4096
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "Winged wheel primary rendition, not Stadium Series D."
+              },
+              {
+                "source": "official goalie equipment photo",
+                "url": "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_auto/prd/w7yrs7zgkwcpljtuuppv.jpg",
+                "dimensions": [
+                  416,
+                  234
+                ],
+                "disposition": "Multiple clear red D marks on pads; photo, not standalone asset."
+              }
+            ],
+            "rightsSource": "https://www.nhl.com/info/terms-of-service",
+            "standaloneFirstPartyVerified": false,
+            "highResolutionFirstPartyVerified": false
+          }
         },
         "archiveIndex": {
           "name": "Sports Logo History",
@@ -3496,7 +3607,25 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "officialPalette": {
+          "named": [
+            "red",
+            "white"
+          ],
+          "source": "https://auctions.nhl.com/iSynApp/auctionDisplay.action?auctionId=1014384&sid=1100803",
+          "status": "official named event uniform colors reflecting franchise identity; hex values not verified"
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.nhl.com/news/petr-mrazek-of-detroit-red-wings-stadium-series-gear-279127526",
+            "note": "Contemporary NHL photo shows angled modern red D on Mrazek's pads; confirms 2016 event mark."
+          },
+          {
+            "url": "https://auctions.nhl.com/iSynApp/auctionDisplay.action?auctionId=1014384&sid=1100803",
+            "note": "Official game-issued jersey listing confirms redesigned 2016 D crest. Sports Logo History lists a different 2009 Cougars-style D, not this event mark."
+          }
+        ]
       }
     },
     {
@@ -3507,14 +3636,14 @@
       "primaryLogo": "https://assets.nhle.com/logos/nhl/svg/EDM_light.svg",
       "secondaryLogo": null,
       "secondaryLabel": "Oil Country derrick",
-      "status": "research-candidate",
+      "status": "source-verified-review-only",
       "rights": "reference-only; reproduction and production use not cleared",
       "sources": [
         "https://www.sportslogos.net/",
         "https://sportslogohistory.com/edmonton-oilers-alternate-logo/"
       ],
       "research": {
-        "stage": "candidate",
+        "stage": "verified",
         "primarySource": "https://api-web.nhle.com/v1/standings/now",
         "primaryProvenance": "official NHL feed",
         "partner": {
@@ -3534,8 +3663,10 @@
         },
         "moniker": "Oilers",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "LET’S GO OILERS",
+          "verified": true,
+          "type": "official jersey inscription",
+          "source": "https://www.nhl.com/news/topic/short-shifts/edmonton-oilers-unveil-new-third-jerseys-for-this-season"
         },
         "colors": {
           "primary": "#00205b",
@@ -3548,9 +3679,52 @@
           "era": "2025–26 onward",
           "image": "https://content.sportslogos.net/logos/1/12/full/edmonton-oilers-alternate-logo-2026-1294612026.png",
           "source": "https://www.sportslogos.net/",
-          "technical": "Archive candidate only; current designation and use permission not established",
+          "technical": "Approved Oil Country derrick identity visually matches NHL's 2025 embroidered patch close-up. Archive 750×750 transparent PNG is below 800px target; source is an archive, not first-party standalone grant. ESPN alpha file is circular primary Oilers, not derrick.",
           "allowReferencePreview": false,
-          "permission": "not granted or verified"
+          "permission": "Reference only; no reproduction or production permission established. NHL and club pages reserve rights.",
+          "fileAudit": {
+            "asOf": "2026-12-31",
+            "files": [
+              {
+                "source": "archive",
+                "url": "https://content.sportslogos.net/logos/1/12/full/edmonton-oilers-alternate-logo-2026-1294612026.png",
+                "dimensions": [
+                  750,
+                  750
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "Standalone alpha; exact orange/tan/blue circular derrick visually matches official photo; below 800px target."
+              },
+              {
+                "source": "ESPN partner",
+                "url": "https://a.espncdn.com/guid/c78600f3-cea1-f6e0-11cf-dfeefe1897ff/logos/secondary_logo_on_white_color.png",
+                "dimensions": [
+                  4096,
+                  4096
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "Circular Oilers primary crest; not selected derrick."
+              },
+              {
+                "source": "official jersey detail",
+                "url": "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_auto/v1758399555/prd/wtss8igwcnze6v7kmvi1.jpg",
+                "dimensions": [
+                  416,
+                  234
+                ],
+                "disposition": "Official close-up visibly confirms chosen patch; not standalone."
+              }
+            ],
+            "rightsSource": "https://www.nhl.com/info/terms-of-service",
+            "standaloneFirstPartyVerified": false,
+            "highResolutionFirstPartyVerified": false
+          }
         },
         "archiveIndex": {
           "name": "Sports Logo History",
@@ -3562,7 +3736,26 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "officialPalette": {
+          "named": [
+            "royal blue",
+            "orange",
+            "white"
+          ],
+          "source": "https://www.nhl.com/oilers/news/release-oilers-announce-2026-27-jersey-schedule",
+          "status": "official named home/road uniform colors; exact hex values not verified"
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.nhl.com/news/topic/short-shifts/edmonton-oilers-unveil-new-third-jerseys-for-this-season",
+            "note": "Official 2025 uniform reveal provides close-up of circular Oil Country derrick patch, including orange/tan/blue design and EDM 1979 markings, visually matching approved archive."
+          },
+          {
+            "url": "https://www.nhl.com/oilers/news/release-oilers-unveil-new-alternate-jersey",
+            "note": "Team confirms alternate jersey and industrial tribute patch for 2025–26; 2026–27 schedule retains cream alternate."
+          }
+        ]
       }
     },
     {
@@ -4447,8 +4640,10 @@
         },
         "moniker": "Penguins",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "LET’S GO PENS",
+          "verified": true,
+          "type": "documented crowd chant",
+          "source": "https://www.nhl.com/penguins/news/penguins-host-8th-annual-free-game-for-kids-300349406"
         },
         "colors": {
           "primary": "#000000",
@@ -4461,9 +4656,52 @@
           "era": "2025–26 onward",
           "image": "https://content.sportslogos.net/logos/1/24/full/pittsburgh-penguins-alternate-logo-2026-2421672026.png",
           "source": "https://www.sportslogos.net/",
-          "technical": "Archive candidate only; current designation and use permission not established",
+          "technical": "Archive alpha PNG 750×662 shows triangle, checkerboard, igloo and three gold waves, consistent with official 2025 description. Exact embroidered artwork not clear in official photos; exact first-party rendition and high-resolution file still unverified. ESPN is primary skating Penguin.",
           "allowReferencePreview": false,
-          "permission": "not granted or verified"
+          "permission": "Reference only; no reproduction or production permission established. NHL and club pages reserve rights.",
+          "fileAudit": {
+            "asOf": "2026-12-31",
+            "files": [
+              {
+                "source": "archive",
+                "url": "https://content.sportslogos.net/logos/1/24/full/pittsburgh-penguins-alternate-logo-2026-2421672026.png",
+                "dimensions": [
+                  750,
+                  662
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "Visually inspected standalone alpha image; all named design elements match official description; low resolution, direct exact photo match pending."
+              },
+              {
+                "source": "ESPN partner",
+                "url": "https://a.espncdn.com/guid/472f7324-d0ab-e645-bce6-a3cd3dcb110d/logos/secondary_logo_on_white_color.png",
+                "dimensions": [
+                  4096,
+                  4096
+                ],
+                "alphaRange": [
+                  0,
+                  255
+                ],
+                "disposition": "Primary skating penguin triangle; not igloo."
+              },
+              {
+                "source": "official uniform photo",
+                "url": "https://media.d3.nhle.com/image/private/t_ratio16_9-size30/f_auto/v1760218212/prd/ekvex8qnglxwswkydpfb.jpg",
+                "dimensions": [
+                  624,
+                  351
+                ],
+                "disposition": "Official gold jerseys; shoulder details too small to certify exact rendition."
+              }
+            ],
+            "rightsSource": "https://www.nhl.com/info/terms-of-service",
+            "standaloneFirstPartyVerified": false,
+            "highResolutionFirstPartyVerified": false
+          }
         },
         "archiveIndex": {
           "name": "Sports Logo History",
@@ -4475,7 +4713,26 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "officialPalette": {
+          "named": [
+            "black",
+            "Pittsburgh gold",
+            "white"
+          ],
+          "source": "https://www.nhl.com/news/penguins-change-uniform-colors-281034354",
+          "status": "official uniform colors; exact hex values not verified"
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.nhl.com/penguins/news/penguins-unveil-new-gold-third-jersey-at-tonight-s-home-opener",
+            "note": "2025 team announcement describes triangular shoulder patch with checkerboard, igloo and three river waves, matching archive design elements."
+          },
+          {
+            "url": "https://www.nhl.com/penguins/team/uniform-history",
+            "note": "Team uniform history confirms 2025–26 patch. 2026 Hometown Remix uses separately styled igloo and three-rivers patches; do not replace chosen gold-era mark."
+          }
+        ]
       }
     },
     {
@@ -17537,8 +17794,8 @@
     },
     "NHL": {
       "total": 32,
-      "sourceVerified": 3,
-      "candidates": 29,
+      "sourceVerified": 4,
+      "candidates": 28,
       "unresolved": 0,
       "exceptions": 0,
       "officialPalettes": 0,
@@ -17910,16 +18167,16 @@
     ]
   },
   "latestFirstPartyProvenancePass": {
-    "asOf": "2026-12-30",
-    "scope": "NHL / Carolina, Columbus, Chicago, Vancouver",
+    "asOf": "2026-12-31",
+    "scope": "NHL / Dallas, Detroit, Edmonton, Pittsburgh",
     "rallyReferencesVerified": 4,
     "officialAlternateIdentitiesFound": 4,
     "officialNamedPalettes": 4,
-    "inspectedAssetFiles": 9,
+    "inspectedAssetFiles": 13,
     "firstPartyStandaloneIdentityMatches": 0,
     "selectedAssetsReplaced": 0,
     "newStandaloneAssetsCleared": 0,
-    "notes": "Stormy exact archive identity visually verified against first-party 2025 patch photo; 488×750 transparent archive only. Columbus Kepi, Chicago C, Vancouver stick-and-rink identities corroborated but exact approved historic variants remain candidate. All eight archive/ESPN files inspected; modern or different marks kept separate. No new production clearance."
+    "notes": "Edmonton exact Oil Country derrick visually verified against NHL's 2025 patch close-up; transparent 750px archive only. Dallas historical Mooterus confirmed, archive opaque. Detroit 2016 angled D confirmed but distinct from 2009 archive; Pittsburgh 2025 igloo archive matches official description, exact photo visual match pending. Seven actual archive/ESPN files inspected; four official photographs and two different Dallas official previews inspected. No new production rights. Dallas current roundel/Texas alternate kept separate."
   },
   "firstPartyProvenanceBatches": [
     {
@@ -18008,15 +18265,27 @@
       "selectedAssetsReplaced": 0,
       "newStandaloneAssetsCleared": 0,
       "notes": "Stormy exact archive identity visually verified against first-party 2025 patch photo; 488×750 transparent archive only. Columbus Kepi, Chicago C, Vancouver stick-and-rink identities corroborated but exact approved historic variants remain candidate. All eight archive/ESPN files inspected; modern or different marks kept separate. No new production clearance."
+    },
+    {
+      "asOf": "2026-12-31",
+      "scope": "NHL / Dallas, Detroit, Edmonton, Pittsburgh",
+      "rallyReferencesVerified": 4,
+      "officialAlternateIdentitiesFound": 4,
+      "officialNamedPalettes": 4,
+      "inspectedAssetFiles": 13,
+      "firstPartyStandaloneIdentityMatches": 0,
+      "selectedAssetsReplaced": 0,
+      "newStandaloneAssetsCleared": 0,
+      "notes": "Edmonton exact Oil Country derrick visually verified against NHL's 2025 patch close-up; transparent 750px archive only. Dallas historical Mooterus confirmed, archive opaque. Detroit 2016 angled D confirmed but distinct from 2009 archive; Pittsburgh 2025 igloo archive matches official description, exact photo visual match pending. Seven actual archive/ESPN files inspected; four official photographs and two different Dallas official previews inspected. No new production rights. Dallas current roundel/Texas alternate kept separate."
     }
   ],
   "researchVerificationTotals": {
-    "asOf": "2026-12-30",
-    "sourceVerifiedRows": 38,
-    "officialCorroborationRows": 26,
-    "verifiedRallyRows": 37,
-    "officialNamedPaletteRows": 11,
-    "officialPaletteEvidenceRows": 20,
+    "asOf": "2026-12-31",
+    "sourceVerifiedRows": 39,
+    "officialCorroborationRows": 30,
+    "verifiedRallyRows": 41,
+    "officialNamedPaletteRows": 15,
+    "officialPaletteEvidenceRows": 24,
     "rightsClearedRows": 0
   }
 }
