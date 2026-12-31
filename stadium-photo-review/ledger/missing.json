@@ -1,53 +1,5 @@
 [
   {
-    "id": "0cc4a4b4ed76cc459784",
-    "sport": "football",
-    "league": "NFL",
-    "team": "ARI",
-    "teamId": "ARI",
-    "venue": "State Farm Stadium",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "039d84139503aaa2c67f",
-    "sport": "football",
-    "league": "NFL",
-    "team": "BAL",
-    "teamId": "BAL",
-    "venue": "M&T Bank Stadium",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "b9e40b6575232cfa7c50",
-    "sport": "football",
-    "league": "NFL",
-    "team": "BUF",
-    "teamId": "BUF",
-    "venue": "Highmark Stadium",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
     "id": "8a2fd63fd48f7f87df1d",
     "sport": "football",
     "league": "NFL",
@@ -55,139 +7,16 @@
     "teamId": "CAR",
     "venue": "Bank of America Stadium",
     "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "1ae149257ad1b0d4e829",
-    "sport": "football",
-    "league": "NFL",
-    "team": "CHI",
-    "teamId": "CHI",
-    "venue": "Soldier Field",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "78daf8b2afe6318949fe",
-    "sport": "football",
-    "league": "NFL",
-    "team": "CIN",
-    "teamId": "CIN",
-    "venue": "Paycor Stadium",
-    "conference": null,
     "status": "source-lead",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "c64763781067c096627f",
-    "sport": "football",
-    "league": "NFL",
-    "team": "CLE",
-    "teamId": "CLE",
-    "venue": "Huntington Bank Field",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
+      },
       {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "80b3d4e283f2f5a14d75",
-    "sport": "football",
-    "league": "NFL",
-    "team": "DEN",
-    "teamId": "DEN",
-    "venue": "Empower Field at Mile High",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "af20a3f0ee15e2d5f472",
-    "sport": "football",
-    "league": "NFL",
-    "team": "DET",
-    "teamId": "DET",
-    "venue": "Ford Field",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "3ec9eaaaa6df8cd3ed06",
-    "sport": "football",
-    "league": "NFL",
-    "team": "GB",
-    "teamId": "GB",
-    "venue": "Lambeau Field",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
-      }
-    ]
-  },
-  {
-    "id": "7d5b6a7945f1d615e49d",
-    "sport": "football",
-    "league": "NFL",
-    "team": "HOU",
-    "teamId": "HOU",
-    "venue": "NRG Stadium",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "dc4bd062391a099c1d64",
-    "sport": "football",
-    "league": "NFL",
-    "team": "IND",
-    "teamId": "IND",
-    "venue": "Lucas Oil Stadium",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
+        "date": "2026-12-29",
+        "type": "400m Commons location survey (40 files) plus NFL game-category inspection",
+        "result": "five photo identities examined; no suitable current Panthers interior; documented rejected leads"
       }
     ]
   },
@@ -199,43 +28,35 @@
     "teamId": "JAX",
     "venue": "EverBank Stadium",
     "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "7ccf6e4599750052c0da",
-    "sport": "football",
-    "league": "NFL",
-    "team": "MIA",
-    "teamId": "MIA",
-    "venue": "Hard Rock Stadium",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "d1cf4e0e0f84bee2dc8c",
-    "sport": "football",
-    "league": "NFL",
-    "team": "NE",
-    "teamId": "NE",
-    "venue": "Gillette Stadium",
-    "conference": null,
     "status": "source-lead",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
-        "result": "source-lead"
+        "result": "missing"
+      },
+      {
+        "date": "2026-12-31",
+        "type": "400m geosearch plus venue/category follow-up; visual inspection and metadata",
+        "result": "rejected, not usable",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:EverBankField2014.jpg"
+      },
+      {
+        "date": "2026-12-31",
+        "type": "400m geosearch plus venue/category follow-up; visual inspection and metadata",
+        "result": "rejected, not usable",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:EverBank1.jpg"
+      },
+      {
+        "date": "2026-12-31",
+        "type": "400m geosearch plus venue/category follow-up; visual inspection and metadata",
+        "result": "rejected, not usable",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacksonville_Jaguars_vs_Indianapolis_Colts_2010_-_panoramio.jpg"
+      },
+      {
+        "date": "2026-12-31",
+        "type": "400m Commons search capped at 40 Monster Jam entries; stadium category and 2025 Chiefs fixture sibling list discovered",
+        "result": "30 fixture photos located; individual visual inspection pending",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Kansas_City_Chiefs_at_Jacksonville_Jaguars_(October_5,_2025)"
       }
     ]
   },
@@ -247,11 +68,28 @@
     "teamId": "NO",
     "venue": "Caesars Superdome",
     "conference": null,
-    "status": "missing",
+    "status": "source-lead",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "date": "2026-12-31",
+        "type": "400m geosearch plus venue/category follow-up; visual inspection and metadata",
+        "result": "rejected, not usable",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Superdome_BLACK_and_GOLD.jpg"
+      },
+      {
+        "date": "2026-12-31",
+        "type": "400m geosearch plus venue/category follow-up; visual inspection and metadata",
+        "result": "rejected, not usable",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Superdome_inside_Sept_2007.jpg"
+      },
+      {
+        "date": "2026-12-31",
+        "type": "400m Commons search capped at 40, mainly 2015 Saints–Panthers close-ups; interior category survey",
+        "result": "No acceptable confirmed Saints configuration yet; newer retained research target"
       }
     ]
   },
@@ -268,6 +106,11 @@
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "type": "original source, dimensions, license, attribution and full-frame visual review",
+        "result": "rejected framing",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:MetLife_Stadium_(Giants-Patriots).jpg"
       }
     ]
   },
@@ -284,54 +127,11 @@
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "1638b8c705ec5285a527",
-    "sport": "football",
-    "league": "NFL",
-    "team": "PHI",
-    "teamId": "PHI",
-    "venue": "Lincoln Financial Field",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
+      },
       {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "66f0fcae8d106f4f4600",
-    "sport": "football",
-    "league": "NFL",
-    "team": "PIT",
-    "teamId": "PIT",
-    "venue": "Acrisure Stadium",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      }
-    ]
-  },
-  {
-    "id": "646b09934044e2f327ad",
-    "sport": "football",
-    "league": "NFL",
-    "team": "TB",
-    "teamId": "TB",
-    "venue": "Raymond James Stadium",
-    "conference": null,
-    "status": "missing",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
+        "type": "original source, dimensions, license, attribution and full-frame visual review",
+        "result": "rejected framing",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jets-Cowboys_Pregame.jpg"
       }
     ]
   },
