@@ -25,7 +25,8 @@ function render(role,m,photos={},rotation=0){
  function background(url,pct){rect(0,0,W,H,'#000',1,'none',0);imp(url,0,0,W,H,true);rect(0,0,W,H,'#02060b',pct,'none',0)}
  function header(title,sub){rect(22,20,W-44,77,'#030814',.92,'#6389a1',7);imp('/asset/brand',38,25,215,64);text(800,69,title,35,white,'middle',950);text(1554,47,sub,16,gray,'end');text(1554,73,'MADDEN 27 / WEEK '+String(m.week).padStart(2,'0'),18,white,'end');}
  function footer(label){rect(0,H-37,W,37,'#02060b',.96,'none',0);line(0,H-37,W,H-37);text(24,H-12,label,portrait?13:14,gray,'start',portrait?630:1070);text(W-24,H-12,'MAN CAVE / VIRTUAL NFL NETWORK',portrait?11:14,gray,'end',portrait?220:430)}
- const statLabel='VERIFIED COMPANION STATS THROUGH '+(m.verifiedWeek?'WEEK '+m.verifiedWeek:'NO COMPLETED EXPORT');
+ const statLabel=m.verifiedWeek?'PLAYER STATS VERIFIED THROUGH WEEK '+m.verifiedWeek:'AWAITING COMPLETE VERIFIED PLAYER-STATS EXPORT';
+ const matchupLabel=m.matchupVerifiedWeek?'TEAM STATS VERIFIED THROUGH WEEK '+m.matchupVerifiedWeek:'AWAITING COMPLETE VERIFIED MATCHUP-STATS EXPORT';
  if(role==='top-left'){
   const t=m.own,c=accent(t.abbr);background(t.abbr==='DEN'?ROOT+'fixtures/art/NFL-DEN.webp':GEN,.36);header(t.name.toUpperCase()+' FRANCHISE HQ',m.season?m.season+' REGULAR SEASON':'REGULAR SEASON');
   rect(24,115,545,715,'#02060d',.75,c);imp(logo(t.abbr),56,125,465,330);text(296,460,t.city.toUpperCase()+' '+t.name.toUpperCase(),38,white,'middle',515);text(296,550,rec(t),96,white,'middle');text(296,587,'WEEK '+m.week,24,c,'middle');line(43,612,550,612,c,2);
@@ -56,7 +57,7 @@ function render(role,m,photos={},rotation=0){
   rect(20,1438,860,112,'#020811',.8,c,8);[['OFFENSE RANK',t.offRank==null?'—':'#'+t.offRank],['DEFENSE RANK',t.defRank==null?'—':'#'+t.defRank],['CAP AVAILABLE*',money(t.capAvailable)]].forEach(([l,v],i)=>{const x=163+287*i;text(x,1486,v,36,white,'middle');text(x,1527,l,17,gray,'middle')});footer('RATINGS • NO CONFIRMED DEPTH ORDER • *LAST COMPANION SNAPSHOT');
  }else{
   const a=m.away,d=m.home,ac=accent(a.abbr),dc=accent(d.abbr),j=a.stats,k=d.stats;
-  background(field(d.abbr),.77);header('GAME CENTER / MATCHUP ANALYTICS',m.verifiedWeek?'VERIFIED THROUGH W'+m.verifiedWeek:'AWAITING STATS');
+  background(field(d.abbr),.77);header('GAME CENTER / MATCHUP ANALYTICS',m.matchupVerifiedWeek?'VERIFIED THROUGH W'+m.matchupVerifiedWeek:'AWAITING STATS');
   imp(logo(a.abbr),32,102,80,75);imp(logo(d.abbr),1485,102,80,75);text(122,149,a.city.toUpperCase()+' • '+rec(a),26,ac);text(1478,149,d.city.toUpperCase()+' • '+rec(d),26,dc,'end');text(800,149,'WEEK '+m.week+' MATCHUP',22,gray,'middle');
   const BW=505,BH=328;function section(n,title){const x=26+(n%3)*522,y=184+Math.floor(n/3)*338;rect(x,y,BW,BH,'#030a13',.90,'#416982');text(x+19,y+41,title,24,white,'start',BW-38);line(x+18,y+57,x+BW-18,y+57);return [x,y+70]}
   function compare(x,y,l,v,w){text(x+22,y,v,27,ac);text(x+BW/2,y,l,18,gray,'middle',280);text(x+BW-22,y,w,27,dc,'end');line(x+20,y+17,x+BW-20,y+17,'#263e51')}
@@ -67,7 +68,7 @@ function render(role,m,photos={},rotation=0){
   [x,y]=section(3,'SCORING & DISCIPLINE');bar(x,y,'POINTS SCORED',a.pf,d.pf);compare(x,y+92,'POINTS ALLOWED',val(a.pa),val(d.pa));compare(x,y+147,'PENALTIES',val(j.penalties),val(k.penalties));compare(x,y+202,'PENALTY YDS',val(j.penaltyYds),val(k.penaltyYds));
   [x,y]=section(4,'FRANCHISE ROSTER');compare(x,y+30,'TEAM OVR',val(a.ovr),val(d.ovr));compare(x,y+88,'ROSTER RECORDS',m.rosterAvailable?val(a.rosterCount):'—',m.rosterAvailable?val(d.rosterCount):'—');compare(x,y+146,'INJURIES*',val(a.injuries),val(d.injuries));compare(x,y+204,'CAP AVAILABLE*',money(a.capAvailable),money(d.capAvailable));
   [x,y]=section(5,'MATCHUP IDENTITY');text(x+127,y+28,a.abbr+' OFFENSE',18,gray,'middle');text(x+380,y+28,d.abbr+' DEFENSE',18,gray,'middle');text(x+127,y+123,a.offRank==null?'—':'#'+a.offRank,67,ac,'middle');text(x+380,y+123,d.defRank==null?'—':'#'+d.defRank,67,dc,'middle');text(x+127,y+164,val(j.offTotalYds)+' YARDS*',17,white,'middle');text(x+380,y+164,val(k.defTotalYds)+' ALLOWED*',17,white,'middle');text(x+BW/2,y+221,'SEASON RANKS • VERIFIED YARDAGE',20,gray,'middle',BW-35);
-  footer(statLabel+' • *LAST VERIFIED COMPANION SNAPSHOT');
+  footer(matchupLabel+' • *LAST VERIFIED COMPANION SNAPSHOT');
  }
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(role)+' Madden franchise board" width="'+W+'" height="'+H+'">'+b.join('')+'</svg>';
 }

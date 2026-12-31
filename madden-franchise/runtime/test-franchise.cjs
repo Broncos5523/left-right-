@@ -39,3 +39,19 @@ test('local HTTP role isolation; no raw exports, URL or league link exposed',asy
  finally{await service.close()}
  }finally{fs.rmSync(root,{recursive:true,force:true})}
 });
+test('team-only or unmatched future packets do not advance player leaderboard coverage',{skip:!process.env.MADDEN_PRIVATE_FIXTURE},()=>{
+ const {packets,roster}=actual();
+ const copy=JSON.parse(JSON.stringify(packets));
+ const game=copy.find(p=>p.route.endsWith('/week/reg/2/schedules')).data.gameScheduleInfoList.find(g=>g.awayTeamId===777781268&&g.homeTeamId===777781252);
+ game.status=2;game.awayScore=24;game.homeScore=27;
+ const partial=copy.find(p=>p.route.endsWith('/week/reg/2/team'));
+ partial.data.teamStatInfoList=[{teamId:game.awayTeamId,scheduleId:game.scheduleId,seasonIndex:0,weekIndex:1,offTotalYds:300},{teamId:game.homeTeamId,scheduleId:game.scheduleId,seasonIndex:0,weekIndex:1,offTotalYds:320}];
+ copy.push({route:'test/week/reg/4/team',data:{teamStatInfoList:[{teamId:game.homeTeamId,scheduleId:98765,seasonIndex:0,weekIndex:3,offTotalYds:9999}]}});
+ const m=buildModel(copy,roster);
+ assert.equal(m.verifiedWeek,1);
+ assert.equal(m.matchupVerifiedWeek,2);
+ assert.equal(m.leaders[0].leaders[0].stats.passYds,386);
+ assert.equal(m.own.stats.offTotalYds,572);
+ assert.match(render('top-right',m,{},0),/PLAYER STATS VERIFIED THROUGH WEEK 1/);
+ assert.match(render('bottom',m,{},0),/TEAM STATS VERIFIED THROUGH WEEK 2/);
+});

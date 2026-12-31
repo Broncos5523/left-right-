@@ -12,16 +12,17 @@ function migrate(rules){
 }
 function equal(a,b){const norm=x=>Array.isArray(x)?x.map(norm):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,norm(x[k])])):x;return JSON.stringify(norm(a))===JSON.stringify(norm(b));}
 function firebase(args,cwd){return execFileSync('npx',['--yes',PIN,...args],{cwd,encoding:'utf8',timeout:180000,maxBuffer:4*1024*1024,env:{...process.env,CI:'true'},stdio:['ignore','pipe','pipe']});}
-function readRules(cwd){let raw=firebase(['database:get','/.settings/rules','--project',PROJECT,'--instance',INSTANCE,'--json'],cwd);let d=JSON.parse(raw);if(d.status==='success'&&d.result!==undefined)d=d.result;if(typeof d==='string')d=JSON.parse(d);if(!d.rules||typeof d.rules!=='object')throw Error('Unable to read exact live rules; no rules changed.');return d;}
+function readRules(cwd){const f=path.join(cwd,'live-readback.json');if(fs.existsSync(f))fs.unlinkSync(f);firebase(['database:get','/.settings/rules','--project',PROJECT,'--instance',INSTANCE,'-o',f,'--non-interactive'],cwd);let d=JSON.parse(fs.readFileSync(f,'utf8'));if(typeof d==='string')d=JSON.parse(d);if(!d.rules||typeof d.rules!=='object')throw Error('Unable to read exact live rules; no rules changed.');return d;}
 function main(){
+ process.umask(0o077);delete process.env.FIREBASE_DATABASE_EMULATOR_HOST;
  const dir=fs.mkdtempSync(path.join(os.homedir(),'.madden-firebase-rules-'));fs.chmodSync(dir,0o700);
  const original=readRules(dir),updated=migrate(original);
  if(equal(original,updated)){console.log('MADDEN FRANCHISE SCENE RULES ALREADY PRESENT — verified live.');return;}
  fs.writeFileSync(path.join(dir,'original.rules.json'),JSON.stringify(original,null,2),{mode:0o600});
  fs.writeFileSync(path.join(dir,'database.rules.json'),JSON.stringify(updated,null,2),{mode:0o600});
- fs.writeFileSync(path.join(dir,'firebase.json'),JSON.stringify({database:{rules:'database.rules.json'}}),{mode:0o600});
+ 
  if(!equal(readRules(dir),original))throw Error('Live rules changed during preparation; no rules published.');
- firebase(['deploy','--only','database','--project',PROJECT,'--non-interactive'],dir);
+ firebase(['database:set','/.settings/rules',path.join(dir,'database.rules.json'),'--force','--project',PROJECT,'--instance',INSTANCE,'--non-interactive'],dir);
  if(!equal(readRules(dir),updated))throw Error('Readback mismatch; inspect private backup before retrying.');
  console.log('MADDEN FRANCHISE SCENE RULES PUBLISHED AND VERIFIED — all other rules preserved.');console.log('Private backup retained in',dir);
 }
