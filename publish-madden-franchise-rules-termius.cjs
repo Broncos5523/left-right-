@@ -7,7 +7,13 @@ function migrate(rules){
  const updated=JSON.parse(JSON.stringify(rules)),matches=[];
  for(const [uid,scope] of Object.entries(updated.rules?.hardwareScenes||{})){if(!/^[A-Za-z0-9_-]{1,128}$/.test(uid))continue;const request=scope?.request,scene=request?.scene;if([OLD,NEW].includes(scene?.['.validate']))matches.push({uid,scope,request,scene});}
  if(matches.length!==1)throw Error('Expected one explicit owner scene scope. No rules changed.');
- const {uid,scope,request,scene}=matches[0];if(!request['.write']?.includes(uid)||!request['.write']?.includes('auth.uid')||!request['.write']?.includes('anonymous')||!scope['.read']?.includes('auth.uid'))throw Error('Unexpected owner authentication scope. No rules changed.');
+ const {uid,scope,request,scene}=matches[0];
+ const read=scope['.read'];const pair=typeof read==='string'&&read.match(/^auth != null && \(auth\.uid === '([A-Za-z0-9_-]{1,128})' \|\| auth\.uid === '([A-Za-z0-9_-]{1,128})'\)$/);
+ if(!pair||pair[1]!==uid||pair[2]===uid)throw Error('Unexpected owner and companion read scope. No rules changed.');
+ const bridge=pair[2];
+ const expectedWrite="auth != null && ((auth.uid === '"+uid+"' && newData.exists() && (!data.exists() || data.child('expiresAt').val() <= now)) || (auth.uid === '"+bridge+"' && data.exists() && !newData.exists()))";
+ const expectedValidate="newData.hasChildren(['version','id','scene','uid','issuedAt','expiresAt']) && newData.child('version').val() === 1 && newData.child('uid').val() === '"+uid+"' && newData.child('id').isString() && newData.child('id').val().matches(/^[-a-zA-Z0-9]{16,80}$/) && newData.child('issuedAt').isNumber() && newData.child('issuedAt').val() <= now + 2000 && newData.child('expiresAt').val() === newData.child('issuedAt').val() + 30000 && newData.child('expiresAt').val() > now";
+ if(request['.write']!==expectedWrite||request['.validate']!==expectedValidate)throw Error('Unexpected owner/companion request restrictions. No rules changed.');
  scene['.validate']=NEW;return updated;
 }
 function equal(a,b){const norm=x=>Array.isArray(x)?x.map(norm):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,norm(x[k])])):x;return JSON.stringify(norm(a))===JSON.stringify(norm(b));}
