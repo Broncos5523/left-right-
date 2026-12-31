@@ -52,3 +52,10 @@ test('original Madden still has original game launch; active franchise restores 
  const options={uid,now,seen:new Map(),token,franchiseActive:()=>['left'],franchiseExecutor:async v=>{calls.push('restore');return{status:'accepted'}},fetcher:async(u)=>{calls.push(u);return {ok:true,json:async()=>({accepted:true})}},xboxEnabled:true,xboxExecutor:async key=>{calls.push(key);return{status:'accepted'}}};
  const r=await executeSceneRequest(makeRequest('play-madden',uid,now,id),options);assert.equal(r.status,'partial');assert.deepEqual(calls,['restore','http://127.0.0.1:8787/command','WakeLaunch:9NJ6F163VF8C']);
 });
+
+test('short hexadecimal Android IDs preserve identity and are zero-padded, not rejected',async()=>{
+ const f=fixture();let saved;const shortIO={...f.args.io,identity:async t=>t===targets[1].target?'abc1234567890':f.args.io.identity(t)};
+ await configureFranchiseScene({origin,targets:targets.map(({identity,...d})=>d),io:shortIO,save:c=>saved=c});
+ assert.equal(saved.targets[1].identity,'000abc1234567890');
+ const r=await executeFranchiseScene({...f.args,config:saved,io:shortIO});assert.equal(r.status,'accepted');
+});
