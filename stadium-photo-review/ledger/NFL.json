@@ -503,13 +503,80 @@
       "Cleveland Browns Stadium"
     ],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:firstenergy-stadium-upper-deck-panorama-png",
+        "title": "FirstEnergy Stadium upper deck panorama.png",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:FirstEnergy_Stadium_upper_deck_panorama.png",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/FirstEnergy_Stadium_upper_deck_panorama.png",
+        "width": 8732,
+        "height": 3628,
+        "photographer": "Cards84664",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "aspectRatio": 2.4068,
+        "captureDateSource": "2021-09-19",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 26.14,
+          "notes": "Elevated 2021 Texans at Browns pregame panorama; full field, both Browns-branded end zones and seating visible; upper-deck roof at edges, curved panoramic perspective, foreground fans do not obscure surface. FirstEnergy-era scoreboard; not current branding. Large file and letterbox required."
+        },
+        "usageRestrictions": "Review only. Preserve entire original photo with padding, attribute author and license, indicate changes; adaptations require compatible share-alike license. Third-party rights not granted.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing, event and era exceptions",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate",
+        "venueEvidenceUrl": "https://www.clevelandbrowns.com/news/texans-at-browns-how-to-watch-091921"
+      },
+      {
+        "id": "commons:firstenergy-stadium-50-yardline-panorama-png",
+        "title": "FirstEnergy Stadium 50 yardline panorama.png",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:FirstEnergy_Stadium_50_yardline_panorama.png",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/FirstEnergy_Stadium_50_yardline_panorama.png",
+        "width": 9778,
+        "height": 3878,
+        "photographer": "Cards84664",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "aspectRatio": 2.5214,
+        "captureDateSource": "2021-09-19",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 29.49,
+          "notes": "Same Browns home opener warmups, lower bowl wide panorama with both end zones, FirstEnergy scoreboard and mostly empty foreground seating; lower angle, strong panorama aspect and old signage. Alternate only, pad entire frame."
+        },
+        "usageRestrictions": "Review only. Preserve entire original photo with padding, attribute author and license, indicate changes; adaptations require compatible share-alike license. Third-party rights not granted.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing, event and era exceptions",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate",
+        "venueEvidenceUrl": "https://www.clevelandbrowns.com/news/texans-at-browns-how-to-watch-091921"
+      }
+    ],
     "sourceLeads": [],
-    "status": "missing",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "date": "2026-12-31",
+        "type": "400m geosearch, venue category and exact fixture research; original Commons file metadata and uncropped preview visually inspected",
+        "result": "visually verified alternate with documented caveats",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:FirstEnergy_Stadium_upper_deck_panorama.png"
+      },
+      {
+        "date": "2026-12-31",
+        "type": "400m geosearch, venue category and exact fixture research; original Commons file metadata and uncropped preview visually inspected",
+        "result": "visually verified alternate with documented caveats",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:FirstEnergy_Stadium_50_yardline_panorama.png"
       }
     ],
     "sport": "football"
@@ -932,12 +999,76 @@
     ],
     "conference": null,
     "candidates": [],
-    "sourceLeads": [],
-    "status": "missing",
+    "sourceLeads": [
+      {
+        "title": "EverBankField2014.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:EverBankField2014.jpg",
+        "status": "rejected-framing",
+        "details": {
+          "width": 3625,
+          "height": 1233,
+          "photographer": "Excel23",
+          "license": "CC BY-SA 4.0",
+          "captureDateSource": "2014-10-16",
+          "notes": "Exterior only."
+        }
+      },
+      {
+        "title": "EverBank1.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:EverBank1.jpg",
+        "status": "rejected-framing",
+        "details": {
+          "width": 3477,
+          "height": 1770,
+          "photographer": "AndrewAvitus",
+          "license": "CC BY 3.0",
+          "captureDateSource": "2011-01-15",
+          "notes": "Exterior only."
+        }
+      },
+      {
+        "title": "Jacksonville Jaguars vs Indianapolis Colts 2010 - panoramio.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacksonville_Jaguars_vs_Indianapolis_Colts_2010_-_panoramio.jpg",
+        "status": "rejected-framing",
+        "details": {
+          "width": 2048,
+          "height": 1536,
+          "photographer": "VeeDrummer",
+          "license": "CC BY-SA 3.0",
+          "captureDateSource": "2010-10-03",
+          "notes": "Foreground crowd, backlit corner, only cropped portion of end zone visible. Historic."
+        }
+      }
+    ],
+    "status": "source-lead",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "date": "2026-12-31",
+        "type": "400m geosearch plus venue/category follow-up; visual inspection and metadata",
+        "result": "rejected, not usable",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:EverBankField2014.jpg"
+      },
+      {
+        "date": "2026-12-31",
+        "type": "400m geosearch plus venue/category follow-up; visual inspection and metadata",
+        "result": "rejected, not usable",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:EverBank1.jpg"
+      },
+      {
+        "date": "2026-12-31",
+        "type": "400m geosearch plus venue/category follow-up; visual inspection and metadata",
+        "result": "rejected, not usable",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacksonville_Jaguars_vs_Indianapolis_Colts_2010_-_panoramio.jpg"
+      },
+      {
+        "date": "2026-12-31",
+        "type": "400m Commons search capped at 40 Monster Jam entries; stadium category and 2025 Chiefs fixture sibling list discovered",
+        "result": "30 fixture photos located; individual visual inspection pending",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Kansas_City_Chiefs_at_Jacksonville_Jaguars_(October_5,_2025)"
       }
     ],
     "sport": "football"
@@ -1351,12 +1482,56 @@
     ],
     "conference": null,
     "candidates": [],
-    "sourceLeads": [],
-    "status": "missing",
+    "sourceLeads": [
+      {
+        "title": "Superdome BLACK and GOLD.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Superdome_BLACK_and_GOLD.jpg",
+        "status": "rejected-framing",
+        "details": {
+          "width": 4320,
+          "height": 3240,
+          "photographer": "Coastie Wife 2008",
+          "license": "CC BY 2.0",
+          "captureDateSource": "2011-11-28",
+          "notes": "Saints historical game; foreground spectators block nearly entire field."
+        }
+      },
+      {
+        "title": "Superdome inside Sept 2007.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Superdome_inside_Sept_2007.jpg",
+        "status": "rejected-framing",
+        "details": {
+          "width": 2816,
+          "height": 2112,
+          "photographer": "Lordsuctch (Chris Lawrence)",
+          "license": "CC BY-SA 2.0",
+          "captureDateSource": "2007-09-08",
+          "notes": "Tulane warmup configuration, not Saints; both end zones out of frame."
+        }
+      }
+    ],
+    "status": "source-lead",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "date": "2026-12-31",
+        "type": "400m geosearch plus venue/category follow-up; visual inspection and metadata",
+        "result": "rejected, not usable",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Superdome_BLACK_and_GOLD.jpg"
+      },
+      {
+        "date": "2026-12-31",
+        "type": "400m geosearch plus venue/category follow-up; visual inspection and metadata",
+        "result": "rejected, not usable",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Superdome_inside_Sept_2007.jpg"
+      },
+      {
+        "date": "2026-12-31",
+        "type": "400m Commons search capped at 40, mainly 2015 Saints–Panthers close-ups; interior category survey",
+        "result": "No acceptable confirmed Saints configuration yet; newer retained research target"
       }
     ],
     "sport": "football"
@@ -1693,13 +1868,47 @@
     "venue": "Raymond James Stadium",
     "aliases": [],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:raymondjamesstadium2022-jpg",
+        "title": "RaymondJamesStadium2022.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:RaymondJamesStadium2022.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/RaymondJamesStadium2022.jpg",
+        "width": 4080,
+        "height": 3072,
+        "photographer": "350z33",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "aspectRatio": 1.3281,
+        "captureDateSource": "2022-09-25",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 25.29,
+          "notes": "Raymond James pregame view at Packers visit; 2022 Krewe's Nest expansion and Buccaneers red seating/signage visible. Near end zone partially cut, diagonal corner framing, mostly unoccupied seats, not in-game or confirmed 2026 branding. Historical alternate requiring side padding."
+        },
+        "usageRestrictions": "Review only. Preserve entire original photo with padding, attribute author and license, indicate changes; adaptations require compatible share-alike license. Third-party rights not granted.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; see framing, event and era exceptions",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate",
+        "venueEvidenceUrl": "https://www.buccaneers.com/news/bucs-home-opener-packers-aaron-rodgers-september-25"
+      }
+    ],
     "sourceLeads": [],
-    "status": "missing",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
         "result": "missing"
+      },
+      {
+        "date": "2026-12-31",
+        "type": "400m geosearch, venue category and exact fixture research; original Commons file metadata and uncropped preview visually inspected",
+        "result": "visually verified alternate with documented caveats",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:RaymondJamesStadium2022.jpg"
       }
     ],
     "sport": "football"
