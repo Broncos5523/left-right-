@@ -4962,14 +4962,17 @@
       "primaryLogo": "https://assets.nhle.com/logos/nhl/svg/STL_light.svg",
       "secondaryLogo": null,
       "secondaryLabel": "STL treble clef",
-      "status": "research-candidate",
+      "status": "source-verified-review-only",
       "rights": "reference-only; reproduction and production use not cleared",
       "sources": [
         "https://www.sportslogos.net/",
-        "https://sportslogohistory.com/st-louis-blues-alternate-logo/"
+        "https://sportslogohistory.com/st-louis-blues-alternate-logo/",
+        "https://www.nhl.com/blues/team/brand",
+        "https://www.nhl.com/blues/news/blues-unveil-new-primary-uniforms-and-logo",
+        "https://www.nhl.com/blues/news/blues-partner-with-the-urge-for-new-goal-song-300496464"
       ],
       "research": {
-        "stage": "candidate",
+        "stage": "verified",
         "primarySource": "https://api-web.nhle.com/v1/standings/now",
         "primaryProvenance": "official NHL feed",
         "partner": {
@@ -4989,8 +4992,10 @@
         },
         "moniker": "Blues",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "LET’S GO BLUES",
+          "verified": true,
+          "type": "official goal-song crowd chant",
+          "source": "https://www.nhl.com/blues/news/blues-partner-with-the-urge-for-new-goal-song-300496464"
         },
         "colors": {
           "primary": "#0070b9",
@@ -5000,12 +5005,39 @@
         },
         "secondary": {
           "label": "STL treble clef",
-          "era": "2025–26 onward",
+          "era": "2025–26 onward; official tertiary STL treble-clef mark",
           "image": "https://content.sportslogos.net/logos/1/25/full/st-louis-blues-alternate-logo-2026-2525972026.png",
           "source": "https://www.sportslogos.net/",
-          "technical": "Archive candidate only; current designation and use permission not established",
+          "technical": "Archive PNG visually matches the official blue interlocking STL treble-clef lettermark, including the central loop and long L base. The official standalone depiction is an opaque white textured JPG, not a transparent asset. Archive is alpha-channel PNG, below 800px on longest side; no first-party transparent asset or rights grant established.",
           "allowReferencePreview": false,
-          "permission": "not granted or verified"
+          "permission": "Reference only; no reproduction or production permission established. NHL and club pages reserve rights.",
+          "fileAudit": {
+            "asOf": "2027-01-01",
+            "files": [
+              {
+                "source": "approved archive",
+                "url": "https://content.sportslogos.net/logos/1/25/full/st-louis-blues-alternate-logo-2026-2525972026.png",
+                "dimensions": [
+                  455,
+                  750
+                ],
+                "encoding": "RGBA PNG (alpha channel observed in decoded header); visual preview inspected; full pixel alpha range not measured",
+                "disposition": "Visually matches official mark identity; below target; restricted reference only."
+              },
+              {
+                "source": "official brand depiction",
+                "url": "https://media.d3.nhle.com/image/private/t_ratio1_1-size30/f_auto/prd/zeojwcmqfxsv1r1gfnjo.jpg",
+                "dimensions": [
+                  624,
+                  624
+                ],
+                "disposition": "Official logo depiction on opaque textured white background, not production-ready."
+              }
+            ],
+            "rightsSource": "https://www.nhl.com/info/terms-of-service",
+            "standaloneFirstPartyVerified": false,
+            "highResolutionFirstPartyVerified": false
+          }
         },
         "archiveIndex": {
           "name": "Sports Logo History",
@@ -5017,7 +5049,29 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "officialPalette": {
+          "named": [
+            "heritage blue",
+            "yellow"
+          ],
+          "pantone": {
+            "blue": "PMS 285",
+            "yellow": "PMS 1235"
+          },
+          "source": "https://www.nhl.com/blues/team/brand",
+          "status": "Official published Pantone swatches; provider hex values not replaced."
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.nhl.com/blues/team/brand",
+            "note": "Official brand gallery displays the exact interlocking treble-clef STL mark and PMS 285/1235 swatches, identifies these new marks as tertiary."
+          },
+          {
+            "url": "https://www.nhl.com/blues/news/blues-unveil-new-primary-uniforms-and-logo",
+            "note": "June 24, 2025 brand evolution and new alternate marks announced."
+          }
+        ]
       }
     },
     {
@@ -5174,14 +5228,16 @@
       "primaryLogo": "https://assets.nhle.com/logos/nhl/svg/UTA_light.svg",
       "secondaryLogo": null,
       "secondaryLabel": "Utah state outline and hockey stick",
-      "status": "research-candidate",
+      "status": "source-verified-review-only",
       "rights": "reference-only; reproduction and production use not cleared",
       "sources": [
         "https://www.sportslogos.net/",
-        "https://sportslogohistory.com/utah-mammoth-alternate-logo/"
+        "https://sportslogohistory.com/utah-mammoth-alternate-logo/",
+        "https://www.nhl.com/utah/news/utah-s-nhl-franchise-officially-named-the-utah-mammoth-release-5-7-25",
+        "https://www.tusksup.com/"
       ],
       "research": {
-        "stage": "candidate",
+        "stage": "verified",
         "primarySource": "https://api-web.nhle.com/v1/standings/now",
         "primaryProvenance": "official NHL feed",
         "partner": {
@@ -5201,8 +5257,10 @@
         },
         "moniker": "Mammoth",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "TUSKS UP",
+          "verified": true,
+          "type": "official team rally cry",
+          "source": "https://www.tusksup.com/"
         },
         "colors": {
           "primary": "#000000",
@@ -5212,12 +5270,39 @@
         },
         "secondary": {
           "label": "Utah state outline and hockey stick",
-          "era": "2025–26 onward",
+          "era": "2025–26 onward; officially named Utah Badge, home shoulder patch",
           "image": "https://content.sportslogos.net/logos/1/6944/full/utah-mammoth-alternate-logo-2026-694436652026.png",
           "source": "https://www.sportslogos.net/",
-          "technical": "Archive candidate only; current designation and use permission not established",
+          "technical": "Approved archive shows state outline, descending UTAH letters and diagonal hockey stick within black badge, visually matching the Utah Badge in official 2025 logo-system panel. Archive is an alpha-channel PNG, below 800px target; official panel is composite JPG, not a standalone transparent file.",
           "allowReferencePreview": false,
-          "permission": "not granted or verified"
+          "permission": "Reference only; no reproduction or production permission established. NHL and club pages reserve rights.",
+          "fileAudit": {
+            "asOf": "2027-01-01",
+            "files": [
+              {
+                "source": "approved archive",
+                "url": "https://content.sportslogos.net/logos/1/6944/full/utah-mammoth-alternate-logo-2026-694436652026.png",
+                "dimensions": [
+                  725,
+                  750
+                ],
+                "encoding": "RGBA PNG (alpha channel observed in decoded header); visual preview inspected; full pixel alpha range not measured",
+                "disposition": "Visually matches official mark identity; below target; restricted reference only."
+              },
+              {
+                "source": "official brand depiction",
+                "url": "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_auto/prd/ahalawgyygdcoaall0ix.jpg",
+                "dimensions": [
+                  416,
+                  234
+                ],
+                "disposition": "Official composite brand panel; visually corroborates selected identity, not standalone."
+              }
+            ],
+            "rightsSource": "https://www.nhl.com/info/terms-of-service",
+            "standaloneFirstPartyVerified": false,
+            "highResolutionFirstPartyVerified": false
+          }
         },
         "archiveIndex": {
           "name": "Sports Logo History",
@@ -5229,7 +5314,26 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "officialPalette": {
+          "named": [
+            "Rock Black",
+            "Mountain Blue",
+            "Salt White"
+          ],
+          "source": "https://www.tusksup.com/",
+          "status": "Official named palette; exact hex values unverified."
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.nhl.com/utah/news/utah-s-nhl-franchise-officially-named-the-utah-mammoth-release-5-7-25",
+            "note": "May 7, 2025 official logo-system panel includes chosen Utah Badge at lower right; home shoulders identified."
+          },
+          {
+            "url": "https://www.tusksup.com/",
+            "note": "Official brand launch explicitly identifies badge, colors and Tusks Up rally cry."
+          }
+        ]
       }
     },
     {
@@ -5550,14 +5654,18 @@
       "primaryLogo": "https://assets.nhle.com/logos/nhl/svg/WSH_secondary_light.svg",
       "secondaryLogo": null,
       "secondaryLabel": "Capitol and sticks",
-      "status": "research-candidate",
+      "status": "source-verified-review-only",
       "rights": "reference-only; reproduction and production use not cleared",
       "sources": [
         "https://www.sportslogos.net/",
-        "https://sportslogohistory.com/washington-capitals-alternate-logo/"
+        "https://sportslogohistory.com/washington-capitals-alternate-logo/",
+        "https://www.nhl.com/capitals/history/jersey-timeline",
+        "https://www.nhl.com/capitals/news/washington-capitals-unveil-black-reverse-retro-alternate-jersey-336579310",
+        "https://www.nhl.com/capitals/news/capitals-black-screaming-eagle-jersey-to-be-worn-for-six-home-dates",
+        "https://www.nhl.com/news/washington-capitals-vegas-golden-knights-game-4-live-blog-298925712"
       ],
       "research": {
-        "stage": "candidate",
+        "stage": "verified",
         "primarySource": "https://api-web.nhle.com/v1/standings/now",
         "primaryProvenance": "official NHL feed",
         "partner": {
@@ -5577,8 +5685,10 @@
         },
         "moniker": "Capitals",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "LET’S GO CAPS",
+          "verified": true,
+          "type": "documented arena crowd chant",
+          "source": "https://www.nhl.com/news/washington-capitals-vegas-golden-knights-game-4-live-blog-298925712"
         },
         "colors": {
           "primary": "#d71830",
@@ -5588,12 +5698,57 @@
         },
         "secondary": {
           "label": "Capitol and sticks",
-          "era": "1995–2002 historical",
+          "era": "1995 rebrand shoulder emblem; black third jersey debuted Jan. 25, 1998, later road jersey; blue/black/bronze revival in 2022–23 and 2024–25",
           "image": "https://content.sportslogos.net/logos/1/30/full/213.png",
           "source": "https://www.sportslogos.net/",
-          "technical": "Archive candidate only; current designation and use permission not established",
+          "technical": "Official historical logo strip displays the exact bronze/blue/black Capitol dome, two stars, crossed sticks, wordmark and puck; 1997-season jersey photo and 2022 Reverse Retro shoulder close-up corroborate emblem. Archive 530×495 alpha-channel PNG is below target; official historical strip composite, not standalone. Current red third colorway is not the chosen historical rendering.",
           "allowReferencePreview": false,
-          "permission": "not granted or verified"
+          "permission": "Reference only; no reproduction or production permission established. NHL and club pages reserve rights.",
+          "fileAudit": {
+            "asOf": "2027-01-01",
+            "files": [
+              {
+                "source": "approved archive",
+                "url": "https://content.sportslogos.net/logos/1/30/full/213.png",
+                "dimensions": [
+                  530,
+                  495
+                ],
+                "encoding": "RGBA PNG (alpha channel observed in decoded header); visual preview inspected; full pixel alpha range not measured",
+                "disposition": "Visually matches official mark identity; below target; restricted reference only."
+              },
+              {
+                "source": "official brand depiction",
+                "url": "https://media.d3.nhle.com/image/private/t_w_720/f_png/prd/lh9rtr6ufbdm2t4fbfdp.png",
+                "dimensions": [
+                  720,
+                  180
+                ],
+                "disposition": "Official composite brand panel; visually corroborates selected identity, not standalone."
+              },
+              {
+                "source": "official historical jersey",
+                "url": "https://media.d3.nhle.com/image/private/t_ratio16_9-size30/f_png/prd/ihtgcvujpaabdhtpxxxs.png",
+                "dimensions": [
+                  624,
+                  351
+                ],
+                "disposition": "Black historical jersey shows Capitol logo."
+              },
+              {
+                "source": "official 2022 patch close-up",
+                "url": "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_png/prd/uefunpeq0smdpvvvxdrv.png",
+                "dimensions": [
+                  416,
+                  234
+                ],
+                "disposition": "Embroidery matches composition; not standalone."
+              }
+            ],
+            "rightsSource": "https://www.nhl.com/info/terms-of-service",
+            "standaloneFirstPartyVerified": false,
+            "highResolutionFirstPartyVerified": false
+          }
         },
         "archiveIndex": {
           "name": "Sports Logo History",
@@ -5605,7 +5760,30 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
-        }
+        },
+        "officialPalette": {
+          "named": [
+            "red",
+            "white",
+            "blue"
+          ],
+          "source": "https://www.nhl.com/capitals/history/jersey-timeline",
+          "status": "Official current named palette; 1995–2007 historical palette was blue, black and bronze. Exact hex values not verified."
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.nhl.com/capitals/history/jersey-timeline",
+            "note": "Official timeline shows the same historical logo in logo strip and on black jersey; last season of historic scheme 2006–07. Original secondary use in 1995 rebrand; third jersey first used January 1998."
+          },
+          {
+            "url": "https://www.nhl.com/capitals/news/washington-capitals-unveil-black-reverse-retro-alternate-jersey-336579310",
+            "note": "2022 alternate launch supplies close-up of embroidered Capitol Building shoulder patch matching composition; metallic colors of reboot are era-specific."
+          },
+          {
+            "url": "https://www.nhl.com/capitals/news/capitals-black-screaming-eagle-jersey-to-be-worn-for-six-home-dates",
+            "note": "2024–25 six-game throwback confirms return of historical color scheme and shoulder mark."
+          }
+        ]
       }
     },
     {
@@ -17794,8 +17972,8 @@
     },
     "NHL": {
       "total": 32,
-      "sourceVerified": 4,
-      "candidates": 28,
+      "sourceVerified": 7,
+      "candidates": 25,
       "unresolved": 0,
       "exceptions": 0,
       "officialPalettes": 0,
@@ -18167,16 +18345,16 @@
     ]
   },
   "latestFirstPartyProvenancePass": {
-    "asOf": "2026-12-31",
-    "scope": "NHL / Dallas, Detroit, Edmonton, Pittsburgh",
-    "rallyReferencesVerified": 4,
-    "officialAlternateIdentitiesFound": 4,
-    "officialNamedPalettes": 4,
-    "inspectedAssetFiles": 13,
+    "asOf": "2027-01-01",
+    "scope": "NHL / St. Louis, Utah, Washington",
+    "rallyReferencesVerified": 3,
+    "officialAlternateIdentitiesFound": 3,
+    "officialNamedPalettes": 3,
+    "inspectedAssetFiles": 8,
     "firstPartyStandaloneIdentityMatches": 0,
     "selectedAssetsReplaced": 0,
     "newStandaloneAssetsCleared": 0,
-    "notes": "Edmonton exact Oil Country derrick visually verified against NHL's 2025 patch close-up; transparent 750px archive only. Dallas historical Mooterus confirmed, archive opaque. Detroit 2016 angled D confirmed but distinct from 2009 archive; Pittsburgh 2025 igloo archive matches official description, exact photo visual match pending. Seven actual archive/ESPN files inspected; four official photographs and two different Dallas official previews inspected. No new production rights. Dallas current roundel/Texas alternate kept separate."
+    "notes": "Three approved archive identities visually confirmed against official Blues brand depiction, Utah brand-system panel and Washington historical logo strip. PNG headers 455×750, 725×750, 530×495 with alpha channels; below 800px. Official mark depictions opaque/composite, no permitted standalone original located. St. Louis Pantone swatches confirmed, Utah and Washington named palettes documented; no replacement or clearance."
   },
   "firstPartyProvenanceBatches": [
     {
@@ -18277,15 +18455,27 @@
       "selectedAssetsReplaced": 0,
       "newStandaloneAssetsCleared": 0,
       "notes": "Edmonton exact Oil Country derrick visually verified against NHL's 2025 patch close-up; transparent 750px archive only. Dallas historical Mooterus confirmed, archive opaque. Detroit 2016 angled D confirmed but distinct from 2009 archive; Pittsburgh 2025 igloo archive matches official description, exact photo visual match pending. Seven actual archive/ESPN files inspected; four official photographs and two different Dallas official previews inspected. No new production rights. Dallas current roundel/Texas alternate kept separate."
+    },
+    {
+      "asOf": "2027-01-01",
+      "scope": "NHL / St. Louis, Utah, Washington",
+      "rallyReferencesVerified": 3,
+      "officialAlternateIdentitiesFound": 3,
+      "officialNamedPalettes": 3,
+      "inspectedAssetFiles": 8,
+      "firstPartyStandaloneIdentityMatches": 0,
+      "selectedAssetsReplaced": 0,
+      "newStandaloneAssetsCleared": 0,
+      "notes": "Three approved archive identities visually confirmed against official Blues brand depiction, Utah brand-system panel and Washington historical logo strip. PNG headers 455×750, 725×750, 530×495 with alpha channels; below 800px. Official mark depictions opaque/composite, no permitted standalone original located. St. Louis Pantone swatches confirmed, Utah and Washington named palettes documented; no replacement or clearance."
     }
   ],
   "researchVerificationTotals": {
-    "asOf": "2026-12-31",
-    "sourceVerifiedRows": 39,
-    "officialCorroborationRows": 30,
-    "verifiedRallyRows": 41,
-    "officialNamedPaletteRows": 15,
-    "officialPaletteEvidenceRows": 24,
+    "asOf": "2027-01-01",
+    "sourceVerifiedRows": 42,
+    "officialCorroborationRows": 33,
+    "verifiedRallyRows": 44,
+    "officialNamedPaletteRows": 18,
+    "officialPaletteEvidenceRows": 27,
     "rightsClearedRows": 0
   }
 }
