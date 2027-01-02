@@ -3770,7 +3770,10 @@
       "rights": "reference-only; reproduction and production use not cleared",
       "sources": [
         "https://www.nhl.com/news/panthers-unveil-new-uniforms-logo-280870132",
-        "https://sportslogohistory.com/florida-panthers-alternate-logo/"
+        "https://sportslogohistory.com/florida-panthers-alternate-logo/",
+        "https://www.nhl.com/news/florida-panthers-release-special-30th-anniversary-logo-345441324",
+        "https://www.nhl.com/panthers/news/jetblue-and-florida-panthers-take-dedication-to-south-florida-to-new-heights-with-new-aircraft-design",
+        "https://www.nhl.com/news/mike-mcdaniel-fires-up-florida-panthers-fans-before-game-4-of-eastern--344572214"
       ],
       "research": {
         "stage": "candidate",
@@ -3793,8 +3796,16 @@
         },
         "moniker": "Panthers",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "LET'S GO PANTHERS",
+          "source": "https://www.nhl.com/news/mike-mcdaniel-fires-up-florida-panthers-fans-before-game-4-of-eastern--344572214",
+          "verified": true,
+          "type": "actual pregame crowd chant",
+          "alternates": [
+            {
+              "phrase": "GO CATS GO",
+              "source": "https://www.nhl.com/panthers/news/jetblue-and-florida-panthers-take-dedication-to-south-florida-to-new-heights-with-new-aircraft-design"
+            }
+          ]
         },
         "colors": {
           "primary": "#e51937",
@@ -3804,12 +3815,35 @@
         },
         "secondary": {
           "label": "Leaping panther helmet mark",
-          "era": "2016 brand refresh",
+          "era": "2016–17 onward; redesigned leaping cat helmet/tertiary mark; continued brand use corroborated 2026",
           "image": "https://content.sportslogos.net/logos/1/13/full/2243_florida_panthers-alternate-2017.png",
           "source": "https://www.nhl.com/news/panthers-unveil-new-uniforms-logo-280870132",
-          "technical": "Distinct from the primary shield; archive-only rendition",
+          "technical": "1000×918 archive PNG has alpha channel and distinctive 2016 leaping cat geometry. Official 30th anniversary artwork corroborates head and claws but obscures tail and hind legs; not a fully matching standalone file. Official brand guide redirects to not-found and archived shell lacks readable marks. Keep candidate pending complete official visual match; no permission.",
           "allowReferencePreview": false,
-          "permission": "not granted or verified"
+          "permission": "Reference only; no reproduction or production permission established.",
+          "fileAudit": {
+            "asOf": "2027-01-02",
+            "files": [
+              {
+                "source": "approved archive",
+                "url": "https://content.sportslogos.net/logos/1/13/full/2243_florida_panthers-alternate-2017.png",
+                "dimensions": [
+                  1000,
+                  918
+                ],
+                "encoding": "RGBA PNG (alpha channel in returned header; alpha extrema not measured)",
+                "disposition": "Archive inspected, exceeds target dimensions; exact full official depiction pending."
+              },
+              {
+                "source": "official anniversary image",
+                "url": "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_auto/prd/lznlpineu8kugbmyd6qg.jpg",
+                "disposition": "Composite anniversary graphic verifies angular face and claws only; not standalone."
+              }
+            ],
+            "rightsSource": "https://www.nhl.com/info/terms-of-service",
+            "standaloneFirstPartyVerified": false,
+            "highResolutionFirstPartyVerified": false
+          }
         },
         "archiveIndex": {
           "name": "Sports Logo History",
@@ -3821,6 +3855,29 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.nhl.com/news/panthers-unveil-new-uniforms-logo-280870132",
+            "note": "2016 league announcement identifies the revised leaping cat as the helmet decal, separate from the shield and flag shoulder crest."
+          },
+          {
+            "url": "https://www.nhl.com/news/florida-panthers-release-special-30th-anniversary-logo-345441324",
+            "note": "2023 anniversary graphic shows matching angular head, muzzle and paws; the stick and anniversary numerals obscure the lower figure."
+          },
+          {
+            "url": "https://www.nhl.com/panthers/news/jetblue-and-florida-panthers-take-dedication-to-south-florida-to-new-heights-with-new-aircraft-design",
+            "note": "2026 team release identifies leaping cat in partner aircraft livery, preserving the identity."
+          }
+        ],
+        "officialPalette": {
+          "named": [
+            "Panthers Red",
+            "Panthers Blue",
+            "Panthers Flat Gold"
+          ],
+          "source": "https://www.nhl.com/news/panthers-unveil-new-uniforms-logo-280870132",
+          "status": "Official named palette; no exact hex values established."
         }
       }
     },
@@ -4122,7 +4179,12 @@
       "rights": "reference-only; reproduction and production use not cleared",
       "sources": [
         "https://www.sportslogos.net/",
-        "https://sportslogohistory.com/nashville-predators-alternate-logo/"
+        "https://sportslogohistory.com/nashville-predators-alternate-logo/",
+        "https://www.nhl.com/news/greatest-nhl-uniform-1998-2011-nashville-predators-shawn-roarke-s-pick-293655418",
+        "https://www.nhl.com/predators/team/history/logo-jersey",
+        "https://www.nhl.com/predators/news/20th-season-preds-unveil-home-and-away-jerseys-295892380",
+        "https://www.nhl.com/predators/news/preds-pins-raises-25-000-for-365-pediatric-cancer-fund-312363832",
+        "https://www.nhl.com/news/2022-adidas-nhl-reverse-retro-jerseys-reveal-336511528"
       ],
       "research": {
         "stage": "candidate",
@@ -4145,8 +4207,10 @@
         },
         "moniker": "Predators",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "LET'S GO PREDS",
+          "verified": true,
+          "type": "authentic fan chant",
+          "source": "https://www.nhl.com/predators/news/preds-pins-raises-25-000-for-365-pediatric-cancer-fund-312363832"
         },
         "colors": {
           "primary": "#fdba31",
@@ -4156,12 +4220,35 @@
         },
         "secondary": {
           "label": "Predator on triangle",
-          "era": "1998–2011 historical",
+          "era": "1998–2011 historical home crest treatment (original Pred Head over blue triangle); not established as independent secondary mark",
           "image": "https://content.sportslogos.net/logos/1/17/full/130.png",
-          "source": "https://www.sportslogos.net/",
-          "technical": "Archive candidate only; current designation and use permission not established",
+          "source": "https://www.nhl.com/news/greatest-nhl-uniform-1998-2011-nashville-predators-shawn-roarke-s-pick-293655418",
+          "technical": "550×390 archive RGBA depicts original head over a triangle. Official team history image verifies underlying original head but omits triangle; NHL retrospective corroborates triangle presentation. It is a historical primary-derived crest, not an independently established distinct alternate. Keep candidate with explicit caveat and preserve approved reference.",
           "allowReferencePreview": false,
-          "permission": "not granted or verified"
+          "permission": "Reference only; no reproduction or production permission established.",
+          "fileAudit": {
+            "asOf": "2027-01-02",
+            "files": [
+              {
+                "source": "approved archive",
+                "url": "https://content.sportslogos.net/logos/1/17/full/130.png",
+                "dimensions": [
+                  550,
+                  390
+                ],
+                "encoding": "RGBA PNG (alpha channel in returned header; alpha extrema not measured)",
+                "disposition": "Below 800px target; historical primary-derived reference only."
+              },
+              {
+                "source": "official historical crest",
+                "url": "https://media.d3.nhle.com/image/private/t_ratio16_9-size20/f_png/prd/esryeodgsiqm1m3qlbqb.png",
+                "disposition": "Original Pred Head without triangle; not exact approved rendition."
+              }
+            ],
+            "rightsSource": "https://www.nhl.com/info/terms-of-service",
+            "standaloneFirstPartyVerified": false,
+            "highResolutionFirstPartyVerified": false
+          }
         },
         "archiveIndex": {
           "name": "Sports Logo History",
@@ -4173,6 +4260,29 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.nhl.com/news/greatest-nhl-uniform-1998-2011-nashville-predators-shawn-roarke-s-pick-293655418",
+            "note": "League retrospective identifies original jersey's triangle treatment as a presentation of the original primary cat crest."
+          },
+          {
+            "url": "https://www.nhl.com/predators/team/history/logo-jersey",
+            "note": "Official history identifies 1998 shoulder N and later skull/guitar-pick as distinct marks; those are separate candidates, not replacements."
+          },
+          {
+            "url": "https://www.nhl.com/predators/news/20th-season-preds-unveil-home-and-away-jerseys-295892380",
+            "note": "Official team history identifies original primary cat and early navy/silver/gold uniform."
+          }
+        ],
+        "officialPalette": {
+          "named": [
+            "Predators Gold",
+            "navy",
+            "silver"
+          ],
+          "source": "https://www.nhl.com/news/2022-adidas-nhl-reverse-retro-jerseys-reveal-336511528",
+          "status": "Official uniform palette names; historic archive includes further colors; no new hex values."
         }
       }
     },
@@ -5592,7 +5702,12 @@
       "rights": "reference-only; reproduction and production use not cleared",
       "sources": [
         "https://www.sportslogos.net/",
-        "https://sportslogohistory.com/winnipeg-jets-alternate-logo/"
+        "https://sportslogohistory.com/winnipeg-jets-alternate-logo/",
+        "https://www.canadapost-postescanada.ca/cpc/en/our-company/news-and-media/corporate-news/news-release/2011-11-10-canada-post-scores-hat-trick-with-three-winnipeg-jets-postage-stamps",
+        "https://www.uspto.gov/web/trademarks/tmog/20130402_OG.pdf#page=1688",
+        "https://ised-isde.canada.ca/cipo/trademark-search/1536972",
+        "https://www.nhl.com/jets/news/q-and-a-with-your-winnipeg-jets-gameday-hosts-326190646",
+        "https://www.nhl.com/jets/news/winnipeg-jets-nhl-and-adidas-unveil-third-jersey-for-the-2018-2019-nhl-300128116"
       ],
       "research": {
         "stage": "candidate",
@@ -5615,8 +5730,10 @@
         },
         "moniker": "Jets",
         "rally": {
-          "verified": false,
-          "source": null
+          "phrase": "GO JETS GO",
+          "verified": true,
+          "type": "officially documented arena chant",
+          "source": "https://www.nhl.com/jets/news/q-and-a-with-your-winnipeg-jets-gameday-hosts-326190646"
         },
         "colors": {
           "primary": "#002d62",
@@ -5626,12 +5743,30 @@
         },
         "secondary": {
           "label": "Crossed sticks and maple leaf",
-          "era": "2011–12 onward",
+          "era": "Introduced July 22 2011, original 2.0 franchise secondary winged shoulder crest",
           "image": "https://content.sportslogos.net/logos/1/3050/full/pwaykikuhm8a8vlgkco5ufyun.png",
-          "source": "https://www.sportslogos.net/",
-          "technical": "Archive candidate only; current designation and use permission not established",
+          "source": "https://www.canadapost-postescanada.ca/cpc/en/our-company/news-and-media/corporate-news/news-release/2011-11-10-canada-post-scores-hat-trick-with-three-winnipeg-jets-postage-stamps",
+          "technical": "750×468 RGBA archive inspected: four wing bars per side, crossed sticks, red maple leaf, WINNIPEG/JETS banners match team-partner launch and trademark filing's precise description. Registry image endpoint and USPTO screenshot not retrievable, so exact official image-to-image comparison remains pending; preserve candidate until checked. No authorized standalone file.",
           "allowReferencePreview": false,
-          "permission": "not granted or verified"
+          "permission": "Reference only; no reproduction or production permission established.",
+          "fileAudit": {
+            "asOf": "2027-01-02",
+            "files": [
+              {
+                "source": "approved archive",
+                "url": "https://content.sportslogos.net/logos/1/3050/full/pwaykikuhm8a8vlgkco5ufyun.png",
+                "dimensions": [
+                  750,
+                  468
+                ],
+                "encoding": "RGBA PNG (alpha channel observed in returned header; alpha extrema not measured)",
+                "disposition": "Exact distinctive design elements corroborated by official written registration; below 800px target and no standalone permission."
+              }
+            ],
+            "rightsSource": "https://ised-isde.canada.ca/cipo/trademark-search/1536972",
+            "standaloneFirstPartyVerified": false,
+            "highResolutionFirstPartyVerified": false
+          }
         },
         "archiveIndex": {
           "name": "Sports Logo History",
@@ -5643,6 +5778,32 @@
           "scope": "current-review-reference",
           "snapshot": "de19988ade9836ae4dfca0f303fd5301ed07b4ea",
           "recordedAt": "2026-12-16T02:52:18Z"
+        },
+        "firstPartyCorroboration": [
+          {
+            "url": "https://www.canadapost-postescanada.ca/cpc/en/our-company/news-and-media/corporate-news/news-release/2011-11-10-canada-post-scores-hat-trick-with-three-winnipeg-jets-postage-stamps",
+            "note": "Joint Canada Post/True North release identifies maple leaf, pilot wings and crossed sticks as secondary logo."
+          },
+          {
+            "url": "https://www.uspto.gov/web/trademarks/tmog/20130402_OG.pdf#page=1688",
+            "note": "Trademark owner's official registration 4313830 (filed July 22 2011) describes identical crossed sticks, four bars each side, leaf and WINNIPEG/JETS banners."
+          },
+          {
+            "url": "https://ised-isde.canada.ca/cipo/trademark-search/1536972",
+            "note": "Canadian registration TMA851786 lists wing, leaf, banners and hockey sticks; registered to team, active per registry. Image endpoint not retrievable."
+          }
+        ],
+        "officialPalette": {
+          "named": [
+            "Polar Night Blue",
+            "Aviator Blue",
+            "Valour Red",
+            "navy",
+            "white"
+          ],
+          "source": "https://www.nhl.com/jets/news/winnipeg-jets-nhl-and-adidas-unveil-third-jersey-for-the-2018-2019-nhl-300128116",
+          "additionalSource": "https://www.nhl.com/jets/news/true-north-expands-on-wasac-initiative-to-mark-third-season-of-indigen-323807344",
+          "status": "Club sources name these colors; numerical brand swatches not located."
         }
       }
     },
@@ -18345,16 +18506,16 @@
     ]
   },
   "latestFirstPartyProvenancePass": {
-    "asOf": "2027-01-01",
-    "scope": "NHL / St. Louis, Utah, Washington",
+    "asOf": "2027-01-02",
+    "scope": "NHL / Florida, Nashville, Winnipeg",
     "rallyReferencesVerified": 3,
-    "officialAlternateIdentitiesFound": 3,
+    "officialAlternateIdentitiesFound": 2,
     "officialNamedPalettes": 3,
-    "inspectedAssetFiles": 8,
+    "inspectedAssetFiles": 9,
     "firstPartyStandaloneIdentityMatches": 0,
     "selectedAssetsReplaced": 0,
     "newStandaloneAssetsCleared": 0,
-    "notes": "Three approved archive identities visually confirmed against official Blues brand depiction, Utah brand-system panel and Washington historical logo strip. PNG headers 455×750, 725×750, 530×495 with alpha channels; below 800px. Official mark depictions opaque/composite, no permitted standalone original located. St. Louis Pantone swatches confirmed, Utah and Washington named palettes documented; no replacement or clearance."
+    "notes": "Florida helmet mark and Winnipeg winged secondary identity corroborated by NHL/team and joint launch/registry text, but exact full image matches remain pending. Nashville triangle is historical primary-derived home crest; preserve candidate as such. Three archive PNGs 1000×918, 550×390, 750×468 with alpha channels. Three authentic chants and named palettes added, no rights clearance or replacement."
   },
   "firstPartyProvenanceBatches": [
     {
@@ -18467,15 +18628,27 @@
       "selectedAssetsReplaced": 0,
       "newStandaloneAssetsCleared": 0,
       "notes": "Three approved archive identities visually confirmed against official Blues brand depiction, Utah brand-system panel and Washington historical logo strip. PNG headers 455×750, 725×750, 530×495 with alpha channels; below 800px. Official mark depictions opaque/composite, no permitted standalone original located. St. Louis Pantone swatches confirmed, Utah and Washington named palettes documented; no replacement or clearance."
+    },
+    {
+      "asOf": "2027-01-02",
+      "scope": "NHL / Florida, Nashville, Winnipeg",
+      "rallyReferencesVerified": 3,
+      "officialAlternateIdentitiesFound": 2,
+      "officialNamedPalettes": 3,
+      "inspectedAssetFiles": 9,
+      "firstPartyStandaloneIdentityMatches": 0,
+      "selectedAssetsReplaced": 0,
+      "newStandaloneAssetsCleared": 0,
+      "notes": "Florida helmet mark and Winnipeg winged secondary identity corroborated by NHL/team and joint launch/registry text, but exact full image matches remain pending. Nashville triangle is historical primary-derived home crest; preserve candidate as such. Three archive PNGs 1000×918, 550×390, 750×468 with alpha channels. Three authentic chants and named palettes added, no rights clearance or replacement."
     }
   ],
   "researchVerificationTotals": {
-    "asOf": "2027-01-01",
+    "asOf": "2027-01-02",
     "sourceVerifiedRows": 42,
-    "officialCorroborationRows": 33,
-    "verifiedRallyRows": 44,
-    "officialNamedPaletteRows": 18,
-    "officialPaletteEvidenceRows": 27,
+    "officialCorroborationRows": 36,
+    "verifiedRallyRows": 47,
+    "officialNamedPaletteRows": 21,
+    "officialPaletteEvidenceRows": 30,
     "rightsClearedRows": 0
   }
 }
