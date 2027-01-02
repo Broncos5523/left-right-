@@ -124,27 +124,6 @@
     ]
   },
   {
-    "id": "d2545e72f7a9c84df2dd",
-    "sport": "football",
-    "league": "NFL",
-    "team": "NYG",
-    "teamId": "NYG",
-    "venue": "MetLife Stadium",
-    "conference": null,
-    "status": "source-lead",
-    "researchAttempts": [
-      {
-        "type": "existing pro catalog and targeted source audit",
-        "result": "missing"
-      },
-      {
-        "type": "original source, dimensions, license, attribution and full-frame visual review",
-        "result": "rejected framing",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:MetLife_Stadium_(Giants-Patriots).jpg"
-      }
-    ]
-  },
-  {
     "id": "6506a8a202ce4cb30cd0",
     "sport": "football",
     "league": "NFL",
@@ -162,6 +141,30 @@
         "type": "original source, dimensions, license, attribution and full-frame visual review",
         "result": "rejected framing",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jets-Cowboys_Pregame.jpg"
+      },
+      {
+        "date": "2027-01-02",
+        "type": "original photo source and uncropped framing review",
+        "result": "rejected, not usable",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:MetLife_Stadium,_Jets.jpg"
+      },
+      {
+        "date": "2027-01-02",
+        "type": "original photo source and uncropped framing review",
+        "result": "rejected, not usable",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:MetLifeStadiumJets1.jpg"
+      },
+      {
+        "date": "2027-01-02",
+        "type": "original photo source and uncropped framing review",
+        "result": "rejected, not usable",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:NY_Jets_Salute_to_Service_-_17_Nov_(241117-F-PP189-1161).jpg"
+      },
+      {
+        "date": "2027-01-02",
+        "type": "fixture category and exact MetLife search; Commons geosearch endpoint unavailable",
+        "result": "three rejected frames and one rights-reserved panorama lead; no verified qualifying photo",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/Category:American_football_games_at_MetLife_Stadium"
       }
     ]
   },
