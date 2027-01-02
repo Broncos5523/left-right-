@@ -153,11 +153,12 @@ async function activateSportsRoom(nfl){
  if(!bridge?.presetStatus?.().ready){message='Games opened. Connect board controls before configuring the room.';render();return;}
  busy=true;message='Preparing '+(nfl?'NFL Game Day':'Game Time')+'…';render();
  try{
-  await bridge.sendPresetAssignments({third:{type:'rotation'}});
   if(!user||user.isAnonymous||ready.size!==3||!clockReady)throw Error('Display assignments not ready; reconnect before restoring sports boards.');
   const patch=sportsRoomPatch(Math.round(Date.now()+clockOffset));
   if(Object.keys(patch).length)await update(ref(db,'screens'),patch);
-  message='28-page portrait rotation sent. Sports displays restored; select your games manually.';message+=await requestSceneHardware(nfl?'nfl-game-day':'game-time');message+=await upperInput(mode);try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(true);}catch(e){message+=' FX not changed: '+e.message;}
+  if(!user||user.isAnonymous||ready.size!==3||!clockReady||!bridge.presetStatus().ready)throw Error('Display assignments not ready; reconnect before assigning Player Central.');
+  await bridge.sendPresetAssignments({third:{type:'board',board:'player-central'}});
+  message='Player Central portrait sent. Sports displays restored; select your games manually.';message+=await requestSceneHardware(nfl?'nfl-game-day':'game-time');message+=await upperInput(mode);try{if(!window.ManCaveSceneFX)throw Error('FX controls unavailable');await window.ManCaveSceneFX.setEnabled(true);}catch(e){message+=' FX not changed: '+e.message;}
  }catch(e){message='Games opened; portrait setup failed: '+String(e?.message||e)}
  finally{busy=false;render();}
 }
