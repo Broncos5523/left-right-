@@ -1634,7 +1634,35 @@
     "venue": "MetLife Stadium",
     "aliases": [],
     "conference": null,
-    "candidates": [],
+    "candidates": [
+      {
+        "id": "commons:new-york-giants-vs-detroit-lions-20-nov-2022-metlife-stadium-file-02-jpg",
+        "title": "New York Giants vs Detroit Lions - 20 nov. 2022 - MetLife Stadium - file 02.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_York_Giants_vs_Detroit_Lions_-_20_nov._2022_-_MetLife_Stadium_-_file_02.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/New_York_Giants_vs_Detroit_Lions_-_20_nov._2022_-_MetLife_Stadium_-_file_02.jpg",
+        "width": 5760,
+        "height": 2592,
+        "photographer": "Elbert Hampton",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "aspectRatio": 2.2222,
+        "captureDateSource": "2022-11-20",
+        "quality": {
+          "landscape": true,
+          "native1080": true,
+          "paddingPercent": 20,
+          "notes": "Elevated full-field end-zone view, both Giants blue end zones, entire sidelines and substantial seating visible. Natural goalposts but no significant spectator or railing obstruction of playing surface. Many seats empty; source timestamp 16:03 local, exact phase unconfirmed (possibly late/postgame). Historical 2022 home configuration, not verified 2026; ultrawide requires black top/bottom padding."
+        },
+        "usageRestrictions": "Review only. Keep original uncropped and padded, credit author/source and license. CC0 photo dedication does not clear third-party rights.",
+        "venueVerification": "verified",
+        "playingSurfaceVerification": "verified; Giants home configuration, game-day phase uncertain",
+        "reviewStatus": "unreviewed",
+        "productionApproved": false,
+        "status": "visually-verified",
+        "imageRole": "alternate",
+        "venueEvidenceUrl": "https://www.giants.com/news/nfl-week-11-recap-stats-detroit-lions-adoree-jackson-injury-wandale-robinson"
+      }
+    ],
     "sourceLeads": [
       {
         "title": "MetLife Stadium (Giants-Patriots).jpg",
@@ -1649,9 +1677,65 @@
           "captureDateSource": "2012-01-08",
           "notes": "Source filename misidentifies opponent. Original description/date and NFL game book point to Atlanta at the Giants. Historical Giants configuration; not a Jets stand-in. Only about half the field and one end zone are visible. Reject for the full-field display."
         }
+      },
+      {
+        "title": "New York Giants vs Detroit Lions - 20 nov. 2022 - MetLife Stadium - file 03.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_York_Giants_vs_Detroit_Lions_-_20_nov._2022_-_MetLife_Stadium_-_file_03.jpg",
+        "status": "rejected-framing",
+        "details": {
+          "width": 5760,
+          "height": 2592,
+          "photographer": "Elbert Hampton",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "captureDateSource": "2022-11-20",
+          "notes": "Active game with both end zones, but foreground glass railing and spectator head/hat obscure near surface."
+        }
+      },
+      {
+        "title": "New York Giants vs Detroit Lions - 20 nov. 2022 - MetLife Stadium - file 04.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_York_Giants_vs_Detroit_Lions_-_20_nov._2022_-_MetLife_Stadium_-_file_04.jpg",
+        "status": "rejected-framing",
+        "details": {
+          "width": 5760,
+          "height": 2592,
+          "photographer": "Elbert Hampton",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "captureDateSource": "2022-11-20",
+          "notes": "Crowd and venue signage clear; much of playing field omitted, spectators in foreground."
+        }
+      },
+      {
+        "title": "New York Giants vs Detroit Lions - 20 nov. 2022 - MetLife Stadium - file 05.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_York_Giants_vs_Detroit_Lions_-_20_nov._2022_-_MetLife_Stadium_-_file_05.jpg",
+        "status": "rejected-framing",
+        "details": {
+          "width": 5760,
+          "height": 2592,
+          "photographer": "Elbert Hampton",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "captureDateSource": "2022-11-20",
+          "notes": "Crowd/venue view with a partial field, near end zone clipped and glass/spectators intrude."
+        }
+      },
+      {
+        "title": "Met Life Stadium.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Met_Life_Stadium.jpg",
+        "status": "rejected-framing",
+        "details": {
+          "width": 4928,
+          "height": 3280,
+          "photographer": "All-Pro Reels",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "captureDateSource": "2020-10-18",
+          "notes": "Field-level pregame photo, empty COVID-era seats, near end zone clipped and far end not visible. Not full field."
+        }
       }
     ],
-    "status": "source-lead",
+    "status": "metadata-qualified",
     "researchAttempts": [
       {
         "type": "existing pro catalog and targeted source audit",
@@ -1661,6 +1745,36 @@
         "type": "original source, dimensions, license, attribution and full-frame visual review",
         "result": "rejected framing",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:MetLife_Stadium_(Giants-Patriots).jpg"
+      },
+      {
+        "date": "2027-01-02",
+        "type": "MetLife exact fixture category and sibling visual audit",
+        "result": "verified historical alternate with both end zones; current replacement still needed",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_York_Giants_vs_Detroit_Lions_-_20_nov._2022_-_MetLife_Stadium_-_file_02.jpg"
+      },
+      {
+        "date": "2027-01-02",
+        "type": "original photo source and uncropped framing review",
+        "result": "rejected, not usable",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_York_Giants_vs_Detroit_Lions_-_20_nov._2022_-_MetLife_Stadium_-_file_03.jpg"
+      },
+      {
+        "date": "2027-01-02",
+        "type": "original photo source and uncropped framing review",
+        "result": "rejected, not usable",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_York_Giants_vs_Detroit_Lions_-_20_nov._2022_-_MetLife_Stadium_-_file_04.jpg"
+      },
+      {
+        "date": "2027-01-02",
+        "type": "original photo source and uncropped framing review",
+        "result": "rejected, not usable",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_York_Giants_vs_Detroit_Lions_-_20_nov._2022_-_MetLife_Stadium_-_file_05.jpg"
+      },
+      {
+        "date": "2027-01-02",
+        "type": "original photo source and uncropped framing review",
+        "result": "rejected, not usable",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Met_Life_Stadium.jpg"
       }
     ],
     "sport": "football"
@@ -1694,6 +1808,56 @@
         "sourceUrl": "https://static.clubs.nfl.com/image/upload/jets/cepvglqn4d7rhx9uhcrb#page=19",
         "status": "source-lead",
         "usageRestrictions": "Rights not verified; reference only."
+      },
+      {
+        "title": "MetLife Stadium, Jets.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:MetLife_Stadium,_Jets.jpg",
+        "status": "rejected-framing",
+        "details": {
+          "width": 1024,
+          "height": 768,
+          "photographer": "BB283",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "captureDateSource": "2023-09-28 (Commons source date, game not independently dated)",
+          "notes": "In-game Jets branding and both end zones largely visible, but foreground spectators obscure near end-zone edge and image below native 1080p. Original AVFMS page unavailable; Commons license attribution recorded."
+        }
+      },
+      {
+        "title": "MetLifeStadiumJets1.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:MetLifeStadiumJets1.jpg",
+        "status": "rejected-framing",
+        "details": {
+          "width": 4032,
+          "height": 3024,
+          "photographer": "Andrew nyr",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "captureDateSource": "2022-09-11",
+          "notes": "Wide Jets stadium view but field-length American flag obstructs playing surface; near and right corners partly clipped."
+        }
+      },
+      {
+        "title": "NY Jets Salute to Service - 17 Nov (241117-F-PP189-1161).jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:NY_Jets_Salute_to_Service_-_17_Nov_(241117-F-PP189-1161).jpg",
+        "status": "rejected-framing",
+        "details": {
+          "width": 6048,
+          "height": 4024,
+          "captureDateSource": "2024-11-17",
+          "notes": "Sideline-level military tribute photo; players and personnel foreground, almost no playing surface."
+        }
+      },
+      {
+        "title": "MetLife Stadium 4 Photo Stitched Panoramic Jets VS Broncos October 12th 2014",
+        "sourceUrl": "https://www.flickr.com/photos/hogophotony/15526407132",
+        "status": "source-lead",
+        "usageRestrictions": "All rights reserved; link only, original full framing not verified.",
+        "details": {
+          "photographer": "hogophotoNY",
+          "captureDateSource": "2014-10-12",
+          "notes": "Historical panorama lead; photographer explicitly reserves rights."
+        }
       }
     ],
     "status": "source-lead",
@@ -1706,6 +1870,30 @@
         "type": "original source, dimensions, license, attribution and full-frame visual review",
         "result": "rejected framing",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jets-Cowboys_Pregame.jpg"
+      },
+      {
+        "date": "2027-01-02",
+        "type": "original photo source and uncropped framing review",
+        "result": "rejected, not usable",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:MetLife_Stadium,_Jets.jpg"
+      },
+      {
+        "date": "2027-01-02",
+        "type": "original photo source and uncropped framing review",
+        "result": "rejected, not usable",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:MetLifeStadiumJets1.jpg"
+      },
+      {
+        "date": "2027-01-02",
+        "type": "original photo source and uncropped framing review",
+        "result": "rejected, not usable",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:NY_Jets_Salute_to_Service_-_17_Nov_(241117-F-PP189-1161).jpg"
+      },
+      {
+        "date": "2027-01-02",
+        "type": "fixture category and exact MetLife search; Commons geosearch endpoint unavailable",
+        "result": "three rejected frames and one rights-reserved panorama lead; no verified qualifying photo",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/Category:American_football_games_at_MetLife_Stadium"
       }
     ],
     "sport": "football"
